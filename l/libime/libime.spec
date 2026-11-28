@@ -2,7 +2,7 @@
 %add_optflags %optflags_shared
 
 Name: libime
-Version: 1.1.17
+Version: 1.1.18
 Release: alt1
 
 Summary: This is a library to support generic input method implementation
@@ -116,6 +116,9 @@ cp -a %SOURCE4 data/
 %_includedir/LibIME/
 
 %changelog
+* Sat Nov 28 2026 Aleksandr Shamaraev <shad@altlinux.org> 1.1.18-alt1
+- 1.1.17 -> 1.1.18
+
 * Thu Oct 01 2026 Aleksandr Shamaraev <shad@altlinux.org> 1.1.17-alt1
 - 1.1.2 -> 1.1.17 (ALT #52977)
 - drop old patch

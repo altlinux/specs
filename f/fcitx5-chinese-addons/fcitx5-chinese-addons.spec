@@ -3,7 +3,7 @@
 %def_without check
 
 Name: fcitx5-chinese-addons
-Version: 5.1.15
+Version: 5.1.16
 Release: alt1
 
 Summary: Chinese related addon for fcitx5
@@ -122,6 +122,9 @@ appstream-util validate-relax --nonet %buildroot%_metainfodir/*.metainfo.xml
 %_libdir/cmake/Fcitx5Module*
 
 %changelog
+* Sat Nov 28 2026 Aleksandr Shamaraev <shad@altlinux.org> 5.1.16-alt1
+- 5.1.15 -> 5.1.16
+
 * Thu Oct 01 2026 Aleksandr Shamaraev <shad@altlinux.org> 5.1.15-alt1
 - 5.1.1 -> 5.1.15 (ALT #53000)
 - dropped old patches

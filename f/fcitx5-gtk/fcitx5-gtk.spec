@@ -1,7 +1,7 @@
 %define _unpackaged_files_terminate_build 1
 
 Name: fcitx5-gtk
-Version: 5.1.7
+Version: 5.1.8
 Release: alt1
 
 Summary: Gtk im module and glib based dbus client library
@@ -116,6 +116,9 @@ sed -i 's,^Version: $,Version: %version,' %buildroot%_pkgconfigdir/Fcitx5GClient
 %_bindir/fcitx5-gtk4-immodule-probing
 
 %changelog
+* Sat Nov 28 2026 Aleksandr Shamaraev <shad@altlinux.org> 5.1.8-alt1
+- 5.1.7 -> 5.1.8
+
 * Fri Oct 02 2026 Aleksandr Shamaraev <shad@altlinux.org> 5.1.7-alt1
 - 5.1.0 -> 5.1.7 (ALT #52980)
 

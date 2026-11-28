@@ -9,8 +9,8 @@
 %add_findreq_skiplist %_bindir/%name-configtool
 
 Name: fcitx5
-Version: 5.1.23
-Release: alt2
+Version: 5.1.24
+Release: alt1
 
 Patch: fcitx5-diagnose-alt-fixes.patch
 
@@ -212,6 +212,9 @@ EOF
 %config %_sysconfdir/profile.d/fcitx5.sh
 
 %changelog
+* Sat Nov 28 2026 Aleksandr Shamaraev <shad@altlinux.org> 5.1.24-alt1
+- 5.1.23 -> 5.1.24
+
 * Mon Oct 05 2026 Aleksandr Shamaraev <shad@altlinux.org> 5.1.23-alt2
 - unlinked from bash4
 

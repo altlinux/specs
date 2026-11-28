@@ -2,7 +2,7 @@
 %global __provides_exclude_from ^%_libdir/fcitx5/.*\\.so$
 
 Name: fcitx5-rime
-Version: 5.1.16
+Version: 5.1.17
 Release: alt1
 
 Summary: RIME support for Fcitx
@@ -72,6 +72,9 @@ appstream-util validate-relax --nonet %buildroot%_metainfodir/*.metainfo.xml
 %_metainfodir/org.fcitx.Fcitx5.Addon.Rime.metainfo.xml
 
 %changelog
+* Sat Nov 28 2026 Aleksandr Shamaraev <shad@altlinux.org> 5.1.17-alt1
+- 5.1.16 -> 5.1.17
+
 * Fri Oct 02 2026 Aleksandr Shamaraev <shad@altlinux.org> 5.1.16-alt1
 - 5.1.2 -> 5.1.16 (ALT #52985)
 

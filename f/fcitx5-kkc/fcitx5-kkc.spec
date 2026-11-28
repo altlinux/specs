@@ -2,7 +2,7 @@
 %global __provides_exclude_from ^%_libdir/fcitx5/.*\\.so$
 
 Name: fcitx5-kkc
-Version: 5.1.11
+Version: 5.1.12
 Release: alt1
 
 Summary: Libkkc input method support for Fcitx5
@@ -66,7 +66,7 @@ appstream-util validate-relax --nonet %buildroot%_metainfodir/*.metainfo.xml
 %files -f %name.lang
 %doc README.md
 %doc --no-dereference LICENSES/GPL-3.0-or-later.txt
-%_libdir/fcitx5/kkc.so
+%_libdir/fcitx5/libkkc.so
 %_libdir/fcitx5/qt?/libfcitx5-kkc-config.so
 
 %_datadir/fcitx5/addon/kkc.conf
@@ -79,6 +79,9 @@ appstream-util validate-relax --nonet %buildroot%_metainfodir/*.metainfo.xml
 %_datadir/icons/hicolor/*/apps/*.png
 %_metainfodir/org.fcitx.Fcitx5.Addon.Kkc.metainfo.xml
 %changelog
+* Sat Nov 28 2026 Aleksandr Shamaraev <shad@altlinux.org> 5.1.12-alt1
+- 5.1.11 -> 5.1.12
+
 * Fri Oct 02 2026 Aleksandr Shamaraev <shad@altlinux.org> 5.1.11-alt1
 - 5.1.0 -> 5.1.11 (ALT #52981)
 

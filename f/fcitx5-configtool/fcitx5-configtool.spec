@@ -2,7 +2,7 @@
 %global translation_domain kcm_fcitx5
 
 Name: fcitx5-configtool
-Version: 5.1.16
+Version: 5.1.17
 Release: alt1
 
 Summary: Configuration tools used by fcitx5
@@ -145,6 +145,9 @@ done
 %_libdir/libFcitx5Migrator.so
 
 %changelog
+* Sat Nov 28 2026 Aleksandr Shamaraev <shad@altlinux.org> 5.1.17-alt1
+- 5.1.16 -> 5.1.17
+
 * Thu Oct 01 2026 Aleksandr Shamaraev <shad@altlinux.org> 5.1.16-alt1
 - 5.1.1 -> 5.1.16 (ALT #52992)
 

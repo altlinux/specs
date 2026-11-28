@@ -4,7 +4,7 @@
 %global build_qt6 1
 
 Name: fcitx5-qt
-Version: 5.1.16
+Version: 5.1.17
 Release: alt1
 
 Summary: Qt library and IM module for fcitx5
@@ -166,6 +166,9 @@ Development files for %name
 %endif
 
 %changelog
+* Sat Nov 28 2026 Aleksandr Shamaraev <shad@altlinux.org> 5.1.17-alt1
+- 5.1.16 -> 5.1.17
+
 * Thu Oct 01 2026 Aleksandr Shamaraev <shad@altlinux.org> 5.1.16-alt1
 - 5.1.9 -> 5.1.16 (ALT #60369)
 - dropped old patches

@@ -2,7 +2,7 @@
 %global __provides_exclude_from ^%_libdir/fcitx5/.*\\.so$
 
 Name: fcitx5-m17n
-Version: 5.1.8
+Version: 5.1.9
 Release: alt1
 
 Summary: m17n Wrapper for Fcitx5
@@ -60,6 +60,9 @@ appstream-util validate-relax --nonet %buildroot%_metainfodir/*.metainfo.xml
 %_metainfodir/org.fcitx.Fcitx5.Addon.M17N.metainfo.xml
 
 %changelog
+* Sat Nov 28 2026 Aleksandr Shamaraev <shad@altlinux.org> 5.1.9-alt1
+- 5.1.8 -> 5.1.9
+
 * Fri Oct 02 2026 Aleksandr Shamaraev <shad@altlinux.org> 5.1.8-alt1
 - 5.1.0 -> 5.1.8 (ALT #52984)
 
