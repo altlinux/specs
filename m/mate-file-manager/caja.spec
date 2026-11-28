@@ -3,7 +3,7 @@
 
 Name: mate-file-manager
 Version: 1.28.1
-Release: alt1
+Release: alt2
 Epoch: 1
 Summary: File manager for MATE
 License: GPLv2+ and LGPLv2+
@@ -106,6 +106,10 @@ mkdir -p %buildroot%_libdir/caja/extensions-2.0
 %_datadir/gtk-doc/html/libcaja-extension
 
 %changelog
+* Fri Nov 27 2026 Anton Midyukov <antohami@altlinux.org> 1:1.28.1-alt2
+- caja-file-operations: fix double-free on G_IO_ERROR_INVALID_FILENAME
+  (OVE-20261127-0001).
+
 * Fri Nov 13 2026 Valery Inozemtsev <shrek@altlinux.ru> 1:1.28.1-alt1
 - 1.28.1
 
