@@ -18,7 +18,7 @@
 
 Name: shadps4
 Version: 0.21.0
-Release: alt1
+Release: alt2
 
 Summary: Sony PlayStation 4 emulator
 License: GPL-2.0
@@ -66,6 +66,8 @@ Source15: ZArchive-%zarchive_commit.tar
 Source16: protobuf-%protobuf_commit.tar
 # https://github.com/abseil/abseil-cpp/archive/refs/tags/20250512.1/abseil-cpp-20250512.1.tar.gz
 Source17: abseil-cpp-%abseil_version.tar
+
+Patch1: magic-enum-010-compat.patch
 
 BuildRequires: alt-os-release
 BuildRequires: boost-asio-devel
@@ -117,6 +119,7 @@ shadPS4 is an early PlayStation 4 emulator for Windows, Linux and macOS written 
 
 %prep
 %setup -n shadPS4-v.%version -b 1 -b 2 -b 3 -b 4 -b 5 -b 6 -b 7 -b 8 -b 9 -b 10 -b 11 -b 12 -b 13 -b 14 -b 15 -b 16 -b 17
+%patch1 -p1
 
 %__mv -Tf ../sirit-%sirit_commit externals/sirit
 %__mv -Tf ../tracy-%tracy_commit externals/tracy
@@ -168,6 +171,9 @@ export LDFLAGS="-fuse-ld=lld $LDFLAGS"
 %_bindir/%name
 
 %changelog
+* Sat Nov 28 2026 Nazarov Denis <nenderus@altlinux.org> 0.21.0-alt2
+- Fix build with magic_enum 0.10.0
+
 * Fri Oct 30 2026 Nazarov Denis <nenderus@altlinux.org> 0.21.0-alt1
 - Version 0.21.0
 
