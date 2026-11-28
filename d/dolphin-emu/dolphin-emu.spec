@@ -1,4 +1,4 @@
-%define git_commit 409881c34357d0f105fd473167d15ab0bd9c1628
+%define git_commit 3a5b3743b18da3e8f04cbc44f20dc50fbd3a9ef3
 
 %define glslang_version 16
 %define enet_version 1.3.18
@@ -12,7 +12,7 @@
 %define mgba_commit 0b40863f64d0940f333fa1c638e75f86f8a26a33
 
 Name: dolphin-emu
-Version: 2609a
+Version: 2609b
 Release: alt1
 
 Summary: The Gamecube / Wii Emulator
@@ -149,6 +149,9 @@ export LDFLAGS="-fuse-ld=lld $LDFLAGS"
 %config %_udevrulesdir/51-%name-usb-device.rules
 
 %changelog
+* Sat Nov 28 2026 Nazarov Denis <nenderus@altlinux.org> 2609b-alt1
+- Version 2609b
+
 * Mon Nov 02 2026 Nazarov Denis <nenderus@altlinux.org> 2609a-alt1
 - Version 2609a
 
