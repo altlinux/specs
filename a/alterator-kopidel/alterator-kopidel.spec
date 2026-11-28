@@ -10,7 +10,7 @@
 %define _common_libexecdir %prefix/libexec
 
 Name: alterator-kopidel
-Version: 1.1.8
+Version: 1.1.9
 Release: alt1
 
 Summary: Creating a bootable image that copies the file system
@@ -163,6 +163,10 @@ tests/vm/vmcheck.sh "%_specdir/%name.spec" "%_sourcedir/%name-%version.tar"
 %_localstatedir/alterator-kopidel/
 
 %changelog
+* Sat Nov 28 2026 Ajrat Makhmutov <rauty@altlinux.org> 1.1.9-alt1
+- Fix FTBFS on p11 with gettext-tools 0.21 by normalizing the POT header
+  and validating printf placeholders with c-format.
+
 * Sat Nov 28 2026 Ajrat Makhmutov <rauty@altlinux.org> 1.1.8-alt1
 - Keep the source computer name by default in the CLI and GUI.
 - Show the source computer name when preservation is enabled.
