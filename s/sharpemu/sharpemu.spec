@@ -3,14 +3,14 @@
 
 # ALT release suffix (e.g. .release.4, .hotfix.2, .rc1).
 # Set to %nil when the upstream version has no suffix.
-%define version_suffix .pulse
+%define version_suffix .ember
 # Upstream tag/source-tarball suffix, dash-separated (e.g. -release.4, -hotfix.2, -rc1).
 # Set to %nil when the upstream version has no suffix.
-%define upstream_suffix -pulse
+%define upstream_suffix -ember
 
 Name: sharpemu
-Version: 0.0.7
-Release: alt2%{version_suffix}
+Version: 0.0.8
+Release: alt1%{version_suffix}
 
 Summary: PlayStation 5 emulator
 License: GPL-2.0-or-later
@@ -181,6 +181,13 @@ chmod +x %buildroot%_bindir/%name
 %_libexecdir/%name/
 
 %changelog
+* Sat Nov 28 2026 Nazarov Denis <nenderus@altlinux.org> 0.0.8-alt1.ember
+- Update to v0.0.8-ember
+- Refresh the NuGet cache: add Concentus 2.2.2 (new dependency of SharpEmu.HLE)
+  and bump the linux-x64 runtime/crossgen2 packs and Microsoft.NET.ILLink.Tasks
+  to 10.0.14 for the sisyphus dotnet-sdk-10.0 (10.0.403); upstream now publishes
+  the CLI with ReadyToRun images
+
 * Sun Nov 01 2026 Nazarov Denis <nenderus@altlinux.org> 0.0.7-alt2.pulse
 - Build framework-dependent against the system dotnet-runtime-10.0 instead of
   embedding Microsoft's prebuilt runtime from the NuGet cache (closes: #61284)
