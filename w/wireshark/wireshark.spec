@@ -9,7 +9,7 @@
 %define _pluginsdir %_libdir/%name/plugins/4.6
 
 Name: wireshark
-Version: 4.6.9
+Version: 4.6.10
 Release: alt1
 
 Summary: The BugTraq Award Winning Network Traffic Analyzer
@@ -236,6 +236,43 @@ _EOF_
 %_libdir/cmake/%name
 
 %changelog
+* Sat Nov 28 2026 Anton Farygin <rider@altlinux.org> 4.6.10-alt1
+- 4.6.9 -> 4.6.10
+- Fixes:
+  * CVE-2026-130469: RTSE protocol dissector crash
+  * CVE-2026-130468: NBAP protocol dissector crash
+  * CVE-2026-130467: PEAK CAN TRC file parser crash when built with older versions of GLib
+  * CVE-2026-130466: ERF file parser crash
+  * CVE-2026-130464: MsgPack and NNTP protocol dissector crashes
+  * CVE-2026-130463: Android Logcat file parser crash
+  * CVE-2026-130462: Multiple protocol dissector and file parser hangs
+  * CVE-2026-130461: IEEE 1609.2 protocol dissector crash
+  * CVE-2026-130460: Multiple protocol dissector crashes
+  * CVE-2026-130458: IrDA protocol dissector crash
+  * CVE-2026-130457: Matter protocol dissector crash
+  * CVE-2026-130456: ERF file parser crash
+  * CVE-2026-130455: Kafka protocol dissector infinite loop
+  * CVE-2026-130454: IEEE 1905 protocol dissector crash
+  * CVE-2026-130453: OpenWire protocol dissector crash
+  * CVE-2026-130451: Multiple protocol dissector infinite loops
+  * CVE-2026-130450: Multiple protocol dissector crashes
+  * CVE-2026-130449: TLS protocol dissector memory leak
+  * CVE-2026-130448: Exported PDU protocol dissector crash
+  * CVE-2026-130447: Exported PDU protocol dissector crash
+  * CVE-2026-130446: ACN protocol dissector crash
+  * CVE-2026-130445: Multiple protocol dissector crashes and infinite loops, and memory leaks
+  * CVE-2026-130442: Multiple protocol dissector crashes
+  * CVE-2026-130443: Multiple protocol dissector crashes
+  * CVE-2026-130440: Multiple protocol dissector crashes
+  * CVE-2026-130439: Multiple protocol dissector crashes
+  * CVE-2026-130441: Dissection engine crash
+  * CVE-2026-130438: Multiple protocol dissector crashes
+  * CVE-2026-130444: PROFINET protocol dissector crash
+  * CVE-2026-130437: Multiple protocol dissector crashes
+  * CVE-2026-130436: Multiple protocol dissector memory leaks
+  * CVE-2026-130435: SDP protocol dissector crash
+  * CVE-2026-130434: Protocol dissector crashes
+
 * Sat Oct 10 2026 Anton Farygin <rider@altlinux.org> 4.6.9-alt1
 - 4.6.8 -> 4.6.9
 - Fixes:
