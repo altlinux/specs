@@ -10,7 +10,7 @@
 %define _common_libexecdir %prefix/libexec
 
 Name: alterator-kopidel
-Version: 1.1.7
+Version: 1.1.8
 Release: alt1
 
 Summary: Creating a bootable image that copies the file system
@@ -163,6 +163,11 @@ tests/vm/vmcheck.sh "%_specdir/%name.spec" "%_sourcedir/%name-%version.tar"
 %_localstatedir/alterator-kopidel/
 
 %changelog
+* Sat Nov 28 2026 Ajrat Makhmutov <rauty@altlinux.org> 1.1.8-alt1
+- Keep the source computer name by default in the CLI and GUI.
+- Show the source computer name when preservation is enabled.
+- Separate the file exclusions, copy options and hostname settings.
+
 * Fri Nov 27 2026 Ajrat Makhmutov <rauty@altlinux.org> 1.1.7-alt1
 - Use a dedicated installer without graphics, VNC or language
   selection for automatic image deployment (antohami@).
