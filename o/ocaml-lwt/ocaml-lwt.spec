@@ -1,6 +1,6 @@
 %define lwt_modules lwt,lwt_ppx,lwt_react
 Name: ocaml-lwt
-Version: 6.1.2
+Version: 6.1.3
 Release: alt1
 Summary: OCaml lightweight thread library
 
@@ -17,6 +17,7 @@ BuildRequires: ocaml-ppx_let-devel
 BuildRequires: ocaml-result-devel
 BuildRequires: ocaml-dune-configurator-devel ocaml-luv-devel
 BuildRequires(pre): rpm-build-ocaml >= 1.6
+BuildRequires: ocaml-ppx_devtools-optcomp-devel
 
 %description
 Lwt is a lightweight thread library for Objective Caml.  This library
@@ -52,6 +53,9 @@ developing applications that use %name.
 %_libdir/ocaml/lwt/unix/*.h
 
 %changelog
+* Fri Nov 27 2026 Anton Farygin <rider@altlinux.org> 6.1.3-alt1
+- 6.1.2 -> 6.1.3
+
 * Wed Jul 29 2026 Anton Farygin <rider@altlinux.org> 6.1.2-alt1
 - 6.1.1 -> 6.1.2
 - fixed build with fresh OCaml on 32-bit (intnat hash in libev stubs)
