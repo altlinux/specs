@@ -5,7 +5,7 @@
 
 Name: lua5.4-module-luacheck
 Version: 1.2.0
-Release: alt2_lr%luarocks_revision
+Release: alt3_lr%luarocks_revision
 
 Summary: A tool for linting and static analysis of Lua code
 License: MIT
@@ -46,6 +46,7 @@ a config or directly into checked files as Lua comments.
 %prep
 %setup
 %autopatch -p1
+sed -i '1c#!%_bindir/lua5.4' bin/luacheck.lua
 
 %build
 luarocks-5.4 make --verbose --local --deps-mode all --pack-binary-rock \
@@ -64,6 +65,10 @@ sed -i 's@%buildroot@@g' %buildroot%_bindir/luacheck
 %lua_modulesdir_noarch/luacheck/
 
 %changelog
+* Sat Nov 28 2026 Ajrat Makhmutov <rauty@altlinux.org> 1.2.0-alt3_lr1
+- Fix FTBFS after the addition of Lua 5.5 to Sisyphus
+  by using /usr/bin/lua5.4 in the luacheck shebang.
+
 * Wed Jul 24 2024 Ajrat Makhmutov <rauty@altlinux.org> 1.2.0-alt2_lr1
 - Fix the paths in the executable file.
 
