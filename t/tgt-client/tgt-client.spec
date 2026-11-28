@@ -4,7 +4,7 @@
 
 Name: tgt-client
 Version: 1.0.0
-Release: alt3.gd1a0595
+Release: alt3.gd1a0595.1
 
 Summary: A simple TUI for Telegram
 License: Apache-2.0 and MIT
@@ -22,7 +22,7 @@ BuildRequires: cargo-vendor-checksum
 BuildRequires: chafa-devel
 BuildRequires: libalsa-devel
 BuildRequires: libopus-devel
-BuildRequires: tdlib-devel
+BuildRequires: libtdlib-devel
 
 %description
 TUI for Telegram written in Rust.
@@ -47,6 +47,11 @@ sed -i 's;\(lto =\).*;\1 "thin";' Cargo.toml
 %_bindir/tgt
 
 %changelog
+* Thu Nov 26 2026 Vitaly Lipatov <lav@altlinux.ru> 1.0.0-alt3.gd1a0595.1
+- NMU: update BuildRequires for system TDLib.
+  + Use libtdlib-devel, chafa-devel, libalsa-devel and libopus-devel.
+  + Drop cmake, gcc-c++, gperf, libssl-devel and zlib-devel.
+
 * Mon Nov 23 2026 Dmitrii Fomchenkov <sirius@altlinux.org> 1.0.0-alt3.gd1a0595
 - update
 - build with system TDLib (closes: 58115)

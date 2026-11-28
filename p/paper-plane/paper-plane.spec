@@ -3,7 +3,7 @@
 
 Name: paper-plane
 Version: 0.1.0.beta.6
-Release: alt1
+Release: alt1.1
 
 Summary: Chat over Telegram on a modern and elegant client
 License: GPL-3.0
@@ -13,7 +13,7 @@ Vcs: https://github.com/vitlav/paper-plane
 
 ExcludeArch: %ix86
 
-Source0: %name-%version.tar
+Source0: %name.tar
 Source1: %name-%version-vendor.tar
 Source2: config.toml
 
@@ -28,7 +28,7 @@ BuildRequires: pkgconfig(gio-2.0)
 BuildRequires: pkgconfig(gtk4)
 BuildRequires: pkgconfig(libadwaita-1)
 BuildRequires: pkgconfig(shumate-1.0)
-BuildRequires: pkgconfig(tdjson) >= 1.8.65
+BuildRequires: pkgconfig(tdjson) >= 1.8.69
 BuildRequires: blueprint-compiler
 BuildRequires: librlottie-devel
 BuildRequires: clang-devel
@@ -46,7 +46,7 @@ the following things are already working:
 * Searching for groups and persons.
 
 %prep
-%setup -a1
+%setup -n paper-plane -a1
 %patch1 -p1
 %patch2 -p1
 install -vD %SOURCE2 .cargo/config.toml
@@ -72,6 +72,9 @@ rm %buildroot%_datadir/locale/zh_Hans/LC_MESSAGES/paper-plane.mo
 %_datadir/%name/
 
 %changelog
+* Thu Nov 26 2026 Vitaly Lipatov <lav@altlinux.ru> 0.1.0.beta.6-alt1.1
+- Added TDLib 1.8.69 API bindings and rebuilt for the new library version.
+
 * Mon Nov 02 2026 Vitaly Lipatov <lav@altlinux.ru> 0.1.0.beta.6-alt1
 - New version 0.1.0-beta.6 from the maintained fork
   https://github.com/vitlav/paper-plane.
