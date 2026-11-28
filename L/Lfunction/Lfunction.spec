@@ -2,7 +2,7 @@
 
 Name: Lfunction
 Version: 2.1.1
-Release: alt2
+Release: alt2.1
 
 Summary: C++ L-function command line interface
 
@@ -14,12 +14,14 @@ VCS: https://gitlab.com/sagemath/lcalc
 # Source-url: %url/-/archive/%version/lcalc-%version.tar.bz2
 Source: lcalc-%version.tar
 Patch: lcalc-%version-%release.patch
+Patch1: lcalc-pari-2.19.patch
+Patch2: lcalc-i586-test-accuracy.patch
 
 Provides: L-function = %version-%release
 
 BuildRequires: gcc-c++
 BuildRequires: libgmp-devel
-BuildRequires: pari-devel
+BuildRequires: libpari-devel
 BuildRequires: libmpfr-devel
 BuildRequires: gengetopt
 
@@ -55,6 +57,9 @@ sed -e 's|^hardcode_libdir_flag_spec=.*|hardcode_libdir_flag_spec=""|g' \
 
 %make_build
 
+%check
+LD_LIBRARY_PATH="$PWD/src/libLfunction/.libs" %make_build check
+
 %install
 %makeinstall_std
 
@@ -77,6 +82,11 @@ rm -fr %buildroot%_docdir/lcalc
 %_pkgconfigdir/lcalc.pc
 
 %changelog
+* Fri Nov 27 2026 Vitaly Lipatov <lav@altlinux.ru> 2.1.1-alt2.1
+- NMU: rebuild with libpari-devel for the new PARI ABI.
+- Backport upstream PARI 2.19 compatibility fixes.
+- Adjust the double-precision test tolerance on i586.
+
 * Fri Jun 19 2026 Leontiy Volodin <lvol@altlinux.org> 2.1.1-alt2
 - Fixed build on gengetopt 2.23.
 
