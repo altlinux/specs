@@ -10,7 +10,7 @@
 
 Name: gnome-panel
 Version: %ver_major.1
-Release: alt1
+Release: alt1.1
 
 Summary: The core programs for the GNOME GUI desktop environment
 License: GPL-2.0-or-later and LGPL-2.0-or-later and GFDL-1.1-or-later
@@ -24,6 +24,8 @@ Source: %gnome_ftp/%name/%ver_major/%name-%version.tar.xz
 %else
 Source: %name-%version.tar
 %endif
+Patch1: %name-3.58.1-fc-libical-4.x.patch
+
 
 # From configure.ac
 %define gtk_ver 3.22.0
@@ -134,6 +136,7 @@ GObject introspection devel data for the GNOME Panel shared library.
 
 %prep
 %setup
+%patch1 -p1 -b .libical4
 
 %build
 %add_optflags %(getconf LFS_CFLAGS)
@@ -197,6 +200,9 @@ GObject introspection devel data for the GNOME Panel shared library.
 %endif
 
 %changelog
+* Sat Nov 28 2026 Yuri N. Sedunov <aris@altlinux.org> 3.58.1-alt1.1
+- rebuilt against libical-4.0
+
 * Sun Sep 28 2025 Yuri N. Sedunov <aris@altlinux.org> 3.58.1-alt1
 - 3.58.1
 

@@ -5,7 +5,7 @@
 
 Name: osmo
 Version: 0.4.4
-Release: alt2
+Release: alt2.1
 
 Summary: Personal organizer
 License: GPL-2.0-or-later
@@ -18,6 +18,7 @@ Source: https://downloads.sourceforge.net/%name-pim/%name-%version%ver_micro.tar
 Source: %name-%version%ver_micro.tar
 %endif
 Patch1: %name-0.4.4-alt-incompatible-pointer-types.patch
+Patch2: %name-0.4.4-fc-libical4.patch
 
 Vcs: https://git.code.sf.net/p/osmo-pim/osmo.git
 
@@ -40,6 +41,7 @@ meet user preferences.
 %prep
 %setup -n %name-%version%ver_micro
 %patch1 -b .ipt
+%patch2 -p1 -b .libical4
 
 %build
 %autoreconf
@@ -65,6 +67,9 @@ meet user preferences.
 %doc AUTHORS ChangeLog README TRANSLATORS
 
 %changelog
+* Sat Nov 28 2026 Yuri N. Sedunov <aris@altlinux.org> 0.4.4-alt2.1
+- rebuilt against libical-4
+
 * Sat May 23 2026 Yuri N. Sedunov <aris@altlinux.org> 0.4.4-alt2
 - update to last commit (RELEASE_0_4_2-53-g125cfe6)
 - fixed build with gcc-15

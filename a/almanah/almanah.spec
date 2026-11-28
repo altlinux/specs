@@ -8,7 +8,7 @@
 
 Name: almanah
 Version: %ver_major.4
-Release: alt1
+Release: alt1.1
 
 Summary: Diary editor for GNOME
 License: GPL-3.0-or-later
@@ -22,6 +22,7 @@ Source: ftp://ftp.gnome.org/pub/gnome/sources/%name/%ver_major/%name-%version.ta
 %else
 Source: %name-%version.tar
 %endif
+Patch1: almanah-0.12-fc-libical-4.x.patch
 
 %define glib_ver 2.68
 
@@ -37,6 +38,7 @@ Almanah is a small GTK+3 application to allow you to keep a diary of your life.
 
 %prep
 %setup
+%patch1 -p1 -b .libical4
 
 %build
 %meson \
@@ -65,6 +67,9 @@ desktop-file-install --dir %buildroot%_desktopdir \
 %doc README* AUTHORS NEWS*
 
 %changelog
+* Sat Nov 28 2026 Yuri N. Sedunov <aris@altlinux.org> 0.12.4-alt1.1
+- rebuilt against libical-4.0
+
 * Sat Jan 11 2025 Yuri N. Sedunov <aris@altlinux.org> 0.12.4-alt1
 - updated to 0.12.4-16-gf7047ea
 

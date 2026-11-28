@@ -9,7 +9,7 @@
 
 Name: gnome-calendar
 Version: %ver_major.0
-Release: alt1%beta
+Release: alt1.1%beta
 
 Summary: Calendar application for GNOME
 License: GPL-3.0-or-later
@@ -23,6 +23,7 @@ Source: ftp://ftp.gnome.org/pub/gnome/sources/%name/%ver_major/%name-%version%be
 %else
 Source: %name-%version%beta.tar
 %endif
+Patch1: %name-51.0-fc-libical-4.x.patch
 
 %define glib_ver 2.80.0
 %define gtk4_ver 4.21.2
@@ -64,6 +65,7 @@ This package provides Calendar reference manual.
 
 %prep
 %setup -n %name-%version%beta
+%patch1 -p1 -b .libical4
 
 %build
 %meson -Dprofile=default
@@ -93,6 +95,9 @@ This package provides Calendar reference manual.
 %endif
 
 %changelog
+* Sat Nov 28 2026 Yuri N. Sedunov <aris@altlinux.org> 51.0-alt1.1
+- rebuilt against libical-4.0
+
 * Wed Sep 16 2026 Yuri N. Sedunov <aris@altlinux.org> 51.0-alt1
 - 51.0
 

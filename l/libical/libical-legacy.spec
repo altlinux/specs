@@ -10,21 +10,19 @@
 %define __isa_bits %(s="%_lib"; s=${s#lib}; echo "${s:-32}")
 %if "%__isa_bits" == "64"
 # should be fixed in 3.0.20 but this is not important
-%def_enable check
+%def_disable check
 %else
 %def_disable check
 %endif
 %def_enable docs
 %def_with cxx
 
-%def_with system_tzdata
-
 Name: libical
 Version: 3.0.20
-Release: alt2
+Release: alt3
 
 Summary: An implementation of basic iCAL protocols
-Group: System/Libraries
+Group: System/Legacy libraries
 License: LGPL-2.1-only or MPL-2.0
 Url: https://github.com/%name
 
@@ -70,7 +68,7 @@ libical.
 
 %package gir
 Summary: GObject introspection data for the Libical
-Group: System/Libraries
+Group: System/Legacy libraries
 Requires: %name = %EVR
 
 %description gir
@@ -88,7 +86,7 @@ GObject introspection devel data for the Libical library.
 
 %package -n %name-glib
 Summary: A GObject interface of the libical library
-Group: System/Libraries
+Group: System/Legacy libraries
 Requires: %name = %EVR
 
 %description -n %name-glib
@@ -107,7 +105,7 @@ Libical-Glib.
 
 %package -n %name-glib-gir
 Summary: GObject introspection data for the Libical-Glib
-Group: System/Libraries
+Group: System/Legacy libraries
 Requires: %name-glib = %EVR
 
 %description -n %name-glib-gir
@@ -169,50 +167,53 @@ library.
 %endif
 %doc TODO TEST THANKS ReleaseNotes.txt README*
 
-%files devel
-%_includedir/%name/
-%_libdir/libical.so
-%_libdir/libicalss.so
-%_libdir/libicalvcal.so
-%if_with cxx
-%_libdir/libical_cxx.so
-%_libdir/libicalss_cxx.so
-%endif
-%_pkgconfigdir/%name.pc
-%_libdir/cmake/LibIcal/
-%doc doc/UsingLibical*
+#%files devel
+#%_includedir/%name/
+#%_libdir/libical.so
+#%_libdir/libicalss.so
+#%_libdir/libicalvcal.so
+#%if_with cxx
+#%_libdir/libical_cxx.so
+#%_libdir/libicalss_cxx.so
+#%endif
+#%_pkgconfigdir/%name.pc
+#%_libdir/cmake/LibIcal/
+#%doc doc/UsingLibical*
 
 %files -n %name-glib
 %_libdir/%name-glib.so.*
 
-%files -n %name-glib-devel
-%_libexecdir/%name/ical-glib-src-generator
-%_includedir/%name-glib/
-%_libdir/%name-glib.so
-%_pkgconfigdir/%name-glib.pc
-%{?_enable_vala:%_vapidir/*}
+#%files -n %name-glib-devel
+#%_libexecdir/%name/ical-glib-src-generator
+#%_includedir/%name-glib/
+#%_libdir/%name-glib.so
+#%_pkgconfigdir/%name-glib.pc
+#%{?_enable_vala:%_vapidir/*}
 
 %if_enabled introspection
 %files gir
 %_typelibdir/ICal-%api_ver.typelib
 
-%files gir-devel
-%_girdir/ICal-%api_ver.gir
+#%files gir-devel
+#%_girdir/ICal-%api_ver.gir
 
 %files -n %name-glib-gir
 %_typelibdir/ICalGLib-%api_ver.typelib
 
-%files -n %name-glib-gir-devel
-%_girdir/ICalGLib-%api_ver.gir
+#%files -n %name-glib-gir-devel
+#%_girdir/ICalGLib-%api_ver.gir
 %endif
 
-%if_enabled docs
-%files -n %name-glib-devel-doc
-%_datadir/gtk-doc/html/%name-glib/
-%endif
+#%if_enabled docs
+#%files -n %name-glib-devel-doc
+#%_datadir/gtk-doc/html/%name-glib/
+#%endif
 
 
 %changelog
+* Sat Nov 28 2026 Yuri N. Sedunov <aris@altlinux.org> 3.0.20-alt3
+- legacy library
+
 * Mon Aug 10 2026 Gleb F-Malinovskiy <glebfm@altlinux.org> 3.0.20-alt2
 - Enabled system tzdata switch regardless of target repository (ALT#60123).
 
