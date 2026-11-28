@@ -1,7 +1,7 @@
 %define _unpackaged_files_terminate_build 1
 
 Name: installer-alterator-fs
-Version: 1.0.1
+Version: 1.0.2
 Release: alt1
 
 Summary: Installing a file system
@@ -18,6 +18,7 @@ Requires: alterator-sh-functions
 Requires: alterator-lookout
 Requires: installer-scripts-remount-stage2
 Requires: libshell
+Requires: pv
 
 BuildRequires(pre): rpm-macros-alterator
 BuildRequires: alterator
@@ -39,6 +40,9 @@ and divided into parts, and puts it on the target system.
 %_alterator_backend3dir/install-fs
 
 %changelog
+* Sat Nov 28 2026 Ajrat Makhmutov <rauty@altlinux.org> 1.0.2-alt1
+- Report deployment progress while extracting the filesystem archive.
+
 * Thu Mar 26 2026 Ajrat Makhmutov <rauty@altlinux.org> 1.0.1-alt1
 - Add a check for mounting destdir before installation.
 
