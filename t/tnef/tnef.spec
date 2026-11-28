@@ -1,8 +1,8 @@
-%def_enable snapshot
+%def_disable snapshot
 
 Name: tnef
-Version: 1.4.18
-Release: alt2
+Version: 1.5.0
+Release: alt1
 
 Summary: MS-TNEF attachments decoder
 License: GPL-2.0-or-later
@@ -10,6 +10,7 @@ Group: Text tools
 Url: https://github.com/verdammelt/tnef
 
 Vcs: https://github.com/verdammelt/tnef.git
+
 %if_disabled snapshot
 Source: %url/archive/%version/%name-%version.tar.gz
 %else
@@ -35,7 +36,7 @@ view the attachment.
 %makeinstall_std
 
 %check
-%make check
+%make -k check VERBOSE=1
 
 %files
 %_bindir/%name
@@ -43,6 +44,9 @@ view the attachment.
 %doc AUTHORS BUGS NEWS README* doc/FAQ
 
 %changelog
+* Sat Nov 28 2026 Yuri N. Sedunov <aris@altlinux.org> 1.5.0-alt1
+- 1.5.0 (fixed CVE-2026-137726, CVE-2026-137727, CVE-2026-137728)
+
 * Wed Apr 22 2026 Yuri N. Sedunov <aris@altlinux.org> 1.4.18-alt2
 - updated to 1.4.18-8-g86bfa75 (fixed build with gcc-15)
 
