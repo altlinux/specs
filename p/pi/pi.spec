@@ -2,7 +2,7 @@
 
 Name: pi
 Epoch:1 
-Version: 1.6.1
+Version: 1.7.0
 Release: alt1
 
 Summary: Terminal AI coding agent with read, bash, edit and write tools
@@ -105,6 +105,9 @@ node packages/coding-agent/dist/cli.js --help >/dev/null
 %nodejs_sitelib/%name/
 
 %changelog
+* Sat Nov 28 2026 Anton Farygin <rider@altlinux.org> 1:1.7.0-alt1
+- 1.6.1 -> 1.7.0
+
 * Wed Nov 25 2026 Anton Farygin <rider@altlinux.org> 1:1.6.1-alt1
 - 1.6.0 -> 1.6.1
 
