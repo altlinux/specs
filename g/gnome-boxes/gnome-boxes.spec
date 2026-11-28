@@ -10,8 +10,8 @@
 %def_disable installed_tests
 
 Name: gnome-boxes
-Version: %ver_major.0
-Release: alt1.1%beta
+Version: %ver_major.1
+Release: alt1%beta
 
 Summary: A GNOME 3 application to access virtual systems
 Group: Emulators
@@ -134,6 +134,9 @@ the functionality of the Boxes.
 %exclude %_includedir/%name/
 
 %changelog
+* Sat Nov 28 2026 Yuri N. Sedunov <aris@altlinux.org> 50.1-alt1
+- 50.1
+
 * Fri Jul 10 2026 Yuri N. Sedunov <aris@altlinux.org> 50.0-alt1.1
 - added libspice-gtk-tools to runtime dependencies (ALT #59788)
 
