@@ -28,7 +28,7 @@
 Name: %oname
 Epoch: 1
 Version: 36.2
-Release: alt2
+Release: alt3
 Summary: Protocol Buffers - Google's data interchange format
 License: BSD-3-Clause
 Group: System/Libraries
@@ -527,6 +527,9 @@ mv %_builddir/%name-bazel %buildroot%bazel_module_dir
 %endif
 
 %changelog
+* Fri Nov 27 2026 Ivan Khanas <xeno@altlinux.org> 1:36.2-alt3
+- Fix recursive initialization of the Java coded input stream.
+
 * Thu Nov 26 2026 Ivan Khanas <xeno@altlinux.org> 1:36.2-alt2
 - Fix protobuf-java conflicts with protoc.
 - Package the Bazel source module.

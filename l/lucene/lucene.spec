@@ -1,6 +1,6 @@
 Name:    lucene
 Version: 10.4.0
-Release: alt3
+Release: alt4
 Summary: High-performance, full-featured text search engine
 License: Apache-2.0 AND MIT AND BSD-3-Clause AND BSD-2-Clause
 Group: Development/Java
@@ -53,6 +53,9 @@ BuildRequires: mvn(org.antlr:antlr4-runtime)
 BuildRequires: mvn(org.ow2.asm:asm)
 BuildRequires: mvn(org.ow2.asm:asm-commons)
 BuildRequires: mvn(junit:junit)
+BuildRequires: mvn(com.carrotsearch.randomizedtesting:randomizedtesting-runner)
+BuildRequires: mvn(org.hamcrest:hamcrest)
+BuildRequires: mvn(org.apache.maven.plugins:maven-antrun-plugin)
 BuildRequires: mvn(org.apache.maven.plugins:maven-surefire-plugin)
 
 AutoReq: yes,noosgi
@@ -292,6 +295,39 @@ popd
 %install
 %mvn_install
 
+%check
+# The upstream test framework depends on core and codecs, so compile it and
+# the Indexer modules' tests after the Maven reactor has produced their JARs.
+test_jars=$(build-classpath junit hamcrest randomizedtesting-runner)
+for module in core codecs analysis/common backward-codecs queries sandbox queryparser memory highlighter; do
+  artifact=lucene-${module//\//-}
+  test_jars=$test_jars:$PWD/$module/target/$artifact-%version.jar
+done
+
+mkdir -p test-classes/framework test-classes/modules
+find test-framework/src/java -name '*.java' ! -name module-info.java | sort > framework-sources
+%javac --release 21 -encoding UTF-8 -cp "$test_jars" \
+  -d test-classes/framework @framework-sources
+test_jars=$test_jars:$PWD/test-classes/framework:$PWD/test-framework/src/resources
+
+for module in core analysis/common backward-codecs queryparser highlighter; do
+  find "$module/src/test" -name '*.java'
+done | sort > test-sources
+for module in core analysis/common backward-codecs queryparser highlighter; do
+  test_jars=$test_jars:$PWD/$module/src/test
+done
+%javac --release 21 -encoding UTF-8 -cp "$test_jars" \
+  -d test-classes/modules @test-sources
+
+%java -ea -esa --enable-native-access=ALL-UNNAMED \
+  -cp "$test_jars:$PWD/test-classes/modules" org.junit.runner.JUnitCore \
+  org.apache.lucene.store.TestMMapDirectory \
+  org.apache.lucene.analysis.standard.TestStandardAnalyzer \
+  org.apache.lucene.analysis.core.TestAnalyzers \
+  org.apache.lucene.backward_index.TestBasicBackwardsCompatibility \
+  org.apache.lucene.queryparser.classic.TestQueryParser \
+  org.apache.lucene.search.highlight.TestHighlighter
+
 %files analysis-common -f .mfiles-lucene-analysis-common
 %files analysis-icu -f .mfiles-lucene-analysis-icu
 %files analysis-kuromoji -f .mfiles-lucene-analysis-kuromoji
@@ -322,6 +358,11 @@ popd
 %files suggest -f .mfiles-lucene-suggest
 
 %changelog
+* Sat Nov 28 2026 Ivan Khanas <xeno@altlinux.org> 10.4.0-alt4
+- Include the upstream Java 21 classes in lucene-core.
+- Compile Maven Indexer modules' upstream tests and run focused regression tests.
+- Keep memory-mapped indexes usable on JVMs without a native linker.
+
 * Wed Nov 11 2026 Ivan Khanas <xeno@altlinux.org> 10.4.0-alt3
 - Build architecture-independent Java modules as noarch.
 

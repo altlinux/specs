@@ -2,7 +2,7 @@
 
 Name: kotlinx-coroutines
 Version: 1.11.0
-Release: alt3
+Release: alt4
 
 Summary: Kotlin coroutines JVM runtime and integrations
 License: Apache-2.0
@@ -15,6 +15,7 @@ Source: %name-%version.tar
 Source1: kotlinx-coroutines-intellij-%version.tar
 Patch: offline-jvm.patch
 Patch1: intellij-jvm-tests.patch
+Patch2: 0001-Use-Mono.flux-in-the-Reactor-adapter-regression-test.patch
 
 BuildRequires(pre): rpm-macros-gradle
 BuildRequires: animal-sniffer
@@ -24,8 +25,7 @@ BuildRequires: kotlin-gradle-plugin
 BuildRequires: kotlin-maven
 BuildRequires: rpm-build-java
 BuildRequires: xgradle
-BuildRequires: mvn(org.ow2.asm:asm)
-BuildRequires: mvn(org.ow2.asm:asm-commons)
+BuildRequires: objectweb-asm
 BuildRequires: mvn(org.jetbrains.kotlin:kotlin-reflect)
 BuildRequires: mvn(org.jetbrains.kotlin:kotlin-stdlib)
 BuildRequires: mvn(org.jetbrains.kotlinx:atomicfu-jvm)
@@ -37,6 +37,8 @@ BuildRequires: mvn(net.bytebuddy:byte-buddy-agent)
 BuildRequires: mvn(net.java.dev.jna:jna)
 BuildRequires: mvn(net.java.dev.jna:jna-platform)
 BuildRequires: mvn(io.projectreactor.tools:blockhound)
+BuildRequires: mvn(io.projectreactor:reactor-core)
+BuildRequires: mvn(org.reactivestreams:reactive-streams)
 BuildRequires: mvn(org.hamcrest:hamcrest)
 BuildRequires: mvn(junit:junit)
 BuildRequires: mvn(org.junit.jupiter:junit-jupiter-api)
@@ -68,9 +70,31 @@ IntelliJ context introspection and parallelism compensation API. Its distinct Ma
 org.jetbrains.intellij.deps.kotlinx; use one coroutines implementation
 per application class loader.
 
+%package reactive
+Summary: Reactive Streams integration for Kotlin coroutines
+Group: Development/Java
+
+%description reactive
+Adapters between Reactive Streams publishers and Kotlin coroutines.
+
+%package reactor
+Summary: Project Reactor integration for Kotlin coroutines
+Group: Development/Java
+
+%description reactor
+Adapters between Reactor Mono and Flux and Kotlin coroutines.
+
+%package bom
+Summary: Dependency management for Kotlin coroutines
+Group: Development/Java
+
+%description bom
+The Maven bill of materials for the packaged Kotlin coroutines modules.
+
 %prep
 %setup -a1
 %patch -p1
+%patch2 -p1
 pushd kotlinx-coroutines-intellij-%version
 %patch1 -p1
 popd
@@ -86,6 +110,7 @@ sed -i '/import android.annotation[.]/d; /@SuppressLint/d' \
     "$agent_dir/kotlinx-coroutines-core/jvm/src/debug/internal/AgentPremain.kt"
 
 %build
+export ASM_JARDIR=%_javadir/objectweb-asm
 %gradle_publish -Dorg.gradle.java.home=%_jvmdir/java-21-openjdk -p alt-jvm --no-daemon \
     -PreleaseVersion=%version \
     -Pkotlin.compiler.execution.strategy=in-process
@@ -137,10 +162,16 @@ artifacts=kotlinx-coroutines-core-jvm-
 artifacts="$artifacts,kotlinx-coroutines-test-jvm-"
 artifacts="$artifacts,kotlinx-coroutines-swing-"
 artifacts="$artifacts,kotlinx-coroutines-slf4j-,kotlinx-coroutines-debug-,kotlinx-coroutines-guava-"
+%mvn_package :kotlinx-coroutines-reactive reactive
+%mvn_package :kotlinx-coroutines-reactor reactor
+%mvn_package :kotlinx-coroutines-bom bom
+artifacts="$artifacts,kotlinx-coroutines-reactive-,kotlinx-coroutines-reactor-"
 %gradle_register --artifacts="$artifacts"
+%gradle_register_bom --artifacts=kotlinx-coroutines-bom
 %gradle_install
 
 %check
+export ASM_JARDIR=%_javadir/objectweb-asm
 %gradle_check -Dorg.gradle.java.home=%_jvmdir/java-21-openjdk \
     -p alt-jvm --no-daemon -PreleaseVersion=%version \
     -Pkotlin.compiler.execution.strategy=in-process
@@ -154,7 +185,16 @@ artifacts="$artifacts,kotlinx-coroutines-slf4j-,kotlinx-coroutines-debug-,kotlin
 %files intellij -f .mfiles-intellij
 %doc kotlinx-coroutines-intellij-%version/IntelliJ-patches.md
 
+%files reactive -f .mfiles-reactive
+
+%files reactor -f .mfiles-reactor
+
+%files bom -f .mfiles-bom
+
 %changelog
+* Tue Nov 24 2026 Ivan Khanas <xeno@altlinux.org> 1.11.0-alt4
+- Package the Reactive Streams and Reactor integration modules and the BOM.
+
 * Thu Nov 19 2026 Ivan Khanas <xeno@altlinux.org> 1.11.0-alt3
 - Fix FTBFS: Use a compatible SLF4J binding for the MDC tests.
 
