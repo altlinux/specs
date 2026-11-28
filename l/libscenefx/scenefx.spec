@@ -1,7 +1,7 @@
-%define soversion 4
+%define soversion 5
 
 Name:     libscenefx
-Version:  0.4.1
+Version:  0.5
 Release:  alt1
 
 Summary:  A drop-in wlroots replacement that allows eye-candy effects
@@ -17,7 +17,7 @@ BuildRequires(pre): rpm-macros-meson
 BuildRequires: meson
 BuildRequires: pkgconfig(wayland-protocols) >= 1.27
 BuildRequires: pkgconfig(wayland-server) >= 1.22.0
-BuildRequires: pkgconfig(wlroots-0.19)
+BuildRequires: pkgconfig(wlroots-0.20)
 
 BuildRequires: pkgconfig(libdrm)
 BuildRequires: pkgconfig(glesv2)
@@ -64,6 +64,9 @@ This package provides development files for %name library.
 %_pkgconfigdir/scenefx-0.%soversion.pc
 
 %changelog
+* Sun Aug 23 2026 Kirill Unitsaev <fiersik@altlinux.org> 0.5-alt1
+- new version 0.5
+
 * Wed Jun 25 2025 Kirill Unitsaev <fiersik@altlinux.org> 0.4.1-alt1
 - new version 0.4.1 (with rpmrb script)
 

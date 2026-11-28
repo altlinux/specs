@@ -2,7 +2,7 @@
 %define _stripped_files_terminate_build 1
 
 Name: mangowc
-Version: 0.14.4
+Version: 0.19.3
 Release: alt1
 
 Summary: wayland compositor base wlroots and scenefx (dwm but wayland)
@@ -28,9 +28,11 @@ BuildRequires: pkgconfig(xkbcommon)
 BuildRequires: pkgconfig(libinput)
 BuildRequires: pkgconfig(wayland-client)
 BuildRequires: pkgconfig(libpcre2-8)
-BuildRequires: pkgconfig(scenefx-0.4)
+BuildRequires: pkgconfig(scenefx-0.5)
 BuildRequires: pkgconfig(glesv2)
 BuildRequires: pkgconfig(libcjson)
+BuildRequires: pkgconfig(libdrm)
+BuildRequires: pkgconfig(pangocairo)
 
 # Defined in config.conf
 Requires: /usr/bin/rofi
@@ -56,20 +58,22 @@ https://github.com/DreamMaoMao/mangowc/wiki .
 %files
 %doc README.md
 %doc LICENSE
-%doc LICENSE.wlroots
-%doc LICENSE.tinywl
-%doc LICENSE.sway
-%doc LICENSE.dwm
-%doc LICENSE.dwl
 %dir %_sysconfdir/mango
 %config(noreplace) %_sysconfdir/mango/config.conf
+%config(noreplace) %_sysconfdir/mango/config.toml
 %_bindir/mango
 %_bindir/mmsg
+%_bindir/mangonag
 %_man1dir/mmsg.1.*
+%_man1dir/mangonag.1.*
+%_userunitdir/mango-session.target
 %_datadir/wayland-sessions/mango.desktop
 %_datadir/xdg-desktop-portal/mango-portals.conf
 
 %changelog
+* Fri Nov 27 2026 Kirill Unitsaev <fiersik@altlinux.org> 0.19.3-alt1
+- New version 0.19.3.
+
 * Tue Jun 16 2026 Nikolay Strelkov <snk@altlinux.org> 0.14.4-alt1
 - New version 0.14.4.
 

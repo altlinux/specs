@@ -1,5 +1,5 @@
 Name: swayfx
-Version: 0.5.3
+Version: 0.6.1
 Release: alt1
 
 Summary: A Beautiful Sway Fork
@@ -32,10 +32,10 @@ BuildRequires: pkgconfig(wayland-cursor)
 BuildRequires: pkgconfig(wayland-egl)
 BuildRequires: pkgconfig(wayland-protocols)
 BuildRequires: pkgconfig(wayland-server)
-BuildRequires: pkgconfig(wlroots-0.19)
+BuildRequires: pkgconfig(wlroots-0.20)
 BuildRequires: pkgconfig(xcb-icccm)
 BuildRequires: pkgconfig(xkbcommon)
-BuildRequires: pkgconfig(scenefx-0.4)
+BuildRequires: pkgconfig(scenefx-0.5)
 BuildRequires: scdoc
 
 Requires: %name-data
@@ -87,6 +87,9 @@ mkdir -p %buildroot/%_sysconfdir/%name/config.d
 %_datadir/backgrounds/sway/*
 
 %changelog
+* Fri Nov 27 2026 Kirill Unitsaev <fiersik@altlinux.org> 0.6.1-alt1
+- new version 0.6.1
+
 * Sat Jun 28 2025 Kirill Unitsaev <fiersik@altlinux.org> 0.5.3-alt1
 - new version 0.5.3 (with rpmrb script)
 
