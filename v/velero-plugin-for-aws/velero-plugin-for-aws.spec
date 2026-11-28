@@ -1,7 +1,7 @@
-%global import_path github.com/vmware-tanzu/velero-plugin-for-aws
+%global import_path github.com/velero-io/velero-plugin-for-aws
 
 Name:     velero-plugin-for-aws
-Version:  1.14.4
+Version:  1.15.0
 Release:  alt1
 
 Summary:  Velero plugins for AWS (S3 object storage and EBS volume snapshots)
@@ -14,7 +14,7 @@ Source:   %name-%version.tar
 
 BuildRequires(pre): rpm-build-golang
 BuildRequires: golang
-Requires: velero >= 1.18
+Requires: velero >= 1.19
 
 %description
 Velero plugins to support running Velero on AWS: an object store plugin
@@ -47,6 +47,9 @@ export IGNORE_SOURCES=1
 %doc LICENSE
 
 %changelog
+* Sat Nov 28 2026 Nikolay Burykin <bne@altlinux.org> 1.15.0-alt1
+- 1.15.0
+
 * Sat Oct 31 2026 Nikolay Burykin <bne@altlinux.org> 1.14.4-alt1
 - 1.14.4
 

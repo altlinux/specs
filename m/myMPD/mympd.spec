@@ -1,5 +1,5 @@
 Name: myMPD
-Version: 26.1.1
+Version: 26.1.3
 Release: alt1
 
 Summary: myMPD is a standalone and mobile friendly web mpd client with a tiny footprint and advanced features
@@ -67,6 +67,9 @@ fi
 %_man1dir/mympd-script.1.xz
 
 %changelog
+* Sat Nov 28 2026 Nikolay Burykin <bne@altlinux.org> 26.1.3-alt1
+- 26.1.3
+
 * Fri Oct 30 2026 Nikolay Burykin <bne@altlinux.org> 26.1.1-alt1
 - 26.1.1
 

@@ -4,8 +4,8 @@
 %def_with prebuild
 
 Name:    naps2
-Version: 8.6.0
-Release: alt2
+Version: 8.6.1
+Release: alt1
 
 Summary: Scan documents to PDF and more, as simply as possible
 License: GPL-2.0+
@@ -86,6 +86,9 @@ ln -sf %_appdir/%name %buildroot%_bindir/%name
 %_appdir
 
 %changelog
+* Sat Nov 28 2026 Nikolay Burykin <bne@altlinux.org> 8.6.1-alt1
+- 8.6.1
+
 * Sun Nov 01 2026 Nikolay Burykin <bne@altlinux.org> 8.6.0-alt2
 - use the system .NET runtime instead of bundled self-contained
   (thanks to @lav; closes: #61282)

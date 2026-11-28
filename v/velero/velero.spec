@@ -1,7 +1,7 @@
-%global import_path github.com/vmware-tanzu/velero
+%global import_path github.com/velero-io/velero
 
 Name:     velero
-Version:  1.18.4
+Version:  1.19.0
 Release:  alt1
 
 Summary:  Backup and migrate Kubernetes applications and their persistent volumes
@@ -49,6 +49,9 @@ export IGNORE_SOURCES=1
 %doc *.md
 
 %changelog
+* Sat Nov 28 2026 Nikolay Burykin <bne@altlinux.org> 1.19.0-alt1
+- 1.19.0
+
 * Sat Oct 31 2026 Nikolay Burykin <bne@altlinux.org> 1.18.4-alt1
 - 1.18.4
 
