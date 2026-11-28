@@ -1,6 +1,6 @@
 Name: nginx
 Summary: Fast HTTP server
-Version: 1.30.7
+Version: 1.30.8
 Release: alt1
 License: BSD
 Group: System/Servers
@@ -476,6 +476,9 @@ sed -i 's/\(types_hash_bucket_size[[:space:]]*\)[[:space:]]32[[:space:]]*;[[:spa
 %modpath/ngx_http_xslt_filter_module.so
 
 %changelog
+* Sat Nov 28 2026 Anton Farygin <rider@altlinux.org> 1.30.8-alt1
+- 1.30.7 -> 1.30.8 (Fixes: CVE-2026-132779)
+
 * Thu Nov 19 2026 Anton Farygin <rider@altlinux.org> 1.30.7-alt1
 - 1.30.6 -> 1.30.7 (Fixes: CVE-2026-125283, CVE-2026-123007,
   CVE-2026-123633, CVE-2026-121810, CVE-2026-123634, CVE-2026-113425,
