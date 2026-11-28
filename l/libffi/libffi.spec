@@ -2,7 +2,7 @@
 %define soname 8
 
 Name: libffi
-Version: 3.8.0
+Version: 3.8.2
 Release: alt1
 Epoch: 1
 
@@ -99,6 +99,9 @@ make -k check
 %_libdir/*.a
 
 %changelog
+* Sat Nov 28 2026 Anton Farygin <rider@altlinux.org> 1:3.8.2-alt1
+- 3.8.0 -> 3.8.2
+
 * Thu Sep 17 2026 Anton Farygin <rider@altlinux.org> 1:3.8.0-alt1
 - 3.7.1 -> 3.8.0
 
