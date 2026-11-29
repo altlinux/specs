@@ -1,14 +1,15 @@
 Name: dvgrab
-Version: 3.5
-Release: alt3
+Version: 3.5.2
+Release: alt1
 
 Summary: A program to copy Digital Video data from a DV camcorder
 Group: Video
 License: GPL
 
-Url: http://www.kinodv.org
+Url: https://github.com/ddennedy/dvgrab
 # VCS: https://github.com/ddennedy/dvgrab.git
 # commit e46042e0c7b3523b6854ee547b0534e8310b7460
+# Source-url: https://github.com/ddennedy/dvgrab/archive/refs/tags/v%version.tar.gz
 Source: %name-%version.tar
 Packager: Michael Shigorin <mike@altlinux.org>
 
@@ -40,6 +41,9 @@ dvgrab копирует цифровое видео с DV-видеокамеры
 %doc AUTHORS ChangeLog NEWS README TODO
 
 %changelog
+* Sat Nov 28 2026 Vitaly Lipatov <lav@altlinux.ru> 3.5.2-alt1
+- new version 3.5.2
+
 * Wed Jun 20 2018 Anton Farygin <rider@altlinux.ru> 3.5-alt3
 - disabled quicktime support
 
