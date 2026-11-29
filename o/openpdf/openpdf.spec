@@ -1,13 +1,13 @@
 Name: openpdf
 Version: 3.0.5
-Release: alt1
+Release: alt2
 
 Summary: Java library for working with PDF files
-License: LGPL-2.1-or-later, MPL-2.0
+License: MPL-2.0 OR LGPL-2.1-or-later
 Group: Development/Java
 Url: https://github.com/LibrePDF/OpenPDF
 Vcs: https://github.com/LibrePDF/OpenPDF
-ExclusiveArch: x86_64 aarch64
+BuildArch: noarch
 
 Source0: https://github.com/LibrePDF/OpenPDF/archive/%version.tar.gz
 
@@ -50,5 +50,8 @@ as well as generating PDFs from HTML.
 %doc --no-dereference LICENSE.md
 
 %changelog
+* Wed Nov 25 2026 Ivan Khanas <xeno@altlinux.org> 3.0.5-alt2
+- Build as noarch.
+
 * Mon Nov 09 2026 Anton Meleshnikov <alton@altlinux.org> 3.0.5-alt1
 - Initial build for Sisyphus.

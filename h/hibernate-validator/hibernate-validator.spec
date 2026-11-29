@@ -2,7 +2,7 @@
 
 Name: hibernate-validator
 Version: 9.1.0
-Release: alt2
+Release: alt3
 
 Summary: Jakarta Validation reference implementation
 License: Apache-2.0
@@ -12,7 +12,9 @@ Vcs: https://github.com/hibernate/hibernate-validator.git
 BuildArch: noarch
 
 Source0: %name-%version.tar
-Patch0: %name-%version-alt-patch.patch
+Patch0: use-system-maven-config.patch
+Patch1: omit-javafx-extractors.patch
+Patch2: 0001-Read-the-Validator-version-from-the-JAR-manifest.patch
 
 BuildRequires(pre): rpm-macros-java
 BuildRequires: /proc
@@ -144,6 +146,9 @@ rm -f .mvn/extensions.xml .mvn/develocity.xml
 %files public-parent -f .mfiles-hibernate-validator-public-parent
 
 %changelog
+* Tue Nov 24 2026 Ivan Khanas <xeno@altlinux.org> 9.1.0-alt3
+- Report the packaged version at startup.
+
 * Fri Jul 17 2026 Ivan A. Melnikov <iv@altlinux.org> 9.1.0-alt2
 - NMU: replace BR: sisu-mojos with sisu-maven-plugin (fixes FTBFS).
 

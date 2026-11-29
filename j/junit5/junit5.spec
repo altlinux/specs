@@ -9,7 +9,7 @@
 
 Name: junit5
 Version: 5.14.4
-Release: alt2
+Release: alt3
 
 Summary: The programmer-friendly testing framework for Java and the JVM
 License: EPL-2.0
@@ -31,6 +31,8 @@ Source206: junit-platform-runner-%platform_version.pom
 Source207: junit-platform-suite-api-%platform_version.pom
 Source209: junit-platform-testkit-%platform_version.pom
 Source210: junit-platform-suite-commons-%platform_version.pom
+Source211: junit-platform-suite-engine-%platform_version.pom
+Source212: junit-platform-suite-%platform_version.pom
 # Jupiter POMs
 Source300: junit-jupiter-%jupiter_version.pom
 Source301: junit-jupiter-api-%jupiter_version.pom
@@ -47,6 +49,7 @@ Patch1: 0002-Drop-transitive-requirement-on-apiguardian.patch
 Patch2: 0003-Add-missing-module-static-requires.patch
 Patch3: 0004-Remove-legacy-XML-console-support.patch
 Patch4: 0005-Use-system-AssertJ-module-name.patch
+Patch5: 0006-Read-Kotlin-statically-in-Jupiter-modules.patch
 
 BuildRequires(pre): rpm-macros-java
 BuildRequires: java-21-openjdk-devel
@@ -55,6 +58,9 @@ BuildRequires: mvn(org.assertj:assertj-core)
 BuildRequires: mvn(org.apache.maven.plugins:maven-antrun-plugin)
 BuildRequires: mvn(com.univocity:univocity-parsers)
 BuildRequires: mvn(info.picocli:picocli)
+BuildRequires: mvn(org.apache.maven.plugin-tools:maven-plugin-annotations)
+BuildRequires: mvn(org.jetbrains.kotlin:kotlin-maven-plugin)
+BuildRequires: mvn(org.jetbrains.kotlin:kotlin-stdlib)
 
 BuildArch: noarch
 
@@ -77,6 +83,8 @@ cp -p %SOURCE206 junit-platform-runner/pom.xml
 cp -p %SOURCE207 junit-platform-suite-api/pom.xml
 cp -p %SOURCE209 junit-platform-testkit/pom.xml
 cp -p %SOURCE210 junit-platform-suite-commons/pom.xml
+cp -p %SOURCE211 junit-platform-suite-engine/pom.xml
+cp -p %SOURCE212 junit-platform-suite/pom.xml
 cp -p %SOURCE300 junit-jupiter/pom.xml
 cp -p %SOURCE301 junit-jupiter-api/pom.xml
 cp -p %SOURCE302 junit-jupiter-engine/pom.xml
@@ -98,6 +106,14 @@ for pom in $(find -mindepth 2 -name pom.xml); do
 done
 
 %pom_remove_parent junit-bom
+
+for module in junit-jupiter-api junit-jupiter-params; do
+    %pom_add_plugin org.jetbrains.kotlin:kotlin-maven-plugin "$module"
+    %pom_add_dep org.jetbrains.kotlin:kotlin-stdlib:2.4.21 "$module"
+    %pom_xpath_inject \
+        "pom:dependencies/pom:dependency[pom:artifactId='kotlin-stdlib']" \
+        '<optional>true</optional>' "$module"
+done
 
 %pom_add_dep org.junit.platform:junit-platform-commons:%platform_version \
 	junit-platform-console
@@ -126,6 +142,10 @@ cp -pr \
 %doc *.md
 
 %changelog
+* Tue Nov 24 2026 Ivan Khanas <xeno@altlinux.org> 5.14.4-alt3
+- Package the JUnit Platform Suite engine and aggregator.
+- Package the Kotlin assertion and argument extensions.
+
 * Thu Oct 29 2026 Ivan Khanas <xeno@altlinux.org> 5.14.4-alt2
 - Restore the JUnit Platform Test Kit module descriptor.
 

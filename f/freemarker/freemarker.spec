@@ -1,8 +1,8 @@
 %define _unpackaged_files_terminate_build 1
 
 Name: freemarker
-Version: 2.3.32
-Release: alt2
+Version: 2.3.35
+Release: alt1
 
 Summary: The Apache FreeMarker Template Engine
 Group: Development/Java
@@ -13,38 +13,52 @@ BuildArch: noarch
 
 Source0: %name-%version.tar.gz
 
-# enable jdom extension
-Patch0: enable-jdom.patch
-Patch1: javacc-7.patch
-# disable JSP extension
-# Support for the modern JSP 3.0+ will be made in the next version 2.3.33,
-# which we cannot build yet due to the inability to build .kt plugins by gradle
-Patch2: disable-jsp.patch
-Patch3: ivy-no-doctype.patch
-Patch4: java11-rmic.patch
+Patch0: 0001-Use-system-Gradle-tools-for-offline-FreeMarker-build.patch
+Patch1: 0002-Keep-both-servlet-variants-in-the-RPM-build.patch
+Patch2: 0003-Build-FreeMarker-for-its-upstream-Java-targets.patch
+Patch3: 0004-Adapt-FreeMarker-build-logic-to-Gradle-9.patch
+Patch4: 0005-Compile-against-the-matching-Servlet-API-namespaces.patch
+Patch5: 0006-Resolve-JavaCC-through-the-normal-Gradle-dependency-.patch
+Patch6: 0007-Carry-forward-ALT-JDOM-1.1-support.patch
+Patch7: 0008-Keep-obsolete-JSP-expression-APIs-in-the-javax-varia.patch
+Patch8: 0009-Use-the-system-Hamcrest-case-insensitive-matcher.patch
+Patch9: 0010-Declare-Checker-annotations-used-by-FreeMarker-tests.patch
+Patch10: 0011-Run-the-legacy-JavaBeans-assertion-only-on-JDK-8.patch
 
-BuildRequires(pre): rpm-build-java
-BuildRequires: /proc
-BuildRequires: jpackage-default
-BuildRequires: ant
-BuildRequires: gnupg2
-BuildRequires: ivy-local
-BuildRequires: java-1.8.0-openjdk
-BuildRequires: java-11-openjdk-devel
-BuildRequires: mvn(biz.aQute:bnd)
+BuildRequires(pre): rpm-macros-gradle
+BuildRequires: java-1.8.0-openjdk-devel
+BuildRequires: java-21-openjdk-devel
+BuildRequires: xgradle
+BuildRequires: mvn(ant:ant)
+BuildRequires: mvn(avalon-logkit:avalon-logkit)
+BuildRequires: mvn(biz.aQute.bnd:biz.aQute.bndlib)
+BuildRequires: mvn(ch.qos.logback:logback-classic)
+BuildRequires: mvn(com.github.spotbugs:spotbugs-annotations)
+BuildRequires: mvn(com.google.guava:guava)
+BuildRequires: mvn(commons-collections:commons-collections)
+BuildRequires: mvn(commons-io:commons-io)
+BuildRequires: mvn(commons-lang:commons-lang)
 BuildRequires: mvn(commons-logging:commons-logging)
-BuildRequires: mvn(dom4j:dom4j)
+BuildRequires: mvn(jakarta.el:jakarta.el-api)
+BuildRequires: mvn(jakarta.servlet:jakarta.servlet-api)
+BuildRequires: mvn(jakarta.servlet.jsp:jakarta.servlet.jsp-api)
+BuildRequires: mvn(javax.servlet:javax.servlet-api)
+BuildRequires: mvn(javax.servlet.jsp:jsp-api)
 BuildRequires: mvn(jaxen:jaxen)
 BuildRequires: mvn(jdom:jdom)
 BuildRequires: mvn(junit:junit)
 BuildRequires: mvn(net.java.dev.javacc:javacc)
-BuildRequires: mvn(org.apache:apache:pom:)
+BuildRequires: mvn(org.checkerframework:checker-qual)
+BuildRequires: mvn(org.dom4j:dom4j)
+BuildRequires: mvn(org.gradle.kotlin.kotlin-dsl:org.gradle.kotlin.kotlin-dsl.gradle.plugin:pom:)
+BuildRequires: mvn(org.hamcrest:hamcrest-library)
+BuildRequires: mvn(org.jboss.spec.javax.el:jboss-el-api_2.2_spec)
 BuildRequires: mvn(org.slf4j:jcl-over-slf4j)
 BuildRequires: mvn(org.slf4j:log4j-over-slf4j)
+BuildRequires: mvn(org.slf4j:slf4j-api)
 BuildRequires: mvn(rhino:js)
-BuildRequires: mvn(xalan:xalan)
 BuildRequires: mvn(saxpath:saxpath)
-BuildRequires: mvn(avalon-logkit:avalon-logkit)
+BuildRequires: mvn(xalan:xalan)
 
 %description
 Apache FreeMarker is a template engine: a Java library to generate text output
@@ -57,52 +71,41 @@ programming language like PHP).
 %setup
 %autopatch -p1
 
-find -type f '(' -name '*.jar' -o -iname '*.class' ')' -print -delete
-
-# Use system ivy settings
-rm ivysettings.xml
-
-# Remove javarebel-sdk
-%pom_remove_dep org.zeroturnaround:javarebel-sdk
-rm src/main/java/freemarker/ext/beans/JRebelClassChangeNotifier.java
- 
-# Disable JSP deps
-%pom_remove_dep javax.servlet.jsp:jsp-api
-%pom_remove_dep javax.servlet:servlet-api
-
-# Remove jython:jython
-%pom_remove_dep jython:jython
-rm src/main/java/freemarker/ext/ant/UnlinkedJythonOperationsImpl.java
-rm src/main/java/freemarker/ext/jython/JythonHashModel.java
-rm src/main/java/freemarker/ext/jython/JythonModel.java
-rm src/main/java/freemarker/ext/jython/JythonModelCache.java
-rm src/main/java/freemarker/ext/jython/JythonNumberModel.java
-rm src/main/java/freemarker/ext/jython/JythonSequenceModel.java
-rm src/main/java/freemarker/ext/jython/JythonVersionAdapter.java
-rm src/main/java/freemarker/ext/jython/JythonVersionAdapterHolder.java
-rm src/main/java/freemarker/ext/jython/JythonWrapper.java
-rm src/main/java/freemarker/ext/jython/_Jython20And21VersionAdapter.java
-rm src/main/java/freemarker/template/utility/JythonRuntime.java
-
-# Remove org.python:jython
-%pom_remove_dep org.python:jython
-rm src/main/java/freemarker/ext/jython/_Jython22VersionAdapter.java
-rm src/main/java/freemarker/ext/jython/_Jython25VersionAdapter.java
-
-%mvn_file : %{name}
-
 %build
-ant -Djava11.home=%{_jvmdir}/java-11-openjdk -Dant.build.javac.source=1.8 -Dant.build.javac.target=1.8  -Divy.mode=local -Dsun.boot.class.path=%{_jvmdir}/jre-1.8.0/lib/rt.jar jar maven-pom
+JAVA_HOME=%_jvmdir/java-21-openjdk \
+    %gradle_publish -Pfreemarker.allowUnsignedReleaseBuild=true
 
 %install
-%mvn_artifact build/pom.xml build/freemarker.jar
-%mvn_install
+%mvn_file : %name
+%gradle_register --artifacts=%name-
+%gradle_install
+
+%check
+JAVA_HOME=%_jvmdir/java-21-openjdk \
+    %gradle_check -Pfreemarker.allowUnsignedReleaseBuild=true
+
+java8_bin=%_jvmdir/java-1.8.0-openjdk/bin
+java8_tests=build/java8-beans-tests
+java8_classpath=build/libs/%name-%version.jar:%_javadir/junit.jar
+java8_classpath="$java8_classpath:%_javadir/hamcrest/hamcrest.jar"
+beans_tests=freemarker-core/src/test/java/freemarker/ext/beans
+mkdir -p "$java8_tests"
+"$java8_bin/javac" -cp "$java8_classpath" -d "$java8_tests" \
+    "$beans_tests/Java8BeansWrapperTest.java" \
+    "$beans_tests/Java8DefaultMethodsBean.java" \
+    "$beans_tests/Java8DefaultMethodsBeanBase.java"
+"$java8_bin/java" -cp "$java8_tests:$java8_classpath" \
+    org.junit.runner.JUnitCore freemarker.ext.beans.Java8BeansWrapperTest
 
 %files -f .mfiles
 %doc README.md RELEASE-NOTES
 %doc --no-dereference LICENSE NOTICE
 
 %changelog
+* Tue Nov 24 2026 Ivan Khanas <xeno@altlinux.org> 2.3.35-alt1
+- New version.
+- Build with xgradle and enable Jakarta Servlet and JSP support.
+
 * Wed Oct 28 2026 Vitaly Lipatov <lav@altlinux.ru> 2.3.32-alt2
 - fix building with current JDK and secure XML parser.
 

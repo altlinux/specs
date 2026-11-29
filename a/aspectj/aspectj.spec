@@ -32,7 +32,7 @@
 
 Name: aspectj
 Version: 1.9.26
-Release: alt1
+Release: alt2
 
 Summary: AspectJ pointcut matching libraries
 License: EPL-2.0 AND Apache-1.1 AND BSD-3-Clause
@@ -42,21 +42,44 @@ VCS: https://github.com/eclipse-aspectj/aspectj.git
 BuildArch: noarch
 
 Source0: %name-%version.tar
+Source1: aspectj-jdt-cc53dcc.tar
+Source2: build-aspectj-tools.sh
+Source3: RelocateJdt.java
+
 Patch0: %name-%version-alt.patch
+Patch1: 0001-Build-the-AspectJ-Eclipse-compiler-against-Java-21.patch
+Patch2: 0002-Bootstrap-the-JDT-compiler-adapter-from-Java-sources.patch
 
 BuildRequires(pre): rpm-macros-java
-BuildRequires: java-11-openjdk-devel
+BuildRequires: java-21-openjdk-devel
 BuildRequires: maven-local
 BuildRequires: mvn(commons-logging:commons-logging)
 BuildRequires: mvn(org.apache.maven.plugins:maven-assembly-plugin)
 BuildRequires: mvn(org.codehaus.mojo:build-helper-maven-plugin)
 BuildRequires: mvn(org.ow2.asm:asm)
 BuildRequires: mvn(org.ow2.asm:asm-commons)
+BuildRequires: mvn(org.apache.ant:ant)
+BuildRequires: mvn(org.apache.maven.plugins:maven-shade-plugin)
+BuildRequires: mvn(org.eclipse.platform:org.eclipse.core.commands)
+BuildRequires: mvn(org.eclipse.platform:org.eclipse.core.contenttype)
+BuildRequires: mvn(org.eclipse.platform:org.eclipse.core.expressions)
+BuildRequires: mvn(org.eclipse.platform:org.eclipse.core.filesystem)
+BuildRequires: mvn(org.eclipse.platform:org.eclipse.core.jobs)
+BuildRequires: mvn(org.eclipse.platform:org.eclipse.core.resources)
+BuildRequires: mvn(org.eclipse.platform:org.eclipse.core.runtime)
+BuildRequires: mvn(org.eclipse.platform:org.eclipse.equinox.app)
+BuildRequires: mvn(org.eclipse.platform:org.eclipse.equinox.common)
+BuildRequires: mvn(org.eclipse.platform:org.eclipse.equinox.preferences)
+BuildRequires: mvn(org.eclipse.platform:org.eclipse.equinox.registry)
+BuildRequires: mvn(org.eclipse.platform:org.eclipse.osgi)
+BuildRequires: mvn(org.eclipse.platform:org.eclipse.text)
+BuildRequires: mvn(org.osgi:osgi.annotation)
+BuildRequires: mvn(org.osgi:osgi.cmpn)
 
 %description
 AspectJ is an aspect-oriented extension for Java. This package contains its
 pointcut matcher. Runtime support and bytecode weaving are packaged separately.
-The compiler requires a separate AspectJ-patched Eclipse JDT build.
+The AspectJ compiler and build tools are packaged in aspectjtools.
 
 %package -n aspectjrt
 Summary: AspectJ runtime library
@@ -74,9 +97,19 @@ Group: Development/Java
 %description -n aspectjweaver
 The AspectJ weaver library for load-time and post-compile bytecode weaving.
 
+%package -n aspectjtools
+Summary: AspectJ compiler and tools
+Group: Development/Java
+
+%description -n aspectjtools
+AJC compiles and weaves AspectJ and Java classes. It includes the
+AspectJ Eclipse compiler and the Ant integration.
+
 %prep
-%setup -q
+%setup -q -a1
 %patch0 -p1
+patch -d aspectj-jdt-cc53dcc -p1 -i "%PATCH1"
+
 # This module only provisions legacy test libraries from the network. It is
 # pulled in through test-scoped edges; those tests are not run in the RPM build.
 %pom_remove_dep -r :lib
@@ -99,9 +132,10 @@ done
 %mvn_package :aspectjrt aspectjrt
 %mvn_package :aspectjweaver aspectjweaver
 %mvn_package :aspectjmatcher aspectj
+%mvn_package :aspectjtools aspectjtools
 
 %build
-# Java 8 is the upstream target; Java 11 is the oldest packaged build JDK.
+# Keep the upstream Java 8 target for the runtime libraries.
 %mvn_build -s -f -j -- \
   -pl aspectjrt,aspectjweaver,aspectjmatcher -am \
   -Dmaven.source.skip=true \
@@ -129,6 +163,21 @@ done
 %mvn_artifact aspectjmatcher/pom.xml \
   aspectjmatcher/target/aspectjmatcher-%version.jar
 
+JAVA_HOME=%_jvmdir/java-21-openjdk \
+    bash "%SOURCE2" aspectj-jdt-cc53dcc "%PATCH2" "%SOURCE3" %version
+
+%pom_remove_parent aspectjtools
+%pom_xpath_remove pom:build aspectjtools
+%pom_xpath_remove pom:properties aspectjtools
+%pom_xpath_remove pom:dependencies aspectjtools
+%pom_xpath_inject pom:project \
+    '<groupId>org.aspectj</groupId><version>%version</version>' aspectjtools
+%pom_add_dep org.aspectj:aspectjweaver:%version aspectjtools
+%pom_add_dep org.aspectj:aspectjrt:%version aspectjtools
+%pom_add_dep org.eclipse.platform:org.eclipse.equinox.common aspectjtools
+%pom_add_dep org.apache.ant:ant aspectjtools
+%mvn_artifact aspectjtools/pom.xml .ajc-build/aspectjtools-%version.jar
+
 %install
 %mvn_install
 
@@ -144,7 +193,14 @@ done
 %doc docs/licenses/LICENSE-Apache-1.1.txt
 %doc docs/licenses/LICENSE-BSD-3-CLAUSE.txt
 
+%files -n aspectjtools -f .mfiles-aspectjtools
+%doc LICENSE docs/LICENSE-AspectJ.adoc
+%doc aspectj-jdt-cc53dcc/org.eclipse.jdt.core/about.html
+
 %changelog
+* Tue Nov 24 2026 Ivan Khanas <xeno@altlinux.org> 1.9.26-alt2
+- Package the AspectJ compiler and tools.
+
 * Thu Oct 29 2026 Ivan Khanas <xeno@altlinux.org> 1.9.26-alt1
 - New version.
 

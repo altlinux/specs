@@ -3,7 +3,7 @@
 
 Name: jetty
 Version: 12.1.15
-Release: alt1
+Release: alt3
 
 Summary: Java Webserver and Servlet Container
 License: Apache-2.0 or EPL-2.0
@@ -15,8 +15,20 @@ BuildArch: noarch
 Source0: %name-%version.tar
 Source1: prepare-core-stage.py
 Source2: version-text-repositories.xml
-Patch0: system-jetty.patch
-Patch1: 0001-Reuse-an-already-opened-ZIP-file-system-in-EE-tests.patch
+Source3: 0013-Use-the-installed-Servlet-JPMS-modules-in-EE8-and-EE9.patch
+Patch0: 0001-Release-the-HTTP-client-network-buffer-at-response-c.patch
+Patch1: 0002-Use-system-quiche-and-preserve-the-Maven-POM-propert.patch
+Patch2: 0003-Keep-Jetty-core-tests-compatible-with-ALT-build-envi.patch
+Patch3: 0004-Keep-the-EE-servlet-tests-compatible-with-ALT-build-.patch
+Patch4: 0001-Reuse-an-already-opened-ZIP-file-system-in-EE-tests.patch
+Patch5: 0002-Accept-Quiche-0.30.1-in-the-Jetty-JNA-binding.patch
+Patch6: 0003-Resolve-the-Servlet-6.1-XML-schemas-offline.patch
+Patch7: 0004-Recognize-the-installed-Servlet-JAR-in-the-EE11-modu.patch
+Patch8: 0005-Synchronize-the-servlet-async-scope-assertions.patch
+Patch9: 0006-Allow-HTTP3-connector-shutdown-on-busy-builders.patch
+Patch10: 0007-Use-a-small-form-body-to-test-a-zero-byte-limit.patch
+Patch11: 0012-Use-the-distribution-Maven-resolver-configuration.patch
+Patch12: 0014-Wait-for-chunked-servlet-writes-before-closing.patch
 
 BuildRequires(pre): rpm-macros-java
 BuildRequires: maven-local
@@ -60,6 +72,8 @@ BuildRequires: mvn(jakarta.servlet:jakarta.servlet-api:5.0.0)
 BuildRequires: mvn(javax.servlet:javax.servlet-api)
 BuildRequires: mvn(jakarta.servlet:jakarta.servlet-api:6.0.0)
 BuildRequires: mvn(jakarta.platform:jakarta.jakartaee-bom:pom:10.0.0)
+BuildRequires: mvn(jakarta.servlet:jakarta.servlet-api) >= 6.1.0
+BuildRequires: mvn(jakarta.el:jakarta.el-api)
 BuildRequires: mvn(org.codehaus.mojo:flatten-maven-plugin)
 BuildRequires: mvn(org.mortbay.jasper:jasper-jsp:pom:)
 BuildRequires: mvn(org.mortbay.jasper:mortbay-apache-jsp)
@@ -712,19 +726,88 @@ Requires: libquiche0
 %description quic-quiche-jna
 JNA binding to the system Quiche library.
 
+%package bom
+Summary: Jetty core bill of materials
+Group: Development/Java
+
+%description bom
+Maven dependency version alignment for the Jetty core modules.
+
+%package ee11
+Summary: Jetty EE11 parent POM
+Group: Development/Java
+
+%description ee11
+Parent POM for the Jetty Jakarta EE 11 modules.
+
+%package ee11-bom
+Summary: Jetty EE11 bill of materials
+Group: Development/Java
+
+%description ee11-bom
+Maven dependency version alignment for Jetty Jakarta EE 11.
+
+%package ee11-servlet
+Summary: Servlet 6.1 support for Jetty
+Group: Development/Java
+
+%description ee11-servlet
+Jetty servlet container for Jakarta Servlet 6.1.
+
+%package ee11-webapp
+Summary: Jetty EE11 web applications
+Group: Development/Java
+
+%description ee11-webapp
+Web application deployment for the Jetty EE11 servlet container.
+
+%package ee11-plus
+Summary: Jetty EE11 naming integration
+Group: Development/Java
+
+%description ee11-plus
+Naming and injection support for Jetty EE11 web applications.
+
+%package ee11-annotations
+Summary: Jetty EE11 annotation processing
+Group: Development/Java
+
+%description ee11-annotations
+Annotation scanning and application setup for Jetty EE11.
+
+%package ee11-websocket
+Summary: Jetty EE11 WebSocket parent POM
+Group: Development/Java
+
+%description ee11-websocket
+Parent POM for Jetty WebSocket integration with Jakarta EE 11.
+
+%package ee11-websocket-servlet
+Summary: WebSocket servlet support for Jetty EE11
+Group: Development/Java
+
+%description ee11-websocket-servlet
+Servlet integration for WebSocket upgrades in Jetty EE11.
+
+%package ee11-websocket-jetty-server
+Summary: Jetty WebSocket server integration for EE11
+Group: Development/Java
+
+%description ee11-websocket-jetty-server
+Jetty WebSocket server support for the Jakarta Servlet 6.1 container.
+
 %prep
 %setup -q
 %autopatch -p1
-rm -f .mvn/maven.config
 python3 %SOURCE1
+# Apply the Servlet module patch after preparing the EE8 generator inputs.
+patch -p1 -i %SOURCE3
 
 # The selected EE9 modules use the Servlet 5 API from the distribution.
 %pom_remove_dep jakarta.platform:jakarta.jakartaee-bom jetty-ee9
 %pom_remove_dep org.eclipse.jetty.toolchain:jetty-jakarta-servlet-api \
     jetty-ee9/jetty-ee9-nested
 %pom_add_dep jakarta.servlet:jakarta.servlet-api:5.0.0 jetty-ee9/jetty-ee9-nested
-sed -i 's/requires transitive jetty.servlet.api;/requires transitive jakarta.servlet;/' \
-    jetty-ee9/jetty-ee9-nested/src/main/java/module-info.java
 
 # Gear records the upstream revision in Git's tar PAX header.
 # Keep SCM metadata generation usable without a live Git working copy.
@@ -999,6 +1082,20 @@ copy_resources="$resources_plugin/pom:executions/pom:execution[pom:id='copy-reso
 
 %pom_xpath_set pom:properties/pom:flatten.maven.plugin.version 1.9.0
 
+%mvn_package org.eclipse.jetty:jetty-bom:*:* bom
+%mvn_package org.eclipse.jetty.ee11:jetty-ee11:*:* ee11
+%mvn_package org.eclipse.jetty.ee11:jetty-ee11-bom:*:* ee11-bom
+%mvn_package org.eclipse.jetty.ee11:jetty-ee11-servlet:*:* ee11-servlet
+%mvn_package org.eclipse.jetty.ee11:jetty-ee11-webapp:*:* ee11-webapp
+%mvn_package org.eclipse.jetty.ee11:jetty-ee11-plus:*:* ee11-plus
+%mvn_package org.eclipse.jetty.ee11:jetty-ee11-annotations:*:* ee11-annotations
+%mvn_package org.eclipse.jetty.ee11.websocket:jetty-ee11-websocket:*:* \
+  ee11-websocket
+%mvn_package org.eclipse.jetty.ee11.websocket:jetty-ee11-websocket-servlet:*:* \
+  ee11-websocket-servlet
+%mvn_package org.eclipse.jetty.ee11.websocket:jetty-ee11-websocket-jetty-server:*:* \
+  ee11-websocket-jetty-server
+
 %build
 set --
 java=%_jvmdir/java-21-openjdk/bin/java
@@ -1116,7 +1213,35 @@ fi
 %files quic-quiche-server -f .mfiles-quic-quiche-server
 %files quic-quiche-jna -f .mfiles-quic-quiche-jna
 
+%files bom -f .mfiles-bom
+
+%files ee11 -f .mfiles-ee11
+
+%files ee11-bom -f .mfiles-ee11-bom
+
+%files ee11-servlet -f .mfiles-ee11-servlet
+
+%files ee11-webapp -f .mfiles-ee11-webapp
+
+%files ee11-plus -f .mfiles-ee11-plus
+
+%files ee11-annotations -f .mfiles-ee11-annotations
+
+%files ee11-websocket -f .mfiles-ee11-websocket
+
+%files ee11-websocket-servlet -f .mfiles-ee11-websocket-servlet
+
+%files ee11-websocket-jetty-server -f .mfiles-ee11-websocket-jetty-server
+
 %changelog
+* Sun Nov 29 2026 Ivan Khanas <xeno@altlinux.org> 12.1.15-alt3
+- Reissue the verified Jetty build with a distinct Gear tag.
+
+* Tue Nov 24 2026 Ivan Khanas <xeno@altlinux.org> 12.1.15-alt2
+- Package the core BOM and EE11 Servlet and WebSocket modules.
+- Fix FTBFS: Stabilize the HTTP/3 shutdown and EE11 form tests.
+- Fix FTBFS: Wait for chunked servlet writes before closing.
+
 * Sat Nov 21 2026 Ivan Khanas <xeno@altlinux.org> 12.1.15-alt1
 - New version.
 - Restore the Jakarta EE9 servlet modules.
