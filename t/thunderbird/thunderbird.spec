@@ -9,8 +9,6 @@
 %def_with debuginfo
 %endif
 
-%define patched_rust_crates comm/third_party/rust/ews
-
 %define tbird_cid        \{3550f703-e582-4d05-9a08-453d09bdfdc6\}
 %define tbird_prefix     %_libdir/thunderbird
 %define tbird_datadir    %_datadir/thunderbird
@@ -19,40 +17,26 @@
 %define tbird_develdir   %tbird_prefix-devel
 
 Name: thunderbird
-Version: 160.0
-Release: alt4
+Version: 161.0
+Release: alt1
 
 Summary: Thunderbird is Mozilla's e-mail client
 License: MPL-2.0
 Group: Networking/Mail
 URL: https://www.thunderbird.net
+VCS: https://github.com/thunderbird/thunderbird-desktop.git
 ExclusiveArch: %thunderbird_arches
 
 Source0: %name-%version.tar.zst
 Source1: thunderbird.cpp
-Source2: recompute-cargo-checksums.py
 Source3: thunderbird.desktop
 Source4: thunderbird-mozconfig
 Source5: thunderbird-default-prefs.js
 Source6: l10n.tar
-Source999: watch
-
-### Start Patches
-Patch001: 0001-thunderbird-115-add-loongarch-support.patch
-Patch002: 0002-Disable-browser-option.patch
-Patch003: 0003-Fix-types-defination.patch
-Patch004: 0004-Correction-of-the-Russian-translation.patch
-Patch005: 0005-ALT-stop-putting-commonDialogs.properties-into-share.patch
-Patch006: 0006-Fix-OTR-query-message-split-on-newline.patch
-Patch007: 0007-Add-Yandex-search-engine-to-the-bundled-search-confi.patch
-Patch008: 0008-Reserve-space-in-the-chat-tooltip-for-async-loaded-i.patch
-Patch009: 0009-Add-patch-taking-EWS-well-known-folder-names-from-th.patch
-Patch010: 0010-Adjust-address-autofill-regions-for-ALT.patch
-Patch011: 0011-Stop-transitioning-the-text-color-of-calendar-list-i.patch
-Patch012: 0012-Default-the-spellchecker-dictionary-to-the-UI-langua.patch
-Patch013: 0013-Use-system-typing_extensions-in-mach.patch
-Patch014: 0014-Export-EWS-attachments-as-files-on-GTK.patch
-### End Patches
+Source7: comm.tar.zst
+Source8: list
+Patch0: %name-%version-alt.patch
+Patch1: gecko-%version-alt.patch
 
 Provides: mailclient
 Requires: hunspell-en
@@ -188,25 +172,21 @@ the most sophisticated organizational needs.
 The package contains Lightning - an integrated calendar for Thunderbird.
 
 %prep
-%setup -a6
-%patch1 -p2
-%patch2 -p2
-%patch3 -p2
-%patch4 -p1
-%patch5 -p2
-%patch6 -p2
-%patch7 -p2
-%patch8 -p2
-%patch9 -p2
-%patch10 -p2
-%patch11 -p2
-%patch12 -p2
-%patch13 -p2
-%patch14 -p2
+%setup -a6 -a7
+awk '$2 == "gecko-%version" { found=1 } END { exit !found }' %SOURCE8
+pushd comm
+%patch0 -p1
+popd
+%patch1 -p1
 
-python3 %SOURCE2 %patched_rust_crates
-
+# Git archives lack the sourcestamp.txt generated for release tarballs.
+comm_rev=$(awk '$2 == "%version" {print $1}' %SOURCE8)
+test -n "$comm_rev"
 cp -fv %SOURCE4 .mozconfig
+cat >> .mozconfig <<EOF
+export COMM_HEAD_REPOSITORY=https://github.com/thunderbird/thunderbird-desktop
+export COMM_HEAD_REV=$comm_rev
+EOF
 cat >> .mozconfig <<'EOF'
 ac_add_options --prefix="%_prefix"
 ac_add_options --libdir="%_libdir"
@@ -407,6 +387,126 @@ xvfb-run -a -s '-screen 0 1920x1080x24' ./mach mochitest comm/
 %_iconsdir/hicolor/symbolic/apps/thunderbird-symbolic.svg
 
 %changelog
+* Sat Nov 28 2026 Ajrat Makhmutov <rauty@altlinux.org> 161.0-alt1
+- New version.
+- Show attachment icons for unopened EWS messages (Mozilla Bug 2060849).
+- Fixes:
+  + CVE-2026-136226: Sender address spoofing in OpenPGP signed messages
+  + CVE-2026-136227: IMAP command injection and JavaScript execution when opening a crafted email
+  + CVE-2026-136228: Signature date check not applied to encrypted OpenPGP messages
+  + CVE-2026-136229: Signature date check bypassed with a missing, invalid or repeated Date header
+  + CVE-2026-136230: CardDAV server credentials could be sent to an HTTP proxy
+  + CVE-2026-136231: Local file disclosure through dragged external attachments
+  + CVE-2026-130020: Privilege escalation due to incorrect boundary conditions in the Graphics: CanvasWebGL component on Android
+  + CVE-2026-130021: Use-after-free in the Audio/Video: Playback component
+  + CVE-2026-135500: Privilege escalation due to integer overflow in the Graphics: WebGPU component
+  + CVE-2026-135501: Sandbox escape due to use-after-free in the Audio/Video: cubeb component
+  + CVE-2026-135502: Site isolation issue in the Graphics: WebRender component
+  + CVE-2026-135503: Invalid pointer in the DOM: Networking component
+  + CVE-2026-135504: Privilege escalation due to use-after-free in the Graphics component
+  + CVE-2026-135505: Privilege escalation due to incorrect boundary conditions in the Audio/Video: Playback component
+  + CVE-2026-135506: Sandbox escape in the Graphics: Text component
+  + CVE-2026-135507: Use-after-free in the Disability Access APIs component
+  + CVE-2026-135508: Sandbox escape due to use-after-free in the Graphics component
+  + CVE-2026-135509: Sandbox escape due to use-after-free in the Graphics: WebRender component
+  + CVE-2026-135510: Sandbox escape in the Networking: HTTP component
+  + CVE-2026-135511: Use-after-free in the DOM: Core & HTML component
+  + CVE-2026-135512: Use-after-free in the Cycle Collector component
+  + CVE-2026-135513: Sandbox escape due to use-after-free in the Networking: HTTP component
+  + CVE-2026-135514: Use-after-free in the Cycle Collector component
+  + CVE-2026-135515: Incorrect boundary conditions in the Networking: Cache component
+  + CVE-2026-135516: Invalid pointer in the Graphics: WebGPU component
+  + CVE-2026-135517: Use-after-free in the Networking: Cache component
+  + CVE-2026-135518: Use-after-free in the DOM: Core & HTML component
+  + CVE-2026-135519: Sandbox escape due to use-after-free in the Networking component
+  + CVE-2026-135520: Sandbox escape in the Graphics: CanvasWebGL component
+  + CVE-2026-135521: Sandbox escape in the DOM: Navigation component
+  + CVE-2026-135522: Incorrect boundary conditions in the Audio/Video: Web Codecs component
+  + CVE-2026-135523: Invalid pointer in the Layout: Generated Content, Lists, and Counters component
+  + CVE-2026-135524: Use-after-free in the JavaScript Engine component
+  + CVE-2026-135525: Sandbox escape due to use-after-free in the Graphics: WebRender component
+  + CVE-2026-135526: Use-after-free in the DOM: Networking component
+  + CVE-2026-135527: Use-after-free in the DOM: Core & HTML component
+  + CVE-2026-135528: Race condition in the Networking: HTTP component
+  + CVE-2026-135529: Sandbox escape in the Graphics: Text component
+  + CVE-2026-135530: Sandbox escape due to incorrect boundary conditions in the Networking: HTTP component
+  + CVE-2026-135531: Privilege escalation due to use-after-free in the Networking: Cache component
+  + CVE-2026-135532: Use-after-free in the Networking component
+  + CVE-2026-135533: Incorrect boundary conditions in the Layout: Tables component
+  + CVE-2026-135534: Use-after-free in the DOM: Core & HTML component
+  + CVE-2026-135535: Incorrect boundary conditions in the Graphics: Skia component
+  + CVE-2026-135536: Uninitialized memory in the DOM: Editor component
+  + CVE-2026-135537: Incorrect boundary conditions in the Layout: Text and Fonts component
+  + CVE-2026-135538: Use-after-free in the Graphics: ImageLib component
+  + CVE-2026-135539: Use-after-free in the DOM: CSS Object Model component
+  + CVE-2026-135540: Incorrect boundary conditions in the JavaScript Engine: JIT component
+  + CVE-2026-135541: Use-after-free in the XSLT component
+  + CVE-2026-135542: Incorrect boundary conditions in the Layout: Text and Fonts component
+  + CVE-2026-135543: Invalid pointer in the Networking component
+  + CVE-2026-135544: Invalid pointer in the DOM: Navigation component
+  + CVE-2026-135545: Invalid pointer in the DOM: Editor component
+  + CVE-2026-135546: Privilege escalation due to incorrect boundary conditions in the Layout: Text and Fonts component
+  + CVE-2026-135547: Sandbox escape due to incorrect boundary conditions in the DOM: Networking component
+  + CVE-2026-135548: Use-after-free in the Layout component
+  + CVE-2026-135549: Use-after-free in the XSLT component
+  + CVE-2026-135550: Invalid pointer in the Audio/Video: Web Codecs component
+  + CVE-2026-135551: Use-after-free in the Layout component
+  + CVE-2026-135552: Use-after-free in the Graphics: Canvas2D component
+  + CVE-2026-135553: Use-after-free in the DOM: Core & HTML component
+  + CVE-2026-135554: Use-after-free in the DOM: Navigation component
+  + CVE-2026-135555: Use-after-free in the XML component
+  + CVE-2026-135556: Invalid pointer in the JavaScript Engine: JIT component
+  + CVE-2026-135557: Use-after-free in the JavaScript Engine component
+  + CVE-2026-135558: Uninitialized memory in the Graphics: Text component
+  + CVE-2026-135559: Spoofing issue in the Address Bar component
+  + CVE-2026-135560: Use-after-free in the Gecko Profiler component
+  + CVE-2026-135562: Site isolation issue in the Networking: Cookies component
+  + CVE-2026-135563: Site isolation issue in the Audio/Video component
+  + CVE-2026-135564: Mitigation bypass in the Machine Learning: Frontend component
+  + CVE-2026-135565: Use-after-free in the Graphics component
+  + CVE-2026-135566: Use-after-free in the JavaScript Engine: JIT component
+  + CVE-2026-135567: Incorrect boundary conditions in the Networking: HTTP component
+  + CVE-2026-135568: Use-after-free in the Graphics: CanvasWebGL component
+  + CVE-2026-135569: Site isolation issue in the PDF Viewer component
+  + CVE-2026-135570: Use-after-free in the DOM: Workers component
+  + CVE-2026-135571: Sandbox escape due to use-after-free in the Panning and Zooming component
+  + CVE-2026-135572: Information disclosure in the DOM: File component
+  + CVE-2026-135573: Mitigation bypass in the DOM: Security component
+  + CVE-2026-135574: Incorrect boundary conditions in the JavaScript Engine component
+  + CVE-2026-135575: Use-after-free in the Cycle Collector component
+  + CVE-2026-135576: Sandbox escape in the Marionette component
+  + CVE-2026-135577: Site isolation issue in the PDF Viewer component
+  + CVE-2026-135578: Sandbox escape due to use-after-free in the Machine Learning: On Device component
+  + CVE-2026-135579: Privilege escalation due to incorrect boundary conditions in the Graphics component
+  + CVE-2026-135580: Use-after-free in the JavaScript: WebAssembly component
+  + CVE-2026-135581: Use-after-free in the Audio/Video: Playback component
+  + CVE-2026-135582: Sandbox escape due to use-after-free in the Networking: HTTP component
+  + CVE-2026-135583: Use-after-free in the Networking: DNS component
+  + CVE-2026-135584: Race condition in the Graphics component
+  + CVE-2026-135585: Use-after-free in the Layout: Scrolling and Overflow component
+  + CVE-2026-135586: Side-channel in the Networking: HTTP component
+  + CVE-2026-135587: Information disclosure in the DOM: Security component
+  + CVE-2026-135588: Use-after-free in the DOM: UI Events & Focus Handling component
+  + CVE-2026-135590: Use-after-free in the Storage: Cache API component
+  + CVE-2026-135591: Incorrect boundary conditions in the Widget: Gtk component
+  + CVE-2026-135592: Spoofing issue in the Site Permissions component
+  + CVE-2026-135593: Incorrect boundary conditions in the Widget component
+  + CVE-2026-135595: Uninitialized memory in the Graphics: CanvasWebGL component
+  + CVE-2026-135596: Sandbox escape due to incorrect boundary conditions in the Graphics: WebRender component
+  + CVE-2026-135597: Sandbox escape due to use-after-free in the DOM: Navigation component
+  + CVE-2026-135598: Mitigation bypass in the Networking: HTTP component
+  + CVE-2026-135599: Sandbox escape due to use-after-free in the Widget: Gtk component
+  + CVE-2026-135600: Use-after-free in the JavaScript Engine component
+  + CVE-2026-135601: Other issue in the Enterprise Policies component
+  + CVE-2026-135602: Other issue in the Audio/Video: GMP component
+  + CVE-2026-135603: Other issue in the Internationalization component
+  + CVE-2026-135604: Spoofing issue in the Site Identity component
+  + CVE-2026-135605: Mitigation bypass in the Enterprise Policies component
+  + CVE-2026-135606: Cryptographic issue in the Security: PSM component
+  + CVE-2026-135607: Other issue in the Graphics: WebGPU component
+  + CVE-2026-135608: Frame poisoning in the Layout component
+  + CVE-2026-135609: Frame poisoning in the DOM: Core & HTML component
+
 * Thu Nov 19 2026 Ajrat Makhmutov <rauty@altlinux.org> 160.0-alt4
 - Declare system typing_extensions as a build dependency for mach.
 
