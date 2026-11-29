@@ -10,7 +10,7 @@
 %def_without check
 
 Name: polo
-Version: 1.0.2
+Version: 1.1.0
 Release: alt1
 
 Summary: Wayland compositor and session for the MATE desktop
@@ -92,6 +92,7 @@ Requires: /usr/bin/mate-screensaver
 Requires: grim
 Requires: slurp
 Requires: /usr/bin/wl-copy
+Requires: /usr/bin/mate-screenshot
 
 Requires: libseat1
 
@@ -138,7 +139,6 @@ rm -rfv %buildroot%_libdir/polo/include \
 %config(noreplace) %_sysconfdir/dconf/db/polo.d/00-polo
 %config(noreplace) %_sysconfdir/dconf/db/polo.d/locks/00-polo
 %_bindir/polo
-%_bindir/polo-screenshot
 %_bindir/polo-wayland.sh
 %_libexecdir/polo-shell-ui
 %_libexecdir/polo-share-chooser
@@ -154,6 +154,9 @@ rm -rfv %buildroot%_libdir/polo/include \
 %_datadir/wayland-sessions/polo.desktop
 
 %changelog
+* Sun Nov 29 2026 Nikolay Strelkov <snk@altlinux.org> 1.1.0-alt1
+- new version 1.1.0 (with rpmrb script)
+
 * Wed Nov 18 2026 Nikolay Strelkov <snk@altlinux.org> 1.0.2-alt1
 - new version 1.0.2
 

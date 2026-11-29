@@ -3,7 +3,7 @@
 %def_with check
 
 Name: polo-tweaks
-Version: 1.0.0
+Version: 1.1.0
 Release: alt1
 
 Summary: A configuration UI for Polo
@@ -40,14 +40,19 @@ It edits every key of Polo's four GSettings schemas.
 %install
 %meson_install
 
+%find_lang %name
+
 %check
 %meson_test
 
-%files
+%files -f %{name}.lang
 %doc LICENSE README.md polo-tweaks.png
 %_bindir/polo-tweaks
 %_desktopdir/org.mate.PoloTweaks.desktop
 
 %changelog
+* Sun Nov 29 2026 Nikolay Strelkov <snk@altlinux.org> 1.1.0-alt1
+- New version 1.1.0.
+
 * Fri Nov 13 2026 Nikolay Strelkov <snk@altlinux.org> 1.0.0-alt1
 - Initial build for Sisyphus
