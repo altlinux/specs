@@ -11,9 +11,9 @@ Group: System/Libraries
 #%%bcond bundled_thread_pool 0
 
 Name:           libfplll
-Version:        5.4.4
-%global so_version 8
-Release:        alt2_%autorelease
+Version:        5.5.0
+%global so_version 9
+Release:        alt1
 Summary:        Lattice algorithms using floating-point arithmetic
 
 # The entire source is LGPL-2.1-or-later, except:
@@ -40,6 +40,7 @@ URL:            https://fplll.github.io/fplll/
 Source0:        https://github.com/fplll/fplll/releases/download/%{version}/fplll-%{version}.tar.gz
 # Man pages hand-written for Fedora in groff_man(7) format based on --help
 # output and README.md:
+Patch:          libfplll-pkgconfig-link-order.patch
 Source1:        fplll.1
 Source2:        latticegen.1
 
@@ -69,7 +70,6 @@ BuildRequires:  cr-marcstevens-snippets-thread_pool-static
 # from commit e01ae885cdbef3af265341110a434f6fa7b8e8ac (or, equivalently, a
 # number of earlier commits that did not modify that file) of
 # https://github.com/cr-marcstevens/snippets/.
-Provides:       bundled(cr-marcstevens-snippets-thread_pool-devel) = 0^20210722gite01ae88
 %endif
 Source44: import.info
 
@@ -95,11 +95,26 @@ variant of the enumeration algorithm that computes a lattice vector closest to
 a given vector belonging to the real span of the lattice.
 
 
+%package -n %name%so_version
+Summary: Lattice reduction algorithms using floating-point arithmetic
+
+Group: System/Libraries
+Obsoletes: %name < %EVR
+%if %{without bundled_thread_pool}
+%else
+Provides:       bundled(cr-marcstevens-snippets-thread_pool-devel) = 0.20210722gite01ae88
+%endif
+
+%description -n %name%so_version
+A library implementing lattice basis reduction, shortest vector and closest
+vector algorithms using floating-point orthogonalization.
+
+
 %package        devel
 Group: Development/C
 Summary:        Development files for libfplll
 
-Requires:       libfplll = %{version}-%{release}
+Requires:       %name%so_version = %EVR
 
 %if %{without bundled_thread_pool}
 # We unbundled this; the API header now references the system copy of the
@@ -122,20 +137,28 @@ developing applications that use libfplll.
 #   allow the shared libraries to be unloaded, which happens as a normal part
 #   of Macaulay2's functioning, then GC tries to free objects it did not
 #   allocate, which leads to a segfault.
-%package        static
-Group: System/Libraries
+%package        devel-static
+Group: Development/C
 Summary:        Static library for libfplll
 
+Requires:       %name-devel = %EVR
+Provides:       %name-static = %EVR
+Obsoletes:      %name-static < %EVR
+%if %{without bundled_thread_pool}
+%else
+Provides:       bundled(cr-marcstevens-snippets-thread_pool-devel) = 0.20210722gite01ae88
+%endif
 
-%description    static
-The libfplll-static package contains a static library for libfplll.
+
+%description    devel-static
+The libfplll-devel-static package contains a static library for libfplll.
 
 
 %package        tools
 Group: Engineering
 Summary:        Command line tools that use libfplll
 
-Requires:       libfplll = %{version}-%{release}
+Requires:       %name%so_version = %EVR
 
 %description    tools
 The libfplll-tools package contains command-line tools that expose
@@ -143,7 +166,8 @@ the functionality of libfplll.
 
 
 %prep
-%setup -q -n fplll-%{version}
+%setup -n fplll-%{version}
+%patch -p1
 
 # Unbundle “JSON for Modern C++”:
 echo '#include <nlohmann/json.hpp>' > fplll/io/json.hpp
@@ -158,8 +182,8 @@ sed -r -i 's@fplll/io(/thread_pool\.hpp)@cr-marcstevens\1@' fplll/threadpool.h
 autoreconf --install --force --verbose
 
 # This is a formality; no extra flags are required in practice:
-export CFLAGS="${CFLAGS-} $(pkgconf --cflags nlohmann_json)"
-export LDFLAGS="${LDFLAGS-} $(pkgconf --libs nlohmann_json)"
+export CFLAGS="${CFLAGS-} $(pkg-config --cflags nlohmann_json)"
+export LDFLAGS="${LDFLAGS-} $(pkg-config --libs nlohmann_json)"
 
 %configure --disable-silent-rules
 
@@ -182,10 +206,10 @@ install -t '%{buildroot}%{_mandir}/man1' -D -m 0644 -p \
 
 
 %check
-LD_LIBRARY_PATH="${PWD}/src/.libs" %make_build check
+LD_LIBRARY_PATH="${PWD}/fplll/.libs" %make_build check
 
 
-%files
+%files -n %name%so_version
 %doc NEWS README.md
 %doc --no-dereference COPYING
 %{_libdir}/libfplll.so.%{so_version}
@@ -200,7 +224,7 @@ LD_LIBRARY_PATH="${PWD}/src/.libs" %make_build check
 %{_libdir}/pkgconfig/fplll.pc
 
 
-%files static
+%files devel-static
 %{_libdir}/libfplll.a
 
 
@@ -212,6 +236,14 @@ LD_LIBRARY_PATH="${PWD}/src/.libs" %make_build check
 
 
 %changelog
+* Sat Nov 28 2026 Vitaly Lipatov <lav@altlinux.ru> 5.5.0-alt1
+- NMU: new version 5.5.0.
+- split runtime into libfplll9.
+- rename libfplll-static to libfplll-devel-static.
+- normalize bundled thread-pool version metadata for RPM tools.
+- keep bundled thread-pool metadata in runtime and static packages.
+- fix pkg-config link order for static consumers.
+
 * Fri Nov 01 2024 Anton Midyukov <antohami@altlinux.org> 5.4.4-alt2_1
 - NMU: rebuild without mpir-devel
 

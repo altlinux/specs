@@ -4,7 +4,7 @@
 
 Name: linbox
 Version: 1.7.1
-Release: alt1
+Release: alt1.1
 
 Summary: C++ library for computation with matrices over ints and finite fields
 
@@ -29,7 +29,7 @@ BuildRequires: libm4ri-devel
 BuildRequires: libm4rie-devel
 BuildRequires: libmpfr-devel
 BuildRequires: libntl-devel
-BuildRequires: libflint2-devel
+BuildRequires: libflint-devel >= 3.0
 %if_with openblas
 BuildRequires: libopenblas-devel
 %else
@@ -86,6 +86,7 @@ export LIBS+="-L%_libdir -lgivaro -lopenblas -lgmp"
   --disable-sse3 --disable-ssse3 --disable-sse41 --disable-sse42 \
   --disable-avx --disable-avx2 --disable-fma --disable-fma4 \
   --enable-gmp=yes \
+  --with-flint=yes \
   %if_with openblas
     --enable-openblas=yes \
     --with-blas-libs=" -lopenblas" \
@@ -110,6 +111,9 @@ rm -f "%buildroot/%_libdir"/*.la
 %doc COPYING*
 
 %changelog
+* Fri Nov 27 2026 Vitaly Lipatov <lav@altlinux.ru> 1.7.1-alt1.1
+- NMU: replace libflint2-devel with libflint-devel for FLINT 3.
+
 * Fri Jul 25 2025 Leontiy Volodin <lvol@altlinux.org> 1.7.1-alt1
 - New version 1.7.1.
 

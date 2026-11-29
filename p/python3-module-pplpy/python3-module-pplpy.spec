@@ -4,7 +4,7 @@
 
 Name: python3-module-%modname
 Version: 0.9.0
-Release: alt1
+Release: alt1.1
 
 Summary: Python interface to PPL
 
@@ -13,8 +13,9 @@ Group: Development/Python3
 Url: https://pypi.org/project/pplpy
 VCS: https://github.com/sagemath/pplpy
 
-# Source-url: https://pypi.io/packages/source/a/%modname/%modname-%version.tar.gz
-Source: %modname-%version.tar
+# Source-url: https://files.pythonhosted.org/packages/75/b0/bcda4d51601f4e7dc5d5983972d5947c6c2c9cb943de359f0ba989b1c7ac/pplpy-0.9.0.tar.gz
+Source: %name-%version.tar
+Patch: pplpy-cython-imports.patch
 
 BuildRequires: meson rpm-build-python3 python3-module-wheel python3-module-mesonpy
 BuildRequires: python3-module-Cython python3-module-cysignals python3-module-gmpy2
@@ -26,7 +27,8 @@ which allows computations with polyhedra and grids, like mixed
 integer linear programming.
 
 %prep
-%setup -n %modname-%version
+%setup
+%patch -p1
 
 %build
 %if_enabled pyproject
@@ -51,6 +53,9 @@ integer linear programming.
 %endif
 
 %changelog
+* Fri Nov 27 2026 Vitaly Lipatov <lav@altlinux.ru> 0.9.0-alt1.1
+- NMU: add runtime dependencies on gmpy2 and cysignals.
+
 * Wed Mar 25 2026 Leontiy Volodin <lvol@altlinux.org> 0.9.0-alt1
 - New version 0.9.0.
 

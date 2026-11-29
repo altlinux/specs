@@ -1,8 +1,8 @@
 %define  modulename cypari2
 
 Name:    python3-module-%modulename
-Version: 2.2.4
-Release: alt2
+Version: 2.2.9
+Release: alt1
 
 Summary: Python interface to the number theory library PARI/GP
 License: GPL-2.0
@@ -17,17 +17,17 @@ BuildRequires: python3-devel
 BuildRequires: python3-module-setuptools
 BuildRequires: python3-module-wheel
 BuildRequires: python3-module-Cython
-BuildRequires: python3-module-cysignals
+BuildRequires: python3-module-cysignals >= 1.13.1
 BuildRequires: python3-module-mesonpy
 BuildRequires: meson
-BuildRequires: pari-devel
+BuildRequires: libpari-devel >= 2.19.1
 BuildRequires: pari-gp
 BuildRequires: libgmp-devel
 
 Source: %name-%version.tar
 
 # See ALT#57796
-Requires: python3-module-cysignals
+Requires: python3-module-cysignals >= 1.13.0
 
 %description
 A Python interface to the number theory library PARI/GP.
@@ -47,6 +47,11 @@ A Python interface to the number theory library PARI/GP.
 %python3_sitelibdir/%modulename-%version.dist-info
 
 %changelog
+* Fri Nov 27 2026 Vitaly Lipatov <lav@altlinux.ru> 2.2.9-alt1
+- NMU: new version 2.2.9.
+- Replace pari-devel with libpari-devel.
+- Require cysignals >= 1.13 at runtime.
+
 * Mon Feb 09 2026 Grigory Ustinov <grenka@altlinux.org> 2.2.4-alt2
 - Added runtime dependency on cysignals (Closes: #57796).
 
