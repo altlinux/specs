@@ -5,7 +5,7 @@
 %define soname 0
 
 Name: xnvme
-Version: 0.7.5
+Version: 0.8.1
 Release: alt1
 Summary: xNVMe: cross-platform libraries and tools for NVMe devices
 License: BSD-3-Clause
@@ -15,7 +15,8 @@ Vcs: https://github.com/OpenMPDK/xNVMe
 ExcludeArch: armh %ix86
 
 Source: %name-%version.tar
-Patch1: %name-%version-%release.patch
+# Versions are pinned in the upstream Meson wraps.
+Source1: %name-%version-vendor.tar
 BuildRequires(pre): rpm-macros-meson
 BuildRequires: meson
 BuildRequires: bash-completion
@@ -42,8 +43,9 @@ Conflicts: libxnvme = 0.7.0-alt1
 %summary.
 
 %prep
-%setup
-%patch1 -p1
+%setup -a1
+cp subprojects/upcie/LICENSE LICENSE.upcie
+cp subprojects/ufuse/LICENSE LICENSE.ufuse
 
 %build
 %define optflags_lto %nil
@@ -59,11 +61,14 @@ Conflicts: libxnvme = 0.7.0-alt1
 %meson_install
 
 %files
+%doc LICENSE LICENSE.ufuse
 %_bindir/*
+%_libexecdir/%name/
 %_man1dir/*.1*
 %_datadir/bash-completion/completions/*
 
 %files -n libxnvme%soname
+%doc LICENSE LICENSE.upcie
 %_libdir/libxnvme.so.%soname
 %_libdir/libxnvme.so.%soname.*
 
@@ -74,6 +79,9 @@ Conflicts: libxnvme = 0.7.0-alt1
 
 
 %changelog
+* Sat Nov 28 2026 Anton Farygin <rider@altlinux.org> 0.8.1-alt1
+- 0.7.5 -> 0.8.1
+
 * Sun Aug 23 2026 Anton Farygin <rider@altlinux.org> 0.7.5-alt1
 - 0.7.0 -> 0.7.5
 - dropped test and example utilities
