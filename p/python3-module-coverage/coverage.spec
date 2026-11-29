@@ -4,7 +4,7 @@
 %def_without doc
 
 Name: python3-module-coverage
-Version: 7.17.3
+Version: 7.17.5
 Release: alt1
 
 Summary: A tool for measuring code coverage of Python programs
@@ -104,6 +104,9 @@ pytest3
 %endif
 
 %changelog
+* Sat Nov 28 2026 Vitaly Lipatov <lav@altlinux.ru> 7.17.5-alt1
+- new version 7.17.5
+
 * Wed Nov 25 2026 Vitaly Lipatov <lav@altlinux.ru> 7.17.3-alt1
 - new version 7.17.3
 
