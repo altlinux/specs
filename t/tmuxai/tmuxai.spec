@@ -2,7 +2,7 @@
 
 %global import_path github.com/alvinunreal/tmuxai
 Name: tmuxai
-Version: 2.5.0
+Version: 2.6.0
 Release: alt1
 
 Summary: AI-Powered, Non-Intrusive Terminal Assistant
@@ -51,6 +51,9 @@ echo "      For a sample configuration file, see /usr/share/doc/tmuxai-%version/
 %_bindir/*
 
 %changelog
+* Sun Nov 29 2026 Nikolay Strelkov <snk@altlinux.org> 2.6.0-alt1
+- New version 2.6.0.
+
 * Sat Oct 31 2026 Nikolay Strelkov <snk@altlinux.org> 2.5.0-alt1
 - New version 2.5.0.
 
