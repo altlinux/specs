@@ -1,5 +1,5 @@
 Name: libcue2
-Version: 2.4.3
+Version: 2.4.4
 Release: alt1
 
 Summary: Cue sheet parser library
@@ -55,6 +55,9 @@ ctest --test-dir %_cmake__builddir --output-on-failure
 %_pkgconfigdir/libcue.pc
 
 %changelog
+* Sat Nov 28 2026 Vitaly Lipatov <lav@altlinux.ru> 2.4.4-alt1
+- new version 2.4.4
+
 * Fri Nov 20 2026 Vitaly Lipatov <lav@altlinux.ru> 2.4.3-alt1
 - new version 2.4.3
 - use rpm-build-cmake and enable shared libraries and upstream tests.
