@@ -2,7 +2,7 @@
 %define oname org.kde.karton
 
 Name: karton
-Version: 20260905
+Version: 20261129
 Release: alt1
 
 Summary: A libvirt-based Virtual Machine Manager for KDE
@@ -63,6 +63,9 @@ BuildRequires: kf6-kirigami-addons-devel
 %doc *.md LICENSES
 
 %changelog
+* Sun Nov 29 2026 Aleksandr Shamaraev <shad@altlinux.org> 20261129-alt1
+- updated to git.277b4b1562
+
 * Fri Oct 16 2026 Aleksandr Shamaraev <shad@altlinux.org> 20260905-alt1
 - updated to git.08e13cf129
 - changed URL && Vcs
