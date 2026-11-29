@@ -5,7 +5,7 @@
 %def_with check
 
 Name: python3-module-babel
-Version: 2.18.0
+Version: 2.19.0
 Release: alt1
 Epoch: 1
 
@@ -27,6 +27,7 @@ BuildRequires(pre): rpm-macros-sphinx3
 # Automatically added by buildreq on Fri Mar 24 2023
 # optimized out: libgpg-error python-sphinx-objects.inv python3 python3-base python3-dev python3-module-Pygments python3-module-cffi python3-module-charset-normalizer python3-module-pkg_resources python3-module-pytz python3-module-setuptools python3-module-sphinx sh4
 BuildRequires: python3-module-pyproject-installer python3-module-wheel python3-module-sphinx unzip
+BuildRequires: python3-module-hatchling
 BuildRequires: python3-module-setuptools
 
 %if_with import_cldr
@@ -86,6 +87,10 @@ LC_ALL=ru_RU.UTF-8 python3 -m pytest tests # -k "not `sed -E 's/ (.)/ and not \1
 %python3_sitelibdir/*
 
 %changelog
+* Sat Nov 28 2026 Vitaly Lipatov <lav@altlinux.ru> 1:2.19.0-alt1
+- new version 2.19.0
+- add BuildRequires: python3-module-hatchling.
+
 * Thu Oct 08 2026 Vitaly Lipatov <lav@altlinux.ru> 1:2.18.0-alt1
 - new version 2.18.0
 
