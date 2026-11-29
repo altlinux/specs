@@ -1,13 +1,14 @@
 %def_disable snapshot
 
 %define _name Errands
-%define ver_major 46
+%define ver_major 51
 %define rdn_name io.github.mrvladus.List
 
-%def_enable check
+#No rule to make target 'check'
+%def_disable check
 
 Name: errands
-Version: %ver_major.2.10
+Version: %ver_major.2.7
 Release: alt1
 
 Summary: Todo application for GNOME
@@ -25,26 +26,20 @@ Source: %name-%version.tar
 
 %define adwaita_ver 1.5
 
-Requires: typelib(Adw) = 1 typelib(GtkSource) = 5
-Requires: yelp
-
-BuildArch: noarch
+Requires: dconf yelp
 
 %add_python3_path %_datadir/%name
 
-Requires: python3-module-pygobject3
-Requires: python3-module-icalendar >= 6.3.1
-Requires: dconf gnome-keyring gnome-online-accounts
-
-BuildRequires(pre): rpm-macros-meson rpm-build-python3 rpm-build-gir
-BuildRequires: meson yelp-tools
+BuildRequires: blueprint-compiler yelp-tools
 BuildRequires: pkgconfig(libadwaita-1)
 BuildRequires: pkgconfig(gtksourceview-5)
-BuildRequires: pkgconfig(pygobject-3.0)
 BuildRequires: pkgconfig(libsecret-1)
+BuildRequires: pkgconfig(libportal-gtk4)
+BuildRequires: pkgconfig(libedataserver-1.2)
+BuildRequires: pkgconfig(libecal-2.0)
 BuildRequires: pkgconfig(goa-1.0)
-BuildRequires: pkgconfig(libportal)
-%{?_enable_check:BuildRequires: python3(pytest) desktop-file-utils /usr/bin/appstreamcli}
+BuildRequires: gir(Adw) = 1 gir(GtkSource) = 5
+%{?_enable_check:BuildRequires: desktop-file-utils /usr/bin/appstreamcli}
 
 %description
 Todo application for those who prefer simplicity.
@@ -53,28 +48,31 @@ Todo application for those who prefer simplicity.
 %setup %{?_disable_snapshot:-n %_name-%version}
 
 %build
-%meson
-#%meson_build %name-pot %name-update-po
-%meson_build
+%make_build prefix=%_prefix
 
 %install
-%meson_install
+%makeinstall_std prefix=%_prefix
 %find_lang --with-gnome --output=%name.lang %name
 
 %check
-%__meson_test
+%make -k check VERBOSE=1
 
 %files -f %name.lang
-%attr(0755,root,root) %_bindir/%name
-%_datadir/%name/
+%_bindir/%name
 %_desktopdir/%rdn_name.desktop
 %_datadir/dbus-1/services/%rdn_name.service
-%_datadir/glib-2.0/schemas/%rdn_name.gschema.xml
+#%_datadir/glib-2.0/schemas/%rdn_name.gschema.xml
 %_iconsdir/hicolor/*/apps/*.svg
 %_datadir/metainfo/%rdn_name.metainfo.xml
 %doc README*
 
 %changelog
+* Sat Nov 28 2026 Yuri N. Sedunov <aris@altlinux.org> 51.2.7-alt1
+- 51.2.7
+
+* Sat Oct 31 2026 Yuri N. Sedunov <aris@altlinux.org> 51.0-alt1
+- 51.0 (ported to C)
+
 * Tue Dec 23 2025 Yuri N. Sedunov <aris@altlinux.org> 46.2.10-alt1
 - 46.2.10
 
