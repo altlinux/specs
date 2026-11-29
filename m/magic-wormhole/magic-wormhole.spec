@@ -1,5 +1,5 @@
 Name:    magic-wormhole
-Version: 0.24.0
+Version: 0.25.0
 Release: alt1
 
 Summary: get things from one computer to another, safely
@@ -70,7 +70,7 @@ Wormhole codes are single-use and do not need to be memorized.
 %pyproject_install
 rm -rv %buildroot%python3_sitelibdir/wormhole/test/
 # TODO
-rm -v %buildroot/usr/wormhole_complete.*
+rm -fv %buildroot/usr/wormhole_complete.*
 
 %check
 # the full test suite needs magic-wormhole-mailbox-server and
@@ -107,11 +107,17 @@ rm -v %buildroot/usr/wormhole_complete.*
 %files
 %_bindir/wormhole
 %_bindir/magic-wormhole
+%_datadir/bash-completion/completions/wormhole_complete.bash
+%_datadir/fish/vendor_completions.d/wormhole_complete.fish
+%_datadir/zsh/site-functions/wormhole_complete.zsh
 #_bindir/wormhole-server
 %python3_sitelibdir/wormhole/
 %python3_sitelibdir/%{pyproject_distinfo magic-wormhole}/
 
 %changelog
+* Sat Nov 28 2026 Vitaly Lipatov <lav@altlinux.ru> 0.25.0-alt1
+- new version 0.25.0
+
 * Thu Oct 08 2026 Vitaly Lipatov <lav@altlinux.ru> 0.24.0-alt1
 - new version 0.24.0.
 - security fixes:
