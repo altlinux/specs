@@ -160,7 +160,7 @@
 
 Name:		ffmpeg
 Epoch:		2
-Version: 9.0.2
+Version: 9.0.3
 Release: alt1
 
 Summary:	A command line toolbox to manipulate, convert and stream multimedia content
@@ -819,6 +819,9 @@ tests/checkasm/checkasm
 %endif
 
 %changelog
+* Sun Nov 29 2026 Anton Farygin <rider@altlinux.org> 2:9.0.3-alt1
+- 9.0.2 -> 9.0.3
+
 * Sun Sep 20 2026 Anton Farygin <rider@altlinux.org> 2:9.0.2-alt1
 - 9.0.1 -> 9.0.2
 
