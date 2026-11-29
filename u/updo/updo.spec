@@ -2,7 +2,7 @@
 %global import_path github.com/Owloops/updo
 
 Name: updo
-Version: 0.5.1
+Version: 0.6.0
 Release: alt1
 
 Summary: Uptime monitoring CLI tool
@@ -60,6 +60,9 @@ export IGNORE_SOURCES=1
 %_bindir/*
 
 %changelog
+* Sun Nov 29 2026 Aleksandr Shamaraev <shad@altlinux.org> 0.6.0-alt1
+- 0.5.1 -> 0.6.0
+
 * Wed Nov 18 2026 Aleksandr Shamaraev <shad@altlinux.org> 0.5.1-alt1
 - 0.4.10 -> 0.5.1
 
