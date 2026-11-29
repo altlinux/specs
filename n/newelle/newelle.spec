@@ -1,7 +1,7 @@
 %define _unpackaged_files_terminate_build 1
 
 Name: newelle
-Version: 1.6.1
+Version: 1.6.2
 Release: alt1
 
 Summary: Ultimate Virtual Assistant
@@ -54,6 +54,7 @@ Requires: python3(six)
 Requires: python3(tldextract)
 Requires: python3-devel
 Requires: gcc
+Requires: gcc-c++
 
 Requires: git
 Requires: libportaudio2
@@ -126,7 +127,7 @@ echo "         Please note that application can't work without these files."
 %files -f %{name}.lang
 %doc README.md
 %_bindir/newelle
-%_datadir/appdata/io.github.qwersyk.Newelle.appdata.xml
+%_datadir/metainfo/io.github.qwersyk.Newelle.metainfo.xml
 %_desktopdir/io.github.qwersyk.Newelle.desktop
 %_datadir/glib-2.0/schemas/io.github.qwersyk.Newelle.gschema.xml
 %_iconsdir/hicolor/scalable/apps/io.github.qwersyk.Newelle.svg
@@ -136,6 +137,9 @@ echo "         Please note that application can't work without these files."
 %_datadir/newelle/*
 
 %changelog
+* Sun Nov 29 2026 Nikolay Strelkov <snk@altlinux.org> 1.6.2-alt1
+- New version 1.6.2.
+
 * Thu Nov 05 2026 Nikolay Strelkov <snk@altlinux.org> 1.6.1-alt1
 - New version 1.6.1.
 
