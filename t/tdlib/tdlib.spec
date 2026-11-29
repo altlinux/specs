@@ -16,7 +16,7 @@
 
 Name: tdlib
 Version: 1.8.69
-Release: alt1
+Release: alt2
 
 Summary: Cross-platform library for building Telegram clients
 
@@ -29,6 +29,7 @@ Url: https://github.com/tdlib/td
 Source: %name-%version.tar
 
 Patch: %name-system-crypto.patch
+Patch1: tdjson-schema.patch
 
 #BuildRequires(pre): rpm-macros-ninja-build
 #BuildRequires: ninja-build
@@ -97,6 +98,7 @@ Requires: lib%name-devel = %EVR
 %prep
 %setup
 %patch -p2
+%patch1 -p2
 
 %if_with packaged_sqlite
 rm -rfv sqlite/
@@ -144,6 +146,7 @@ export LDFLAGS="%{?ldflags} -Wl,--no-as-needed -latomic -Wl,--as-needed"
 %install
 %define _cmake__builddir %_target_platform
 %cmake_install --parallel %{?_smp_build_ncpus}
+install -Dpm644 td/generate/scheme/td_api.tl %buildroot%_datadir/tdlib/td_api.tl
 %if_enabled tde2e
 %define _cmake__builddir %_target_platform-e2e
 %cmake_install --parallel %{?_smp_build_ncpus}
@@ -181,6 +184,7 @@ rm -f %_libdir/libtdutils.a
 %_libdir/libtd*.so.%version
 
 %files -n lib%name-devel
+%_datadir/tdlib/td_api.tl
 %exclude %_pkgconfigdir/tde2e.pc
 %exclude %_pkgconfigdir/tdutils.pc
 %_includedir/td/tl/
@@ -199,6 +203,9 @@ rm -f %_libdir/libtdutils.a
 %endif
 
 %changelog
+* Sun Nov 29 2026 Vitaly Lipatov <lav@altlinux.ru> 1.8.69-alt2
+- install td_api.tl with development files and publish its path in tdjson.pc
+
 * Tue Nov 03 2026 Vitaly Lipatov <lav@altlinux.ru> 1.8.69-alt1
 - new version 1.8.69
 - rename devel subpackage to libtdlib-devel; provide and obsolete tdlib-devel.
