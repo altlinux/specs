@@ -5,7 +5,7 @@
 %def_with check
 
 Name: python3-module-%pypi_name
-Version: 3.1.1
+Version: 3.2.0
 Release: alt1
 
 Summary: Ctypes bindings for the high-level API in libfuse 2 and 3
@@ -48,6 +48,9 @@ libfuse.
 %python3_sitelibdir/%{pyproject_distinfo %pypi_name}
 
 %changelog
+* Sun Nov 29 2026 Nikolay Strelkov <snk@altlinux.org> 3.2.0-alt1
+- New version 3.2.0.
+
 * Sun Mar 15 2026 Nikolay Strelkov <snk@altlinux.org> 3.1.1-alt1
 - New version 3.1.1.
 
