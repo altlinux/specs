@@ -2,10 +2,11 @@
 %define _stripped_files_terminate_build 1
 %set_verify_elf_method strict
 
-%define libsepol_ver 3.6
+%define libsepol_ver 3.11
+%def_enable check
 
 Name: setools
-Version: 4.5.1
+Version: 4.7.1
 Release: alt1
 License: %gpl2plus
 URL: https://github.com/SELinuxProject/setools/wiki
@@ -18,8 +19,7 @@ Patch: %name-%version-alt.patch
 
 BuildRequires(pre): rpm-build-licenses
 BuildRequires(pre): rpm-build-python3
-BuildRequires: python3-module-setuptools
-BuildRequires: python3-module-wheel
+BuildRequires: python3-module-setuptools >= 77.0.3
 BuildRequires: python3-module-cython
 BuildRequires: /proc
 #libsetools
@@ -28,6 +28,16 @@ BuildRequires: libselinux-devel
 # In libsepol defined version: POLICYDB_VERSION_MAX, so rebuild libsepol first if available.
 BuildRequires: libsepol-devel >= %libsepol_ver
 BuildRequires: libsepol-devel-static >= %libsepol_ver
+
+%if_enabled check
+BuildRequires: checkpolicy
+BuildRequires: python3-module-fastmcp >= 2.0
+BuildRequires: python3-module-networkx-core
+BuildRequires: python3-module-PyQt6
+BuildRequires: python3-module-pytest-qt
+BuildRequires: python3-module-pytest-xvfb
+BuildRequires: xorg-xvfb
+%endif
 
 %description
 SETools is a collection of graphical tools, command-line tools, and
@@ -68,11 +78,22 @@ libraries designed to facilitate SELinux policy analysis.
 %package gui
 Summary: Policy analysis graphical tools for SELinux
 Group: System/Base
-Requires: qt5-assistant
 
 %description gui
 SETools is a collection of graphical tools, command-line tools, and
 libraries designed to facilitate SELinux policy analysis.
+
+%package mcp
+Summary: MCP server for SELinux policy analysis
+Group: System/Base
+License: GPL-2.0-only AND LGPL-2.1-only
+Requires: python3-module-%name = %EVR
+Requires: python3-module-fastmcp >= 2.0
+Requires: python3(networkx) < 0
+
+%description mcp
+Expose SETools policy queries, comparisons, and analyses through the
+Model Context Protocol (MCP).
 
 %prep
 %setup
@@ -90,13 +111,19 @@ egrep 'sechecker\.1|sediff\.1|seinfo\.1|sesearch\.1' %name.lang > %name-console.
 egrep 'sedta\.1|seinfoflow\.1' %name.lang > %name-console-analyses.lang
 egrep 'apol\.1' %name.lang > %name-gui.lang
 
+%check
+# Test the built wheel instead of importing from the source tree.
+export PYTHONSAFEPATH=1
+%pyproject_run_pytest -o pythonpath= tests
+
 %files -n python3-module-%name
-%doc ChangeLog COPYING COPYING.GPL COPYING.LGPL KNOWN-BUGS README.md
+%doc ChangeLog COPYING COPYING.GPL COPYING.LGPL README.md
 %python3_sitelibdir/setools
+%exclude %python3_sitelibdir/setools/mcp
 %python3_sitelibdir/setools-*.dist-info
 
 %files console -f %name-console.lang
-%doc ChangeLog COPYING COPYING.GPL COPYING.LGPL KNOWN-BUGS README.md
+%doc ChangeLog COPYING COPYING.GPL COPYING.LGPL README.md
 %_bindir/sechecker
 %_bindir/sediff
 %_bindir/seinfo
@@ -107,19 +134,29 @@ egrep 'apol\.1' %name.lang > %name-gui.lang
 %_man1dir/sesearch.1*
 
 %files console-analyses -f %name-console-analyses.lang
-%doc ChangeLog COPYING COPYING.GPL COPYING.LGPL KNOWN-BUGS README.md
+%doc ChangeLog COPYING COPYING.GPL COPYING.LGPL README.md
 %_bindir/sedta
 %_bindir/seinfoflow
 %_man1dir/sedta.1*
 %_man1dir/seinfoflow.1*
 
 %files gui -f %name-gui.lang
-%doc ChangeLog COPYING COPYING.GPL COPYING.LGPL KNOWN-BUGS README.md
+%doc ChangeLog COPYING COPYING.GPL COPYING.LGPL README.md
 %_bindir/apol
 %_man1dir/apol.1*
 %python3_sitelibdir/setoolsgui
 
+%files mcp
+%_bindir/setools-mcp
+%python3_sitelibdir/setools/mcp
+
 %changelog
+* Sun Nov 29 2026 Anton Farygin <rider@altlinux.org> 4.7.1-alt1
+- 4.5.1 -> 4.7.1
+- Removed obsolete documentation references and Qt 5 GUI files,
+- Packaged the optional MCP server separately,
+- Enabled the upstream test suite during the RPM build.
+
 * Thu May 16 2024 Anton Zhukharev <ancieg@altlinux.org> 4.5.1-alt1
 - (NMU) Updated to 4.5.1.
 
@@ -350,8 +387,6 @@ egrep 'apol\.1' %name.lang > %name-gui.lang
         field.
   * manpages:
         added manpages for all tools.        
-
-
 
 * Fri Dec 16 2005 Jesse Keating <jkeating@redhat.com>
 - rebuilt for new gcj

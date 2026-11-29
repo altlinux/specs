@@ -8,7 +8,7 @@
 
 Name: libsepol
 Epoch: 1
-Version: 3.9
+Version: 3.11
 Release: alt1
 Summary: SELinux binary policy manipulation library
 License: LGPLv2+
@@ -98,6 +98,9 @@ on binary policies such as customizing policy boolean settings.
 %exclude %_man8dir/genpol*
 
 %changelog
+* Sun Nov 29 2026 Anton Farygin <rider@altlinux.org> 1:3.11-alt1
+- 3.9 -> 3.11
+
 * Thu Jul 17 2025 Anton Zhukharev <ancieg@altlinux.org> 1:3.9-alt1
 - NMU: Updated to 3.9.
 

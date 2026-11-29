@@ -9,7 +9,7 @@
 Summary: SELinux policy core utilities
 Name: policycoreutils
 Epoch:   1
-Version: 3.9
+Version: 3.11
 Release: alt1
 License: GPLv2
 Group: System/Base
@@ -415,6 +415,9 @@ cp -r mcstrans-%version/share/* %buildroot%_datadir/mcstrans/
 %python3_sitelibdir/sepolicy/sepolicy.glade
 
 %changelog
+* Sun Nov 29 2026 Anton Farygin <rider@altlinux.org> 1:3.11-alt1
+- 3.9 -> 3.11
+
 * Thu Jul 17 2025 Anton Zhukharev <ancieg@altlinux.org> 1:3.9-alt1
 - NMU: Updated to 3.9.
 

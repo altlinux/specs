@@ -6,8 +6,8 @@
 
 Name: libselinux
 Epoch: 1
-Version: 3.9
-Release: alt2
+Version: 3.11
+Release: alt1
 Summary: SELinux library
 License: Public Domain
 Group: System/Libraries
@@ -25,9 +25,6 @@ BuildRequires: python3-devel
 BuildRequires: swig >= 3.0.12-alt4
 BuildRequires: libsepol-devel >= %version
 BuildRequires: libsepol-devel-static >= %version
-
-# Keep the filename used by the legacy _selinux symlink.
-%none_python3_modules_rename
 
 %description
 libselinux provides an API for SELinux applications to get and set
@@ -76,11 +73,21 @@ This package contains SELinux python 3.x bindings.
 %build
 %add_optflags -D_FILE_OFFSET_BITS=64
 
-%make_build CFLAGS="%optflags $(pkg-config libpcre2 --cflags)" LIBDIR=%_libdir all
-%make_build CFLAGS="%optflags" LIBDIR=%_libdir PYTHON=%_bindir/python3 pywrap
+%make_build CFLAGS="%optflags" LIBDIR=%_libdir all
+%make_build -C src selinuxswig_python_exception.i
+pushd src
+export CFLAGS="%optflags -D_GNU_SOURCE"
+%pyproject_build
+popd
 
 %install
-%makeinstall_std LIBDIR=%_libdir SHLIBDIR=%_libdir LIBSEPOLA=%_libdir/libsepol.a PYTHON=/usr/bin/python3 install-pywrap
+%makeinstall_std LIBDIR=%_libdir SHLIBDIR=%_libdir LIBSEPOLA=%_libdir/libsepol.a
+pushd src
+%pyproject_install
+install -m 644 selinux.py %buildroot%python3_sitelibdir/selinux/__init__.py
+popd
+# BRP renames the extension to .abi3.so after installation.
+ln -s selinux/_selinux.abi3.so %buildroot%python3_sitelibdir/_selinux.abi3.so
 install -d -m 0755 %buildroot%_runtimedir/setrans
 
 mv %buildroot%_sbindir/getdefaultcon %buildroot%_sbindir/selinuxdefcon
@@ -99,6 +106,9 @@ if ldd -r %buildroot%_libdir/libselinux.so 2>&1 |grep -Fq libpthread; then
 	echo >&2 'ERROR: libselinux pulls in libpthread.'
 	exit 1
 fi
+
+LD_LIBRARY_PATH=%buildroot%_libdir PYTHONPATH=%buildroot%python3_sitelibdir \
+	%__python3 -S -c 'import _selinux, selinux.audit2why'
 
 %files
 %_libdir/*.so.*
@@ -129,6 +139,10 @@ fi
 %python3_sitelibdir/*
 
 %changelog
+* Sun Nov 29 2026 Anton Farygin <rider@altlinux.org> 1:3.11-alt1
+- 3.9 -> 3.11
+- Switched the Python bindings to the stable ABI (based on a patch by Alexey Shabalin).
+
 * Mon Nov 23 2026 Anton Farygin <rider@altlinux.org> 1:3.9-alt2
 - Fixed the Python bindings build with SWIG 4.5.
 - Fixed the broken _selinux compatibility symlink.
