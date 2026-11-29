@@ -8,7 +8,7 @@
 
 Name: guacamole-server
 Version: 1.6.0
-Release: alt2
+Release: alt3
 
 Summary: Server-side native components that form the Guacamole proxy
 License: Apache-2.0
@@ -27,6 +27,9 @@ Patch1: guacamole-server-1.6.0-fix-nested-socket-initialization.patch
 # src/libguac/wol.c: inet_pton called with a destination buffer size too small
 # https://issues.apache.org/jira/browse/GUACAMOLE-2087
 Patch2: guacamole-server-1.6.0-guacamole-2070.patch
+Patch3: guacamole-server-1.6.0-use-system-extensions.patch
+Patch4: guacamole-server-1.6.0-guacamole-2136-unused-variable.patch
+Patch5: guacamole-server-1.6.0-guacamole-2136-constness.patch
 
 Requires: guacd
 Requires: libguac-client-ssh
@@ -282,6 +285,9 @@ useradd -r -g %username -c 'Guacamole proxy daemon' \
 %attr(750,%username,%username) %_sharedstatedir/guacd/share
 
 %changelog
+* Sun Nov 29 2026 Anton Farygin <rider@altlinux.org> 1.6.0-alt3
+- Fixed build with glibc 2.43 and GCC 16.
+
 * Sun Oct 26 2025 Constantin Sunzow <protvin@altlinux.org> 1.6.0-alt2
 - Split libguac with complience SharedLibsPolicy.
 - Fix FTBFS.
