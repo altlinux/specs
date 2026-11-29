@@ -3,10 +3,13 @@
 %define api_version 1
 %define linter_name %{name}er
 %define linter_lib_name lib%linter_name
+%define gir_vlint_name Vlint
+%define vlint_name vlint
+%define vlint_lib_name lib%vlint_name
 
 Name: vala-lint
 Version: 0.1.0
-Release: alt1.a1d1a7bc.1
+Release: alt2.34124fb3.1
 Epoch: 1
 
 Summary: Check code-style of Vala code files
@@ -34,7 +37,7 @@ code-style errors. Based on the elementary Code-Style guidelines.
 
 %package -n %linter_lib_name%api_version
 Summary: Vala linter library
-Group: Development/C
+Group: System/Libraries
 
 %description -n %linter_lib_name%api_version
 %summary.
@@ -46,6 +49,22 @@ Group: Development/C
 Requires: %linter_lib_name%api_version = %EVR
 
 %description -n %linter_lib_name-devel
+%summary.
+
+%package -n %vlint_lib_name%api_version
+Summary: Vala linter library
+Group: System/Libraries
+
+%description -n %vlint_lib_name%api_version
+%summary.
+
+%package -n %vlint_lib_name-devel
+Summary: Vala linter library development files
+Group: Development/C
+
+Requires: %vlint_lib_name%api_version = %EVR
+
+%description -n %vlint_lib_name-devel
 %summary.
 
 %prep
@@ -78,7 +97,21 @@ ln -s %app_id %buildroot%_bindir/%name
 %_pkgconfigdir/%linter_name-%api_version.pc
 %_vapidir/%linter_name-%api_version.vapi
 
+%files -n %vlint_lib_name%api_version
+%_libdir/%vlint_lib_name-%api_version.so.%api_version
+%_libdir/%vlint_lib_name-%api_version.so.%api_version.*
+
+%files -n %vlint_lib_name-devel
+%_libdir/%vlint_lib_name-%api_version.so
+%_includedir/%vlint_name-%api_version/%vlint_name.h
+%_pkgconfigdir/%vlint_name-%api_version.pc
+%_vapidir/%vlint_name-%api_version.vapi
+%_datadir/gir-1.0/%gir_vlint_name-%api_version.gir
+
 %changelog
+* Sun Nov 29 2026 Vladimir Romanov <rirusha@altlinux.org> 1:0.1.0-alt2.34124fb3.1
+- New snapshot.
+
 * Wed Sep 03 2025 Vladimir Vaskov <rirusha@altlinux.org> 1:0.1.0-alt1.a1d1a7bc.1
 - New snapshot.
 - Started using snapshots for package versioning
