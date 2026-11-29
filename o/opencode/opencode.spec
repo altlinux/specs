@@ -29,7 +29,7 @@
 %global _metainfodir %_datadir/metainfo
 
 Name: opencode
-Version: 2.4.2
+Version: 2.4.3
 Release: alt1
 
 # bun build --compile output carries no DWARF and breaks under eu-strip (see
@@ -366,6 +366,14 @@ fi
 %_metainfodir/ai.opencode.desktop.metainfo.xml
 
 %changelog
+* Sun Nov 29 2026 Nazarov Denis <nenderus@altlinux.org> 2.4.3-alt1
+- Update to 2.4.3
+- Automations management in the desktop client (pause, resume, delete);
+  11 new desktop themes with WCAG 2.2 contrast calibration; OpenMono
+  becomes the default code font; agent files gain a name frontmatter field;
+  built-in tools, Code Mode and MCP OAuth fixes; request bodies to
+  OpenCode endpoints are gzip-compressed
+
 * Thu Nov 26 2026 Nazarov Denis <nenderus@altlinux.org> 2.4.2-alt1
 - Update to 2.4.2
 - GPT-6.2 system prompt; a web fetch "always allow" now allows that site only;
