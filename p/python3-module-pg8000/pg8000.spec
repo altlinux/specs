@@ -3,7 +3,7 @@
 %def_with check
 
 Name: python3-module-%oname
-Version: 1.31.6
+Version: 1.31.7
 Release: alt1
 
 Summary: PostgreSQL interface library
@@ -58,6 +58,9 @@ sed -i '9a version = "%version"' pyproject.toml
 
 
 %changelog
+* Mon Nov 30 2026 Anton Vyatkin <toni@altlinux.org> 1.31.7-alt1
+- New version 1.31.7.
+
 * Wed Oct 28 2026 Anton Vyatkin <toni@altlinux.org> 1.31.6-alt1
 - New version 1.31.6.
 
