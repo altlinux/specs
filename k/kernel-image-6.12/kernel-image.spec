@@ -2,7 +2,7 @@ Name: kernel-image-6.12
 Release: alt1
 %define kernel_src_version	6.12
 %define kernel_base_version	6.12
-%define kernel_sublevel	.119
+%define kernel_sublevel	.120
 %define kernel_extra_version	%nil
 %define kversion	%kernel_base_version%kernel_sublevel%kernel_extra_version
 %define kernel_latest	latest
@@ -613,6 +613,11 @@ check-pesign-helper
 %files checkinstall
 
 %changelog
+* Mon Nov 30 2026 Kernel Bot <kernelbot@altlinux.org> 6.12.120-alt1
+- v6.12.120 (2026-11-30).
+- arm64: dts: rockchip: enable the USB 3.0 host ports on Orange Pi 5 Plus.
+- arm64: dts: rockchip: fix the headphone detection on Orange Pi 5 Plus.
+
 * Mon Nov 23 2026 Kernel Bot <kernelbot@altlinux.org> 6.12.119-alt1
 - v6.12.119 (2026-11-23).
 
