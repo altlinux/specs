@@ -42,12 +42,6 @@
 # Weston renderer: Vulkan
 %def_enable renderer_vulkan
 
-# Weston launcher for systems without logind (removed since 11.0.0)
-%def_disable deprecated_weston_launch
-
-# Compositor: support systemd-logind D-Bus protocol (deprecated since 12.0.0)
-%def_disable launcher_logind
-
 # Compositor: support libseat (enabled by default)
 %def_enable launcher_libseat
 
@@ -90,10 +84,6 @@
 # WebP loading support
 %def_enable image_webp
 
-# List of accessory clients to build and install
-# choices: [ 'calibrator', 'debug', 'info', 'terminal', 'touch-calibrator' ],
-%define tools 'calibrator', 'debug', 'info', 'terminal', 'touch-calibrator'
-
 # Sample clients: toytoolkit demo programs
 %def_enable demo_clients
 
@@ -103,9 +93,6 @@
 
 # Sample clients: optimize window resize performance
 %def_enable resize_pool
-
-# Tools: screen recording decoder tool
-%def_enable wcap_decode
 
 # Tests: output JUnit XML results
 %def_enable test_junit_xml
@@ -121,7 +108,7 @@
 
 Name: weston
 Version: %ver_major.2
-Release: alt1
+Release: alt2
 
 Summary: Reference compositor for Wayland
 Group: Graphical desktop/Other
@@ -216,6 +203,26 @@ Requires: lib%name-devel = %EVR
 %description -n lib%name-protocols
 Header and Library files for doing development with the weston.
 
+%if_enabled backend_rdp
+%package backend-rdp
+Summary: Weston compositor: RDP remote screensharing backend
+Group: System/Libraries
+Requires: lib%name = %EVR
+
+%description backend-rdp
+This package contains the RDP remote screensharing backend for Weston.
+%endif
+
+%if_enabled backend_vnc
+%package backend-vnc
+Summary: Weston compositor: VNC remote screensharing backend
+Group: System/Libraries
+Requires: lib%name = %EVR
+
+%description backend-vnc
+This package contains the VNC remote screensharing backend for Weston.
+%endif
+
 %package devel
 Summary: Development files for weston
 Group: Development/C
@@ -225,15 +232,32 @@ Requires: lib%name-devel = %EVR
 %description devel
 Header files for doing development with the weston.
 
+%if_enabled demo_clients
+%package demo
+Summary: Weston demo clients
+Group: Graphical desktop/Other
+Requires: %name = %EVR
+
+%description demo
+This package contains demo clients for the Weston compositor
+(weston-flower, weston-editor, weston-simple-* and so on).
+%endif
+
+%package session
+Summary: Wayland session desktop file for Weston
+Group: Graphical desktop/Other
+BuildArch: noarch
+Requires: %name = %EVR
+
+%description session
+This package contains the Wayland session desktop file for Weston.
+
 %prep
 %setup
 %patch -p1
-%{?_enable_deprecated_weston_launch:%patch2 -p1 -b .launch_group}
 
 %build
 %meson \
-    %{?_enable_deprecated_weston_launch:-Ddeprecated-weston-launch=true \
-    -Dweston-launch-group=xgrp} \
     --libexecdir=%clientsdir \
     %{subst_enable_meson_bool backend_x11 backend-x11} \
     %{subst_enable_meson_bool renderer_vulkan renderer-vulkan} \
@@ -262,10 +286,13 @@ ln -sf %name/libexec_%{name}.so.%exec_soname \
 
 %files
 %dir %_xdgconfigdir/%name
-%{?_enable_backend_vnc:%_sysconfdir/pam.d/%name-remote-access}
 %config(noreplace) %_xdgconfigdir/%name/%name.ini
-%_bindir/*
-%{?_enable_deprecated_weston_launch:%attr (4710,root,xgrp) %_bindir/weston-launch}
+%_bindir/%name
+# tools
+%_bindir/%name-calibrator
+%_bindir/%name-debug
+%_bindir/%name-terminal
+%_bindir/%name-touch-calibrator
 %dir %_libdir/%name
 %{?_enable_color_management_colord:%_libdir/%name/cms-colord.so}
 %{?_enable_deprecated_color_management_static:%_libdir/%name/cms-static.so}
@@ -285,10 +312,11 @@ ln -sf %name/libexec_%{name}.so.%exec_soname \
 %_libdir/%name/clients/%name-simple-im
 
 %_datadir/%name/
-%_datadir/wayland-sessions/%name.desktop
 %_man1dir/%{name}*
 %_man5dir/%{name}*
 %_man7dir/%{name}*
+%{?_enable_backend_rdp:%exclude %_man7dir/%name-rdp.*}
+%{?_enable_backend_vnc:%exclude %_man7dir/%name-vnc.*}
 
 %doc README*
 
@@ -311,12 +339,10 @@ ln -sf %name/libexec_%{name}.so.%exec_soname \
 %_libdir/lib%name-%api_ver/drm-backend.so
 %{?_enable_deprecated_backend_fbdev:%_libdir/lib%name-%api_ver/fbdev-backend.so}
 %{?_enable_backend_headless:%_libdir/lib%name-%api_ver/headless-backend.so}
-%{?_enable_backend_rdp:%_libdir/lib%name-%api_ver/rdp-backend.so}
 %{?_enable_backend_wayland:%_libdir/lib%name-%api_ver/wayland-backend.so}
 %{?_enable_backend_x11:%_libdir/lib%name-%api_ver/x11-backend.so}
 %{?_enable_color_management_lcms:%_libdir/lib%name-%api_ver/color-lcms.so}
 %{?_enable_backend_pipewire:%_libdir/lib%name-%api_ver/pipewire-backend.so}
-%{?_enable_backend_vnc:%_libdir/lib%name-%api_ver/vnc-backend.so}
 
 %files -n lib%name-devel
 %_includedir/lib%name-%api_ver/
@@ -328,7 +354,40 @@ ln -sf %name/libexec_%{name}.so.%exec_soname \
 %_datadir/lib%name-%api_ver/protocols/
 %_datadir/pkgconfig/lib%name-%api_ver-protocols.pc
 
+%if_enabled demo_clients
+%files demo
+%_bindir/*
+%exclude %_bindir/%name
+%exclude %_bindir/%name-calibrator
+%exclude %_bindir/%name-debug
+%exclude %_bindir/%name-terminal
+%exclude %_bindir/%name-touch-calibrator
+%endif
+
+%if_enabled backend_rdp
+%files backend-rdp
+%_libdir/lib%name-%api_ver/rdp-backend.so
+%_man7dir/%name-rdp.*
+%endif
+
+%if_enabled backend_vnc
+%files backend-vnc
+%_sysconfdir/pam.d/%name-remote-access
+%_libdir/lib%name-%api_ver/vnc-backend.so
+%_man7dir/%name-vnc.*
+%endif
+
+%files session
+%dir %_datadir/wayland-sessions
+%_datadir/wayland-sessions/%name.desktop
+
 %changelog
+* Mon Nov 30 2026 Yuri N. Sedunov <aris@altlinux.org> 16.0.2-alt2
+- rdp/vnc backends, demo clients and wayland-sessions file
+  split out into subpackages (rdp/vnc man pages included) (ALT #61553)
+- dropped obsolete weston-launch leftovers (removed upstream since 11.0.0)
+- co-authored with Alice AI :)
+
 * Mon Oct 26 2026 Yuri N. Sedunov <aris@altlinux.org> 16.0.2-alt1
 - 16.0.2
 
