@@ -1,7 +1,7 @@
 %define _unpackaged_files_terminate_build 1
 %define _stripped_files_terminate_build 1
 %set_verify_elf_method strict
-%set_gcc_version 14
+%set_gcc_version %__gcc_version_base
 
 %define mpiimpl openmpi
 %define mpidir %_libdir/%mpiimpl
@@ -10,12 +10,13 @@
 
 Name: babel
 Version: 2.0.0
-Release: alt10
+Release: alt12
+
 Summary: Language tool for high-performance scientific computing community
 License: LGPLv2.1
 Group: Sciences/Mathematics
-Url: http://www.llnl.gov/CASC/components/babel.html
 
+Url: http://www.llnl.gov/CASC/components/babel.html
 Source: %name-%version.tar
 Patch1: babel-2.0.0-alt-cast-array.patch
 
@@ -52,45 +53,34 @@ BuildRequires: jpackage-1.8-compat
 BuildRequires: jpackage-default
 %endif
 
+%define desc \
+Babel is a language interoperability tool intended for use by\
+the high-performance scientific computing community.  Developed\
+by the Components project (http://www.llnl.gov/CASC/components)\
+at Lawrence Livermore National Laboratory, Babel supports the\
+Scientific Interface Definition Language (SIDL) for the language-\
+independent declaration of interfaces associated with scientific\
+software packages.\
+\
+The Babel tool, applied to a SIDL file, results in the automatic\
+generation of the associated skeleton and stub source files.  The\
+Babel user then need only add the necessary code to the _Impl source\
+files to complete the provision of a language-independent interface\
+to the package described by the SIDL file.  The languages currently\
+supported by Babel are C, C++, F77, F90, Java and Python.
 
 %description
-  Babel is a language interoperability tool intended for use by
-the high-performance scientific computing community.  Developed
-by the Components project (http://www.llnl.gov/CASC/components)
-at Lawrence Livermore National Laboratory, Babel supports the
-Scientific Interface Definition Language (SIDL) for the language-
-independent declaration of interfaces associated with scientific
-software packages.
+%desc
 
-  The Babel tool, applied to a SIDL file, results in the automatic
-generation of the associated skeleton and stub source files.  The
-Babel user then need only add the necessary code to the _Impl source
-files to complete the provision of a language-independent interface
-to the package described by the SIDL file.  The languages currently
-supported by Babel are C, C++, F77, F90, Java and Python.  
-
-This package contains main compiler files. Conflicts with Open Babel, because
-contains another file named 'babel' in /usr/bin.
+This package contains main compiler files. Conflicts with Open Babel,
+because contains another file named 'babel' in /usr/bin.
 
 %package -n lib%name
 Summary: Shared libraries of Babel
 Group: System/Libraries
 
 %description -n lib%name
-  Babel is a language interoperability tool intended for use by
-the high-performance scientific computing community.  Developed
-by the Components project (http://www.llnl.gov/CASC/components)
-at Lawrence Livermore National Laboratory, Babel supports the
-Scientific Interface Definition Language (SIDL) for the language-
-independent declaration of interfaces associated with scientific
-software packages.
-
-  The Babel tool, applied to a SIDL file, results in the automatic
-generation of the associated skeleton and stub source files.  The
-Babel user then need only add the necessary code to the _Impl source
-files to complete the provision of a language-independent interface
-to the package described by the SIDL file.  The languages currently
-supported by Babel are C, C++, F77, F90, Java and Python.  
+%desc
 
 This package contains shared libraries of Babel.
 
@@ -106,20 +96,7 @@ Requires: python-module-sidl = %EVR
 %endif
 
 %description -n lib%name-devel
-  Babel is a language interoperability tool intended for use by
-the high-performance scientific computing community.  Developed
-by the Components project (http://www.llnl.gov/CASC/components)
-at Lawrence Livermore National Laboratory, Babel supports the
-Scientific Interface Definition Language (SIDL) for the language-
-independent declaration of interfaces associated with scientific
-software packages.
-
-  The Babel tool, applied to a SIDL file, results in the automatic
-generation of the associated skeleton and stub source files.  The
-Babel user then need only add the necessary code to the _Impl source
-files to complete the provision of a language-independent interface
-to the package described by the SIDL file.  The languages currently
-supported by Babel are C, C++, F77, F90, Java and Python.  
+%desc
 
 This package contains development files for Babel.
 
@@ -130,20 +107,7 @@ Requires: lib%name = %EVR
 %setup_python_module sidl
 
 %description -n python-module-sidl
-  Babel is a language interoperability tool intended for use by
-the high-performance scientific computing community.  Developed
-by the Components project (http://www.llnl.gov/CASC/components)
-at Lawrence Livermore National Laboratory, Babel supports the
-Scientific Interface Definition Language (SIDL) for the language-
-independent declaration of interfaces associated with scientific
-software packages.
-
-  The Babel tool, applied to a SIDL file, results in the automatic
-generation of the associated skeleton and stub source files.  The
-Babel user then need only add the necessary code to the _Impl source
-files to complete the provision of a language-independent interface
-to the package described by the SIDL file.  The languages currently
-supported by Babel are C, C++, F77, F90, Java and Python.  
+%desc
 
 This package contains python support extension modules for sidl.
 
@@ -154,20 +118,7 @@ Requires: lib%name = %EVR
 %setup_python_module sidlx
 
 %description -n python-module-sidlx
-  Babel is a language interoperability tool intended for use by
-the high-performance scientific computing community.  Developed
-by the Components project (http://www.llnl.gov/CASC/components)
-at Lawrence Livermore National Laboratory, Babel supports the
-Scientific Interface Definition Language (SIDL) for the language-
-independent declaration of interfaces associated with scientific
-software packages.
-
-  The Babel tool, applied to a SIDL file, results in the automatic
-generation of the associated skeleton and stub source files.  The
-Babel user then need only add the necessary code to the _Impl source
-files to complete the provision of a language-independent interface
-to the package described by the SIDL file.  The languages currently
-supported by Babel are C, C++, F77, F90, Java and Python.  
+%desc
 
 This package contains python support experimental extension modules for sidl.
 
@@ -180,20 +131,7 @@ Requires: java >= 1.5.0
 Requires: xml-commons-apis
 
 %description j
-  Babel is a language interoperability tool intended for use by
-the high-performance scientific computing community.  Developed
-by the Components project (http://www.llnl.gov/CASC/components)
-at Lawrence Livermore National Laboratory, Babel supports the
-Scientific Interface Definition Language (SIDL) for the language-
-independent declaration of interfaces associated with scientific
-software packages.
-
-  The Babel tool, applied to a SIDL file, results in the automatic
-generation of the associated skeleton and stub source files.  The
-Babel user then need only add the necessary code to the _Impl source
-files to complete the provision of a language-independent interface
-to the package described by the SIDL file.  The languages currently
-supported by Babel are C, C++, F77, F90, Java and Python.  
+%desc
 
 This package contains Babel java packages.
 
@@ -203,20 +141,7 @@ Group: Development/Other
 BuildArch: noarch
 
 %description common
-  Babel is a language interoperability tool intended for use by
-the high-performance scientific computing community.  Developed
-by the Components project (http://www.llnl.gov/CASC/components)
-at Lawrence Livermore National Laboratory, Babel supports the
-Scientific Interface Definition Language (SIDL) for the language-
-independent declaration of interfaces associated with scientific
-software packages.
-
-  The Babel tool, applied to a SIDL file, results in the automatic
-generation of the associated skeleton and stub source files.  The
-Babel user then need only add the necessary code to the _Impl source
-files to complete the provision of a language-independent interface
-to the package described by the SIDL file.  The languages currently
-supported by Babel are C, C++, F77, F90, Java and Python.  
+%desc
 
 This package contains Babel common files.
 
@@ -226,20 +151,7 @@ Group: Development/Documentation
 BuildArch: noarch
 
 %description javadoc
-  Babel is a language interoperability tool intended for use by
-the high-performance scientific computing community.  Developed
-by the Components project (http://www.llnl.gov/CASC/components)
-at Lawrence Livermore National Laboratory, Babel supports the
-Scientific Interface Definition Language (SIDL) for the language-
-independent declaration of interfaces associated with scientific
-software packages.
-
-  The Babel tool, applied to a SIDL file, results in the automatic
-generation of the associated skeleton and stub source files.  The
-Babel user then need only add the necessary code to the _Impl source
-files to complete the provision of a language-independent interface
-to the package described by the SIDL file.  The languages currently
-supported by Babel are C, C++, F77, F90, Java and Python.  
+%desc
 
 This package contains Javadoc for Babel.
 
@@ -249,23 +161,9 @@ Group: Development/Documentation
 BuildArch: noarch
 
 %description manual
-  Babel is a language interoperability tool intended for use by
-the high-performance scientific computing community.  Developed
-by the Components project (http://www.llnl.gov/CASC/components)
-at Lawrence Livermore National Laboratory, Babel supports the
-Scientific Interface Definition Language (SIDL) for the language-
-independent declaration of interfaces associated with scientific
-software packages.
-
-  The Babel tool, applied to a SIDL file, results in the automatic
-generation of the associated skeleton and stub source files.  The
-Babel user then need only add the necessary code to the _Impl source
-files to complete the provision of a language-independent interface
-to the package described by the SIDL file.  The languages currently
-supported by Babel are C, C++, F77, F90, Java and Python.  
+%desc
 
 This package contains user manual for Babel.
-
 
 %prep
 %setup
@@ -425,6 +323,14 @@ done
 %_docdir/%name
 
 %changelog
+* Mon Nov 30 2026 Michael Shigorin <mike@altlinux.org> 2.0.0-alt12
+- NMU: un-hardwire gcc version required for build
+
+* Mon Nov 30 2026 Michael Shigorin <mike@altlinux.org> 2.0.0-alt11
+- NMU: fix FTBFS on e2k: lcc only pretends gcc11 so far,
+  but 2.0.0-alt7 used to build just fine
+- minor spec cleanups
+
 * Sun Sep 20 2026 Andrew A. Vasilyev <andy@altlinux.org> 2.0.0-alt10
 - NMU: fix FTBFS with gcc14
 
