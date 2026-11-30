@@ -1,5 +1,5 @@
 Name: python3-module-aioesphomeapi
-Version: 46.31.0
+Version: 46.33.0
 Release: alt1
 
 Summary: Python API to ESPHome devices
@@ -45,6 +45,9 @@ BuildRequires(pre): rpm-build-pyproject
 %python3_sitelibdir/aioesphomeapi-%version.dist-info
 
 %changelog
+* Mon Nov 30 2026 Sergey Bolshakov <sbolshakov@altlinux.org> 46.33.0-alt1
+- 46.33.0 released
+
 * Thu Nov 26 2026 Sergey Bolshakov <sbolshakov@altlinux.org> 46.31.0-alt1
 - 46.31.0 released
 
