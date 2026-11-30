@@ -1,4 +1,5 @@
 %define _unpackaged_files_terminate_build 1
+%define _stripped_files_terminate_build 1
 
 %define soname 0
 
@@ -9,7 +10,7 @@
 
 Name: collada-dom
 Version: 2.5.0
-Release: alt1
+Release: alt2
 
 Summary: COLLADA Document Object Model (DOM) C++ Library
 License: MIT
@@ -18,7 +19,7 @@ Url: https://github.com/rdiankov/collada-dom
 Vcs: https://github.com/rdiankov/collada-dom
 
 Source: %name-%version.tar
-Patch0: collada-dom-2.5.0-altlinux-boost-1.85-compat.patch
+Patch0: %name-%version-alt.patch
 
 BuildRequires(pre): rpm-build-cmake
 BuildRequires: gcc-c++
@@ -71,13 +72,16 @@ rm -rf ./dom/external-libs
 
 %files -n libcollada-dom-devel
 %doc licenses/license_e.txt licenses/dom_license_e.txt
-%_includedir/collada-dom%version_majmin/*
+%_includedir/collada-dom%version_majmin/
 %_libdir/libcollada-dom%version_majmin-dp.so
 %_pkgconfigdir/collada-dom.pc
 %_pkgconfigdir/collada-dom-141.pc
 %_pkgconfigdir/collada-dom-150.pc
-%_cmakedir/collada_dom-%version_majmin/*
+%_cmakedir/collada_dom-%version_majmin/
 
 %changelog
+* Mon Nov 30 2026 Pavel Petrykin <silverducks@altlinux.org> 2.5.0-alt2
+- Fix FTBFS: Compatibility with GCC16.
+
 * Fri Nov 7 2025 Pavel Petrykin <silverducks@altlinux.org> 2.5.0-alt1
 - Initial build for Alt Linux.
