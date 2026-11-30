@@ -1,6 +1,6 @@
 Name: installer-distro-jeos
-Version: 0.3
-Release: alt2
+Version: 0.4
+Release: alt1
 
 Summary: Installer configuration for JeOS
 License: GPL-2.0-or-later
@@ -40,6 +40,7 @@ Requires: installer-common-stage3
 # modules
 Requires: alterator-net-eth
 Requires: alterator-root
+Requires: alterator-luks
 
 %description stage3
 This package contains installer configuration
@@ -63,6 +64,9 @@ cp -a * %buildroot%install2dir/
 %files stage3
 
 %changelog
+* Mon Nov 30 2026 Anton Midyukov <antohami@altlinux.org> 0.4-alt1
+- Add installer step luks (Closes: 61705).
+
 * Sat Dec 13 2025 Anton Midyukov <antohami@altlinux.org> 0.3-alt2
 - stage2: remove dependency on installer-common-stage2
 
