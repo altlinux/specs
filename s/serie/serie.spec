@@ -1,7 +1,7 @@
 %def_with check
 
 Name:    serie
-Version: 0.9.2
+Version: 0.11.1
 Release: alt1
 
 Summary: A rich git commit graph in your terminal, like magic
@@ -43,6 +43,9 @@ install -vpD %SOURCE2 .cargo/config.toml
 %_bindir/serie
 
 %changelog
+* Mon Nov 30 2026 Ilya Sorochan <k0tran@altlinux.org> 0.11.1-alt1
+- Update version.
+
 * Sat Oct 03 2026 Ilya Sorochan <k0tran@altlinux.org> 0.9.2-alt1
 - Update version.
 
