@@ -1,5 +1,5 @@
 Name: apt-repo-tools
-Version: 0.11
+Version: 0.12
 Release: alt1
 
 Summary: Utilities to create APT repositories
@@ -47,6 +47,12 @@ mkdir -p %buildroot/var/cache/apt/gen{pkg,src}list
 %dir /var/cache/apt/gensrclist
 
 %changelog
+* Wed Oct 14 2026 Arseny Maslennikov <arseny@altlinux.org> 0.12-alt1
+- genbasedir:
+  + Explicitly use "xz -T1" to compress small inputs.
+  + For large inputs, replace ad-hoc xz(1) parallel compression
+    with "xz -T0".
+
 * Wed Apr 08 2026 Gleb F-Malinovskiy <glebfm@altlinux.org> 0.11-alt1
 - genbasedir (thx respublica@):
  + Add --no-compression option to generate lists without compression.
