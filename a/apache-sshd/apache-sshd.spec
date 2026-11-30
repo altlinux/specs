@@ -1,7 +1,7 @@
 Epoch:          1
 Name:           apache-sshd
-Version:        2.17.1
-Release:        alt1.1
+Version:        2.20.1
+Release:        alt1
 
 Summary:        Apache MINA sshd is a comprehensive Java library for client- and server-side SSH
 License:        Apache-2.0 AND ISC
@@ -13,8 +13,9 @@ Source0:        %name-%version.tar
 
 Patch0:         0001-Avoid-optional-dependency-on-native-tomcat-APR-libra.patch
 
-BuildRequires(pre):  maven-local
+BuildRequires(pre):  rpm-macros-java
 BuildRequires:  jpackage-default
+BuildRequires:  maven-local
 
 BuildRequires:  mvn(org.apache:apache:pom:)
 BuildRequires:  mvn(org.apache.felix:maven-bundle-plugin)
@@ -71,6 +72,9 @@ rm -rv sshd-core/src/main/java/org/apache/sshd/agent/unix
 %doc CHANGES.md LICENSE.txt NOTICE.txt assembly/src/main/legal/licenses/jbcrypt.txt
 
 %changelog
+* Fri Nov 27 2026 Evgeniy Serov <scala@altlinux.org> 1:2.20.1-alt1
+- Automatically updated to 2.20.1.
+
 * Wed Mar 04 2026 Evgeniy Serov <scala@altlinux.org> 1:2.17.1-alt1.1
 - Cosmetic fixes.
 
