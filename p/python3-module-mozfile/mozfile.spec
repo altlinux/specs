@@ -2,7 +2,7 @@
 %define oname mozfile
 
 Name: python3-module-%oname
-Version: 3.0.0
+Version: 3.1.0
 Release: alt1
 
 Summary: Library of file utilities for use in Mozilla testing
@@ -10,11 +10,13 @@ License: MPL-2.0
 Group: Development/Python3
 Url: https://pypi.python.org/pypi/mozfile/
 
-Source0: https://files.pythonhosted.org/packages/25/f8/a1f0076490d50dbe8bdcf15df97856a4734f459aaf0a4d42c64a11ab7231/%oname-%version.tar.gz
+Source: %name-%version.tar
 
 BuildArch: noarch
 
 BuildRequires(pre): rpm-build-python3
+BuildRequires: python3-module-setuptools
+BuildRequires: python3-module-wheel
 
 %py3_provides %oname
 
@@ -22,21 +24,24 @@ BuildRequires(pre): rpm-build-python3
 Library of file utilities for use in Mozilla testing.
 
 %prep
-%setup -q -n %{oname}-%{version}
+%setup
 
 %build
-%python3_build_debug
+%pyproject_build
 
 %install
-%python3_install
+%pyproject_install
 
 %files
 %doc PKG-INFO
 %python3_sitelibdir/%oname
-%python3_sitelibdir/%oname-%version-*.egg-info
+%python3_sitelibdir/%oname-%version.dist-info
 
 
 %changelog
+* Mon Nov 30 2026 Anton Vyatkin <toni@altlinux.org> 3.1.0-alt1
+- new version 3.1.0
+
 * Thu Mar 02 2023 Anton Vyatkin <toni@altlinux.org> 3.0.0-alt1
 - new version 3.0.0
 
