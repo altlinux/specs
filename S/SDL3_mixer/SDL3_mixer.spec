@@ -1,5 +1,5 @@
 Name: SDL3_mixer
-Version: 3.2.4
+Version: 3.2.6
 Release: alt1
 
 Summary: Simple DirectMedia Layer - Sample Mixer Library
@@ -79,6 +79,9 @@ libraries.
 %_libdir/cmake/%name
 
 %changelog
+* Mon Nov 30 2026 Nazarov Denis <nenderus@altlinux.org> 3.2.6-alt1
+- New version 3.2.6.
+
 * Wed Jun 03 2026 Nazarov Denis <nenderus@altlinux.org> 3.2.4-alt1
 - New version 3.2.4.
 
