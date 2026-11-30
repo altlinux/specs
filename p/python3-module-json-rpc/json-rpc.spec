@@ -3,7 +3,7 @@
 %def_with check
 
 Name: python3-module-%oname
-Version: 1.15.0
+Version: 1.15.2
 Release: alt1
 
 Summary: JSON-RPC transport realisation
@@ -12,7 +12,6 @@ Group: Development/Python3
 Url: https://pypi.org/project/json-rpc/
 
 Source: %oname-%version.tar
-Patch0: port-on-new-django.patch
 
 BuildArch: noarch
 
@@ -45,7 +44,6 @@ This package contains tests for %oname.
 
 %prep
 %setup -q -n %oname-%version
-%patch0 -p2
 
 sed -i 's|#!/usr/bin/env python|#!/usr/bin/env python3|' \
     $(find ./ -name '*.py')
@@ -69,6 +67,9 @@ sed -i 's|#!/usr/bin/env python|#!/usr/bin/env python3|' \
 
 
 %changelog
+* Mon Nov 30 2026 Anton Vyatkin <toni@altlinux.org> 1.15.2-alt1
+- new version 1.15.2
+
 * Mon Jun 12 2023 Anton Vyatkin <toni@altlinux.org> 1.15.0-alt1
 - Version updated to 1.15.0.
 
