@@ -2,7 +2,7 @@
 %define oname mozinfo
 
 Name: python3-module-%oname
-Version: 1.2.3
+Version: 2.0.0
 Release: alt1
 
 Summary: Library to get system information for use in Mozilla testing
@@ -16,8 +16,6 @@ Source: %oname-%version.tar
 BuildRequires(pre): rpm-build-python3
 BuildRequires: python3-module-setuptools
 BuildRequires: python3-module-wheel
-
-Requires: python3-module-six
 
 Conflicts: python-module-%oname
 
@@ -41,6 +39,9 @@ Library to get system information for use in Mozilla testing.
 
 
 %changelog
+* Mon Nov 30 2026 Anton Vyatkin <toni@altlinux.org> 2.0.0-alt1
+- new version 2.0.0
+
 * Mon Jul 31 2023 Anton Vyatkin <toni@altlinux.org> 1.2.3-alt1
 - new version 1.2.3
 
