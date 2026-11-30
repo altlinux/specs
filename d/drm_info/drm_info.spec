@@ -2,7 +2,7 @@
 %def_enable man
 
 Name: drm_info
-Version: 2.10.0
+Version: 2.11.0
 Release: alt1
 
 Summary: Small utility to dump info about DRM devices
@@ -49,6 +49,9 @@ BuildRequires: pkgconfig(json-c) >= 0.14 libpci-devel
 %doc README*
 
 %changelog
+* Mon Nov 30 2026 Yuri N. Sedunov <aris@altlinux.org> 2.11.0-alt1
+- 2.11.0
+
 * Thu Jun 04 2026 Yuri N. Sedunov <aris@altlinux.org> 2.10.0-alt1
 - 2.10.0
 
