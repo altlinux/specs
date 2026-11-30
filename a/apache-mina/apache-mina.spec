@@ -1,5 +1,5 @@
 Name:           apache-mina
-Version:        2.2.5
+Version:        2.2.10
 Release:        alt1
 
 Summary:        Apache MINA
@@ -10,8 +10,9 @@ VCS:            https://github.com/apache/mina
 
 Source0:        %name-%version.tar
 
-BuildRequires(pre):  maven-local
+BuildRequires(pre):  rpm-macros-java
 BuildRequires:  jpackage-default
+BuildRequires:  maven-local
 
 BuildRequires:  mvn(org.apache:apache:pom:)
 BuildRequires:  mvn(org.apache.felix:maven-bundle-plugin)
@@ -86,6 +87,7 @@ Group:          Development/Java
 %pom_remove_plugin :maven-enforcer-plugin
 %pom_remove_plugin :maven-release-plugin
 %pom_remove_plugin :maven-site-plugin
+%pom_remove_plugin :apache-rat-plugin
 
 # requires Spring
 %pom_disable_module mina-integration-xbean
@@ -116,6 +118,9 @@ Group:          Development/Java
 %files -n mina-statemachine -f .mfiles-mina-statemachine
 
 %changelog
+* Fri Nov 27 2026 Evgeniy Serov <scala@altlinux.org> 2.2.10-alt1
+- Automatically updated to 2.2.10.
+
 * Mon Apr 20 2026 Evgeniy Serov <scala@altlinux.org> 2.2.5-alt1
 - Updated to 2.2.5.
 - Returned to Sisyphus.
