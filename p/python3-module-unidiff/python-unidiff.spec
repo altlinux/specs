@@ -1,30 +1,50 @@
-Name:		python3-module-unidiff
-Version:	0.1
-Release:	alt1.3
-License:	MIT
-Source:		v%{version}.tar.gz
-Group:		Development/Python3
-Summary:	Parse and interact with unified diff data
-BuildArch:	noarch
-URL:		https://github.com/matiasb/python-unidiff
-BuildPreReq:	rpm-build-python3
+%def_with check
+
+Name:               python3-module-unidiff
+Version:            1.0.1
+Release:            alt1
+
+Summary:            Parse and interact with unified diff data
+License:            MIT
+Group:              Development/Python3
+Url:                https://pypi.org/project/unidiff
+Vcs:                https://github.com/matiasb/python-unidiff
+
+Source:             %name-%version.tar
+
+BuildArch:          noarch
+
+BuildRequires(pre): rpm-build-python3
+BuildRequires:      python3-module-setuptools python3-module-wheel
 
 %description
 Simple Python library to parse and interact with unified diff data.
 
 %prep
-%setup -n python-unidiff-%version
+%setup
 
 %build
-%python3_build
+%pyproject_build
 
 %install
-%python3_install
+%pyproject_install
+
+%check
+%pyproject_run_pytest
 
 %files
-%python3_sitelibdir_noarch/*
+%doc LICENSE *.md
+%_bindir/unidiff
+%python3_sitelibdir/unidiff
+%python3_sitelibdir/%{pyproject_distinfo unidiff}
 
 %changelog
+* Mon Nov 30 2026 Nikita Shmatko <nash@altlinux.org> 1.0.1-alt1
+- New version 1.0.1.
+- Switched to pyproject build macros.
+- Enabled tests.
+- Packaged the license and README.
+
 * Fri Jul 23 2021 Grigory Ustinov <grenka@altlinux.org> 0.1-alt1.3
 - Drop python2 support.
 
