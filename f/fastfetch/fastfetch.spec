@@ -2,7 +2,7 @@
 
 Name: fastfetch
 Version: 2.72.0
-Release: alt1
+Release: alt2
 
 Summary: Like neofetch, but much faster because written in c
 License: MIT
@@ -41,6 +41,10 @@ BuildRequires: librpm-devel
 BuildRequires: libelf-devel
 BuildRequires: chafa-devel
 
+%ifarch %e2k
+BuildRequires: clang
+%endif
+
 %description
 fastfetch is a neofetch-like tool for fetching system information and
 displaying them in a pretty way. It is written in c to achieve much better
@@ -65,7 +69,11 @@ BuildArch: noarch
     ENABLE_WAYLAND=ON \
     ENABLE_DRM=ON \
     ENABLE_DRM_AMDGPU=ON \
-    ENABLE_RPM=ON
+    ENABLE_RPM=ON \
+%ifarch %e2k
+    -DCMAKE_C{_COMPILER=clang,XX_COMPILER=clang++} \
+%endif
+    %nil
 %cmake_build
 
 %check
@@ -87,6 +95,9 @@ BuildArch: noarch
 %_datadir/zsh/site-functions/_fastfetch
 
 %changelog
+* Mon Nov 30 2026 Michael Shigorin <mike@altlinux.org> 2.72.0-alt2
+- NMU: build with clang on e2k (c++23)
+
 * Sun Nov 29 2026 Aleksandr Shamaraev <shad@altlinux.org> 2.72.0-alt1
 - 2.71.0 -> 2.72.0
 
