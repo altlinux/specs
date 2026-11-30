@@ -1,7 +1,9 @@
 %define _unpackaged_files_terminate_build 1
 %define service service-samba-ad
+%define module_name alterator_service_samba_ad
+%define schema_name service_samba_ad.schema.json
 Name: alterator-service-samba-ad
-Version: 0.7.10
+Version: 0.8.5
 Release: alt1
 
 Summary: Service for Samba AD management
@@ -10,73 +12,162 @@ Group: System/Configuration/Other
 URL: https://altlinux.space/alterator/alterator-service-samba-ad
 
 BuildArch: noarch
-Source: %name-%version.tar
+Source0: %name-%version.tar
+Source1: %pyproject_deps_config_name
 
 BuildRequires(pre): rpm-macros-alterator
+BuildRequires(pre): rpm-build-pyproject
 BuildRequires: alterator-entry
-%ifnarch %e2k
-BuildRequires: shellcheck
-%endif
+# PyPI names differ from ALT RPM names; the Python subpackage requires them explicitly.
+%add_pyproject_deps_runtime_filter '^dbus-python$' '^python-augeas$' '^pygobject$'
+%pyproject_runtimedeps_metadata
+%pyproject_builddeps_build
 
 Requires: alterator-module-executor >= 0.1.29
 Requires: alterator-interface-service
 Requires: alterator-entry >= 0.4.8
-Requires: samba-dc
-Requires: krb5-kinit
-Requires: ldb-tools
-Requires: samba-doc
-Requires: samba-dcerpc
-Requires: samba-winbind
-Requires: samba-winbind-clients
+Requires: task-samba-dc
+Requires: task-auth-ad-winbind
+Requires: gpupdate
 Requires: diag-domain-controller >= 0.4.5-alt1
 Requires: alterator-service-chrony >= 0.4-alt1
-
+Requires: samba-extension-laps-v2-schema >= 0.2-alt1
 %description
 Service for Samba AD management.
 
+%package -n python3-module-alterator-service-samba-ad
+summary: Python3 module for Samba AD service
+Group: Development/Python3
+Requires: python3-module-dbus
+Requires: python3-module-pygobject3-nox
+Requires: python3-module-augeas >= 1.2.0
+Requires: libkrb5
+Requires: systemd-analyze
+
+%description -n python3-module-alterator-service-samba-ad
+%summary.
+
 %prep
 %setup
+%pyproject_deps_resync_build
+%pyproject_deps_resync_metadata
+
+%build
+%pyproject_build
 
 %install
+%pyproject_install
 mkdir -p %buildroot%_alterator_datadir/services
-mkdir -p %buildroot%_datadir/%name
+mkdir -p %buildroot%_datadir/%name/schemas
 mkdir -p %buildroot%_localstatedir/alterator/service/samba-ad
 mkdir -p %buildroot%_localstatedir/alterator/service/samba-ad/config-backup
 
 install -p -D -m755 %service %buildroot%_bindir/%service
-install -p -D -m755 %service-bind %buildroot%_bindir/%service-bind
-install -p -D -m755 %service-status %buildroot%_bindir/%service-status
-install -p -D -m755 %service-configure %buildroot%_bindir/%service-configure
-install -p -D -m755 %service-functions %buildroot%_bindir/%service-functions
-install -p -D -m755 %service-entry-update %buildroot%_bindir/%service-entry-update
 install -p -D -m644 alterator/%service.backend %buildroot%_alterator_datadir/backends/%service.backend
 install -p -D -m644 alterator/%service.service %buildroot%_alterator_datadir/services/%service.service
-install -pDm 644 %service.bash-completion \
+install -p -D -m644 alterator/%service.service %buildroot%_datadir/%name/%service.service
+install -p -D -m644 schemas/%schema_name %buildroot%_datadir/%name/schemas/%schema_name
+install -p -D -m644 %service.bash-completion \
      %buildroot%_datadir/bash-completion/completions/%service
 
 %check
 find ./alterator/ -type f -exec alterator-entry validate {} \+
-%ifnarch %e2k
-find service-* -type f -exec shellcheck {} \+
-%endif
-
-%post
-/usr/bin/service-samba-ad-entry-update "true" &>/dev/null
 
 %files
 %_bindir/%service
-%_bindir/%service-bind
-%_bindir/%service-status
-%_bindir/%service-configure
-%_bindir/%service-functions
-%_bindir/%service-entry-update
 %_alterator_datadir/backends/%service.backend
 %_alterator_datadir/services/%service.service
 %_datadir/bash-completion/completions/%service
+%_datadir/%name/schemas/%schema_name
+%_datadir/%name/%service.service
 %_localstatedir/alterator/service/samba-ad/
-%_localstatedir/alterator/service/samba-ad/config-backup
+
+%files -n python3-module-alterator-service-samba-ad
+%dir %python3_sitelibdir/%module_name
+%python3_sitelibdir/%module_name/*.py
+%python3_sitelibdir/%module_name/__pycache__/
+%python3_sitelibdir/%module_name/configuration/
+%python3_sitelibdir/%module_name/core/
+%python3_sitelibdir/%module_name/samba/
+%python3_sitelibdir/%module_name/services/
+%python3_sitelibdir/%{pyproject_distinfo %module_name}
 
 %changelog
+* Mon Nov 30 2026 Evgenii Sozonov <arzdez@altlinux.org> 0.8.5-alt1
+- Make domain backup database checks opt-in
+- Restore original host configuration after domain recovery
+- Defer BIND configuration validation to service startup
+- Refuse SYSVOL sync from an empty policy tree
+- Show live SYSVOL roles before configuration
+- Render Samba AD service metadata on demand
+
+* Thu Nov 19 2026 Evgenii Sozonov <arzdez@altlinux.org> 0.8.4-alt1
+- Defer BIND configuration validation to service startup
+- Refuse SYSVOL sync from an empty policy tree
+- Show live SYSVOL roles before configuration
+- Render Samba AD service metadata on demand
+
+* Wed Nov 11 2026 Evgenii Sozonov <arzdez@altlinux.org> 0.8.3-alt1
+- Format Kerberos configuration module
+- Map D-Bus and Augeas runtime dependencies to ALT package names
+- Handle systemd configuration and effective SYSVOL timer schedules
+- Prepare and validate BIND include trees before replacing
+  configuration
+- Introduce guarded file IO and dedicated Samba, Kerberos and
+  NSS editors
+- Harden domain lifecycle, recovery and configuration contracts
+- Manage systemd units synchronously through dbus-python
+- Serve Info without collecting or persisting domain status
+- Align runtime dependencies with Samba DC and LAPSv2 schema
+- Preserve host settings across domain deployment and reset
+- Track service integration guides and refresh the module map
+- Align CLI version, completion and package metadata and remove
+  stale code
+- Keep functional-level metadata valid at the maximum supported level
+- Sanitize all administrative passwords before atomically saving
+  status
+- Document LAPSv2 schema setup and role-aware parameter visibility
+- Add explicit LAPSv2 schema preparation on the Schema Master
+- Make repeated Configure preserve applied domain settings
+- Allow overriding the SYSVOL receiver synchronization interval
+- Refresh role-aware SYSVOL metadata before returning Info
+- Accept new SSH source keys during SYSVOL setup
+- Wait for domain NSS after restarting Samba
+- Integrate DC client support into the main service
+- Add sysvol sync support
+
+* Thu Oct 29 2026 Evgenii Sozonov <arzdez@altlinux.org> 0.8.2-alt1
+- Add sysvol sync support
+
+* Tue Oct 06 2026 Evgenii Sozonov <arzdez@altlinux.org> 0.8.1-alt1
+- Restore DC client settings when configure explicitly disables
+  the profile
+- Add per-operation debug logging while preserving samba-tool output
+- Declare DNS dependencies for join prerequisite checks
+- Fix incorrect dns settings when used networkmanager
+- Keep BIND forwarders when configure omits the parameter
+- Preserve explicitly configured BIND access restrictions
+- Reverse Samba DNS migration during configuration rollback
+- Avoid exposing input values in validation errors
+- Keep generated BIND logging outside the options block
+- Check deployment state before stopping domain services
+- Fail closed when Samba domain state cannot be read
+
+* Fri Sep 04 2026 Evgenii Sozonov <arzdez@altlinux.org> 0.8-alt1
+- Set kerberos auth required. Disable NTLM auth in join function
+- Change password getting method
+- Remove undeloy state marker
+- Move DC client setup to subpackage
+- Hide realm and hostname in configure actions
+- Disable run samba service if bind failed
+- Fix server role leaking into configure parameters
+- switch default auth method to kerberos
+- Update readme
+- Keep computer hostname lowercase
+- Add setup for resolv.conf
+- Add restore and backup functions
+- The project has been rewritten in Python
+
 * Fri Apr 17 2026 Evgenii Sozonov <arzdez@altlinux.org> 0.7.10-alt1
 - Refactor remove_sensitive_data to recursively strip sensitive
   fields from JSON input
@@ -84,10 +175,19 @@ find service-* -type f -exec shellcheck {} \+
 * Mon Apr 13 2026 Evgenii Sozonov <arzdez@altlinux.org> 0.7.9-alt1
 - Enhance resolvconf configuration handling and improve network
   manager checks
-- Remove admin password from global keys
-- Change parameters parser in provision function
-- Change parameters parser in join function"
-- Add password roles
+
+* Thu Feb 26 2026 Evgenii Sozonov <arzdez@altlinux.org> 0.7.8-alt1
+- Fix function for getting netBios domain name
+- Add optional parameter netBiosName
+- Fix resources name. Add validation hint. Remove useless commets
+- Change realm and netBios name from lower to upper case in status function
+- Add automatic netbios domain name calculation
+- Add dynamic update of available dns backend
+- Remove the check whether the bind is installed from the main
+  program
+- Add separate var for configure domain functional level
+- Add the ability to change the domain functional level
+- Separate the output by domain and forest functional levels
 
 * Thu Feb 26 2026 Evgenii Sozonov <arzdez@altlinux.org> 0.7.8-alt1
 - Fix function for getting netBios domain name
