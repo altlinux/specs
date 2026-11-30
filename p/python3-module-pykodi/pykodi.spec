@@ -1,6 +1,6 @@
 Name: python3-module-pykodi
-Version: 0.4.0
-Release: alt2
+Version: 0.5.0
+Release: alt1
 
 Summary: Python interface for Kodi
 License: BSD
@@ -36,15 +36,16 @@ BuildRequires(pre): rpm-build-pyproject
 %pyproject_install
 
 %check
-# jsonrpc-async 2.2.0 wraps reply-body read errors in TransportError, while
-# these upstream tests expect the raw aiohttp errors 2.1.x used to raise
-%pyproject_run_pytest -k "not test_http_unusable_reply"
+%pyproject_run_pytest
 
 %files
 %python3_sitelibdir/pykodi
 %python3_sitelibdir/pykodi-%version.dist-info
 
 %changelog
+* Mon Nov 30 2026 Sergey Bolshakov <sbolshakov@altlinux.org> 0.5.0-alt1
+- 0.5.0 released
+
 * Mon Nov 23 2026 Sergey Bolshakov <sbolshakov@altlinux.org> 0.4.0-alt2
 - fixed tests for jsonrpc-async >= 2.2.0
 
