@@ -2,7 +2,7 @@
 %define oname mozprocess
 
 Name: python3-module-%oname
-Version: 1.4.0
+Version: 1.4.1
 Release: alt1
 
 Summary: Mozilla-authored process handling
@@ -37,6 +37,9 @@ Mozilla-authored process handling.
 
 
 %changelog
+* Mon Nov 30 2026 Anton Vyatkin <toni@altlinux.org> 1.4.1-alt1
+- new version 1.4.1
+
 * Tue Aug 20 2024 Anton Vyatkin <toni@altlinux.org> 1.4.0-alt1
 - new version 1.4.0
 
