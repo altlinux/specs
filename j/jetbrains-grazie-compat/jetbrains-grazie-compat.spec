@@ -2,7 +2,7 @@
 
 Name: jetbrains-grazie-compat
 Version: 0.8.108
-Release: alt1
+Release: alt2
 
 Summary: Grazie local spelling and its JVM libraries
 License: Apache-2.0 AND MIT AND LGPL-3.0-or-later AND OGL-UK-3.0
@@ -41,6 +41,34 @@ BuildRequires: mvn(org.slf4j:slf4j-api)
 
 %description
 The Grazie local spell engine and the Grazie Platform libraries it uses.
+
+%package client-attribute
+Summary: Grazie client attributes
+Group: Development/Java
+
+%description client-attribute
+Client attribute definitions for the Grazie platform.
+
+%package client-common
+Summary: Grazie client common types
+Group: Development/Java
+
+%description client-common
+Shared request and client types for the Grazie platform.
+
+%package model-auth
+Summary: Grazie authentication model
+Group: Development/Java
+
+%description model-auth
+Authentication data types for the Grazie platform.
+
+%package model-cloud
+Summary: Grazie cloud model
+Group: Development/Java
+
+%description model-cloud
+Cloud service data types and exceptions for the Grazie platform.
 
 %package model-common
 Summary: Shared Grazie model and annotation types
@@ -137,6 +165,10 @@ install -m 0644 %SOURCE4 %SOURCE5 %SOURCE6 .
 %gradle_publish
 
 %install
+%mvn_package ai.grazie.client:client-attribute-jvm client-attribute
+%mvn_package ai.grazie.client:client-common-jvm client-common
+%mvn_package ai.grazie.model:model-auth-jvm model-auth
+%mvn_package ai.grazie.model:model-cloud-jvm model-cloud
 %mvn_package ai.grazie.model:model-common-jvm model-common
 %mvn_package ai.grazie.model:model-gec-jvm model-gec
 %mvn_package ai.grazie.model:model-text-jvm model-text
@@ -163,6 +195,14 @@ install -m 0644 %SOURCE4 %SOURCE5 %SOURCE6 .
 %doc nlp-tokenizer-jvm/META-INF/LICENSE-*-3.0.txt
 %doc nlp-tokenizer-jvm/META-INF/NOTICE-LanguageTool.txt
 
+%files client-attribute -f .mfiles-client-attribute
+
+%files client-common -f .mfiles-client-common
+
+%files model-auth -f .mfiles-model-auth
+
+%files model-cloud -f .mfiles-model-cloud
+
 %files model-common -f .mfiles-model-common
 
 %files model-gec -f .mfiles-model-gec
@@ -188,5 +228,8 @@ install -m 0644 %SOURCE4 %SOURCE5 %SOURCE6 .
 %files utils-multiplatform -f .mfiles-utils-multiplatform
 
 %changelog
+* Mon Nov 30 2026 Ivan Khanas <xeno@altlinux.org> 0.8.108-alt2
+- Package the client attribute module and its dependencies.
+
 * Sat Nov 28 2026 Ivan Khanas <xeno@altlinux.org> 0.8.108-alt1
 - Initial build for ALT.
