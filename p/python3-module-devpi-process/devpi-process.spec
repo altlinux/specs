@@ -6,7 +6,7 @@
 
 Name: python3-module-%pypi_name
 Version: 1.3.4
-Release: alt1
+Release: alt2
 Summary: Programmatic API to create and use a devpi server process
 License: MIT
 Group: Development/Python3
@@ -15,6 +15,8 @@ Vcs: https://github.com/tox-dev/devpi-process
 BuildArch: noarch
 Source: %name-%version.tar
 Patch: %name-%version-alt.patch
+# requires pytest >= 9.1.1
+%pyproject_configure_without_low_version pytest
 %pyproject_configure_pypi_package
 BuildRequires(pre): rpm-build-pyproject >= 0.3.0
 
@@ -42,6 +44,9 @@ that programmatically.
 %python3_sitelibdir/%{pyproject_distinfo %pypi_name}
 
 %changelog
+* Mon Nov 23 2026 Stanislav Levin <slev@altlinux.org> 1.3.4-alt2
+- Resynced deps to get Python requirement.
+
 * Wed Nov 18 2026 Stanislav Levin <slev@altlinux.org> 1.3.4-alt1
 - 1.3.2 -> 1.3.4
 

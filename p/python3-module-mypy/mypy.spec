@@ -13,7 +13,7 @@
 
 Name: python3-module-%pypi_name
 Version: 2.4.1
-Release: alt1
+Release: alt2
 Summary: Optional static typing for Python
 License: MIT
 Group: Development/Python3
@@ -132,6 +132,9 @@ export CFLAGS="${CFLAGS:-%optflags} -DNDEBUG"
 %endif
 
 %changelog
+* Mon Nov 23 2026 Stanislav Levin <slev@altlinux.org> 2.4.1-alt2
+- Resynced deps to get Python requirement.
+
 * Mon Nov 02 2026 Stanislav Levin <slev@altlinux.org> 2.4.1-alt1
 - 2.4.0 -> 2.4.1
 

@@ -6,7 +6,7 @@
 
 Name: python3-module-%pypi_name
 Version: 0.0.34
-Release: alt1
+Release: alt2
 
 Summary: A streaming multipart parser for Python
 License: Apache-2.0
@@ -54,6 +54,9 @@ rm -r %buildroot%python3_sitelibdir/multipart/
 %python3_sitelibdir/%{pyproject_distinfo %pypi_name}/
 
 %changelog
+* Mon Nov 23 2026 Stanislav Levin <slev@altlinux.org> 0.0.34-alt2
+- Resynced deps to get Python requirement.
+
 * Wed Nov 18 2026 Anton Zhukharev <ancieg@altlinux.org> 0.0.34-alt1
 - Updated to 0.0.34.
 

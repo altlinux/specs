@@ -6,7 +6,7 @@
 
 Name: python3-module-%pypi_name
 Version: 0.37.0
-Release: alt1
+Release: alt2
 
 Summary: Create and update inline snapshots in your python tests
 License: MIT
@@ -56,6 +56,9 @@ BuildRequires: python3-module-isort
 %python3_sitelibdir/%{pyproject_distinfo %pypi_name}
 
 %changelog
+* Mon Nov 23 2026 Stanislav Levin <slev@altlinux.org> 0.37.0-alt2
+- Resynced deps to get Python requirement.
+
 * Wed Nov 18 2026 Alexandr Shashkin <dutyrok@altlinux.org> 0.37.0-alt1
 - Updated to 0.37.0.
 

@@ -7,7 +7,7 @@
 
 Name: python3-module-%pypi_name
 Version: 7.4
-Release: alt1
+Release: alt2
 Summary: Generic Transparent Proxies
 License: ZPL-2.1
 Group: Development/Python3
@@ -64,6 +64,9 @@ This package contains development files for %pypi_name.
 %python3_sitelibdir/%ns_name/%mod_name/*.c
 
 %changelog
+* Mon Nov 23 2026 Stanislav Levin <slev@altlinux.org> 7.4-alt2
+- Resynced deps to get Python requirement.
+
 * Fri Nov 13 2026 Stanislav Levin <slev@altlinux.org> 7.4-alt1
 - 7.3 -> 7.4
 

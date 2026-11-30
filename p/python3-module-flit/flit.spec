@@ -5,7 +5,7 @@
 
 Name: python3-module-%pypi_name
 Version: 4.2.0
-Release: alt1
+Release: alt2
 Summary: A simple packaging tool for simple packages
 License: BSD-3-Clause
 Group: Development/Python3
@@ -43,6 +43,9 @@ require less thought about packaging and help you avoid common mistakes
 %python3_sitelibdir/%{pyproject_distinfo %pypi_name}/
 
 %changelog
+* Mon Nov 23 2026 Stanislav Levin <slev@altlinux.org> 4.2.0-alt2
+- Resynced deps to get Python requirement.
+
 * Fri Nov 13 2026 Stanislav Levin <slev@altlinux.org> 4.2.0-alt1
 - 4.1.0 -> 4.2.0
 

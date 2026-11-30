@@ -5,39 +5,29 @@
 %def_with check
 
 Name: python3-module-%pypi_name
-Version: 0.8.2
+Version: 0.14.1
 Release: alt1
-Summary: Dynamic versioning based on VCS tags for uv/hatch project.
+Summary: Dynamic versioning based on VCS tags for uv/hatch project
 License: MIT
 Group: Development/Python3
-Url: https://github.com/ninoseki/uv-dynamic-versioning/
-Vcs: https://pypi.org/project/uv-dynamic-versioning/
-
-BuildArch: noarch 
-
+Url: https://pypi.org/project/uv-dynamic-versioning/
+Vcs: https://github.com/ninoseki/uv-dynamic-versioning/
+BuildArch: noarch
 Source: %name-%version.tar
 Patch: %name-%version-alt.patch
-
-BuildRequires(pre): rpm-build-pyproject
-BuildRequires: python3(uv)
-BuildRequires: python3(hatchling)
-BuildRequires: python3(dunamai)
-BuildRequires: python3(jinja2)
-BuildRequires: python3(pydantic)
-BuildRequires: python3(tomlkit)
-
-%if_with check
-BuildRequires: python3(pytest)
-%endif
-
-%py3_provides %pypi_name
+BuildRequires(pre): rpm-build-pyproject >= 0.3.0
+# requires pytest >= 9.1.1, sisyphus one is 9.0.3
+%pyproject_configure_without_low_version pytest
+%pyproject_configure_pypi_package
 
 %description
-%summary 
+%summary.
 
 %prep
 %setup
 %autopatch -p1
+%pyproject_scm_init
+%pyproject_setup_deps
 
 %build
 %pyproject_build
@@ -46,13 +36,16 @@ BuildRequires: python3(pytest)
 %pyproject_install
 
 %check
-#pyproject_run_pytest
+%pyproject_run_pytest -vra
 
 %files
-%doc *.md
+%_bindir/uv-dynamic-versioning
 %python3_sitelibdir/%mod_name/
 %python3_sitelibdir/%{pyproject_distinfo %mod_name}/
 
 %changelog
+* Tue Nov 24 2026 Stanislav Levin <slev@altlinux.org> 0.14.1-alt1
+- 0.8.2 -> 0.14.1.
+
 * Sat Aug 09 2025 Pavel Shilov <zerospirit@altlinux.org> 0.8.2-alt1
 - Initial build for Sisyphus.

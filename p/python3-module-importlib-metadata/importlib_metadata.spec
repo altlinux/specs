@@ -6,7 +6,7 @@
 
 Name: python3-module-%pypi_name
 Version: 10.2.0
-Release: alt1
+Release: alt2
 Summary: Library to access the metadata for a Python package
 License: Apache-2.0
 Group: Development/Python3
@@ -60,6 +60,9 @@ CPython.
 %python3_sitelibdir/%{pyproject_distinfo %pypi_name}/
 
 %changelog
+* Mon Nov 23 2026 Stanislav Levin <slev@altlinux.org> 10.2.0-alt2
+- Resynced deps to get Python requirement.
+
 * Tue Nov 10 2026 Stanislav Levin <slev@altlinux.org> 10.2.0-alt1
 - 10.1.0 -> 10.2.0
 

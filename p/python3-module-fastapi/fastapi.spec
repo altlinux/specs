@@ -5,7 +5,7 @@
 
 Name: python3-module-%pypi_name
 Version: 0.164.0
-Release: alt1
+Release: alt2
 
 Summary: FastAPI framework, high performance, easy to learn, fast to code, ready for production
 License: MIT
@@ -44,6 +44,8 @@ BuildRequires: python3-module-pytest-timeout
 # test_translate.py drives the git binary in a scratch repository.
 BuildRequires: git-core
 %endif
+# requires sentry-sdk >= 2.70
+%pyproject_configure_without_low_version sentry-sdk
 %pyproject_configure_pypi_package
 
 %description
@@ -104,6 +106,9 @@ ENDTESTS
 %python3_sitelibdir/%{pyproject_distinfo %pypi_name}
 
 %changelog
+* Mon Nov 23 2026 Stanislav Levin <slev@altlinux.org> 0.164.0-alt2
+- Resynced deps to get Python requirement.
+
 * Wed Nov 18 2026 Alexandr Shashkin <dutyrok@altlinux.org> 0.164.0-alt1
 - Updated to 0.164.0.
 

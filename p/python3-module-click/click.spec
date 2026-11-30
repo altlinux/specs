@@ -6,7 +6,7 @@
 
 Name: python3-module-%pypi_name
 Version: 8.5.1
-Release: alt1
+Release: alt2
 Summary: Composable command line interface toolkit
 License: BSD-3-Clause
 Group: Development/Python
@@ -53,6 +53,9 @@ implement an intended CLI API.
 %python3_sitelibdir/%{pyproject_distinfo %pypi_name}/
 
 %changelog
+* Mon Nov 23 2026 Stanislav Levin <slev@altlinux.org> 8.5.1-alt2
+- Resynced deps to get Python requirement.
+
 * Mon Nov 09 2026 Stanislav Levin <slev@altlinux.org> 8.5.1-alt1
 - 8.5.0 -> 8.5.1
 

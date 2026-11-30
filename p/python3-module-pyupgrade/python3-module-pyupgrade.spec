@@ -6,7 +6,7 @@
 
 Name: python3-module-%pypi_name
 Version: 3.22.0
-Release: alt1
+Release: alt2
 
 Summary: A tool to automatically upgrade syntax for newer versions of the language
 License: MIT
@@ -47,6 +47,9 @@ BuildRequires(pre): rpm-build-pyproject >= 0.3.0
 %python3_sitelibdir/%{pyproject_distinfo %pypi_name}/
 
 %changelog
+* Mon Nov 23 2026 Stanislav Levin <slev@altlinux.org> 3.22.0-alt2
+- Resynced deps to get Python requirement.
+
 * Fri Oct 30 2026 Anton Zhukharev <ancieg@altlinux.org> 3.22.0-alt1
 - Updated to 3.22.0.
 

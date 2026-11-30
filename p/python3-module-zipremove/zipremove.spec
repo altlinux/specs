@@ -6,7 +6,7 @@
 
 Name: python3-module-%pypi_name
 Version: 0.10.0
-Release: alt1
+Release: alt2
 Summary: Extend `zipfile` with remove-related capabilities
 License: MIT
 Group: Development/Python3
@@ -45,5 +45,8 @@ BuildRequires: python3-test
 %python3_sitelibdir/%{pyproject_distinfo %pypi_name}
 
 %changelog
+* Mon Nov 23 2026 Stanislav Levin <slev@altlinux.org> 0.10.0-alt2
+- Resynced deps to get Python requirement.
+
 * Wed Nov 18 2026 Stanislav Levin <slev@altlinux.org> 0.10.0-alt1
 - Initial build for sisyphus.

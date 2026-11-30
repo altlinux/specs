@@ -7,7 +7,7 @@
 
 Name: python3-module-%pypi_name
 Version: 4.67.4
-Release: alt1
+Release: alt2
 
 Summary: Generic virtualenv management and test command line tool
 License: MIT
@@ -70,6 +70,9 @@ export PIP_NO_BUILD_ISOLATION=NO
 %python3_sitelibdir/%{pyproject_distinfo %pypi_name}/
 
 %changelog
+* Tue Nov 24 2026 Stanislav Levin <slev@altlinux.org> 4.67.4-alt2
+- Resynced deps to get Python requirement.
+
 * Fri Oct 30 2026 Stanislav Levin <slev@altlinux.org> 4.67.4-alt1
 - 4.67.1 -> 4.67.4
 

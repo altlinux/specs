@@ -6,7 +6,7 @@
 
 Name: python3-module-%pypi_name
 Version: 2.15.0
-Release: alt1
+Release: alt2
 
 Summary: Retrieve information from typeshed and other typing stubs
 License: MIT
@@ -46,6 +46,9 @@ and from PEP 561 stub packages.
 %python3_sitelibdir/%{pyproject_distinfo %pypi_name}/
 
 %changelog
+* Mon Nov 23 2026 Stanislav Levin <slev@altlinux.org> 2.15.0-alt2
+- Resynced deps to get Python requirement.
+
 * Sun Nov 15 2026 Anton Zhukharev <ancieg@altlinux.org> 2.15.0-alt1
 - Updated to 2.15.0.
 

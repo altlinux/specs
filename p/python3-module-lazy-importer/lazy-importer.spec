@@ -6,7 +6,7 @@
 
 Name: python3-module-%pypi_name
 Version: 0.1.0
-Release: alt1
+Release: alt2
 Summary: A context manager for portable, opt-in lazy imports
 License: Apache-2.0
 Group: Development/Python3
@@ -40,5 +40,8 @@ BuildRequires(pre): rpm-build-pyproject >= 0.3.0
 %python3_sitelibdir/%{pyproject_distinfo %pypi_name}
 
 %changelog
+* Mon Nov 23 2026 Stanislav Levin <slev@altlinux.org> 0.1.0-alt2
+- Resynced deps to get Python requirement.
+
 * Tue Nov 10 2026 Stanislav Levin <slev@altlinux.org> 0.1.0-alt1
 - Initial build for sisyphus.

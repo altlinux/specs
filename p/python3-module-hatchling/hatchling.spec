@@ -4,7 +4,7 @@
 
 Name: python3-module-%pypi_name
 Version: 1.33.0
-Release: alt1
+Release: alt2
 Summary: Modern, extensible Python build backend
 License: MIT
 Group: Development/Python3
@@ -40,6 +40,9 @@ BuildRequires(pre): rpm-build-pyproject >= 0.3.0
 %python3_sitelibdir/%{pyproject_distinfo %pypi_name}/
 
 %changelog
+* Mon Nov 23 2026 Stanislav Levin <slev@altlinux.org> 1.33.0-alt2
+- Resynced deps to get Python requirement.
+
 * Fri Nov 13 2026 Stanislav Levin <slev@altlinux.org> 1.33.0-alt1
 - 1.32.4 -> 1.33.0
 

@@ -5,7 +5,7 @@
 
 Name: python3-module-anyio
 Version: 4.16.0
-Release: alt2
+Release: alt3
 
 Summary: High level compatibility layer for multiple asynchronous event loop implementations
 License: MIT
@@ -71,6 +71,9 @@ It will blend in with native libraries of your chosen backend.
 %python3_sitelibdir/%{pyproject_distinfo %pypi_name}
 
 %changelog
+* Mon Nov 23 2026 Stanislav Levin <slev@altlinux.org> 4.16.0-alt3
+- Resynced deps to get Python requirement.
+
 * Wed Nov 11 2026 Alexandr Shashkin <dutyrok@altlinux.org> 4.16.0-alt2
 - Packaged the trio extra.
 

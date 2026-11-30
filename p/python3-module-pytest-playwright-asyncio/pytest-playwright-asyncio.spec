@@ -8,7 +8,7 @@
 
 Name: python3-module-%pypi_name
 Version: 0.10.0
-Release: alt1
+Release: alt2
 
 Summary: A pytest wrapper with async fixtures for Playwright
 License: Apache-2.0
@@ -66,5 +66,8 @@ cd -
 %python3_sitelibdir/%{pyproject_distinfo %pypi_name}/
 
 %changelog
+* Sun Nov 29 2026 Stanislav Levin <slev@altlinux.org> 0.10.0-alt2
+- Resynced deps to get Python requirement.
+
 * Thu Nov 12 2026 Andrey Kuzma <kuzmaav@altlinux.org> 0.10.0-alt1
 - Initial build for ALT Sisyphus.

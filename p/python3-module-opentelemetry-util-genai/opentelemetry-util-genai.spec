@@ -10,7 +10,7 @@
 
 Name: python3-module-%pypi_name
 Version: 1.3
-Release: alt2.%version_beta
+Release: alt3.%version_beta
 
 Summary: OpenTelemetry GenAI utilities
 License: Apache-2.0
@@ -61,6 +61,9 @@ export PYTHONPATH="$PWD/scripts"
 %python3_sitelibdir/%{pyproject_distinfo %pypi_name}
 
 %changelog
+* Mon Nov 23 2026 Stanislav Levin <slev@altlinux.org> 1.3-alt3.b0
+- Resynced deps to get Python requirement.
+
 * Tue Nov 10 2026 Alexandr Shashkin <dutyrok@altlinux.org> 1.3-alt2.b0
 - Split opentelemetry-util-genai out into a separate source package.
 

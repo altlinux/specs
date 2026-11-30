@@ -6,7 +6,7 @@
 
 Name: python3-module-%pypi_name
 Version: 8.0.1
-Release: alt1
+Release: alt2
 Summary: Extensible memoizing collections and decorators
 License: MIT
 Group: Development/Python3
@@ -40,6 +40,9 @@ decorator.
 %python3_sitelibdir/%{pyproject_distinfo %pypi_name}/
 
 %changelog
+* Mon Nov 23 2026 Stanislav Levin <slev@altlinux.org> 8.0.1-alt2
+- Resynced deps to get Python requirement.
+
 * Wed Nov 18 2026 Stanislav Levin <slev@altlinux.org> 8.0.1-alt1
 - 8.0.0 -> 8.0.1
 

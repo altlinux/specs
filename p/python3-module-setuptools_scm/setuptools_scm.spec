@@ -12,7 +12,7 @@
 
 Name: python3-module-%mod_name
 Version: 10.3.4
-Release: alt2
+Release: alt3
 Summary: The blessed package to manage your versions by scm tags
 License: MIT
 Group: Development/Python3
@@ -78,6 +78,9 @@ ENDTESTS
 %python3_sitelibdir/%{pyproject_distinfo %pypi_name}/
 
 %changelog
+* Mon Nov 23 2026 Stanislav Levin <slev@altlinux.org> 10.3.4-alt3
+- Resynced deps to get Python requirement.
+
 * Mon Nov 02 2026 Stanislav Levin <slev@altlinux.org> 10.3.4-alt2
 - Packaged 'toml' extra.
 

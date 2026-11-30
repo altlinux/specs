@@ -8,7 +8,7 @@
 
 Name: python3-module-%pypi_name
 Version: 1.11.3
-Release: alt1
+Release: alt2
 Summary: TOML Toolkit
 License: MIT
 Group: Development/Python3
@@ -68,6 +68,9 @@ pushd python/tombi
 %_bindir/tombi
 
 %changelog
+* Mon Nov 23 2026 Stanislav Levin <slev@altlinux.org> 1.11.3-alt2
+- Resynced deps to get Python requirement.
+
 * Tue Nov 17 2026 Stanislav Levin <slev@altlinux.org> 1.11.3-alt1
 - 1.11.2 -> 1.11.3
 

@@ -5,7 +5,7 @@
 
 Name: python3-module-%pypi_name
 Version: 0.0.34
-Release: alt1
+Release: alt2
 
 Summary: Run and manage FastAPI apps from the command line with FastAPI CLI
 License: MIT
@@ -64,6 +64,9 @@ your FastAPI app, manage your FastAPI project, and more.
 %python3_sitelibdir/%{pyproject_distinfo %pypi_name}
 
 %changelog
+* Mon Nov 23 2026 Stanislav Levin <slev@altlinux.org> 0.0.34-alt2
+- Resynced deps to get Python requirement.
+
 * Wed Nov 18 2026 Alexandr Shashkin <dutyrok@altlinux.org> 0.0.34-alt1
 - Updated to 0.0.34.
 

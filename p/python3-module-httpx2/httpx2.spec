@@ -7,7 +7,7 @@
 
 Name: python3-module-%pypi_name
 Version: 2.16.2
-Release: alt1
+Release: alt2
 
 Summary: A next generation HTTP client for Python
 License: BSD-3-Clause
@@ -94,6 +94,9 @@ cd -
 %python3_sitelibdir/%{pyproject_distinfo %pypi_name}/
 
 %changelog
+* Tue Nov 24 2026 Stanislav Levin <slev@altlinux.org> 2.16.2-alt2
+- Resynced deps to get Python requirement.
+
 * Wed Nov 18 2026 Alexandr Shashkin <dutyrok@altlinux.org> 2.16.2-alt1
 - Updated to 2.16.2.
 

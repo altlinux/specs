@@ -6,7 +6,7 @@
 
 Name: python3-module-%pypi_name
 Version: 1.5.0
-Release: alt1
+Release: alt2
 
 Summary: Pytest support for asyncio
 License: Apache-2.0
@@ -46,6 +46,9 @@ python 3.5+.
 %python3_sitelibdir/%{pyproject_distinfo %pypi_name}/
 
 %changelog
+* Mon Nov 23 2026 Stanislav Levin <slev@altlinux.org> 1.5.0-alt2
+- Resynced deps to get Python requirement.
+
 * Fri Nov 13 2026 Stanislav Levin <slev@altlinux.org> 1.5.0-alt1
 - 1.4.1.post1 -> 1.5.0
 

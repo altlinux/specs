@@ -14,7 +14,7 @@
 
 Name: python3-module-%pypi_name
 Version: %uv_version
-Release: alt1
+Release: alt2
 Summary: An extremely fast Python package installer and resolver
 License: MIT
 Group: Development/Python3
@@ -138,6 +138,9 @@ popd
 %_bindir/uv-build
 
 %changelog
+* Mon Nov 23 2026 Stanislav Levin <slev@altlinux.org> 0.13.8-alt2
+- Resynced deps to get Python requirement.
+
 * Fri Nov 13 2026 Stanislav Levin <slev@altlinux.org> 0.13.8-alt1
 - 0.13.7 -> 0.13.8
 

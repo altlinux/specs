@@ -6,7 +6,7 @@
 
 Name: python3-module-%pypi_name
 Version: 5.1.0
-Release: alt1
+Release: alt2
 Summary: Pytest plugin to randomly order tests and control random.seed
 License: MIT
 Group: Development/Python
@@ -50,6 +50,9 @@ filled in randomly due to not being specified.
 %python3_sitelibdir/%{pyproject_distinfo %pypi_name}/
 
 %changelog
+* Mon Nov 23 2026 Stanislav Levin <slev@altlinux.org> 5.1.0-alt2
+- Resynced deps to get Python requirement.
+
 * Mon Nov 09 2026 Stanislav Levin <slev@altlinux.org> 5.1.0-alt1
 - 5.0.0 -> 5.1.0
 

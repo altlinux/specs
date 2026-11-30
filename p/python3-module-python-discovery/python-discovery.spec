@@ -6,7 +6,7 @@
 
 Name: python3-module-%pypi_name
 Version: 1.9.0
-Release: alt1
+Release: alt2
 Summary: Python interpreter discovery
 License: MIT
 Group: Development/Python3
@@ -41,6 +41,9 @@ BuildRequires(pre): rpm-build-pyproject >= 0.3.0
 %python3_sitelibdir/%{pyproject_distinfo %pypi_name}
 
 %changelog
+* Mon Nov 23 2026 Stanislav Levin <slev@altlinux.org> 1.9.0-alt2
+- Resynced deps to get Python requirement.
+
 * Mon Nov 02 2026 Stanislav Levin <slev@altlinux.org> 1.9.0-alt1
 - 1.6.7 -> 1.9.0
 

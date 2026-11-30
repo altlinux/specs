@@ -7,7 +7,7 @@
 
 Name: python3-module-%pypi_name
 Version: 0.29.2
-Release: alt1
+Release: alt2
 
 Summary: Typer, build great CLIs. Easy to code. Based on Python type hints
 License: MIT
@@ -120,6 +120,9 @@ export TERM="xterm-256color"
 %python3_sitelibdir/%{pyproject_distinfo %slim_pypi_name}
 
 %changelog
+* Mon Nov 23 2026 Stanislav Levin <slev@altlinux.org> 0.29.2-alt2
+- Resynced deps to get Python requirement.
+
 * Wed Nov 18 2026 Alexandr Shashkin <dutyrok@altlinux.org> 0.29.2-alt1
 - Updated to 0.29.2.
 

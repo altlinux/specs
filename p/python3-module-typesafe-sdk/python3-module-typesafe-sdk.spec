@@ -6,7 +6,7 @@
 
 Name: python3-module-%pypi_name
 Version: 0.7.5
-Release: alt1
+Release: alt2
 
 Summary: Python SDK for TypeSafe AI API
 License: MIT
@@ -21,6 +21,10 @@ Patch0: %name-%version-alt.patch
 
 %pyproject_configure_with_check_filter pyrefly
 %pyproject_configure_with_check_filter tach
+# requires pytest >= 9.1.1, sisyphus one (9.0.3) needs an update
+%pyproject_configure_without_low_version pytest
+# requires syrupy >= 6, sisyphus one (5.1.0) needs an update
+%pyproject_configure_without_low_version syrupy
 %pyproject_configure_pypi_package
 BuildRequires(pre): rpm-build-pyproject >= 0.3.0
 
@@ -46,5 +50,8 @@ The official Python library for the TypeSafe API.
 %python3_sitelibdir/%{pyproject_distinfo %pypi_name}/
 
 %changelog
+* Tue Nov 24 2026 Stanislav Levin <slev@altlinux.org> 0.7.5-alt2
+- Resynced deps to get Python requirement.
+
 * Tue Nov 10 2026 Anton Zhukharev <ancieg@altlinux.org> 0.7.5-alt1
 - Packaged for ALT Sisyphus.

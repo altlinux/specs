@@ -1,11 +1,12 @@
 %define _unpackaged_files_terminate_build 1
-# https://github.com/stanislavlevin/pyproject_installer/issues/179
-%define pyproject_installer_ver 0.6.1
+# First release with python_dep.
+# https://github.com/stanislavlevin/pyproject_installer/issues/201
+%define pyproject_installer_ver 0.8.0
 
 %def_with check
 
 Name: rpm-build-pyproject
-Version: 0.3.1
+Version: 0.3.2
 Release: alt1
 Summary: Extra RPM macros for packaging Python projects
 License: GPL-2.0-or-later
@@ -61,12 +62,15 @@ PYPROJECT_USE_SYSTEM_DEPS=1 tools/run_tests.sh
 %_rpmmacrosdir/pyproject-legacy
 
 %files
-%doc README.md docs/deps.md
+%doc README.md docs/user_guides/deps.md
 %_bindir/pyproject-deps
 %_rpmlibdir/pyproject.req
 %_rpmlibdir/pyproject.req.files
 
 %changelog
+* Mon Nov 23 2026 Stanislav Levin <slev@altlinux.org> 0.3.2-alt1
+- 0.3.1 -> 0.3.2
+
 * Thu Oct 29 2026 Stanislav Levin <slev@altlinux.org> 0.3.1-alt1
 - 0.3.0 -> 0.3.1
 

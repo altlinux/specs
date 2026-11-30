@@ -6,7 +6,7 @@
 
 Name: python3-module-%pypi_name
 Version: 1.8.4
-Release: alt1
+Release: alt2
 Summary: py.test plugin that allows you to add environment variables
 License: MIT
 Group: Development/Python3
@@ -15,6 +15,8 @@ Vcs: https://github.com/pytest-dev/pytest-env
 BuildArch: noarch
 Source: %name-%version.tar
 Patch: %name-%version-alt.patch
+# requires pytest >= 9.1.1, sisyphus one (9.0.3) needs an update
+%pyproject_configure_without_low_version pytest
 %pyproject_configure_pypi_package
 BuildRequires(pre): rpm-build-pyproject >= 0.3.0
 
@@ -42,6 +44,9 @@ pytest.ini or pyproject.toml file.
 %python3_sitelibdir/%{pyproject_distinfo %pypi_name}
 
 %changelog
+* Tue Nov 24 2026 Stanislav Levin <slev@altlinux.org> 1.8.4-alt2
+- Resynced deps to get Python requirement.
+
 * Mon Nov 02 2026 Stanislav Levin <slev@altlinux.org> 1.8.4-alt1
 - 1.8.3 -> 1.8.4
 

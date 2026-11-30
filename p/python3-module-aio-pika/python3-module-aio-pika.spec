@@ -7,7 +7,7 @@
 
 Name: python3-module-%pypi_name
 Version: 10.2.2
-Release: alt1
+Release: alt2
 
 Summary: AMQP 0.9 client designed for asyncio and humans
 License: Apache-2.0
@@ -58,6 +58,9 @@ sed -i '/^version/s/= .*/= "%version"/' pyproject.toml
 %python3_sitelibdir/%{pyproject_distinfo %pypi_name}/
 
 %changelog
+* Mon Nov 23 2026 Stanislav Levin <slev@altlinux.org> 10.2.2-alt2
+- Resynced deps to get Python requirement.
+
 * Mon Nov 02 2026 Anton Zhukharev <ancieg@altlinux.org> 10.2.2-alt1
 - Updated to 10.2.2.
 

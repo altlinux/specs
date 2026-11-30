@@ -6,7 +6,7 @@
 
 Name: python3-module-%pypi_name
 Version: 5.6.0
-Release: alt1
+Release: alt2
 
 Summary: Pydantic Logfire Python SDK and command-line interface
 License: MIT
@@ -88,6 +88,9 @@ cd -
 %python3_sitelibdir/%{pyproject_distinfo %pypi_name}/
 
 %changelog
+* Mon Nov 23 2026 Stanislav Levin <slev@altlinux.org> 5.6.0-alt2
+- Resynced deps to get Python requirement.
+
 * Thu Nov 12 2026 Alexandr Shashkin <dutyrok@altlinux.org> 5.6.0-alt1
 - Updated to 5.6.0.
 

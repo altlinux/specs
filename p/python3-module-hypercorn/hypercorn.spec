@@ -7,7 +7,7 @@
 
 Name: python3-module-%pypi_nname
 Version: 0.18.0
-Release: alt2
+Release: alt3
 Summary: A ASGI Server based on Hyper libraries
 License: MIT
 Group: Development/Python3
@@ -52,6 +52,9 @@ using the aioquic library.
 %python3_sitelibdir/%{pyproject_distinfo %pypi_name}/
 
 %changelog
+* Mon Nov 23 2026 Stanislav Levin <slev@altlinux.org> 0.18.0-alt3
+- Resynced deps to get Python requirement.
+
 * Mon Nov 09 2026 Stanislav Levin <slev@altlinux.org> 0.18.0-alt2
 - Fixed FTBFS (h2 4.3.0).
 

@@ -6,7 +6,7 @@
 
 Name: python3-module-google-genai
 Version: 3.3.0
-Release: alt1
+Release: alt2
 
 Summary: GenAI Python SDK
 License: Apache-2.0
@@ -73,6 +73,9 @@ services.
 %python3_sitelibdir/%{pyproject_distinfo %pypi_name}/
 
 %changelog
+* Mon Nov 23 2026 Stanislav Levin <slev@altlinux.org> 3.3.0-alt2
+- Resynced deps to get Python requirement.
+
 * Wed Nov 18 2026 Alexandr Shashkin <dutyrok@altlinux.org> 3.3.0-alt1
 - Updated to 3.3.0.
 

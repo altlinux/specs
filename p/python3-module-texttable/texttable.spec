@@ -6,7 +6,7 @@
 
 Name: python3-module-%pypi_name
 Version: 1.7.3
-Release: alt1
+Release: alt2
 
 Summary: Module for creating simple ASCII tables
 
@@ -44,6 +44,9 @@ texttable is a module to generate a formatted text table, using ASCII characters
 %python3_sitelibdir/%{pyproject_distinfo %pypi_name}/
 
 %changelog
+* Mon Nov 23 2026 Stanislav Levin <slev@altlinux.org> 1.7.3-alt2
+- Resynced deps to get Python requirement.
+
 * Fri Nov 13 2026 Stanislav Levin <slev@altlinux.org> 1.7.3-alt1
 - 1.7.2 -> 1.7.3
 

@@ -7,7 +7,7 @@
 
 Name: python3-module-%pypi_name
 Version: 7.1
-Release: alt1
+Release: alt2
 Summary: Zope Untrusted Python Library
 License: ZPL-2.1
 Group: Development/Python3
@@ -43,6 +43,9 @@ BuildRequires(pre): rpm-build-pyproject >= 0.3.0
 %exclude %python3_sitelibdir/%ns_name/%mod_name/__pycache__/tests.*
 
 %changelog
+* Mon Nov 23 2026 Stanislav Levin <slev@altlinux.org> 7.1-alt2
+- Resynced deps to get Python requirement.
+
 * Fri Nov 13 2026 Stanislav Levin <slev@altlinux.org> 7.1-alt1
 - 7.0 -> 7.1
 

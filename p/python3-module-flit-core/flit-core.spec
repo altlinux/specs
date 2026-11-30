@@ -9,7 +9,7 @@
 
 Name: python3-module-%pypi_name
 Version: 4.2.0
-Release: alt1
+Release: alt2
 Summary: Distribution-building parts of Flit
 License: BSD-3-Clause
 Group: Development/Python3
@@ -54,6 +54,9 @@ cp %SOURCE2 ./
 %python3_sitelibdir/%{pyproject_distinfo %pypi_name}/
 
 %changelog
+* Mon Nov 23 2026 Stanislav Levin <slev@altlinux.org> 4.2.0-alt2
+- Resynced deps to get Python requirement.
+
 * Fri Nov 13 2026 Stanislav Levin <slev@altlinux.org> 4.2.0-alt1
 - 4.1.0 -> 4.2.0
 

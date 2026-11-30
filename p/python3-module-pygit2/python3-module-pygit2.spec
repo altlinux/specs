@@ -6,7 +6,7 @@
 
 Name: python3-module-%pypi_name
 Version: 1.21.0
-Release: alt1
+Release: alt2
 
 Summary: Python bindings for libgit2
 License: GPL-2.0 with linking exception
@@ -44,6 +44,9 @@ rm -r pygit2
 %python3_sitelibdir/%{pyproject_distinfo %pypi_name}/
 
 %changelog
+* Mon Nov 23 2026 Stanislav Levin <slev@altlinux.org> 1.21.0-alt2
+- Resynced deps to get Python requirement.
+
 * Thu Nov 05 2026 Anton Zhukharev <ancieg@altlinux.org> 1.21.0-alt1
 - Updated to 1.21.0.
 

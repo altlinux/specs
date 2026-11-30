@@ -1,34 +1,26 @@
+%define _unpackaged_files_terminate_build 1
 %define oname dotenv
 %define pypi_name python-dotenv
 
 %def_with check
 
 Name: python3-module-%pypi_name
-Version: 1.2.2
-Release: alt2
-
-Provides: python3-module-%oname = %EVR
-Obsoletes: python3-module-%oname < 1.0.0-alt2
-
+Version: 1.2.4
+Release: alt1
 Summary: Reads the key-value pair from .env file and adds them to environment variable
-
 License: BSD-3-Clause
 Group: Development/Python
-Url: https://github.com/theskumar/python-dotenv
-
-Source: %name-%version.tar
-Source1: %pyproject_deps_config_name
+Url: https://pypi.org/project/python-dotenv/
+Vcs: https://github.com/theskumar/python-dotenv
 BuildArch: noarch
-
-BuildRequires(pre): rpm-build-pyproject
-%pyproject_builddeps_build
-%pyproject_runtimedeps_metadata
-
+Source: %name-%version.tar
+Provides: python3-module-%oname = %EVR
+Obsoletes: python3-module-%oname < 1.0.0-alt2
+%pyproject_configure_pypi_package
+BuildRequires(pre): rpm-build-pyproject >= 0.3.0
 %if_with check
 BuildRequires: /dev/pts
 BuildRequires: /proc
-%pyproject_builddeps_metadata
-%pyproject_builddeps_check
 %endif
 
 %description
@@ -37,12 +29,8 @@ variable. It is great for managing app settings during development
 and in production using 12-factor principles.
 
 %prep
-%setup -n %name-%version
-%pyproject_deps_resync_build
-%pyproject_deps_resync_metadata
-%if_with check
-%pyproject_deps_resync_check_tox tox.ini testenv
-%endif
+%setup
+%pyproject_setup_deps
 
 %build
 # We don't support IPython for now (requires additional dependencies)
@@ -63,6 +51,9 @@ rm -f src/dotenv/ipython.py
 %python3_sitelibdir/%{pyproject_distinfo %pypi_name}
 
 %changelog
+* Tue Nov 24 2026 Stanislav Levin <slev@altlinux.org> 1.2.4-alt1
+- 1.2.2 -> 1.2.4
+
 * Wed May 27 2026 Vladimir Didenko <cow@altlinux.org> 1.2.2-alt2
 - update pyproject deps file
 

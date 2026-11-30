@@ -7,7 +7,7 @@
 
 Name: python3-module-%mod_name
 Version: 2.9.2
-Release: alt1
+Release: alt2
 Epoch: 1
 Summary: DNS toolkit
 License: ISC
@@ -24,6 +24,8 @@ BuildRequires(pre): rpm-build-pyproject >= 0.3.0
 %pyproject_configure_with_check_deps metadata_extra idna
 %pyproject_configure_with_check_deps metadata_extra trio
 %pyproject_configure_with_check_deps metadata_extra doq
+# requires pytest >= 9.1
+%pyproject_configure_without_low_version pytest
 %pyproject_configure_pypi_package
 %pyproject_configure_pypi_subpackage doh
 %pyproject_configure_pypi_subpackage dnssec
@@ -60,6 +62,9 @@ direct manipulation of DNS zones, messages, names, and records.
 %python3_sitelibdir/%{pyproject_distinfo %pypi_name}/
 
 %changelog
+* Mon Nov 23 2026 Stanislav Levin <slev@altlinux.org> 1:2.9.2-alt2
+- Resynced deps to get Python requirement.
+
 * Thu Nov 05 2026 Stanislav Levin <slev@altlinux.org> 1:2.9.2-alt1
 - 2.9.1 -> 2.9.2
 

@@ -6,7 +6,7 @@
 
 Name: python3-module-%pypi_name
 Version: 2.34.2
-Release: alt2
+Release: alt3
 
 Summary: HTTP library, written in Python, for human beings
 License: Apache-2.0
@@ -50,6 +50,9 @@ rm -rf requests/cacert.pem
 %python3_sitelibdir/%{pyproject_distinfo %pypi_name}/
 
 %changelog
+* Mon Nov 23 2026 Stanislav Levin <slev@altlinux.org> 2.34.2-alt3
+- Resynced deps to get Python requirement.
+
 * Mon Nov 02 2026 Stanislav Levin <slev@altlinux.org> 2.34.2-alt2
 - Packaged 'socks' extra (closes: #61277).
 

@@ -6,7 +6,7 @@
 
 Name: python3-module-%pypi_name
 Version: 0.0.10
-Release: alt1
+Release: alt2
 
 Summary: Create a new FastAPI project in one command
 License: MIT
@@ -61,6 +61,9 @@ export UV_OFFLINE=true
 %python3_sitelibdir/%{pyproject_distinfo %pypi_name}/
 
 %changelog
+* Mon Nov 23 2026 Stanislav Levin <slev@altlinux.org> 0.0.10-alt2
+- Resynced deps to get Python requirement.
+
 * Wed Nov 18 2026 Alexandr Shashkin <dutyrok@altlinux.org> 0.0.10-alt1
 - Updated to 0.0.10.
 

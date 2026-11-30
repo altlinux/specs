@@ -6,7 +6,7 @@
 
 Name: python3-module-%pypi_name
 Version: 3.6.0
-Release: alt1
+Release: alt2
 
 Summary: SSE plugin for Starlette
 License: BSD-3-Clause
@@ -47,6 +47,9 @@ rm -fv tests/{experimentation,integration}/test_multiple_consumers*.py
 %python3_sitelibdir/%{pyproject_distinfo %pypi_name}/
 
 %changelog
+* Mon Nov 23 2026 Stanislav Levin <slev@altlinux.org> 3.6.0-alt2
+- Resynced deps to get Python requirement.
+
 * Fri Nov 06 2026 Anton Zhukharev <ancieg@altlinux.org> 3.6.0-alt1
 - Updated to 3.6.0.
 

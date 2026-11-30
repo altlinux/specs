@@ -6,7 +6,7 @@
 
 Name: python3-module-%pypi_name
 Version: 4.1.0
-Release: alt1
+Release: alt2
 Summary: Binding for xxHash
 License: BSD-2-Clause
 Group: Development/Python3
@@ -56,6 +56,9 @@ ln -s "$(%pyproject_run -- python -P -c 'from pathlib import Path; import %mod_n
 %python3_sitelibdir/%{pyproject_distinfo %pypi_name}/
 
 %changelog
+* Mon Nov 23 2026 Stanislav Levin <slev@altlinux.org> 4.1.0-alt2
+- Resynced deps to get Python requirement.
+
 * Fri Nov 13 2026 Stanislav Levin <slev@altlinux.org> 4.1.0-alt1
 - 4.0.2 -> 4.1.0
 

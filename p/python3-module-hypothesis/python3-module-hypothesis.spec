@@ -8,7 +8,7 @@
 
 Name: python3-module-%pypi_name
 Version: 6.170.15
-Release: alt1
+Release: alt2
 
 Summary: A library for property based testing
 License: MPL-2.0-no-copyleft-exception
@@ -116,6 +116,9 @@ export CARGO_HOME=${PWD}/cargo
 %python3_sitelibdir/_hypothesis_globals.py
 
 %changelog
+* Mon Nov 23 2026 Stanislav Levin <slev@altlinux.org> 6.170.15-alt2
+- Resynced deps to get Python requirement.
+
 * Wed Nov 11 2026 Alexandr Shashkin <dutyrok@altlinux.org> 6.170.15-alt1
 - Updated to 6.170.15.
 

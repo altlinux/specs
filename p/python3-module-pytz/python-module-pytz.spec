@@ -4,7 +4,7 @@
 
 Name: python3-module-%pypi_name
 Version: 2026.6
-Release: alt1
+Release: alt2
 Epoch: 1
 Summary: World timezone definitions, modern and historical
 License: MIT
@@ -47,6 +47,9 @@ ENDTESTS
 %python3_sitelibdir/%{pyproject_distinfo %pypi_name}/
 
 %changelog
+* Mon Nov 23 2026 Stanislav Levin <slev@altlinux.org> 1:2026.6-alt2
+- Resynced deps to get Python requirement.
+
 * Fri Oct 30 2026 Stanislav Levin <slev@altlinux.org> 1:2026.6-alt1
 - 2026.5 -> 2026.6.
 

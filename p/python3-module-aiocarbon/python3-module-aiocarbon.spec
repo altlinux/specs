@@ -6,7 +6,7 @@
 
 Name: python3-module-%pypi_name
 Version: 0.17.0
-Release: alt1
+Release: alt2
 
 Summary: Asynchronous client for carbon
 License: Apache-2.0
@@ -47,6 +47,9 @@ sed -i '/^version/s/= .*/= "%version"/' pyproject.toml
 %python3_sitelibdir/%{pyproject_distinfo %pypi_name}/
 
 %changelog
+* Mon Nov 23 2026 Stanislav Levin <slev@altlinux.org> 0.17.0-alt2
+- Resynced deps to get Python requirement.
+
 * Fri Oct 30 2026 Anton Zhukharev <ancieg@altlinux.org> 0.17.0-alt1
 - Updated to 0.17.0.
 
