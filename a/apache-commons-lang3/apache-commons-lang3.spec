@@ -1,5 +1,5 @@
 Name:           apache-commons-lang3
-Version:        3.21.0
+Version:        3.22.0
 Release:        alt1
 
 Summary:        Apache Commons Lang
@@ -56,6 +56,9 @@ package.
 %doc README.md SECURITY.md
 
 %changelog
+* Fri Nov 27 2026 Evgeniy Serov <scala@altlinux.org> 3.22.0-alt1
+- Automatically updated to 3.22.0.
+
 * Fri Oct 30 2026 Evgeniy Serov <scala@altlinux.org> 3.21.0-alt1
 - Automatically updated to 3.21.0.
 
