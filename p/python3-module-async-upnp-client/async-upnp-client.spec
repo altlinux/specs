@@ -1,5 +1,5 @@
 Name: python3-module-async-upnp-client
-Version: 0.49.0
+Version: 0.49.1
 Release: alt1
 
 Summary: UPnP Client library for Python/asyncio
@@ -36,8 +36,8 @@ BuildRequires(pre): rpm-build-pyproject
 %pyproject_install
 
 %check
-# online tests filtered out
-%pyproject_run_pytest tests -k 'not _get_local_ip'
+# online tests filtered out; test_release.py needs the git binary
+%pyproject_run_pytest tests -k 'not _get_local_ip' --ignore=tests/test_release.py
 
 %files
 %doc LICENSE.* README.*
@@ -46,6 +46,9 @@ BuildRequires(pre): rpm-build-pyproject
 %python3_sitelibdir/async_upnp_client-%version.dist-info
 
 %changelog
+* Mon Nov 30 2026 Sergey Bolshakov <sbolshakov@altlinux.org> 0.49.1-alt1
+- 0.49.1 released
+
 * Wed Oct 15 2026 Sergey Bolshakov <sbolshakov@altlinux.org> 0.49.0-alt1
 - 0.49.0 released
 
