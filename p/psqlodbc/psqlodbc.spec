@@ -1,5 +1,5 @@
 Name: psqlodbc
-Version: 18.00.0007
+Version: 18.00.0008
 Release: alt1
 
 Summary: The official PostgreSQL ODBC Driver
@@ -39,6 +39,9 @@ The official PostgreSQL ODBC Driver
 %doc docs/*
 
 %changelog
+* Mon Nov 30 2026 Alexei Takaseev <taf@altlinux.org> 18.00.0008-alt1
+- 18.00.0008 (Fixes: CVE-2026-138404, CVE-2026-138405, CVE-2026-138406)
+
 * Thu Nov 26 2026 Alexei Takaseev <taf@altlinux.org> 18.00.0007-alt1
 - 18.00.0007 (Fixes: CVE-2026-136499, CVE-2026-136500, CVE-2026-136501, CVE-2026-136502,
                      CVE-2026-136503, CVE-2026-136504, CVE-2026-136505, CVE-2026-136506,
