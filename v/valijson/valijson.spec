@@ -1,5 +1,5 @@
 Name:    valijson
-Version: 1.1.4
+Version: 1.1.5
 Release: alt1
 
 Summary: Valijson is a header-only JSON Schema validation library for C++11
@@ -36,9 +36,12 @@ Group: Development/C++
 %files devel
 %doc Authors README.md LICENSE
 %_includedir/%name
-%_libdir/cmake/%name
+%_datadir/cmake/%name
 
 %changelog
+* Mon Nov 30 2026 Andrey Cherepanov <cas@altlinux.org> 1.1.5-alt1
+- New version.
+
 * Fri Nov 13 2026 Andrey Cherepanov <cas@altlinux.org> 1.1.4-alt1
 - New version.
 
