@@ -7,10 +7,12 @@
 %def_enable augeas
 %def_enable nozzle
 %def_enable vqsim
+%def_disable unencrypted
+%def_disable udpu
 %define _localstatedir %_var
 
 Name: corosync
-Version: 3.1.10
+Version: 3.2.0
 Release: alt1
 Summary: The Corosync Cluster Engine and Application Programming Interfaces
 License: BSD
@@ -105,6 +107,8 @@ export BASHPATH=/bin/bash
 	%{subst_enable augeas} \
 	%{subst_enable nozzle} \
 	%{subst_enable vqsim} \
+	%{subst_enable unencrypted} \
+	%{subst_enable udpu} \
 	--with-systemddir=%_unitdir
 
 %make_build
@@ -202,6 +206,9 @@ ln -r -s \
 %endif
 
 %changelog
+* Mon Nov 30 2026 Alexey Shabalin <shaba@altlinux.org> 3.2.0-alt1
+- New version 3.2.0 (Fixes: CVE-2026-35091, CVE-2026-35092, CVE-2026-81665, CVE-2026-81666).
+
 * Tue Nov 25 2025 Alexey Shabalin <shaba@altlinux.org> 3.1.10-alt1
 - New version 3.1.10.
 

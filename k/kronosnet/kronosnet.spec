@@ -13,7 +13,7 @@
 
 Name: kronosnet
 Summary: Multipoint-to-Multipoint VPN daemon
-Version: 1.35
+Version: 1.36
 Release: alt1
 License: GPLv2+ and LGPLv2+
 Group: Networking/Other
@@ -314,6 +314,9 @@ rm -rf %buildroot/usr/share/doc/kronosnet
 %files -n libknet1-plugins-all
 
 %changelog
+* Mon Nov 30 2026 Alexey Shabalin <shaba@altlinux.org> 1.36-alt1
+- 1.36
+
 * Sun Sep 13 2026 Alexey Shabalin <shaba@altlinux.org> 1.35-alt1
 - 1.35 (Fixes: CVE-2026-15811, CVE-2026-15812, CVE-2026-15813)
 - disabled deprecated SCTP support
