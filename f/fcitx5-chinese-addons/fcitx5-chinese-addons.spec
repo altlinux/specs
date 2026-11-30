@@ -4,7 +4,7 @@
 
 Name: fcitx5-chinese-addons
 Version: 5.1.16
-Release: alt1
+Release: alt2
 
 Summary: Chinese related addon for fcitx5
 License: LGPLv2+
@@ -22,9 +22,10 @@ Requires: %name-data = %version-%release
 Requires: fcitx5-lua
 Requires: fcitx5-data
 
-ExcludeArch: i586
+BuildRequires(pre): rpm-macros-cmake
+BuildRequires(pre): rpm-macros-fedora-compat
+BuildRequires(pre): rpm-macros-qt6-webengine
 
-BuildRequires(pre): rpm-macros-cmake rpm-macros-fedora-compat
 BuildRequires: /usr/bin/gettext
 BuildRequires: boost-devel
 BuildRequires: qt5-base-devel
@@ -50,7 +51,9 @@ BuildRequires: pkgconfig(Fcitx5Module)
 BuildRequires: /usr/bin/appstream-util
 BuildRequires: nlohmann-json-devel
 BuildRequires: qt6-base-devel
+%ifnarch %not_qt6_qtwebengine_arches
 BuildRequires: qt6-webengine-devel
+%endif
 
 %description
 This provides pinyin and table input method
@@ -84,7 +87,11 @@ cp -a %SOURCE1 modules/pinyinhelper/
 cp -a %SOURCE2 modules/pinyinhelper/
 
 %build
-%fedora_v2_cmake -GNinja
+%fedora_v2_cmake -GNinja \
+%ifarch %not_qt6_qtwebengine_arches
+  -DENABLE_BROWSER:BOOL=OFF \
+%endif
+  %nil
 %fedora_v2_cmake_build
 
 %install
@@ -122,6 +129,9 @@ appstream-util validate-relax --nonet %buildroot%_metainfodir/*.metainfo.xml
 %_libdir/cmake/Fcitx5Module*
 
 %changelog
+* Mon Nov 30 2026 Ivan A. Melnikov <iv@altlinux.org> 5.1.16-alt2
+- Fix building on architectures w/o qt6 webengine support
+
 * Sat Nov 28 2026 Aleksandr Shamaraev <shad@altlinux.org> 5.1.16-alt1
 - 5.1.15 -> 5.1.16
 
