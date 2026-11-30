@@ -1,5 +1,5 @@
 Name: python3-module-uvicorn
-Version: 0.54.0
+Version: 0.55.0
 Release: alt1
 
 Summary: An ASGI web server, for Python
@@ -34,11 +34,15 @@ Uvicorn supports HTTP/1.1 and WebSockets.
 
 %prep
 %setup
+# Upstream computes the version from VCS tags (uv-dynamic-versioning);
+# the gear tarball carries no .git, so pin the version explicitly.
+export UV_DYNAMIC_VERSIONING_BYPASS=%version
 %pyproject_deps_resync_build
 %pyproject_deps_resync_metadata
 %pyproject_deps_resync_check_depgroup dev
 
 %build
+export UV_DYNAMIC_VERSIONING_BYPASS=%version
 %pyproject_build
 
 %install
@@ -53,6 +57,9 @@ Uvicorn supports HTTP/1.1 and WebSockets.
 %python3_sitelibdir/uvicorn-%version.dist-info
 
 %changelog
+* Mon Nov 30 2026 Sergey Bolshakov <sbolshakov@altlinux.org> 0.55.0-alt1
+- 0.55.0 released
+
 * Wed Oct 07 2026 Sergey Bolshakov <sbolshakov@altlinux.org> 0.54.0-alt1
 - 0.54.0 released
 
