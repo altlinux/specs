@@ -14,7 +14,7 @@
 %endif
 
 Name: libwacom
-Version: %ver_major.0
+Version: %ver_major.1
 Release: alt1
 
 Summary: A Wacom tablets library
@@ -128,6 +128,9 @@ mkdir -p %buildroot%_sysconfdir/%name
 #%_datadir/gtk-doc/html/*
 
 %changelog
+* Mon Nov 30 2026 Yuri N. Sedunov <aris@altlinux.org> 2.20.1-alt1
+- 2.20.1
+
 * Tue Sep 08 2026 Yuri N. Sedunov <aris@altlinux.org> 2.20.0-alt1
 - 2.20.0
 
