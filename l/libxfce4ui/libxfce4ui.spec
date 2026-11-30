@@ -12,8 +12,11 @@
 
 %def_enable docs
 
+%define gtk3_ui_sover 0
+%define gtk3_kbd_sover 0
+
 Name: libxfce4ui
-Version: 4.21.9
+Version: 4.21.10
 Release: alt1
 
 Summary: Various GTK widgets for Xfce
@@ -30,9 +33,10 @@ Patch: %name-%version-%release.patch
 
 BuildRequires(pre): rpm-build-xfce4 xfce4-dev-tools
 BuildRequires(pre): meson rpm-macros-meson >= 1.3.1-alt1
-BuildRequires: libxfce4util-devel >= 4.17.2-alt1 libxfconf-devel
-BuildRequires: libX11-devel libICE-devel libSM-devel libstartup-notification-devel
+BuildRequires: libxfce4util-devel >= 4.20.0-alt1 libxfconf-devel >= 4.20.0
+BuildRequires: libX11-devel libICE-devel libSM-devel
 BuildRequires: libgtk+3-devel
+BuildRequires: libwayland-client-devel wayland-devel wayland-protocols
 %{?_enable_libgtop:BuildRequires: libgtop-devel}
 %{?_enable_gudev:BuildRequires: libgudev-devel}
 %{?_enable_epoxy:BuildRequires: libepoxy-devel}
@@ -144,7 +148,6 @@ This package conteins Xfce utilities for %name.
 %meson \
 	-Dx11=enabled \
 	-Dwayland=enabled \
-	-Dstartup-notification=enabled \
 	%{subst_enable_meson_feature libgtop libgtop} \
 	%{subst_enable_meson_feature gudev gudev} \
 	%{subst_enable_meson_feature epoxy epoxy} \
@@ -173,8 +176,10 @@ This package conteins Xfce utilities for %name.
 %config(noreplace) %_sysconfdir/xdg/xfce4/xfconf/xfce-perchannel-xml/*.xml
 
 %files gtk3
-%_libdir/%libxfce4kbd_name_gtk3.so.*
-%_libdir/%libxfce4ui_name_gtk3.so.*
+%_libdir/%libxfce4kbd_name_gtk3.so.%gtk3_kbd_sover
+%_libdir/%libxfce4kbd_name_gtk3.so.%gtk3_kbd_sover.*
+%_libdir/%libxfce4ui_name_gtk3.so.%gtk3_ui_sover
+%_libdir/%libxfce4ui_name_gtk3.so.%gtk3_ui_sover.*
 
 %files gtk3-devel
 %_includedir/xfce4/%libxfce4kbd_name_gtk3
@@ -206,6 +211,10 @@ This package conteins Xfce utilities for %name.
 %_bindir/xfce-open
 
 %changelog
+* Mon Nov 30 2026 Mikhail Efremov <sem@altlinux.org> 4.21.10-alt1
+- Check soname during build.
+- Updated to 4.21.10.
+
 * Mon Jul 13 2026 Mikhail Efremov <sem@altlinux.org> 4.21.9-alt1
 - Updated to 4.21.9 (closes: #59486).
 
