@@ -6,7 +6,7 @@
 %define testsdir %{statedir}/tests
 
 Name: control++
-Version: 0.25.0
+Version: 0.25.1
 Release: alt1
 
 Summary: System configuration tool
@@ -121,6 +121,11 @@ install -m 0644 /dev/null %{statedir}/.current_mode.conf
 # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
 %changelog
+* Mon Nov 30 2026 Alexey Appolonov <alexey@altlinux.org> 0.25.1-alt1
+- Fix a regression of OVE-20261127-0015: Scripts with a shebang don't run
+  (Closes: #61720);
+- Corrected samples of the scripts.
+
 * Fri Nov 27 2026 Alexey Appolonov <alexey@altlinux.org> 0.25.0-alt1
 - Fixes:
   + OVE-20261127-0012 Shell special symbols were not filtered out of mode names
