@@ -3,7 +3,7 @@
 %define _name emoji-copy
 %define old_name emoji-selector
 # from metadata.json
-%define ego_ver 42
+%define ego_ver 43
 %define git_ver %ego_ver
 %define beta %nil
 %define uuid emoji-copy@felipeftn
@@ -30,9 +30,10 @@ Source: %url/-/archive/v%git_ver%beta/%_name-%git_ver%beta.tar.gz
 %else
 Source: %_name-%git_ver%beta.tar
 %endif
-Source1: emojis.db
+Source2: emojis.db
 Patch1: %_name-1.1.1-alt-no-lgbt.patch
-Patch2: %_name-1.1.1-alt-system.patch
+# switch to local emoji-test.txt from unicode-emoji package
+Patch2: %_name-43-alt-parser.patch
 
 BuildArch: noarch
 
@@ -42,7 +43,7 @@ Provides: gnome-shell-extension-%old_name = %EVR
 
 Requires: gnome-shell >= 45 font(notocoloremoji) sqlite3
 
-%{?_enable_bootstrap:BuildRequires: python3(sqlite3) python3(requests)}
+%{?_enable_bootstrap:BuildRequires: python3(sqlite3) python3(requests) unicode-emoji}
 
 %description
 This GNOME shell extension provides a searchable popup menu displaying
@@ -51,12 +52,13 @@ most emojis. Clicking on an emoji copies it to your clipboard.
 %prep
 %setup -n %_name-%git_ver%beta
 %patch1
-#%%patch2
+%patch2
+
 %if_enabled bootstrap
 %__python3 build/parser.py
-cp %uuid/data/emojis.db %SOURCE1
+cp %uuid/data/emojis.db %SOURCE2
 %else
-cp %SOURCE1 %uuid/data/emojis.db
+cp %SOURCE2 %uuid/data/emojis.db
 %endif
 
 %build
@@ -81,6 +83,9 @@ popd
 %doc README.md
 
 %changelog
+* Fri Nov 20 2026 Yuri N. Sedunov <aris@altlinux.org> 43-alt1
+- 43
+
 * Sat Nov 07 2026 Yuri N. Sedunov <aris@altlinux.org> 42-alt1
 - 42
 

@@ -11,7 +11,7 @@
 %def_enable check
 
 Name: cosmic-%_name
-Version: %ver_major.0
+Version: %ver_major.2
 Release: alt1%beta
 
 Summary: COSMIC Tasks
@@ -47,12 +47,14 @@ cargo vendor | sed 's/^directory = ".*"/directory = "vendor"/g' > .cargo/config.
 tar -cf %_sourcedir/%_name-%version%beta-cargo.tar .cargo/ vendor/}
 
 %build
+export LOCKSTEP_XML_PATH="${PWD}/vendor/atspi-common/xml"
 %rust_build
 
 %install
 just rootdir=%buildroot install
 
 %check
+export LOCKSTEP_XML_PATH="${PWD}/vendor/atspi-common/xml"
 %rust_test
 
 %files
@@ -63,6 +65,9 @@ just rootdir=%buildroot install
 %doc README*
 
 %changelog
+* Sun Nov 29 2026 Yuri N. Sedunov <aris@altlinux.org> 0.4.2-alt1
+- 0.4.2
+
 * Thu Nov 26 2026 Yuri N. Sedunov <aris@altlinux.org> 0.4.0-alt1
 - 0.4.0
 

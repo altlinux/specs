@@ -4,7 +4,7 @@
 %define libname lib%_name
 
 Name: evisum
-Version: 2.0.14
+Version: 2.0.18
 Release: alt1
 
 Summary: Evisum - An Enlightened System Monitor
@@ -67,7 +67,7 @@ This package contains development files for Enigmatic shared library.
 %_bindir/%name
 %_desktopdir/%name.desktop
 %_datadir/%name/
-%_iconsdir/hicolor/*/apps/*.png
+%_iconsdir/hicolor/*/apps/*.*
 %doc AUTHORS NEWS README*
 
 %files -n enigmatic
@@ -85,6 +85,9 @@ This package contains development files for Enigmatic shared library.
 
 
 %changelog
+* Sun Nov 29 2026 Yuri N. Sedunov <aris@altlinux.org> 2.0.18-alt1
+- 2.0.18
+
 * Tue Nov 10 2026 Yuri N. Sedunov <aris@altlinux.org> 2.0.14-alt1
 - 2.0.14
 

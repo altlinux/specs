@@ -1,6 +1,6 @@
 %define __name CoBang
 %define _name cobang
-%define ver_major 2.11
+%define ver_major 2.13
 %define rdn_name vn.hoabinh.quan.%__name
 
 %def_enable check
@@ -69,6 +69,9 @@ remote.
 %doc README.*
 
 %changelog
+* Sun Nov 29 2026 Yuri N. Sedunov <aris@altlinux.org> 2.13.0-alt1
+- 2.13.0
+
 * Tue Oct 13 2026 Yuri N. Sedunov <aris@altlinux.org> 2.11.0-alt1
 - 2.11.0
 

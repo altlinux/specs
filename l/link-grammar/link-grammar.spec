@@ -12,7 +12,7 @@
 %define dictdir %_datadir/myspell
 
 Name: link-grammar
-Version: 5.13.0
+Version: 5.13.2
 Release: alt1
 
 Summary: The link grammar parsing system for Unix
@@ -109,6 +109,9 @@ Perl bindings for %name library.
 %endif
 
 %changelog
+* Sun Nov 29 2026 Yuri N. Sedunov <aris@altlinux.org> 5.13.2-alt1
+- 5.13.2
+
 * Thu Nov 06 2025 Yuri N. Sedunov <aris@altlinux.org> 5.13.0-alt1
 - 5.13.0
 

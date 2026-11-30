@@ -7,7 +7,7 @@
 %def_disable check
 
 Name: secrets
-Version: %ver_major.1
+Version: %ver_major.2
 Release: alt1
 
 Summary: A password manager for GNOME
@@ -87,6 +87,9 @@ export PYTHONPATH=%buildroot%python3_sitelibdir_noarch
 %doc README* CHANGELOG*
 
 %changelog
+* Sun Nov 29 2026 Yuri N. Sedunov <aris@altlinux.org> 14.2-alt1
+- 14.2
+
 * Sat Nov 21 2026 Yuri N. Sedunov <aris@altlinux.org> 14.1-alt1
 - 14.1
 

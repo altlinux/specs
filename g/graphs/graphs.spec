@@ -9,7 +9,7 @@
 %def_enable check
 
 Name: graphs
-Version: %ver_major.9
+Version: %ver_major.10
 Release: alt1
 
 Summary: Plot and manipulate data with Graphs
@@ -98,6 +98,9 @@ export PYTHONPATH=%buildroot%python3_sitelibdir_noarch
 %_typelibdir/%_name-%api_ver.typelib
 
 %changelog
+* Sun Nov 29 2026 Yuri N. Sedunov <aris@altlinux.org> 2.0.10-alt1
+- 2.0.10
+
 * Fri Oct 30 2026 Yuri N. Sedunov <aris@altlinux.org> 2.0.9-alt1
 - 2.0.9
 
