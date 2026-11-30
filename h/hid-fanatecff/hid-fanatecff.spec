@@ -1,5 +1,5 @@
 Name:    hid-fanatecff
-Version: 0.2.3
+Version: 0.3.0
 Release: alt1
 
 Summary: Linux kernel module for FANATEC wheels
@@ -39,6 +39,7 @@ install -dm755 %buildroot%_usrsrc/hid-fanatec-%version
 
 install -m644 dkms.conf Kbuild Makefile \
 	hid-ftec.c hid-ftec.h hid-ftec-pid.h hid-ftecff.c hid-ftecff-tuning.c \
+	hid-ftecff-wheel.c \
 	%buildroot%_usrsrc/hid-fanatec-%version/
 
 install -Dm644 fanatec.rules %buildroot%_udevrulesdir/99-fanatec.rules
@@ -51,5 +52,8 @@ install -Dm644 fanatec.rules %buildroot%_udevrulesdir/99-fanatec.rules
 %_usrsrc/hid-fanatec-%version/
 
 %changelog
+* Mon Nov 30 2026 Sergey Palcheh <minergenon@altlinux.org> 0.3.0-alt1
+- new version 0.3.0
+
 * Tue Aug 04 2026 Sergey Palcheh <minergenon@altlinux.org> 0.2.3-alt1
 - Initial build for Sisyphus
