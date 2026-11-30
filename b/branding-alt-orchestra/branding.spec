@@ -16,7 +16,7 @@
 %define _unpackaged_files_terminate_build 1
 
 Name: branding-%flavour
-Version: 11.0
+Version: 11.1
 Release: alt1
 Url: https://packages.altlinux.org/en/sisyphus/srpms/branding-alt-orchestra/
 
@@ -112,6 +112,9 @@ fi
 %ghost %config(noreplace) %_datadir/alt-notes/license.*.html
 
 %changelog
+* Mon Nov 30 2026 Alexander Stepchenko <geochip@altlinux.org> 11.1-alt1
+- 11.0 -> 11.1.
+
 * Thu Apr 16 2026 Nadezhda Fedorova <fedor@altlinux.org> 11.0-alt1
 - Bump version.
 - Add description in russian.
