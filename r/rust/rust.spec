@@ -20,7 +20,7 @@
 # it's better to use major.minor for versioned files.
 %define v_major 1
 %define v_minor 100
-%define v_patch 0
+%define v_patch 1
 %define v_majmin %v_major.%v_minor
 %define v_full %v_majmin.%v_patch
 
@@ -645,6 +645,10 @@ rm -rf %rustdir
 %endif
 
 %changelog
+* Mon Nov 30 2026 Sergey Zhidkih <rx1513@altlinux.org> 1:1.100.1-alt1
+- New version (1.100.1):
+  + library: fix regression where some types were not inferred as having `Iterator` impls
+
 * Sat Nov 14 2026 Sergey Zhidkih <rx1513@altlinux.org> 1:1.100.0-alt1
 - New version (1.100.0).
 - Raise the llvm version to 23.1:
@@ -660,8 +664,8 @@ rm -rf %rustdir
 - Bring back "test/" into rust-src (Closes: 60762).
 
 * Thu Sep 03 2026 Sergey Zhidkih <rx1513@altlinux.org> 1:1.98.1-alt1
-- New version (1.98.1).
-- rustc: fix miscompilation in generating vtables
+- New version (1.98.1):
+  + rustc: fix miscompilation in generating vtables
 
 * Fri Aug 21 2026 Sergey Zhidkih <rx1513@altlinux.org> 1:1.98.0-alt1
 - New version (1.98.0).
