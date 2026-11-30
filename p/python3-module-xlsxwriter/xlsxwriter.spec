@@ -1,7 +1,7 @@
 %define oname xlsxwriter
 
 Name:    python3-module-%oname
-Version: 3.3.4
+Version: 3.3.5
 Release: alt1
 Summary: A Python module for creating Excel XLSX files
 License: BSD
@@ -55,6 +55,9 @@ popd
 %python3_sitelibdir/*
 
 %changelog
+* Mon Nov 30 2026 Andrey Cherepanov <cas@altlinux.org> 3.3.5-alt1
+- New version.
+
 * Sun Nov 22 2026 Andrey Cherepanov <cas@altlinux.org> 3.3.4-alt1
 - New version.
 
