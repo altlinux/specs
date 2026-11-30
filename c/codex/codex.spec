@@ -4,7 +4,7 @@
 %set_verify_elf_method strict,lint=relaxed,lfs=relaxed
 
 Name: codex
-Version: 0.164.0
+Version: 0.172.0
 Release: alt1
 Summary: Lightweight coding agent that runs in terminal
 License: Apache-2.0
@@ -25,6 +25,7 @@ BuildRequires: help2man
 BuildRequires: openssl-devel
 BuildRequires: rust-cargo
 BuildRequires: libcap-devel
+BuildRequires: protobuf-compiler
 # Code Mode runs in the codex-code-mode-host helper, which embeds V8. V8 is
 # built from the vendored sources (V8_FROM_SOURCE):
 # gn/ninja drive that build, clang compiles it, libclang is used by bindgen and
@@ -52,12 +53,13 @@ verbose = true
 quiet = false
 
 [build]
-rustflags = ["-Copt-level=3", "-Cdebuginfo=1"]
+rustflags = ["-Copt-level=3"]
 
 [target.loongarch64-unknown-linux-gnu]
 rustflags = ["-Ccode-model=medium"]
 
 [profile.release]
+debug = "none"
 strip = false
 lto = false
 codegen-units = 16
@@ -67,6 +69,7 @@ perl -0777 -pi -e 's/(pub fn get_upgrade_version\b[^{]+).*?^}/\1 { None }/sm and
 	END { die unless $x }' codex-rs/tui/src/updates.rs
 
 %build
+export PROTOC=%_bindir/protoc
 # Build V8 from the vendored sources rather than downloading a prebuilt blob.
 # Pointing GN/NINJA/CLANG_BASE_PATH at the system tools also stops the v8 crate
 # from fetching its own copies, which the offline build could not do anyway.
@@ -78,20 +81,21 @@ export PYTHON=/usr/bin/python3
 # glib is a Chromium build default that V8 itself does not need, the system
 # clang has no Chromium plugins, and the Chromium sysroot is not used because
 # we build against the system one.
-export GN_ARGS="use_glib=false clang_use_chrome_plugins=false use_sysroot=false fatal_linker_warnings=false"
+export GN_ARGS="use_glib=false clang_use_chrome_plugins=false use_sysroot=false fatal_linker_warnings=false symbol_level=0"
 RUST_BACKTRACE=full \
 cargo build \
 	--config=.cargo/vendor-config.toml \
 	--manifest-path=codex-rs/Cargo.toml \
 	%_smp_mflags --offline --release \
-	-p codex-cli -p %name-code-mode-host
+	-p codex-cli -p %name-code-mode-host -p %name-exec-server-cli
 
 %install
 %define codex_package_dir %_libexecdir/%name
 install -Dpm755 %name-rs/target/release/%name %buildroot%codex_package_dir/bin/%name
 install -Dpm755 %name-rs/target/release/%name-code-mode-host %buildroot%codex_package_dir/bin/%name-code-mode-host
+install -Dpm755 %name-rs/target/release/%name-exec-server %buildroot%codex_package_dir/bin/%name-exec-server
 cat > %buildroot%codex_package_dir/codex-package.json <<EOF
-{"layoutVersion":1,"version":"%version","target":"%{_target_cpu}-unknown-linux-gnu","variant":"codex","entrypoint":"bin/codex","systemDependencies":["rg","bwrap"]}
+{"layoutVersion":1,"version":"%version","target":"%{_target_cpu}-unknown-linux-gnu","variant":"codex","entrypoint":"bin/codex","execServer":"bin/codex-exec-server","systemDependencies":["rg","bwrap"]}
 EOF
 mkdir -p %buildroot%_bindir
 ln -srf %buildroot%codex_package_dir/bin/%name %buildroot%_bindir/%name
@@ -126,6 +130,12 @@ codex --version | grep -Fx '%name-cli %version'
 %_man1dir/codex.1*
 
 %changelog
+* Fri Nov 27 2026 Alexey Shabalin <shaba@altlinux.org> 0.172.0-alt1
+- updated from 0.164.0 to 0.172.0
+- Used the system Protocol Buffers compiler for Code Mode.
+- Fixed V8 source builds with the system GN.
+- Disabled Rust and V8 debug information to reduce the package size.
+
 * Fri Oct 23 2026 Alexey Shabalin <shaba@altlinux.org> 0.164.0-alt1
 - updated from 0.163.0 to 0.164.0
 
