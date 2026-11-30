@@ -1,7 +1,7 @@
 %define _runtimedir /run
 
 Name: lldpd
-Version: 1.0.20
+Version: 1.0.23
 Release: alt1
 Summary: Link Layer Discovery Protocol Daemon
 Source: %name-%version.tar
@@ -149,6 +149,9 @@ useradd -M -r -g _lldpd -s /dev/null -c "LLDP Daemon" \
 %_pkgconfigdir/*
 
 %changelog
+* Mon Nov 30 2026 Alexey Shabalin <shaba@altlinux.org> 1.0.23-alt1
+- updated from 1.0.20 to 1.0.23 (Fixes: CVE-2026-46433, CVE-2026-132049).
+
 * Tue Mar 03 2026 Alexey Shabalin <shaba@altlinux.org> 1.0.20-alt1
 - updated from 1.0.19 to 1.0.20
 
@@ -159,7 +162,7 @@ useradd -M -r -g _lldpd -s /dev/null -c "LLDP Daemon" \
 - New version 1.0.18.
 
 * Thu Sep 07 2023 Alexey Shabalin <shaba@altlinux.org> 1.0.17-alt1
-- New version 1.0.17.
+- New version 1.0.17(Fixes: CVE-2023-41910).
 
 * Wed Jan 11 2023 Alexey Shabalin <shaba@altlinux.org> 1.0.16-alt1
 - new version 1.0.16
