@@ -1,5 +1,5 @@
 Name: yamusic-rs
-Version: 1.1.10
+Version: 1.1.11
 Release: alt1
 
 Summary: Unofficial Yandex Music desktop client written in Rust
@@ -87,6 +87,9 @@ done
 %_iconsdir/hicolor/*/apps/%name.png
 
 %changelog
+* Mon Nov 30 2026 Sergey Bolshakov <sbolshakov@altlinux.org> 1.1.11-alt1
+- 1.1.11 released
+
 * Fri Nov 27 2026 Sergey Bolshakov <sbolshakov@altlinux.org> 1.1.10-alt1
 - 1.1.10 released
 
