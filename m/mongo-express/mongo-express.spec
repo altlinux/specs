@@ -1,6 +1,6 @@
 Name:    mongo-express
 Version: 1.0.2
-Release: alt1
+Release: alt2
 
 Summary: Web-based MongoDB admin interface, written with Node.js and Express
 License: MIT
@@ -125,5 +125,8 @@ EOF
 %attr(0640,root,%name) %config(noreplace) %_sysconfdir/%name/%name.conf
 
 %changelog
+* Mon Nov 30 2026 Evgeniy Serov <scala@altlinux.org> 1.0.2-alt2
+- Fix system user creation with older systemd.
+
 * Thu Oct 29 2026 Evgeniy Serov <scala@altlinux.org> 1.0.2-alt1
 - Initial build for Sisyphus.
