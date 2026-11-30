@@ -5,7 +5,7 @@
 %add_python3_path %_datadir/obs/obs-modules/core/frontend-tools/scripts/
 
 %define websocket_version 5.7.6
-%define browser_version 2.27.5
+%define browser_version 2.27.6
 
 # must match libcef<abi> package in the repository
 %define cef_abi 156
@@ -19,8 +19,8 @@
 Name: obs-studio
 Summary: Free and open source software for video recording and live streaming
 Summary(ru_RU.UTF-8): Свободная программа для записи и трансляции видеопотока
-Version: 33.0.1
-Release: alt2
+Version: 33.0.2
+Release: alt1
 License: GPL-2.0-or-later
 Group: Video
 URL: https://obsproject.com/
@@ -40,6 +40,10 @@ Requires: qt6-svg
 
 # https://bugzilla.altlinux.org/53023
 Requires: pipewire
+
+%if_with browser
+Requires: %name-plugin-browser = %EVR
+%endif
 
 BuildRequires(pre): rpm-macros-cmake
 BuildRequires(pre): rpm-macros-luajit
@@ -278,6 +282,11 @@ ninja -C $cef_root/build libcef_dll_wrapper
 %_libdir/pkgconfig/obs-frontend-api.pc
 
 %changelog
+* Mon Nov 30 2026 Evgeniy Serov <scala@altlinux.org> 33.0.2-alt1
+- New version 33.0.2.
+- Update browser to 2.27.6.
+- Require the browser plugin when enabled (Closes: 61664).
+
 * Wed Nov 18 2026 Mikhail Tergoev <fidel@altlinux.org> 33.0.1-alt2
 - Build obs-studio-plugin-browser subpackage with system CEF (Closes: 47109).
 
