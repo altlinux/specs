@@ -2,7 +2,7 @@
 
 Name: deepin-calendar
 Version: 6.6.10
-Release: alt1
+Release: alt2
 
 Summary: Calendar for Deepin Desktop Environment
 
@@ -16,6 +16,7 @@ VCS: https://github.com/linuxdeepin/dde-calendar
 Source: %repo-%version.tar
 Patch0: %name-%version-%release.patch
 Patch1: deepin-calendar-6.5.39-alt-fix-GNUInstallDirs.patch
+Patch2: deepin-calendar-6.6.10-archlinux-libical-4.patch
 
 Requires: icon-theme-hicolor
 
@@ -30,6 +31,7 @@ Calendar for Deepin Desktop Environment.
 %setup -n %repo-%version
 %patch0 -p1
 %patch1 -p2
+%patch2 -p1
 
 %build
 %DQ6build \
@@ -82,6 +84,9 @@ Calendar for Deepin Desktop Environment.
 %_datadir/deepin-debug-config/deepin-debug-config.d/org.deepin.dde.calendar.json
 
 %changelog
+* Mon Nov 30 2026 Leontiy Volodin <lvol@altlinux.org> 6.6.10-alt2
+- Fixed build on libical4 (thanks archlinux for the patch).
+
 * Wed Nov 25 2026 Leontiy Volodin <lvol@altlinux.org> 6.6.10-alt1
 - New version 6.6.10.
 
