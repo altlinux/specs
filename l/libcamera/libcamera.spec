@@ -7,7 +7,7 @@
 %def_disable check
 
 Name: libcamera
-Version: 0.7.2
+Version: 0.8.0
 Release: alt1
 Epoch: 1
 
@@ -141,7 +141,7 @@ mkdir -p %buildroot%_libdir/libcamera %buildroot%_datadir/libcamera
 %_libexecdir/%name/raspberrypi_ipa_proxy
 %_libexecdir/%name/rkisp1_ipa_proxy
 %endif
-%_libexecdir/%name/soft_ipa_proxy
+%_libexecdir/%name/softisp_ipa_proxy
 %_libdir/%name
 %_libdir/%name-base.so.*
 %_libdir/%name.so.*
@@ -170,6 +170,9 @@ mkdir -p %buildroot%_libdir/libcamera %buildroot%_datadir/libcamera
 
 
 %changelog
+* Thu Nov 26 2026 Yuri N. Sedunov <aris@altlinux.org> 1:0.8.0-alt1
+- 0.8.0
+
 * Fri Jul 10 2026 Yuri N. Sedunov <aris@altlinux.org> 1:0.7.2-alt1
 - 0.7.2
 

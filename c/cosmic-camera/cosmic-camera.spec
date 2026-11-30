@@ -4,14 +4,14 @@
 %define __name cosmic-ext-%_name
 %define binary_name %_name
 %define rdn_name io.github.cosmic_utils.%_name
-%define ver_major 1.3
+%define ver_major 1.11
 %define beta %nil
 
 %def_disable bootstrap
-%def_enable check
+%def_disable check
 
 Name: cosmic-%_name
-Version: %ver_major.7
+Version: %ver_major.0
 Release: alt1%beta
 
 Summary: COSMIC Camera
@@ -27,16 +27,20 @@ Source: %url/archive/v%version/%_name-%version%beta.tar.gz
 Source: %_name-%version%beta.tar
 %endif
 Source1: %_name-%version%beta-cargo.tar
+Patch1: camera-1.11.0-alt-turbojpeg.patch
+
+Requires: pipewire-utils
+Requires: gst-plugins-base1.0
+Requires: icon-theme-cosmic
 
 BuildRequires(pre): rpm-build-rust
 BuildRequires: just gcc-c++
 BuildRequires: pkgconfig(xkbcommon)
-BuildRequires: pkgconfig(libcamera)
-BuildRequires: cmake clang-devel nasm
+BuildRequires: pkgconfig(libcamera) >= 0.8 clang-devel
+BuildRequires: pkgconfig(libturbojpeg)
 BuildRequires: pkgconfig(gstreamer-video-1.0)
-
-Requires: gst-plugins-base1.0
-Requires: icon-theme-cosmic
+BuildRequires: pkgconfig(dav1d)
+BuildRequires: pkgconfig(libudev)
 
 ExcludeArch: %ix86 armh
 
@@ -53,13 +57,17 @@ interface that stays out of your way.
 cargo vendor | sed 's/^directory = ".*"/directory = "vendor"/g' > .cargo/config.toml
 tar -cf %_sourcedir/%_name-%version%beta-cargo.tar .cargo/ vendor/}
 
+%patch1
+
 %build
+export TURBOJPEG_SOURCE=pkg-config
 %rust_build
 
 %install
 just rootdir=%buildroot install
 
 %check
+export TURBOJPEG_SOURCE=pkg-config
 %rust_test
 
 %files
@@ -70,6 +78,9 @@ just rootdir=%buildroot install
 %doc README*
 
 %changelog
+* Sat Nov 07 2026 Yuri N. Sedunov <aris@altlinux.org> 1.11.0-alt1
+- 1.11.0
+
 * Mon Sep 28 2026 Yuri N. Sedunov <aris@altlinux.org> 1.3.7-alt1
 - 1.3.7
 
