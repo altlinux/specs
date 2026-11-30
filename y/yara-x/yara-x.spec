@@ -1,5 +1,5 @@
 Name:    yara-x
-Version: 1.24.0
+Version: 1.25.0
 Release: alt1
 
 Summary: A rewrite of YARA in Rust
@@ -58,6 +58,9 @@ mkdir -p %buildroot%_datadir/fish/vendor_completions.d
 %_datadir/fish/vendor_completions.d/yr.fish
 
 %changelog
+* Fri Nov 27 2026 Mikhail Gordeev <obirvalger@altlinux.org> 1.25.0-alt1
+- new version 1.25.0
+
 * Mon Nov 23 2026 Mikhail Gordeev <obirvalger@altlinux.org> 1.24.0-alt1
 - new version 1.24.0
 
