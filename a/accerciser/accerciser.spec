@@ -1,6 +1,6 @@
 %def_disable snapshot
 
-%define ver_major 3.48
+%define ver_major 3.50
 %define xdg_name org.gtk.accerciser
 %define uuid %name@%name.gnome.org
 
@@ -34,7 +34,7 @@ BuildRequires(pre): rpm-macros-meson rpm-build-python3 rpm-build-gir
 BuildRequires: meson yelp-tools
 BuildRequires: libgtk+3-devel python3-module-pygobject3-devel
 BuildRequires: libat-spi2-core-devel
-BuildRequires: python3-module-ipython
+BuildRequires: python3-module-ipython python3(packaging)
 BuildRequires: /usr/bin/appstreamcli desktop-file-utils
 
 %description
@@ -93,7 +93,7 @@ desktop-file-install --dir %buildroot%_desktopdir \
 %_datadir/icons/hicolor/scalable/apps/accerciser.svg
 %_datadir/icons/hicolor/symbolic/apps/accerciser-symbolic.svg
 %_datadir/metainfo/%xdg_name.metainfo.xml
-%doc AUTHORS README* COPYING NEWS
+%doc AUTHORS README* COPYING NEWS 
 
 %files -n python3-module-%name
 %python3_sitelibdir/%name/
@@ -102,6 +102,9 @@ desktop-file-install --dir %buildroot%_desktopdir \
 %_datadir/gnome-shell/extensions/%uuid/
 
 %changelog
+* Mon Nov 30 2026 Yuri N. Sedunov <aris@altlinux.org> 3.50.0-alt1
+- 3.50.0
+
 * Sun Oct 19 2025 Yuri N. Sedunov <aris@altlinux.org> 3.48.0-alt1
 - 3.48.0
 
