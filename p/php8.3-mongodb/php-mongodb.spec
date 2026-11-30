@@ -1,7 +1,7 @@
 %define php_extension mongodb
 
 Name: php%_php_suffix-%php_extension
-Version: 2.1.2
+Version: 2.1.14
 Release: alt%php_version.%php_release
 
 Summary: MongoDB driver for PHP
@@ -69,6 +69,9 @@ NO_INTERACTION=1 make test
 %changelog
 * %(date "+%%a %%b %%d %%Y") %{?package_signer:%package_signer}%{!?package_signer:%packager} %version-%release
 - rebuilt with php-devel = %php_version-%php_release
+
+* Mon Nov 30 2026 Leontiy Volodin <lvol@altlinux.org> 2.1.14-alt1
+- 2.1.2 -> 2.1.14
 
 * Mon Oct 06 2025 Leontiy Volodin <lvol@altlinux.org> 2.1.2-alt1
 - 2.1.1 -> 2.1.2
