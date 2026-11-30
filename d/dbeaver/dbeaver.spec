@@ -1,6 +1,6 @@
-%define dbeaver_common_commit 2e249dfff60297c6e695976c1ccecaea3600e46b
-%define equinox_commit 12022c26e62ce76e376f6f9b22001b9aa0f969a7
-%define datadam_api_commit da22e472818c0d1c81f99a704c2b8029eadd003f
+%define dbeaver_common_commit 4cf28367bd8de1ef0c25ed6b7ec475a44d4ae88a
+%define equinox_commit 78c4d50c10aeb3505a4c210c30bb6d043103fdd7
+%define datadam_api_commit 8a4b5b59397385d1059ae366b23dfe46d68da835
 
 %ifarch x86_64
 %define jna_arch linux-x86-64
@@ -10,7 +10,7 @@
 %endif
 
 Name: dbeaver
-Version: 26.2.5.2
+Version: 26.3.0
 Release: alt1
 
 Summary: Universal Database Manager
@@ -142,6 +142,9 @@ done
 %_pixmapsdir/%name.xpm
 
 %changelog
+* Mon Nov 30 2026 Nazarov Denis <nenderus@altlinux.org> 26.3.0-alt1
+- Version 26.3.0
+
 * Tue Nov 24 2026 Nazarov Denis <nenderus@altlinux.org> 26.2.5.2-alt1
 - Version 26.2.5.2
 - Disable JVM Base64 intrinsics (Java4Shell, CVE-2026-114938)
