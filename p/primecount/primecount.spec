@@ -1,7 +1,7 @@
 %define soname 9
 
 Name: primecount
-Version: 9.0
+Version: 9.1
 Release: alt1
 
 Summary: Count the number of primes
@@ -88,6 +88,9 @@ ctest
 %_libdir/cmake/primecount/
 
 %changelog
+* Mon Nov 30 2026 Leontiy Volodin <lvol@altlinux.org> 9.1-alt1
+- New version 9.1.
+
 * Mon Nov 09 2026 Leontiy Volodin <lvol@altlinux.org> 9.0-alt1
 - New version 9.0.
 
