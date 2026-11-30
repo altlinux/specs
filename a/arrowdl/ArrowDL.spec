@@ -2,7 +2,7 @@
 %define webname com.arrowdl.extension
 
 Name: arrowdl
-Version: 4.2.2
+Version: 4.2.3
 Release: alt1
 
 Summary: ArrowDL (Arrow Downloader) is a download manager
@@ -57,6 +57,8 @@ subst 's|/ABSOLUTE/PATH/TO/APP/DIRECTORY/launcher|%_bindir/launcher|' \
 web-extension/launcher/unix/launcher-manifest-firefox.json
 #set never autocheck update default
 subst 's|OnceADay|Never|' src/core/settings.cpp
+#set crypto ssl library
+sed -i 's|${OpenSSL_ROOT_DIR}/lib/x86_64-linux-gnu|%_libdir|g' cmake/Modules/FindOpenSSLPreferablyFromQt6.cmake
 
 %autopatch -p0
 
@@ -67,9 +69,7 @@ subst 's|OnceADay|Never|' src/core/settings.cpp
 	-DLibtorrentRasterbar_INCLUDE_DIRS='%_includedir/libtorrent' \
 	-DLibtorrentRasterbar_LIBRARIES='%_libdir/libtorrent-rasterbar.so' \
 	-DLibtorrentRasterbar_OPENSSL_ENABLED='YES' \
-	-DOPENSSL_INCLUDE_DIRS='%_includedir/openssl' \
-	-DOPENSSL_CRYPTO_LIBRARY='%_libdir/libcrypto.so' \
-	-DOPENSSL_SSL_LIBRARY='%_libdir/libssl.so'
+	-DOPENSSL_INCLUDE_DIRS='%_includedir/openssl' 
 %cmake_build
 
 %install
@@ -101,6 +101,9 @@ install -Dm644 web-extension/launcher/unix/launcher-manifest-firefox.json \
 %_sysconfdir/chromium/native-messaging-hosts/%webname.json
 
 %changelog
+* Mon Nov 30 2026 Aleksandr Shamaraev <shad@altlinux.org> 4.2.3-alt1
+- 4.2.2 -> 4.2.3
+
 * Tue May 05 2026 Aleksandr Shamaraev <shad@altlinux.org> 4.2.2-alt1
 - 4.2.1 -> 4.2.2
 - changed license
