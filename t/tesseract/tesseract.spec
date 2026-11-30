@@ -1,7 +1,7 @@
 #set_verify_elf_method none
 
 Name: tesseract
-Version: 5.5.4
+Version: 5.5.5
 Release: alt1
 
 Summary: Tesseract Open Source OCR Engine
@@ -118,6 +118,9 @@ rm -I %buildroot%_libdir/*.la
 %doc doc/html/*
 
 %changelog
+* Mon Nov 30 2026 Andrey Cherepanov <cas@altlinux.org> 5.5.5-alt1
+- New version.
+
 * Fri Oct 30 2026 Andrey Cherepanov <cas@altlinux.org> 5.5.4-alt1
 - New version.
 
