@@ -5,7 +5,7 @@
 
 Name: filebrowser-quantum
 Version: 2.0.2
-Release: alt1
+Release: alt2
 Summary: The best free self-hosted web-based file manager
 License: Apache-2.0
 Group: System/Servers
@@ -56,8 +56,8 @@ cd backend
 %golang_prepare
 cd ../.gopath/src/%import_path
 go build -o filebrowser --ldflags="\
-         -X '%import_path/backend/common/version.CommitSHA=%commit_hash' \
-         -X '%import_path/backend/common/version.Version=%version'"
+         -X '%import_path/backend/internal/version.CommitSHA=%commit_hash' \
+         -X '%import_path/backend/internal/version.Version=%version'"
 
 %install
 install -Dm 0755 .gopath/src/%import_path/%short_name %buildroot%_bindir/%short_name
@@ -66,6 +66,15 @@ install -Dm 0644 %SOURCE3 %buildroot%_unitdir/%short_name.service
 install -Dm 0644 %SOURCE4 %buildroot%_sysusersdir/%short_name.conf
 install -Dm 0600 %SOURCE5 %buildroot%_sysconfdir/sysconfig/%short_name
 mkdir -p %buildroot%_sharedstatedir/%short_name
+
+%check
+version_output=$(%buildroot%_bindir/%short_name version) || exit 1
+printf '%%s\n' "$version_output"
+printf '%%s\n' "$version_output" | awk -v version='%version' -v commit='%commit_hash' '
+    $1 == "Version" && $2 == ":" && $3 == version { version_ok = 1 }
+    $1 == "Commit" && $2 == ":" && $3 == commit { commit_ok = 1 }
+    END { exit !(version_ok && commit_ok) }
+'
 
 %pre
 if [ "$1" -gt 1 ]; then
@@ -98,6 +107,9 @@ fi
 %dir %attr(0750, _%short_name, _%short_name) %_sharedstatedir/%short_name
 
 %changelog
+* Mon Nov 30 2026 Alexander Makeenkov <amakeenk@altlinux.org> 2.0.2-alt2
+- Fixed version and commit reporting (ALT #61724).
+
 * Wed Nov 18 2026 Alexander Makeenkov <amakeenk@altlinux.org> 2.0.2-alt1
 - Updated to version 2.0.2.
 
