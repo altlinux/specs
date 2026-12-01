@@ -1,7 +1,7 @@
 %define optflags_lto %nil
 
-%define git_ver 20133
-%define git_commit 53d44aa4a1c2cdba3601938a48ee3b86b73b8e3c
+%define git_ver 20681
+%define git_commit 999876cf23b3d20f0670eaf032a50b447ce6f903
 
 %define asmjit_commit 416f7356967c1f66784dc1580fe157f9406d8bff
 %define yaml_cpp_commit 51a5d623e3fde1f58829a56ba910f1cb33596222
@@ -11,7 +11,7 @@
 %define protobuf_version 33.4
 
 Name: rpcs3
-Version: 0.0.43
+Version: 0.0.44
 Release: alt1
 
 Summary: PS3 emulator/debugger
@@ -54,7 +54,6 @@ BuildRequires: libffi-devel
 BuildRequires: libhidapi-devel
 BuildRequires: libminiupnpc-devel
 BuildRequires: libopenal-devel
-BuildRequires: libopencv-devel
 BuildRequires: libpng-devel
 BuildRequires: libpugixml-devel
 BuildRequires: librtmidi-devel
@@ -72,6 +71,7 @@ BuildRequires: libxkbcommon-x11-devel
 BuildRequires: libxml2-devel
 BuildRequires: libzstd-devel
 BuildRequires: llvm-devel
+BuildRequires: openxr-devel
 BuildRequires: qt6-multimedia-devel
 BuildRequires: qt6-svg-devel
 BuildRequires: xml-utils
@@ -122,6 +122,7 @@ sed -e 's|miniupnpc>=2.3.3|miniupnpc>=2.2.4|' -i 3rdparty/miniupnp/CMakeLists.tx
 	-DUSE_SYSTEM_LIBPNG:BOOL=ON \
 	-DUSE_SYSTEM_LIBUSB:BOOL=ON \
 	-DUSE_SYSTEM_MINIUPNPC:BOOL=ON \
+	-DUSE_SYSTEM_OPENXR:BOOL=ON \
 	-DUSE_SYSTEM_PUGIXML:BOOL=ON \
 	-DUSE_SYSTEM_RTMIDI:BOOL=ON \
 	-DUSE_SYSTEM_VULKAN_MEMORY_ALLOCATOR:BOOL=ON \
@@ -148,6 +149,11 @@ sed -e 's|miniupnpc>=2.3.3|miniupnpc>=2.2.4|' -i 3rdparty/miniupnp/CMakeLists.tx
 %_datadir/metainfo/%name.metainfo.xml
 
 %changelog
+* Tue Dec 01 2026 Nazarov Denis <nenderus@altlinux.org> 0.0.44-alt1
+- Version 0.0.44
+- Use system OpenXR loader
+- Drop obsolete OpenCV dependency
+
 * Thu Oct 01 2026 Nazarov Denis <nenderus@altlinux.org> 0.0.43-alt1
 - Version 0.0.43
 - Update Fusion to 1.3.3
