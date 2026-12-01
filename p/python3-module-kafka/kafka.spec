@@ -6,7 +6,7 @@
 
 Name: python3-module-%mod_name
 Version: 3.0.13
-Release: alt1
+Release: alt2
 Summary: Pure Python client for Apache Kafka
 License: Apache-2.0
 Group: Development/Python3
@@ -49,6 +49,9 @@ rm -r %buildroot%python3_sitelibdir/test/
 %python3_sitelibdir/%{pyproject_distinfo %pypi_name}/
 
 %changelog
+* Tue Dec 01 2026 Stanislav Levin <slev@altlinux.org> 3.0.13-alt2
+- Resynced deps to get Python requirement.
+
 * Mon Nov 09 2026 Stanislav Levin <slev@altlinux.org> 3.0.13-alt1
 - 3.0.11 -> 3.0.13
 
