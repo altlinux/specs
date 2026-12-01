@@ -2,7 +2,7 @@
 %define soname_ixml 22
 
 Name: libupnp
-Version: 22.2.6
+Version: 22.2.7
 Release: alt1
 
 Summary: Linux SDK for UPnP Devices
@@ -73,6 +73,9 @@ applications using libupnp.
 %_pkgconfigdir/*
 
 %changelog
+* Tue Dec 01 2026 Sergey Bolshakov <sbolshakov@altlinux.org> 22.2.7-alt1
+- 22.2.7
+
 * Mon Nov 30 2026 Sergey Bolshakov <sbolshakov@altlinux.org> 22.2.6-alt1
 - 22.2.6
 
