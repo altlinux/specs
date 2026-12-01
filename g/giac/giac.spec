@@ -10,7 +10,7 @@
 
 Name: giac
 Version: 2.1.0.1
-Release: alt1
+Release: alt2
 
 Summary: Computer algebra system
 
@@ -20,6 +20,7 @@ Url: https://www-fourier.ujf-grenoble.fr/~parisse/giac.html
 
 # Source-url: https://www-fourier.univ-grenoble-alpes.fr/~parisse/debian/dists/stable/main/source/giac_%tarver.tar.gz
 Source: %name-%version.tar.gz
+Patch: %name-2.1.0.1-debian-libpari-gmp-tls10.patch
 
 # Some files is not compiled with -fpic/-fPIC on i586, armh and ppc64le.
 ExcludeArch: i586 armh ppc64le
@@ -100,6 +101,7 @@ usage of giac, a computer algebra system.
 
 %prep
 %setup
+%patch -p1
 %ifarch %e2k
 # name collision
 sed -i "/gen _compare/i #undef __compare" src/misc.cc
@@ -234,6 +236,9 @@ rm %buildroot%_docdir/giac/Makefile.am
 %_docdir/giac/*/*
 
 %changelog
+* Tue Dec 01 2026 Leontiy Volodin <lvol@altlinux.org> 2.1.0.1-alt2
+- Fixed build on libpari-gmp-tls10 (thanks debian for the patch).
+
 * Thu Oct 15 2026 Leontiy Volodin <lvol@altlinux.org> 2.1.0.1-alt1
 - New version 2.1.0.1 (with rpmgs script).
 
