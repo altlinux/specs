@@ -1,8 +1,8 @@
 %global ant_home %{_datadir}/ant
 
 Name:           ant
-Version:        1.10.15
-Release:        alt3
+Version:        1.10.18
+Release:        alt1
 
 Summary:        Java build tool
 Group:		Development/Java
@@ -527,6 +527,9 @@ install -p -m 644 man/%{name}.1 %{buildroot}%{_mandir}/man1/%{name}.1
 %doc --no-dereference manual/*
 
 %changelog
+* Mon Nov 23 2026 Evgeniy Serov <scala@altlinux.org> 1.10.18-alt1
+- Automatically updated to 1.10.18.
+
 * Thu May 28 2026 Evgeniy Serov <scala@altlinux.org> 1.10.15-alt3
 - Fixed FTBFS: added missing commons-io dependency for ant-apache-bcel.
 
