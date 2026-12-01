@@ -18,7 +18,7 @@
 
 Name: gnome-shell
 Version: %ver_major.1
-Release: alt1%beta
+Release: alt1.1%beta
 
 Summary: Window management and application launching for GNOME
 Group: Graphical desktop/GNOME
@@ -33,6 +33,8 @@ Source: %name-%version%beta.tar
 %{?_enable_snapshot:Source1: gvc-%gvc_ver.tar}
 Patch3: %name-50-alt-invalid_user_shell.patch
 Patch4: %name-48.3-alt-no_yast-pardus_folders.patch
+
+Patch10: gnome-shell-51.1-up-ALT#61719.patch
 
 Obsoletes: gnome-shell-extension-per-window-input-source
 
@@ -68,6 +70,7 @@ Obsoletes: gnome-shell-extension-per-window-input-source
 %define rsvg_ver 2.46
 
 Requires: %name-data = %EVR
+Requires: gnome-extensions = %EVR
 # to avoid circular dependency
 %filter_from_requires /\/usr\/bin\/%name/d
 Requires: mutter-gnome >= %mutter_ver libmutter-gir >= %mutter_ver
@@ -206,6 +209,15 @@ BuildArch: noarch
 This package contains documentation needed to develop extensions for
 GNOME Shell.
 
+%package -n gnome-extensions
+Summary: Command line tool for managing GNOME extensions
+Group: Graphical desktop/GNOME
+
+%description -n gnome-extensions
+gnome-extensions is a utility that makes some common GNOME extensions
+operations available on the command line.
+
+
 %package -n gnome-extensions-app
 Summary: GNOME Shell extensions manager
 Group: Graphical desktop/GNOME
@@ -223,6 +235,7 @@ mkdir subprojects/gvc
 cp -a gvc-%gvc_ver/* subprojects/gvc/}
 %patch3 -b .shells
 %patch4 -b .default_folders
+%patch10 -p1
 
 # set full path to gsettings
 sed -i 's|=\(gsettings\)|=%_bindir/\1|' data/%xdg_name-disable-extensions.service
@@ -246,8 +259,6 @@ sed -i 's|=\(gsettings\)|=%_bindir/\1|' data/%xdg_name-disable-extensions.servic
 %files
 %_bindir/%name
 %_bindir/%name-test-tool
-%{?_enable_extensions_tool:%_bindir/gnome-extensions
-%_bindir/gnome-shell-extension-tool}
 %_libexecdir/%name-calendar-server
 %_libexecdir/%name-perf-helper
 %_libexecdir/%name-hotplug-sniffer
@@ -293,7 +304,7 @@ sed -i 's|=\(gsettings\)|=%_bindir/\1|' data/%xdg_name-disable-extensions.servic
 %_userunitdir/%xdg_name-disable-extensions.service
 %_userunitdir/%{xdg_name}@.service
 
-%_man1dir/*
+%_man1dir/%name.1**
 %_iconsdir/hicolor/*/*/%xdg_name.Extensions*.svg
 %_iconsdir/hicolor/*/*/%xdg_name.CaptivePortal*.svg
 
@@ -307,6 +318,13 @@ sed -i 's|=\(gsettings\)|=%_bindir/\1|' data/%xdg_name-disable-extensions.servic
 %_datadir/gtk-doc/html/st/
 %endif
 
+%{?_enable_extensions_tool:
+%files -n gnome-extensions
+%_bindir/gnome-extensions
+%_bindir/gnome-shell-extension-tool
+%_man1dir/gnome-extensions.1*
+}
+
 %{?_enable_extensions_app:
 %files -n gnome-extensions-app
 %_bindir/gnome-extensions-app
@@ -318,6 +336,14 @@ sed -i 's|=\(gsettings\)|=%_bindir/\1|' data/%xdg_name-disable-extensions.servic
 }
 
 %changelog
+* Tue Dec 01 2026 Yuri N. Sedunov <aris@altlinux.org> 51.1-alt1.1
+- applied a set of upstream patches to fix:
+  https://gitlab.gnome.org/GNOME/gnome-shell/-/work_items/9505
+  https://gitlab.gnome.org/GNOME/gnome-shell/-/work_items/9513
+  (ALT#61719)
+- moved gnome-extension and gnome-shell-extension-tool
+  to separate subpackage
+
 * Wed Oct 14 2026 Yuri N. Sedunov <aris@altlinux.org> 51.1-alt1
 - 51.1
 
