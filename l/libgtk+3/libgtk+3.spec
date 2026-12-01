@@ -25,7 +25,7 @@
 
 Name: libgtk+3
 Version: %ver_major.52
-Release: alt1
+Release: alt3
 
 Summary: The GIMP ToolKit (GTK+)
 Group: System/Libraries
@@ -446,6 +446,12 @@ xvfb-run %__meson_test -v --print-errorlogs
 %exclude %_man1dir/gtk-update-icon-cache*
 
 %changelog
+* Thu Nov 26 2026 Yuri N. Sedunov <aris@altlinux.org> 3.24.52-alt3
+- updated to 3.24.52-86-g11ba24a1f6 (also fixed ALT #61598)
+
+* Mon Oct 12 2026 Yuri N. Sedunov <aris@altlinux.org> 3.24.52-alt2
+- updated to 3.24.52-69-g0f3aa454a2
+
 * Mon Mar 23 2026 Yuri N. Sedunov <aris@altlinux.org> 3.24.52-alt1
 - 3.24.52
 

@@ -41,7 +41,7 @@
 
 Name: lib%_name%api_ver_major
 Version: %ver_major.2
-Release: alt1
+Release: alt2
 
 Summary: The GIMP ToolKit (GTK)
 Group: System/Libraries
@@ -57,8 +57,9 @@ Source: ftp://ftp.gnome.org/pub/gnome/sources/%_name/%ver_major/%_name-%version.
 %endif
 Source5: gtk4-icon-cache.filetrigger
 Patch: gtk+-2.16.5-alt-stop-spam.patch
-# backported from main
-Patch10: gtk-4.12.3-alt-printdialog-papersize.patch
+# https://gitlab.gnome.org/GNOME/gtk/-/work_items/8567
+# https://gitlab.gnome.org/GNOME/gtk/-/merge_requests/10780
+Patch10: gtk-4.24.2-up-EGL_RENDERABLE_TYPE.patch
 
 %define meson_ver 1.8.0
 %define glib_ver 2.90
@@ -234,6 +235,7 @@ the functionality of the installed GTK+3 packages.
 %prep
 %setup -n %_name-%version
 %patch -p1
+%patch10 -p1
 
 %build
 %ifarch %e2k
@@ -431,6 +433,9 @@ cp -r examples/* %buildroot/%_docdir/%name-devel-%version/examples/
 
 
 %changelog
+* Tue Dec 1 2026 Yuri N. Sedunov <aris@altlinux.org> 4.24.2-alt2
+- fixed https://gitlab.gnome.org/GNOME/gtk/-/work_items/8567
+
 * Mon Nov 23 2026 Yuri N. Sedunov <aris@altlinux.org> 4.24.2-alt1
 - 4.24.2
 
