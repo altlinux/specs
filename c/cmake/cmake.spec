@@ -11,7 +11,7 @@
 %define _cmake__builddir build
 
 Name: cmake
-Version: 4.5.0
+Version: 4.5.1
 Release: alt1
 
 Summary: Cross-platform, open-source make system
@@ -331,6 +331,9 @@ popd
 
 
 %changelog
+* Mon Nov 30 2026 Vitaly Lipatov <lav@altlinux.ru> 4.5.1-alt1
+- new version 4.5.1
+
 * Thu Nov 12 2026 Vitaly Lipatov <lav@altlinux.ru> 4.5.0-alt1
 - new version 4.5.0.
 
