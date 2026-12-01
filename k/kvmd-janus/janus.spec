@@ -1,5 +1,5 @@
 Name: kvmd-janus
-Version: 1.4.4
+Version: 1.4.5
 Release: alt1
 
 Summary: PiKVM -- WebRTC server
@@ -69,6 +69,9 @@ rm -rf %buildroot%_datadir/janus
 %_pkgconfigdir/kvmd-janus.pc
 
 %changelog
+* Tue Dec 01 2026 Sergey Bolshakov <sbolshakov@altlinux.org> 1.4.5-alt1
+- 1.4.5 released
+
 * Tue Nov 24 2026 Sergey Bolshakov <sbolshakov@altlinux.org> 1.4.4-alt1
 - 1.4.4 released
 
