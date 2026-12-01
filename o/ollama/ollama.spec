@@ -19,7 +19,7 @@
 %{!?_priority_distbranch:%global _priority_distbranch sisyphus}
 
 Name: ollama
-Version: 0.40.16
+Version: 0.40.19
 Release: alt1
 Summary: Get up and running with large language models
 License: MIT
@@ -232,6 +232,9 @@ kill %%?ollama
 %endif
 
 %changelog
+* Tue Dec 01 2026 Alexander Makeenkov <amakeenk@altlinux.org> 0.40.19-alt1
+- Updated to version 0.40.19.
+
 * Wed Nov 11 2026 Alexander Makeenkov <amakeenk@altlinux.org> 0.40.16-alt1
 - Updated to version 0.40.16.
 
