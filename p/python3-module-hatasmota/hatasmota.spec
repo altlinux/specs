@@ -1,5 +1,5 @@
 Name: python3-module-hatasmota
-Version: 0.10.2
+Version: 0.11.0
 Release: alt1
 
 Summary: Python library to interface with Tasmota devices
@@ -38,6 +38,9 @@ BuildRequires(pre): rpm-build-pyproject
 %python3_sitelibdir/hatasmota-%version.dist-info
 
 %changelog
+* Tue Dec 01 2026 Sergey Bolshakov <sbolshakov@altlinux.org> 0.11.0-alt1
+- 0.11.0 released
+
 * Tue Oct 06 2026 Sergey Bolshakov <sbolshakov@altlinux.org> 0.10.2-alt1
 - 0.10.2 released
 
