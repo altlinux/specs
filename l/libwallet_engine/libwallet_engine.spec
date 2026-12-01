@@ -2,14 +2,14 @@
 # upstream sets no soname for the cdylib, this one is ALT-specific:
 # bump it on every incompatible change of the exported UniFFI API
 # (the generated C++ binding checks the API checksums at runtime)
-%define sover 0
-# the revision used by Telegram Desktop 7.3.0
-# (Telegram/build/docker/centos_env/Dockerfile)
+%define sover 1
+# the revision used by Telegram Desktop 7.4.6
+# (Telegram/build/prepare/prepare.py)
 %define commit e59e0d89d7ee90c388bf36e3334c5b276f396697
 
 Name: libwallet_engine
 Version: 0.0.7
-Release: alt1
+Release: alt2
 
 Summary: TON wallet engine library with a C++ binding
 
@@ -23,7 +23,7 @@ Source1: %name-development-%version.tar
 Source2: config.toml
 # Telegram Desktop applies it on top of the engine and uses its API
 # (ton_connect_tlb module, decode_sign_data_cell):
-# https://github.com/desktop-app/patches/blob/master/wallet-engine.patch
+# https://github.com/desktop-app/patches/blob/8a28b8433af70771c3d101c776ad837a94bd47ec/wallet-engine.patch
 Patch: wallet-engine.patch
 
 BuildRequires(pre): rpm-macros-rust
@@ -39,6 +39,7 @@ Desktop 7.3 and newer.
 %package -n %name%sover
 Summary: TON wallet engine library
 Group: System/Libraries
+Obsoletes: %{name}0 < %EVR
 
 %description -n %name%sover
 Wallet Engine is a Rust library for TON wallet applications: it creates and
@@ -114,5 +115,9 @@ install -pm644 out/%rname/* %buildroot%_includedir/%rname/
 %_includedir/%rname/
 
 %changelog
+* Thu Nov 26 2026 Vitaly Lipatov <lav@altlinux.ru> 0.0.7-alt2
+- update wallet-engine.patch for Telegram Desktop 7.4.6 (new wallet API)
+- bump soname to 1 (incompatible UniFFI API change)
+
 * Fri Oct 09 2026 Vitaly Lipatov <lav@altlinux.ru> 0.0.7-alt1
 - initial build for Sisyphus

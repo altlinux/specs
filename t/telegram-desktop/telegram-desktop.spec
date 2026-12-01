@@ -22,26 +22,24 @@
 %def_without ffmpeg_static
 
 Name:    telegram-desktop
-Version: 7.4.4
+Version: 7.4.6
 Release: alt1
 
 Summary: Telegram Desktop messaging app
 
-License: GPLv3 with OpenSSL exception
+License: GPL-3.0-or-later WITH sqlitestudio-OpenSSL-exception
 Group: Networking/Instant messaging
 Url: https://telegram.org/
 Vcs: https://github.com/telegramdesktop/tdesktop
 
 # Source-url: https://github.com/telegramdesktop/tdesktop/releases/download/v%version/tdesktop-%version-full.tar.gz
 Source: %name-%version.tar
-Patch1: telegram-desktop-gsl-5.patch
+Source1: %name-development-%version.tar
+Source2: config.toml
 Patch2: telegram-desktop-system-window-frame.patch
 # revert of lib_ui 4c7bde24: -isystem /usr/include breaks <cmath> of GCC 13
 Patch3: telegram-desktop-pango-include-dirs.patch
-
-# Source1-url: https://github.com/desktop-app/GSL/archive/refs/heads/main.zip
-#Source1: %name-gsl-%version.tar
-
+Patch4: telegram-desktop-cargo-vendor.patch
 
 # lacks few build deps, still
 # [ppc64le] E: Couldn't find package libdispatch-devel
@@ -68,6 +66,8 @@ BuildRequires: gcc-c++ libstdc++-devel
 BuildRequires: libstdc++%__gcc_version_major-devel-static
 
 BuildRequires: python3
+# TelegramWidgetHelper (HTML widgets sandbox) links the twidget/Nova Rust library
+BuildRequires: rust-cargo rustc
 
 # cmake 3.16 as in CMakeLists.txt
 BuildRequires: rpm-build-cmake
@@ -164,8 +164,9 @@ BuildRequires: boost-program_options-devel
 
 # upstream replaced rlottie with its own Rust renderer since 7.2.0
 BuildRequires: libtlottie-devel
-# wallet engine (Rust, UniFFI C++ binding) is a system library since 7.3.0
-BuildRequires: libwallet_engine-devel
+# wallet engine (Rust, UniFFI C++ binding) is a system library since 7.3.0;
+# 7.4.6 needs the API of desktop-app/patches 8a28b843
+BuildRequires: libwallet_engine-devel >= 0.0.7-alt2
 # text is shaped via Pango on Linux (DESKTOP_APP_USE_PANGO is on by default)
 BuildRequires: libpango-devel
 # AVIF, HEIF and JPEG XL image formats (kimageformats plugins built in statically)
@@ -260,10 +261,11 @@ or business messaging needs.
 
 
 %prep
-%setup
-%patch1 -p1
+%setup -a1
 %patch2 -p1
 %patch3 -p1
+%patch4 -p1
+install -D -m644 %{SOURCE2} Telegram/ThirdParty/twidget/rust/.cargo/config.toml
 
 %if_without gsl
 test -d /usr/share/cmake/Microsoft.GSL/ && echo "External Microsoft GSL is incompatible with buggy libstd++ (see https://gcc.gnu.org/bugzilla/show_bug.cgi?id=106547), remove libmicrosoft-gsl-devel to correct build" && exit 1
@@ -374,6 +376,7 @@ ln -s Telegram %buildroot%_bindir/telegramdesktop
 %_bindir/telegramdesktop
 %_bindir/Telegram
 %_bindir/telegram
+%_prefix/libexec/TelegramDesktop/
 %_desktopdir/org.telegram.desktop.desktop
 %_datadir/dbus-1/services/*.service
 %_datadir/metainfo/*.metainfo.xml
@@ -384,6 +387,13 @@ ln -s Telegram %buildroot%_bindir/telegramdesktop
 %doc README.md changelog.txt LICENSE LEGAL
 
 %changelog
+* Thu Nov 26 2026 Vitaly Lipatov <lav@altlinux.ru> 7.4.6-alt1
+- new version 7.4.6
+- add BuildRequires: rust-cargo, rustc (new Rust widget helper)
+- build the widget helper offline with vendored crates
+- build with libwallet_engine 0.0.7-alt2 (new wallet API)
+- use an SPDX License expression
+
 * Mon Nov 16 2026 Vitaly Lipatov <lav@altlinux.ru> 7.4.4-alt1
 - new version 7.4.4
 
