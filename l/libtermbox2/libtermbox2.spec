@@ -1,7 +1,7 @@
 %define oname termbox2
 
 Name: libtermbox2
-Version: 2.5.0
+Version: 2.7.0
 Release: alt1
 
 Summary: termbox2 is a terminal rendering library for creating TUIs
@@ -54,5 +54,8 @@ Contains header files for developing applications that use termbox2.
 %_includedir/%oname.h
 
 %changelog
+* Tue Dec 01 2026 Ulysses Apokin <ulysses@altlinux.org> 2.7.0-alt1
+- New version.
+
 * Wed Mar 05 2025 Ulysses Apokin <ulysses@altlinux.org> 2.5.0-alt1
 - Initial build for Sisyphus.
