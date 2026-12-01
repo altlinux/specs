@@ -10,7 +10,7 @@
 
 Name: avahi
 Version: 0.8
-Release: alt5
+Release: alt6
 
 Summary: Local network service discovery
 License: LGPLv2
@@ -39,7 +39,6 @@ BuildRequires: libexpat-devel
 BuildRequires: libgdbm-devel
 BuildRequires: libgtk+3-devel
 BuildRequires: libsystemd-devel
-BuildRequires: qt5-base-devel
 BuildRequires: xmltoman
 %if_with python
 BuildRequires: python3-devel python3(dbus) pkgconfig(pygobject-3.0)
@@ -92,11 +91,6 @@ Requires: lib%name-glib = %version-%release
 
 %package -n lib%name-libevent
 Summary: Libevent mainloop adapter for avahi
-Group: System/Libraries
-Requires: lib%name = %version-%release
-
-%package -n lib%name-qt5
-Summary: Gt5 UI libraries for avahi
 Group: System/Libraries
 Requires: lib%name = %version-%release
 
@@ -185,9 +179,6 @@ GObject'ified version of avahi API
 %description -n lib%name-libevent
 Libevent mainloop adapter for avahi.
 
-%description -n lib%name-qt5
-Libraries for easy use of avahi from Qt UI applications.
-
 %description -n lib%name-ui
 Libraries for easy use of avahi from Gtk UI applications.
 
@@ -229,6 +220,7 @@ export PYTHON=%__python3
     --disable-compat-howl \
     --disable-qt3 \
     --disable-qt4 \
+    --disable-qt5 \
     --disable-static \
 %if_with python
     --enable-python \
@@ -419,9 +411,6 @@ fi
 %files -n lib%name-libevent
 %_libdir/libavahi-libevent.so.*
 
-%files -n lib%name-qt5
-%_libdir/libavahi-qt5.so.*
-
 %files -n lib%name-ui
 %_libdir/libavahi-ui-gtk3.so.*
 
@@ -437,7 +426,6 @@ fi
 %_includedir/avahi-glib
 %_includedir/avahi-gobject
 %_includedir/avahi-libevent
-%_includedir/avahi-qt5
 %_includedir/avahi-ui
 %if_with mdns
 %_includedir/avahi-compat-libdns_sd
@@ -452,7 +440,6 @@ fi
 %_libdir/libavahi-gobject.so
 %_libdir/libavahi-libevent.so
 %_libdir/libavahi-ui-gtk3.so
-%_libdir/libavahi-qt5.so
 %if_with mdns
 %_libdir/libdns_sd.so
 %endif
@@ -463,12 +450,14 @@ fi
 %_pkgconfigdir/avahi-gobject.pc
 %_pkgconfigdir/avahi-libevent.pc
 %_pkgconfigdir/avahi-ui-gtk3.pc
-%_pkgconfigdir/avahi-qt5.pc
 %if_with mdns
 %_pkgconfigdir/avahi-compat-libdns_sd.pc
 %endif
 
 %changelog
+* Tue Dec 01 2026 Sergey Bolshakov <sbolshakov@altlinux.org> 0.8-alt6
+- dropped qt5 build (closes: #60091)
+
 * Mon Jan 20 2025 Sergey Bolshakov <sbolshakov@altlinux.org> 0.8-alt5
 - updated to v0.9-rc2
 - fixes: CVE-2024-52616
