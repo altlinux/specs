@@ -281,7 +281,8 @@ Requires: thunderbird \
 %{nil}
 
 %define edu_hardware_quirk_reqs \
-Requires: udev-rules-nvidia-sleep \
+Requires: nvidia-legacy-nouveau \
+Requires: nvidia-sleep-quirks \
 Requires: udev-rules-cpuidle-display \
 %{nil}
 
@@ -433,7 +434,7 @@ Requires: OpenBoard \
 %{nil}
 
 Name: task-edu
-Version: 1.9.4
+Version: 1.9.5
 Release: alt1
 
 Summary(ru_RU.UTF-8): Базовый образовательный комплект
@@ -622,10 +623,6 @@ Requires: kde6-runtime
 Requires: kde-printing
 Requires: kde-scanning
 Requires: kdeconnect
-# Plasma weather applet (systray, enabled by default); arch-limited by package
-%ifarch x86_64 aarch64
-Requires: plasma-addon-alt-weather
-%endif
 %ifnarch %e2k
 Requires: nextcloud-client-kde
 %endif
@@ -747,6 +744,11 @@ Group: Education
 %files school
 
 %changelog
+* Tue Dec 01 2026 Ajrat Makhmutov <rauty@altlinux.org> 1.9.5-alt1
+- Drop plasma-addon-alt-weather from the default KDE installation.
+- Include nvidia-legacy-nouveau in the base set.
+- Require nvidia-sleep-quirks by its new name.
+
 * Tue Oct 13 2026 Ajrat Makhmutov <rauty@altlinux.org> 1.9.4-alt1
 - Keep the school applications out of the base set again:
   programming, graphics, audio and video editing, math, reference,
