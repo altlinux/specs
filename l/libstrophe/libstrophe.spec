@@ -1,17 +1,20 @@
 Name: libstrophe
-# configure.ac:AC_INIT([libstrophe], [0.8-snapshot], [jack@metajack.im])
-Version: 0.13.1
+Version: 0.14.0
 Release: alt1
+
 Summary: A lightweight XMPP client library written in C
 Group: System/Libraries
-License: GPLv3
-Url: http://strophe.im/libstrophe
-# https://github.com/strophe/libstrophe
-Source: %name-%version.tar
+License: GPL-3.0-or-later
+URL: https://strophe.im/libstrophe
+VCS: https://github.com/strophe/libstrophe
 
-# Automatically added by buildreq on Sun Jul 22 2018
-# optimized out: glibc-kernheaders-generic glibc-kernheaders-x86 libcom_err-devel libkrb5-devel perl pkg-config python-base
-BuildRequires: doxygen libexpat-devel libssl-devel zlib-devel
+Source: %name-%version.tar
+Patch0: 0001-Use-void-to-store-function-pointer-when-compiled-as-.patch
+
+BuildRequires: doxygen
+BuildRequires: libexpat-devel
+BuildRequires: libssl-devel
+BuildRequires: zlib-devel
 
 %description
 libstrophe is a lightweight XMPP client library written in C. It has
@@ -27,12 +30,14 @@ Its goals are:
 %package devel
 Group: Development/C
 Summary: Development environment for %name
-Requires: %name = %version-%release
+Requires: %name
+
 %description devel
 Development environment for %name
 
 %prep
 %setup
+%autopatch -p1
 
 %build
 %autoreconf
@@ -58,6 +63,10 @@ rm -fv %buildroot%_libdir/*.a
 %_pkgconfigdir/*
 
 %changelog
+* Tue Dec 01 2026 Ulysses Apokin <ulysses@altlinux.org> 0.14.0-alt1
+- New version.
+- Fix FTBFS.
+
 * Sat Apr 06 2024 Daniel Zagaynov <kotopesutility@altlinux.org> 0.13.1-alt1
 - Update to upstream 0.13.1
 
@@ -76,5 +85,4 @@ rm -fv %buildroot%_libdir/*.a
 - Introduce .so
 
 * Thu Dec 13 2012 Fr. Br. George <george@altlinux.ru> 0.8-alt1
-Initial build
-
+- Initial build
