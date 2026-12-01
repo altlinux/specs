@@ -1,7 +1,7 @@
 %define _unpackaged_files_terminate_build 1
 
 Name: hub-tools
-Version: 0.2
+Version: 0.3
 Release: alt1
 
 Summary: ALT Hub tools
@@ -42,5 +42,9 @@ BuildRequires: pkgconfig(flatpak)
 %_bindir/develizer
 
 %changelog
+* Tue Dec 01 2026 Vladimir Romanov <rirusha@altlinux.org> 0.3-alt1
+- New version: 0.3.
+- Improved bullding from sources.
+
 * Sun Nov 29 2026 Vladimir Romanov <rirusha@altlinux.org> 0.2-alt1
 - Initial build.
