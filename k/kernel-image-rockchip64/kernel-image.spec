@@ -2,7 +2,7 @@ Name: kernel-image-rockchip64
 Release: alt1
 %define kernel_src_version	6.18
 %define kernel_base_version	6.18
-%define kernel_sublevel	.65
+%define kernel_sublevel	.66
 %define kernel_extra_version	%nil
 %define kversion	%kernel_base_version%kernel_sublevel%kernel_extra_version
 %define kernel_latest	latest
@@ -47,68 +47,68 @@ Patch0006: board-helios64-remove-pcie-ep-gpios.patch
 Patch0007: board-nanopc-t4-add-typec-dp.patch
 Patch0008: board-nanopi-m4v2-dts-add-sound-card.patch
 Patch0009: board-nanopi-m5-add-wifi-bt-ufs-and-misc.patch
-Patch0010: board-nanopi-r2c-plus.patch
-Patch0011: board-nanopi-r2s.patch
-Patch0012: board-nanopi-r3s-fix-leds.patch
-Patch0013: board-nanopi-r4s-pwmfan.patch
-Patch0014: board-nanopi-zero2-enable-pcie.patch
-Patch0015: board-odroidm1-add-nodes-for-i2c-pwm-uart-spi.patch
-Patch0016: board-odroidm2-enable-hdmi-audio.patch
-Patch0017: board-odroidm2-fix-for-ethernet.patch
-Patch0018: board-odroidm2-fix-usbc-in-otg-mode.patch
-Patch0019: board-odroidm2-support-for-vu8s-panel.patch
-Patch0020: board-orangepi3b-add-uwe5622-wifi-bt-nodes.patch
-Patch0021: board-orangepi5pro-net-phy-motorcomm-Support-YT8531S-PHY-in-YT6801-Ethe.patch
-Patch0022: board-orangepi5pro-net-stmmac-Add-generic-suspend-resume-helper-for-PCI.patch
-Patch0023: board-orangepi5pro-net-stmmac-Add-glue-driver-for-Motorcomm-YT6801-ethe.patch
-Patch0024: board-orangepi5pro-net-stmmac-dwmac-motorcomm-Fix-compilation-errors-an.patch
-Patch0025: board-orangepi5pro-net-stmmac-dwmac-motorcomm-fix-eFUSE-MAC-Address-Rea.patch
-Patch0026: board-orangepi5-sata-supply.patch
-Patch0027: board-orangepi5-sd-drop-sdr104.patch
-Patch0028: board-orangepi-r1-plus.patch
-Patch0029: board-orangepi-rk3399-pcie.patch
-Patch0030: board-pbp-add-dp-alt-mode.patch
-Patch0031: board-radxa-e25-sdmmc0-fix.patch
-Patch0032: board-radxa-e25-usb3-and-emmc-fix.patch
-Patch0033: board-rk3328-roc-cc-dts-enable-dmc.patch
-Patch0034: board-rk3328-roc-cc-dts-ram-profile.patch
-Patch0035: board-rk3328-roc-pc-dts-ram-profile.patch
-Patch0036: board-rk3328-roc-pc.patch
-Patch0037: board-rock3a-0001-emmc-sfc.patch
-Patch0038: board-rock3a-0002-usb3.patch
-Patch0039: board-rock3a-0003-add-gpio-names.patch
-Patch0040: board-rock5c-add-gpio-names.patch
-Patch0041: board-rock64-mail-supply.patch
-Patch0042: board-rockpi3-enable-dmc.patch
-Patch0043: board-rockpi4-0003-arm64-dts-pcie.patch
-Patch0044: board-rockpi-4a-cap-spi-nor-frequency.patch
-Patch0045: board-rockpi-4b-cap-spi-nor-frequency.patch
-Patch0046: board-rockpi-4c-cap-spi-nor-frequency.patch
-Patch0047: board-rockpi4-gmac-describe-phy.patch
-Patch0048: board-rockpi4-sound-dit-disabled-by-default.patch
-Patch0049: board-rockpis-dts-fixes.patch
-Patch0050: board-rockpro64-0001-Add-pcie-bus-scan-delay.patch
-Patch0051: board-rockpro64-change-rx_delay-for-gmac.patch
-Patch0052: board-rockpro64-fix-emmc.patch
-Patch0053: board-rockpro64-fix-spi1-flash-speed.patch
-Patch0054: board-rockpro64-work-led-heartbeat.patch
-Patch0055: board-rocks0.patch
-Patch0056: board-sakurapi-rk3308b-fix-vop-panel.patch
-Patch0057: board-sakurapi-rk3308b-fix-wlan-broken.patch
-Patch0058: board-sakurapi-rk3308b-spidev.patch
-Patch0059: board-station-m2.patch
-Patch0060: board-station-p2.patch
-Patch0061: drv-bluetooth-hci-sprd-broken-park-link-quirk-v6.16-plus.patch
-Patch0062: drv-spi-spidev-remove-warnings.patch
-Patch0063: general-add-hdmi-mks-ips50-resolutions.patch
-Patch0064: general-add-miniDP-dt-doc.patch
-Patch0065: general-add-miniDP-virtual-extcon.patch
-Patch0066: general-add-overlay-compilation-support.patch
-Patch0067: general-add-overlay-configfs.patch
-Patch0068: general-add-panel-simple-dsi.patch
-Patch0069: general-add-xtx-spi-nor-chips.patch
-Patch0070: general-ASoC-codecs-es8328-allow-sharing-LRCK-for-microphone.patch
-Patch0071: general-can-1-skb-make-echo-skb-freeing-safe-in-any-IRQ-contex.patch
+Patch0010: board-nanopi-m5-enable-hdmi-sound.patch
+Patch0011: board-nanopi-r2c-plus.patch
+Patch0012: board-nanopi-r2s.patch
+Patch0013: board-nanopi-r3s-fix-leds.patch
+Patch0014: board-nanopi-r4s-pwmfan.patch
+Patch0015: board-nanopi-zero2-enable-pcie.patch
+Patch0016: board-odroidm1-add-nodes-for-i2c-pwm-uart-spi.patch
+Patch0017: board-odroidm2-enable-hdmi-audio.patch
+Patch0018: board-odroidm2-fix-for-ethernet.patch
+Patch0019: board-odroidm2-fix-usbc-in-otg-mode.patch
+Patch0020: board-odroidm2-support-for-vu8s-panel.patch
+Patch0021: board-orangepi3b-add-uwe5622-wifi-bt-nodes.patch
+Patch0022: board-orangepi5pro-net-phy-motorcomm-Support-YT8531S-PHY-in-YT6801-Ethe.patch
+Patch0023: board-orangepi5pro-net-stmmac-Add-generic-suspend-resume-helper-for-PCI.patch
+Patch0024: board-orangepi5pro-net-stmmac-Add-glue-driver-for-Motorcomm-YT6801-ethe.patch
+Patch0025: board-orangepi5pro-net-stmmac-dwmac-motorcomm-Fix-compilation-errors-an.patch
+Patch0026: board-orangepi5pro-net-stmmac-dwmac-motorcomm-fix-eFUSE-MAC-Address-Rea.patch
+Patch0027: board-orangepi5-sata-supply.patch
+Patch0028: board-orangepi5-sd-drop-sdr104.patch
+Patch0029: board-orangepi-r1-plus.patch
+Patch0030: board-orangepi-rk3399-pcie.patch
+Patch0031: board-pbp-add-dp-alt-mode.patch
+Patch0032: board-radxa-e25-sdmmc0-fix.patch
+Patch0033: board-radxa-e25-usb3-and-emmc-fix.patch
+Patch0034: board-rk3328-roc-cc-dts-enable-dmc.patch
+Patch0035: board-rk3328-roc-cc-dts-ram-profile.patch
+Patch0036: board-rk3328-roc-pc-dts-ram-profile.patch
+Patch0037: board-rk3328-roc-pc.patch
+Patch0038: board-rock3a-0001-emmc-sfc.patch
+Patch0039: board-rock3a-0002-usb3.patch
+Patch0040: board-rock3a-0003-add-gpio-names.patch
+Patch0041: board-rock5c-add-gpio-names.patch
+Patch0042: board-rock64-mail-supply.patch
+Patch0043: board-rockpi3-enable-dmc.patch
+Patch0044: board-rockpi4-0003-arm64-dts-pcie.patch
+Patch0045: board-rockpi-4a-cap-spi-nor-frequency.patch
+Patch0046: board-rockpi-4b-cap-spi-nor-frequency.patch
+Patch0047: board-rockpi-4c-cap-spi-nor-frequency.patch
+Patch0048: board-rockpi4-gmac-describe-phy.patch
+Patch0049: board-rockpi4-sound-dit-disabled-by-default.patch
+Patch0050: board-rockpis-dts-fixes.patch
+Patch0051: board-rockpro64-0001-Add-pcie-bus-scan-delay.patch
+Patch0052: board-rockpro64-change-rx_delay-for-gmac.patch
+Patch0053: board-rockpro64-fix-emmc.patch
+Patch0054: board-rockpro64-fix-spi1-flash-speed.patch
+Patch0055: board-rockpro64-work-led-heartbeat.patch
+Patch0056: board-rocks0.patch
+Patch0057: board-sakurapi-rk3308b-fix-vop-panel.patch
+Patch0058: board-sakurapi-rk3308b-fix-wlan-broken.patch
+Patch0059: board-sakurapi-rk3308b-spidev.patch
+Patch0060: board-station-m2.patch
+Patch0061: board-station-p2.patch
+Patch0062: drv-bluetooth-hci-sprd-broken-park-link-quirk-v6.16-plus.patch
+Patch0063: drv-spi-spidev-remove-warnings.patch
+Patch0064: general-add-hdmi-mks-ips50-resolutions.patch
+Patch0065: general-add-miniDP-dt-doc.patch
+Patch0066: general-add-miniDP-virtual-extcon.patch
+Patch0067: general-add-overlay-compilation-support.patch
+Patch0068: general-add-overlay-configfs.patch
+Patch0069: general-add-panel-simple-dsi.patch
+Patch0070: general-add-xtx-spi-nor-chips.patch
+Patch0071: general-ASoC-codecs-es8328-allow-sharing-LRCK-for-microphone.patch
 Patch0072: general-can-4-rockchip_canfd-prevent-TX-stall-on-echo-skb-fail.patch
 Patch0073: general-can-5-rockchip_canfd-retry-the-outstanding-TX-buffer.patch
 Patch0074: general-can-6-rockchip_canfd-serialize-TX-state-and-command-wr.patch
@@ -590,6 +590,9 @@ truncate -s0 %buildroot%modules_dir/modules.*.bin
 %modules_dir/build
 
 %changelog
+* Tue Dec 01 2026 Alexei Takaseev <taf@altlinux.org> 6.18.66-alt1
+- v6.18.66 (2026-11-30).
+
 * Tue Nov 24 2026 Alexei Takaseev <taf@altlinux.org> 6.18.65-alt1
 - v6.18.65 (2026-11-23).
 - libceph: add support for AES256KRB5 (aes256k) cephx keys (ALT#61355).
