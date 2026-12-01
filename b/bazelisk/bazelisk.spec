@@ -2,7 +2,7 @@
 
 %global import_path github.com/bazelbuild/bazelisk
 Name: bazelisk
-Version: 1.30.0
+Version: 1.31.0
 Release: alt1
 
 Summary: A user-friendly launcher for Bazel
@@ -13,6 +13,8 @@ VCS: https://github.com/bazelbuild/bazelisk.git
 
 Source: %name-%version.tar
 Source1: vendor.tar
+
+ExclusiveArch:  %go_arches
 
 BuildRequires(pre): rpm-macros-golang
 BuildRequires: rpm-build-golang
@@ -52,6 +54,9 @@ export IGNORE_SOURCES=1
 %_bindir/*
 
 %changelog
+* Tue Dec 01 2026 Artem Semenov <savoptik@altlinux.org> 1.31.0-alt1
+- Updated to 1.31.0.
+
 * Tue Nov 17 2026 Timofei Fedotov <sovtouch@altlinux.org> 1.30.0-alt1
 - Updated to 1.30.0
 
