@@ -1,5 +1,5 @@
 Name:    netbox-topology-views
-Version: 5.0.2
+Version: 5.0.3
 Release: alt1
 
 Summary: A netbox plugin that draws topology views
@@ -39,6 +39,9 @@ install -p -D -m 644 %SOURCE1 %buildroot%_defaultdocdir/netbox-topology-views/RE
 %_defaultdocdir/netbox-topology-views/README
 
 %changelog
+* Thu Nov 26 2026 Alexander Burmatov <thatman@altlinux.org> 5.0.3-alt1
+- New 5.0.3 version.
+
 * Fri Nov 13 2026 Alexander Burmatov <thatman@altlinux.org> 5.0.2-alt1
 - New 5.0.2 version.
 

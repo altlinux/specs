@@ -3,7 +3,7 @@
 %define mod_name %pypi_name
 
 Name: python3-module-%pypi_name
-Version: 0.3.7
+Version: 0.3.8
 Release: alt1
 
 Summary: Python bindings to the ammonia HTML sanitization library
@@ -55,6 +55,9 @@ export CARGO_NET_OFFLINE=true
 %python3_sitelibdir/%{pyproject_distinfo %pypi_name}/
 
 %changelog
+* Thu Nov 26 2026 Alexander Burmatov <thatman@altlinux.org> 0.3.8-alt1
+- Updated to 0.3.8.
+
 * Thu Aug 27 2026 Alexander Burmatov <thatman@altlinux.org> 0.3.7-alt1
 - Updated to 0.3.7.
 

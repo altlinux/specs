@@ -3,8 +3,8 @@
 %def_with check
 
 Name:    python3-module-%pypi_name
-Version: 2.0.0
-Release: alt2
+Version: 2.4.1
+Release: alt1
 
 Summary: Signatures for entire Python programs. Extract the structure, the frame, the skeleton of your project, to generate API documentation or find breaking changes in your API
 License: ISC
@@ -87,7 +87,7 @@ popd
 
 %check
 export PYTHONPATH=%buildroot%python3_sitelibdir
-%pyproject_run_pytest
+%pyproject_run_pytest --import-mode=importlib packages/*/tests
 
 %files
 %doc *.md
@@ -106,6 +106,9 @@ export PYTHONPATH=%buildroot%python3_sitelibdir
 %python3_sitelibdir/griffelib-%version.dist-info
 
 %changelog
+* Thu Nov 26 2026 Alexander Burmatov <thatman@altlinux.org> 2.4.1-alt1
+- Updated to 2.4.1.
+
 * Sat Nov 07 2026 Sergey Bolshakov <sbolshakov@altlinux.org> 2.0.0-alt2
 - provide pypi name griffelib for lib subpackage
 

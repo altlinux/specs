@@ -2,7 +2,7 @@
 %define mod_name zensical_ui
 
 Name:    python3-module-%pypi_name
-Version: 0.0.42
+Version: 0.0.43
 Release: alt1
 
 Summary: User interface for zensical
@@ -36,5 +36,8 @@ Templates for Zensical.
 %python3_sitelibdir/%{pyproject_distinfo %pypi_name}
 
 %changelog
+* Wed Nov 25 2026 Alexander Burmatov <thatman@altlinux.org> 0.0.43-alt1
+- New 0.0.43 version.
+
 * Thu Nov 12 2026 Alexander Burmatov <thatman@altlinux.org> 0.0.42-alt1
 - Initial build for Sisyphus.

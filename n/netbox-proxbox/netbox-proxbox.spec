@@ -1,5 +1,5 @@
 Name:    netbox-proxbox
-Version: 0.0.29.post6
+Version: 0.0.32.post2
 Release: alt1
 
 Summary: Netbox Plugin for integration between Proxmox and Netbox
@@ -43,6 +43,9 @@ install -p -D -m 644 %SOURCE1 %buildroot%_defaultdocdir/netbox-proxbox/README
 %_defaultdocdir/netbox-proxbox/README
 
 %changelog
+* Thu Nov 26 2026 Alexander Burmatov <thatman@altlinux.org> 0.0.32.post2-alt1
+- New 0.0.32.post2 version.
+
 * Fri Oct 30 2026 Alexander Burmatov <thatman@altlinux.org> 0.0.29.post6-alt1
 - New 0.0.29.post6 version.
 

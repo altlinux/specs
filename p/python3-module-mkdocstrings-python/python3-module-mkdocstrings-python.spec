@@ -4,7 +4,7 @@
 %def_with check
 
 Name:    python3-module-%pypi_name
-Version: 2.0.10
+Version: 2.0.11
 Release: alt1
 
 Summary: A Python handler for mkdocstrings
@@ -73,6 +73,9 @@ fi
 %python3_sitelibdir/%{pyproject_distinfo %pypi_name}
 
 %changelog
+* Wed Nov 25 2026 Alexander Burmatov <thatman@altlinux.org> 2.0.11-alt1
+- Updated to 2.0.11.
+
 * Thu Oct 29 2026 Alexander Burmatov <thatman@altlinux.org> 2.0.10-alt1
 - Updated to 2.0.10.
 

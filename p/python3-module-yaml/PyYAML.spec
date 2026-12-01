@@ -5,7 +5,7 @@
 %def_with check
 
 Name: python3-module-%mod_name
-Version: 6.0.3
+Version: 6.0.4
 Release: alt1
 
 Summary: PyYAML, a YAML parser and emitter for Python
@@ -60,6 +60,9 @@ support, and relatively sensible error messages.
 %python3_sitelibdir/%{pyproject_distinfo %pypi_name}/
 
 %changelog
+* Thu Nov 26 2026 Alexander Burmatov <thatman@altlinux.org> 6.0.4-alt1
+- 6.0.4 released
+
 * Mon Oct 13 2025 Alexander Burmatov <thatman@altlinux.org> 6.0.3-alt1
 - 6.0.3 released
 

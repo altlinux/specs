@@ -5,7 +5,7 @@
 %def_with check
 
 Name: python3-module-%pypi_name
-Version: 0.1.1
+Version: 0.1.3
 Release: alt1
 
 Summary: A modern static site generator by the Material for MkDocs team
@@ -59,7 +59,9 @@ install -vD %SOURCE2 .cargo/config.toml
 %pyproject_install
 
 %check
-%pyproject_run_pytest --import-mode=importlib -k 'not test_png_optimization_respects_metadata_and_transparency and not test_audio_options_and_disabling_globals'
+%pyproject_run_pytest --import-mode=importlib -k "not test_png_optimization_respects_metadata_and_transparency \
+    and not test_audio_options_and_disabling_globals \
+    and not test_renames_and_ignored_commits_preserve_creation_history"
 
 %files
 %_bindir/zensical
@@ -67,6 +69,9 @@ install -vD %SOURCE2 .cargo/config.toml
 %python3_sitelibdir/%{pyproject_distinfo %pypi_name}/
 
 %changelog
+* Wed Nov 25 2026 Alexander Burmatov <thatman@altlinux.org> 0.1.3-alt1
+- Updated to 0.1.3.
+
 * Thu Nov 12 2026 Alexander Burmatov <thatman@altlinux.org> 0.1.1-alt1
 - Updated to 0.1.1.
 

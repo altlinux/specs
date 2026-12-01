@@ -1,5 +1,5 @@
 Name:    netbox-dns
-Version: 1.7.3
+Version: 1.7.4
 Release: alt1
 
 Summary: NetBox DNS is a NetBox plugin for managing DNS data
@@ -41,6 +41,9 @@ install -p -D -m 644 %SOURCE1 %buildroot%_defaultdocdir/netbox-dns/README
 %_defaultdocdir/netbox-dns/README
 
 %changelog
+* Thu Nov 26 2026 Alexander Burmatov <thatman@altlinux.org> 1.7.4-alt1
+- New 1.7.4 version.
+
 * Fri Oct 02 2026 Alexander Burmatov <thatman@altlinux.org> 1.7.3-alt1
 - New 1.7.3 version.
 
