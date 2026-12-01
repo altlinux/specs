@@ -2,7 +2,7 @@
 %define _libexec %_prefix/libexec
 
 Name: chawan
-Version: 0.5.2
+Version: 0.5.3
 Release: alt1
 
 Summary: TUI web browser
@@ -44,6 +44,9 @@ as a terminal pager
 %_mandir/man7/cha-*.7*
 
 %changelog
+* Tue Dec 01 2026 Mikhail Nogin <joycap@altlinux.org> 0.5.3-alt1
+- Update to v0.5.3.
+
 * Tue Nov 10 2026 Mikhail Nogin <joycap@altlinux.org> 0.5.2-alt1
 - Update to v0.5.2.
 
