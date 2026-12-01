@@ -1,5 +1,4 @@
 %define _unpackaged_files_terminate_build 1
-%def_with bootstrap
 
 %ifarch %ix86
 %def_without java21plus
@@ -8,8 +7,8 @@
 %endif
 
 Name: gradle
-Version: 9.7.1
-Release: alt3
+Version: 9.9.3
+Release: alt1
 
 Summary: A highly scalable build automation tool
 License: Apache-2.0
@@ -21,24 +20,21 @@ BuildArch: noarch
 Source0: %name-%version.tar
 Source1: %name-%version-vendor.tar
 Source2: %name-%version-tags.tar
-%{?_with_bootstrap:Source3: %name-bin.tar}
-Source4: commit.sh
+Source3: commit.sh
+Source4: gradle-api.gradle
+Source5: gradle-api.pom
 
 Patch0: 0001-Gradle-adoptium-alt-patch.patch
 Patch1: 0002-Gradle-set-buildtime-alt-patch.patch
 Patch2: 0003-Gradle-set-git-specifications-alt-patch.patch
-# https://github.com/gradle/gradle/issues/38911
-# https://github.com/gradle/gradle/pull/38913
-Patch3: 0004-Stop-capturing-the-release-notes-date-formatters-alt-patch.patch
 # Error Prone 2.43 and later are compiled for Java 21, which %ix86 has no JDK for.
 # 2.42.0 is the last release still running on Java 17.
 # The annotations artifact ships inside the distribution, so it stays at 2.50.0.
 Patch4: 0005-Gradle-downgrade-error-prone-alt-patch.patch
-Patch5: 0006-Publish-the-matching-kotlin-dsl-plugin.patch
+Patch5: 0006-Gradle-limit-minify-heap-on-32-bit.patch
 
 BuildRequires(pre): rpm-macros-java
-BuildRequires: /proc
-%{!?_with_bootstrap:BuildRequires: gradle}
+BuildRequires: gradle
 BuildRequires: rpm-build-java-osgi
 BuildRequires: java-1.8.0-openjdk-devel
 BuildRequires: java-11-openjdk-devel
@@ -69,6 +65,13 @@ Requires: %name = %EVR
 The Gradle Kotlin DSL plugin and Maven markers for compiling Kotlin build
 logic in buildSrc and included builds.
 
+%package api
+Summary: Gradle API for IDE integration
+Group: Development/Java
+
+%description api
+Gradle API and Tooling API classes for compiling IDE integration code.
+
 %prep
 %setup -a1 -a2
 %autopatch -p1
@@ -83,15 +86,10 @@ sed -i 's,^toolchainVersion=.*,toolchainVersion=17,' \
     gradle/gradle-daemon-jvm.properties
 %endif
 
-%if_with bootstrap
-tar -xf %SOURCE3
+sed -i '/^toolchainUrl[.]/d' gradle/gradle-daemon-jvm.properties
+rm -rf .gradle/jdks .gradle/wrapper/dists
 
-# Specify the archive location.
-sed -i "s#distributionUrl=.*#distributionUrl=file\:$PWD/%name-bin.zip#" \
-    gradle/wrapper/gradle-wrapper.properties
-%endif
-
-cp %SOURCE4 .
+cp %SOURCE3 .
 chmod +x commit.sh
 
 %build
@@ -100,8 +98,8 @@ export GRADLE_USER_HOME="$PWD/.gradle"
 COMMITHASH=$(./commit.sh)
 
 # Skip task :docs:javadocAll that requires .git directory.
-%{?_with_bootstrap:./gradlew installAll} \
-%{!?_with_bootstrap:gradle installAll} \
+gradle --version
+gradle installAll \
   :kotlin-dsl-plugins:publishToMavenLocal \
   -Dmaven.repo.local="$PWD/kotlin-dsl-maven" \
   -x :docs:javadocAll \
@@ -125,6 +123,11 @@ COMMITHASH=$(./commit.sh)
   --offline \
   #
 
+install -d .alt-gradle-api
+install -m 644 %SOURCE4 .alt-gradle-api/build.gradle
+printf "%%s\n" "rootProject.name = 'gradle-api'" > .alt-gradle-api/settings.gradle
+dist/bin/gradle --offline --no-daemon -p .alt-gradle-api gradleApiJar
+
 %install
 install -d %buildroot%_datadir/gradle/lib
 cp -a dist/lib/. %buildroot%_datadir/gradle/lib/
@@ -143,12 +146,6 @@ plugin_repo=$PWD/kotlin-dsl-maven/org/gradle/kotlin
 set -- "$plugin_repo"/gradle-kotlin-dsl-plugins/*/*.pom
 test "$#" -eq 1
 jar=$(dirname "$1")/$(basename "$1" .pom).jar
-# Record the Kotlin artifacts that will be used by the installed plugin.
-kotlin_version=$(rpm -q --qf '%%{VERSION}' kotlin-gradle-plugin)
-dependency='/pom:project/pom:dependencies/pom:dependency'
-%pom_xpath_set \
-    "$dependency"'[pom:groupId="org.jetbrains.kotlin"]/pom:version' \
-    "$kotlin_version" "$1"
 %mvn_artifact "$1" "$jar"
 
 find "$plugin_repo" -path '*.gradle.plugin/*' -name '*.pom' |
@@ -157,15 +154,25 @@ test "$(wc -l < .kotlin-dsl-markers)" -eq 5
 while IFS= read -r marker; do
     %mvn_artifact "$marker"
 done < .kotlin-dsl-markers
+sed 's/@VERSION@/%version/' %SOURCE5 >gradle-api.pom
+%mvn_package org.jetbrains.intellij.deps:gradle-api api
+%mvn_artifact gradle-api.pom .alt-gradle-api/build/libs/gradle-api-%version.jar
 %mvn_install
 
 %files
+%doc LICENSE
 %_bindir/gradle
 %_datadir/gradle/
 
 %files kotlin-dsl-plugin -f .mfiles
 
+%files api -f .mfiles-api
+
 %changelog
+* Tue Dec 01 2026 Ivan Khanas <xeno@altlinux.org> 9.9.3-alt1
+- New version.
+- Package the Gradle API for IDE integration.
+
 * Wed Nov 25 2026 Ivan Khanas <xeno@altlinux.org> 9.7.1-alt3
 - Package the Kotlin DSL plugin for offline builds.
 
