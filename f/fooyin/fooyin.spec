@@ -2,7 +2,7 @@
 
 Name: fooyin
 Version: 0.15.1
-Release: alt1
+Release: alt2
 
 Summary: Music player built around customisation
 License: GPL-3.0
@@ -10,7 +10,7 @@ Group: Sound
 Url: https://www.fooyin.org/
 Vcs: https://github.com/fooyin/fooyin.git
 
-ExclusiveArch: x86_64 aarch64
+ExcludeArch: %ix86
 
 Source: %name-%version.tar
 Patch: %name-%version-alt-change-libdir.patch
@@ -105,6 +105,10 @@ echo '%%lang(zh) %_datadir/%name/translations/fooyin_zh_Hant.qm' >> %name.lang
 %_libdir/cmake/%name/
 
 %changelog
+* Tue Dec 01 2026 Ivan A. Melnikov <iv@altlinux.org> 0.15.1-alt2
+- NMU: replace ExclusiveArch with ExcludeArch to build
+  on riscv64 and loongarch64.
+
 * Fri Nov 13 2026 Andrew A. Vasilyev <andy@altlinux.org> 0.15.1-alt1
 - New version 0.15.1.
 
