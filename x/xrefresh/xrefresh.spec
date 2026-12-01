@@ -1,5 +1,5 @@
 Name: xrefresh
-Version: 1.1.0
+Version: 1.1.1
 Release: alt1
 
 Summary: refresh all or part of an X screen
@@ -39,6 +39,9 @@ color) or the root window background should be used instead.
 %_man1dir/*
 
 %changelog
+* Tue Dec 01 2026 Fr. Br. George <george@altlinux.org> 1.1.1-alt1
+- Update to 1.1.1
+
 * Sun Dec 14 2025 Fr. Br. George <george@altlinux.org> 1.1.0-alt1
 - Autobuild version bump to 1.1.0
 
