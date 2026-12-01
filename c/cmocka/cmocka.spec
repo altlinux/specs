@@ -2,8 +2,8 @@
 %def_with doc
 
 Name: cmocka
-Version: 1.1.7
-Release: alt2
+Version: 1.1.8
+Release: alt1
 
 Summary: Lightweight library to simplify and generalize unit tests for C
 License: Apache-2.0
@@ -11,7 +11,7 @@ Group: Development/Tools
 
 Url: http://cmocka.org
 Source: %name-%version.tar
-Patch: %name-%version-alt.patch
+#Patch: %name-%version-alt.patch
 
 BuildRequires(pre): rpm-macros-cmake
 BuildRequires: cmake ctest
@@ -92,7 +92,7 @@ framework.
 
 %prep
 %setup
-%patch -p1
+#patch -p1
 
 %build
 # This package uses -Wl,-wrap to wrap calls at link time.  This is incompatible
@@ -144,6 +144,9 @@ export LD_LIBRARY_PATH=%buildroot%_libdir
 %endif
 
 %changelog
+* Tue Dec 01 2026 Evgeny Sinelnikov <sin@altlinux.org> 1.1.8-alt1
+- new version 1.1.8
+
 * Mon May 29 2023 Evgeny Sinelnikov <sin@altlinux.org> 1.1.7-alt2
 - CMake: Set CMOCKA_LIBRARIES in package config for backwards compatibility
 
