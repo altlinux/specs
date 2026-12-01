@@ -4,7 +4,7 @@
 %def_with check
 
 Name: python3-module-%pypi_name
-Version: 1.6.1
+Version: 1.6.2
 Release: alt1
 Summary: Implementation of JOSE Web standards
 License: LGPL-3
@@ -13,16 +13,9 @@ Url: https://pypi.org/project/jwcrypto/
 Vcs: https://github.com/latchset/jwcrypto
 BuildArch: noarch
 Source: %name-%version.tar
-Source1: %pyproject_deps_config_name
 Patch: %name-%version.patch
-AutoReq: yes, nopython3
-%pyproject_runtimedeps_metadata
-BuildRequires(pre): rpm-build-pyproject
-%pyproject_builddeps_build
-%if_with check
-%pyproject_builddeps_metadata
-%pyproject_builddeps_check
-%endif
+%pyproject_configure_pypi_package
+BuildRequires(pre): rpm-build-pyproject >= 0.3.0
 
 %description
 An implementation of the JOSE Working Group documents:
@@ -37,11 +30,7 @@ RFC 7520 - Examples of Protecting Content Using JSON Object Signing and
 %prep
 %setup
 %autopatch -p1
-%pyproject_deps_resync_build
-%pyproject_deps_resync_metadata
-%if_with check
-%pyproject_deps_resync_check_tox tox.ini testenv
-%endif
+%pyproject_setup_deps
 
 %build
 %pyproject_build
@@ -61,6 +50,9 @@ rm -rv %buildroot%python3_sitelibdir/jwcrypto/tests*
 %python3_sitelibdir/%{pyproject_distinfo %pypi_name}/
 
 %changelog
+* Tue Dec 01 2026 Stanislav Levin <slev@altlinux.org> 1.6.2-alt1
+- 1.6.1 -> 1.6.2
+
 * Thu Oct 01 2026 Stanislav Levin <slev@altlinux.org> 1.6.1-alt1
 - 1.6.0 -> 1.6.1 (fixes: CVE-2026-92091).
 
