@@ -5,7 +5,7 @@
 %def_enable check
 
 Name: gtk-doc
-Version: %ver_major.0
+Version: %ver_major.1
 Release: alt1
 
 Summary: API documentation generation tool for GTK+ and GNOME
@@ -138,6 +138,9 @@ cp -a examples %buildroot%pkgdocdir/
 %pkgdocdir/COPYING-DOCS
 
 %changelog
+* Tue Dec 01 2026 Yuri N. Sedunov <aris@altlinux.org> 1.37.1-alt1
+- 1.37.1
+
 * Mon Sep 28 2026 Yuri N. Sedunov <aris@altlinux.org> 1.37.0-alt1
 - 1.37.0
 

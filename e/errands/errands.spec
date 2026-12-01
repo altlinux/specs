@@ -8,7 +8,7 @@
 %def_disable check
 
 Name: errands
-Version: %ver_major.2.7
+Version: %ver_major.2.8
 Release: alt1
 
 Summary: Todo application for GNOME
@@ -24,14 +24,12 @@ Source: %url/archive/%version/%name-%version.tar.gz
 Source: %name-%version.tar
 %endif
 
-%define adwaita_ver 1.5
+%define adw_ver 1.10
 
 Requires: dconf yelp
 
-%add_python3_path %_datadir/%name
-
 BuildRequires: blueprint-compiler yelp-tools
-BuildRequires: pkgconfig(libadwaita-1)
+BuildRequires: pkgconfig(libadwaita-1) >= %adw_ver
 BuildRequires: pkgconfig(gtksourceview-5)
 BuildRequires: pkgconfig(libsecret-1)
 BuildRequires: pkgconfig(libportal-gtk4)
@@ -67,6 +65,9 @@ Todo application for those who prefer simplicity.
 %doc README*
 
 %changelog
+* Tue Dec 01 2026 Yuri N. Sedunov <aris@altlinux.org> 51.2.8-alt1
+- 51.2.8
+
 * Sat Nov 28 2026 Yuri N. Sedunov <aris@altlinux.org> 51.2.7-alt1
 - 51.2.7
 
