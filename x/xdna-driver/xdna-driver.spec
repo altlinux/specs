@@ -8,7 +8,7 @@
 
 Name: xdna-driver
 Version: 2.21.75
-Release: alt1
+Release: alt2
 
 Summary: AMD XDNA NPU userspace stack (XRT runtime and SHIM library)
 License: Apache-2.0 MIT
@@ -180,5 +180,8 @@ EOF
 %python3_sitelibdir/pyxrt*.so
 
 %changelog
+* Tue Dec 01 2026 Semen Fomchenkov <armatik@altlinux.org> 2.21.75-alt2
+- Fixed FTBFS with GCC 16 (C++20 memory_order_seq_cst in shim).
+
 * Wed Oct 21 2026 Semen Fomchenkov <armatik@altlinux.org> 2.21.75-alt1
 - Initial build for ALT Sisyphus.
