@@ -3,7 +3,7 @@
 %define enable_llvm %(if pg_server_config --configure | grep -q LLVM_CONFIG ; then echo 1; else echo 0; fi)
 
 Name: postgresql%pg_ver-%prog_name
-Version: 5.5.1
+Version: 5.5.2
 Release: alt1
 Summary: Replication Manager for PostgreSQL Clusters
 Group: Databases
@@ -100,6 +100,11 @@ echo "ALTER EXTENSION repmgr UPDATE;                                            
 %doc doc/html
 
 %changelog
+* Tue Dec 01 2026 Alexei Takaseev <taf@altlinux.org> 5.5.2-alt1
+- 5.5.2
+    * OVE-20261201-0002 (Security fix: properly quote/escape values
+      substituted from node records into remote commands and queries)
+
 * Tue Nov 10 2026 Alexei Takaseev <taf@altlinux.org> 5.5.1-alt1
 - 5.5.1
     * OVE-20261110-0001 (Security fix: properly escape values
