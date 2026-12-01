@@ -3,8 +3,8 @@
 %define appid net.lutris.Lutris
 
 Name: lutris
-Version: 0.5.22
-Release: alt2
+Version: 0.5.23
+Release: alt1
 
 Summary: Manager for game installation and execution
 
@@ -17,9 +17,7 @@ VCS: https://github.com/lutris/lutris
 
 # Source-url: https://lutris.net/releases/lutris_%version.tar.xz
 Source: lutris_%version.tar
-Patch0: lutris-%version-%release.patch
-# Sometimes the Auto option does not work correctly, so it was decided to leave the option for now.
-Patch2: lutris-0.5.17-upstream-disable-the-GPUs-option-when-there-is-only-one-GPU.patch
+Patch: lutris-%version-%release.patch
 
 Provides: python3(lutris.util.ubisoft)
 Conflicts: lutris-standalone
@@ -30,7 +28,7 @@ BuildPreReq: meson
 %else
 # Automatically added by buildreq on Fri Oct 20 2023
 # optimized out: libgpg-error python3 python3-base python3-dev python3-module-pkg_resources python3-module-py3dephell python3-module-setuptools sh5 xz
-BuildRequires: python3-module-pyproject-installer python3-module-wheel
+BuildRequires: python3-module-pyproject-installer python3-module-wheel python3-module-setuptools
 %endif
 Requires: python3-module-magic python3-module-pygobject3 python3-module-pylint python3-module-distro python3-module-setproctitle python3-module-Pillow libgdk-pixbuf-gir libgnome-desktop3-gir libwebkit2gtk-gir libnotify-gir libgtk+3-gir
 Requires: python3-module-evdev
@@ -48,8 +46,7 @@ Recommends for install: psmisc p7zip curl cabextract xrandr glibc-gconv-modules 
 
 %prep
 %setup -n %name
-%patch0 -p1
-%patch2 -p1 -R
+%patch -p1
 
 %build
 %if_enabled meson
@@ -86,6 +83,9 @@ chmod +x %buildroot%_datadir/lutris/bin/lutris-wrapper
 %_man1dir/%name.1.xz
 
 %changelog
+* Tue Dec 01 2026 Leontiy Volodin <lvol@altlinux.org> 0.5.23-alt1
+- New version 0.5.23.
+
 * Wed Oct 14 2026 Leontiy Volodin <lvol@altlinux.org> 0.5.22-alt2
 - Fixed launch with libgnome-desktop3-gir (ALT #61062).
 
