@@ -1,6 +1,6 @@
 Name: poco
 Version: 1.15.4
-Release: alt1
+Release: alt2
 Summary: POrtable COmponents C++ Libraries
 License: BSL-1.0
 Group: Development/C++
@@ -14,6 +14,9 @@ Patch2000: %name-e2k.patch
 BuildPreReq: gcc-c++ cmake libsqlite3-devel zlib-devel libpcre-devel
 BuildPreReq: libexpat-devel libssl-devel libmariadb-devel libpq-devel
 BuildPreReq: libunixODBC-devel libpcre2-devel libutf8proc-devel
+%ifarch %e2k
+BuildRequires: clang
+%endif
 
 %description
 POrtable COmponents C++ Libraries are:
@@ -214,6 +217,10 @@ cmake \
 %if %_lib == lib64
 	-DLIB_SUFFIX=64 \
 %endif
+%ifarch %e2k
+	-DCMAKE_C{_COMPILER=clang,XX_COMPILER=clang++} \
+	-DCMAKE_C{,XX}_FLAGS_RELWITHDEBINFO="-O2 -DNDEBUG" \
+%endif
 	-DCMAKE_BUILD_TYPE:STRING=RelWithDebInfo \
 	-DCMAKE_INSTALL_PREFIX:PATH=%prefix \
 	-DCMAKE_C_FLAGS:STRING="%optflags" \
@@ -303,6 +310,9 @@ cp -P usr/%_lib/libPocoCppParser.so* %buildroot%_libdir/
 %_libdir/cmake/*
 
 %changelog
+* Tue Dec 01 2026 Ilya Kurdyukov <ilyakurdyukov@altlinux.org> 1.15.4-alt2
+- e2k build fix
+
 * Tue Sep 29 2026 Alexei Takaseev <taf@altlinux.org> 1.15.4-alt1
 - 1.15.4
 
