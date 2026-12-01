@@ -1,5 +1,5 @@
 Name: git-cola
-Version: 4.20.0
+Version: 4.20.1
 Release: alt1
 
 Summary: A highly caffeinated git gui
@@ -96,6 +96,9 @@ chmod +x %buildroot%python3_sitelibdir/cola/bin/ssh-askpass-darwin
 %_datadir/zsh/site-functions/_%{name}
 
 %changelog
+* Tue Dec 01 2026 Leontiy Volodin <lvol@altlinux.org> 4.20.1-alt1
+- New version 4.20.1.
+
 * Tue Nov 24 2026 Leontiy Volodin <lvol@altlinux.org> 4.20.0-alt1
 - New version 4.20.0.
 
