@@ -1,5 +1,5 @@
 Name: cherrytree
-Version: 1.7.2
+Version: 1.7.3
 Release: alt1
 
 Summary: Hierarchical note taking application
@@ -9,10 +9,11 @@ Group: Office
 License: GPLv2+
 Url: http://www.giuspen.com/cherrytree/
 
-# Source-url: https://www.giuspen.com/software/cherrytree_%version.tar.xz
+# Source-url: https://github.com/giuspen/cherrytree/releases/download/v%version/cherrytree_%version.tar.xz
 Source: %name-%version.tar
 Patch: categories.patch
 Patch1: ct_ru_flag.patch
+Patch2: ru-open-menu.patch
 
 BuildRequires(pre): rpm-macros-cmake
 BuildRequires: cmake
@@ -41,7 +42,6 @@ file with extension ".ctd".
 %prep
 %setup
 %autopatch -p0
-sed -i '/pkg_check_modules(LIBXML libxml++-2.6 REQUIRED)/a list(APPEND LIBXML_LIBRARIES xml2)' CMakeLists.txt
 %ifarch %e2k
 # workaround for EDG frontend
 sed -i "s|g_autofree gchar\*|g_autofree_edg_ex(gchar,Glib::ustring) |" src/ct/ct_{misc_utils,storage_xml}.cc
@@ -80,6 +80,10 @@ rm -r src/spdlog
 
 
 %changelog
+* Tue Nov 24 2026 Danila Skachedubov <skachedubov@altlinux.org> 1.7.3-alt1
+- Add Russian Open menu translation patch (Closes: #61357)
+- new version 1.7.3
+
 * Mon Aug 31 2026 Danila Skachedubov <skachedubov@altlinux.org> 1.7.2-alt1
 - new version 1.7.2 (with rpmrb script)
 
