@@ -2,7 +2,7 @@
 %def_without jupiter
 
 Name: cadabra2
-Version: 2.6.0
+Version: 2.6.1
 Release: alt1
 
 Summary: A field-theory motivated approach to computer algebra
@@ -100,6 +100,7 @@ kernel for Jupyter
 %python3_sitelibdir/__pycache__/*
 %python3_sitelibdir/cadabra2*
 %python3_sitelibdir/cdb_appdirs.py
+%python3_sitelibdir/cdb_package_compiler.py
 %python3_sitelibdir/cdb
 
 %if_with jupiter
@@ -118,6 +119,9 @@ kernel for Jupyter
 %endif
 
 %changelog
+* Tue Dec 01 2026 Ulysses Apokin <ulysses@altlinux.org> 2.6.1-alt1
+- New version.
+
 * Fri Oct 30 2026 Ulysses Apokin <ulysses@altlinux.org> 2.6.0-alt1
 - New version.
 - Fix FTBFS.
