@@ -1,5 +1,5 @@
 Name: libbluray
-Version: 1.5.1
+Version: 1.5.2
 Release: alt1
 
 Summary: Blu-Ray Discs handling library
@@ -63,6 +63,9 @@ This package contains various utilities using libbluray library.
 %_bindir/*
 
 %changelog
+* Tue Dec 01 2026 Sergey Bolshakov <sbolshakov@altlinux.org> 1.5.2-alt1
+- 1.5.2 released
+
 * Fri Oct 23 2026 Sergey Bolshakov <sbolshakov@altlinux.org> 1.5.1-alt1
 - 1.5.1 released
 
