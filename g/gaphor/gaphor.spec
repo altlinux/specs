@@ -3,7 +3,7 @@
 %def_with check
 
 Name: gaphor
-Version: 3.3.2
+Version: 3.4.0
 Release: alt1
 Summary: A powerful UML and SysML modeling tool in Python
 License: Apache-2.0
@@ -15,9 +15,6 @@ BuildArch: noarch
 Source0: %name-%version.tar
 Source1: %pyproject_deps_config_name
 
-# Drop better-exceptions: replaced with traceback.TracebackException
-Patch1: drop-better-exceptions.patch
-
 BuildRequires(pre): rpm-build-pyproject
 %pyproject_builddeps_build
 BuildRequires: libadwaita-gir-devel
@@ -25,8 +22,6 @@ BuildRequires: libgtksourceview5-devel
 BuildRequires: libgtksourceview5-gir-devel
 
 %if_with check
-# Filter better-exceptions from check deps (removed by patch)
-%add_pyproject_deps_check_filter better-exception
 # Filter babelgladeextractor from check deps (unused in tests)
 %add_pyproject_deps_check_filter babelgladeextractor
 # pygobject-stubs needed only for mypy pre-commit hook, not for pytest
@@ -49,8 +44,6 @@ scripting and Jupyter integration. Perfect for intuitive, powerful modeling.
 Summary: Python module for Gaphor
 Group: Development/Python3
 
-# Filter better-exceptions from runtime deps (removed by patch)
-%add_pyproject_deps_runtime_filter better-exception
 %pyproject_runtimedeps_metadata
 
 # Require libgtksourceview5-gir, as typelib(GtkSource) may match multiple packages
@@ -61,7 +54,6 @@ Contains the Python modules of Gaphor, a UML and SysML modeling tool.
 
 %prep
 %setup
-%autopatch -p1
 %pyproject_deps_resync_build
 %pyproject_deps_resync_metadata
 %if_with check
@@ -113,6 +105,9 @@ install -Dm644 data/logos/org.gaphor.Gaphor-symbolic.svg %buildroot%_iconsdir/hi
 %python3_sitelibdir_noarch/%{pyproject_distinfo %name}
 
 %changelog
+* Tue Dec 01 2026 Aleksandr A. Voyt <sobue@altlinux.org> 3.4.0-alt1
+- 3.3.2 -> 3.4.0
+
 * Thu Jun 25 2026 Aleksandr A. Voyt <sobue@altlinux.org> 3.3.2-alt1
 - 3.2.0 -> 3.3.2
 
