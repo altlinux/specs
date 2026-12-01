@@ -1,5 +1,5 @@
 Name: python3-module-hassil
-Version: 3.13.0
+Version: 3.13.1
 Release: alt1
 
 Summary: The Home Assistant Intent Language parser
@@ -44,6 +44,9 @@ BuildRequires(pre): rpm-build-pyproject
 %python3_sitelibdir/hassil-%version.dist-info
 
 %changelog
+* Tue Dec 01 2026 Sergey Bolshakov <sbolshakov@altlinux.org> 3.13.1-alt1
+- 3.13.1 released
+
 * Tue Nov 24 2026 Sergey Bolshakov <sbolshakov@altlinux.org> 3.13.0-alt1
 - 3.13.0 released
 
