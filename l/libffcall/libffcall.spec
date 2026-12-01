@@ -1,5 +1,5 @@
 Name: libffcall
-Version: 2.5
+Version: 2.6
 Release: alt1
 
 Summary: Foreign Function Call Libraries
@@ -44,6 +44,7 @@ make check
 %install
 %makeinstall_std
 rm -v %buildroot%_libdir/*.a
+rm -rf %buildroot%_datadir/html
 
 %files
 %doc COPYING NEWS PLATFORMS README
@@ -56,6 +57,9 @@ rm -v %buildroot%_libdir/*.a
 %_mandir/man?/*
 
 %changelog
+* Tue Dec 01 2026 Sergey Bolshakov <sbolshakov@altlinux.org> 2.6-alt1
+- 2.6
+
 * Wed Jan 22 2025 Ivan A. Melnikov <iv@altlinux.org> 2.5-alt1
 - 2.5
 - build on riscv64
