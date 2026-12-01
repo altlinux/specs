@@ -2,7 +2,7 @@
 %global _without_javadoc 1
 
 Name: jvm-native-trusted-roots
-Version: 1.1.7
+Version: 2.0.8
 Release: alt1
 
 Summary: Platform-native trusted certificate handling for Java
@@ -14,9 +14,8 @@ VCS: https://github.com/JetBrains/jvm-native-trusted-roots
 Source0: %name-%version.tar
 
 BuildRequires(pre): rpm-macros-java
-BuildRequires: java-21-openjdk-devel
+BuildRequires: java-25-openjdk-devel
 BuildRequires: maven-local
-BuildRequires: mvn(net.java.dev.jna:jna-platform)
 BuildRequires: mvn(org.sonatype.oss:oss-parent:pom:)
 BuildRequires: openssl
 BuildRequires: mvn(org.jetbrains:annotations)
@@ -25,6 +24,7 @@ BuildRequires: mvn(junit:junit)
 BuildRequires: mvn(org.hamcrest:hamcrest-core)
 
 BuildArch: noarch
+ExcludeArch: %ix86
 
 %description
 A Java library that retrieves trusted certificates from the operating system
@@ -53,5 +53,8 @@ using platform-specific APIs.
 %doc LICENSE
 
 %changelog
+* Sun Nov 29 2026 Ivan Khanas <xeno@altlinux.org> 2.0.8-alt1
+- Update to 2.0.8 with the release version in the Maven metadata.
+
 * Sun Nov 22 2026 Ivan Khanas <xeno@altlinux.org> 1.1.7-alt1
 - Initial build for ALT.

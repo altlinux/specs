@@ -1,24 +1,29 @@
 Group: Development/Java
-# BEGIN SourceDeps(oneline):
-BuildRequires: rpm-build-java
-# END SourceDeps(oneline)
-BuildRequires: /proc
-BuildRequires: jpackage-default
-# see https://bugzilla.altlinux.org/show_bug.cgi?id=10382
-%define _localstatedir %{_var}
-Name:          evo-inflector
-Version:       1.2.1
-Release:       alt1_9jpp11
-Summary:       Implements English pluralization algorithm
-License:       ASL 2.0
-URL:           https://github.com/atteo/evo-inflector
-Source0:       https://github.com/atteo/evo-inflector/archive/%{version}.tar.gz
-# Test deps
-BuildRequires: mvn(org.apache.ant:ant)
-BuildRequires: mvn(junit:junit)
+
+Name: evo-inflector
+Version: 1.3
+Release: alt1
+
+Summary: Implements English pluralization algorithm
+License: Apache-2.0
+URL: https://github.com/atteo/evo-inflector
+VCS: https://github.com/atteo/evo-inflector.git
+
+Source0: https://github.com/atteo/evo-inflector/archive/%{version}.tar.gz
+
+BuildArch: noarch
+
+BuildRequires(pre): rpm-macros-java
+BuildRequires: java-17-openjdk-devel
 BuildRequires: maven-local
-BuildArch:     noarch
-Source44: import.info
+BuildRequires: mvn(org.apache.maven.plugins:maven-javadoc-plugin)
+BuildRequires: mvn(org.apache.maven.surefire:surefire-junit-platform)
+BuildRequires: mvn(org.junit.jupiter:junit-jupiter)
+BuildRequires: mvn(org.assertj:assertj-core)
+BuildRequires: mvn(org.apache.commons:commons-compress)
+BuildRequires: mvn(com.fasterxml.jackson.core:jackson-core)
+BuildRequires: mvn(com.fasterxml.jackson.core:jackson-databind)
+BuildRequires: mvn(com.fasterxml.jackson.dataformat:jackson-dataformat-xml)
 
 %description
 Evo Inflector implements English pluralization algorithm
@@ -35,32 +40,35 @@ This package contains javadoc for %{name}.
 
 %prep
 %setup -q
-find . -name "*.jar" -print -delete
-find . -name "*.class" -print -delete
-
-# org.atteo:parent:pom:1.11
+# Resolve the POM without the unavailable org.atteo:parent:1.19.
 %pom_remove_parent
 %pom_xpath_inject pom:project "<groupId>org.atteo</groupId>"
-
+%pom_xpath_remove \
+    "pom:dependencies/pom:dependency[pom:artifactId='assertj-core'][2]"
+%pom_xpath_inject "pom:dependencies/pom:dependency[pom:artifactId='junit-jupiter']" \
+    "<version>5.7.1</version>"
+%pom_xpath_inject "pom:dependencies/pom:dependency[pom:artifactId='assertj-core']" \
+    "<version>3.19.0</version>"
 %pom_xpath_remove "pom:build/pom:pluginManagement"
 
-%mvn_file :%{name} %{name}
+%mvn_file :%name %name
 
 %build
-
-%mvn_build -- -Dmaven.compiler.source=1.8 -Dmaven.compiler.target=1.8 -Dmaven.javadoc.source=1.8 -Dmaven.compiler.release=8 -Dproject.build.sourceEncoding=UTF-8
+%mvn_build -- -Dmaven.compiler.release=8 -Dmaven.javadoc.source=1.8 \
+    -Dproject.build.sourceEncoding=UTF-8
 
 %install
 %mvn_install
 
 %files -f .mfiles
-%doc README.md
-%doc --no-dereference LICENSE
+%doc LICENSE
 
 %files javadoc -f .mfiles-javadoc
-%doc --no-dereference LICENSE
 
 %changelog
+* Sun Nov 29 2026 Ivan Khanas <xeno@altlinux.org> 1.3-alt1
+- New version.
+
 * Tue Aug 16 2022 Igor Vlasenko <viy@altlinux.org> 1.2.1-alt1_9jpp11
 - jdk17 support
 
