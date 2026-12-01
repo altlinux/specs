@@ -5,7 +5,7 @@
 %def_without check
 
 Name: python3-module-%pypi_name
-Version: 0.7.1
+Version: 0.8.0
 Release: alt1
 
 Summary: generate random python code to test linter/formatter/and other tools
@@ -46,5 +46,8 @@ BuildRequires: python3-module-pytest
 %python3_sitelibdir/%{pyproject_distinfo %mod_name}
 
 %changelog
+* Tue Dec 01 2026 Anton Vyatkin <toni@altlinux.org> 0.8.0-alt1
+- New version 0.8.0.
+
 * Wed Oct 14 2026 Anton Vyatkin <toni@altlinux.org> 0.7.1-alt1
 - Initial build for Sisyphus.
