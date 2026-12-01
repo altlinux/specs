@@ -22,15 +22,15 @@
 %def_with gtkmm3
 
 %global majorversion    13.1
-%global minorversion    0
-%global toolsbuild      25218885
+%global minorversion    10
+%global toolsbuild      25901045
 %global toolsversion    %majorversion.%minorversion
 %global toolsdaemon     vmtoolsd
 %global vgauthdaemon    vgauthd
 
 Name: open-vm-tools
 Version: %toolsversion
-Release: alt2
+Release: alt1
 Summary: Open Virtual Machine Tools for virtual machines hosted on VMware
 Group: System/Kernel and hardware
 License: GPLv2
@@ -330,6 +330,9 @@ fi
 
 
 %changelog
+* Tue Dec 01 2026 Andrew A. Vasilyev <andy@altlinux.org> 13.1.10-alt1
+- 13.1.10 (fixes: CVE-2026-123918, CVE-2026-123917)
+
 * Thu Jun 11 2026 Andrew A. Vasilyev <andy@altlinux.org> 13.1.0-alt2
 - fix FTBFS with new glibc
 
