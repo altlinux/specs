@@ -2,7 +2,7 @@ Name: kernel-image-for-vm
 Release: alt1
 %define kernel_src_version	6.18
 %define kernel_base_version	6.18
-%define kernel_sublevel 	.65
+%define kernel_sublevel 	.66
 %define kernel_extra_version	%nil
 %define kversion	%kernel_base_version%kernel_sublevel%kernel_extra_version
 %define kernel_latest	latest
@@ -669,6 +669,9 @@ check-pesign-helper
 %files checkinstall
 
 %changelog
+* Tue Dec 01 2026 Anton Farygin <rider@altlinux.org> 6.18.66-alt1
+- 6.18.65 -> 6.18.66
+
 * Mon Nov 23 2026 Anton Farygin <rider@altlinux.org> 6.18.65-alt1
 - 6.18.64 -> 6.18.65
 
