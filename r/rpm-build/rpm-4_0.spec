@@ -1,7 +1,7 @@
 %define oname rpm
 
 Name: rpm-build
-Version: 4.0.4.217
+Version: 4.0.4.218
 Release: alt1
 
 %define ifdef() %if %{expand:%%{?%{1}:1}%%{!?%{1}:0}}
@@ -454,6 +454,11 @@ fi
 %files checkinstall
 
 %changelog
+* Fri Nov 27 2026 Daniel Zagaynov <kotopesutility@altlinux.org> 4.0.4.218-alt1
+- Guard qsort call with NULL-check to prevent undefined behavior.
+- Set the minimum size of memory (16 bytes) allocated by xmalloc to prevent
+  out-of-bounds access.
+
 * Sat Oct 31 2026 Arseny Maslennikov <arseny@altlinux.org> 4.0.4.217-alt1
 - Much of brp-alt can now be covered with tests.
 - Restored proper shell quoting in fixup-pkgconfig. (Closes: 61275)
