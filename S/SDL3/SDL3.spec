@@ -1,8 +1,8 @@
 %define _unpackaged_files_terminate_build 1
 
 Name: SDL3
-Version: 3.4.20
-Release: alt2
+Version: 3.4.22
+Release: alt1
 
 Summary: Simple DirectMedia Layer
 License: Zlib and MIT
@@ -103,6 +103,9 @@ to develop SDL applications.
 %_pkgconfigdir/sdl3.pc
 
 %changelog
+* Tue Dec 01 2026 Nazarov Denis <nenderus@altlinux.org> 3.4.22-alt1
+- New version 3.4.22.
+
 * Mon Nov 09 2026 Nazarov Denis <nenderus@altlinux.org> 3.4.20-alt2
 - Rebuild with sndio 1.11.0 (libsndio.so.9) (closes: #61349).
 
