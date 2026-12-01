@@ -1,5 +1,5 @@
 Name: python3-module-habluetooth
-Version: 7.2.1
+Version: 7.2.2
 Release: alt1
 
 Summary: High availability Bluetooth
@@ -44,6 +44,9 @@ BuildRequires(pre): rpm-build-pyproject
 %python3_sitelibdir/habluetooth-%version.dist-info
 
 %changelog
+* Tue Dec 01 2026 Sergey Bolshakov <sbolshakov@altlinux.org> 7.2.2-alt1
+- 7.2.2 released
+
 * Mon Nov 30 2026 Sergey Bolshakov <sbolshakov@altlinux.org> 7.2.1-alt1
 - 7.2.1 released
 
