@@ -1,5 +1,5 @@
 Name:           freeipa-server-gpo
-Version:        0.2.0
+Version:        0.2.1
 Release:        alt1
 
 Summary:        Prepare FreeIPA for Group Policy Management
@@ -20,6 +20,7 @@ BuildRequires: python3-module-ldap
 Requires: python3-module-freeipa
 Requires: python3-module-ipaserver
 Requires: freeipa-server-core
+Requires: python3-module-lib389
 Requires: freeipa-server-trust-ad
 Requires: samba-common-tools
 Requires: admx-basealt
@@ -68,12 +69,7 @@ make install PREFIX=%_prefix DESTDIR=%buildroot PYTHON_SITELIBDIR=%python3_sitel
 %python3_sitelibdir/ipaserver/plugins/__pycache__/chain.*
 %python3_sitelibdir/ipaserver/plugins/__pycache__/gpmaster.*
 %_datadir/ipa/ui/js/plugins/chain
-%_datadir/ipa/schema.d/75-gpc.ldif
-%_datadir/ipa/schema.d/75-chain.ldif
-%_datadir/ipa/schema.d/75-gpmaster.ldif
-%_datadir/ipa/updates/75-gpc.update
-%_datadir/ipa/updates/75-chain.update
-%_datadir/ipa/updates/75-gpmaster.update
+%_datadir/freeipa-server-gpo/
 %config(noreplace) %_sysconfdir/oddjobd.conf.d/ipa-gpo.conf
 %_prefix/libexec/ipa/oddjob/org.freeipa.server.create-gpo-structure
 %_prefix/libexec/ipa/oddjob/org.freeipa.server.delete-gpo-structure
@@ -82,6 +78,15 @@ make install PREFIX=%_prefix DESTDIR=%buildroot PYTHON_SITELIBDIR=%python3_sitel
 %_datadir/bash-completion/completions/ipa-gpo-install
 
 %changelog
+* Wed Nov 11 2026 Danila Skachedubov <skachedubov@altlinux.org> 0.2.1-alt1
+- docs: describe private LDAP assets
+- fix(installer): apply private LDAP assets
+- docs: explain LDAP index checks and repair behavior
+- fix(installer): distinguish missing LDAP indexes from check
+  failures
+- perf(ldap): index GPO references for referential integrity
+- test(integration): align libadmix API and Registry expectation
+
 * Mon Oct 12 2026 Danila Skachedubov <skachedubov@altlinux.org> 0.2.0-alt1
 - Use allocated FreeIPA OIDs and ipaGpo-prefixed LDAP schema names
   (thx Alexander Bokovoy).
