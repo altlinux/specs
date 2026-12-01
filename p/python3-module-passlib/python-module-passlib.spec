@@ -1,7 +1,7 @@
 %define oname passlib
 
 Name:		python3-module-%oname
-Version:	1.9.4
+Version:	1.9.5
 Release:	alt1
 
 Summary:	Comprehensive password hashing framework supporting over 30 schemes
@@ -57,9 +57,13 @@ pytest
 %files
 %doc LICENSE README.md
 %python3_sitelibdir/%oname/
-%python3_sitelibdir/libpass-%version.dist-info/
+%python3_sitelibdir/passlib-%version.dist-info/
 
 %changelog
+* Mon Nov 30 2026 Vitaly Lipatov <lav@altlinux.ru> 1.9.5-alt1
+- new version 1.9.5
+- fix the dist-info directory in the file list.
+
 * Sun Oct 18 2026 Vitaly Lipatov <lav@altlinux.ru> 1.9.4-alt1
 - new version 1.9.4
 
