@@ -6,7 +6,7 @@
 
 Name: sockudo
 Version: 5.2.0
-Release: alt2
+Release: alt3
 
 Summary: A self-hosted realtime platform
 License: MIT
@@ -29,6 +29,8 @@ Source: %name-%version.tar
 Source1: vendor.tar
 Source2: sockudo.service
 Source3: 50-sockudo.preset
+Source4: sockudo-test-redis.sh
+Patch: %name-%version-cross-compiler.patch
 
 %description
 Sockudo is a high-performance Rust realtime server for WebSocket and
@@ -38,14 +40,10 @@ stronger delivery semantics and product-level control.
 
 %prep
 %setup -a1
-cat > .cargo/config.toml <<'EOF'
-[build]
-rustflags = ["--cfg", "tokio_unstable"]
-EOF
+%autopatch -p1
 %rust_prep
 
 %build
-export RUSTFLAGS="--cfg tokio_unstable"
 %rust_build
 
 %install
@@ -57,31 +55,10 @@ install -Dpm0640 config/config.toml %buildroot%_sysconfdir/sockudo/config.toml
 install -dm0750 %buildroot%_pseudouser_home
 
 %check
-export RUSTFLAGS="--cfg tokio_unstable"
 export PROTOC_INCLUDE=%_includedir
-export REDIS_URL=redis://127.0.0.1:6379/
-
-redis_dir=$(mktemp -d)
-%_sbindir/redis-server --bind 127.0.0.1 --port 6379 \
-    --dir "$redis_dir" --unixsocket "$redis_dir/redis.sock" \
-    --save "" --appendonly no --daemonize no &
-redis_pid=$!
-
-trap '
-    kill "$redis_pid" 2>/dev/null ||:
-    wait "$redis_pid" 2>/dev/null ||:
-    rm -rf "$redis_dir"
-' EXIT
-trap 'exit 1' HUP INT TERM
-
-for i in $(seq 1 100); do
-    kill -0 "$redis_pid"
-    [ "$(redis-cli -s "$redis_dir/redis.sock" ping 2>/dev/null)" = PONG ] && break
-    sleep 0.1
-done
-[ "$(redis-cli -s "$redis_dir/redis.sock" ping)" = PONG ]
-
+bash "%{SOURCE4}" <<'EOF'
 %rust_test -- --test-threads=1
+EOF
 
 %pre
 %_sbindir/groupadd -r -f %_pseudouser_group 2>/dev/null ||:
@@ -107,6 +84,10 @@ done
 %dir %attr(0750,%_pseudouser_user,%_pseudouser_group) %_pseudouser_home
 
 %changelog
+* Tue Nov 24 2026 Mikhail Nogin <joycap@altlinux.org> 5.2.0-alt3
+- Moved Redis test setup to a separate script.
+- Set Rust flags via the rustflags macro.
+
 * Tue Nov 24 2026 Mikhail Nogin <joycap@altlinux.org> 5.2.0-alt2
 - Fix FTBFS due to a test race.
 
