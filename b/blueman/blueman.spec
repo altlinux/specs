@@ -6,7 +6,7 @@
 
 Name:    blueman
 Version: 2.4.6
-Release: alt3.1
+Release: alt4
 
 Summary: Blueman is a GTK+ Bluetooth Manager
 License: GPL-3.0-or-later
@@ -15,6 +15,7 @@ URL:     https://github.com/blueman-project/blueman
 
 Source: %name-%version.tar
 Patch: %name-%version-%release.patch
+Patch2: alt-help-to-about.patch
 
 BuildRequires(pre): rpm-macros-python3
 BuildRequires(pre): rpm-macros-systemd
@@ -42,7 +43,7 @@ Requires: python3-module-pygobject3
 
 %prep
 %setup
-%patch -p1
+%autopatch -p1
 
 %build
 %meson  -Dsystemdsystemunitdir=%_unitdir \
@@ -107,6 +108,9 @@ echo 'enable blueman-mechanism.service' >%buildroot%_presetdir/80-blueman.preset
 %_sysconfdir/xdg/autostart/blueman.desktop
 
 %changelog
+* Wed Oct 21 2026 Ilya Muhamadeev <nicourced@altlinux.org> 2.4.6-alt4
+- Fix submenu naming (Closes: 58523).
+
 * Thu Jul 23 2026 Daniel Zagaynov <kotopesutility@altlinux.org> 2.4.6-alt3.1
 - NMU: turn on Py_LIMITED_API
 
