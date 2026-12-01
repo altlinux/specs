@@ -3,7 +3,7 @@
 %def_enable static
 
 Name:    modsecurity
-Version: 3.0.12
+Version: 3.0.17
 Release: alt1
 
 Summary: web application firewall (WAF) engine
@@ -21,10 +21,14 @@ Source3: %name.logrotate
 
 BuildRequires(pre): rpm-build-licenses rpm-macros-webserver-common
 
+BuildRequires: doxygen
+BuildRequires: gcc-c++
+BuildRequires: libGeoIP-devel
+BuildRequires: libcurl-devel
+BuildRequires: libpcre2-devel
+BuildRequires: libxml2-devel
+BuildRequires: lua-devel
 
-# Automatically added by buildreq on Fri Jul 16 2021
-# optimized out: glibc-kernheaders-generic glibc-kernheaders-x86 libsasl2-3 libstdc++-devel perl pkg-config python3 python3-base python3-module-paste ruby ruby-stdlibs sh4
-BuildRequires: doxygen gcc-c++ libGeoIP-devel libcurl-devel libpcre-devel libxml2-devel lua-devel
 %{?_enabled_static:BuildRequires: glibc-devel-static}
 
 %description
@@ -85,6 +89,7 @@ ln -s -- $(relative %_licensedir/Apache-2.0 %_docdir/%name/LICENSE) LICENSE
 # LTO support for static libraries
 %{?optflags_lto:%global optflags_lto %optflags_lto -ffat-lto-objects}
 
+./build.sh
 %autoreconf
 %configure %{?_disabled_static:--disable-static}
 
@@ -142,6 +147,10 @@ install -m 640 %SOURCE3 %buildroot%_logrotatedir/%name
 %endif
 
 %changelog
+* Tue Dec 01 2026 Ulysses Apokin <ulysses@altlinux.org> 3.0.17-alt1
+- New version
+- Fix FTBFS
+
 * Fri Mar 29 2024 Nikolay A. Fetisov <naf@altlinux.org> 3.0.12-alt1
 - New version
 
