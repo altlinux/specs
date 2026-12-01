@@ -2,7 +2,7 @@
 %define        gemname baltix
 
 Name:          gem-baltix
-Version:       0.2
+Version:       0.2.2
 Release:       alt1
 Summary:       Baltix is setup replacement and spec control utility for RPM/local packages
 License:       MIT
@@ -14,7 +14,7 @@ BuildArch:     noarch
 
 Source:        %name-%version.tar
 
-BuildRequires(pre): rpm-build-baltix
+BuildRequires(pre): rpm-build-baltix >= 0.2.1
 %baltix_with_parts doc,exec
 BuildRequires: ruby >= 3.0.0
 %if_enabled check
@@ -60,13 +60,13 @@ BuildConflicts: gem(rubocop-rspec) >= 3.10
 BuildConflicts: gem(shoulda-matchers-cucumber) >= 2
 %endif
 
-%add_findreq_skiplist %baltix_ruby_gemslibdir/**/*
-%add_findprov_skiplist %baltix_ruby_gemslibdir/**/*
-Requires:      xz
+%add_findreq_skiplist %ruby_gemslibdir/**/*
+%add_findprov_skiplist %ruby_gemslibdir/**/*
 Requires:      ruby >= 3.0.0
 Requires:      gem(bundler) >= 2.0
 Requires:      gem(digest) >= 0
 Requires:      gem(erb) >= 0
+Requires:      gem(ffi) >= 1.17
 Requires:      gem(json) >= 0
 Requires:      gem(open3) >= 0
 Requires:      gem(optparse) >= 0
@@ -82,7 +82,7 @@ Requires:      gem(tmpdir) >= 0
 Requires:      gem(yaml) >= 0
 Conflicts:     gem(bundler) >= 3
 Conflicts:     gem(rake) >= 14
-Provides:      gem(baltix) = 0.2
+Provides:      gem(baltix) = 0.2.2
 
 %description
 Baltix is setup replacement and spec control utility for RPM/local packages
@@ -90,14 +90,14 @@ Baltix is setup replacement and spec control utility for RPM/local packages
 
 %if_enabled    exec
 %package       -n baltix
-Version:       0.2
+Version:       0.2.2
 Release:       alt1
 Summary:       Baltix is setup replacement and spec control utility for RPM/local packages executable(s)
 Summary(ru_RU.UTF-8): Исполнямка для самоцвета baltix
 Group:         Other
 BuildArch:     noarch
 
-Requires:      gem(baltix) = 0.2
+Requires:      gem(baltix) = 0.2.2
 
 %description   -n baltix
 Baltix is setup replacement and spec control utility for RPM/local packages
@@ -110,14 +110,14 @@ executable(s).
 
 %if_enabled    doc
 %package       -n gem-baltix-doc
-Version:       0.2
+Version:       0.2.2
 Release:       alt1
 Summary:       Baltix is setup replacement and spec control utility for RPM/local packages documentation files
 Summary(ru_RU.UTF-8): Файлы сведений для самоцвета baltix
 Group:         Development/Documentation
 BuildArch:     noarch
 
-Requires:      gem(baltix) = 0.2
+Requires:      gem(baltix) = 0.2.2
 
 %description   -n gem-baltix-doc
 Baltix is setup replacement and spec control utility for RPM/local packages
@@ -130,14 +130,14 @@ documentation files.
 
 %if_enabled    devel
 %package       -n gem-baltix-devel
-Version:       0.2
+Version:       0.2.2
 Release:       alt1
 Summary:       Baltix is setup replacement and spec control utility for RPM/local packages development package
 Summary(ru_RU.UTF-8): Файлы для разработки самоцвета baltix
 Group:         Development/Ruby
 BuildArch:     noarch
 
-Requires:      gem(baltix) = 0.2
+Requires:      gem(baltix) = 0.2.2
 Requires:      gem(activesupport) >= 0
 Requires:      gem(cucumber) >= 5.2
 Requires:      gem(pry) >= 0.13
@@ -170,7 +170,7 @@ development package.
 %setup
 
 %build
-%baltix_make
+%baltix_build
 
 %install
 %baltix_install
@@ -181,8 +181,8 @@ development package.
 
 %files
 %doc LICENSE README.md
-%b_ruby_gemspec
-%b_ruby_gemlibdir
+%ruby_gemspec
+%ruby_gemlibdir
 
 %if_enabled    exec
 %files         -n baltix
@@ -193,7 +193,7 @@ development package.
 %if_enabled    doc
 %files         -n gem-baltix-doc
 %doc LICENSE README.md
-%b_ruby_gemdocdir
+%ruby_gemdocdir
 %endif
 
 %if_enabled    devel
@@ -203,6 +203,13 @@ development package.
 
 
 %changelog
+* Mon Nov 30 2026 Pavel Skrylev <majioa@altlinux.org> 0.2.2-alt1
+- ^ 0.2 -> 0.2.2
+- + Added source and Gear analysis and configurable Space file paths.
+- * Built with the current Baltix action and Ruby layout macros.
+- ! Fixed package index merging when gem names match method names.
+- ! Fixed Baltix activation by requiring Ruby FFI (ALT task #443017).
+
 * Thu Nov 19 2026 Pavel Skrylev <majioa@altlinux.org> 0.2-alt1
 - ^ 0.1.2 -> 0.2
 - * built Baltix RPMs with the source CLI

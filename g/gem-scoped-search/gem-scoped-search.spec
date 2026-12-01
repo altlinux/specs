@@ -1,8 +1,9 @@
+%define        _unpackaged_files_terminate_build 1
 %define        gemname scoped_search
 
 Name:          gem-scoped-search
-Version:       4.1.10
-Release:       alt1.1
+Version:       4.3.1
+Release:       alt1
 Summary:       Easily search you ActiveRecord models with a simple query language that converts to SQL
 License:       MIT
 Group:         Development/Ruby
@@ -12,21 +13,35 @@ Packager:      Ruby Maintainers Team <ruby@packages.altlinux.org>
 BuildArch:     noarch
 
 Source:        %name-%version.tar
-BuildRequires(pre): rpm-build-ruby
-%if_with check
+
+BuildRequires(pre): rpm-build-baltix
+%baltix_with_parts doc,devel,check
+%{?_enable_doc:BuildRequires: gem(rdoc)}
+%if_enabled check
+BuildRequires: gem(actionview) >= 0
 BuildRequires: gem(activerecord) >= 4.2.0
-BuildRequires: gem(rspec) >= 3.0 gem(rspec) < 4
+BuildRequires: gem(base64) >= 0
+BuildRequires: gem(benchmark) >= 0
+BuildRequires: gem(bigdecimal) >= 0
+BuildRequires: gem(logger) >= 0
+BuildRequires: gem(mutex_m) >= 0
+BuildRequires: gem(mysql2) >= 0
+BuildRequires: gem(pg) >= 0
 BuildRequires: gem(rake) >= 0
+BuildRequires: gem(rspec) >= 3.0
+BuildRequires: gem(sqlite3) >= 0
 %endif
 
 %add_findreq_skiplist %ruby_gemslibdir/**/*
 %add_findprov_skiplist %ruby_gemslibdir/**/*
-%ruby_alias_names scoped_search,scoped-search
+%baltix_gem_use_dependency rspec >= 3.0
+%baltix_alias_names scoped_search,scoped-search
+Requires:      ruby >= 2.0.0
 Requires:      gem(activerecord) >= 4.2.0
+Requires:      gem(logger) >= 0
 Obsoletes:     ruby-scoped_search < %EVR
 Provides:      ruby-scoped_search = %EVR
-Provides:      gem(scoped_search) = 4.1.10
-
+Provides:      gem(scoped_search) = 4.3.1
 
 %description
 The scoped_search gem makes it easy to search your ActiveRecord models.
@@ -41,15 +56,16 @@ comes with a set of helpers that makes it easy to create a clean web UI with
 sorting and an ajax auto-completer.
 
 
+%if_enabled    doc
 %package       -n gem-scoped-search-doc
-Version:       4.1.10
-Release:       alt1.1
+Version:       4.3.1
+Release:       alt1
 Summary:       Easily search you ActiveRecord models with a simple query language that converts to SQL documentation files
 Summary(ru_RU.UTF-8): Файлы сведений для самоцвета scoped_search
 Group:         Development/Documentation
 BuildArch:     noarch
 
-Requires:      gem(scoped_search) = 4.1.10
+Requires:      gem(scoped_search) = 4.3.1
 
 %description   -n gem-scoped-search-doc
 Easily search you ActiveRecord models with a simple query language that converts
@@ -68,19 +84,31 @@ sorting and an ajax auto-completer.
 
 %description   -n gem-scoped-search-doc -l ru_RU.UTF-8
 Файлы сведений для самоцвета scoped_search.
+%endif
 
 
+%if_enabled    devel
 %package       -n gem-scoped-search-devel
-Version:       4.1.10
-Release:       alt1.1
+Version:       4.3.1
+Release:       alt1
 Summary:       Easily search you ActiveRecord models with a simple query language that converts to SQL development package
 Summary(ru_RU.UTF-8): Файлы для разработки самоцвета scoped_search
 Group:         Development/Ruby
 BuildArch:     noarch
 
-Requires:      gem(scoped_search) = 4.1.10
-Requires:      gem(rspec) >= 3.0 gem(rspec) < 4
+Requires:      gem(scoped_search) = 4.3.1
+Requires:      gem(actionview) >= 0
+Requires:      gem(activerecord) >= 4.2.0
+Requires:      gem(base64) >= 0
+Requires:      gem(benchmark) >= 0
+Requires:      gem(bigdecimal) >= 0
+Requires:      gem(logger) >= 0
+Requires:      gem(mutex_m) >= 0
+Requires:      gem(mysql2) >= 0
+Requires:      gem(pg) >= 0
 Requires:      gem(rake) >= 0
+Requires:      gem(rspec) >= 3.0
+Requires:      gem(sqlite3) >= 0
 
 %description   -n gem-scoped-search-devel
 Easily search you ActiveRecord models with a simple query language that converts
@@ -99,34 +127,42 @@ sorting and an ajax auto-completer.
 
 %description   -n gem-scoped-search-devel -l ru_RU.UTF-8
 Файлы для разработки самоцвета scoped_search.
+%endif
 
 
 %prep
 %setup
 
 %build
-%ruby_build
+%baltix_build
 
 %install
-%ruby_install
+%baltix_install
 
 %check
-%ruby_test
+%baltix_test
 
 %files
-%doc README.rdoc
+%doc CHANGELOG.rdoc CONTRIBUTING.rdoc LICENSE README.rdoc
 %ruby_gemspec
 %ruby_gemlibdir
 
+%if_enabled    doc
 %files         -n gem-scoped-search-doc
-%doc README.rdoc
+%doc CHANGELOG.rdoc CONTRIBUTING.rdoc LICENSE README.rdoc
 %ruby_gemdocdir
+%endif
 
+%if_enabled    devel
 %files         -n gem-scoped-search-devel
-%doc README.rdoc
+%doc CHANGELOG.rdoc CONTRIBUTING.rdoc LICENSE README.rdoc
+%endif
 
 
 %changelog
+* Mon Nov 30 2026 Pavel Skrylev <majioa@altlinux.org> 4.3.1-alt1
+- ^ 4.1.10 -> 4.3.1
+
 * Thu Dec 15 2022 Pavel Skrylev <majioa@altlinux.org> 4.1.10-alt1.1
 - !closes build requires under check condition
 

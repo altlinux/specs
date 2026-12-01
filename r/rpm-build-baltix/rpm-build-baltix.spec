@@ -1,5 +1,5 @@
 Name:          rpm-build-baltix
-Version:       0.2.1
+Version:       0.2.2
 Release:       alt1
 Summary:       Build helper for Baltix scheme-based RPM packages
 License:       MIT
@@ -11,6 +11,8 @@ Packager:      Baltix Development Team <baltix@packages.altlinux.org>
 
 Source:        %name-%version.tar
 Requires:      rpm-macros-baltix = %EVR
+Requires:      gem-baltix
+Requires:      rake
 
 %description
 Build helper for RPM packages using the Baltix scheme.
@@ -20,7 +22,7 @@ Build helper for RPM packages using the Baltix scheme.
 Summary:       RPM macros for building with Baltix
 Group:         Development/Ruby
 BuildArch:     noarch
-Requires:      ruby >= 3.0.0
+Requires:      ruby
 
 %description   -n rpm-macros-baltix
 RPM build actions and Ruby layout macros for Baltix.
@@ -53,9 +55,22 @@ install -Dpm 0755 baltix.prov.files %buildroot%_rpmlibdir/baltix.prov.files
 
 
 %changelog
+* Mon Nov 30 2026 Pavel Skrylev <majioa@altlinux.org> 0.2.2-alt1
+- ^ 0.2.1 -> 0.2.2
+- + exposed the target Ruby layout for native RPM builds
+- - removed the redundant dependency helper and its state files
+- * clarified the helper package summary and description
+- * required gem-baltix for RPM build actions
+- * required the rake command for RPM build recipes
+- * read dependency files prepared by Baltix during the build
+- ! fixed executable dependency lookup for native and Baltix-driven RPMs in
+    the merged /usr layout
+- ! restored the Ruby command directory used by migrated specs
+- ! restored system-library defaults for native extension builds
+
 * Mon Nov 23 2026 Pavel Skrylev <majioa@altlinux.org> 0.2.1-alt1
-- ^ 0.2 -> 0.2.1
 - > defaulted dependency generation to manual mode
+- ^ 0.2 -> 0.2.1
 - + added post-build dependency generation mode
 - * clarified the helper package summary and description
 - * read dependency files prepared by Baltix during the build
