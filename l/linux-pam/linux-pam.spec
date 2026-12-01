@@ -1,5 +1,5 @@
 Name: linux-pam
-Version: 1.7.3
+Version: 1.7.4
 Release: alt1
 
 Summary: Pluggable Authentication Modules
@@ -161,7 +161,6 @@ This packages contains RPM macros for packaging PAM modules.
 
 %prep
 %setup -n %name-%version-%release
-cp -p alt/pam_listfile.c modules/pam_listfile/
 
 %build
 %meson -Dwerror=true -Dvendordir= -Dpam_unix=disabled \
@@ -282,6 +281,9 @@ done
 %docdir/Linux-PAM*
 
 %changelog
+* Tue Dec 01 2026 Dmitry V. Levin <ldv@altlinux.org> 1.7.4-alt1
+- v1.7.3 -> v1.7.4.
+
 * Thu Sep 24 2026 Dmitry V. Levin <ldv@altlinux.org> 1.7.3-alt1
 - v1.7.2 -> v1.7.3 (closes: #39726).
 
