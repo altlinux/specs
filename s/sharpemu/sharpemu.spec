@@ -3,10 +3,10 @@
 
 # ALT release suffix (e.g. .release.4, .hotfix.2, .rc1).
 # Set to %nil when the upstream version has no suffix.
-%define version_suffix .ember
+%define version_suffix .release.2
 # Upstream tag/source-tarball suffix, dash-separated (e.g. -release.4, -hotfix.2, -rc1).
 # Set to %nil when the upstream version has no suffix.
-%define upstream_suffix -ember
+%define upstream_suffix -release.2
 
 Name: sharpemu
 Version: 0.0.8
@@ -181,6 +181,11 @@ chmod +x %buildroot%_bindir/%name
 %_libexecdir/%name/
 
 %changelog
+* Tue Dec 01 2026 Nazarov Denis <nenderus@altlinux.org> 0.0.8-alt1.release.2
+- Update to v0.0.8-release.2
+- Refresh the NuGet cache: add SkiaSharp.HarfBuzz 3.119.4 (new dependency of
+  SharpEmu.Libs) and the HarfBuzzSharp 8.3.1.5 it requires (cache had 8.3.1.3)
+
 * Sat Nov 28 2026 Nazarov Denis <nenderus@altlinux.org> 0.0.8-alt1.ember
 - Update to v0.0.8-ember
 - Refresh the NuGet cache: add Concentus 2.2.2 (new dependency of SharpEmu.HLE)
