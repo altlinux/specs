@@ -1,5 +1,5 @@
 Name: cowrie
-Version: 3.1.3
+Version: 3.1.10
 Release: alt1
 Summary: SSH and Telnet honeypot
 
@@ -47,7 +47,24 @@ log brute force attacks and shell interaction performed by attackers.
 # Distribution versions replace the upstream lock file constraints.
 sed -i 's/==/>=/g' pyproject.toml
 # Optional integrations are not installed by default.
-sed -i '/^\[project.optional-dependencies\]/,/^\[tool.isort\]/{ /^\[tool.isort\]/!d; }' pyproject.toml
+python3 - <<'PYOPTIONAL'
+from pathlib import Path
+p = Path("pyproject.toml")
+lines = p.read_text().splitlines(keepends=True)
+out = []
+skip = False
+for line in lines:
+    if line.startswith("[") and line.rstrip().endswith("]"):
+        if skip and line.strip() == "[project.optional-dependencies]":
+            raise SystemExit("duplicate optional dependencies section")
+        skip = line.strip() == "[project.optional-dependencies]"
+        if not skip:
+            out.append(line)
+        continue
+    if not skip:
+        out.append(line)
+p.write_text("".join(out))
+PYOPTIONAL
 # Unused upstream JA4 command-line tools have standalone-only imports.
 rm src/cowrie/vendor/ja4/ja4.py src/cowrie/vendor/ja4/ja4h.py src/cowrie/vendor/ja4/ja4x.py
 # Never ship the prebuilt, cross-architecture dummy executables.
@@ -140,6 +157,10 @@ rm -rf %buildroot%python3_sitelibdir/cowrie/test
 %config(noreplace) %attr(-,cowrie,cowrie) /var/lib/cowrie/honeyfs/
 
 %changelog
+* Tue Dec 01 2026 Vitaly Lipatov <lav@altlinux.ru> 3.1.10-alt1
+- new version 3.1.10
+- fix setuptools_scm configuration handling.
+
 * Fri Nov 27 2026 Vitaly Lipatov <lav@altlinux.ru> 3.1.3-alt1
 - initial build for ALT Sisyphus
 
