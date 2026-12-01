@@ -1,5 +1,5 @@
 Name: simdutf
-Version: 9.5.0
+Version: 9.5.1
 Release: alt1
 
 Summary: SIMD assisted Unicode validation and transcoding
@@ -65,6 +65,9 @@ This package contains simdutf development part.
 %_libdir/libsimdutf.so
 
 %changelog
+* Tue Dec 01 2026 Sergey Bolshakov <sbolshakov@altlinux.org> 9.5.1-alt1
+- 9.5.1 released
+
 * Wed Nov 25 2026 Sergey Bolshakov <sbolshakov@altlinux.org> 9.5.0-alt1
 - 9.5.0 released
 
