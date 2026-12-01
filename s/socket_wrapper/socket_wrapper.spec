@@ -1,5 +1,5 @@
 Name:           socket_wrapper
-Version:        1.5.0
+Version:        1.5.3
 Release:        alt1
 Group:          Development/Other
 License:        BSD
@@ -79,7 +79,7 @@ LD_PRELOAD=src/libsocket_wrapper_noop.so bash -c '>/dev/null'
 popd
 
 %files
-%doc AUTHORS README.md CHANGELOG LICENSE
+%doc AUTHORS README.md CHANGELOG.md LICENSE
 %_libdir/lib%name.so*
 %dir %_libdir/cmake/%name
 %_pkgconfigdir/%name.pc
@@ -96,6 +96,14 @@ popd
 %_libdir/cmake/%name/%{name}_noop-config*.cmake
 
 %changelog
+* Tue Dec 01 2026 Evgeny Sinelnikov <sin@altlinux.org> 1.5.3-alt1
+- Updates to new version 1.5.3 (released 2026-11-26)
+- Fixes from upstream:
+  + Raised the maximum of wrapped interfaces from 64 to 128
+  + Scan the socket directory only once per broadcast
+  + Fixed fd-passing with Python 3.14 ProcessPoolExecutor
+  + Added SOCKET_WRAPPER_ALLOW_DGRAM_SEQPACKET_FALLBACK for UDP/QUIC
+
 * Wed Sep 10 2025 Evgeny Sinelnikov <sin@altlinux.org> 1.5.0-alt1
 - Updates to new version 1.5.0 (released 2025-05-06)
 - Fixes from upstream:
