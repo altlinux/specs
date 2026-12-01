@@ -1,5 +1,5 @@
 Name: python3-module-unicode-rbnf
-Version: 2.5.1
+Version: 2.5.2
 Release: alt1
 
 Summary: Pure-python RBNF
@@ -43,6 +43,9 @@ A pure Python implementation of ICU's rule-based number format engine
 %python3_sitelibdir/unicode_rbnf-%version.dist-info
 
 %changelog
+* Tue Dec 01 2026 Sergey Bolshakov <sbolshakov@altlinux.org> 2.5.2-alt1
+- 2.5.2 released
+
 * Fri Nov 20 2026 Sergey Bolshakov <sbolshakov@altlinux.org> 2.5.1-alt1
 - 2.5.1 released
 
