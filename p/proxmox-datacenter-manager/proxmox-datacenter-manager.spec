@@ -2,7 +2,7 @@
 %define _libexecdir /usr/libexec
 
 Name: proxmox-datacenter-manager
-Version: 1.1.7
+Version: 1.1.10
 Release: alt1
 License: AGPL-3.0
 Summary: Manage multiple Proxmox VE cluster and other Proxmox projects
@@ -42,6 +42,9 @@ Requires: proxmox-mini-journalreader
 Requires: pve-xtermjs
 Requires: proxmox-acme
 Requires: pve-novnc
+Requires: ethtool
+Requires: iproute2
+Requires: procps
 
 %description
 This package provides the API daemons of the Proxmox Datacenter Manager (PDM)
@@ -101,6 +104,16 @@ rm -f %buildroot%_unitdir/%name-daily-update.service
 rm -f %buildroot%_unitdir/%name-daily-update.timer
 
 %post
+if [ -d %_sysconfdir/%name ]; then
+    chown root:www-data %_sysconfdir/%name
+fi
+if [ -f %_sysconfdir/%name/access/token.shadow ]; then
+    chown root:www-data %_sysconfdir/%name/access/token.shadow ||:
+    chmod 0640 %_sysconfdir/%name/access/token.shadow ||:
+fi
+if [ -d %_logdir/%name/api ]; then
+    chmod 0700 %_logdir/%name/api
+fi
 %post_systemd_postponed proxmox-datacenter-api.service proxmox-datacenter-privileged-api.service
 
 %preun
@@ -141,6 +154,9 @@ rm -f %buildroot%_unitdir/%name-daily-update.timer
 %_datadir/javascript/%name/
 
 %changelog
+* Mon Nov 30 2026 Alexander Burmatov <thatman@altlinux.org> 1.1.10-alt1
+- new version
+
 * Wed Jul 22 2026 Vladislav Tsarev <tyaplyapych@altlinux.org> 1.1.7-alt1
 - new version
 
