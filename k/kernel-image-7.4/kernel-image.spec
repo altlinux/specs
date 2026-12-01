@@ -1,5 +1,5 @@
 Name: kernel-image-7.4
-Release: alt0.rc4
+Release: alt0.rc5
 %define kernel_src_version	7.3
 %define kernel_base_version	7.4
 %define kernel_sublevel	.0
@@ -628,6 +628,10 @@ check-pesign-helper
 %files checkinstall
 
 %changelog
+* Tue Dec 01 2026 Ivan A. Melnikov <iv@altlinux.org> 7.4.0-alt0.rc5
+- v7.4-rc5 (2026-11-29).
+- config: Build VIRTIO_CONSOLE and HW_RANDOM_VIRTIO into the kernel.
+
 * Mon Nov 23 2026 Ivan A. Melnikov <iv@altlinux.org> 7.4.0-alt0.rc4
 - v7.4-rc4 (2026-11-22).
 
