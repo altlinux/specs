@@ -1,4 +1,4 @@
-%def_enable snapshot
+%def_disable snapshot
 
 %define _name gmime
 %define ver_major 3.2
@@ -10,8 +10,8 @@
 %def_enable check
 
 Name: lib%_name%api_ver
-Version: %ver_major.15
-Release: alt2
+Version: %ver_major.16
+Release: alt1
 
 Summary: Glorious MIME Utility Library
 License: LGPL-2.1-or-later
@@ -137,6 +137,9 @@ statically linked GMime-based software.
 %endif
 
 %changelog
+* Wed Dec 02 2026 Yuri N. Sedunov <aris@altlinux.org> 3.2.16-alt1
+- 3.2.16
+
 * Sat May 17 2025 Yuri N. Sedunov <aris@altlinux.org> 3.2.15-alt2
 - updated to 3.2.15-10-gdf1151b3 (fixed build with automake-1.17)
 
