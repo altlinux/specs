@@ -7,7 +7,7 @@
 %define _optlevel 3
 
 Name:    ZLCompressor
-Version: 0.5.0
+Version: 0.6.1
 Release: alt1
 
 Summary: A compressor plugin from ZL Audio
@@ -54,6 +54,7 @@ BuildRequires: pkgconfig(lv2)
 BuildRequires: pkgconfig(x11)
 BuildRequires: pkgconfig(xcursor)
 BuildRequires: pkgconfig(xext)
+BuildRequires: pkgconfig(xi)
 BuildRequires: pkgconfig(xinerama)
 BuildRequires: pkgconfig(xrandr)
 BuildRequires: pkgconfig(xrender)
@@ -147,6 +148,12 @@ cp -a "VST3/ZL Compressor.vst3" %buildroot%_libdir/vst3
 %_libdir/vst3/*
 
 %changelog
+* Sat Nov 28 2026 Ivan A. Melnikov <iv@altlinux.org> 0.6.1-alt1
+- 0.6.1
+
+* Sat Sep 26 2026 Ivan A. Melnikov <iv@altlinux.org> 0.6.0-alt1
+- 0.6.0
+
 * Sat Jul 11 2026 Ivan A. Melnikov <iv@altlinux.org> 0.5.0-alt1
 - 0.5.0
 - drop support for x86_64 CPUs w/o AVX2
