@@ -1,6 +1,6 @@
 
 Name: pve-storage-linstor
-Version: 8.3.2
+Version: 8.4.0
 Release: alt1
 
 Summary: LINSTOR Proxmox Plugin
@@ -57,6 +57,9 @@ fi
 %_cachedir/linstor-proxmox/
 
 %changelog
+* Wed Dec 02 2026 Andrew A. Vasilyev <andy@altlinux.org> 8.4.0-alt1
+- 8.4.0
+
 * Mon Nov 02 2026 Andrew A. Vasilyev <andy@altlinux.org> 8.3.2-alt1
 - 8.3.2
 
