@@ -3,7 +3,7 @@
 %def_with check
 
 Name: nspawn
-Version: 3.3.2
+Version: 3.4.0
 Release: alt1
 ExcludeArch: %ix86
 
@@ -110,6 +110,9 @@ fi
 %dir %attr(0711,root,root) %_sharedstatedir/nspawn
 
 %changelog
+* Wed Dec 02 2026 Egor Ignatov <egori@altlinux.org> 3.4.0-alt1
+- New version 3.4.0.
+
 * Wed Nov 25 2026 Egor Ignatov <egori@altlinux.org> 3.3.2-alt1
 - New version 3.3.2.
 
