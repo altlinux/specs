@@ -6,7 +6,7 @@
 
 Name: docs-%variant
 Version: 11.1.1
-Release: alt3
+Release: alt4
 
 Summary: %Variant documentation
 License: %fdl
@@ -50,6 +50,10 @@ EOF
 %_altdir/%name
 
 %changelog
+* Wed Dec 02 2026 Elena Mishina <lepata@altlinux.org> 11.1.1-alt4
+- small improvements
+- fix some typos (closes #61604)
+
 * Sat Nov 21 2026 Elena Mishina <lepata@altlinux.org> 11.1.1-alt3
 - fix Kea (closes #61583, #61582, #61581, #61577, #61575, #61574)
 - small improvements (closes #61580, #61578, #61579, #61572, #61567, #61406)
