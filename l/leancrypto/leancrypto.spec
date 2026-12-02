@@ -10,7 +10,7 @@
 %endif
 
 Name: leancrypto
-Version: 1.8.0
+Version: 1.9.1
 Release: alt1
 
 Summary: Cryptographic library with stack-only support and PQC-safe algorithms
@@ -25,7 +25,8 @@ BuildRequires(pre): meson rpm-macros-meson >= 1.3.1-alt1
 %{?_enable_doc:BuildRequires: doxygen}
 
 %define _unpackaged_files_terminate_build 1
-%define soname 1
+%define soname 1.9
+%define pkg_soname 1_9
 
 %description
 Leancrypto provides a general-purpose cryptographic library with PQC-safe
@@ -33,20 +34,20 @@ algorithms. Further it only has POSIX dependencies, and allows all algorithms
 to be used on stack as well as on heap. Accelerated algorithms are transparently
 enabled if possible.
 
-%package -n lib%name%soname
+%package -n lib%name%pkg_soname
 Summary: %summary
 Group: System/Libraries
 
-%description -n lib%name%soname
+%description -n lib%name%pkg_soname
 Leancrypto provides a general-purpose cryptographic library with PQC-safe
 algorithms. Further it only has POSIX dependencies, and allows all algorithms
 to be used on stack as well as on heap. Accelerated algorithms are transparently
 enabled if possible.
 
 %package -n lib%name-devel
-Summary: Development files for lib%name%soname
+Summary: Development files for lib%name%pkg_soname
 Group: Development/C
-Requires: lib%name%soname = %EVR
+Requires: lib%name%pkg_soname = %EVR
 
 %description -n lib%name-devel
 Leancrypto provides a general-purpose cryptographic library with PQC-safe
@@ -55,7 +56,7 @@ to be used on stack as well as on heap. Accelerated algorithms are transparently
 enabled if possible.
 
 This package contains libraries and header files for
-developing applications that use lib%name%soname.
+developing applications that use lib%name%pkg_soname.
 
 %if_enabled static
 %package -n lib%name-devel-static
@@ -132,11 +133,7 @@ This subpackage holds the tools provided by the library, such as sha*sum.
 	-Daes_kw=disabled \
 	%{subst_enable_meson_feature tools apps} \
 	%{subst_enable_meson_feature tests tests} \
-	-Ddisable-asm=true \
 	-Dstrip=false
-# the reason for -Ddisable-asm=true being RH bz2416812
-# revert once the root cause is fixed
-# See https://bugzilla.redhat.com/show_bug.cgi?id=2416812
 
 %meson_build -v
 
@@ -147,10 +144,12 @@ This subpackage holds the tools provided by the library, such as sha*sum.
 #We can't use meson_test macro here: only regression suite is needed
 %__meson test -C %__builddir --suite regression
 
-%files -n lib%name%soname
+%files -n lib%name%pkg_soname
 %doc LICENSE README.md CHANGES.md SECURITY.md
 %_libdir/lib%name.so.%soname
+%_libdir/lib%name.so.%soname.*
 %exclude %_libdir/lib%name-fips.so.%soname
+%exclude %_libdir/lib%name-fips.so.%soname.*
 
 %files -n lib%name-devel
 %_includedir/*
@@ -177,6 +176,11 @@ This subpackage holds the tools provided by the library, such as sha*sum.
 %endif
 
 %changelog
+* Wed Sep 30 2026 Mikhail Efremov <sem@altlinux.org> 1.9.1-alt1
+- Renamed libleancrypto1 -> libleancrypto1_9.
+- Enabled asm again.
+- Updated to 1.9.1.
+
 * Thu Aug 20 2026 Mikhail Efremov <sem@altlinux.org> 1.8.0-alt1
 - Disabled asm for now.
 - Disabled pkcs8 and hybrid signature algorithms.
