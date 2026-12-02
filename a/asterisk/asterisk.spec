@@ -16,7 +16,7 @@
 
 Name: asterisk
 Version: 20.22.0
-Release: alt2
+Release: alt3
 
 Summary: Open source PBX
 License: GPLv2
@@ -145,6 +145,7 @@ install -pm0755 -D alt/asterisk.init %buildroot%_initdir/asterisk
 install -pm0644 -D alt/asterisk.service %buildroot%_unitdir/asterisk.service
 install -pm0644 -D alt/asterisk.sysconfig %buildroot%_sysconfdir/sysconfig/asterisk
 install -pm0644 -D alt/asterisk.tmpfiles %buildroot%_tmpfilesdir/asterisk.conf
+install -pm0644 -D alt/asterisk.logrotate %buildroot%_logrotatedir/asterisk
 cp -av alt/config/* %buildroot%_sysconfdir/asterisk
 grep -Frl '/usr/bin/env python' %buildroot%_datadir|xargs sed -i 's,env python,python3,'
 
@@ -177,6 +178,7 @@ grep -Frl '/usr/bin/env python' %buildroot%_datadir|xargs sed -i 's,env python,p
 %_initdir/asterisk
 %_unitdir/asterisk.service
 %config(noreplace) %_sysconfdir/sysconfig/asterisk
+%config(noreplace) %_logrotatedir/asterisk
 
 %dir %_sysconfdir/asterisk
 %config(noreplace) %_sysconfdir/asterisk/acl.conf
@@ -317,6 +319,9 @@ grep -Frl '/usr/bin/env python' %buildroot%_datadir|xargs sed -i 's,env python,p
 #}}}
 
 %changelog
+* Wed Dec 02 2026 Ilya Demyanov <turbid@altlinux.org> 20.22.0-alt3
+- add asterisk.logrotate (ALT#38496)
+
 * Tue Nov 17 2026 Ilya Demyanov <turbid@altlinux.org> 20.22.0-alt2
 - asterisk.spec: fix useradd/groupadd options
 - asterisk.spec: replace fgrep to grep -F
