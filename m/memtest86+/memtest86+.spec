@@ -1,6 +1,6 @@
 Name: memtest86+
 Version: 9.00
-Release: alt1
+Release: alt2
 
 Summary: Memory test for x86 architecture
 License: GPL-2.0-or-later
@@ -11,7 +11,6 @@ Source: %name-%version.tar
 Patch: %name-%version-%release.patch
 
 ExclusiveArch: %ix86 x86_64 loongarch64 aarch64
-Requires(post,preun): bootloader-utils >= 0.3
 
 %ifarch %ix86
 %define builddir build/i586
@@ -75,14 +74,6 @@ ln -s mt86plus-%version %buildroot/boot/memtest-%version.bin
 ln -s mt86plus-%version %buildroot/boot/memtest-%version.efi
 %endif
 mkdir -p %buildroot%_sbindir
-ln -s `relative /sbin/installkernel %_sbindir/installmemtest86+` \
-	%buildroot%_sbindir/installmemtest86+
-
-%post
-%_sbindir/installmemtest86+ %version
-
-%preun
-%_sbindir/installmemtest86+ --remove %version
 
 %files
 /boot/mt86plus-%version
@@ -92,10 +83,12 @@ ln -s `relative /sbin/installkernel %_sbindir/installmemtest86+` \
 %ifnarch %ix86
 /boot/memtest-%version.efi
 %endif
-%_sbindir/installmemtest86+
 %doc README.md
 
 %changelog
+* Thu Nov 12 2026 Egor Ignatov <egori@altlinux.org> 9.00-alt2
+- Remove the legacy installmemtest86+ script.
+
 * Fri Oct 16 2026 Anton Midyukov <antohami@altlinux.org> 9.00-alt1
 - New version 9.00.
 - Initial build on aarch64.

@@ -1,6 +1,6 @@
 Name: make-initrd
 Version: 2.61.0
-Release: alt1
+Release: alt2
 
 Summary: Creates an initramfs image
 License: GPL-3.0
@@ -46,6 +46,9 @@ Obsoletes: kinit-utils
 Provides: make-initrd-busybox = %version-%release
 Obsoletes: make-initrd-busybox
 
+Provides: %name-kernel-install = %version-%release
+Obsoletes: %name-kernel-install < %version-%release
+
 Requires: bash libshell make sed module-init-tools coreutils findutils grep glibc-utils
 Requires: chrooted-resolv service util-linux
 
@@ -74,6 +77,7 @@ AutoReq: noshell, noshebang
 
 Source0: %name-%version.tar
 Patch0: 0001-runtime-Suppress-messages-from-udevadm.patch
+Patch1: 0001-kernel-install-Drop-the-initrd-generator-override.patch
 
 %description
 make-initrd is a new, uevent-driven initramfs infrastructure based around udev.
@@ -279,15 +283,6 @@ AutoReq: noshell, noshebang
 %description guestfs
 Make-initrd guestfs feature.
 
-%package kernel-install
-Summary: kernel-install plugin to build initramfs or UKI with make-initrd
-BuildArch: noarch
-Group: System/Base
-Requires: %name = %version-%release
-
-%description kernel-install
-kernel-install plugin to build initramfs or UKI with make-initrd.
-
 %define _libexecdir %_prefix/libexec
 
 %prep
@@ -347,6 +342,7 @@ fi
 %_datadir/%name
 %_man1dir/*
 %_libdir/initrd
+%prefix/lib/kernel/install.d/50-make-initrd.install
 %exclude %_datadir/%name/features/clevis
 %exclude %_datadir/%name/features/devmapper
 %exclude %_datadir/%name/features/lvm
@@ -433,11 +429,12 @@ fi
 %config(noreplace) %_sysconfdir/initrd.mk.d/guestfs.mk.example
 %endif
 
-%files kernel-install
-%prefix/lib/kernel/install.conf.d/50-make-initrd.conf
-%prefix/lib/kernel/install.d/50-make-initrd.install
-
 %changelog
+* Wed Nov 25 2026 Egor Ignatov <egori@altlinux.org> 2.61.0-alt2
+- Kernel-install integration:
+  + Drop the initrd generator override.
+  + Move the plugin into the main package and obsolete the old subpackage.
+
 * Tue Nov 10 2026 Anton Midyukov <antohami@altlinux.org> 2.61.0-alt1
 - Feature plymouth:
   + Include XKB and Compose data in initramfs for localized password input.

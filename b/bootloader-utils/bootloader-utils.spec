@@ -1,22 +1,17 @@
+%define _unpackaged_files_terminate_build 1
+
 Name: bootloader-utils
-Version: 0.5.5
+Version: 0.6.0
 Release: alt1
 
 Summary: Bootloader utilities
-License: GPL
+License: GPL-2.0-or-later
 Group: System/Base
 BuildArch: noarch
 
 Source: %name-%version-%release.tar
 
-PreReq: getopt
-PreReq: /usr/sbin/make-initrd
-Conflicts: make-initrd < 0.4.3-alt2
-Conflicts: grub2 < 1.98-alt13
-Conflicts: lilo < 22.7.3-alt7
-
-# Automatically added by buildreq on Thu Feb 22 2007
-BuildRequires: perl-devel
+Requires: make-initrd >= 2.61.0-alt2
 
 %description
 This package contains utilities used to manipulate bootloaders.
@@ -28,45 +23,35 @@ This package contains utilities used to manipulate bootloaders.
 %make_build
 
 %install
-%makeinstall perl_libdir=%buildroot%perl_vendor_privlib
-ln -s `relative %perl_vendor_privlib/bootloader_utils.pm %_datadir/loader/bootloader_utils.pm` \
-	%buildroot%_datadir/loader/bootloader_utils.pm
+%makeinstall
 mkdir -p %buildroot/%_rpmlibdir
-install -pD -m755 kernel.filetrigger %buildroot/%_rpmlibdir/boot_kernel.filetrigger
+install -pD -m755 10-kernel-boot-setup.filetrigger %buildroot/%_rpmlibdir/10-kernel-boot-setup.filetrigger
 
 mkdir -p %buildroot/%_sysconfdir/sysconfig
+sed -e 's|@SBINDIR@|%_sbindir|g' sysconfig/installkernel.in \
+	> %buildroot/%_sysconfdir/sysconfig/installkernel
 
-cat > %buildroot/%_sysconfdir/sysconfig/installkernel <<-EOF
-# INITRD_GENERATOR values:
-# make-initrd (default)
-# mkinitrd
-# dracut
-#INITRD_GENERATOR=make-initrd
-#
-# MKINITRD values (with INITRD_GENERATOR=mkinitrd):
-# mkinitrd-make-initrd: make-initrd compat with mkinitrd
-# mkinitrd: mkinitrd native (default)
-# dracut: dracut compat with mkinitrd
-#MKINITRD=%_sbindir/mkinitrd-make-initrd
-#
-# MKINITRD_OPTIONS mkinitrd command line options
-#MKINITRD_OPTIONS=""
-#
-# DRACUT_OPTIONS dracut command line options
-#DRACUT_OPTIONS=""
-#
-# INITRD_AUTOUPDATE values:
-# none: Never update initrd.
-# default: Update initrd for default kernel on ucode update and
-#          when default kernel is changed  (e.g. old default kernel
-#          is removed).
-# all: Update initrds for all kernels on ucode update.
-# Empty INITRD_AUTOUPDATE means 'default'.
-#INITRD_AUTOUPDATE=default
-EOF
+install -d %buildroot/%_prefix/lib/kernel/install.conf.d
+install -p -m644 sysconfig/kernel-install/05-altlinux-initrd_generator.conf \
+        sysconfig/kernel-install/10-altlinux-layout.conf \
+        %buildroot/%_prefix/lib/kernel/install.conf.d/
+install -d %buildroot/%_datadir/bootloader-utils/kernel-install
+install -p -m644 sysconfig/kernel-install/bls.conf \
+        sysconfig/kernel-install/dracut.conf \
+        %buildroot/%_datadir/bootloader-utils/kernel-install/
 
-%check
-make test
+install -pD -m755 control/kernel-install-layout \
+        %buildroot/%_controldir/kernel-install-layout
+install -pD -m755 control/kernel-install-initrd-generator \
+        %buildroot/%_controldir/kernel-install-initrd-generator
+
+install -d %buildroot/%_sysconfdir/kernel/install.conf.d
+install -p -m644 sysconfig/kernel-install/90-local.conf \
+        %buildroot/%_sysconfdir/kernel/install.conf.d/
+ln -s %_datadir/bootloader-utils/kernel-install/dracut.conf \
+        %buildroot/%_sysconfdir/kernel/install.conf.d/05-altlinux-initrd_generator.conf
+ln -s %_datadir/bootloader-utils/kernel-install/bls.conf \
+        %buildroot/%_sysconfdir/kernel/install.conf.d/10-altlinux-layout.conf
 
 %pre
 [ $1 -gt 1 ] || exit 0
@@ -78,7 +63,7 @@ if [ -f $f.rpmsave ]; then
 else
   cat >&2 <<EOF
 Neither $f nor $f.rpmsave
-exits, no way to find out whether this system was configured to use make-initrd
+exists, no way to find out whether this system was configured to use make-initrd
 or mkinitrd by default.  This update implements the first scenario.  If this is
 not the case, please edit $f after update.
 EOF
@@ -93,17 +78,54 @@ mv $f.install $f
 
 %files
 %config(noreplace) %_sysconfdir/sysconfig/installkernel
-/sbin/installkernel
-%_sbindir/detectloader.sh
-%_sbindir/detectliloboot.sh
-%_sbindir/convertdev.sh
-%_sbindir/rebootin
-%_datadir/loader/
-%perl_vendor_privlib/*.pm
-%_man8dir/*.*
+%_sbindir/installkernel
+%_controldir/kernel-install-layout
+%_controldir/kernel-install-initrd-generator
+%ghost %config(missingok,noreplace) %_sysconfdir/kernel/install.conf.d/05-altlinux-initrd_generator.conf
+%ghost %config(missingok,noreplace) %_sysconfdir/kernel/install.conf.d/10-altlinux-layout.conf
+%config(noreplace) %_sysconfdir/kernel/install.conf.d/90-local.conf
+%_prefix/lib/kernel/install.conf.d/05-altlinux-initrd_generator.conf
+%_prefix/lib/kernel/install.conf.d/10-altlinux-layout.conf
+%dir %_datadir/bootloader-utils
+%dir %_datadir/bootloader-utils/kernel-install
+%_datadir/bootloader-utils/kernel-install/bls.conf
+%_datadir/bootloader-utils/kernel-install/dracut.conf
+%dir %_prefix/lib/bootloader-utils
+%_prefix/lib/bootloader-utils/kernel-boot-files
+%_prefix/lib/bootloader-utils/functions
+%_prefix/lib/bootloader-utils/kernel-install-control
+%_prefix/lib/kernel/install.d/85-altlinux-boot.install
 %_rpmlibdir/*.filetrigger
 
 %changelog
+* Wed Nov 25 2026 Egor Ignatov <egori@altlinux.org> 0.6.0-alt1
+- Rename boot_kernel.filetrigger to 10-kernel-boot-setup.filetrigger
+- Switch to kernel-install(8) by default, retaining support for systems without it:
+  + 10-kernel-boot-setup.filetrigger: use kernel-install unless KERNEL_INSTALL=no;
+  + add 85-altlinux-boot.install plugin that preserves the traditional /boot layout;
+  + fall back to kernel-boot-files when kernel-install is unavailable or disabled.
+- Ship kernel-install defaults for /boot and a control-selectable BLS profile.
+- Allow selecting make-initrd or dracut for BLS with control.
+- Support kernels with the image in /lib/modules/<version>/vmlinuz.
+- No longer require System.map: run depmod without it.
+- Move the /boot layout code from installkernel to the kernel-boot-files helper.
+- Skip the /boot symlinks on filesystems that cannot hold them.
+- Add README.md.
+
+* Wed Sep 16 2026 Egor Ignatov <egori@altlinux.org> 0.5.6-alt1
+- Remove the obsolete lilo and grub helpers, detectloader scripts and rebootin:
+  + drop the perl dependency;
+  + installkernel: accept and ignore -n, --nolaunch and --label.
+- installkernel:
+  + report failures in the exit status;
+  + fail if BOOTDIR is not a directory or the kernel image is not found;
+  + compare INSTALL_PATH of "make install" with the configured BOOTDIR;
+  + rebuild U-Boot images when they are out of date;
+  + remove a stale /boot/dtb symlink.
+- kernel.filetrigger:
+  + warn about failed kernel updates;
+  + skip the initrd update without a default kernel.
+
 * Mon Sep 01 2025 Alexey Shabalin <shaba@altlinux.org> 0.5.5-alt1
 - installkernel: Add dracut support.
 - Update /etc/sysconfig/installkernel.

@@ -1,6 +1,6 @@
 Name: lilo
 Version: 24.2
-Release: alt4
+Release: alt5
 
 Summary: The boot loader for Linux and other operating systems
 License: MIT
@@ -25,8 +25,6 @@ Patch23: lilo-24.2-alt-gcc-10-fno-common.patch
 Patch24: lilo-24.2-alt-probe-c23.patch
 Patch25: lilo-24.2-alt-path.patch
 ExclusiveArch: %ix86 x86_64
-
-Requires: bootloader-utils
 
 BuildRequires: dev86 libblkid-devel libdevmapper-devel perl(Pod/Text.pm) %_bindir/uudecode
 
@@ -90,14 +88,6 @@ install -p -m 0644 doc/html/* %buildroot%docdir/html/
 install -p -m 0644 images/{README,*.{bmp,dat}} %buildroot%docdir/images/
 
 
-%post
-if [ -f /etc/%name.conf -a -x %_sbindir/detectloader.sh -a -x %_sbindir/detectliloboot.sh -a -f /proc/partitions ]; then
-	if %_sbindir/detectloader.sh $(%_sbindir/detectliloboot.sh) | grep -q '^lilo$'; then
-		%_sbindir/%name || echo "Please run %name manually." >&2
-	fi
-fi
-
-
 %files
 /boot/*
 %exclude /boot/*
@@ -116,6 +106,9 @@ fi
 
 
 %changelog
+* Tue Nov 24 2026 Egor Ignatov <egori@altlinux.org> 24.2-alt5
+- Removed the post-install boot loader update and its bootloader-utils dependency.
+
 * Sat Nov 22 2026 Vsevolod Myalitsin <r4nc@altlinux.org> 24.2-alt4
 - Added bootloader-utils runtime dependency for automatic LILO updates.
 - Fixed build with GCC 14 (C23) in probe.c.

@@ -4,7 +4,8 @@
 
 %add_findreq_skiplist %_x11sysconfdir/xinit.d/*
 %add_findreq_skiplist %_kernel_installdir/*
-%add_findreq_skiplist %_unitdir/quotaon.service
+%add_findreq_skiplist %_unitdir/quotaon-root.service
+%add_findreq_skiplist %_unitdir/quotaon@.service
 %add_findreq_skiplist %_unitdir/initrd-switch-root.service
 %add_findreq_skiplist %_unitdir/systemd-volatile-root.service
 %add_findreq_skiplist %_unitdir/altlinux-libresolv.service
@@ -44,9 +45,11 @@
 %ifarch %{ix86} x86_64 aarch64 %arm riscv32 riscv64 loongarch32 loongarch64
 %def_enable efi
 %def_enable bootloader
+%def_enable sysinstall
 %else
 %def_disable efi
 %def_disable bootloader
+%def_disable sysinstall
 %endif
 %def_enable p11kit
 %def_enable libfido2
@@ -96,7 +99,7 @@
 
 Name: systemd
 Epoch: 1
-Version: %ver_major
+Version: %ver_major.2
 Release: alt1
 Summary: System and Session Manager
 Url: https://systemd.io/
@@ -174,6 +177,7 @@ Patch1: %name-%version.patch
 
 BuildRequires(pre): rpm-build-xdg meson >= 0.62.0
 BuildRequires(pre): rpm-macros-systemd >= 5
+BuildRequires(pre): rpm-macros-pam0
 BuildRequires: glibc-kernheaders
 BuildRequires: intltool >= 0.40.0
 BuildRequires: gperf
@@ -236,7 +240,6 @@ Conflicts: filesystem < 3
 Requires: filesystem >= 2.3.10-alt1
 Requires: %name-filesystem = %EVR
 Requires: agetty
-Requires: acl
 Requires: util-linux >= 2.27.1
 %{?_enable_seccomp:Requires: libseccomp >= 2.3.1}
 %{?_enable_libidn2:Requires: libidn2 > 2.0.4-alt3}
@@ -417,7 +420,7 @@ Summary: libnss-mymachines is plugin for local system host name resolution
 Requires(pre): chrooted >= 0.3.5-alt1 chrooted-resolv sed
 Requires(postun): chrooted >= 0.3.5-alt1 sed
 Requires: dbus >= %dbus_ver
-Requires: systemd-container
+Requires: %name-container = %EVR
 
 %description -n libnss-mymachines
 nss-mymachines for automatically resolves the names
@@ -585,10 +588,14 @@ This service provides access to the journal via HTTP and JSON.
 
 %package boot-efi
 Group: System/Kernel and hardware
-Summary: systemd-boot and bootctl utils
+Summary: systemd-boot EFI binaries and systemd-stub
+# the systemd-stub man pages used to be in systemd
+Conflicts: %name < 1:262.1-alt1
 
 %description boot-efi
-systemd-boot and bootctl utils.
+This package contains the systemd-boot EFI boot manager and the systemd-stub
+UKI stubs. Install systemd-boot to use systemd-boot as the boot loader, or
+systemd-ukify to build Unified Kernel Images.
 
 %package boot-efi-checkinstall
 Group: System/Kernel and hardware
@@ -597,9 +604,52 @@ Requires: %name-boot-efi = %EVR
 Requires(post): rpm-pesign-checkinstall
 
 %description boot-efi-checkinstall
-systemd-boot and bootctl utils.
+This package enables EFI signature verification of systemd-boot EFI binaries.
 
-This package enables EFI signature verification.
+%package boot-tools
+Group: System/Kernel and hardware
+Summary: bootctl, the boot loader control tool
+Requires: %name = %EVR
+
+%description boot-tools
+This package contains bootctl, a tool to inspect and manage the EFI System
+Partition, boot loader entries and the systemd-boot boot loader.
+
+%package boot
+Group: System/Kernel and hardware
+Summary: systemd-boot EFI boot manager integration and services
+Requires: %name = %EVR
+Requires: %name-boot-tools = %EVR
+Requires: bootloader-utils >= 0.6.0-alt1
+%{?_enable_bootloader:Requires: %name-boot-efi = %EVR}
+# the filetrigger used to be a package of its own
+Provides: %name-boot-trigger = 1.2
+Obsoletes: %name-boot-trigger < 1.2
+
+%description boot
+This package contains services and tools to manage a system booted with
+systemd-boot: automatic boot loader update, random seed refresh, boot counting
+and boot assessment. The RPM filetrigger provided by bootloader-utils invokes
+kernel-install to add and remove kernels. To manage boot loader entries with
+systemd-boot, set layout=bls or layout=uki and a suitable initrd_generator in
+/etc/kernel/install.conf; the default layout=other preserves the traditional
+/boot layout.
+
+Run "bootctl install" to install systemd-boot into the EFI System Partition.
+
+%if_enabled sysinstall
+%package sysinstall
+Group: System/Configuration/Boot and Init
+Summary: Simple image-based OS installer
+Requires: %name = %EVR
+Requires: %name-boot-tools = %EVR
+%{?_enable_bootloader:Requires: %name-boot-efi = %EVR}
+
+%description sysinstall
+systemd-sysinstall installs the running OS image onto a target disk: it sets
+up the partitions with systemd-repart, links the kernel into the ESP with
+bootctl and installs systemd-boot as the boot loader.
+%endif
 
 %package ukify
 Group: System/Kernel and hardware
@@ -708,6 +758,9 @@ Requires: libfido2_1 libqrencode4 libarchive
 %add_findreq_skiplist /usr/lib/systemd/tests/testdata/units/TEST-86-MULTI-PROFILE-UKI.sh
 %add_findreq_skiplist /usr/lib/systemd/tests/testdata/units/TEST-07-PID1.private-bpf.sh
 %add_findreq_skiplist /usr/lib/systemd/tests/testdata/units/TEST-90-RESTRICT-FSACCESS.enforce.sh
+%add_findreq_skiplist /usr/lib/systemd/tests/testdata/units/TEST-35-LOGIN.sh
+%add_findreq_skiplist /usr/lib/systemd/tests/testdata/units/TEST-88-UPGRADE.sh
+%add_findreq_skiplist /usr/lib/systemd/tests/testdata/integration-test-setup.sh
 %filter_from_requires /^.usr.lib.os-release/d
 
 %description tests
@@ -718,6 +771,7 @@ They can be useful to test systemd internals.
 Group: System/Configuration/Boot and Init
 Summary: Standalone systemd utils
 Requires: libfdisk
+Requires: libkmod libmount
 %{?_enable_openssl:Requires: libcrypto3}
 Provides: %name-modules-load-standalone = %EVR
 Provides: %name-repart-standalone = %EVR
@@ -814,7 +868,7 @@ grep -qs '^struct task_struct {' vmlinux.h
         %{?_enable_static_libudev:-Dstatic-libudev=pic} \
         %{?_enable_standalone_binaries:-Dstandalone-binaries=busctl,modules-load,repart,shutdown,sysctl,sysusers,tmpfiles} \
         -Dxinitrcdir=%_sysconfdir/X11/xinit.d \
-        -Dpamlibdir=/%_lib/security \
+        -Dpamlibdir=%_pam_modules_dir \
         -Dsplit-bin=true \
         -Dconfigfiledir=/usr/lib \
         -Dsshdconfdir=%_sysconfdir/openssh/sshd_config.d \
@@ -910,6 +964,7 @@ grep -qs '^struct task_struct {' vmlinux.h
         %{?_enable_ldconfig:-Dldconfig=true} \
         -Dbootloader=%{?_enable_bootloader:enabled}%{!?_enable_bootloader:disabled} \
         -Dukify=%{?_enable_bootloader:enabled}%{!?_enable_bootloader:disabled} \
+        -Dsysinstall=%{?_enable_sysinstall:true}%{!?_enable_sysinstall:false} \
         -Dfirstboot=%{?_enable_firstboot:true}%{!?_enable_firstboot:false} \
         %{?_enable_seccomp:-Dseccomp=enabled} \
         %{?_enable_ima:-Dima=true} \
@@ -1535,10 +1590,27 @@ fi
 %preun container
 %systemd_preun systemd-mountfsd.socket systemd-nsresourced.socket machines.target
 
-%post boot-efi
+%if_enabled bootloader
+%post boot-tools
+%post_systemd_postponed systemd-sysupdate-notify-bootctl.socket
+
+%preun boot-tools
+%systemd_preun systemd-bootctl.socket systemd-sysupdate-notify-bootctl.socket
+%endif
+
+%post boot
+%post_systemd_postponed systemd-boot-update.service systemd-boot-clear-sysfail.service
 if bootctl --quiet is-installed >/dev/null 2>&1 ; then
-        bootctl --no-variables --graceful update || echo "** WARNING: systemd-boot-efi install failed"
+        bootctl --no-variables --graceful update || echo "** WARNING: systemd-boot update failed"
 fi
+
+%preun boot
+%systemd_preun systemd-boot-update.service systemd-boot-clear-sysfail.service
+
+%if_enabled sysinstall
+%preun sysinstall
+%systemd_preun systemd-sysinstall.socket
+%endif
 
 %post -n libnss-systemd
 if [ -f /etc/nsswitch.conf ] ; then
@@ -1771,6 +1843,7 @@ fi
 %dir %_systemd_dir/system.conf.d
 %dir %_systemd_dir/user.conf.d
 %dir %_systemd_dir/logind.conf.d
+%dir %_systemd_dir/oomd.conf.d
 %dir %_systemd_dir/ntp-units.d
 %dir %_systemd_dir/system-shutdown
 %dir %_systemd_dir/system-sleep
@@ -1884,6 +1957,7 @@ fi
 %_bindir/systemd-sysusers.shared
 %_altdir/systemd-sysusers-shared
 %_man8dir/*sysusers*
+%exclude %_man8dir/systemd-sysusers.service.*
 
 %_systemd_dir/systemd-modules-load
 %_altdir/systemd-modules-load-shared
@@ -1910,7 +1984,11 @@ fi
 %_mandir/*/*battery-check*
 
 %_bindir/systemd-machine-id-setup
+%_man1dir/systemd-machine-id-setup.*
+%_man5dir/machine-id.*
+%_man5dir/machine-info.*
 %_man8dir/systemd-machine-id-*
+%_man8dir/systemd-machine-tag@*
 
 %_bindir/systemd-confext
 %_man8dir/systemd-confext.*
@@ -1972,6 +2050,8 @@ fi
 %_bindir/systemd-cgtop
 %_bindir/systemd-delta
 %_bindir/systemd-detect-virt
+%_bindir/systemd-dissect
+%_sbindir/mount.ddi
 %_bindir/systemd-id128
 %_bindir/systemd-mount
 %_bindir/systemd-umount
@@ -2049,8 +2129,6 @@ fi
 %_systemd_dir/systemd-sysv-install
 %_systemd_dir/systemd-sulogin-shell
 %_systemd_dir/systemd-xdg-autostart-condition
-%_bindir/bootctl
-%_man1dir/bootctl.*
 %_man5dir/systemd.pcrlock*
 %_systemd_dir/systemd-sbsign
 %_man1dir/systemd-sbsign*
@@ -2070,6 +2148,7 @@ fi
 %_man8dir/systemd-pcrlock*
 %_man8dir/systemd-pcrfs*
 %_man8dir/systemd-pcrphase*
+%_man8dir/systemd-pcrmachine*
 %_man8dir/systemd-pcrextend*
 %_man8dir/systemd-tpm2*
 %endif
@@ -2114,11 +2193,19 @@ fi
 %if_enabled libcurl
 %exclude %_unitdir/systemd-journal-upload*
 %endif
+%if_enabled bootloader
+%exclude %_unitdir/systemd-bootctl.socket
+%exclude %_unitdir/*/systemd-bootctl.socket
+%exclude %_unitdir/systemd-bootctl@.service
+%exclude %_unitdir/systemd-sysupdate-notify-bootctl.socket
+%exclude %_unitdir/systemd-sysupdate-notify-bootctl@.service
+%endif
 %if_enabled efi
 %exclude %_unitdir/systemd-boot-random-seed.service
 %exclude %_unitdir/*/systemd-boot-random-seed.service
 %exclude %_unitdir/systemd-bless-boot.service
 %exclude %_unitdir/systemd-boot-update.service
+%exclude %_unitdir/systemd-boot-clear-sysfail.service
 %endif
 %if_enabled coredump
 %exclude %_unitdir/systemd-coredump*
@@ -2134,11 +2221,13 @@ fi
 %exclude %_unitdir/*.machine1.*
 %exclude %_unitdir/*.import1.*
 %exclude %_unitdir/*.portable1.*
-%exclude %_unitdir/systemd-machined.service
+%exclude %_unitdir/systemd-machined.*
 %exclude %_unitdir/systemd-importd.*
+%exclude %_unitdir/sockets.target.wants/systemd-machined.socket
 %exclude %_unitdir/sockets.target.wants/systemd-importd.socket
 %exclude %_unitdir/machine.slice
 %exclude %_unitdir/machines.target
+%exclude %_unitdir/machines.target.wants
 %exclude %_unitdir/*/machines.target
 %exclude %_unitdir/var-lib-machines.mount
 %exclude %_unitdir/*/var-lib-machines.mount
@@ -2151,6 +2240,25 @@ fi
 %exclude %_unitdir/*/systemd-sysusers.service
 %exclude %_unitdir/systemd-sysusers.service
 %exclude %_unitdir/systemd-portabled.service
+%if_enabled sysinstall
+%exclude %_unitdir/systemd-sysinstall*
+%exclude %_unitdir/*/systemd-sysinstall*
+%endif
+%exclude %_user_unitdir/*.machine1.*
+%exclude %_user_unitdir/*.import1.*
+%exclude %_user_unitdir/*.portable1.*
+%exclude %_user_unitdir/systemd-machined.*
+%exclude %_user_unitdir/systemd-importd.*
+%exclude %_user_unitdir/sockets.target.wants/systemd-machined.socket
+%exclude %_user_unitdir/sockets.target.wants/systemd-importd.socket
+%exclude %_user_unitdir/machine.slice
+%exclude %_user_unitdir/machines.target
+%exclude %_user_unitdir/systemd-nspawn@.service
+%if_enabled vmspawn
+%exclude %_user_unitdir/systemd-vmspawn@.service
+%endif
+%exclude %_user_unitdir/systemd-portabled.service
+%exclude %_user_unitdir/portable
 
 %_man1dir/busctl.*
 %_man1dir/run0.*
@@ -2162,6 +2270,7 @@ fi
 %_man1dir/systemd-delta.*
 %_man1dir/systemd-detect-virt.*
 %_man1dir/systemd-dissect.*
+%_man1dir/mount.ddi.*
 %_man1dir/systemd-inhibit.*
 %_man1dir/systemd-id128.*
 %_man1dir/systemd-mount.*
@@ -2205,6 +2314,11 @@ fi
 %if_enabled efi
 %exclude %_man7dir/systemd-boot*
 %exclude %_man7dir/sd-boot*
+%endif
+%if_enabled bootloader
+%exclude %_man7dir/systemd-stub*
+%exclude %_man7dir/sd-stub*
+%exclude %_man7dir/linux*.efi.stub*
 %endif
 
 %_man8dir/systemd-boot-check*
@@ -2281,6 +2395,9 @@ fi
 %_datadir/mime/packages/io.systemd.xml
 
 %_datadir/dbus-1/services/*
+%exclude %_datadir/dbus-1/services/org.freedesktop.machine1.service
+%exclude %_datadir/dbus-1/services/org.freedesktop.import1.service
+%exclude %_datadir/dbus-1/services/org.freedesktop.portable1.service
 %ghost %config(noreplace) %_sysconfdir/systemd/logind.conf
 %_systemd_dir/logind.conf
 %_datadir/dbus-1/system.d/*
@@ -2288,6 +2405,7 @@ fi
 %exclude %_datadir/dbus-1/system.d/org.freedesktop.network1.conf
 %exclude %_datadir/dbus-1/system.d/org.freedesktop.machine1.conf
 %exclude %_datadir/dbus-1/system.d/org.freedesktop.import1.conf
+%exclude %_datadir/dbus-1/system.d/org.freedesktop.portable1.conf
 %exclude %_datadir/dbus-1/system.d/org.freedesktop.timesync1.conf
 %if_enabled homed
 %exclude %_datadir/dbus-1/system.d/org.freedesktop.home1.conf
@@ -2311,6 +2429,9 @@ fi
 %exclude %_datadir/polkit-1/actions/org.freedesktop.machine1.policy
 %exclude %_datadir/polkit-1/actions/org.freedesktop.import1.policy
 %exclude %_datadir/polkit-1/actions/org.freedesktop.portable1.policy
+%if_enabled sysinstall
+%exclude %_datadir/polkit-1/actions/io.systemd.sysinstall.policy
+%endif
 %if_enabled homed
 %exclude %_datadir/polkit-1/actions/org.freedesktop.home1.policy
 %endif
@@ -2331,8 +2452,45 @@ fi
 
 %_datadir/bash-completion/completions/*
 %exclude %_datadir/bash-completion/completions/udevadm
+%exclude %_datadir/bash-completion/completions/bootctl
+%exclude %_datadir/bash-completion/completions/importctl
+%exclude %_datadir/bash-completion/completions/machinectl
+%exclude %_datadir/bash-completion/completions/systemd-nspawn
+%exclude %_datadir/bash-completion/completions/portablectl
+%exclude %_datadir/bash-completion/completions/systemd-analyze
+%exclude %_datadir/bash-completion/completions/systemd-hwdb
+%if_enabled sysinstall
+%exclude %_datadir/bash-completion/completions/systemd-sysinstall
+%endif
 %_datadir/zsh/site-functions/*
 %exclude %_datadir/zsh/site-functions/_udevadm
+%exclude %_datadir/zsh/site-functions/_bootctl
+%if_enabled sysinstall
+%exclude %_datadir/zsh/site-functions/_systemd-sysinstall
+%endif
+%exclude %_datadir/zsh/site-functions/_machinectl
+%exclude %_datadir/zsh/site-functions/_systemd-nspawn
+%exclude %_datadir/zsh/site-functions/_systemd-analyze
+%exclude %_datadir/zsh/site-functions/_systemd-hwdb
+%if_enabled vmspawn
+%exclude %_datadir/bash-completion/completions/systemd-vmspawn
+%endif
+%if_enabled networkd
+%exclude %_datadir/bash-completion/completions/networkctl
+%exclude %_datadir/zsh/site-functions/_networkctl
+%endif
+%if_enabled resolve
+%exclude %_datadir/bash-completion/completions/resolvectl
+%exclude %_datadir/bash-completion/completions/systemd-resolve
+%exclude %_datadir/zsh/site-functions/_resolvectl
+%endif
+%if_enabled coredump
+%exclude %_datadir/bash-completion/completions/coredumpctl
+%exclude %_datadir/zsh/site-functions/_coredumpctl
+%endif
+%if_enabled homed
+%exclude %_datadir/bash-completion/completions/homectl
+%endif
 
 %_defaultdocdir/%name-%version
 # may be need adapt for ALTLinux?
@@ -2340,7 +2498,6 @@ fi
 %_man8dir/kernel-install.*
 %_kernel_installdir/*
 %_prefix/lib/kernel/install.conf
-%exclude %_kernel_installdir/50-depmod.install
 %exclude %_kernel_installdir/60-ukify.install
 
 %_bindir/systemd-mute-console
@@ -2400,9 +2557,6 @@ fi
 %_man8dir/systemd-storage-block*
 %_man8dir/systemd-storage-fs*
 
-%_bindir/systemd-sysinstall
-%_man8dir/systemd-sysinstall*
-
 %_systemd_dir/systemd-clonesetup
 %_man5dir/clonetab.*
 %_man8dir/systemd-clonesetup*
@@ -2410,7 +2564,7 @@ fi
 %if_enabled libcurl
 %_systemd_dir/systemd-imds
 %_systemd_dir/systemd-imdsd
-%_man1dir/systemd-imds.*
+%_man1dir/systemd-imds*
 %_man8dir/systemd-imds*
 %if_enabled sysusers
 %_sysusersdir/systemd-imds.conf
@@ -2463,20 +2617,21 @@ fi
 
 %files -n pam_%name
 %config %_sysconfdir/pam.d/systemd-user
-/%_lib/security/pam_systemd.so
-/%_lib/security/pam_systemd_loadkey.so
+%_pam_modules_dir/pam_systemd.so
+%_pam_modules_dir/pam_systemd_loadkey.so
 %_man8dir/pam_systemd.*
 %_man8dir/pam_systemd_loadkey.*
 
 %if_enabled homed
 %files -n pam_%{name}_home
-/%_lib/security/pam_systemd_home.so
+%_pam_modules_dir/pam_systemd_home.so
 %_man8dir/pam_systemd_home.*
 
 %files homed
 %ghost %config(noreplace) %_sysconfdir/systemd/homed.conf
 %_systemd_dir/homed.conf
 %_bindir/homectl
+%_datadir/bash-completion/completions/homectl
 %_bindir/systemd-home-fallback-shell
 %_systemd_dir/systemd-homed
 %_systemd_dir/systemd-homework
@@ -2517,6 +2672,8 @@ fi
 %if_enabled networkd
 %files networkd
 %_bindir/networkctl
+%_datadir/bash-completion/completions/networkctl
+%_datadir/zsh/site-functions/_networkctl
 %ghost %config(noreplace) %_sysconfdir/systemd/networkd.conf
 %_systemd_dir/networkd.conf
 %_datadir/dbus-1/system.d/org.freedesktop.network1.conf
@@ -2566,6 +2723,9 @@ fi
 %_systemd_dir/resolv.conf
 %_bindir/resolvectl
 %_bindir/systemd-resolve
+%_datadir/bash-completion/completions/resolvectl
+%_datadir/bash-completion/completions/systemd-resolve
+%_datadir/zsh/site-functions/_resolvectl
 # TODO: Provides: /sbin/resolvconf ?
 %exclude %_sbindir/resolvconf
 # TODO: package systemd-resolve.conf
@@ -2600,26 +2760,40 @@ fi
 %_datadir/dbus-1/system.d/org.freedesktop.import1.conf
 %_bindir/importctl
 %_bindir/machinectl
-%_bindir/systemd-dissect
 %_bindir/systemd-nspawn
-%_sbindir/mount.ddi
+%_datadir/bash-completion/completions/importctl
+%_datadir/bash-completion/completions/machinectl
+%_datadir/bash-completion/completions/systemd-nspawn
+%_datadir/zsh/site-functions/_machinectl
+%_datadir/zsh/site-functions/_systemd-nspawn
 %_systemd_dir/import-pubring.pgp
 %dir %_systemd_dir/oci-registry
 %_systemd_dir/oci-registry/*.oci-registry
 %_tmpfilesdir/systemd-nspawn.conf
 %_unitdir/*.machine1.*
 %_unitdir/*.import1.*
-%_unitdir/systemd-machined.service
+%_unitdir/systemd-machined.*
 %_unitdir/systemd-importd.*
+%_unitdir/sockets.target.wants/systemd-machined.socket
 %_unitdir/sockets.target.wants/systemd-importd.socket
 %_unitdir/systemd-mountfsd.*
 %_unitdir/systemd-nsresourced.*
 %_unitdir/machine.slice
 %_unitdir/machines.target
+%dir %_unitdir/machines.target.wants
 %_unitdir/*/machines.target
 %_unitdir/var-lib-machines.mount
 %_unitdir/*/var-lib-machines.mount
 %_unitdir/systemd-nspawn@.service
+%_user_unitdir/*.machine1.*
+%_user_unitdir/*.import1.*
+%_user_unitdir/systemd-machined.*
+%_user_unitdir/systemd-importd.*
+%_user_unitdir/sockets.target.wants/systemd-machined.socket
+%_user_unitdir/sockets.target.wants/systemd-importd.socket
+%_user_unitdir/machine.slice
+%_user_unitdir/machines.target
+%_user_unitdir/systemd-nspawn@.service
 %_systemd_dir/systemd-machined
 %_systemd_dir/systemd-export
 %_systemd_dir/systemd-import*
@@ -2638,6 +2812,8 @@ fi
 %_systemd_dir/network/80-vm-vt.network
 %_datadir/dbus-1/system-services/org.freedesktop.machine1.service
 %_datadir/dbus-1/system-services/org.freedesktop.import1.service
+%_datadir/dbus-1/services/org.freedesktop.machine1.service
+%_datadir/dbus-1/services/org.freedesktop.import1.service
 %if_enabled polkit
 %_datadir/polkit-1/actions/org.freedesktop.import1.policy
 %_datadir/polkit-1/actions/org.freedesktop.machine1.policy
@@ -2647,13 +2823,20 @@ fi
 %_mandir/*/*nsresourced*
 %_mandir/*/*machine*
 %_mandir/*/*import*
-%_man1dir/mount.ddi.*
 %exclude %_man3dir/*machine*
 %exclude %_man8dir/*mymachines.*
 %exclude %_man8dir/*machine-id*
+%exclude %_man1dir/systemd-imds-import*
+%exclude %_man1dir/systemd-machine-id-setup.*
+%exclude %_man5dir/machine-id.*
+%exclude %_man5dir/machine-info.*
+%exclude %_man8dir/systemd-machine-tag@*
+%exclude %_man8dir/systemd-pcrmachine*
 %if_enabled vmspawn
 %_bindir/systemd-vmspawn
+%_datadir/bash-completion/completions/systemd-vmspawn
 %_unitdir/systemd-vmspawn@.service
+%_user_unitdir/systemd-vmspawn@.service
 %_mandir/*/*vmspawn*
 %endif
 
@@ -2661,12 +2844,20 @@ fi
 %_tmpfilesdir/portables.conf
 %_unitdir/systemd-portabled.service
 %_unitdir/*.portable1.*
+%_user_unitdir/systemd-portabled.service
+%_user_unitdir/*.portable1.*
 %dir %_systemd_dir/portable
 %dir %_systemd_dir/portable/profile
 %_systemd_dir/portable/profile/*
+%dir %_user_unitdir/portable
+%dir %_user_unitdir/portable/profile
+%_user_unitdir/portable/profile/*
 %_bindir/portablectl
+%_datadir/bash-completion/completions/portablectl
 %_systemd_dir/systemd-portabled
+%_datadir/dbus-1/system.d/org.freedesktop.portable1.conf
 %_datadir/dbus-1/system-services/org.freedesktop.portable1.service
+%_datadir/dbus-1/services/org.freedesktop.portable1.service
 %if_enabled polkit
 %_datadir/polkit-1/actions/org.freedesktop.portable1.policy
 %endif
@@ -2696,6 +2887,8 @@ fi
 
 %files analyze
 %_bindir/systemd-analyze
+%_datadir/bash-completion/completions/systemd-analyze
+%_datadir/zsh/site-functions/_systemd-analyze
 %_man1dir/systemd-analyze.*
 
 %if_enabled microhttpd
@@ -2728,27 +2921,46 @@ fi
 %endif
 %endif
 
-%if_enabled efi
-%files boot-efi
-%_man5dir/loader*
-%_man7dir/systemd-boot*
-%_man7dir/sd-boot*
-%_man8dir/systemd-bless*
-%_man8dir/systemd-boot*
-%exclude %_man8dir/systemd-boot-check*
 %if_enabled bootloader
+%files boot-efi
+%dir %_systemd_dir/boot
+%dir %_systemd_dir/boot/efi
+%_systemd_dir/boot/efi/*
+%_man7dir/systemd-stub*
+%_man7dir/sd-stub*
+%_man7dir/linux*.efi.stub*
+
+%files boot-efi-checkinstall
+%endif
+
+%files boot-tools
+%_bindir/bootctl
+%if_enabled bootloader
+%_unitdir/systemd-bootctl.socket
+%_unitdir/sockets.target.wants/systemd-bootctl.socket
+%_unitdir/systemd-bootctl@.service
+%_unitdir/systemd-sysupdate-notify-bootctl.socket
+%_unitdir/systemd-sysupdate-notify-bootctl@.service
+%endif
+%_man1dir/bootctl.*
+%_datadir/bash-completion/completions/bootctl
+%_datadir/zsh/site-functions/_bootctl
+
+%if_enabled efi
+%files boot
 %_gen_dir/systemd-bless-boot-generator
 %_systemd_dir/systemd-bless-boot
 %_unitdir/systemd-bless-boot.service
 %_unitdir/systemd-boot-random-seed.service
 %_unitdir/sysinit.target.wants/systemd-boot-random-seed.service
 %_unitdir/systemd-boot-update.service
-%dir %_systemd_dir/boot
-%dir %_systemd_dir/boot/efi
-%_systemd_dir/boot/efi/*
-%endif
-
-%files boot-efi-checkinstall
+%_unitdir/systemd-boot-clear-sysfail.service
+%_man5dir/loader*
+%_man7dir/systemd-boot*
+%_man7dir/sd-boot*
+%_man8dir/systemd-bless*
+%_man8dir/systemd-boot*
+%exclude %_man8dir/systemd-boot-check*
 %endif
 
 %if_enabled bootloader
@@ -2760,12 +2972,30 @@ fi
 %_kernel_installdir/60-ukify.install
 %endif
 
+%if_enabled sysinstall
+%files sysinstall
+%_bindir/systemd-sysinstall
+%_unitdir/systemd-sysinstall.service
+%_unitdir/systemd-sysinstall.socket
+%_unitdir/systemd-sysinstall@.service
+%_unitdir/sockets.target.wants/systemd-sysinstall.socket
+%_unitdir/system-install.target.wants/systemd-sysinstall.service
+%if_enabled polkit
+%_datadir/polkit-1/actions/io.systemd.sysinstall.policy
+%endif
+%_datadir/bash-completion/completions/systemd-sysinstall
+%_datadir/zsh/site-functions/_systemd-sysinstall
+%_man8dir/systemd-sysinstall*
+%endif
+
 %if_enabled coredump
 %files coredump
 %ghost %config(noreplace) %_sysconfdir/systemd/coredump.conf
 %_systemd_dir/coredump.conf
 %_systemd_dir/systemd-coredump
 %_bindir/*coredumpctl
+%_datadir/bash-completion/completions/coredumpctl
+%_datadir/zsh/site-functions/_coredumpctl
 %_sysctldir/50-coredump.conf
 %_unitdir/systemd-coredump*
 %_unitdir/*/systemd-coredump*
@@ -2788,6 +3018,7 @@ fi
 %if_enabled sysusers
 %_unitdir/systemd-sysusers.service
 %_unitdir/sysinit.target.wants/systemd-sysusers.service
+%_man8dir/systemd-sysusers.service.*
 %_sysusersdir/basic.conf
 %_tmpfilesdir/etc.conf
 %endif
@@ -2878,7 +3109,9 @@ fi
 %_man5dir/iocost*
 %exclude %_man3dir/*
 %_datadir/bash-completion/completions/udevadm
+%_datadir/bash-completion/completions/systemd-hwdb
 %_datadir/zsh/site-functions/_udevadm
+%_datadir/zsh/site-functions/_systemd-hwdb
 
 # systemd
 %exclude %_udev_rulesdir/70-uaccess.rules
@@ -2888,6 +3121,23 @@ fi
 %exclude %_udev_rulesdir/99-systemd.rules
 
 %changelog
+* Sun Nov 15 2026 Egor Ignatov <egori@altlinux.org> 1:262.2-alt1
+- 262.2.
+- Drop systemd dependency on systemd-container and systemd-portable:
+  + move user units of machined, importd and portabled to their subpackages;
+  + move systemd-dissect and mount.ddi from systemd-container to systemd.
+- Split systemd-boot-efi into systemd-boot-efi, systemd-boot-tools and systemd-boot:
+  + systemd-boot-efi carries the EFI binaries and systemd-stub(7) only;
+  + systemd-boot-tools carries bootctl, its varlink units and completions;
+  + systemd-boot carries the services, systemd-bless-boot and the ESP update;
+  + systemd-boot obsoletes systemd-boot-trigger and requires bootloader-utils
+    >= 0.6.0-alt1 for its kernel-install filetrigger.
+- bootctl is no longer in systemd: install systemd-boot-tools to get it back.
+- Package systemd-sysinstall separately, it needs bootctl and the EFI binaries.
+- Enable polkit-agent-helper.socket of polkit 127 in the default preset.
+- Require libkmod and libmount for systemd-utils-standalone.
+- Ship 50-depmod.install of kernel-install.
+
 * Tue Oct 13 2026 Egor Ignatov <egori@altlinux.org> 1:262-alt1
 - 262.
 - Split systemd-resolved out of systemd-networkd (closes: #60729):
