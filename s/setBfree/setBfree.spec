@@ -2,7 +2,7 @@
 %define _unpackaged_files_terminate_build 1
 
 Name: setBfree
-Version: 0.8.15
+Version: 0.8.17
 Release: alt1
 Summary: A DSP Tonewheel Organ emulator
 
@@ -108,6 +108,9 @@ install -Dm644 doc/*.1 %buildroot%_man1dir
 %_libdir/lv2/*
 
 %changelog
+* Sat Nov 28 2026 Ivan A. Melnikov <iv@altlinux.org> 0.8.17-alt1
+- 0.8.17
+
 * Fri Jul 17 2026 Ivan A. Melnikov <iv@altlinux.org> 0.8.15-alt1
 - 0.8.15
 
