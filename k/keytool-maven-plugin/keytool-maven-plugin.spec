@@ -1,8 +1,8 @@
 %define _unpackaged_files_terminate_build 1
 
 Name: keytool-maven-plugin
-Version: 2.0.2
-Release: alt2
+Version: 2.1.0
+Release: alt1
 
 Summary: A plugin that wraps the keytool program and allows to manipulate keystores
 Group: Development/Other
@@ -10,7 +10,7 @@ License: Apache-2.0
 Url: https://www.mojohaus.org/keytool/
 Vcs: https://github.com/mojohaus/keytool
 
-Source0: %{name}-%{version}.tar
+Source0: %name-%version.tar
 BuildArch: noarch
 
 BuildRequires(pre): rpm-build-java
@@ -23,7 +23,6 @@ BuildRequires: bouncycastle-pkix
 BuildRequires: slf4j
 BuildRequires: atinject
 BuildRequires: sisu-maven-plugin
-BuildRequires: maven-plugin-plugin
 BuildRequires: maven-invoker-plugin
 
 %description
@@ -32,18 +31,17 @@ It provides the capability to manipulate keys and keystores
 with the goals "keytool:genkey" and "keytool:clean".
 
 %package javadoc
-Summary: API documentation for %{name}
+Summary: API documentation for %name
 Group: Development/Java
 
 %description javadoc
-This package contains the API documentation for %{name}.
+This package contains the API documentation for %name.
 
 %prep
 %setup
 
 %build
-# To run the tests correctly, you need to update maven to version 3.9.
-%mvn_build -f
+%mvn_build
 
 %install
 %mvn_install
@@ -53,6 +51,10 @@ This package contains the API documentation for %{name}.
 %files javadoc -f .mfiles-javadoc
 
 %changelog
+* Thu Nov 26 2026 Anton Meleshnikov <alton@altlinux.org> 2.1.0-alt1
+- New version.
+- Enable tests.
+
 * Wed Aug 05 2026 Anton Meleshnikov <alton@altlinux.org> 2.0.2-alt2
 - Fix FTBFS (renamed obsoleted require: sisu-mojos on sisu-maven-plugin).
 
