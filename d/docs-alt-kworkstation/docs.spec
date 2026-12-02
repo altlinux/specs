@@ -6,7 +6,7 @@
 
 Name: docs-%variant
 Version: 11.5
-Release: alt1
+Release: alt2
 
 Summary: %Variant documentation
 License: %fdl
@@ -51,6 +51,13 @@ EOF
 %_altdir/%name
 
 %changelog
+* Wed Dec 02 2026 Elena Mishina <lepata@altlinux.org> 11.5-alt2
+- update to ALT Kworkstation 11.5RC
+- typo fixes (ALT #61640, #61539, #61556, #61516, #61491)
+- small improvements (ALT #61637, #61631, #61605, #61564, #61565, #61551, #61541, #61543, #61538)
+- punctuation fixes (ALT #61641, #61647, #61648, #61644, #61493, #61643)
+- fix install (ALT #61506, #61490, #61505, #61514, #61515, #61489, #61601)
+
 * Mon Jun 22 2026 Elena Mishina <lepata@altlinux.org> 11.5-alt1
 - update to ALT Kworkstation 11.5BETA
 - typo fixes (closes #59743)
