@@ -1,5 +1,5 @@
 Name: alterator-module-executor
-Version: 0.1.35
+Version: 0.1.36
 Release: alt1
 
 Summary: Alterator-manager module for running executable files and scripts
@@ -37,6 +37,13 @@ Alterator-manager module for running executable files and scripts.
 /usr/libexec/alterator/*
 
 %changelog
+* Fri Nov 20 2026 Ivan Savin <svn17@altlinux.org> 0.1.36-alt1
+- Add parameter quoting. Parameters are enclosed in quotation marks so that
+  they are not split up, but instead passed to the executable as a single unit
+  (this was already implemented for parameters that consist of arrays of
+  strings).
+- ci(svace): update workflow (shishkovna@).
+
 * Mon Sep 14 2026 Ivan Savin <svn17@altlinux.org> 0.1.35-alt1
 - Prevent possible NULL dereference (shishkovna@).
 

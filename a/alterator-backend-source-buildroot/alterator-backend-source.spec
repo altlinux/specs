@@ -4,8 +4,8 @@
 %define name_ alterator-backend-source 
 
 Name: alterator-backend-source-buildroot
-Version: 0.1.6
-Release: alt2
+Version: 0.1.7
+Release: alt1
 
 Summary: System software sources manager for Alterator
 License: GPLv2+
@@ -41,7 +41,7 @@ Requires: python3-module-%{mod_name}
 Requires: python3-module-gnupg
 Requires: python3-module-urllib3
 Requires: alterator-interface-source = %EVR
-Requires: alterator-module-executor >= 0.1.29
+Requires: alterator-module-executor >= 0.1.36
 Requires: alterator-entry
 Requires: apt-query
 Requires: apt-source >= 0.1.2
@@ -164,6 +164,9 @@ fi
 
 
 %changelog
+* Wed Dec 02 2026 Maria Alexeeva <alxvmr@altlinux.org> 0.1.7-alt1
+- Add compatibility with alterator-module-executor 0.1.36.
+
 * Mon Sep 28 2026 Andrey Alekseev <parovoz@altlinux.org> 0.1.6-alt2
 - Updated URL/VCS and project metadata
 

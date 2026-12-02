@@ -1,7 +1,7 @@
 %define _unpackaged_files_terminate_build 1
 
 Name: alterator-backend-packages
-Version: 0.2.23
+Version: 0.2.24
 Release: alt1
 
 Summary: Alterator backends for managing system packages
@@ -14,7 +14,7 @@ Source0: %name-%version.tar
 BuildRequires: libpackagekit-glib-devel, libjansson-devel
 Requires: alterator-interface-packages = %version-%release
 Requires: alterator-manager >= 0.1.25
-Requires: alterator-module-executor >= 0.1.29
+Requires: alterator-module-executor >= 0.1.36
 Requires: apt >= 0.5.15lorg2-alt97
 Requires: logrotate
 Requires: util-linux
@@ -67,6 +67,11 @@ through apt and rpm.
 %doc CHANGELOG.md docs/*
 
 %changelog
+* Wed Dec 02 2026 Maria Alexeeva <alxvmr@altlinux.org> 0.2.24-alt1
+- Add:
+  + compatibility with alterator-module-executor 0.1.36;
+  + rpm: support bulk package operations.
+
 * Fri Nov 27 2026 Maria Alexeeva <alxvmr@altlinux.org> 0.2.23-alt1
 - Check CD-ROM at configured mount point (closes: #61694).
 
