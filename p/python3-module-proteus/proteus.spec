@@ -5,7 +5,7 @@
 %def_with check
 
 Name: python3-module-%oname
-Version: 8.0.0
+Version: 8.2.0
 Release: alt1
 
 Summary: Library to access Tryton server as a client
@@ -70,6 +70,9 @@ This package contains tests for %oname.
 
 
 %changelog
+* Wed Dec 02 2026 Anton Vyatkin <toni@altlinux.org> 8.2.0-alt1
+- new version 8.2.0
+
 * Wed Aug 12 2026 Anton Vyatkin <toni@altlinux.org> 8.0.0-alt1
 - new version 8.0.0
 
