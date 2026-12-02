@@ -20,7 +20,7 @@ which can split the input signal into: \
 
 
 Name:    ZLSplitter
-Version: 0.3.0
+Version: 0.4.0
 Release: alt1
 
 Summary: %common_summary
@@ -29,7 +29,16 @@ Group:   Sound
 Url:     https://zl-audio.github.io/plugins/zlsplitter/
 Vcs:     https://github.com/ZL-Audio/ZLSplitter.git
 
-ExcludeArch: %ix86 ppc64le
+# For each architecture, a specific value for ZL_HWY_STATIC_TARGET
+# should be provided, and that value should be supported in CMakeLists.txt
+ExclusiveArch: x86_64 aarch64
+
+%ifarch x86_64
+%define zl_hwy_static_target AVX2
+%endif
+%ifarch aarch64
+%define zl_hwy_static_target NEON
+%endif
 
 Packager: Ivan A. Melnikov <iv@altlinux.org>
 
@@ -59,6 +68,7 @@ BuildRequires: pkgconfig(lv2)
 BuildRequires: pkgconfig(x11)
 BuildRequires: pkgconfig(xcursor)
 BuildRequires: pkgconfig(xext)
+BuildRequires: pkgconfig(xi)
 BuildRequires: pkgconfig(xinerama)
 BuildRequires: pkgconfig(xrandr)
 BuildRequires: pkgconfig(xrender)
@@ -104,9 +114,9 @@ export CMAKE_BUILD_PARALLEL_LEVEL=%_smp_build_ncpus
   -DFOOBAR_VERSION:string=%version \
   -DGIT_EXECUTABLE:string='' \
   -DJUCE_TARGET_ARCHITECTURE:string=%_arch \
-  -DKFR_ENABLE_MULTIARCH:BOOL=ON \
   -DZL_JUCE_FORMATS="VST3;LV2" \
   -DZL_JUCE_COPY_PLUGIN=FALSE \
+  -DZL_HWY_STATIC_TARGET:string=%zl_hwy_static_target \
   %nil
 
 %cmake_build
@@ -130,6 +140,9 @@ cp -a VST3/*.vst3 %buildroot%_libdir/vst3
 
 
 %changelog
+* Sat Nov 28 2026 Ivan A. Melnikov <iv@altlinux.org> 0.4.0-alt1
+- 0.4.0
+
 * Wed Apr 08 2026 Ivan A. Melnikov <iv@altlinux.org> 0.3.0-alt1
 - 0.3.0
 
