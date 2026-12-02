@@ -2,7 +2,7 @@
 %define nameB re.fossplant.songrec
 
 Name: songrec
-Version: 0.8.3
+Version: 0.8.4
 Release: alt1
 
 Summary: An open-source Shazam client for Linux.
@@ -59,10 +59,10 @@ your input device.
 %install
 %rust_install 
 
-install -Dm 0644 packaging/icons/hicolor/scalable/apps/%{nameB}-rainbow.svg %buildroot%_iconsdir/hicolor/128x128/apps/%{nameB}-rainbow.svg
-install -Dm 0644 packaging/icons/hicolor/scalable/apps/%nameB.svg %buildroot%_iconsdir/hicolor/128x128/apps/%nameB.svg
-install -Dm 0644 packaging/freedesktop/%nameB.desktop %buildroot%_datadir/applications/%nameB.desktop
-install -Dm 0644 packaging/freedesktop/%nameB.metainfo.xml %buildroot%_datadir/metainfo/%nameB.metainfo.xml
+install -Dm 0644 songrec/assets/icons/hicolor/scalable/apps/%{nameB}-rainbow.svg %buildroot%_iconsdir/hicolor/128x128/apps/%{nameB}-rainbow.svg
+install -Dm 0644 songrec/assets/icons/hicolor/scalable/apps/%nameB.svg %buildroot%_iconsdir/hicolor/128x128/apps/%nameB.svg
+install -Dm 0644 songrec/assets/freedesktop/%nameB.desktop %buildroot%_datadir/applications/%nameB.desktop
+install -Dm 0644 songrec/assets/freedesktop/%nameB.metainfo.xml %buildroot%_datadir/metainfo/%nameB.metainfo.xml
 
 mv -v translations/locale ./
 for locale in locale/*; do
@@ -80,6 +80,9 @@ done
 %_datadir/metainfo/%nameB.metainfo.xml
 
 %changelog
+* Thu Dec 03 2026 Aleksandr Shamaraev <shad@altlinux.org> 0.8.4-alt1
+- 0.8.3 -> 0.8.4
+
 * Fri Nov 27 2026 Aleksandr Shamaraev <shad@altlinux.org> 0.8.3-alt1
 - 0.8.2 -> 0.8.3
 
