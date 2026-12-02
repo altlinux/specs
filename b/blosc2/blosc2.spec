@@ -6,7 +6,7 @@
 
 Name:    blosc2
 Version: 2.23.1
-Release: alt2
+Release: alt3
 
 Summary: A fast, compressed, persistent binary data store library for C
 License: BSD-3-Clause
@@ -20,6 +20,7 @@ Patch2:  0002-Link-shared-libzstd.patch
 
 BuildRequires(pre): cmake gcc-c++
 BuildRequires: zlib-devel liblz4-devel libzstd-devel ctest
+BuildRequires: libzstd-devel-static
 
 %description
 C-Blosc2 is the new major version of C-Blosc, and tries hard to be backward
@@ -99,6 +100,9 @@ rm -rf internal-complibs
 %_libdir/cmake/Blosc2
 
 %changelog
+* Wed Dec 02 2026 Anton Vyatkin <toni@altlinux.org> 2.23.1-alt3
+- Fix FTBFS.
+
 * Sat Aug 01 2026 Anton Vyatkin <toni@altlinux.org> 2.23.1-alt2
 - Fix FTBFS.
 
