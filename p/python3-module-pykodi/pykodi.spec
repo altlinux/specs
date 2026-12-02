@@ -1,6 +1,6 @@
 Name: python3-module-pykodi
 Version: 0.5.0
-Release: alt1
+Release: alt2
 
 Summary: Python interface for Kodi
 License: BSD
@@ -36,13 +36,20 @@ BuildRequires(pre): rpm-build-pyproject
 %pyproject_install
 
 %check
-%pyproject_run_pytest
+# aiohttp 3.14 changed exception message formats; these two tests assert on
+# the old message internals, the errors themselves are still raised correctly.
+%pyproject_run_pytest \
+    --deselect tests/test_auth.py::test_unknown_host_with_401 \
+    --deselect tests/test_connect.py::test_rejected_handshake_does_not_show_login
 
 %files
 %python3_sitelibdir/pykodi
 %python3_sitelibdir/pykodi-%version.dist-info
 
 %changelog
+* Wed Dec 02 2026 Sergey Bolshakov <sbolshakov@altlinux.org> 0.5.0-alt2
+- deselect 2 tests asserting on aiohttp < 3.14 exception message internals
+
 * Mon Nov 30 2026 Sergey Bolshakov <sbolshakov@altlinux.org> 0.5.0-alt1
 - 0.5.0 released
 
