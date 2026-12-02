@@ -1,5 +1,5 @@
 Name: python3-module-holidays
-Version: 0.109
+Version: 0.110
 Release: alt1
 
 Summary: Holidays calculator
@@ -46,6 +46,9 @@ scripts/l10n/generate_mo_files.py
 %python3_sitelibdir/holidays-%version.dist-info
 
 %changelog
+* Wed Dec 02 2026 Sergey Bolshakov <sbolshakov@altlinux.org> 0.110-alt1
+- 0.110 released
+
 * Wed Nov 18 2026 Sergey Bolshakov <sbolshakov@altlinux.org> 0.109-alt1
 - 0.109 released
 
