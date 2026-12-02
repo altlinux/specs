@@ -1,4 +1,5 @@
 # magpie subproject -> app-rummage subproject
+# subprojects/graph-widget
 %def_enable snapshot
 # for ring
 %define optflags_lto %nil
@@ -8,15 +9,15 @@
 %define rdn_name io.missioncenter.MissionCenter
 # nvtop for magpie
 # subprojects/magpie/platform-linux/3rdparty/nvtop/nvtop.json
-%define nvtop_ver 3d4a953da02bc18886734613bb9f60ff80669de7
+%define nvtop_ver 71094a9f7dfbfe7cbe9faebfdf055e580a034283
 
 %def_disable bootstrap
 
-%def_disable check
+%def_enable check
 
 Name: mission-center
 Version: %ver_major.0
-Release: alt1
+Release: alt2
 
 Summary: Mission Center
 License: GPL-3.0-or-later
@@ -54,6 +55,7 @@ BuildRequires: python3(sqlite3)
 BuildRequires: cmake gcc-c++
 BuildRequires: libudev-devel libdrm-devel libgbm-devel libglvnd-devel
 BuildRequires: pkgconfig(dbus-1)
+%{?_enable_check:BuildRequires: /proc}
 
 %description
 Monitor your CPU, Memory, Disk, Network and GPU usage with Mission Center.
@@ -63,6 +65,7 @@ Monitor your CPU, Memory, Disk, Network and GPU usage with Mission Center.
 %{?_enable_bootstrap:
 mkdir .cargo
 cargo vendor --no-delete -s subprojects/magpie/Cargo.toml \
+-s subprojects/graph-widget/Cargo.toml \
 | sed 's/^directory = ".*"/directory = "vendor"/g' > .cargo/config.toml
 tar -cf %_sourcedir/%name-%version-cargo.tar .cargo/ vendor/}
 
@@ -75,14 +78,14 @@ patch -p1 < $p ||:
 done
 popd
 
-mkdir -p %__builddir/subprojects/magpie/src/debug/build/native
-mv nvtop-%nvtop_ver %__builddir/subprojects/magpie/src/debug/build/native/nvtop-%nvtop_ver
+mkdir -p %__builddir/subprojects/magpie/src/release/build/magpie-platform-linux/native
+mv nvtop-%nvtop_ver %__builddir/subprojects/magpie/src/release/build/magpie-platform-linux/native/nvtop-%nvtop_ver
 
 # hardcode dmidecode path
 #sed -i 's|"\(dmidecode"\)|"/usr/sbin/\1|' src/sys_info_v2/mem_info.rs
 
 %build
-%meson
+%meson -Dbuildtype=release
 %meson_build
 
 %install
@@ -104,6 +107,10 @@ mv nvtop-%nvtop_ver %__builddir/subprojects/magpie/src/debug/build/native/nvtop-
 
 
 %changelog
+* Wed Dec 02 2026 Yuri N. Sedunov <aris@altlinux.org> 1.2.0-alt2
+- updated to v1.2.0-63-gbde898eb
+- enabled %%check
+
 * Thu Jul 30 2026 Yuri N. Sedunov <aris@altlinux.org> 1.2.0-alt1
 - 1.2.0
 
