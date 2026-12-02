@@ -1,7 +1,7 @@
 %define _unpackaged_files_terminate_build 1
 
 Name: miunlock
-Version: 1.7.3
+Version: 1.7.5
 Release: alt1
 
 Summary: Retrieve Xiaomi encryptData(token) to unlock bootloader
@@ -40,5 +40,8 @@ cd MiUnlockTool
 %doc README.md
 
 %changelog
+* Wed Dec 02 2026 David Sultaniiazov <x1z53@altlinux.org> 1.7.5-alt1
+- v1.7.5.
+
 * Fri Jul 10 2026 David Sultaniiazov <x1z53@altlinux.org> 1.7.3-alt1
 - Initial build.
