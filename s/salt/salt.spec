@@ -2,7 +2,7 @@
 
 Summary: Tool to manage your infrastructure
 Name: salt
-Version: 3008.5
+Version: 3008.6
 Release: alt1
 Epoch: 1
 License: Apache-2.0
@@ -311,6 +311,9 @@ install -D -m 0644 %SOURCE11 %buildroot%python3_sitelibdir/%name/utils/pkg
 %_man1dir/%name-ssh.1*
 
 %changelog
+* Wed Dec 02 2026 Andrey Cherepanov <cas@altlinux.org> 1:3008.6-alt1
+- New version.
+
 * Tue Nov 10 2026 Andrey Cherepanov <cas@altlinux.org> 1:3008.5-alt1
 - New version.
 - New packages: salt-cloud and salt-ssh.
