@@ -4,7 +4,7 @@
 %set_verify_elf_method strict,lint=relaxed,lfs=relaxed
 
 Name: git-delta
-Version: 0.22.0
+Version: 0.23.0
 Release: alt1
 Summary: A syntax-highlighting pager for git, diff, and grep output
 Group: Development/Other
@@ -71,6 +71,9 @@ cargo test %_smp_mflags --release --no-fail-fast -- --test-threads=1
 %_datadir/fish/vendor_completions.d/delta.fish
 
 %changelog
+* Wed Dec 02 2026 Mikhail Gordeev <obirvalger@altlinux.org> 0.23.0-alt1
+- new version 0.23.0
+
 * Mon Nov 23 2026 Mikhail Gordeev <obirvalger@altlinux.org> 0.22.0-alt1
 - new version 0.22.0
 
