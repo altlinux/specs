@@ -2,10 +2,14 @@
 %def_enable    check
 %def_enable    doc
 %def_enable    devel
+%define        foreman_public_root    %_datadir/%name
+%define        foreman_public_dir     %foreman_public_root/public.d
+%define        foreman_public_current %foreman_public_dir/current
+%define        alternatives_name      %name-public
 
 Name:          foreman
 Version:       3.19.1
-Release:       alt1.3
+Release:       alt2
 Summary:       An application that automates the lifecycle of servers
 License:       MIT
 Group:         System/Servers
@@ -27,6 +31,8 @@ Source9:       foreman.po
 Source10:      public.tar
 Source11:      foreman-jobs.service
 Source12:      foreman-jobs.sysconfig
+Source13:      foreman.alternatives.erb
+Patch9:        foreman-alt-brand-gettext.patch
 Patch8:        foreman-fix-mail-notification-partial-with-rails-7.1.patch
 Patch7:        rails7.1.patch
 Patch6:        rails_6.patch
@@ -35,6 +41,8 @@ Patch3:        invalid_premission.patch
 Patch2:        fast_gettext-2.3.0.patch
 Patch1:        alt.patch
 BuildRequires(pre): rpm-build-ruby
+Requires(pre): alternatives >= 0:0.2.0-alt0.12
+Provides:      foreman-public-alternatives = %version
 %if_enabled check
 BuildRequires: gem(activerecord-nulldb-adapter) >= 0
 BuildRequires: gem(activerecord-session_store) >= 2.0.0
@@ -185,7 +193,8 @@ Autoreq:       yes,nopython3,nopython,noshell
 %ruby_use_gem_dependency statsd-instrument >= 3.0.0,statsd-instrument < 4
 %ruby_use_gem_dependency rack-cors >= 3.0.0,rack-cors < 4
 %ruby_use_gem_dependency will_paginate >= 4.0.0,will_paginate < 5
-%ruby_use_gem_dependency sidekiq >= 7.3.8,sidekiq < 8
+#Remove sidekiq dependency
+#%ruby_use_gem_dependency sidekiq >= 7.3.8,sidekiq < 8
 %ruby_use_gem_dependency redis >= 6.0.0,redis < 7
 %ruby_use_gem_dependency jwt >= 2.2.1,jwt < 3
 %ruby_use_gem_dependency audited >= 5.0.1,audited < 6
@@ -318,7 +327,8 @@ Requires:      gem(gettext_i18n_rails_js) >= 0
 Requires:      gem(terser) >= 0
 Requires:      gem(sass-rails) >= 0
 Requires:      gem(wirb) >= 3
-Requires:      gem(sidekiq) >= 0
+#Remove sidekiq dependency
+#Requires:      gem(sidekiq) >= 0
 Requires:      gem(gitlab-sidekiq-fetcher) >= 0
 Requires:      gem(fog-aws) >= 0
 Requires:      gem(logging-journald) >= 0
@@ -332,6 +342,7 @@ Requires:      gem(sd_notify) >= 0
 Requires:      gem(prometheus-client) >= 0
 Requires:      gem(fog-vsphere) >= 0
 Requires:      gem(ruby_engine) >= 2.0.0.3
+Requires:      gem(actionmailbox) >= 7.1.6
 Conflicts:     gem(activerecord-session_store) >= 3
 Conflicts:     gem(ancestry) >= 5
 Conflicts:     gem(apipie-rails) >= 2
@@ -409,12 +420,12 @@ foundation.
 %if_enabled    doc
 %package       -n foreman-doc
 Version:       3.19.1
-Release:       alt1.3
+Release:       alt2
 Summary:       An application that automates the lifecycle of servers
 Group:         Development/Documentation
 BuildArch:     noarch
 
-Requires:      foreman = 3.19.1-alt1.3
+Requires:      foreman = %EVR
 
 %description   -n foreman-doc
 An application that automates the lifecycle of servers documentation
@@ -437,12 +448,12 @@ foundation.
 %if_enabled    devel
 %package       -n foreman-devel
 Version:       3.19.1
-Release:       alt1.3
+Release:       alt2
 Summary:       An application that automates the lifecycle of servers
 Group:         Development/Ruby
 BuildArch:     noarch
 
-Requires:      foreman = 3.19.1-alt1.3
+Requires:      foreman = %EVR
 
 %description   -n foreman-devel
 Foreman is a free open source project that gives you the power to easily
@@ -468,7 +479,13 @@ install -Dm0755 %SOURCE9 ./locale/ru/foreman.po
 
 %build
 %ruby_build
+
+# Compile server-side gettext catalogs (*.po -> *.mo)
 make -C locale all-mo
+
+# Generate non-fingerprinted JavaScript translations:
+# app/assets/javascripts/locale/<lang>/app.js
+#bundle exec rake locale:po_to_json
 
 %install
 %ruby_install
@@ -497,7 +514,7 @@ mkdir -p %buildroot%_datadir \
 # Create VERSION file
 install -pm0644 VERSION %buildroot%_libexecdir/%name/VERSION
 # bin folder is required for the rails run
-cp -r bin %buildroot%_libexecdir/%name/bin
+cp -a bin %buildroot%_libexecdir/%name/
 
 install -Dm0644 %SOURCE1 %buildroot%_sysconfdir/%name/database.yml
 install -Dm0644 %SOURCE2 %buildroot%_sysconfdir/sysconfig/%name
@@ -514,9 +531,42 @@ install -Dm0644 %SOURCE12 %buildroot%_sysconfdir/sysconfig/%{name}-jobs
 install -Dm0644 config.ru %buildroot%_libexecdir/%name/config.ru
 touch %buildroot%_cachedir/%name/Gemfile.lock
 
-mv %buildroot%_libexecdir/%name/public %buildroot%_datadir/%name
-ln -svr %buildroot%_datadir/%name %buildroot%_libexecdir/%name/public
-ln -svr %buildroot%_datadir/%name %buildroot%_localstatedir/%name/public
+# Keep the stock Foreman public tree at the historical location
+# /usr/share/foreman.  This preserves all existing package paths.
+mv %buildroot%_libexecdir/%name/public %buildroot%foreman_public_root
+
+# Install non-fingerprinted JavaScript translations.
+# Foreman requests them directly as:
+#   /javascripts/locale/<lang>/app.js
+#
+# locale:po_to_json generates these files under
+# app/assets/javascripts/locale/.
+install -d %buildroot%foreman_public_root/javascripts/locale
+cp -a app/assets/javascripts/locale/. \
+    %buildroot%foreman_public_root/javascripts/locale/
+
+# /usr/share/foreman/public must remain a real shared directory.
+# It is owned/populated by gem-foreman-* packages.  Do not replace it with
+# a symlink: that causes an RPM file-type conflict during transactions.
+#
+# Only public.d/current is managed by alternatives.
+install -d %buildroot%foreman_public_dir
+
+# Keep both historical Foreman entry-point pathnames.
+# They resolve through the generic alternatives link.
+#
+# Stock:
+#   current -> /usr/share/foreman
+#   /var/lib/foreman/public/public -> /usr/share/foreman/public
+#
+# foreman-assets:
+#   current -> /usr/share/foreman/public.d/foreman-assets-VERSION
+#   candidate/public -> ../../public -> /usr/share/foreman/public
+#
+# Thus gem-foreman-* packages keep using
+# /var/lib/foreman/public/public/... without changing their RPM paths.
+ln -svr %buildroot%foreman_public_current %buildroot%_libexecdir/%name/public
+ln -svr %buildroot%foreman_public_current %buildroot%_localstatedir/%name/public
 ln -svr %buildroot%_sysconfdir/%name/plugins %buildroot%_libexecdir/%name/config/settings.plugins.d
 ln -svr %buildroot%_sysconfdir/%name/settings.yml %buildroot%_libexecdir/%name/config/settings.yaml
 ln -svr %buildroot%_sysconfdir/%name/database.yml %buildroot%_libexecdir/%name/config/database.yml
@@ -525,7 +575,7 @@ ln -svr %buildroot%_sysconfdir/%name/local_secret_token.rb %buildroot%_libexecdi
 ln -svr %buildroot%_spooldir/%name/tmp %buildroot%_libexecdir/%name/tmp
 ln -svr %buildroot%_cachedir/%name/_ %buildroot%_spooldir/%name/tmp/cache
 ln -svr %buildroot%_cachedir/%name/openid-store %buildroot%_libexecdir/%name/db/openid-store
-ln -svr %buildroot%_cachedir/%name/apipie-cache %buildroot%_libexecdir/%name/public/apipie-cache
+ln -svr %buildroot%_cachedir/%name/apipie-cache %buildroot%foreman_public_root/apipie-cache
 ln -svr %buildroot%_cachedir/%name/.bundle %buildroot%_libexecdir/%name/.bundle
 ln -svr %buildroot%_libexecdir/%name/script/foreman-rake %buildroot%_sbindir/foreman-rake
 ln -svr %buildroot%_cachedir/%name/Gemfile.lock %buildroot%_libexecdir/%name/Gemfile.lock
@@ -560,6 +610,11 @@ do
    fi
 done
 popd
+# ALT alternatives descriptor.
+# The generic link lives under public.d.  /usr/share/foreman/public is NOT
+# an alternative: it remains the real shared directory used by gem-foreman-*.
+install -d %buildroot%_altdir
+install -pm0644 %SOURCE13 %buildroot%_altdir/%alternatives_name
 
 rm -rf %buildroot%_libexecdir/ruby
 
@@ -567,6 +622,8 @@ rm -rf %buildroot%_libexecdir/ruby
 %ruby_test
 
 %pre
+# /usr/share/foreman/public is intentionally left untouched here.
+# It is the shared directory owned/populated by gem-foreman-* packages.
 # Add the "foreman" user and group
 getent group foreman >/dev/null || %_sbindir/groupadd -r foreman
 getent passwd _foreman >/dev/null || \
@@ -579,6 +636,11 @@ rm -rf %_spooldir/%name/*
 exit 0
 
 %post
+# ALT alternatives are normally updated by a post-transaction filetrigger.
+# Foreman uses the selected public tree already in this %post (railsctl and
+# service startup), so update alternatives explicitly before those actions.
+%_bindir/alternatives-update || :
+
 # NOTE this section is for specific case only when all setup prerequesites are completed
 # and tests can't be accomplshed correctly with the only post script execution
 
@@ -608,6 +670,7 @@ railsctl cleanup %name
 %_sbindir/%name-rake
 %_libexecdir/%name
 %_datadir/%name
+%_altdir/%alternatives_name
 %config(noreplace) %_logrotatedir/%name
 %config(noreplace) %_sysconfdir/sysconfig/%name
 %config(noreplace) %_sysconfdir/sysconfig/%name-jobs
@@ -623,7 +686,7 @@ railsctl cleanup %name
 %attr(770,_foreman,foreman) %_spooldir/%name/tmp
 %attr(770,_foreman,foreman) %_cachedir/%name/Gemfile.lock
 %dir %attr(770,_foreman,foreman) %_localstatedir/%name
-%dir %attr(770,_foreman,foreman) %_localstatedir/%name/public
+%_localstatedir/%name/public
 %dir %attr(770,_foreman,foreman) %_cachedir/%name/.bundle
 %dir %attr(770,_foreman,foreman) %_cachedir/%name/openid-store
 %dir %attr(770,_foreman,foreman) %_cachedir/%name/apipie-cache
@@ -645,6 +708,20 @@ railsctl cleanup %name
 
 
 %changelog
+* Mon Nov 23 2026 Pavel Vasenkov <pav@altlinux.org> 3.19.1-alt2
+- > Update Russian translation
+- > Update assets and webpack
+- * fixed executables path
+- * Added ALT alternatives entry point for the Foreman public tree
+- * Switch only /usr/share/foreman/public.d/current through alternatives
+- > set current public path into nginx config
+- v disable dep from sidekiq gem
+- ! Fixed to_label and to_s methods compatibility with ActiveRecord 7.1.
+- ! Fixed Eager and Cache settings
+- > Define upper rack-cors gem version
+- > Add foreman brand string
+- * Rebuild public
+
 * Thu Nov 19 2026 Pavel Skrylev <majioa@altlinux.org> 3.19.1-alt1.3
 - ! fixed dep to amazing_print gem, closing:
  + ALT#61483

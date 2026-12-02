@@ -6,7 +6,7 @@
 
 Name:          puppet-theforeman-puppetserver-foreman
 Version:       4.3.0
-Release:       alt2
+Release:       alt3
 Summary:       Puppet module for managing Foreman integration in Puppetserver
 License:       GPLv3
 Group:         Development/Ruby
@@ -54,12 +54,12 @@ Historically this integration was part of theforeman-foreman module.
 %if_enabled    devel
 %package       -n puppet-theforeman-puppetserver-foreman-devel
 Version:       4.3.0
-Release:       alt2
+Release:       alt3
 Summary:       Puppet module for managing Foreman integration in Puppetserver
 Group:         Development/Ruby
 BuildArch:     noarch
 
-Requires:      puppet-theforeman-puppetserver-foreman = 4.3.0-alt2
+Requires:      puppet-theforeman-puppetserver-foreman = 4.3.0-alt3
 Requires:      gem(github_changelog_generator) >= 1.15.0
 Requires:      gem(kafo_module_lint) >= 0
 Requires:      gem(oauth) >= 0
@@ -97,6 +97,9 @@ Historically this integration was part of theforeman-foreman module.
 chmod a+x %buildroot%_libexecdir/%name/files/*.rb
 mkdir -p %buildroot%_libexecdir/puppet-modules/
 mv %buildroot%_libexecdir/%name %buildroot%_libexecdir/puppet-modules/%puppetname
+mkdir -p %buildroot%_libexecdir/puppet-modules/theforeman-puppetserver-foreman/files
+ln -s ../../%puppetname/files/enc.rb \
+   %buildroot%_libexecdir/puppet-modules/theforeman-puppetserver-foreman/files/enc.rb
 
 %check
 %ruby_test
@@ -104,6 +107,9 @@ mv %buildroot%_libexecdir/%name %buildroot%_libexecdir/puppet-modules/%puppetnam
 %files
 %doc README*
 %_libexecdir/puppet-modules/%puppetname
+%dir %_libexecdir/puppet-modules/theforeman-puppetserver-foreman
+%dir %_libexecdir/puppet-modules/theforeman-puppetserver-foreman/files
+%_libexecdir/puppet-modules/theforeman-puppetserver-foreman/files/enc.rb
 
 %if_enabled    devel
 %files         -n puppet-theforeman-puppetserver-foreman-devel
@@ -112,6 +118,9 @@ mv %buildroot%_libexecdir/%name %buildroot%_libexecdir/puppet-modules/%puppetnam
 
 
 %changelog
+* Wed Dec 02 2026 Pavel Skrylev <majioa@altlinux.org> 4.3.0-alt3
+- ! Restored compatibility with the ENC path documented for ALT.
+
 * Mon Sep 07 2026 Pavel Skrylev <majioa@altlinux.org> 4.3.0-alt2
 - ^ 2.2.0 -> 4.3.0
 - ! fixed of old call to File.exists (closes ALT #60384)
