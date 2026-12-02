@@ -1,7 +1,7 @@
 %def_without benchmark
 
 Name:     b3sum
-Version:  1.8.8
+Version:  1.8.9
 Release:  alt1
 
 Summary:  A command line utility for calculating BLAKE3 hashes
@@ -60,6 +60,9 @@ hyperfine --style basic --warmup 3 \
 %doc *.md
 
 %changelog
+* Wed Dec 02 2026 Mikhail Gordeev <obirvalger@altlinux.org> 1.8.9-alt1
+- new version 1.8.9
+
 * Fri Nov 27 2026 Mikhail Gordeev <obirvalger@altlinux.org> 1.8.8-alt1
 - new version 1.8.8
 
