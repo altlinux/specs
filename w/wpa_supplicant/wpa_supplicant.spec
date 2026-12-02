@@ -1,6 +1,6 @@
 Name: wpa_supplicant
-Version: 2.12
-Release: alt2
+Version: 2.12.1
+Release: alt1
 
 Summary: wpa_supplicant is an implementation of the WPA Supplicant component
 License: BSD
@@ -85,6 +85,9 @@ install -pm0644 %name/doc/docbook/wpa_{cli,passphrase,background,priv}.8 %buildr
 %_man8dir/wpa_passphrase.*
 
 %changelog
+* Wed Dec 02 2026 Sergey Bolshakov <sbolshakov@altlinux.org> 2.12.1-alt1
+- 2.12.1 released
+
 * Wed Sep 02 2026 Sergey Bolshakov <sbolshakov@altlinux.org> 2.12-alt2
 - reapply fix for broken auth on brcmfmac (closes: 60371)
 
