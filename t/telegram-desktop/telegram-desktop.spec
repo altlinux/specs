@@ -22,7 +22,7 @@
 %def_without ffmpeg_static
 
 Name:    telegram-desktop
-Version: 7.4.6
+Version: 7.4.7
 Release: alt1
 
 Summary: Telegram Desktop messaging app
@@ -387,6 +387,9 @@ ln -s Telegram %buildroot%_bindir/telegramdesktop
 %doc README.md changelog.txt LICENSE LEGAL
 
 %changelog
+* Wed Dec 02 2026 Vitaly Lipatov <lav@altlinux.ru> 7.4.7-alt1
+- new version 7.4.7
+
 * Thu Nov 26 2026 Vitaly Lipatov <lav@altlinux.ru> 7.4.6-alt1
 - new version 7.4.6
 - add BuildRequires: rust-cargo, rustc (new Rust widget helper)
