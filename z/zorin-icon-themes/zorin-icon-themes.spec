@@ -2,7 +2,7 @@
 %define _unpackaged_files_terminate_build 1
 
 Name: zorin-icon-themes
-Version: 4.0.8
+Version: 4.0.9
 Release: alt1
 Summary: Zorin icon themes
 
@@ -37,8 +37,15 @@ find . -name mintwelcome.png -delete
 %install
 mkdir -p %buildroot%_iconsdir
 cp -a Zorin* %buildroot%_iconsdir
+#Remove 512x512@2x directories to prevent OOM in gtk4-update-icon-cache
+rm -r %buildroot%_iconsdir/*/512x512@2x
 
 %changelog
+* Mon Nov 30 2026 Kirill Izmestev <felixz@altlinux.org> 4.0.9-alt1
+- New version 4.0.9.
+- Remove 512@2x directories to prevent OOM
+  in gtk4-update-icon-cache (ALT #44076).
+
 * Thu Jun 25 2026 Kirill Izmestev <felixz@altlinux.org> 4.0.8-alt1
 - New version 4.0.8.
 
