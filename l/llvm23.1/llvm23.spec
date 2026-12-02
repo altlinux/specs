@@ -8,7 +8,7 @@
 
 %global v_major 23
 %global v_majmin %v_major.1
-%global v_full %v_majmin.6
+%global v_full %v_majmin.7
 %global rcsuffix %nil
 %global llvm_name llvm%v_majmin
 %global clang_name clang%v_majmin
@@ -1605,6 +1605,9 @@ ninja -C %builddir check-all || :
 %endif
 
 %changelog
+* Wed Dec 02 2026 L.A. Kostis <lakostis@altlinux.ru> 23.1.7-alt0.1
+- 23.1.7.
+
 * Mon Nov 30 2026 L.A. Kostis <lakostis@altlinux.ru> 23.1.6-alt0.1
 - 23.1.6.
 
