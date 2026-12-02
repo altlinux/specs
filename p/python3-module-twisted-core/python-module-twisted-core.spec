@@ -4,7 +4,7 @@
 
 Name: python3-module-twisted-core
 Version: %major.0
-Release: alt1
+Release: alt2
 
 Summary: An asynchronous networking framework written in Python
 
@@ -345,6 +345,9 @@ ln -s twistd %buildroot%_bindir/twistd-3
 %exclude %python3_sitelibdir/twisted/internet/test
 %exclude %python3_sitelibdir/twisted/internet/tksupport.py
 %exclude %python3_sitelibdir/twisted/internet/gireactor.py
+%exclude %python3_sitelibdir/twisted/internet/gtk3reactor.py
+%exclude %python3_sitelibdir/twisted/internet/__pycache__/gireactor.*
+%exclude %python3_sitelibdir/twisted/internet/__pycache__/gtk3reactor.*
 %exclude %python3_sitelibdir/twisted/internet/wxreactor.py
 %exclude %python3_sitelibdir/twisted/internet/__pycache__/wxreactor.*
 %exclude %python3_sitelibdir/twisted/internet/wxsupport.py
@@ -399,6 +402,9 @@ ln -s twistd %buildroot%_bindir/twistd-3
 
 %files -n %prefx3-core-gui-gnome
 %python3_sitelibdir/twisted/internet/gireactor.py
+%python3_sitelibdir/twisted/internet/gtk3reactor.py
+%python3_sitelibdir/twisted/internet/__pycache__/gireactor.*
+%python3_sitelibdir/twisted/internet/__pycache__/gtk3reactor.*
 
 %files -n %prefx3-core-gui-wx
 %python3_sitelibdir/twisted/internet/wxreactor.py
@@ -515,6 +521,9 @@ ln -s twistd %buildroot%_bindir/twistd-3
 %python3_sitelibdir/twisted/logger/test
 
 %changelog
+* Wed Dec 02 2026 Vitaly Lipatov <lav@altlinux.ru> 26.10.0-alt2
+- move gtk3reactor to the GNOME GUI subpackage.
+
 * Wed Nov 18 2026 Vitaly Lipatov <lav@altlinux.ru> 26.10.0-alt1
 - new version 26.10.0
 - fixes:
