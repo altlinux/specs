@@ -1,5 +1,5 @@
 Name: wasm-pack
-Version: 0.15.0
+Version: 0.15.1
 Release: alt1
 
 Summary: Rust to WebAssembly workflow tool
@@ -35,6 +35,9 @@ install -vD %SOURCE2 .cargo/config.toml
 %doc README.md
 
 %changelog
+* Wed Dec 02 2026 Vitaly Lipatov <lav@altlinux.ru> 0.15.1-alt1
+- new version 0.15.1
+
 * Sat Oct 24 2026 Vitaly Lipatov <lav@altlinux.ru> 0.15.0-alt1
 - build wasm-pack from source with system Rust tooling.
 
