@@ -1,6 +1,6 @@
 Name: dexidp
 Version: 2.45.1
-Release: alt1
+Release: alt2
 
 Summary: OpenID Connect identity provider with pluggable connectors
 License: Apache-2.0
@@ -12,6 +12,7 @@ Source1: vendor.tar
 Source2: %name.service
 Source3: %name.yaml
 Source4: %name.sysusers
+Patch0: dexidp-fix-signal-shutdown.patch
 
 ExclusiveArch: %go_arches
 
@@ -30,6 +31,17 @@ OpenID Connect and other identity providers.
 
 %prep
 %setup -q -a1
+%patch0 -p1
+
+sed -i \
+    -e 's/"dex"/"dexidp"/g' \
+    -e 's@"/etc/dex"@"/etc/dexidp"@g' \
+    cmd/docker-entrypoint/main.go
+
+sed -i \
+    -e 's/"dex"/"dexidp"/g' \
+    -e 's@/usr/local/bin/dex"@/usr/bin/dexidp"@g' \
+    cmd/docker-entrypoint/main_test.go
 
 %build
 export GOPATH="$PWD/.gopath"
@@ -44,6 +56,9 @@ export CGO_ENABLED=1
 go build -trimpath -buildvcs=false \
     -ldflags '-X main.version=%version' \
     -o bin/dexidp ./cmd/dex
+
+go build -trimpath -buildvcs=false \
+    -o bin/docker-entrypoint ./cmd/docker-entrypoint
 
 %install
 install -Dm755 bin/dexidp \
@@ -60,8 +75,14 @@ install -Dm644 %SOURCE4 \
 install -d -m750 \
     %buildroot%_localstatedir/%name
 
+install -Dm755 bin/docker-entrypoint \
+    %buildroot%_bindir/docker-entrypoint
+
 %check
 bin/dexidp version | grep -F 'Dex Version: %version'
+
+GOPROXY=off GOSUMDB=off GOTOOLCHAIN=local GOWORK=off \
+    go test -mod=vendor ./cmd/docker-entrypoint
 
 %pre
 %sysusers_create_package %name %SOURCE4
@@ -75,6 +96,7 @@ bin/dexidp version | grep -F 'Dex Version: %version'
 %files
 %doc LICENSE README.md
 %_bindir/dexidp
+%_bindir/docker-entrypoint
 %_unitdir/%name.service
 %_sysusersdir/%name.conf
 %dir %attr(0750,root,dexidp) %_sysconfdir/%name
@@ -82,5 +104,9 @@ bin/dexidp version | grep -F 'Dex Version: %version'
 %dir %attr(0750,dexidp,dexidp) %_localstatedir/%name
 
 %changelog
+* Sun Nov 15 2026 Olesya Shuster <lesyafox@altlinux.org> 2.45.1-alt2
+- Added docker-entrypoint.
+- Fixed clean shutdown on SIGTERM/SIGINT (Closes: 61398).
+
 * Tue Oct 27 2026 Olesya Shuster <lesyafox@altlinux.org> 2.45.1-alt1
 - Initial build for ALT Linux Sisyphus.
