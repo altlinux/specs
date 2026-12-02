@@ -1,5 +1,5 @@
 Name: kernel-image-6.18
-Release: alt1
+Release: alt2
 %define kernel_src_version	6.18
 %define kernel_base_version	6.18
 %define kernel_sublevel	.66
@@ -617,6 +617,16 @@ check-pesign-helper
 %files checkinstall
 
 %changelog
+* Wed Dec 02 2026 Ivan A. Melnikov <iv@altlinux.org> 6.18.66-alt2
+- config* updates:
+  + minor cleanup;
+  + enable LRU_GEN (multi-gen LRU) by default (ALT#58459);
+  + enable HW_RANDOM_TPM (see ALT#36373);
+  + build VIRTIO_CONSOLE and HW_RANDOM_VIRTIO into the kernel;
+  + enable BRIDGE_NF_EBTABLES_LEGACY (see ALT#60373);
+  + disalbe CONFIG_NET_SCH_QFQ (see ALT#57934);
+  + enable MCTP and its transports.
+
 * Mon Nov 30 2026 Kernel Bot <kernelbot@altlinux.org> 6.18.66-alt1
 - v6.18.66 (2026-11-30).
 
