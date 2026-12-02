@@ -1,24 +1,24 @@
+Name: stax2-api
+Version: 4.3.2
+Release: alt1
+
+Summary: Experimental API extending basic StAX implementation
+License: BSD-2-Clause
 Group: Development/Java
+Url: https://github.com/FasterXML/stax2-api
+Vcs: https://github.com/FasterXML/stax2-api
+
+Source0: %url/archive/%name-%version.tar
+
 BuildRequires: /proc rpm-build-java
 BuildRequires: jpackage-default
-# see https://bugzilla.altlinux.org/show_bug.cgi?id=10382
-%define _localstatedir %{_var}
-Name:             stax2-api
-Version:          4.3.1
-Release:          alt1
-Summary:          Experimental API extending basic StAX implementation
-License:          BSD-2-Clause
-Url:              https://github.com/FasterXML/stax2-api
-Vcs:              https://github.com/FasterXML/stax2-api
+BuildRequires: maven-local
 
-Source0:          %{url}/archive/%{name}-%{version}.tar.gz
-BuildArch:        noarch
+BuildRequires: mvn(com.fasterxml:oss-parent:pom:)
+BuildRequires: mvn(org.apache.felix:maven-bundle-plugin)
+BuildRequires: mvn(org.moditect:moditect-maven-plugin)
 
-BuildRequires:    maven-local
-BuildRequires:    mvn(com.fasterxml:oss-parent:pom:)
-BuildRequires:    mvn(org.apache.felix:maven-bundle-plugin)
-BuildRequires:    mvn(org.moditect:moditect-maven-plugin)
-Source44: import.info
+BuildArch: noarch
 
 %description
 StAX2 is an experimental API that is intended to extend
@@ -28,16 +28,16 @@ StAX specification (if they do). As such, it is intended
 to be freely implementable by all StAX implementations same way
 as StAX, but without going through a formal JCP process.
 
-%package          javadoc
+%package javadoc
 Group: Development/Java
-Summary:          API documentation for %{name}
+Summary: API documentation for %name
 BuildArch: noarch
 
-%description      javadoc
-This package contains the API documentation for %{name}.
+%description javadoc
+This package contains the API documentation for %name.
 
 %prep
-%setup -q -n %{name}-%{name}-%{version}
+%setup -n %name-%name-%version
 
 # javadoc generation fails due to strict doclint in JDK 8
 %pom_remove_plugin :maven-javadoc-plugin
@@ -45,7 +45,7 @@ This package contains the API documentation for %{name}.
 %pom_remove_plugin :jacoco-maven-plugin
 
 %build
-%mvn_file :%{name} %{name}
+%mvn_file :%name %name
 %mvn_build
 
 %install
@@ -57,6 +57,9 @@ This package contains the API documentation for %{name}.
 %files javadoc -f .mfiles-javadoc
 
 %changelog
+* Thu Nov 26 2026 Anton Meleshnikov <alton@altlinux.org> 4.3.2-alt1
+- New version.
+
 * Wed Oct 07 2026 Anton Meleshnikov <alton@altlinux.org> 4.3.1-alt1
 - new version
 
