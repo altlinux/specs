@@ -6,7 +6,7 @@
 %endif
 
 Name: altera
-Version: 1.2.0
+Version: 1.3.0
 Release: alt1
 
 Summary: Altera is a spiritual successor to Alterator written in Rust
@@ -32,7 +32,7 @@ BuildRequires(pre): rpm-build-python3
 BuildRequires: libpam0-devel
 
 Requires: alterator-sh-functions
-Requires: %name-sh-functions
+Requires: %name-sh-functions = %EVR
 Requires: dbus polkit
 Requires: %name-common = %EVR
 
@@ -86,6 +86,7 @@ This package contains the common directories for %name.
 Summary: Shell helper functions for altera backend4 modules
 Group: Development/Other
 BuildArch: noarch
+Requires: jq
 
 %description sh-functions
 %summary.
@@ -192,6 +193,16 @@ useradd -r -g %name -d %_localstatedir/%name -M -s /dev/null -c "Altera web serv
 %_unitdir/%name-web.service
 
 %changelog
+* Sun Nov 29 2026 Artyom Sinyugin <writers@altlinux.org> 1.3.0-alt1
+- Replace LF with NUL as the JSON msg delimiter for internal IPC and backend4
+- Add action-end notifications for completed backend3 and backend4 operations
+- Introduce typed data/end messages for backend4 output
+- Support multiline JSON messages over Unix sockets
+- Forward raw request bytes in CLI machine mode without JSON reserialization
+- Preserve JSON Lines for regular CLI input and output
+- Move the upload handler to the --upload CLI option
+- Fix --version req output in CLI (ALT#61703)
+
 * Tue Nov 17 2026 Artyom Sinyugin <writers@altlinux.org> 1.2.0-alt1
 - Use JSON Lines for IPC insteed of WebSocket protocol
 - Split CLI, web frontend and session service into separate packages
