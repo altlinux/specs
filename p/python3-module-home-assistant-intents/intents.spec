@@ -1,5 +1,5 @@
 Name: python3-module-home-assistant-intents
-Version: 2026.11.25
+Version: 2026.12.1
 Release: alt1
 
 Summary: Intents for Home Assistant
@@ -41,6 +41,9 @@ mkdir -p $O && python3 script/merged_output.py $O
 %python3_sitelibdir/home_assistant_intents-%version.dist-info
 
 %changelog
+* Wed Dec 02 2026 Sergey Bolshakov <sbolshakov@altlinux.org> 2026.12.1-alt1
+- 2026.12.1 released
+
 * Thu Nov 26 2026 Sergey Bolshakov <sbolshakov@altlinux.org> 2026.11.25-alt1
 - 2026.11.25 released
 
