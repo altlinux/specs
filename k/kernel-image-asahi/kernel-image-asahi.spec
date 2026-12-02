@@ -1,8 +1,8 @@
 Name: kernel-image-asahi
 Release: alt1
 %define kernel_src_version	7.0
-%define kernel_base_version	7.1
-%define kernel_sublevel	.6
+%define kernel_base_version	7.3
+%define kernel_sublevel	.4
 %define kernel_extra_version    %nil
 %define kversion	%kernel_base_version%kernel_sublevel%kernel_extra_version
 %define kernel_latest	mainline
@@ -357,5 +357,14 @@ truncate -s0 %buildroot%modules_dir/modules.*.bin
 %modules_dir/build
 
 %changelog
+* Thu Nov 26 2026 David Sultaniiazov <x1z53@altlinux.org> 7.3.4-alt1
+- Version 7.3.4-2.
+
+* Wed Sep 23 2026 David Sultaniiazov <x1z53@altlinux.org> 7.1.13-alt2
+- radiolamp@: add config CONFIG_BRIDGE=m and CONFIG_CGROUP_BPF=y
+
+* Wed Sep 09 2026 David Sultaniiazov <x1z53@altlinux.org> 7.1.13-alt1
+- Rebase on `fairydust`.
+
 * Sat Aug 29 2026 David Sultaniiazov <x1z53@altlinux.org> 7.1.6-alt1
 - Initial build.
