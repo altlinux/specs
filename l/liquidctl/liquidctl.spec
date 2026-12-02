@@ -4,7 +4,7 @@
 
 Name: liquidctl
 Version: 1.16.0
-Release: alt1
+Release: alt2
 Summary: Cross-platform tool and drivers for liquid coolers and other devices
 Group: System/Configuration/Hardware
 
@@ -21,7 +21,7 @@ BuildRequires: python3-module-pytest python3-module-pyusb python3-module-pillow 
 BuildRequires: python3-module-cython-hidapi python3-module-crcmod python3-module-i2c-tools python3-module-docopt
 %endif
 
-Requires: python3-module-i2c-tools python3-module-hid-tools
+Requires: python3-module-i2c-tools python3-module-cython-hidapi
 
 BuildArch: noarch
 
@@ -62,6 +62,10 @@ export XDG_RUNTIME_DIR=%buildroot/.test_rundir \
 %python3_sitelibdir_noarch/%{name}*dist-info
 
 %changelog
+* Wed Dec 02 2026 L.A. Kostis <lakostis@altlinux.ru> 1.16.0-alt2
+- Fix python3 dependencies: replace hid-tools with cython-hidapi
+  (closes #61741).
+
 * Wed Mar 18 2026 L.A. Kostis <lakostis@altlinux.ru> 1.16.0-alt1
 - 1.16.0.
 
