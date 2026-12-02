@@ -1,6 +1,6 @@
 Name: guile30
-Version: 3.0.11
-Release: alt2
+Version: 3.0.12
+Release: alt1
 
 Summary: A GNU implementation of Scheme
 License: GPLv3
@@ -46,7 +46,11 @@ sed -E -i 's/(AUXILIARY_STACK=)1/\10/' configure.ac
 %ifarch %ix86
 %add_optflags -fexcess-precision=standard
 %endif
-%autoreconf
+# gnulib m4 files are vendored in the git tree; autopoint --force (run by
+# %autoreconf) would clobber them with gettext's ancient copies, breaking
+# gl_PTHREADLIB and friends.  Skip autopoint; install config.rpath ourselves.
+cp -f /usr/share/gettext/config.rpath build-aux/config.rpath
+AUTOPOINT=true %autoreconf
 %configure --disable-static
 %make_build
 
@@ -85,8 +89,13 @@ make check
 %_datadir/aclocal/guile.m4
 %_pkgconfigdir/guile-3.0.pc
 %_infodir/*.info*
+%_man1dir/guild.1*
+%_man1dir/guile-*.1*
 
 %changelog
+* Wed Dec 02 2026 Sergey Bolshakov <sbolshakov@altlinux.org> 3.0.12-alt1
+- 3.0.12 released
+
 * Mon Oct 12 2026 Sergey Bolshakov <sbolshakov@altlinux.org> 3.0.11-alt2
 - set guile binary names in pkgconfig to versioned ones (closes: 60900)
 
