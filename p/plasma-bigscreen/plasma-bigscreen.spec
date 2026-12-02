@@ -6,7 +6,7 @@
 
 Name: plasma-bigscreen
 Version: 6.7.6
-Release: alt2
+Release: alt3
 
 Summary: Plasma shell for TVs
 License: GPL-2.0-or-later
@@ -29,7 +29,7 @@ Requires: qml6(org.kde.plasma.core)
 Requires: qqc2-breeze-style
 Requires: plasma-nm plasma6-plasma5support powerdevil plasma-pa plasma-workspace
 Requires: plasma6-layer-shell-qt plasma6-breeze plasma6-integration xdg-desktop-portal-kde
-Requires: kscreen milou
+Requires: kscreen milou plasma-nano
 #
 Requires: kdeconnect
 #
@@ -95,6 +95,9 @@ fi
 %_udev_rulesdir/40-uinput.rules
 
 %changelog
+* Wed Dec 02 2026 Sergey V Turchin <zerg@altlinux.org> 6.7.6-alt3
+- fix requires (closes: 60180)
+
 * Tue Nov 24 2026 Sergey V Turchin <zerg@altlinux.org> 6.7.6-alt2
 - fix to build
 
