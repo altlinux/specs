@@ -27,7 +27,7 @@ with the following key features: \
 %nil
 
 Name:    ZLSpectrumEqualizer
-Version: 0.0.3
+Version: 0.1.2
 Release: alt1
 
 Summary: %common_summary
@@ -169,6 +169,12 @@ cp -a VST3/*.vst3 %buildroot%_libdir/vst3
 
 
 %changelog
+* Sat Nov 28 2026 Ivan A. Melnikov <iv@altlinux.org> 0.1.2-alt1
+- 0.1.2
+
+* Sat Sep 26 2026 Ivan A. Melnikov <iv@altlinux.org> 0.1.0-alt1
+- 0.1.0
+
 * Sat Aug 22 2026 Ivan A. Melnikov <iv@altlinux.org> 0.0.3-alt1
 - 0.0.3
 
