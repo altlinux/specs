@@ -6,7 +6,7 @@
 
 Name: docs-%variant
 Version: 11.1.1
-Release: alt2
+Release: alt3
 
 Summary: %Variant documentation
 License: %fdl
@@ -48,6 +48,10 @@ EOF
 %_altdir/%name
 
 %changelog
+* Wed Dec 02 2026 Elena Mishina <lepata@altlinux.org> 11.1.1-alt3
+- fix typos (closes #61638, #61527)
+- small improvements
+
 * Wed Nov 18 2026 Elena Mishina <lepata@altlinux.org> 11.1.1-alt2
 - add new group policy
 - fix typos (closes #61526, #61527, #61517)
