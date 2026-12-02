@@ -18,7 +18,7 @@
 
 Name: shadps4
 Version: 0.21.0
-Release: alt2
+Release: alt3
 
 Summary: Sony PlayStation 4 emulator
 License: GPL-2.0
@@ -165,12 +165,21 @@ export LDFLAGS="-fuse-ld=lld $LDFLAGS"
 
 %install
 %cmake_install
+%__install -Dm644 src/dist/net.%name.shadPS4.desktop %buildroot%_desktopdir/net.%name.shadPS4.desktop
+%__install -Dm644 src/dist/net.%name.shadPS4.svg %buildroot%_iconsdir/hicolor/scalable/apps/net.%name.shadPS4.svg
+# GUI удалён из ядра апстримом (0.12.5+): меню запускается в Big Picture Mode
+%__sed -i 's|^Exec=shadps4$|Exec=shadps4 -b|' %buildroot%_desktopdir/net.%name.shadPS4.desktop
 
 %files
 %doc CONTRIBUTING.md README.md
 %_bindir/%name
+%_desktopdir/net.%name.shadPS4.desktop
+%_iconsdir/hicolor/scalable/apps/net.%name.shadPS4.svg
 
 %changelog
+* Wed Dec 02 2026 Nazarov Denis <nenderus@altlinux.org> 0.21.0-alt3
+- Add desktop file and icon
+
 * Sat Nov 28 2026 Nazarov Denis <nenderus@altlinux.org> 0.21.0-alt2
 - Fix build with magic_enum 0.10.0
 
