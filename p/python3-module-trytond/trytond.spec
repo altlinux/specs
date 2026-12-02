@@ -4,7 +4,7 @@
 %def_enable check
 
 Name: python3-module-%oname
-Version: 8.0.7
+Version: 8.2.4
 Release: alt1
 
 Summary: Tryton server
@@ -84,6 +84,9 @@ python3 -m unittest discover -s trytond.tests -v
 
 
 %changelog
+* Wed Dec 02 2026 Anton Vyatkin <toni@altlinux.org> 8.2.4-alt1
+- new version 8.2.4
+
 * Tue Jul 28 2026 Nikita Panov <nexxy@altlinux.org> 8.0.7-alt1
 - new version 8.0.7
 
