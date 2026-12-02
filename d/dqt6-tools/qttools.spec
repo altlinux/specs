@@ -5,7 +5,7 @@
 
 Name: dqt6-tools
 Version: 6.11.2
-Release: alt0.dde.1
+Release: alt0.dde.2
 %define major %{expand:%(X='%version'; echo ${X%%%%.*})}
 %define minor %{expand:%(X=%version; X=${X%%.*}; echo ${X#*.})}
 %define bugfix %{expand:%(X='%version'; echo ${X##*.})}
@@ -43,7 +43,7 @@ BuildRequires: clang-devel llvm-devel
 BuildRequires: /usr/bin/clang-format /usr/bin/clangd
 #endif
 BuildRequires: cmake desktop-file-utils gcc-c++ glibc-devel zlib-devel libicu-devel
-BuildRequires: libzstd-devel
+BuildRequires: libzstd-devel-static
 BuildRequires: dqt6-base-devel dqt6-declarative-devel
 BuildRequires: libXext-devel libX11-devel libxkbcommon-x11-devel
 BuildRequires: libxslt-devel libudev-devel libgio-devel libsqlite3-devel
@@ -347,6 +347,9 @@ done
 %_dqt6_libdir/libQt6UiTools.so.*
 
 %changelog
+* Wed Dec 02 2026 Leontiy Volodin <lvol@altlinux.org> 6.11.2-alt0.dde.2
+- fix build on zstd 1.6.0-alt2
+
 * Fri Oct 30 2026 Leontiy Volodin <lvol@altlinux.org> 6.11.2-alt0.dde.1
 - merge with new version
 
