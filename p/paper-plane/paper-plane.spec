@@ -2,8 +2,8 @@
 %define base_id app.drey.PaperPlane
 
 Name: paper-plane
-Version: 0.1.0.beta.6
-Release: alt1.1
+Version: 0.1.1
+Release: alt1
 
 Summary: Chat over Telegram on a modern and elegant client
 License: GPL-3.0
@@ -14,11 +14,8 @@ Vcs: https://github.com/vitlav/paper-plane
 ExcludeArch: %ix86
 
 Source0: %name.tar
-Source1: %name-%version-vendor.tar
+Source1: %name-development-%version.tar
 Source2: config.toml
-
-Patch1: 0006-fix-login-Use-buttons-styled-as-links-for-the-login-.patch
-Patch2: 0007-fix-chat-history-Do-not-depend-on-a-patched-GTK.patch
 
 BuildRequires(pre): rpm-macros-meson
 BuildRequires: meson
@@ -28,14 +25,21 @@ BuildRequires: pkgconfig(gio-2.0)
 BuildRequires: pkgconfig(gtk4)
 BuildRequires: pkgconfig(libadwaita-1)
 BuildRequires: pkgconfig(shumate-1.0)
-BuildRequires: pkgconfig(tdjson) >= 1.8.69
+BuildRequires: pkgconfig(vpx)
+BuildRequires: pkgconfig(tdjson) >= 1.8.65
 BuildRequires: blueprint-compiler
-BuildRequires: librlottie-devel
+BuildRequires: pkgconfig(tlottie) >= 1.0.6
+BuildRequires: pkgconfig(gstreamer-1.0) >= 1.24
+BuildRequires: pkgconfig(gstreamer-video-1.0) >= 1.24
+BuildRequires: pkgconfig(gstreamer-allocators-1.0) >= 1.24
+BuildRequires: pkgconfig(gstreamer-gl-1.0) >= 1.18
+BuildRequires: pkgconfig(egl)
 BuildRequires: clang-devel
 
 %description
-Paper Plane is an alternative Telegram client. It uses libadwaita for its user
-interface and strives to meet the design principles of the GNOME desktop.
+Paper Plane is an alternative Telegram client from the maintained
+vitlav/paper-plane line: https://github.com/vitlav/paper-plane. It uses
+libadwaita for its user interface and follows the GNOME design principles.
 
 Paper Plane is still under development and not yet feature-complete. However,
 the following things are already working:
@@ -47,12 +51,10 @@ the following things are already working:
 
 %prep
 %setup -n paper-plane -a1
-%patch1 -p1
-%patch2 -p1
 install -vD %SOURCE2 .cargo/config.toml
 
 %build
-%meson
+%meson -Dtdlib-backend=pkg-config -Dsticker-renderer=system
 %meson_build -v
 
 %install
@@ -72,6 +74,12 @@ rm %buildroot%_datadir/locale/zh_Hans/LC_MESSAGES/paper-plane.mo
 %_datadir/%name/
 
 %changelog
+* Wed Dec 02 2026 Vitaly Lipatov <lav@altlinux.ru> 0.1.1-alt1
+- New version 0.1.1 from vitlav/paper-plane; BuildRequires: pkgconfig(egl),
+  pkgconfig(gstreamer-1.0), pkgconfig(gstreamer-allocators-1.0),
+  pkgconfig(gstreamer-gl-1.0), pkgconfig(gstreamer-video-1.0),
+  pkgconfig(tlottie), pkgconfig(vpx); removed librlottie-devel.
+
 * Thu Nov 26 2026 Vitaly Lipatov <lav@altlinux.ru> 0.1.0.beta.6-alt1.1
 - Added TDLib 1.8.69 API bindings and rebuilt for the new library version.
 
