@@ -8,7 +8,7 @@
 %def_disable static
 
 Name: gpgme2
-Version: 2.1.2
+Version: 2.3.1
 Release: alt1
 
 Group: System/Libraries
@@ -22,6 +22,9 @@ Conflicts: libgpgme-devel < 1.7
 
 Source: gpgme-%version.tar
 Patch1: alt-revision.patch
+
+Source100: gpgme2.watch
+Source101: upstream-signing-key.asc
 
 %{?_enable_static:BuildPreReq: glibc-devel-static}
 BuildRequires: /proc gnupg2 libgpg-error-devel libassuan-devel glib2-devel texinfo
@@ -136,5 +139,8 @@ export PATH=$PWD/tmp_bin:$PATH
 %_libdir/libgpgme.so.*
 
 %changelog
+* Wed Dec 02 2026 Paul Wolneykien <manowar@altlinux.org> 2.3.1-alt1
+- New version 2.3.1.
+
 * Thu Jul 09 2026 Sergey V Turchin <zerg@altlinux.org> 2.1.2-alt1
 - initial build

@@ -1,6 +1,8 @@
+%define _unpackaged_files_terminate_build 1
+
 Name:    gtkhash
-Version: 1.5
-Release: alt3
+Version: 2.0
+Release: alt1
 
 Summary: A cross-platform desktop utility for computing message digests or checksums
 License: GPL-2.0
@@ -9,16 +11,17 @@ Url:     https://github.com/tristanheaven/gtkhash
 
 Source: %name-%version.tar
 Patch0: gtkhash-alt-disable-some-altorithms.patch
-Patch1: gtkhash-use-gost-2012.patch
-Patch2: gtkhash-gettext1.0.patch
 
+BuildRequires(pre): rpm-macros-meson
+
+BuildRequires: meson ninja-build appstream
 BuildRequires: desktop-file-utils
 BuildRequires: gettext-tools
 BuildRequires: glib2-devel
 BuildRequires: intltool
 BuildRequires: libappstream-glib
 #BuildRequires: libb2-devel
-BuildRequires: libgcrypt-gost-devel
+BuildRequires: libgcrypt-devel
 BuildRequires: libgio-devel
 #BuildRequires: libmbedtls-devel
 #BuildRequires: libmhash-devel
@@ -83,25 +86,23 @@ called "Checksums" to the file properties dialog.
 %autopatch -p1
 
 %build
-%autoreconf
-%configure --with-gtk=3.0 \
-  --disable-linux-crypto \
-  --enable-gcrypt \
-  --disable-glib-checksums \
-  --disable-mhash \
-  --disable-internal-md6 \
-  --enable-libcrypto="no" \
-  --disable-blake2 \
-  --disable-mbedtls \
-  --enable-thunar \
-  --disable-nautilus \
-  --enable-nemo \
-  --enable-caja \
-  --disable-schemas-compile
-%make_build
+%meson \
+    -Dblake2=false         \
+    -Dblake3=false         \
+    -Dbuild-caja=true      \
+    -Dbuild-nautilus=false \
+    -Dbuild-nemo=true      \
+    -Dbuild-thunar=true    \
+    -Dgcrypt=true          \
+    -Dlibcrypto=false      \
+    -Dmbedtls=false        \
+    -Dnettle=false         \
+    -Dxxhash=false         \
+    %nil
+%meson_build
 
 %install
-%makeinstall_std
+%meson_install
 find %buildroot -name '*.la' -exec rm -f {} ';'
 %find_lang %name
 
@@ -111,28 +112,34 @@ find %buildroot -name '*.la' -exec rm -f {} ';'
 %_datadir/applications/org.%name.%name.desktop
 %_datadir/glib-2.0/schemas/org.%name.gschema.xml
 %_datadir/glib-2.0/schemas/org.%name.plugin.gschema.xml
-%_datadir/icons/hicolor/*/apps/org.%name.%name.png
 %_datadir/icons/hicolor/scalable/apps/org.%name.%name.svg
-%_datadir/metainfo/org.%name.%name.appdata.xml
+%_datadir/metainfo/org.gtkhash.gtkhash.metainfo.xml
+%_datadir/mime/packages/org.gtkhash.gtkhash.xml
 
 #files nautilus
 #_libdir/nautilus/extensions-3.0/libgtkhash-properties-nautilus.so
 #_datadir/metainfo/org.gtkhash.nautilus.metainfo.xml
 
 %files thunar
-%_libdir/thunarx-3/libgtkhash-properties-thunar.so
+%_libdir/thunarx-3/libgtkhash-thunar.so
 %_datadir/metainfo/org.gtkhash.thunar.metainfo.xml
 
 %files nemo
-%_libdir/nemo/extensions-3.0/libgtkhash-properties-nemo.so
+%_libdir/nemo/extensions-3.0/libgtkhash-nemo.so
 %_datadir/metainfo/org.gtkhash.nemo.metainfo.xml
 
 %files caja
-%_libdir/caja/extensions-2.0/libgtkhash-properties-caja.so
-%_datadir/caja/extensions/libgtkhash-properties-caja.caja-extension
+%_libdir/caja/extensions-2.0/libgtkhash-caja.so
+%_datadir/caja/extensions/libgtkhash-caja.caja-extension
 %_datadir/metainfo/org.gtkhash.caja.metainfo.xml
 
 %changelog
+* Wed Dec 02 2026 Paul Wolneykien <manowar@altlinux.org> 2.0-alt1
+- New version 2.0.
+- Drop gtkhash-gettext1.0.patch (applied in upstream's 4d04fd48).
+- Drop GOST patches (added in upstream's 81fb6970).
+- Switch to mainstream libgcrypt.
+
 * Sat Aug 22 2026 Anton Midyukov <antohami@altlinux.org> 1.5-alt3
 - Add upstream patch to fix FTBFS with gettext-1.0.
 

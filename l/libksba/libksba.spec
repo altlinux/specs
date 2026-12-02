@@ -1,6 +1,6 @@
 Name: libksba
-Version: 1.8.0
-Release: alt3
+Version: 1.9.1
+Release: alt1
 
 Group: System/Libraries
 Summary: X.509 library
@@ -60,6 +60,7 @@ EOF
 
 %build
 %autoreconf
+export GREP=/bin/grep
 %configure \
     --enable-ld-version-script
 %make_build
@@ -84,6 +85,9 @@ EOF
 %_infodir/*.info*
 
 %changelog
+* Mon Nov 30 2026 Paul Wolneykien <manowar@altlinux.org> 1.9.1-alt1
+- New version 1.9.1.
+
 * Mon Jul 27 2026 Paul Wolneykien <manowar@altlinux.org> 1.8.0-alt3
 - Fix: Replace the 'libksba' package (closes: 59966).
 

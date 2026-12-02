@@ -1,5 +1,5 @@
 Name: gnupg2
-Version: 2.5.20
+Version: 2.5.24
 Release: alt1
 
 Group: Text tools
@@ -197,6 +197,11 @@ ln -s gpg bin/gpg2 # hack
 %doc tools/addgnupghome tools/applygnupgdefaults
 
 %changelog
+* Mon Nov 30 2026 Paul Wolneykien <manowar@altlinux.org> 2.5.24-alt1
+- New version 2.5.24.
+- Fixes:
+  + CVE-2026-34182 Require a minimum tag length for GCM decryption.
+
 * Mon Jun 22 2026 Paul Wolneykien <manowar@altlinux.org> 2.5.20-alt1
 - Fresh up to v2.5.20.
 

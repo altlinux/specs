@@ -3,7 +3,7 @@
 
 Name: gpgmepy
 Version: 2.0.0
-Release: alt1
+Release: alt2
 
 Summary: Python bindings for GPGME
 License: LGPLv2.1+
@@ -12,11 +12,15 @@ Url: https://www.gnupg.org/software/gpgme/index.html
 Vcs: git://git.gnupg.org/gpgmepy.git
 
 Source: %name-%version.tar
+Source100: gpgmepy.watch
+Source101: upstream-signing-key.asc
+
 Patch1: alt-copy-files.patch
 # SuSE
 Patch100: python-gpg-nobetasuffix.patch
 Patch101: gpgmepy-2.0.0-swig-32-bit.patch
 Patch102: build-pep621-pyproject.patch
+Patch103: gpgmepy-2.0.0-typemaps-py3.patch
 
 BuildRequires(pre): python3-devel python3(setuptools)
 BuildRequires: gnupg2 swig gpgme2-devel libgpg-error-devel
@@ -38,6 +42,7 @@ Python bindings for GPGME.
 %patch100 -p1
 %patch101 -p1
 %patch102 -p1
+%patch103 -p1
 %autoreconf
 ln -sf ./src gpg
 
@@ -63,5 +68,8 @@ find %buildroot/%python3_sitelibdir/gpg-%version-py*egg-info \
 %python3_sitelibdir/gpg/*
 
 %changelog
+* Wed Dec 02 2026 Paul Wolneykien <manowar@altlinux.org> 2.0.0-alt2
+- Remove dead Python 2 branches from SWIG typemaps (thx ALT Agent!).
+
 * Fri Jul 10 2026 Sergey V Turchin <zerg@altlinux.org> 2.0.0-alt1
 - initial build

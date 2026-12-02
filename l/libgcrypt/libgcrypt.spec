@@ -1,6 +1,6 @@
 Name: libgcrypt
-Version: 1.12.2
-Release: alt3
+Version: 1.12.4
+Release: alt1
 
 Group: System/Libraries
 Summary: The GNU crypto library
@@ -125,6 +125,9 @@ install -D -m0644 doc/hmac256.1 %buildroot%_man1dir/hmac256.1
 %_infodir/*.info*
 
 %changelog
+* Mon Nov 30 2026 Paul Wolneykien <manowar@altlinux.org> 1.12.4-alt1
+- New version 1.12.4.
+
 * Mon Jun 22 2026 Paul Wolneykien <manowar@altlinux.org> 1.12.2-alt3
 - Do not relocate shared libraries from %_libdir/ to %_lib/.
 
