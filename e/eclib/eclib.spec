@@ -1,10 +1,10 @@
 %define with_allprogs 0
 %define lname libec
-%define soname 14
+%define soname 16
 
 Name: eclib
-Version: 20250627
-Release: alt2
+Version: 20261021
+Release: alt1
 
 Summary: Tools for create the elliptic curve database
 
@@ -21,11 +21,11 @@ Patch1: ax_boost_base-loongarch64.patch
 ExcludeArch: i586
 
 BuildRequires: boost-program_options-devel
-BuildRequires: libflint2-devel
+BuildRequires: libflint-devel >= 3
 BuildRequires: gcc-c++
 BuildRequires: libgmp-devel
 BuildRequires: libntl-devel
-BuildRequires: pari-devel
+BuildRequires: libpari-devel >= 2.19
 
 %description
 John Cremona's programs for enumerating and computing with elliptic
@@ -112,6 +112,9 @@ make check LD_LIBRARY_PATH=%buildroot%_libdir
 %_man1dir/mwrank.1*
 
 %changelog
+* Wed Dec 02 2026 Leontiy Volodin <lvol@altlinux.org> 20261021-alt1
+- New version 20261021.
+
 * Thu Jul 23 2026 Leontiy Volodin <lvol@altlinux.org> 20250627-alt2
 - Fixed build on boost 1.91.
 
