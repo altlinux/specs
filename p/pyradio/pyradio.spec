@@ -2,7 +2,7 @@
 
 Name: %pypi_name
 Version: 0.9.3.11.31
-Release: alt3
+Release: alt4
 
 Summary: Command line internet radio player
 
@@ -25,6 +25,7 @@ Requires: python3-module-psutil python3-module-dns mpv
 # added dependencies for TTS funtion
 # https://bugzilla.altlinux.org/59027
 Requires: speech-dispatcher speech-dispatcher-utils espeak
+Requires: spd-module-espeak-ng
 
 BuildRequires(pre): rpm-build-python3
 BuildRequires: python3-module-setuptools python3-module-wheel
@@ -61,6 +62,9 @@ install -Dm644 %SOURCE1 %buildroot%_desktopdir/%pypi_name.desktop
 %python3_sitelibdir/%{pyproject_distinfo %pypi_name}
 
 %changelog
+* Thu Dec 03 2026 Aleksandr Shamaraev <shad@altlinux.org> 0.9.3.11.31-alt4
+- added missing dependencies for TTS function (ALT #59027)
+
 * Mon Nov 23 2026 Aleksandr Shamaraev <shad@altlinux.org> 0.9.3.11.31-alt3
 - fixed Categories in .desktop file for Plasma
 
