@@ -2,7 +2,7 @@
 %def_enable check
 
 Name: gcovr
-Version: 8.8
+Version: 8.9
 Release: alt1
 
 Summary: A Python script for summarizing gcov data
@@ -58,6 +58,9 @@ Python.
 %python3_sitelibdir_noarch/%{pyproject_distinfo %name}
 
 %changelog
+* Wed Dec 02 2026 Yuri N. Sedunov <aris@altlinux.org> 8.9-alt1
+- 8.9
+
 * Wed Nov 04 2026 Yuri N. Sedunov <aris@altlinux.org> 8.8-alt1
 - 8.8
 
