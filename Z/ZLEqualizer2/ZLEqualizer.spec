@@ -25,7 +25,7 @@
 
 
 Name:    ZLEqualizer2
-Version: 1.3.1
+Version: 1.4.2
 Release: alt1
 
 Summary: %common_summary
@@ -166,6 +166,12 @@ cp -a VST3/*.vst3 %buildroot%_libdir/vst3
 
 
 %changelog
+* Sat Nov 28 2026 Ivan A. Melnikov <iv@altlinux.org> 1.4.2-alt1
+- 1.4.2
+
+* Sat Sep 26 2026 Ivan A. Melnikov <iv@altlinux.org> 1.4.0-alt1
+- 1.4.0
+
 * Sat Aug 22 2026 Ivan A. Melnikov <iv@altlinux.org> 1.3.1-alt1
 - 1.3.1
 
