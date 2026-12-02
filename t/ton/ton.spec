@@ -2,7 +2,7 @@
 
 Name: ton
 Version: 2026.08
-Release: alt2
+Release: alt3
 
 Summary: TON - The Open Network tools
 
@@ -163,7 +163,8 @@ find adnl http metrics overlay quic rldp2 tdactor validator \( -name '*.cpp' -o 
 %build
 # there is no git checkout, so set the version for the build information
 export GIT_REVISION=v%version
-%cmake -DTON_USE_ROCKSDB=ON -DTON_USE_ABSEIL=ON -DUSE_QUIC=OFF
+# TON_ARCH and the RocksDB PORTABLE default to -march=native: build for the baseline CPU
+%cmake -DTON_ARCH= -DPORTABLE=1 -DTON_USE_ROCKSDB=ON -DTON_USE_ABSEIL=ON -DUSE_QUIC=OFF
 %cmake_build --target rldp-http-proxy
 %cmake_build --target generate-random-id
 %cmake_build --target lite-client
@@ -228,6 +229,10 @@ install -m0755 storage/storage-daemon/storage-daemon-cli %buildroot%_bindir/
 
 
 %changelog
+* Wed Dec 02 2026 Vitaly Lipatov <lav@altlinux.ru> 2026.08-alt3
+- build without -march=native: binaries ran only on CPUs like the build host
+  (SIGILL on x86_64 without SSE4/AVX)
+
 * Wed Nov 11 2026 Vitaly Lipatov <lav@altlinux.ru> 2026.08-alt2
 - fix build with GCC 16 (add missing <cstdint> includes in bundled RocksDB)
 - add BuildRequires: rpm-build-cmake
