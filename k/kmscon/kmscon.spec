@@ -1,7 +1,7 @@
 %define _unpackaged_files_terminate_build 1
 
 Name: kmscon
-Version: 10.1.2
+Version: 10.1.3
 Release: alt1
 Summary: KMS/DRM based System Console
 Group: Terminals
@@ -77,6 +77,9 @@ mv %buildroot/%_sysconfdir/%name/kmscon.conf.example \
 %_man5dir/%name.conf.5.*
 
 %changelog
+* Wed Dec 02 2026 Anton Midyukov <antohami@altlinux.org> 10.1.3-alt1
+- New version 10.1.3.
+
 * Fri Nov 20 2026 Anton Midyukov <antohami@altlinux.org> 10.1.2-alt1
 - New version 10.1.2.
 
