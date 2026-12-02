@@ -5,7 +5,7 @@
 %define _libexecdir %_prefix/libexec
 
 Name: deepin-services
-Version: 1.0.50
+Version: 1.0.50.1
 Release: alt1
 
 Summary: Manage DBus service on DDE
@@ -20,7 +20,7 @@ Source: %repo-%version.tar
 Patch: %name-%version-%release.patch
 
 BuildRequires(pre): rpm-macros-dqt6
-BuildRequires: cmake rpm-build-python3 dqt6-base-devel dqt6-tools-devel dtk6-common-devel libdtk6gui-devel libX11-devel libwayland-client-devel libwayland-server-devel libwayland-egl-devel wayland-protocols wlr-protocols treeland-protocols libxcbutil-keysyms-devel libXtst-devel libdqt6-test vulkan-headers libXScrnSaver-devel libudev-devel libpolkitqt6-dqt6-devel
+BuildRequires: cmake rpm-build-python3 dqt6-base-devel dqt6-tools-devel dtk6-common-devel libdtk6gui-devel libX11-devel libwayland-client-devel libwayland-server-devel libwayland-egl-devel wayland-protocols wlr-protocols treeland-protocols libxcbutil-keysyms-devel libXtst-devel libdqt6-test vulkan-headers libXScrnSaver-devel libudev-devel libpolkitqt6-dqt6-devel dbus
 %if_with ipwatchd
 BuildRequires: libsystemd-devel glib2-devel libpcap-devel libnet2-devel
 %endif
@@ -142,6 +142,9 @@ export AR="llvm-ar"
 %_libdir/cmake/DdeShortcutI18n/DdeShortcutI18nConfig.cmake
 
 %changelog
+* Wed Dec 02 2026 Leontiy Volodin <lvol@altlinux.org> 1.0.50.1-alt1
+- New version 1.0.50.1.
+
 * Wed Nov 18 2026 Leontiy Volodin <lvol@altlinux.org> 1.0.50-alt1
 - New version 1.0.50.
 
