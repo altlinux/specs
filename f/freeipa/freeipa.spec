@@ -60,7 +60,7 @@
 
 Name: freeipa
 # don't forget to update .gear/rules
-Version: 4.13.5
+Version: 4.13.7
 Release: alt1
 
 Summary: The Identity, Policy and Audit system
@@ -1199,6 +1199,10 @@ fi
 %python3_sitelibdir/ipaplatform-%version-py%_python3_version.egg-info/
 
 %changelog
+* Tue Dec 01 2026 Stanislav Levin <slev@altlinux.org> 4.13.7-alt1
+- 4.13.5 -> 4.13.7 (fixes: CVE-2026-127038, CVE-2026-108122, CVE-2026-115423,
+  CVE-2026-109159, CVE-2026-90958, CVE-2026-107934, CVE-2026-102498).
+
 * Tue Nov 10 2026 Stanislav Levin <slev@altlinux.org> 4.13.5-alt1
 - 4.13.4 -> 4.13.5 (fixes: CVE-2026-53683, CVE-2026-86593).
 
