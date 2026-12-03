@@ -1,5 +1,5 @@
 Name: libjodycode
-Version: 4.2
+Version: 4.3
 Release: alt1
 
 Summary: General purpose utility functions
@@ -11,6 +11,7 @@ Vcs: https://codeberg.org/jbruchon/libjodycode
 
 # Source-url: https://codeberg.org/jbruchon/libjodycode/archive/v%version.tar.gz
 Source: %name-%version.tar
+Patch0: errno-include.patch
 
 %description
 libjodycode is a software code library containing code shared among
@@ -32,6 +33,7 @@ developing applications that use %name.
 
 %prep
 %setup
+%patch0 -p1
 
 %build
 %make_build HARDEN=1 PREFIX="%prefix" LIB_DIR="%_libdir"
@@ -53,6 +55,10 @@ rm -f %buildroot%_libdir/libjodycode.a
 %_libdir/libjodycode.so
 
 %changelog
+* Thu Dec 03 2026 Vitaly Lipatov <lav@altlinux.ru> 4.3-alt1
+- new version 4.3
+- include errno definitions for size suffix conversion.
+
 * Tue Nov 17 2026 Vitaly Lipatov <lav@altlinux.ru> 4.2-alt1
 - new version 4.2
 
