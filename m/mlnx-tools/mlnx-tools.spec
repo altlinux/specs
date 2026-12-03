@@ -12,7 +12,7 @@
 %define _udevdir /lib/udev
 
 Name: mlnx-tools
-Version: 2701.0.6
+Version: 2701.0.8
 Release: alt1
 
 Summary: Mellanox userland tools and scripts
@@ -78,6 +78,9 @@ chmod +x %buildroot%python3_sitelibdir/%name/dcbnetlink.py
 %python3_sitelibdir/%name/
 
 %changelog
+* Thu Dec 03 2026 Leontiy Volodin <lvol@altlinux.org> 2701.0.8-alt1
+- New version 2701.0.8.
+
 * Tue Dec 01 2026 Leontiy Volodin <lvol@altlinux.org> 2701.0.6-alt1
 - New version 2701.0.6.
 
