@@ -1,6 +1,6 @@
 Name: gtklock
-Version: 4.0.0
-Release: alt1.git.15.g17b004d
+Version: 5.0.1
+Release: alt1
 Summary: GTK-based lockscreen for Wayland
 License: GPLv3
 Group: Graphical desktop/Other
@@ -35,11 +35,14 @@ cp -f %SOURCE1 pam/%name
 %find_lang --with-gnome %name
 
 %files -f %name.lang
-%doc *.md
+%doc *.md man/gtklock.1.scd assets/example-style.css res/gtklock.ui
 %_sysconfdir/pam.d/%name
 %attr(102711,root,chkpwd) %_bindir/%name
 
 %changelog
+* Thu Dec 03 2026 Ildar Mulyukov <ildar@altlinux.ru> 5.0.1-alt1
+- new version
+
 * Tue Mar 04 2025 Ildar Mulyukov <ildar@altlinux.ru> 4.0.0-alt1.git.15.g17b004d
 - new version: git head (ALT #52825)
 
