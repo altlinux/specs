@@ -16,7 +16,7 @@
 %define nv_version 620
 %define nv_release 73
 %define nv_minor 04
-%define pkg_rel alt325
+%define pkg_rel alt326
 
 %define tbver %{nv_version}.%{nv_release}
 %if "%nv_minor" != "%nil"
@@ -101,7 +101,6 @@ Provides: %virtual_pkg_name = %version-%release
 Obsoletes: %virtual_pkg_name < %version-%release
 #
 Conflicts: xorg-x11-mesagl <= 6.8.2-alt7
-Conflicts: libnvoptix < %version
 Requires(pre): libGL
 Requires: libGL
 Requires: apt-scripts-nvidia
@@ -362,6 +361,9 @@ fi
 %_udevrulesdir/*nvidia*.rules
 
 %changelog
+* Thu Dec 03 2026 Sergey V Turchin <zerg@altlinux.org> 620.73.04-alt326
+- relax conflict with libnvoptix
+
 * Tue Nov 24 2026 Sergey V Turchin <zerg@altlinux.org> 620.73.04-alt325
 - fix find nvidia libraries by steam pressure-vessel
 
