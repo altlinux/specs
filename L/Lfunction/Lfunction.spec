@@ -1,21 +1,20 @@
 %define soname 2
 
 Name: Lfunction
-Version: 2.1.1
-Release: alt2.1
+Version: 2.2.2
+Release: alt1
 
 Summary: C++ L-function command line interface
 
 License: GPL-2.0+
 Group: Sciences/Mathematics
-Url: https://gitlab.com/sagemath/lcalc
+URL: https://gitlab.com/sagemath/lcalc
 VCS: https://gitlab.com/sagemath/lcalc
 
-# Source-url: %url/-/archive/%version/lcalc-%version.tar.bz2
+# Source-url: https://gitlab.com/sagemath/lcalc/-/archive/%version/lcalc-%version.tar.bz2
 Source: lcalc-%version.tar
 Patch: lcalc-%version-%release.patch
-Patch1: lcalc-pari-2.19.patch
-Patch2: lcalc-i586-test-accuracy.patch
+Patch1: lcalc-i586-test-accuracy.patch
 
 Provides: L-function = %version-%release
 
@@ -44,7 +43,13 @@ Headers and libraries for development with %name.
 
 %prep
 %setup -n lcalc-%version
-%autopatch -p1
+%if "%(rpmquery --qf '%%{VERSION}' libtool)" < "2.5.4"
+%patch -p1
+%endif
+%patch1 -p1
+# gengetopt 2.23
+sed -i '1i\#include <iostream>' \
+  src/lcalc/Lcommandline.cc
 
 %build
 %autoreconf
@@ -82,6 +87,9 @@ rm -fr %buildroot%_docdir/lcalc
 %_pkgconfigdir/lcalc.pc
 
 %changelog
+* Thu Dec 03 2026 Leontiy Volodin <lvol@altlinux.org> 2.2.2-alt1
+- New version 2.2.2.
+
 * Fri Nov 27 2026 Vitaly Lipatov <lav@altlinux.ru> 2.1.1-alt2.1
 - NMU: rebuild with libpari-devel for the new PARI ABI.
 - Backport upstream PARI 2.19 compatibility fixes.
