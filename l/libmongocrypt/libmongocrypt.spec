@@ -5,7 +5,7 @@
 %endif
 
 Name: libmongocrypt
-Version: 1.21.2
+Version: 1.21.3
 Release: alt1
 
 Summary: The companion C library for client side encryption in drivers
@@ -128,6 +128,9 @@ ctest
 %_pkgconfigdir/libkms_message.pc
 
 %changelog
+* Thu Dec 03 2026 Leontiy Volodin <lvol@altlinux.org> 1.21.3-alt1
+- New version 1.21.3.
+
 * Mon Nov 30 2026 Leontiy Volodin <lvol@altlinux.org> 1.21.2-alt1
 - New version 1.21.2 (Fixes: CVE-2026-135223).
 
