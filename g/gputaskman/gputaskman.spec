@@ -3,7 +3,7 @@
 %def_with check
 
 Name: gputaskman
-Version: 0.4.6
+Version: 0.5.0
 Release: alt1
 
 Summary: An htop for what is inside your GPU, not just how full it is
@@ -54,5 +54,8 @@ sed -i "s|docs/screenshots/||g" README.md
 %_bindir/gtm
 
 %changelog
+* Thu Dec 03 2026 Nikolay Strelkov <snk@altlinux.org> 0.5.0-alt1
+- New version 0.5.0.
+
 * Tue Dec 01 2026 Nikolay Strelkov <snk@altlinux.org> 0.4.6-alt1
 - Initial build for Sisyphus
