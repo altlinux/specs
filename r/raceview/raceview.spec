@@ -1,8 +1,8 @@
 %define _unpackaged_files_terminate_build 1
 
 Name: raceview
-Version: 0.99.6
-Release: alt2
+Version: 0.99.7
+Release: alt1
 
 Summary: Multi-track synchronized video player built with Qt6 + libmpv
 License: GPL-3.0-or-later
@@ -49,6 +49,9 @@ and volume.
 %_iconsdir/hicolor/scalable/apps/raceview.svg
 
 %changelog
+* Thu Dec 03 2026 Nikolay Strelkov <snk@altlinux.org> 0.99.7-alt1
+- New version 0.99.7.
+
 * Sun Nov 01 2026 Nikolay Strelkov <snk@altlinux.org> 0.99.6-alt2
 - Spec refined.
 
