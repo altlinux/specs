@@ -1,5 +1,5 @@
 Name: rosegarden
-Version: 26.06
+Version: 26.12
 Release: alt1
 
 Summary: MIDI sequencer and musical notation editor
@@ -53,6 +53,9 @@ sed -i "s/UNSTABLE/STABLE/" CMakeLists.txt
 %_datadir/mime/packages/rosegarden.*
 
 %changelog
+* Thu Dec 03 2026 Sergey Bolshakov <sbolshakov@altlinux.org> 26.12-alt1
+- 26.12 released
+
 * Thu Jun 04 2026 Sergey Bolshakov <sbolshakov@altlinux.org> 26.06-alt1
 - 26.06 released
 
