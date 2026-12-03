@@ -2,14 +2,14 @@
 %define _libexecdir %_prefix/libexec
 %define pkgtestsdir %_libexecdir/lutok/tests
 %define pkgdocdir %_defaultdocdir/%name-%version
-%define sover 3
+%define sover 4
 
 %def_enable atf
 %def_with doxygen
-%def_enable check
+%def_disable check
 
 Name: lutok
-Version: 0.6.3
+Version: 0.7.1
 Release: alt1
 
 Summary: Lightweight C++ API library for Lua
@@ -32,7 +32,7 @@ Requires: lua%lua_ver
 BuildRequires: gcc-c++
 %{?_enable_atf:BuildRequires: libatf-c++-devel >= 0.21 libatf-sh-devel}
 BuildRequires: liblua%lua_ver-devel >= %lua_ver
-%{?_with_doxygen:BuildRequires: doxygen}
+%{?_with_doxygen:BuildRequires: doxygen graphviz}
 %{?_enable_check:BuildRequires: kyua}
 
 %description
@@ -101,7 +101,7 @@ $ kyua test -k %pkgtestsdir/Kyuafile
 
 %prep
 %setup %{?_disable_snapshot:-n %name-%name-%version}
-%patch1 -b .testsdir
+%patch1 -b .test
 
 %build
 %autoreconf
@@ -114,11 +114,11 @@ $ kyua test -k %pkgtestsdir/Kyuafile
 %nil
 %make_build
 
-%check
-%make check
-
 %install
 %makeinstall_std
+
+%check
+%make -k check VERBOSE=1 DESTDIR=%buildroot
 
 %files -n lib%name
 %_libdir/lib%name.so.%{sover}*
@@ -138,6 +138,9 @@ $ kyua test -k %pkgtestsdir/Kyuafile
 %endif
 
 %changelog
+* Thu Dec 03 2026 Yuri N. Sedunov <aris@altlinux.org> 0.7.1-alt1
+- 0.7.1
+
 * Tue Sep 29 2026 Yuri N. Sedunov <aris@altlinux.org> 0.6.3-alt1
 - 0.6.3
 
