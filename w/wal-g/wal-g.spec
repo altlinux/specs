@@ -1,7 +1,7 @@
-%define gitrev          c4f30d45
+%define gitrev          7e15f50d
 
 Name:    wal-g
-Version: 3.0.10
+Version: 3.0.11
 Release: alt1
 
 Summary: WAL-G is an archival restoration tool for PostgreSQL.
@@ -48,6 +48,9 @@ install -p -m 755 -D main/pg/wal-g %buildroot%_bindir/wal-g
 %_bindir/*
 
 %changelog
+* Thu Dec 03 2026 Alexei Takaseev <taf@altlinux.org> 3.0.11-alt1
+- 3.0.11
+
 * Wed Nov 25 2026 Alexei Takaseev <taf@altlinux.org> 3.0.10-alt1
 - 3.0.10
 
