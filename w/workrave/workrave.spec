@@ -3,7 +3,7 @@
 %def_with check
 
 Name: workrave
-Version: 1.11.5
+Version: 1.11.6
 Release: alt1
 
 Summary: Repetitive Strain Injury prevention tool
@@ -41,6 +41,7 @@ BuildRequires: libgtk4-gir-devel
 BuildRequires: boost-signals-devel
 BuildRequires: pkgconfig(gstreamer-1.0)
 BuildRequires: pkgconfig(libgnome-panel)
+BuildRequires: pkgconfig(libxfce4ui-2)
 
 %if_with check
 BuildRequires: ctest
@@ -193,6 +194,9 @@ install -pDm 644 %name.1 %buildroot%_man1dir/%name.1
 %_datadir/xfce4/panel/plugins/workrave-xfce-applet.desktop
 
 %changelog
+* Thu Dec 03 2026 Nikolay Strelkov <snk@altlinux.org> 1.11.6-alt1
+- New version 1.11.6.
+
 * Sun Oct 18 2026 Nikolay Strelkov <snk@altlinux.org> 1.11.5-alt1
 - New version 1.11.5.
 
