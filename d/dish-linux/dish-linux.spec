@@ -1,7 +1,7 @@
 %define _unpackaged_files_terminate_build 1
 
 Name:    dish-linux
-Version: 2.8.1
+Version: 2.9.0
 Release: alt1
 
 Summary: Native Linux client for the Satellite wireless-gamepad server
@@ -77,6 +77,9 @@ fi
 %_man1dir/dish.1*
 
 %changelog
+* Thu Dec 03 2026 Sergey Palcheh <minergenon@altlinux.org> 2.9.0-alt1
+- new version 2.9.0
+
 * Tue Nov 24 2026 Sergey Palcheh <minergenon@altlinux.org> 2.8.1-alt1
 - new version 2.8.1
 
