@@ -1,5 +1,5 @@
 Name: btrfs-auto-snapshot
-Version: 2.1.1
+Version: 2.1.2
 Release: alt1
 
 Summary: Automatic periodic snapshots for Btrfs filesystems
@@ -9,7 +9,6 @@ Group: System/Configuration/Other
 Url: https://github.com/hunleyd/btrfs-auto-snapshot
 # Source-url: https://github.com/hunleyd/btrfs-auto-snapshot/archive/refs/tags/v%version.tar.gz
 Source: %name-%version.tar
-Patch: %name-log-success.patch
 
 BuildArch: noarch
 
@@ -21,7 +20,6 @@ Snapshots are read-only by default and stored in a .btrfs directory.
 
 %prep
 %setup
-%autopatch -p1
 
 %install
 install -Dm755 %name %buildroot%_bindir/%name
@@ -35,6 +33,9 @@ bash %name --help | grep -F 'v%version'
 %_bindir/%name
 
 %changelog
+* Thu Dec 03 2026 Vitaly Lipatov <lav@altlinux.ru> 2.1.2-alt1
+- new version 2.1.2
+
 * Mon Nov 30 2026 Vitaly Lipatov <lav@altlinux.ru> 2.1.1-alt1
 - initial build for Sisyphus (closes: #60652)
 
