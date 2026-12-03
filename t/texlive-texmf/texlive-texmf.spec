@@ -52,6 +52,7 @@ BuildRequires: perl(Test/More.pm) perl(Text/Unidecode.pm) perl(Tk.pm) perl(Tk/Ad
 %filter_from_requires /^.usr.bin.vptovf$/d
 %filter_from_requires /^.usr.bin.xelatex$/d
 %filter_from_requires /^.usr.bin.xetex$/d
+%filter_from_requires /^.usr.bin.lua$/d
 
 # see https://bugzilla.altlinux.org/show_bug.cgi?id=10382
 %define _localstatedir %{_var}
@@ -96,7 +97,7 @@ BuildRequires: perl(Test/More.pm) perl(Text/Unidecode.pm) perl(Tk.pm) perl(Tk/Ad
 
 Name:		texlive-texmf
 Version:	%relYear
-Release:	alt0_16
+Release:	alt0_17
 Summary:	The TeX formatting system
 Group:		Publishing
 License:	https://www.tug.org/texlive/LICENSE.TL
@@ -391,7 +392,7 @@ Obsoletes: texmf-latex-xcolor < 2.12
 Obsoletes: texmf-pgf < 3.0.1a
 Obsoletes: texmf-standalone <= 1.2-alt1
 Obsoletes: tetex-bibtex8 <= 3.71-alt1.qa1
-AutoReq: yes,notex,nopython,nopython3
+AutoReq: yes,notex,nopython,nopython3,nolua
 AutoProv: yes,nopython,nopython3
 #Requires: texlive = %{tl_version}
 Provides: texlive-collection-langafrican = %{tl_version}
@@ -860,6 +861,8 @@ python3 %{SOURCE45} -pni "%{__python3} " \
 %patch33 -p0
 cp %SOURCE13 texmf-dist/scripts/texlive-extra/rumakeindex.sh
 
+sed -i -e 's!/usr/bin/lua!/usr/bin/lua5.3!' texmf-dist/tex/luatex/luaxml/luaxml-testxml.lua
+
 
 #-----------------------------------------------------------------------
 %build
@@ -1079,6 +1082,9 @@ rm -rf %buildroot%{texmfdistdir}/doc
 
 
 %changelog
+* Thu Dec 03 2026 Andrew A. Vasilyev <andy@altlinux.org> 2022-alt0_17
+- NMU: fix FTBFS with new lua
+
 * Wed Sep 09 2026 Andrew A. Vasilyev <andy@altlinux.org> 2022-alt0_16
 - NMU: replace egrep by grep -E (Closes: #55671)
 - NMU: add symlink to make tlmgr and tlmgrgui happy (Closes: #57425)
