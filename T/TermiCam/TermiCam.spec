@@ -1,7 +1,7 @@
 %global import_path github.com/Megge06/TermiCam
 
 Name:    TermiCam
-Version: 0.3.0
+Version: 0.3.1
 Release: alt1
 
 Summary: A real-time ASCII camera for your terminal
@@ -51,5 +51,8 @@ export IGNORE_SOURCES=1
 %_bindir/termicam
 
 %changelog
+* Thu Dec 03 2026 Sergey Palcheh <minergenon@altlinux.org> 0.3.1-alt1
+- new version 0.3.1
+
 * Sat Aug 22 2026 Sergey Palcheh <minergenon@altlinux.org> 0.3.0-alt1
 - Initial build for Sisyphus
