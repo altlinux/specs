@@ -1,6 +1,6 @@
 Name: xfce4-screenshooter
-Version: 1.11.3
-Release: alt2
+Version: 1.11.4
+Release: alt1
 
 Summary: Screenshot Xfce4 panel plugin
 Summary (ru_RU.UTF-8): Дополнение для панели Xfce позволяющее делать снимки экрана
@@ -79,6 +79,9 @@ A plugin for the Xfce panel is also available.
 %_mandir/man1/xfce4-screenshooter*
 
 %changelog
+* Fri Dec 04 2026 Mikhail Efremov <sem@altlinux.org> 1.11.4-alt1
+- Updated to 1.11.4.
+
 * Tue Jan 20 2026 Mikhail Efremov <sem@altlinux.org> 1.11.3-alt2
 - Rebuilt with libxfce4ui-4.21.
 
