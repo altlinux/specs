@@ -4,7 +4,7 @@
 %set_verify_elf_method strict,lint=relaxed,lfs=relaxed
 
 Name: transcribe-server
-Version: 0.0.4
+Version: 0.0.8
 Release: alt1
 
 Summary: OpenAI-compatible speech-to-text server on top of transcribe.cpp
@@ -29,7 +29,7 @@ Requires: transcribe.cpp-cpu
 BuildRequires(pre): rpm-macros-rust
 BuildRequires(pre): rpm-build-systemd
 BuildRequires: rpm-build-rust
-BuildRequires: libtranscribe-devel >= 0.2.0
+BuildRequires: libtranscribe-devel >= 0.5.2
 # ffmpeg-sys-next generates its bindings with bindgen, which dlopens libclang;
 # the "clang" metapackage does NOT pull it in, clang-devel does.
 BuildRequires: clang-devel
@@ -54,8 +54,12 @@ Models are not provided. GGUF models can be downloaded from Hugging Face
 export TRANSCRIBE_DIR=%prefix
 # engine-transcribe is optional: the default build has only the fake engine.
 %rust_build --features engine-transcribe
-grep -qFx 'cargo:rerun-if-changed=%_libdir/transcribe-link.json' \
-	target/release/build/transcribe-cpp-sys-*/output
+# Cargo 1.100 moved build-script stdout to
+# build/<crate>/<hash>/run/stdout; older Cargo used build/<crate>-<hash>/output.
+sys_logs=$(find target/release/build -type f \
+  \( -path '*transcribe-cpp-sys*/run/stdout' -o -path '*transcribe-cpp-sys-*/output' \))
+test -n "$sys_logs"
+grep -qFx 'cargo:rerun-if-changed=%_libdir/transcribe-link.json' $sys_logs
 ! find target/release/build -name CMakeCache.txt | grep -q .
 
 %install
@@ -102,6 +106,9 @@ install -dm755 %buildroot%_localstatedir/transcribe/models
 %dir %_localstatedir/transcribe/models
 
 %changelog
+* Thu Dec 03 2026 Alexey Shabalin <shaba@altlinux.org> 0.0.8-alt1
+- Update to 0.0.8.
+
 * Thu Sep 03 2026 Alexey Shabalin <shaba@altlinux.org> 0.0.4-alt1
 - Update to 0.0.4.
 

@@ -14,8 +14,8 @@
 %define soversion 0
 
 Name: transcribe.cpp
-Version: 0.2.3
-Release: alt3
+Version: 0.5.2
+Release: alt1
 
 Summary: Speech-to-text (ASR) inference in C/C++
 License: MIT
@@ -174,8 +174,8 @@ install -Dp %_cmake__builddir/bin/transcribe-bench -t %buildroot%_bindir
 # transcribe.h is a one-header public surface (callers never include ggml.h),
 # so the ggml development files are not packaged.
 rm -f %buildroot%_includedir/ggml*.h %buildroot%_includedir/gguf.h
-rm -rf %buildroot%_cmakedir/ggml
-rmdir --ignore-fail-on-non-empty %buildroot%_cmakedir
+rm -rf %buildroot%_cmakedir
+rm -rf %buildroot%_datadir/licenses
 
 %check
 %if_with cuda
@@ -229,6 +229,9 @@ export PATH=$PWD/%_cmake__builddir/bin:$PATH
 %endif
 
 %changelog
+* Thu Dec 03 2026 Alexey Shabalin <shaba@altlinux.org> 0.5.2-alt1
+- Update to 0.5.2.
+
 * Mon Sep 21 2026 Alexey Shabalin <shaba@altlinux.org> 0.2.3-alt3
 - Fix transcribe-cli and transcribe-bench failing with a backend error (closes: #60489)
 
