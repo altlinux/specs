@@ -1,14 +1,14 @@
 %define _unpackaged_files_terminate_build 1
 
 Name:    satellite-dish
-Version: 2.3.0
+Version: 2.4.0
 Release: alt1
 
 Summary: Satellite wireless-gamepad server for Dish clients
 License: LGPL-3.0-or-later
 Group:   System/Configuration/Networking
 URL:     https://tinkernorth.github.io/satellite/
-VCS:     https://github.com/TinkerNorth/satellite
+VCS:     https://github.com/TinkerNorth/satellite.git
 
 Source: %name-%version.tar
 
@@ -76,8 +76,12 @@ fi
 %_datadir/pixmaps/satellite.png
 %_udevrulesdir/70-satellite-uinput.rules
 %_modulesloaddir/satellite.conf
+%_man1dir/satellite.1*
 
 %changelog
+* Thu Dec 03 2026 Sergey Palcheh <minergenon@altlinux.org> 2.4.0-alt1
+- new version 2.4.0
+
 * Tue Nov 24 2026 Sergey Palcheh <minergenon@altlinux.org> 2.3.0-alt1
 - new version 2.3.0
 
