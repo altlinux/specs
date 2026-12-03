@@ -1,5 +1,5 @@
 Name: xfce4-appfinder
-Version: 4.21.1
+Version: 4.21.2
 Release: alt1
 
 Summary: Application finder for the Xfce4 Desktop Environment
@@ -57,6 +57,9 @@ applications on your system.
 %_datadir/metainfo/*.xml
 
 %changelog
+* Fri Dec 04 2026 Mikhail Efremov <sem@altlinux.org> 4.21.2-alt1
+- Updated to 4.21.2.
+
 * Mon Mar 30 2026 Mikhail Efremov <sem@altlinux.org> 4.21.1-alt1
 - Updated to 4.21.1.
 
