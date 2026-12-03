@@ -1,15 +1,14 @@
 %define _unpackaged_files_terminate_build 1
-%define sover 4.3
-%{?optflags_lto:%global optflags_lto %optflags_lto -ffat-lto-objects}
+%define sover 4.4
 
 %ifarch %ix86
-%def_without check
-%else
-%def_with check
+%add_optflags -mfpmath=sse -msse2
 %endif
 
+%def_with check
+
 Name: mapnik
-Version: 4.3.2
+Version: 4.4.0
 Release: alt1
 
 Summary: An open source toolkit for developing mapping applications
@@ -22,16 +21,14 @@ Source: %name-%version.tar
 # gitmodules
 Source1: test_data.tar
 Source2: test_data-visual.tar
-Source3: deps_mapbox_variant.tar
-Source4: deps_mapbox_geometry.tar
-Source5: deps_mapbox_polylabel.tar
-Source6: deps_mapbox_mapnik-vector-tile.tar
+Source3: deps_mapbox_mapnik-vector-tile.tar
 
 Patch: %name-%version-%release.patch
 
 BuildRequires(pre): rpm-macros-cmake
-BuildRequires: gcc-c++
+BuildRequires: rpm-build-cmake
 BuildRequires: cmake
+BuildRequires: gcc-c++
 BuildRequires: boost-devel-headers
 BuildRequires: boost-filesystem-devel
 BuildRequires: boost-program_options-devel
@@ -59,6 +56,9 @@ BuildRequires: libxml2-devel
 BuildRequires: libavif-devel
 BuildRequires: libssl-devel
 BuildRequires: qt6-base-devel
+BuildRequires: mapbox-variant-devel
+BuildRequires: mapbox-geometry-devel
+BuildRequires: polylabel-devel
 BuildRequires: protozero-devel
 BuildRequires: sparsehash-devel
 %if_with check
@@ -128,7 +128,7 @@ BuildArch: noarch
 %summary.
 
 %prep
-%setup -a1 -a2 -a3 -a4 -a5 -a6
+%setup -a1 -a2 -a3
 %autopatch -p1
 rm -r deps/mapnik/sparsehash
 
@@ -136,7 +136,10 @@ rm -r deps/mapnik/sparsehash
 %cmake \
     -DBUILD_TESTING=%{?_with_check:ON}%{!?_with_check:OFF} \
     -DFONTS_INSTALL_DIR=share/fonts \
-    -DUSE_EXTERNAL_MAPBOX_PROTOZERO=ON
+    -DUSE_EXTERNAL_MAPBOX_GEOMETRY=ON \
+    -DUSE_EXTERNAL_MAPBOX_POLYLABEL=ON \
+    -DUSE_EXTERNAL_MAPBOX_PROTOZERO=ON \
+    -DUSE_EXTERNAL_MAPBOX_VARIANT=ON
 %cmake_build
 
 %install
@@ -149,13 +152,11 @@ rm -r %buildroot%_bindir/viewer.ini %buildroot%_datadir/fonts
 %ctest
 
 %files -n lib%name%sover
-%_libdir/lib%name.so.%sover
-%_libdir/lib%name.so.%version
+%_libdir/lib%{name}*.so.%sover
+%_libdir/lib%{name}*.so.%version
 
 %files -n lib%name-devel
-%_libdir/lib%{name}json.a
-%_libdir/lib%{name}wkt.a
-%_libdir/lib%name.so
+%_libdir/lib%{name}*.so
 %_includedir/%name
 %_libdir/cmake/%name
 %_pkgconfigdir/lib%{name}*.pc
@@ -179,6 +180,12 @@ rm -r %buildroot%_bindir/viewer.ini %buildroot%_datadir/fonts
 %doc AUTHORS.md COPYING README.md CHANGELOG.md docs/
 
 %changelog
+* Tue Dec 01 2026 Valery Zabrovsky <brow@altlinux.org> 4.4.0-alt1
+- New version 4.4.0.
+- Unbundle mapbox header-only libs.
+- cmake: Drop STATIC specifier on mapnik::json and mapnik::wkt.
+- Fix failing tests on i586.
+
 * Wed Sep 30 2026 Valery Zabrovsky <brow@altlinux.org> 4.3.2-alt1
 - Revive the package with version 4.3.2.
 - Switch to CMake build.

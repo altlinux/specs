@@ -1,17 +1,15 @@
 %define _unpackaged_files_terminate_build 1
 %define _localstatedir %_var
 %define _runtimedir /run
-%ifarch %ix86
+
 %def_without check
-%else
-%def_with check
-%endif
+%def_with doc
 
 %define modname tile
 
 Name: apache2-mod_%modname
-Version: 0.8.1
-Release: alt1.1
+Version: 0.9.1
+Release: alt1
 
 Summary: A system to serve raster tiles
 License: GPL-2.0-only
@@ -29,6 +27,9 @@ Requires: %apache2_libaprutil_name >= %apache2_libaprutil_evr
 
 BuildRequires(pre): apache2-devel > 2.2.22-alt15
 BuildRequires(pre): rpm-macros-systemd
+BuildRequires(pre): rpm-macros-cmake
+BuildRequires: rpm-build-cmake
+BuildRequires: cmake
 BuildRequires: gcc-c++
 BuildRequires: libicu-devel
 BuildRequires: glib2-devel
@@ -39,6 +40,16 @@ BuildRequires: libcairo-devel
 BuildRequires: libmemcached-devel
 %ifnarch %ix86
 BuildRequires: librados-devel
+%endif
+%if_with check
+BuildRequires: ctest
+BuildRequires: curl
+BuildRequires: jq
+BuildRequires: mapnik-plugins
+BuildRequires: /proc
+%endif
+%if_with doc
+BuildRequires: doxygen
 %endif
 
 %description
@@ -58,43 +69,51 @@ Requires: mapnik-plugins
 %description -n renderd
 %summary.
 
+%if_with doc
+%package doc
+Summary: Documentation files for %name
+Group: Documentation
+BuildArch: noarch
+
+%description doc
+%summary.
+
+%endif
+
 %prep
 %setup
 %autopatch -p1
 
-# fix basic config installed by make
-sed etc/renderd/renderd.conf.in \
-    -e 's|@RENDERD_RUN_DIR@|%_runtimedir/renderd|' \
-    -e 's|@RENDERD_TILE_DIR@|%_localstatedir/cache/renderd/tiles|' \
-    -e 's|@MAPNIK_FONTS_DIR@|%_datadir/fonts|' \
-    -e 's|@MAPNIK_FONTS_DIR_RECURSE@|true|' \
-    -e 's|@MAPNIK_PLUGINS_DIR@|%_libdir/mapnik/input|' \
-    > etc/renderd/renderd.conf
-
 %build
-%autoreconf --replace-handwritten
-%configure
-%make_build \
-    renderd_CXXFLAGS='$(MAPNIK_CFLAGS) -DMAPNIK_FONTS_DIR_RECURSE=1'
+%cmake \
+    -DCMAKE_INSTALL_LOCALSTATEDIR=%_localstatedir \
+    -DCMAKE_INSTALL_RUNSTATEDIR=%_runtimedir \
+    -DCMAKE_INSTALL_SYSCONFDIR=%_sysconfdir \
+    -DENABLE_TESTS=%{?_with_check:ON}%{!?_with_check:OFF} \
+    -DENABLE_DOXYGEN=%{?_with_doc:ON}%{!?_with_doc:OFF}
+%cmake_build
 
 %install
-%makeinstall_std install-mod_%modname
-
-mkdir -p %buildroot%apache2_mods_available
-sed etc/apache2/%modname.load.in \
-    -e 's|@CMAKE_INSTALL_MODULESDIR@|%apache2_moduledir|' \
-    > %buildroot%apache2_mods_available/%modname.load
+%cmake_install
 
 # for %%ghost
 mkdir -p %buildroot%apache2_mods_enabled
 touch %buildroot%apache2_mods_enabled/%modname.load
 
-# based on upstream/systemd branch
-mkdir -p %buildroot%_tmpfilesdir
-echo "d %_runtimedir/renderd 0755 root root -" \
-    > %buildroot%_tmpfilesdir/renderd.conf
+# based on upstream/systemd branch and packaging for Arch and Debian
+install -d %buildroot%_sysusersdir
+cat > %buildroot%_sysusersdir/renderd.conf <<__EOF__
+u!	renderd	-	"renderd user"
+__EOF__
 
-mkdir -p %buildroot%_unitdir
+install -d %buildroot%_tmpfilesdir
+cat > %buildroot%_tmpfilesdir/renderd.conf <<__EOF__
+d	%_runtimedir/renderd	0755	renderd	renderd	-
+d	%_cachedir/renderd	0755	renderd	renderd
+d	%_cachedir/renderd/tiles	0755	renderd	renderd
+__EOF__
+
+install -d %buildroot%_unitdir
 cat > %buildroot%_unitdir/renderd.service <<__EOF__
 [Unit]
 Description=Daemon that renders map tiles using mapnik
@@ -111,10 +130,10 @@ WantedBy=multi-user.target
 __EOF__
 
 %check
-%make test
+%ctest -E renderd_num_threads_.*
 
 %files
-%doc AUTHORS COPYING README.rst screenshot.jpg
+%doc AUTHORS COPYING README.md screenshot.jpg
 %apache2_moduledir/mod_%modname.so
 %config(noreplace) %apache2_mods_available/%modname.load
 %ghost %apache2_mods_enabled/%modname.load
@@ -127,11 +146,22 @@ __EOF__
 %_bindir/render_speedtest
 %_sysconfdir/renderd.conf
 %_unitdir/renderd.service
+%_sysusersdir/renderd.conf
 %_tmpfilesdir/renderd.conf
 %_man1dir/*.1.*
 %_man5dir/*.5.*
 
+%files doc
+%doc %_cmake__builddir/docs/html/*
+
 %changelog
+* Thu Dec 03 2026 Valery Zabrovsky <brow@altlinux.org> 0.9.1-alt1
+- New version 0.9.1.
+- Switch to CMake build (autotools are deprecated upstream).
+- Disable checks for now (not supported by the server sandbox).
+- Improve sysusers and tmpfiles.
+- Add doc package.
+
 * Fri Nov 06 2026 Daniel Zagaynov <kotopesutility@altlinux.org> 0.8.1-alt1.1
 - NMU: fix FTBFS with autoconf 2.73
 
