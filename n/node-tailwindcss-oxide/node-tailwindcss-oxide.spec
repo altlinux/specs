@@ -1,5 +1,5 @@
 Name: node-tailwindcss-oxide
-Version: 4.3.3
+Version: 4.3.5
 Release: alt1
 
 Summary: Native Node.js module for Tailwind CSS
@@ -49,5 +49,8 @@ node %buildroot%nodejs_sitelib/@tailwindcss/oxide/smoke-test.js
 %nodejs_sitelib/@tailwindcss/oxide/
 
 %changelog
+* Thu Dec 03 2026 Vitaly Lipatov <lav@altlinux.ru> 4.3.5-alt1
+- new version 4.3.5
+
 * Sun Nov 29 2026 Vitaly Lipatov <lav@altlinux.ru> 4.3.3-alt1
 - initial build for Sisyphus
