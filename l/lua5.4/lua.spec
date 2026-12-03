@@ -3,11 +3,11 @@
 %define oname lua
 %global major_version 5.4
 %global current_lua_version %major_version
-%global test_version 5.4.7
+%global test_version 5.4.9
 
 Name: lua%major_version
-Version: %major_version.7
-Release: alt2
+Version: %major_version.9
+Release: alt1
 
 Summary: Powerful light-weight programming language
 License: MIT
@@ -200,7 +200,7 @@ echo lua-devel-static >%buildroot%_sysconfdir/buildreqs/packages/substitute.d/li
 %_man1dir/lua*.1*
 
 %files doc
-%doc doc/*.html doc/*.css doc/*.gif doc/*.png
+%doc doc/*.html doc/*.css doc/*.png
 
 %files -n lib%name
 %doc COPYRIGHT README
@@ -220,6 +220,9 @@ echo lua-devel-static >%buildroot%_sysconfdir/buildreqs/packages/substitute.d/li
 %config %_sysconfdir/buildreqs/packages/substitute.d/lib%name-devel-static
 
 %changelog
+* Thu Dec 03 2026 Daniel Zagaynov <kotopesutility@altlinux.org> 5.4.9-alt1
+- 5.4.9.
+
 * Wed Sep 11 2024 Ivan A. Melnikov <iv@altlinux.org> 5.4.7-alt2
 - Add loongarch64 support (thx asheplyakov@).
 
