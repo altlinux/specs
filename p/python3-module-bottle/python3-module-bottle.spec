@@ -1,7 +1,7 @@
 %define oname bottle
 
 Name: python3-module-%oname
-Version: 0.13.4
+Version: 0.13.5
 Release: alt1
 Epoch: 1
 
@@ -66,6 +66,9 @@ This package contains documentation for %oname.
 
 
 %changelog
+* Thu Dec 03 2026 Vitaly Lipatov <lav@altlinux.ru> 1:0.13.5-alt1
+- new version 0.13.5
+
 * Mon Mar 09 2026 Vitaly Lipatov <lav@altlinux.ru> 1:0.13.4-alt1
 - new version 0.13.4
 
