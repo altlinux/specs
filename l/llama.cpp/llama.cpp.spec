@@ -13,7 +13,7 @@
 %def_with vulkan
 
 Name: llama.cpp
-Version: 1.0.0
+Version: 1.1.0
 Release: alt1
 Epoch: 2
 Summary: LLM inference in C/C++
@@ -290,6 +290,9 @@ llama-completion -m /usr/share/tinyllamas/stories260K.gguf -p "Once upon a time"
 %endif
 
 %changelog
+* Thu Dec 03 2026 Anton Farygin <rider@altlinux.org> 2:1.1.0-alt1
+- Update to v1.1.0.
+
 * Mon Nov 16 2026 Anton Farygin <rider@altlinux.org> 2:1.0.0-alt1
 - Update to v1.0.0.
 - Rename the runtime library package to libllama1 (Shared Libs Policy).
