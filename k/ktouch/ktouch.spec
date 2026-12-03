@@ -2,7 +2,7 @@
 
 Name: %rname
 Version: 26.08.2
-Release: alt2
+Release: alt3
 %K6init
 
 Group: Education
@@ -46,7 +46,7 @@ for f in %SOURCE10 %SOURCE11 ; do
     LNG=`echo "$f" | sed -e 's|.*-||' -e 's|\..*||'`
     for c in data/courses/${LNG}*.xml ; do
 	while read w ; do
-	    sed -i "/\b${w}\b/s/${w}//g" $c
+	    LC_ALL=en_US.UTF-8 sed -i "/\b${w}\b/s/${w}//g" $c
 	done < $f
     done
 done
@@ -71,6 +71,9 @@ done
 %_datadir/metainfo/*.xml
 
 %changelog
+* Thu Dec 03 2026 Sergey V Turchin <zerg@altlinux.org> 26.08.2-alt3
+- fix to clean courses from potentially offensive words (closes: 61744)
+
 * Thu Nov 19 2026 Sergey V Turchin <zerg@altlinux.org> 26.08.2-alt2
 - clean courses from potentially offensive words
 
