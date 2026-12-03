@@ -8,7 +8,7 @@
 %define zsh_completionsdir %_datadir/zsh/site-functions
 
 Name: %pypi_name
-Version: 0.17.3
+Version: 0.17.6
 Release: alt1
 
 Summary: An extremely fast Python linter, written in Rust
@@ -103,6 +103,9 @@ mv %buildroot%python3_sitelibdir/* %buildroot%python3_sitelibdir_noarch/
 %python3_sitelibdir_noarch/%{pyproject_distinfo %pypi_name}/
 
 %changelog
+* Fri Dec 04 2026 Anton Zhukharev <ancieg@altlinux.org> 0.17.6-alt1
+- Updated to 0.17.6.
+
 * Sun Nov 01 2026 Anton Zhukharev <ancieg@altlinux.org> 0.17.3-alt1
 - Updated to 0.17.3.
 - Separated ty from ruff.
