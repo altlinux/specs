@@ -7,7 +7,7 @@
 
 Name: control++
 Version: 0.25.1
-Release: alt1
+Release: alt2
 
 Summary: System configuration tool
 License: GPLv3
@@ -91,7 +91,9 @@ cp readme.txt %{buildroot}%{_defaultdocdir}/%{name}
 cp -r tests/* %{buildroot}%{testsdir}
 
 %post
-install -m 0644 /dev/null %{statedir}/.current_mode.conf
+if [ ! -e %{statedir}/.current_mode.conf ]; then
+    install -m 0644 /dev/null %{statedir}/.current_mode.conf
+fi
 
 %post -n %{name}-checkinstall
 %{testsdir}/run --targets all --mode checkinstall
@@ -121,6 +123,10 @@ install -m 0644 /dev/null %{statedir}/.current_mode.conf
 # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
 %changelog
+* Thu Dec 03 2026 Alexey Appolonov <alexey@altlinux.org> 0.25.1-alt2
+- Kept the existing ".current_mode.conf" file as is at package upgrade
+  (Closes: #61755).
+
 * Mon Nov 30 2026 Alexey Appolonov <alexey@altlinux.org> 0.25.1-alt1
 - Fix a regression of OVE-20261127-0015: Scripts with a shebang don't run
   (Closes: #61720);
