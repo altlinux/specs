@@ -7,7 +7,7 @@
 %def_enable lua
 
 Name: haproxy
-Version: 3.4.8
+Version: 3.4.9
 Release: alt1
 
 Summary: HA-Proxy is a TCP/HTTP reverse proxy for high availability environments
@@ -105,6 +105,9 @@ cp -p examples/errorfiles/* %buildroot%haproxy_datadir/
 %attr(-,%haproxy_user,%haproxy_group) %dir %haproxy_home
 
 %changelog
+* Thu Dec 03 2026 Anton Farygin <rider@altlinux.org> 3.4.9-alt1
+- 3.4.8 -> 3.4.9
+
 * Mon Nov 23 2026 Anton Farygin <rider@altlinux.org> 3.4.8-alt1
 - 3.4.7 -> 3.4.8
 
