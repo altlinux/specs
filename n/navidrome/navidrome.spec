@@ -1,9 +1,9 @@
 %global _unpackaged_files_terminate_build 1
 %global import_path github.com/navidrome/navidrome
-%global commit_hash 1011457
+%global commit_hash b2debbb
 
 Name: navidrome
-Version: 0.64.2
+Version: 0.65.0
 Release: alt1
 Summary: Modern Music Server and Streamer compatible with Subsonic/Airsonic
 License: GPL-3.0
@@ -79,6 +79,9 @@ install -m 0644 %SOURCE5 %buildroot%_unitdir/navidrome.service
 %dir %attr(750, navidrome, navidrome) %_sharedstatedir/navidrome
 
 %changelog
+* Thu Dec 03 2026 Alexander Makeenkov <amakeenk@altlinux.org> 0.65.0-alt1
+- Updated to version 0.65.0.
+
 * Sat Oct 10 2026 Alexander Makeenkov <amakeenk@altlinux.org> 0.64.2-alt1
 - Updated to version 0.64.2.
 
