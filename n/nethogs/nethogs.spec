@@ -1,5 +1,5 @@
 Name: nethogs
-Version: 0.8.8
+Version: 0.9.0
 Release: alt1
 
 Summary: net top
@@ -63,6 +63,9 @@ install -pDm755 %SOURCE1 %buildroot%_controldir/%name
 %make PREFIX=%_usr GCC="g++" CFLAGS="%optflags -I%_includedir/ncurses"
 
 %changelog
+* Thu Dec 03 2026 Anton Farygin <rider@altlinux.org> 0.9.0-alt1
+- 0.8.8 -> 0.9.0
+
 * Thu Jul 10 2025 Fr. Br. George <george@altlinux.org> 0.8.8-alt1
 - Update to 0.8.8
 - Add control help
