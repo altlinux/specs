@@ -2,7 +2,7 @@
 
 # TODO: add .pc-file to libhiredis-devel (to build with one)
 Name: rspamd
-Version: 4.3.0
+Version: 4.3.1
 Release: alt1
 
 Summary: Fast and modular antispam system written in C
@@ -140,6 +140,9 @@ install -pD -m 0644 %SOURCE5 %buildroot%_logrotatedir/%name
 %dir %attr(0770,root,rspamd) %_logdir/rspamd
 
 %changelog
+* Thu Nov 26 2026 Vitaly Lipatov <lav@altlinux.ru> 4.3.1-alt1
+- new version 4.3.1
+
 * Fri Nov 20 2026 Vitaly Lipatov <lav@altlinux.ru> 4.3.0-alt1
 - new version 4.3.0
 
