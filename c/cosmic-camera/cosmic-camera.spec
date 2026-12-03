@@ -4,7 +4,7 @@
 %define __name cosmic-ext-%_name
 %define binary_name %_name
 %define rdn_name io.github.cosmic_utils.%_name
-%define ver_major 1.11
+%define ver_major 1.12
 %define beta %nil
 
 %def_disable bootstrap
@@ -78,6 +78,9 @@ export TURBOJPEG_SOURCE=pkg-config
 %doc README*
 
 %changelog
+* Thu Dec 03 2026 Yuri N. Sedunov <aris@altlinux.org> 1.12.0-alt1
+- 1.12.0
+
 * Sat Nov 07 2026 Yuri N. Sedunov <aris@altlinux.org> 1.11.0-alt1
 - 1.11.0
 
