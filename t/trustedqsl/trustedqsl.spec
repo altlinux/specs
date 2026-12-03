@@ -1,5 +1,5 @@
 Name:    trustedqsl
-Version: 2.8.7
+Version: 2.8.8
 Release: alt1
 Summary: TrustedQSL ham-radio applications
 
@@ -96,6 +96,9 @@ rm -f %buildroot%_datadir/locale/*/LC_MESSAGES/wxstd.mo
 %_libdir/libtqsllib.so
 
 %changelog
+* Thu Dec 03 2026 Andrey Cherepanov <cas@altlinux.org> 2.8.8-alt1
+- New version.
+
 * Wed Oct 21 2026 Andrey Cherepanov <cas@altlinux.org> 2.8.7-alt1
 - New version.
 
