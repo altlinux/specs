@@ -1,6 +1,6 @@
 Name: zstd
 Version: 1.6.0
-Release: alt2
+Release: alt3
 Summary: Zstd compression library and tools
 License: BSD-3-Clause or GPL-2.0-only
 Group: Archiving/Compression
@@ -105,6 +105,13 @@ export CXXFLAGS="$CFLAGS"
 # profile-guided optimization (PGO) build
 # HASH_DIR is specified to use the same for tests
 %make_build HASH_DIR=zstd_build -C programs zstd-pgo %make_params MOREFLAGS="-fprofile-correction"
+# gcc may write .d dep files slightly after the corresponding .o files; when
+# they land on different mtime seconds, make in %check (which reuses
+# HASH_DIR=zstd_build with tests' DEBUGLEVEL=2) sees such objects as stale and
+# recompiles them, mixing DEBUGLEVEL=0/2 objects and breaking the link of
+# obj/zstd_build/zstd with undefined ZSTD_pthread_mutex_* references.
+# Keep the PGO artifacts up-to-date so %check reuses the PGO binary as-is.
+touch programs/obj/zstd_build/*.o programs/obj/zstd_build/zstd
 # the rest is built without PGO
 %make_build -C lib all %make_params
 %{?!_disable_pzstd:%make_build -C contrib/pzstd %make_params}
@@ -137,6 +144,7 @@ CFLAGS="%optflags $(getconf LFS_CFLAGS)"
 unset CC CXX
 cmake \
 	-DCMAKE_POLICY_VERSION_MINIMUM=3.5 \
+	-DBUILD_SHARED_LIBS:BOOL=ON \
 	-DCMAKE_SKIP_INSTALL_RPATH:BOOL=yes \
 	-DCMAKE_C_FLAGS:STRING="$CFLAGS" \
 	-DCMAKE_CXX_FLAGS:STRING="$CFLAGS" \
@@ -152,12 +160,15 @@ cmake \
 	-S build/cmake
 # Install cmake files only
 sed -i '1i set(CMAKE_INSTALL_LOCAL_ONLY TRUE)' cmake_install.cmake
+# Install cmake files only (into a scratch dir: to be sure that
+# the library and program artifacts will not be installed).
+# BUILD_SHARED_LIBS makes the default zstd::libzstd target reference the
+# shared library; otherwise find_package(zstd) fails for users of
+# libzstd-devel alone: zstdTargets.cmake references zstd::libzstd_static,
+# which is only available with libzstd-devel-static.
+# See https://bugzilla.altlinux.org/59892.
 mkdir cmake_files_install
 DESTDIR=cmake_files_install cmake --install . --verbose
-# Make message non-fatal (otherwise it fails if libzstd.a not found).
-# See https://bugzilla.altlinux.org/59892.
-sed -i 's/message(FATAL_ERROR "The imported target/message(WARNING "The imported target/' \
-	cmake_files_install/%_libdir/cmake/zstd/zstdTargets.cmake
 cp -a cmake_files_install/%_libdir/cmake %buildroot%_libdir/
 
 %set_verify_elf_method strict
@@ -192,11 +203,17 @@ export CXXFLAGS="$CFLAGS"
 %_libdir/*.so
 %_pkgconfigdir/*.pc
 %_libdir/cmake/*
+%exclude %_libdir/cmake/%name/zstdTargets_static*.cmake
 
 %files -n lib%name-devel-static
 %_libdir/*.a
+%_libdir/cmake/%name/zstdTargets_static*.cmake
 
 %changelog
+* Thu Dec 03 2026 Mikhail Efremov <sem@altlinux.org> 1.6.0-alt3
+- cmake: point default zstd::libzstd target to the shared library.
+- Keep PGO build artifacts up-to-date for %%check.
+
 * Mon Nov 30 2026 Mikhail Efremov <sem@altlinux.org> 1.6.0-alt2
 - Fixed build on 32bit arches.
 
