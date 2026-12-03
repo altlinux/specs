@@ -9,7 +9,7 @@
 
 Name: altcenter
 Version: 1.0
-Release: alt0.52
+Release: alt0.53
 Epoch: 1
 Summary: Application for show information and configure system
 
@@ -61,6 +61,14 @@ Available plugins:
 %_sysconfdir/xdg/autostart/%name.desktop
 
 %changelog
+* Thu Dec 03 2026 Andrey Cherepanov <cas@altlinux.org> 1:1.0-alt0.53
+- Report: added system log ownership information.
+- Password policy: fixed N0-N4 threshold validation (ALT #61667).
+- Change password: fixed password policy compliance checks (ALT #61672).
+- FSTEC: aligned BPF sysctl recommendation with 2022 guidelines.
+- SSH settings: normalized whitespace (ALT #61622).
+- Hardware: added system and motherboard serial numbers.
+
 * Sat Nov 21 2026 Andrey Cherepanov <cas@altlinux.org> 1:1.0-alt0.52
 - Report: added SSH status and autostart.
 - SSH settings: added SSH enable/disable control.
