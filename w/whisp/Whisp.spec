@@ -2,7 +2,7 @@
 %define oname io.github.tanaybhomia.Whisp
 
 Name: whisp
-Version: 1.7.0
+Version: 1.8.0
 Release: alt1
 
 Summary: Spatial canvas for capturing fleeting thoughts
@@ -54,6 +54,9 @@ Markdown editing, built natively with GTK4 and Libadwaita.
 %_datadir/gnome-shell/search-providers/%oname-search-provider.ini
 
 %changelog
+* Fri Dec 04 2026 Aleksandr Shamaraev <shad@altlinux.org> 1.8.0-alt1
+- 1.7.0 -> 1.8.0
+
 * Sun Nov 15 2026 Aleksandr Shamaraev <shad@altlinux.org> 1.7.0-alt1
 - 1.6.1 -> 1.7.0
 - changed summary and description
