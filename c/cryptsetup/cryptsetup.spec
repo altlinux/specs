@@ -12,7 +12,7 @@
 %define _tmpfilesdir %(pkg-config --variable=tmpfilesdir systemd 2>/dev/null)
 
 Name: cryptsetup
-Version: 2.8.4
+Version: 2.8.9
 Release: alt1
 
 Summary: Utility to setup a encrypted disks with LUKS support
@@ -247,6 +247,9 @@ rm -rf %buildroot%_libdir/%name/*.la
 %_sbindir/cryptsetup-ssh
 
 %changelog
+* Mon Nov 30 2026 Alexey Shabalin <shaba@altlinux.org> 2.8.9-alt1
+- 2.8.9.
+
 * Fri Feb 20 2026 Alexey Shabalin <shaba@altlinux.org> 2.8.4-alt1
 - 2.8.4.
 

@@ -1,8 +1,9 @@
 %define _unpackaged_files_terminate_build 1
 %{?optflags_lto:%global optflags_lto %optflags_lto -ffat-lto-objects}
+%undefine _configure_gettext
 
-%define lvm2version 2.03.38
-%define dmversion 1.02.212
+%define lvm2version 2.03.44
+%define dmversion 1.02.218
 
 %define _runtimedir /run
 %define _lockdir /run/lock
@@ -27,7 +28,6 @@
 %def_disable vdo
 %endif
 %def_enable writecache
-%def_enable cmirrord
 %def_enable cmdlib
 
 %if_enabled lvmlockd
@@ -42,7 +42,8 @@ Release: alt1
 License: GPLv2+ AND LGPL-2.1+
 
 Group: System/Base
-Url: http://sources.redhat.com/lvm2
+Url: https://sourceware.org/lvm2/
+Vcs: https://gitlab.com/lvmteam/lvm2.git
 Source: %name-%version.tar
 
 Source3: lvm2-monitor.init
@@ -60,7 +61,8 @@ Requires: liblvm2  = %{lvm2version}-%{release}
 BuildRequires(pre): rpm-build-python3
 BuildRequires: gcc-c++
 BuildRequires: libreadline-devel libtinfo-devel libudev-devel CUnit-devel
-BuildRequires: libaio-devel
+BuildRequires: libaio-devel liburing-devel
+BuildRequires: libxfs-devel
 # libudev-devel >= 205 required for udev-systemd-background-jobs
 BuildRequires: libudev-devel >= 205
 BuildRequires: systemd-devel >= 234
@@ -68,13 +70,12 @@ BuildRequires: autoconf-archive
 %{?_enable_thin:BuildRequires: thin-provisioning-tools >= 0.7.0}
 %{?_enable_thin:Requires: thin-provisioning-tools >= 0.7.0}
 %{?_enable_lvmdbusd:BuildRequires: python3-devel python3-module-setuptools python3-module-dbus python3-module-pyudev}
-%{?_enable_static:BuildRequires: libreadline-devel-static libtinfo-devel-static libaio-devel-static libblkid-devel-static}
+%{?_enable_static:BuildRequires: libreadline-devel-static libtinfo-devel-static libblkid-devel-static libatomic-devel-static}
 %{?_enable_selinux:BuildRequires: libselinux-devel libsepol-devel}
 %{?_enable_blkid_wiping:BuildRequires: libblkid-devel >= 2.24}
 %{?_enable_libnvme:BuildRequires: libnvme-devel >= 1.4}
 %{?_enable_lvmlockd_sanlock:BuildRequires: sanlock-devel >= 3.3.0}
 %{?_enable_lvmlockd_dlm:BuildRequires: libdlm-devel >= 4.0.9}
-%{?_enable_cmirrord:BuildRequires: libcorosync-devel}
 %{?_enable_vdo:BuildRequires: vdo}
 
 %description
@@ -207,18 +208,6 @@ Requires: %name = %lvm2version-%release
 %description lockd
 LVM commands use lvmlockd to coordinate access to shared storage.
 
-%package cmirrord
-Summary: Daemon for device-mapper-based clustered mirrors
-Group: System/Base
-Provides: cmirror = %lvm2version-%release
-Provides: %name-cmirror = %lvm2version-%release
-Requires: corosync >= 1.99.9
-Requires: dmsetup = %dmversion-%release
-Requires: resource-agents >= 3.9.5
- 
-%description cmirrord
-Daemon providing device-mapper-based mirrors in a shared-storage cluster.
-
 %package dbusd
 Summary: LVM2 D-Bus daemon
 License: GPLv2
@@ -238,11 +227,14 @@ sed -i '/-Wmissing-parameter-type/d' make.tmpl.in
 %endif
 
 %build
-%autoreconf
+%autoreconf -Wno-obsolete
 export ac_cv_path_MODPROBE_CMD=%_sbindir/modprobe
 
 %if_enabled static
 %configure \
+	--without-libaio \
+	--without-liburing \
+	--with-default-io-engine=sync \
 	--disable-readline \
 	--disable-selinux \
 	--disable-blkid_wiping \
@@ -279,6 +271,9 @@ mv libdm/ioctl/libdevmapper.a .
 # dynamic
 
 %configure \
+	--with-libaio \
+	--with-liburing \
+	--with-default-io-engine=auto \
 	%{subst_enable selinux} \
 	--disable-static_link \
 	--enable-readline \
@@ -296,7 +291,6 @@ mv libdm/ioctl/libdevmapper.a .
 	--with-udevdir=%_udevrulesdir \
 	%{subst_enable lvmpolld} \
 	%{subst_enable dmfilemapd} \
-	%{subst_enable cmirrord} \
 	--enable-udev_sync \
 	%{subst_enable blkid_wiping} \
 	%{?_enable_lvmlockd_dlm:--enable-lvmlockd-dlm --enable-lvmlockd-dlmcontrol} \
@@ -375,17 +369,11 @@ install -m 0755 %SOURCE6 %buildroot%_initdir/lvm2-lvmpolld
 %exclude %_sbindir/dmstats
 %exclude %_sbindir/blkdeactivate
 %exclude %_sbindir/dmeventd
-%if_enabled cmirrord
-%exclude %_sbindir/cmirrord
-%endif
 %{?_enable_static:%exclude %_sbindir/*.static}
 %_mandir/man?/*
 %exclude %_man8dir/dmsetup*
 %exclude %_man8dir/dmstats*
 %exclude %_man8dir/blkdeactivate*
-%if_enabled cmirrord
-%exclude %_man8dir/cmirrord*
-%endif
 %config(noreplace) %_sysconfdir/lvm/lvm.conf
 %config(noreplace) %_sysconfdir/lvm/lvmlocal.conf
 %config(noreplace) %verify(not md5 mtime size) %_sysconfdir/lvm/profile/*.profile
@@ -474,13 +462,6 @@ install -m 0755 %SOURCE6 %buildroot%_initdir/lvm2-lvmpolld
 #%_initdir/lvmlock*
 %endif
 
-%if_enabled cmirrord
-%files cmirrord
-%_sbindir/cmirrord
-%_man8dir/cmirrord*
-%_unitdir/lvm2-cmirrord.service
-%endif
-
 %if_enabled lvmdbusd
 %files dbusd
 %_sbindir/lvmdbusd
@@ -492,6 +473,21 @@ install -m 0755 %SOURCE6 %buildroot%_initdir/lvm2-lvmpolld
 %endif
 
 %changelog
+* Fri Nov 27 2026 Alexey Shabalin <shaba@altlinux.org> 2.03.44-alt1
+- 2.03.44.
+- Removed the cmirrord subpackage after upstream dropped clustered mirror
+  log support.
+- Enabled io_uring and automatic I/O engine selection in the dynamic
+  build.
+- Built lvm.static without libaio and selected synchronous I/O by default.
+- Fixed static linking with GCC 16 by adding the static libatomic library.
+- Built with XFS headers to query the size of mounted XFS file systems.
+- Matched mounted Btrfs file systems by block device in fsadm.
+- Backported fixes for metadata write alignment, RAID integrity sizing,
+  and device-mapper control node initialization (LVM2 rhel-10.4).
+- Backported fixes for offline file system resizing, activation rollback,
+  and thin pool recovery (LVM2 main).
+
 * Mon Jan 12 2026 Alexey Shabalin <shaba@altlinux.org> 2.03.38-alt1
 - 2.03.38
 

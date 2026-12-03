@@ -2,22 +2,21 @@
 %define _localstatedir /var
 
 Name: sanlock
-Version: 4.2.0
+Version: 5.1.1
 Release: alt1
 Summary: A shared storage lock manager
 
 Group: System/Configuration/Other
 License: GPLv2 and GPLv2+ and LGPLv2+
-Url: https://pagure.io/sanlock
-
+Url: https://codeberg.org/sanlock/sanlock
+Vcs: https://codeberg.org/sanlock/sanlock.git
 Source: %name-%version.tar
 Patch1: %name-%version-%release.patch
 
 Requires: lib%name = %version-%release
 
 BuildRequires(pre): rpm-build-python3
-BuildRequires: libblkid-devel libuuid-devel libaio-devel
-BuildRequires: python3-devel python3(setuptools)
+BuildRequires: libblkid-devel libuuid-devel libaio-devel libdevmapper-devel
 
 %description
 The sanlock daemon manages leases for applications running on a cluster
@@ -42,35 +41,6 @@ Requires: lib%name = %version-%release
 The %name-devel package contains libraries and header files for
 developing applications that use %name.
 
-%package -n python3-module-%name
-Summary: Python bindings for the sanlock library
-Group: Development/Python3
-
-%description -n python3-module-%name
-The %name-python package contains a module that permits applications
-written in the Python programming language to use the interface
-supplied by the sanlock library.
-
-%package -n fence-sanlock
-Summary: Fence agent using sanlock and wdmd
-Group: System/Configuration/Other
-Requires: %name = %version-%release
-
-%description -n fence-sanlock
-The fence-sanlock package contains the fence agent and
-daemon for using sanlock and wdmd as a cluster fence agent.
-
-%package -n sanlk-reset
-Summary: Host reset daemon and client using sanlock
-Group: System/Configuration/Other
-Requires: %name = %version-%release
-
-%description -n sanlk-reset
-The sanlk-reset package contains the reset daemon and client.
-A cooperating host running the daemon can be reset by a host
-running the client, so long as both maintain access to a
-common sanlock lockspace.
-
 %prep
 %setup
 %patch1 -p1
@@ -80,9 +50,6 @@ common sanlock lockspace.
 # upstream does not support _smp_mflags
 CFLAGS=$RPM_OPT_FLAGS make -C wdmd
 CFLAGS=$RPM_OPT_FLAGS make -C src
-CFLAGS=$RPM_OPT_FLAGS make -C python
-CFLAGS=$RPM_OPT_FLAGS make -C fence_sanlock
-CFLAGS=$RPM_OPT_FLAGS make -C reset
 
 %install
 make -C src \
@@ -91,29 +58,13 @@ make -C src \
 make -C wdmd \
         install LIBDIR=%_libdir \
         DESTDIR=%buildroot
-make -C python \
-        install LIBDIR=%_libdir \
-        DESTDIR=%buildroot
-make -C fence_sanlock \
-        install LIBDIR=%_libdir \
-        DESTDIR=%buildroot
-make -C reset \
-        install LIBDIR=%_libdir \
-        DESTDIR=%buildroot
 
-install -D -m 0644 init.d/sanlock.service.native %buildroot%_unitdir/sanlock.service
+install -D -m 0644 init.d/sanlock.service %buildroot%_unitdir/sanlock.service
 install -D -m 0644 init.d/sanlock.tmpfile %buildroot%_tmpfilesdir/sanlock.conf
-install -D -m 0755 init.d/sanlock %buildroot%_initddir/sanlock
 install -D -m 0644 init.d/wdmd.service %buildroot%_unitdir/wdmd.service
 install -D -m 0644 init.d/wdmd.tmpfile %buildroot%_tmpfilesdir/wdmd.conf
 install -D -m 0644 init.d/wdmd.module %buildroot%_modulesloaddir/wdmd.conf
-install -D -m 0755 init.d/wdmd %buildroot%_initddir/wdmd
 install -D -m 0755 init.d/systemd-wdmd %buildroot%_systemd_util_dir/systemd-wdmd
-install -D -m 0644 init.d/fence_sanlockd.service %buildroot%_unitdir/fence_sanlockd.service
-install -D -m 0644 init.d/fence_sanlockd.tmpfile %buildroot%_tmpfilesdir/fence_sanlockd.conf
-install -D -m 0755 init.d/fence_sanlockd %buildroot%_initddir/fence_sanlockd
-install -D -m 0644 init.d/sanlk-resetd.service %buildroot%_unitdir/sanlk-resetd.service
-install -D -m 0755 init.d/sanlk-resetd %buildroot%_initddir/sanlk-resetd
 
 install -D -m 0644 src/logrotate.sanlock \
         %buildroot/etc/logrotate.d/sanlock
@@ -138,18 +89,6 @@ useradd -r -d -M /run/%name -s /bin/false -c "sanlock user" -g %name -G disk %na
 %preun_service wdmd
 %preun_service sanlock
 
-%post -n fence-sanlock
-%post_service fence_sanlockd
-
-%preun -n fence-sanlock
-%preun_service fence_sanlockd
-
-%post -n sanlk-reset
-%post_service sanlk-resetd
-
-%preun -n sanlk-reset
-%preun_service sanlk-resetd
-
 %files
 %_unitdir/sanlock.service
 %_tmpfilesdir/sanlock.conf
@@ -157,8 +96,6 @@ useradd -r -d -M /run/%name -s /bin/false -c "sanlock user" -g %name -G disk %na
 %_systemd_util_dir/systemd-wdmd
 %_tmpfilesdir/wdmd.conf
 %_modulesloaddir/wdmd.conf
-%_initddir/sanlock
-%_initddir/wdmd
 %_sbindir/sanlock
 %_sbindir/wdmd
 %dir /etc/wdmd.d
@@ -178,25 +115,12 @@ useradd -r -d -M /run/%name -s /bin/false -c "sanlock user" -g %name -G disk %na
 %_includedir/*
 %_pkgconfigdir/*
 
-%files -n python3-module-%name
-%python3_sitelibdir/*
-
-%files -n fence-sanlock
-%_unitdir/fence_sanlockd.service
-%_tmpfilesdir/fence_sanlockd.conf
-%_initddir/fence_sanlockd
-%_sbindir/fence_sanlock
-%_sbindir/fence_sanlockd
-%_man8dir/fence_sanlock*
-
-%files -n sanlk-reset
-%_sbindir/sanlk-reset
-%_sbindir/sanlk-resetd
-%_initddir/sanlk-resetd
-%_unitdir/sanlk-resetd.service
-%_man8dir/sanlk-reset*
-
 %changelog
+* Fri Nov 27 2026 Alexey Shabalin <shaba@altlinux.org> 5.1.1-alt1
+- 5.1.1
+- Remove fence, reset, python subpackages
+- Remove support sysvinit.
+
 * Tue Nov 25 2025 Alexey Shabalin <shaba@altlinux.org> 4.2.0-alt1
 - 4.2.0
 

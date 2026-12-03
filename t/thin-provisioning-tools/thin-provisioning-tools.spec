@@ -1,11 +1,12 @@
 
 Summary: A suite of tools for manipulating the metadata of the dm-thin device-mapper target.
 Name: thin-provisioning-tools
-Version: 1.3.1
+Version: 1.3.4
 Release: alt1
 License: GPLv3+
 Group: System/Base
-Url: https://github.com/jthornber/thin-provisioning-tools
+Url: https://github.com/device-mapper-utils/thin-provisioning-tools
+Vcs: https://github.com/device-mapper-utils/thin-provisioning-tools.git
 Source: %name-%version.tar
 Patch: %name-%version-%release.patch
 
@@ -45,6 +46,9 @@ snapshot eras
 %_sbindir/*
 
 %changelog
+* Fri Nov 27 2026 Alexey Shabalin <shaba@altlinux.org> 1.3.4-alt1
+- New version 1.3.4.
+
 * Tue Nov 25 2025 Alexey Shabalin <shaba@altlinux.org> 1.3.1-alt1
 - New version 1.3.1.
 
