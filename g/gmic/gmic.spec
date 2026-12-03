@@ -16,12 +16,12 @@
 # no tags
 %define zart_ver 2c43c4c
 # https://github.com/GreycLab/gmic-qt
-%define gmic_qt_ver v.3.5.0-19-g761ae5d
+%define gmic_qt_ver v.3.5.0-83-g2954d62
 # https://github.com/GreycLab/gmic-community.git
-%define gmic_comm_ver gmic-3.4.3-996-g4dd0ebc0
+%define gmic_comm_ver gmic-3.4.3-1042-g3302d496
 
 Name: gmic
-Version: 4.0.8
+Version: 4.1.0
 Release: alt1
 
 Summary: GREYC's Magic Image Converter
@@ -228,6 +228,9 @@ popd
 %gimpplugindir/plug-ins/%{name}_gimp_qt/%{name}_gimp_qt}
 
 %changelog
+* Thu Dec 03 2026 Yuri N. Sedunov <aris@altlinux.org> 4.1.0-alt1
+- 4.1.0
+
 * Fri Nov 20 2026 Yuri N. Sedunov <aris@altlinux.org> 4.0.8-alt1
 - 4.0.8
 
