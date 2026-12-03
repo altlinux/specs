@@ -1,5 +1,5 @@
 Name: supertux2
-Version: 0.7.0
+Version: 0.7.0.1
 Release: alt1
 
 Summary: Classic 2D jump'n run sidescroller game in a Super Mario style
@@ -114,6 +114,9 @@ rm -rf %buildroot/%_docdir/supertux2/
 %exclude %_datadir/supertux2/sounds/normalize.sh
 
 %changelog
+* Thu Dec 03 2026 Leontiy Volodin <lvol@altlinux.org> 0.7.0.1-alt1
+- New version 0.7.0.1.
+
 * Sun Mar 22 2026 Anton Midyukov <antohami@altlinux.org> 0.7.0-alt1
 - New version 0.7.0.
 - supertux2-data: add runtime dependency on supertux2.
