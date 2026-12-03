@@ -2,7 +2,7 @@
 %define nameD markitdown
 
 Name: %nameD
-Version: 0.1.9
+Version: 0.1.10
 Release: alt1
 
 Summary: Python tool for converting files and office documents to Markdown
@@ -29,6 +29,31 @@ Summary: Python module for %nameD
 %description -n python3-module-%nameD
 Python module for %nameD
 
+%package -n %nameD-mcp
+Group:   Development/Python3
+Summary: An MCP server for the "markitdown" library
+%description -n %nameD-mcp
+An MCP server for the "markitdown" library.
+
+%package -n python3-module-%nameD-mcp
+Group:   Development/Python3
+Requires: %nameD-mcp = %EVR
+Summary: Python module for %nameD-mcp
+%description -n python3-module-%nameD-mcp
+Python module for %nameD-mcp
+
+%package -n python3-module-%nameD-ocr
+Group:   Development/Python3
+Summary: OCR plugin for MarkItDown
+%description -n python3-module-%nameD-ocr
+OCR plugin for MarkItDown - Extracts text from images in PDF, DOCX, PPTX, and XLSX via LLM Vision
+
+%package -n python3-module-%nameD-sample-plugin
+Group:   Development/Python3
+Summary: A sample plugin for the "markitdown" library
+%description -n python3-module-%nameD-sample-plugin
+A sample plugin for the "markitdown" library.
+
 %prep
 %setup
 
@@ -37,8 +62,33 @@ pushd packages/markitdown
 %pyproject_build
 popd
 
+pushd packages/markitdown-mcp
+%pyproject_build
+popd
+
+pushd packages/markitdown-ocr
+%pyproject_build
+popd
+
+pushd packages/markitdown-sample-plugin
+%pyproject_build
+popd
+
+
 %install
 pushd packages/markitdown
+%pyproject_install
+popd
+
+pushd packages/markitdown-mcp
+%pyproject_install
+popd
+
+pushd packages/markitdown-ocr
+%pyproject_install
+popd
+
+pushd packages/markitdown-sample-plugin
 %pyproject_install
 popd
 
@@ -50,7 +100,28 @@ popd
 %python3_sitelibdir/%nameD
 %python3_sitelibdir/%{pyproject_distinfo %nameD}
 
+%files -n %nameD-mcp
+%doc *.md
+%_bindir/%nameD-mcp
+
+%files -n python3-module-%nameD-mcp
+%python3_sitelibdir/%{nameD}_mcp*
+
+%files -n python3-module-%nameD-ocr
+%python3_sitelibdir/%{nameD}_ocr*
+
+%files -n python3-module-%nameD-sample-plugin
+%python3_sitelibdir/%{nameD}_sample_plugin*
+
 %changelog
+* Fri Dec 04 2026 Aleksandr Shamaraev <shad@altlinux.org> 0.1.10-alt1
+- 0.1.9 -> 0.1.10
+- added subpackages:
+  + markitdown-mcp
+  + python3-module-markitdown-mcp
+  + python3-module-markitdown-ocr
+  + python3-module-markitdown-sample-plugin
+
 * Thu Oct 22 2026 Aleksandr Shamaraev <shad@altlinux.org> 0.1.9-alt1
 - 0.1.8 -> 0.1.9
 
