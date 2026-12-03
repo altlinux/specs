@@ -1,7 +1,7 @@
 Summary: Simple FastCGI wrapper for CGI scripts
 Name: fcgiwrap
-Version: 1.1.0
-Release: alt6
+Version: 1.1.1
+Release: alt1
 License: MIT
 Group: System/Servers
 URL: https://github.com/gnosek/fcgiwrap
@@ -54,6 +54,9 @@ EOF
 %_man8dir/*
 
 %changelog
+* Thu Dec 03 2026 Anton Farygin <rider@altlinux.org> 1.1.1-alt1
+- 1.1.0 -> 1.1.1
+
 * Fri Jan 24 2025 Anton Farygin <rider@altlinux.ru> 1.1.0-alt6
 - updated License
 - added configuration file /etc/sysconfig/fcgiwrap
