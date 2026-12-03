@@ -2,7 +2,7 @@
 %define _stripped_files_terminate_build 1
 
 Name: serial-studio
-Version: 4.2.2
+Version: 4.2.3
 Release: alt1
 
 Summary: Cross-platform telemetry visualization application for real-time data monitoring and analysis from multiple sources
@@ -85,6 +85,9 @@ sensors and debug hardware without writing code.
 %_iconsdir/hicolor/scalable/apps/serial-studio-gpl3.svg
 
 %changelog
+* Thu Dec 03 2026 Nikolay Strelkov <snk@altlinux.org> 4.2.3-alt1
+- New version 4.2.3.
+
 * Wed Nov 18 2026 Nikolay Strelkov <snk@altlinux.org> 4.2.2-alt1
 - New version 4.2.2.
 
