@@ -24,14 +24,14 @@
 %endif
 
 Name: zed
-Version: 1.30.2
+Version: 1.31.0
 Release: alt1
 
 Summary: A high-performance, multiplayer code editor from the creators of Atom and Tree-sitter
 License: GPL-3.0 and Apache-2.0
 Group: Editors
 Url: https://zed.dev/
-Vcs: https://github.com/zed-industries/zed.git
+Vcs: https://github.com/zed-industries/zed
 
 ExclusiveArch: x86_64 aarch64
 
@@ -161,6 +161,9 @@ envsubst < crates/zed/resources/flatpak/zed.metainfo.xml.in > %buildroot%_datadi
 %_iconsdir/hicolor/*/apps/%app_id.png
 
 %changelog
+* Thu Dec 03 2026 Anton Zhukharev <ancieg@altlinux.org> 1.31.0-alt1
+- Updated to 1.31.0.
+
 * Thu Nov 26 2026 Anton Zhukharev <ancieg@altlinux.org> 1.30.2-alt1
 - Updated to 1.30.2.
 
