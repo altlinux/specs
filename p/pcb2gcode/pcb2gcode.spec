@@ -1,8 +1,8 @@
 %def_with check
-%define commit 418b4c4
+%define commit 581be45
 
 Name: pcb2gcode
-Version: 3.1.0
+Version: 3.3.0
 Release: alt1
 Summary: Command-line software for the isolation, routing and drilling of PCBs
 Group: Engineering
@@ -14,6 +14,7 @@ Source: %name-%version.tar
 Patch: %name-%version-%release.patch
 
 BuildRequires(pre): rpm-macros-cmake
+BuildRequires: rpm-build-cmake
 BuildRequires: cmake
 BuildRequires: gcc-c++
 BuildRequires: ccache
@@ -30,10 +31,10 @@ BuildRequires: pkgconfig(librsvg-2.0)
 %endif
 
 %description
-pcb2gcode is a command-line software for the isolation, routing and drilling of
-PCBs. It takes Gerber files as input and it outputs gcode files, suitable for
-the milling of PCBs. It also includes an Autoleveller, useful for the automatic
-dynamic calibration of the milling depth.
+pcb2gcode is a command-line software for the isolation, routing and drilling
+of PCBs. It takes Gerber files as input and it outputs gcode files, suitable
+for the milling of PCBs. It also includes an Autoleveller, useful
+for the automatic dynamic calibration of the milling depth.
 
 %prep
 %setup
@@ -60,6 +61,9 @@ sed -i 's/PCB2GCODE_GIT_VERSION "unknown"/PCB2GCODE_GIT_VERSION "%commit"/' \
 %doc AUTHORS README.md COPYING
 
 %changelog
+* Thu Dec 03 2026 Valery Zabrovsky <brow@altlinux.org> 3.3.0-alt1
+- New version 3.3.0.
+
 * Thu Oct 29 2026 Valery Zabrovsky <brow@altlinux.org> 3.1.0-alt1
 - New version 3.1.0.
 - Build with geos and ccache.
