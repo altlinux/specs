@@ -1,7 +1,7 @@
 %define _unpackaged_files_terminate_build 1
 
 Name: rtk
-Version: 0.49.0
+Version: 1.3.0
 Release: alt1
 
 Summary: CLI proxy that reduces LLM token consumption on common dev commands
@@ -20,22 +20,28 @@ BuildRequires: rust
 %description
 High-performance CLI proxy that reduces LLM token consumption.
 rtk filters and compresses command outputs before they reach your LLM context.
+This package builds the upstream OSS edition.
 
 %prep
 %setup -a 1
 install -Dm 644 %SOURCE2 .cargo/config.toml
 
 %build
-%rust_build
+export RUSTFLAGS="${RUSTFLAGS} -g"
+cargo build --release %{?_smp_mflags} --offline --locked --no-default-features
 
 %install
 %rust_install
 
 %files
-%doc README.md
+%doc README.md LICENSE
 %_bindir/%name
 
 %changelog
+* Thu Dec 03 2026 Vladislav Glinkin <smasher@altlinux.org> 1.3.0-alt1
+- New version 1.3.0 (Closes: #61746).
+- Build the OSS edition and exclude BUSL-licensed components from the sources.
+
 * Mon Sep 14 2026 Vladislav Glinkin <smasher@altlinux.org> 0.49.0-alt1
 - New version 0.49.0 (Closes: 60423).
 
