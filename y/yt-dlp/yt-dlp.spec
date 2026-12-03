@@ -1,8 +1,8 @@
 %define py_name yt_dlp
 
 Name: yt-dlp
-Version: 2026.10.26
-Release: alt2
+Version: 2026.11.23
+Release: alt1
 
 Summary: A tool for downloading from video services for offline watching
 License: Unlicense
@@ -78,6 +78,9 @@ rm -r %buildroot%python3_sitelibdir/%py_name/__pyinstaller
 %python3_sitelibdir/%py_name-*.dist-info
 
 %changelog
+* Thu Dec 03 2026 Gleb F-Malinovskiy <glebfm@altlinux.org> 2026.11.23-alt1
+- Updated to 2026.11.23.
+
 * Fri Nov 20 2026 Ajrat Makhmutov <rauty@altlinux.org> 2026.10.26-alt2
 - Removed adult-site extractors.
 
