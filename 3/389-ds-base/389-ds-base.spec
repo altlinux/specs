@@ -17,7 +17,7 @@
 %define get_dep_ge() %(rpm -q --qf '%%{NAME} >= %%{EVR}' %1 2>/dev/null || echo '%1 >= unknown')
 
 Name: 389-ds-base
-Version: 3.1.5
+Version: 3.1.6
 Release: alt1
 
 Summary: 389 Directory Server (base)
@@ -249,7 +249,7 @@ chmod +x %buildroot%_sbindir/openldap_to_ds
 chmod +x %buildroot%_libexecdir/%pkgname/dscontainer
 
 # Register CLI tools for bash completion
-for clitool in dsconf dsctl dsidm dscreate ds-replcheck
+for clitool in dsconf dsctl dsidm dscreate ds-replcheck openldap_to_ds
 do
     register-python-argcomplete "$clitool" > "$clitool"
     install -p -m 0644 -D -t '%buildroot%bash_completions_dir' "$clitool"
@@ -374,6 +374,7 @@ fi
 %_man5dir/dirsrv.systemd.5.*
 %_man8dir/openldap_to_ds.8.*
 %bash_completions_dir/ds-replcheck
+%bash_completions_dir/openldap_to_ds
 
 %files devel
 %_includedir/%pkgname/
@@ -428,6 +429,11 @@ fi
 %endif
 
 %changelog
+* Wed Dec 02 2026 Stanislav Levin <slev@altlinux.org> 3.1.6-alt1
+- 3.1.5 -> 3.1.6 (fixes: CVE-2026-117548, CVE-2026-115422, CVE-2026-118469,
+  CVE-2026-118472, CVE-2026-118474, CVE-2026-119584, CVE-2026-16560,
+  CVE-2026-86344, CVE-2026-86345)
+
 * Tue Sep 08 2026 Stanislav Levin <slev@altlinux.org> 3.1.5-alt1
 - 3.1.4 -> 3.1.5 (fixes: CVE-2026-9064, CVE-2026-11770,
   CVE-2026-18355, CVE-2026-18453, CVE-2026-18922, CVE-2026-19843,
