@@ -6,8 +6,8 @@
 %def_without check
 
 Name: kontainer
-Version: 1.6.2
-Release: alt2
+Version: 1.7.0
+Release: alt1
 
 Summary: A Kirigami Distrobox GUI
 License: GPL-3.0-or-later AND CC0-1.0 AND MIT
@@ -37,6 +37,7 @@ Requires: kf6-kirigami
 Requires: kf6-kirigami-addons
 Requires: kf6-qqc2-desktop-style
 Requires: libkf6sonnetui
+Requires: libkf6i18nqml
 
 Requires: distrobox
 
@@ -79,6 +80,9 @@ echo "      https://www.altlinux.org/Podman for details."
 %_datadir/metainfo/%{appname}.metainfo.xml
 
 %changelog
+* Thu Dec 03 2026 Nikolay Strelkov <snk@altlinux.org> 1.7.0-alt1
+- New version 1.7.0.
+
 * Thu Aug 27 2026 Nikolay Strelkov <snk@altlinux.org> 1.6.2-alt2
 - Added postinst message about Podman configuration (closes: #60292).
 
