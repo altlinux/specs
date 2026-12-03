@@ -4,7 +4,7 @@
 
 Name: hermes-agent
 Epoch: 1
-Version: 0.23.4
+Version: 0.23.6
 Release: alt1
 
 Summary: Locally-run AI agent with tool use, web browsing, and automation
@@ -15,11 +15,19 @@ Vcs: https://github.com/NousResearch/hermes-agent.git
 
 # Source-url: https://github.com/NousResearch/hermes-agent/archive/refs/tags/v%version.tar.gz
 Source: %name-%version.tar
+Source1: %name-development-%version.tar
+Patch: hermes-agent-61760.patch
+Patch1: hermes-agent-version-stamp.patch
 
 BuildArch: noarch
 
-BuildRequires(pre): rpm-build-pyproject
+BuildRequires(pre): rpm-macros-pyproject rpm-macros-nodejs
+BuildRequires: rpm-build-pyproject
 BuildRequires: python3-module-setuptools python3-module-wheel
+# the dashboard (web/) is built with the vendored node_modules and the
+# native bundler and CSS modules built from source in ALT
+BuildRequires: /usr/bin/node /usr/bin/rolldown /usr/bin/esbuild
+BuildRequires: node-lightningcss node-tailwindcss-oxide
 
 # application: keep its modules private and provide nothing but itself
 AutoProv: yes,nopython3
@@ -35,20 +43,54 @@ experience, improves them during use, and runs anywhere. It supports tool
 use, web browsing, automation, voice, messaging, and many integrations.
 
 %prep
-%setup
+%setup -a1
+%patch -p1
+%patch1 -p1
 
 # Bump pyproject version to match git tag (upstream forgets to sync)
 sed -i 's/^version = ".*"/version = "%version"/' pyproject.toml
 # Strip non-ASCII description (em-dash) that breaks sisyphus_check
 sed -i 's/ - / - /g; s/—/-/g' pyproject.toml
 
-# Remove npm/yarn/web dashboard parts (not built here)
-rm -rv web ui-tui scripts/whatsapp-bridge
+# Remove the TUI and the WhatsApp bridge (not built here)
+rm -rv ui-tui scripts/whatsapp-bridge
+
+# the links of the web/ project are kept inside the vendored node_modules
+mv node_modules/.web-node_modules web/node_modules
+# web/ typechecks the sources of apps/shared (vitest, typescript, @types/node),
+# whose own packages are not installed: let them resolve the web/ ones
+ln -s ../../web/node_modules apps/shared/node_modules
+# Use the source-built native Node modules supplied by ALT. Replace the whole
+# module, including its JavaScript loader, to keep the native ABI consistent.
+for parent in node_modules/.pnpm/*/node_modules node_modules; do
+    for module in rolldown lightningcss; do
+        if [ -d "$parent/$module" ] || [ -L "$parent/$module" ]; then
+            rm -r "$parent/$module"
+            ln -s %nodejs_sitelib/$module "$parent/$module"
+        fi
+    done
+    # Keep upstream's loader: it declares named ESM exports such as Scanner.
+    # The system package supplies the Rust binding compiled for this CPU.
+    if [ -d "$parent/@tailwindcss/oxide" ]; then
+        binding=tailwindcss-oxide.linux-$(node -p process.arch)-gnu.node
+        ln -sf %nodejs_sitelib/@tailwindcss/oxide/$binding \
+            "$parent/@tailwindcss/oxide/$binding"
+    fi
+done
+# upstream's loader knows only the prebuilt targets: let it load the system
+# binding of any other Linux CPU (ia32 on i586)
+sed -i 's|^\( *\)loadErrors.push(new Error(`Unsupported architecture on Linux: ${process.arch}`))|\1try { return require(`./tailwindcss-oxide.linux-${process.arch}-gnu.node`) } catch (e) { loadErrors.push(e) }|' \
+    node_modules/.pnpm/@tailwindcss+oxide@*/node_modules/@tailwindcss/oxide/index.js
 
 %build
 # upstream setup.py blocks wheel builds unless this flag is set
 export HERMES_NIX_BUILD=1
 %pyproject_build
+# the dashboard: hermes_cli/web_dist
+export ESBUILD_BINARY_PATH=/usr/bin/esbuild
+# the build script re-runs node with a 4 GB heap a 32-bit process cannot reserve
+[ "$(getconf LONG_BIT)" = 64 ] || export HERMES_WEB_BUILD_MAX_OLD_SPACE_SIZE=1536
+node scripts/build/web.mjs
 
 %install
 %pyproject_install
@@ -63,13 +105,18 @@ python3 scripts/write_install_stamp.py \
 	--update-mechanism external
 # upstream wheel no longer ships these data dirs; runtime looks for them next to the packages
 cp -a locales optional-mcps %buildroot%_datadir/%name/
+# the built dashboard is not package data of the wheel
+cp -a hermes_cli/web_dist %buildroot%_datadir/%name/hermes_cli/
+install -m 0644 uv.lock %buildroot%_datadir/%name/uv.lock
 
 # entry point scripts use the private module directory
 for s in hermes:hermes_cli.main hermes-agent:agent.legacy_cli hermes-acp:acp_adapter.entry ; do
     cat >%buildroot%_bindir/${s%%%%:*} <<EOF
 #!%__python3
+import os
 import sys
 sys.path.insert(0, "%_datadir/%name")
+os.environ["PYTHONPATH"] = os.pathsep.join(filter(None, ("%_datadir/%name", os.environ.get("PYTHONPATH", ""))))
 from ${s#*:} import main
 sys.exit(main())
 EOF
@@ -83,6 +130,19 @@ done
 %_datadir/%name/
 
 %changelog
+* Thu Dec 03 2026 Vitaly Lipatov <lav@altlinux.ru> 1:0.23.6-alt1
+- new version 0.23.6
+- build and package the web dashboard of hermes dashboard (closes: #61761):
+  + added BuildRequires: /usr/bin/node, /usr/bin/rolldown, /usr/bin/esbuild,
+    node-lightningcss, node-tailwindcss-oxide (native modules from ALT),
+    rpm-macros-nodejs, rpm-macros-pyproject (in place of rpm-build-pyproject
+    in BuildRequires(pre))
+- fix the import from Claude Code and Codex CLI on the first run
+  (closes: #61760):
+  + ship uv.lock needed to enable a catalog plugin
+  + pass the private module directory to child processes
+  + skip the import when the plugin could not be enabled
+
 * Wed Nov 25 2026 Vitaly Lipatov <lav@altlinux.ru> 1:0.23.4-alt1
 - new version 0.23.4 (upstream moved to semantic versions: Epoch 1)
 - set the install stamp from the upstream v0.23.4 tag
