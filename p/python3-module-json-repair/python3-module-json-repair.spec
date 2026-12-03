@@ -1,7 +1,7 @@
 %define pypi_name json_repair
 
 Name: python3-module-json-repair
-Version: 0.64.9
+Version: 0.64.10
 Release: alt1
 
 Summary: A package to repair broken JSON strings
@@ -37,6 +37,9 @@ PYTHONPATH=src python3 -c 'from json_repair import repair_json; assert repair_js
 %python3_sitelibdir/%{pyproject_distinfo %pypi_name}/
 
 %changelog
+* Thu Dec 03 2026 Vitaly Lipatov <lav@altlinux.ru> 0.64.10-alt1
+- new version 0.64.10
+
 * Sat Nov 28 2026 Vitaly Lipatov <lav@altlinux.ru> 0.64.9-alt1
 - initial build for ALT Linux.
 
