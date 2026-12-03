@@ -11,7 +11,7 @@
 %def_enable installed_tests
 
 Name: lib%_name
-Version: %ver_major.1
+Version: %ver_major.2
 Release: alt1
 
 Summary: Javascript Bindings for GNOME
@@ -35,18 +35,18 @@ Requires: gobject-introspection
 Requires: libmozjs%mozjs_ver_major >= %mozjs_ver
 
 BuildRequires(pre): rpm-macros-meson rpm-build-gir rpm-macros-valgrind
-BuildRequires: meson gcc-c++ libffi-devel libcairo-devel
+BuildRequires: meson gcc-c++ libffi-devel
 BuildRequires: libmozjs%mozjs_ver_major-devel >= %mozjs_ver
-BuildRequires: libgio-devel >= %glib_ver pkgconfig(gobject-introspection-%gir_api_ver) >= %gir_ver
-BuildRequires: libreadline-devel libcairo-gobject-devel
-BuildRequires: libgtk4-devel libgtk4-gir-devel
+BuildRequires: libgio-devel >= %glib_ver
+BuildRequires: libreadline-devel
 BuildRequires: pkgconfig(sysprof-capture-4)
+BuildRequires: libcairo-gobject-devel
+BuildRequires: pkgconfig(gobject-introspection-%gir_api_ver) >= %gir_ver
+BuildRequires: gir(Gtk) = 3.0 gir(Gtk) = 4.0
 %ifarch %valgrind_arches
 BuildRequires: valgrind
 %endif
-
-%{?_enable_check:BuildRequires: /proc xvfb-run dbus-tools dbus-tools-gui
-BuildRequires: typelib(Clutter) typelib(Gtk) = 3.0 typelib(Gtk) = 4.0}
+%{?_enable_check:BuildRequires: /proc xvfb-run dbus-tools dbus-tools-gui}
 
 %description
 Gjs allows using GNOME libraries from Javascript. It's based on the
@@ -79,14 +79,16 @@ the functionality of the installed Gjs library package.
 
 %build
 %meson \
+    -Dbuildtype=release \
     %{?_disable_installed_tests:-Dinstalled-tests=false}
+%nil
 %meson_build
 
 %install
 %meson_install
 
 %check
-xvfb-run %__meson_test
+xvfb-run -a %__meson_test
 
 %files
 %_bindir/%_name
@@ -117,6 +119,12 @@ xvfb-run %__meson_test
 
 
 %changelog
+* Wed Dec 02 2026 Yuri N. Sedunov <aris@altlinux.org> 1.90.2-alt1
+- 1.90.2
+
+* Sat Nov 21 2026 Yuri N. Sedunov <aris@altlinux.org> 1.90.1-alt1.1
+- fixed %%check
+
 * Tue Oct 13 2026 Yuri N. Sedunov <aris@altlinux.org> 1.90.1-alt1
 - 1.90.1
 

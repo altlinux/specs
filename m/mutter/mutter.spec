@@ -20,7 +20,7 @@
 %define gvdb_ver b54bc5da
 
 Name: mutter
-Version: %ver_major.1
+Version: %ver_major.2
 Release: alt1%beta
 Epoch: 1
 
@@ -304,6 +304,9 @@ ln -sf %name-%api_ver/lib%name-cogl-%api_ver.so.%sover \
 %endif
 
 %changelog
+* Wed Dec 02 2026 Yuri N. Sedunov <aris@altlinux.org> 1:51.2-alt1
+- 51.2
+
 * Tue Oct 13 2026 Yuri N. Sedunov <aris@altlinux.org> 1:51.1-alt1
 - 51.1
 

@@ -17,8 +17,8 @@
 %def_disable check
 
 Name: gnome-shell
-Version: %ver_major.1
-Release: alt1.1%beta
+Version: %ver_major.2
+Release: alt1%beta
 
 Summary: Window management and application launching for GNOME
 Group: Graphical desktop/GNOME
@@ -33,8 +33,6 @@ Source: %name-%version%beta.tar
 %{?_enable_snapshot:Source1: gvc-%gvc_ver.tar}
 Patch3: %name-50-alt-invalid_user_shell.patch
 Patch4: %name-48.3-alt-no_yast-pardus_folders.patch
-
-Patch10: gnome-shell-51.1-up-ALT#61719.patch
 
 Obsoletes: gnome-shell-extension-per-window-input-source
 
@@ -235,7 +233,6 @@ mkdir subprojects/gvc
 cp -a gvc-%gvc_ver/* subprojects/gvc/}
 %patch3 -b .shells
 %patch4 -b .default_folders
-%patch10 -p1
 
 # set full path to gsettings
 sed -i 's|=\(gsettings\)|=%_bindir/\1|' data/%xdg_name-disable-extensions.service
@@ -336,6 +333,9 @@ sed -i 's|=\(gsettings\)|=%_bindir/\1|' data/%xdg_name-disable-extensions.servic
 }
 
 %changelog
+* Wed Dec 02 2026 Yuri N. Sedunov <aris@altlinux.org> 51.2-alt1
+- 51.2
+
 * Tue Dec 01 2026 Yuri N. Sedunov <aris@altlinux.org> 51.1-alt1.1
 - applied a set of upstream patches to fix:
   https://gitlab.gnome.org/GNOME/gnome-shell/-/work_items/9505
