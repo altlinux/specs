@@ -1,5 +1,5 @@
 Name: date-calc
-Version: 0.1.2
+Version: 0.1.3
 Release: alt1
 
 Summary: GTK-based date calculator
@@ -31,5 +31,8 @@ and days.
 %_desktopdir/%name.desktop
 
 %changelog
+* Wed Dec 02 2026 Vsevolod Myalitsin <r4nc@altlinux.org> 0.1.3-alt1
+- Update to 0.1.3 version (ALT #61748).
+
 * Fri Nov 20 2026 Vsevolod Myalitsin <r4nc@altlinux.org> 0.1.2-alt1
 - Initial build for Sisyphus.
