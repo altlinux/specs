@@ -4,8 +4,8 @@
 %def_with wayland
 
 Name: deepin-qt5platform-plugins
-Version: 6.7.54
-Release: alt2
+Version: 6.7.55
+Release: alt1
 
 Summary: Qt platform integration plugins for Deepin Desktop Environment
 
@@ -116,6 +116,9 @@ cmake --build %_cmake__builddir -j%__nprocs
 %_dqt6_plugindir/platforms/libdxcb.so
 
 %changelog
+* Thu Dec 03 2026 Leontiy Volodin <lvol@altlinux.org> 6.7.55-alt1
+- New version 6.7.55.
+
 * Tue Nov 24 2026 Leontiy Volodin <lvol@altlinux.org> 6.7.54-alt2
 - Fixed build on kf5-kwayland 5.116.0-alt2.
 
