@@ -1,5 +1,5 @@
 Name: uncrustify
-Version: 0.83.0
+Version: 0.84.0
 Release: alt1
 
 Summary: Uncrustify is a source code beautifier
@@ -12,8 +12,6 @@ Packager: Vitaly Lipatov <lav@altlinux.ru>
 
 # Source-url: https://github.com/uncrustify/uncrustify/archive/uncrustify-%version.tar.gz
 Source: %name-%version.tar
-
-Patch: uncrustify-0.59-alt-glibc-2.16.patch
 
 BuildPreReq: rpm-macros-cmake cmake
 
@@ -47,6 +45,9 @@ configurable, and is easy to modify.
 %_man1dir/*
 
 %changelog
+* Thu Dec 03 2026 Vitaly Lipatov <lav@altlinux.ru> 0.84.0-alt1
+- new version 0.84.0
+
 * Tue Oct 06 2026 Vitaly Lipatov <lav@altlinux.ru> 0.83.0-alt1
 - new version 0.83.0
 
