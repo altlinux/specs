@@ -5,7 +5,7 @@
 %{?optflags_lto:%global optflags_lto %optflags_lto -ffat-lto-objects}
 
 Name: audit
-Version: 4.2.1
+Version: 4.2.2
 Release: alt1
 
 Summary: User space tools for Linux kernel 2.6+ auditing
@@ -289,6 +289,9 @@ fi
 %endif
 
 %changelog
+* Thu Dec 03 2026 Egor Ignatov <egori@altlinux.org> 4.2.2-alt1
+- New version 4.2.2.
+
 * Thu Jul 30 2026 Egor Ignatov <egori@altlinux.org> 4.2.1-alt1
 - New version 4.2.1 (closes: #59967).
 
