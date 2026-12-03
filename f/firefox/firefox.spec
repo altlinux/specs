@@ -13,7 +13,7 @@
 %define llvm_version  21.1
 
 Name: firefox
-Version: 161.0
+Version: 161.0.1
 Release: alt1
 
 Summary: Fast, private and secure web browser
@@ -388,6 +388,9 @@ rm -rf -- \
 %config(noreplace) %_sysconfdir/firefox/defaults/pref/all-privacy.js
 
 %changelog
+* Wed Dec 02 2026 Ajrat Makhmutov <rauty@altlinux.org> 161.0.1-alt1
+- New version.
+
 * Tue Nov 24 2026 Ajrat Makhmutov <rauty@altlinux.org> 161.0-alt1
 - New version.
 - Fixes:
