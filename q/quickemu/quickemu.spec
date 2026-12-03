@@ -1,7 +1,7 @@
 %define _unpackaged_files_terminate_build 1
 
 Name: quickemu
-Version: 4.9.9
+Version: 4.9.10
 Release: alt1
 
 Summary: Quickly create and run optimised Windows, macOS and Linux virtual machines
@@ -69,5 +69,8 @@ install -Dpm644 docs/quickget.1 %buildroot%_man1dir/quickget.1
 %_man1dir/quickget.1*
 
 %changelog
+* Thu Dec 03 2026 Nikolay Strelkov <snk@altlinux.org> 4.9.10-alt1
+- New version 4.9.10.
+
 * Tue Mar 31 2026 Nikolay Strelkov <snk@altlinux.org> 4.9.9-alt1
 - Initial build for Sisyphus
