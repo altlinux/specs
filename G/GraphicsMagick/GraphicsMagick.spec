@@ -6,7 +6,7 @@
 %endif
 
 Name: GraphicsMagick
-Version: 1.3.49
+Version: 1.3.50
 Release: alt1
 
 Summary: Image manipulation and translation utility
@@ -188,6 +188,9 @@ make check
 %_man1dir/GraphicsMagick++-config.*
 
 %changelog
+* Thu Dec 03 2026 Sergey Bolshakov <sbolshakov@altlinux.org> 1.3.50-alt1
+- 1.3.50 released
+
 * Fri Oct 09 2026 Sergey Bolshakov <sbolshakov@altlinux.org> 1.3.49-alt1
 - 1.3.49 released
 
