@@ -1,7 +1,7 @@
 %define _unpackaged_files_terminate_build 1
 
 Name: hasher-proot
-Version: 0.1.0
+Version: 0.2.0
 Release: alt1
 
 Summary: Hasher backend using PRoot
@@ -28,7 +28,7 @@ Only the default Hasher subconfiguration is supported.
 %setup
 
 %install
-%makeinstall_std
+%makeinstall_std prefix=%{_prefix}
 
 %files
 %_bindir/hasher-proot
@@ -37,5 +37,8 @@ Only the default Hasher subconfiguration is supported.
 %doc README.md
 
 %changelog
+* Thu Dec 03 2026 Vladimir Romanov <rirusha@altlinux.org> 0.2.0-alt1
+- Fixed ownership.
+
 * Tue Nov 03 2026 Vladimir Romanov <rirusha@altlinux.org> 0.1.0-alt1
 - Initial build.
