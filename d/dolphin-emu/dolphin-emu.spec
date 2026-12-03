@@ -13,7 +13,7 @@
 
 Name: dolphin-emu
 Version: 2609b
-Release: alt1
+Release: alt2
 
 Summary: The Gamecube / Wii Emulator
 License: GPLv2
@@ -90,9 +90,21 @@ BuildRequires: llvm-devel
 BuildRequires: qt6-svg-devel
 BuildRequires: zlib-devel
 
+Requires: libxcbutil-cursor
+Requires: %name-udev = %EVR
+
 %description
 Dolphin-emu is a emulator for Gamecube, Wii, Triforce that lets
 you run Wii/GCN/Tri games on your Windows/Linux/Mac PC system.
+
+%package udev
+Summary: udev rules for the GameCube USB adapter
+Group: Emulators
+BuildArch: noarch
+
+%description udev
+udev rules granting non-root users access to the GameCube USB adapter
+(WUP-028) for use with dolphin-emu.
 
 %prep
 %setup -n dolphin-%version -b 1 -b 2 -b 3 -b 4 -b 5 -b 6 -b 7 -b 8 -b 9
@@ -146,9 +158,14 @@ export LDFLAGS="-fuse-ld=lld $LDFLAGS"
 %_iconsdir/hicolor/256x256/apps/%name.png
 %_iconsdir/hicolor/scalable/apps/%name.svg
 %_man6dir/%{name}*
+
+%files udev
 %config %_udevrulesdir/51-%name-usb-device.rules
 
 %changelog
+* Thu Dec 03 2026 Nazarov Denis <nenderus@altlinux.org> 2609b-alt2
+- Split udev rules into a separate noarch subpackage
+
 * Sat Nov 28 2026 Nazarov Denis <nenderus@altlinux.org> 2609b-alt1
 - Version 2609b
 
