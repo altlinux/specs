@@ -5,7 +5,7 @@
 %def_with check
 
 Name: certmonger
-Version: 0.80
+Version: 0.80.1
 Release: alt1
 Summary: Certificate status monitor and PKI enrollment client
 License: GPL-3.0-or-later
@@ -136,6 +136,9 @@ fi
 %_man8dir/certmonger.8.*
 
 %changelog
+* Wed Dec 02 2026 Stanislav Levin <slev@altlinux.org> 0.80.1-alt1
+- 0.80 -> 0.80.1
+
 * Tue Sep 29 2026 Stanislav Levin <slev@altlinux.org> 0.80-alt1
 - 0.79.21 -> 0.80
 
