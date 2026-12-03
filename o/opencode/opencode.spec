@@ -29,7 +29,7 @@
 %global _metainfodir %_datadir/metainfo
 
 Name: opencode
-Version: 2.4.3
+Version: 2.4.4
 Release: alt1
 
 # bun build --compile output carries no DWARF and breaks under eu-strip (see
@@ -366,6 +366,18 @@ fi
 %_metainfodir/ai.opencode.desktop.metainfo.xml
 
 %changelog
+* Thu Dec 03 2026 Nazarov Denis <nenderus@altlinux.org> 2.4.4-alt1
+- Update to 2.4.4
+- Plugins can answer model HTTP requests directly from the
+  session.http.request hook; sessions jump by ID from the command
+  palette and open via opencode://session/<id> deep links; pop-out
+  settings windows with live cross-window sync and a swatch theme
+  picker; each model's recommended API from models.dev is enabled by
+  default; truncated shell output keeps both its start and end
+  (outputPath renamed to fullOutputPath); account switcher and usage
+  meters in the desktop client; 10-minute header timeouts for Gemini
+  and DeepSeek
+
 * Sun Nov 29 2026 Nazarov Denis <nenderus@altlinux.org> 2.4.3-alt1
 - Update to 2.4.3
 - Automations management in the desktop client (pause, resume, delete);
