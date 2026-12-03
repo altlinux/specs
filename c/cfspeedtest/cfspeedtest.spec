@@ -1,5 +1,5 @@
 Name: cfspeedtest
-Version: 2.3.0
+Version: 2.3.1
 Release: alt1
 
 Summary: CLI for Cloudflare speed test
@@ -42,6 +42,9 @@ install -vD %SOURCE2 .cargo/config.toml
 %_bindir/cfspeedtest
 
 %changelog
+* Thu Dec 03 2026 Vitaly Lipatov <lav@altlinux.ru> 2.3.1-alt1
+- new version 2.3.1
+
 * Tue Dec 01 2026 Vitaly Lipatov <lav@altlinux.ru> 2.3.0-alt1
 - new version 2.3.0
 - use generated Cargo vendor configuration
