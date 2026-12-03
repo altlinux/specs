@@ -1,16 +1,16 @@
 Name: istioctl
-Version: 1.32.0
+Version: 1.32.1
 Release: alt1
 
 Summary: CLI for the istio service mesh in Kubernetes
 
 License: Apache-2.0
 Group: System/Configuration/Other
-Url: https://github.com/istio/istio
-Vcs: https://github.com/istio/istio
+URL: https://github.com/istio/istio
+VCS: https://github.com/istio/istio
 # NOTE: See https://istio.io/latest/news/releases for CVEs.
 
-# Source-url: %url/archive/%version/%name-%version.tar.gz
+# Source-url: https://github.com/istio/istio/archive/%version/%name-%version.tar.gz
 Source0: %name-%version.tar
 # cd istio/ && go mod vendor -o ../vendor && cd ../
 Source1: vendor.tar
@@ -88,6 +88,11 @@ mkdir -p %buildroot%_datadir/zsh/site-functions
 %_datadir/zsh/site-functions/_%name
 
 %changelog
+* Thu Dec 03 2026 Leontiy Volodin <lvol@altlinux.org> 1.32.1-alt1
+- New version 1.32.1 (Fixes: GHSA-r567-vfff-9c27, GHSA-jjv7-h974-mjch,
+  GHSA-vwc3-94w5-r373, GHSA-7vw6-2xxx-fch6, GHSA-g435-phf9-7g5m,
+  GHSA-2crx-44xc-8wq7, GHSA-94hp-7c48-x2x3).
+
 * Wed Nov 11 2026 Leontiy Volodin <lvol@altlinux.org> 1.32.0-alt1
 - New version 1.32.0.
 
