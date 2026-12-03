@@ -2,7 +2,7 @@
 %global _unpackaged_files_terminate_build 1
 
 Name:    gvisor-tap-vsock
-Version: 0.9.0
+Version: 0.9.1
 Release: alt1
 
 Summary: Go replacement for libslirp and VPNKit
@@ -76,6 +76,9 @@ EOF
 %_bindir/gvforwarder
 
 %changelog
+* Thu Dec 03 2026 Ivan Pepelyaev <fl0pp5@altlinux.org> 0.9.1-alt1
+- 0.9.0 -> 0.9.1
+
 * Fri Oct 09 2026 Ivan Pepelyaev <fl0pp5@altlinux.org> 0.9.0-alt1
 - 0.8.8 -> 0.9.0
 - Enable tests.
