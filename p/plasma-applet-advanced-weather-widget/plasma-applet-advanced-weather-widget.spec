@@ -2,7 +2,7 @@
 %define onameLC plasma_applet_%oname 
 
 Name: plasma-applet-advanced-weather-widget
-Version: 1.9.0
+Version: 1.9.1
 Release: alt1
 
 Summary: Modern weather widget for KDE
@@ -46,6 +46,9 @@ done
 %_datadir/plasma/plasmoids/%oname
 
 %changelog
+* Thu Dec 03 2026 Aleksandr Shamaraev <shad@altlinux.org> 1.9.1-alt1
+- 1.9.0 -> 1.9.1
+
 * Thu Nov 26 2026 Aleksandr Shamaraev <shad@altlinux.org> 1.9.0-alt1
 - 1.8.2 -> 1.9.0
 
