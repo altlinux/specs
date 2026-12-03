@@ -3,16 +3,18 @@
 %def_enable libwebpdemux
 %def_enable libwebpdecoder
 %def_enable sdl
+%def_enable java
 # disabled by default
 %def_disable libwebpextras
 # https://chromium.googlesource.com/webm/libwebp-test-data required
 # see tests/README
 %def_disable check
 %define sover 7
+%define java_home %_jvmdir/jre
 
 Name: libwebp
 Version: 1.6.0
-Release: alt1.2
+Release: alt1.3
 
 Summary: Library and tools for the WebP graphics format
 License: BSD-3-Clause
@@ -29,6 +31,12 @@ BuildRequires: cmake gcc-c++
 BuildRequires: libgomp-devel libjpeg-devel libpng-devel libtiff-devel
 BuildRequires: libgif-devel libfreeglut-devel zlib-devel
 %{?_enable_sdl:BuildRequires: libSDL2-devel}
+
+%if_enabled java
+BuildRequires(pre): rpm-macros-java
+BuildRequires: java-devel
+BuildRequires: swig
+%endif
 
 %description
 WebP is an image format that does lossy compression of digital
@@ -74,6 +82,16 @@ container based on RIFF. Webmasters, web developers and browser
 developers can use WebP to compress, archive and distribute digital
 images more efficiently.
 
+%if_enabled java
+%package java
+Summary: Java and JNI bindings for libwebp
+Group: Development/Java
+
+%description java
+The com.google.webp Java API and its JNI module encode and decode
+WebP images using the system libwebp library.
+%endif
+
 %prep
 %setup
 %patch1 -b .cmake
@@ -92,8 +110,25 @@ export CFLAGS="%optflags -DEMSCRIPTEN"
 %nil
 %cmake_build
 
+%if_enabled java
+mkdir -p swig/generated/com/google/webp swig/classes
+swig -java -package com.google.webp -outdir swig/generated/com/google/webp \
+    -o swig/generated/libwebp_java_wrap.c swig/libwebp.swig
+%javac --release 8 -d swig/classes swig/generated/com/google/webp/*.java
+%jar cf swig/generated/libwebp.jar -C swig/classes .
+%__cc %optflags -fPIC -shared -fno-strict-aliasing -Wl,--no-undefined \
+    -I%java_home/include -I%java_home/include/linux -Isrc \
+    swig/generated/libwebp_java_wrap.c \
+    -L%_cmake__builddir -lwebp -o swig/generated/libwebp_jni.so
+%endif
+
 %install
 %cmake_install
+%if_enabled java
+install -Dm644 swig/generated/libwebp.jar %buildroot%_jnidir/libwebp.jar
+install -Dm755 swig/generated/libwebp_jni.so \
+    %buildroot%_libdir/%name/libwebp_jni.so
+%endif
 
 %check
 %cmake_build -t test
@@ -104,6 +139,13 @@ export CFLAGS="%optflags -DEMSCRIPTEN"
 %{?_enable_libwebpmux:%_libdir/%{name}mux.so.*}
 %{?_enable_libwebpdemux:%_libdir/%{name}demux.so.*}
 %{?_enable_libwebpdecoder:%_libdir/%{name}decoder.so.*}
+
+%if_enabled java
+%files java
+%_jnidir/libwebp.jar
+%dir %_libdir/%name
+%_libdir/%name/libwebp_jni.so
+%endif
 
 %files devel
 %dir %_includedir/webp
@@ -151,6 +193,9 @@ export CFLAGS="%optflags -DEMSCRIPTEN"
 %{?_enable_libwebpdemux:%_man1dir/vwebp.1.*}
 
 %changelog
+* Fri Dec 04 2026 Yuri N. Sedunov <aris@altlinux.org> 1.6.0-alt1.3
+- new -java* subpackages by xeno@ (ALT #61764)
+
 * Mon May 18 2026 Yuri N. Sedunov <aris@altlinux.org> 1.6.0-alt1.2
 - restored libpng support after switch to CMake (ALT #59235)
 
