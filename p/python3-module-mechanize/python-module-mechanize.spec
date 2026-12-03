@@ -1,7 +1,7 @@
 %define oname mechanize
 
 Name: python3-module-%oname
-Version: 0.4.10
+Version: 0.4.11
 Release: alt1
 
 Summary: Stateful programmatic web browsing
@@ -12,13 +12,19 @@ Url: https://github.com/python-mechanize/mechanize
 
 Packager: Vitaly Lipatov <lav@altlinux.ru>
 
-# Source-url: %__pypi_url %oname
+# Source-url: https://files.pythonhosted.org/packages/source/m/%oname/%oname-%version.tar.gz
 Source: %name-%version.tar
+Source1: pyproject_deps.json
 
 BuildArch: noarch
 
-BuildRequires(pre): rpm-build-intro >= 2.2.4
-BuildRequires(pre): rpm-build-python3
+BuildRequires: rpm-build-intro >= 2.2.4
+BuildRequires: rpm-build-python3
+BuildRequires(pre): rpm-macros-pyproject >= 0.3.1
+BuildRequires: rpm-build-pyproject >= 0.3.1
+BuildRequires: python3-module-setuptools python3-module-wheel
+
+%pyproject_runtimedeps_metadata
 
 %description
 Stateful programmatic web browsing in Python,
@@ -28,16 +34,27 @@ after Andy Lester's Perl module WWW::Mechanize.
 %setup
 
 %build
-%python3_build
+%pyproject_deps_resync_metadata
+%pyproject_build
 
 %install
-%python3_install
+%pyproject_install
 
 %files
 %doc examples/
-%python3_sitelibdir/*
+%python3_sitelibdir/mechanize/
+%python3_sitelibdir/%{pyproject_distinfo %oname}/
 
 %changelog
+* Thu Dec 03 2026 Vitaly Lipatov <lav@altlinux.ru> 0.4.11-alt1
+- new version 0.4.11
+- add BuildRequires: rpm-macros-pyproject, rpm-build-pyproject
+- generate runtime dependencies from upstream metadata
+- add BuildRequires: python3-module-setuptools, python3-module-wheel
+- switch to pyproject macros to generate the html5lib runtime requirement
+- fix credential disclosure on cross-origin redirects
+- use the canonical PyPI source download host
+
 * Tue Mar 18 2025 Vitaly Lipatov <lav@altlinux.ru> 0.4.10-alt1
 - new version 0.4.10 (with rpmrb script)
 
