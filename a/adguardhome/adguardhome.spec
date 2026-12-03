@@ -2,7 +2,7 @@
 %global import_path github.com/AdguardTeam/AdGuardHome
 
 Name: adguardhome
-Version: 1.0.0
+Version: 1.0.1
 Release: alt1
 Summary: Network-wide ads & trackers blocking DNS server
 License: GPL-3.0
@@ -106,6 +106,9 @@ fi
 %ghost %attr(0600,_%name,_%name) %_localstatedir/%name/AdGuardHome.yaml
 
 %changelog
+* Thu Dec 03 2026 Alexander Makeenkov <amakeenk@altlinux.org> 1.0.1-alt1
+- Updated to version 1.0.1.
+
 * Mon Nov 23 2026 Alexander Makeenkov <amakeenk@altlinux.org> 1.0.0-alt1
 - Updated to version 1.0.0.
 
