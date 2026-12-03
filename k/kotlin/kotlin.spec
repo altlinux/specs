@@ -5,6 +5,7 @@
 %define dist_root_dir %dist_dir
 %define dist_kotlinc_lib_dir %dist_dir/kotlinc/lib
 %define kotlin_maven_version %version
+%define kotlin_bootstrap_version 2.5.0-dev-9169
 %define kotlin_gradle_variant gradle96
 %define gradle_cache_dir %_builddir/gradle-home
 %define m2_seed_repo %gradle_cache_dir/m2-seed
@@ -18,8 +19,6 @@
 %define lib_java_kotlin_dir %_jnidir/%name
 %define bootstrap_metadata_dir %_datadir/maven-metadata/%name-bootstrap
 %define bootstrap_pom_dir %_datadir/%name/bootstrap/maven-poms
-%add_findprov_skiplist %bootstrap_metadata_dir
-%add_findreq_skiplist %bootstrap_metadata_dir
 
 %define build_workers 10
 %define build_heap 6g
@@ -30,8 +29,8 @@
 %define direct_memory_arg -XX:MaxDirectMemorySize=%build_direct_memory
 
 Name: kotlin
-Version: 2.4.21
-Release: alt3
+Version: 2.5.0
+Release: alt1
 
 Summary: Kotlin compiler distribution
 License: Apache-2.0
@@ -39,6 +38,10 @@ Group: Development/Java
 Url: https://kotlinlang.org/
 VCS: https://github.com/JetBrains/kotlin.git
 BuildArch: noarch
+ExcludeArch: %ix86
+
+%add_findprov_skiplist %bootstrap_metadata_dir
+%add_findreq_skiplist %bootstrap_metadata_dir
 
 Source0: %name-%version.tar
 Source1: gradle-cache-base.tar.zst
@@ -59,16 +62,45 @@ Source14: kotlin-runtime-cache.tar.zst
 Source15: install-runtime.py
 Source16: gradle-cache-linux-arm64.tar.zst
 Source17: gradle-cache-rollup-wasm.tar.zst
+Source18: kotlin-2.5.0-bootstrap-maven.tar.zst
+Source19: seed-gradle-dsl.py
+Source20: gradle-dsl.init.gradle
+Source21: kotlin-2.5.0-offline-deps.tar.zst
+Source22: seed-system-maven.py
 Patch0: %name-%version-alt.patch
 
 BuildRequires(pre): rpm-macros-java
 BuildRequires: rpm-build-java
 BuildRequires: maven
 BuildRequires: maven-local
+BuildRequires: mvn(org.apache.maven:maven-core)
+BuildRequires: mvn(org.apache.maven:maven-plugin-api)
+BuildRequires: mvn(org.apache.maven.resolver:maven-resolver-impl)
+BuildRequires: mvn(org.eclipse.sisu:org.eclipse.sisu.plexus)
+BuildRequires: mvn(org.codehaus.plexus:plexus-utils)
+BuildRequires: mvn(org.codehaus.plexus:plexus-classworlds)
+BuildRequires: mvn(org.apiguardian:apiguardian-api)
+BuildRequires: mvn(com.fasterxml:aalto-xml)
+BuildRequires: mvn(com.github.ben-manes.caffeine:caffeine)
+BuildRequires: mvn(com.google.auto.value:auto-value-annotations)
+BuildRequires: mvn(com.google.code.findbugs:jsr305)
+BuildRequires: mvn(io.opentelemetry:opentelemetry-api)
+BuildRequires: mvn(io.vavr:vavr)
+BuildRequires: mvn(one.util:streamex)
+BuildRequires: mvn(org.antlr:antlr4-runtime)
+BuildRequires: mvn(org.codehaus.woodstox:stax2-api)
+BuildRequires: mvn(org.jetbrains.kotlinx:kotlinx-collections-immutable-jvm)
+BuildRequires: mvn(org.jetbrains.kotlinx:kotlinx-serialization-core)
+BuildRequires: mvn(org.jetbrains.kotlinx:kotlinx-serialization-json)
+BuildRequires: mvn(org.jetbrains.kotlinx:kotlinx-serialization-json-jvm)
+BuildRequires: mvn(at.yawk.lz4:lz4-java)
+BuildRequires: mvn(oro:oro)
 BuildRequires: kotlinx-coroutines
 BuildRequires: jetbrains-annotations
 BuildRequires: google-gson
 BuildRequires: gradle
+BuildRequires: mvn(org.gradle.kotlin:gradle-kotlin-dsl-plugins)
+BuildRequires: python3
 BuildRequires: zstd
 BuildRequires: node
 BuildRequires: npm
@@ -203,9 +235,15 @@ tar --zstd -xf %SOURCE9 -C %_builddir
 tar --zstd -xf %SOURCE13 -C %_builddir
 tar --zstd -xf %SOURCE16 -C %_builddir
 tar --zstd -xf %SOURCE17 -C %_builddir
+tar --zstd -xf %SOURCE18 -C %gradle_cache_dir
+tar --zstd -xf %SOURCE21 -C %gradle_cache_dir
+python3 %SOURCE19 %_datadir/maven-metadata \
+  %gradle_cache_dir/alt-gradle-dsl > %gradle_cache_dir/alt-gradle-dsl.version
 rm -rf %runtime_repo
 tar --zstd -xf %SOURCE14 -C %_builddir
 cp -al %m2_seed_repo/. %m2_repo/
+cp -al %gradle_cache_dir/kotlin-bootstrap/. %m2_repo/
+python3 %SOURCE22 %_datadir/maven-metadata %m2_repo
 
 
 %build
@@ -228,7 +266,8 @@ if [ "$(getconf LONG_BIT)" = 32 ]; then
   set -- "-Dorg.gradle.project.kotlin.daemon.jvmargs=$build_jvmargs" \
     "-Dorg.gradle.project.kotlin.compiler.execution.strategy=$compiler_strategy" \
     "-Dorg.gradle.project.kotlin.daemon.useFallbackStrategy=false" \
-    "-Dorg.gradle.project.kotlin.build.disableMappedJarFs=true"
+    "-Dorg.gradle.project.kotlin.build.disableMappedJarFs=true" \
+    -Dalt.kotlin.serializeWasmStdlib=true
   maven_daemon_jvmargs=$(printf '%%s' "$build_jvmargs $direct_memory_arg" |
     sed 's/^-//; s/ -/,/g')
   export MAVEN_ARGS="-Dkotlin.compiler.daemon.jvmArgs=$maven_daemon_jvmargs"
@@ -249,8 +288,15 @@ export JDK_21=%_jvmdir/java-21-openjdk
 toolchain_paths=$JDK_1_8,$JDK_11,$JDK_17_0
 toolchain_paths=$toolchain_paths,$JDK_21
 
+gradle_dsl_version=$(cat %gradle_cache_dir/alt-gradle-dsl.version)
+
 # Gradle keeps its daemon home; publish to the repository used by Maven.
-gradle dist installJps installIdeArtifacts --offline --no-daemon \
+gradle dist installJps installIdeArtifacts \
+  :plugins:compose-compiler-plugin:compiler:publishToMavenLocal \
+  :kotlin-stdlib-jvm-minimal-for-test:publishInternalPublicationToMavenLocal \
+  :kotlin-gradle-plugin-idea-browser-debug:publishToMavenLocal \
+  --offline --no-daemon \
+  --init-script %SOURCE20 "-Dalt.gradle.kotlin.dsl.version=$gradle_dsl_version" \
   --no-watch-fs --no-configuration-cache --no-build-cache --no-scan \
   --max-workers=$build_workers --dependency-verification=off \
   -x test \
@@ -267,10 +313,25 @@ gradle dist installJps installIdeArtifacts --offline --no-daemon \
   -Dorg.gradle.java.installations.paths="$toolchain_paths" \
   -Pkotlin.native.enabled=false \
   -Pkotlin.build.useSystemNode=true \
+  -Pkotlin.build.skipBenchmarks=true \
   -Pkotlin.build.internal.gradle.setup=false \
   -Porg.gradle.kotlin.dsl.allWarningsAsErrors=false \
+  -Pbootstrap.kotlin.version=%kotlin_bootstrap_version \
+  -Dalt.gradle.kotlin.maven.repo=file:%gradle_cache_dir/kotlin-offline-deps \
+  -Pbootstrap.kotlin.repo=file:%gradle_cache_dir/kotlin-bootstrap \
   -PdeployVersion=%version -Pbuild.number=%version \
   -Ppublish.ide.plugin.dependencies=true -PdisableBreakpad
+
+browser_debug_dir=%m2_repo/org/jetbrains/kotlin/\
+kotlin-gradle-plugin-idea-browser-debug/%kotlin_maven_version
+browser_debug=kotlin-gradle-plugin-idea-browser-debug-%kotlin_maven_version
+test -s "$browser_debug_dir/$browser_debug.jar"
+test -s "$browser_debug_dir/$browser_debug.pom"
+
+minimal_stdlib=kotlin-stdlib-jvm-minimal-for-test
+minimal_dir=%m2_repo/org/jetbrains/kotlin/$minimal_stdlib/%kotlin_maven_version
+test -s "$minimal_dir/$minimal_stdlib-%kotlin_maven_version.jar"
+test -s "$minimal_dir/$minimal_stdlib-%kotlin_maven_version.pom"
 
 %install
 rm -rf %buildroot%dist_dir
@@ -457,6 +518,11 @@ while read -r pom; do
       fi
       %pom_add_dep org.jetbrains.kotlin:kotlin-stdlib:%version "$pom"
       ;;
+    kotlin-analysis-api-intellij-implementation-components)
+      # The maintained LZ4 fork keeps the net.jpountz API.
+      %pom_change_dep org.lz4:lz4-java \
+        'at.yawk.lz4:lz4-java:[1.14.0,)' "$pom"
+      ;;
     kotlin-scripting-compiler)
       # The system JLine supplies the API without the upstream jdk8 classifier.
       if grep -q '<classifier>jdk8</classifier>' "$pom"; then
@@ -614,6 +680,9 @@ done
 %doc license
 
 %changelog
+* Wed Dec 02 2026 Ivan Khanas <xeno@altlinux.org> 2.5.0-alt1
+- New version.
+
 * Thu Nov 05 2026 Ivan Khanas <xeno@altlinux.org> 2.4.21-alt3
 - Isolate private bootstrap metadata from ordinary consumers.
 
