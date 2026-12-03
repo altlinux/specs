@@ -1,31 +1,49 @@
+# If you want to suggest changes, please send PR on
+# https://altlinux.space/alt-hub/hub-tools to altlinux branch
+
 %define _unpackaged_files_terminate_build 1
 
 Name: hub-tools
-Version: 0.3
+Version: 0.4
 Release: alt1
 
-Summary: ALT Hub tools
+Summary: Tools for building Flatpak applications, runtimes, etc
 License: GPL-3.0-or-later
 Group: Other
-Url: https://altlinux.space/alt-hub/hub-tools
+URL: https://altlinux.space/alt-hub/hub-tools
 VCS: https://altlinux.space/alt-hub/hub-tools.git
 
 Source: %name-%version.tar
 
+Requires: hasher
+Requires: gear
+Requires: apt-repo-tools
+Requires: bsdtar
+Requires: curl
+Requires: flatpak-builder
+Requires: ostree
+Requires: skopeo
+Requires: abigail-tools
+Requires: /usr/bin/rpmevrcmp
+Requires: /usr/bin/git
+Requires: jq
+
 BuildRequires(pre): rpm-macros-meson
 BuildRequires: meson
 BuildRequires: vala
+BuildRequires: bsdtar
+BuildRequires: flatpak
 BuildRequires: vala-tools
-BuildRequires: pkgconfig(libsoup-3.0)
 BuildRequires: pkgconfig(gee-0.8)
 BuildRequires: pkgconfig(gio-2.0)
+BuildRequires: pkgconfig(flatpak)
+BuildRequires: pkgconfig(libsoup-3.0)
 BuildRequires: pkgconfig(libarchive)
 BuildRequires: pkgconfig(libserialize-7)
-BuildRequires: pkgconfig(yaml-0.1)
-BuildRequires: pkgconfig(flatpak)
 
 %description
-%summary.
+Tools for building Flatpak applications, runtimes and extensions from
+ALT Linux repositories. Uses YAML specifications and hasher to create rootfs.
 
 %prep
 %setup
@@ -42,6 +60,12 @@ BuildRequires: pkgconfig(flatpak)
 %_bindir/develizer
 
 %changelog
+* Thu Dec 03 2026 Vladimir Romanov <rirusha@altlinux.org> 0.4-alt1
+- New version: 0.4.
+- Moved infra commands to ruler.
+- Added `check-new-version` command.
+- Fixed cleaning up explicit packages.
+
 * Tue Dec 01 2026 Vladimir Romanov <rirusha@altlinux.org> 0.3-alt1
 - New version: 0.3.
 - Improved bullding from sources.
