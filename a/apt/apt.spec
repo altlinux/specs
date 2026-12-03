@@ -3,7 +3,7 @@
 
 Name: apt
 Version: 0.5.15lorg2
-Release: alt109
+Release: alt110
 
 Summary: Debian's Advanced Packaging Tool with RPM support
 Summary(ru_RU.UTF-8): Debian APT - Усовершенствованное средство управления пакетами с поддержкой RPM
@@ -504,6 +504,10 @@ exec 1>&2
 %_datadir/%name/tests/
 
 %changelog
+* Wed Dec 03 2026 Ivan Zakharyaschev <imz@altlinux.org> 0.5.15lorg2-alt110
+- apt-cdrom: will find .bz2 lists again; without the warning about duplicates
+  (that appeared for our traditional discs with both .bz2 and .xz). (ALT#61682)
+
 * Tue Dec 02 2026 Ivan Zakharyaschev <imz@altlinux.org> 0.5.15lorg2-alt109
 - apt-cdrom: will ignore .bz2 lists from now on. (This way the traditional ALT's
   images can still be read, because they also have an .xz list, but don't cause
