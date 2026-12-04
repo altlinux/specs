@@ -19,7 +19,7 @@
 Name: obs-studio
 Summary: Free and open source software for video recording and live streaming
 Summary(ru_RU.UTF-8): Свободная программа для записи и трансляции видеопотока
-Version: 33.0.2
+Version: 33.0.3
 Release: alt1
 License: GPL-2.0-or-later
 Group: Video
@@ -282,6 +282,9 @@ ninja -C $cef_root/build libcef_dll_wrapper
 %_libdir/pkgconfig/obs-frontend-api.pc
 
 %changelog
+* Tue Dec 01 2026 Evgeniy Serov <scala@altlinux.org> 33.0.3-alt1
+- New version 33.0.3.
+
 * Mon Nov 30 2026 Evgeniy Serov <scala@altlinux.org> 33.0.2-alt1
 - New version 33.0.2.
 - Update browser to 2.27.6.
