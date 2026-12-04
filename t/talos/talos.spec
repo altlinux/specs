@@ -1,6 +1,6 @@
 %define _unpackaged_files_terminate_build 1
 %global import_path github.com/siderolabs/talos
-%global commit      cf95cccddbce56fe2414c03ad4df17725b879fa0
+%global commit      461066ef749fe216c89d950c457ff5349c951878
 %global shortcommit %(c=%commit; echo ${c:0:7})
 %global altkernel 6.18.60-talos
 %global latest_distro_tag v11.0
@@ -15,8 +15,8 @@
 %endif
 
 Name: talos
-Version: 1.13.12
-Release: alt2
+Version: 1.13.13
+Release: alt1
 
 Summary: A modern OS for Kubernetes
 License: MPL-2.0
@@ -214,6 +214,9 @@ install -Dpm 0644 talosctl.fish %buildroot%_datadir/fish/vendor_completions.d/ta
 %go_path/src/%import_path
 
 %changelog
+* Fri Dec 04 2026 Maxim Slipenko <maks1ms@altlinux.org> 1.13.13-alt1
+- New version 1.13.13.
+
 * Wed Nov 18 2026 Maxim Slipenko <maks1ms@altlinux.org> 1.13.12-alt2
 - Display node OS and version in dashboard header instead of client data.
 - Backport from upstream:
