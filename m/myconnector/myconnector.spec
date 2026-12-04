@@ -2,7 +2,7 @@
 %define xdgdir  %_xdgconfigdir/autostart
 
 Name:     myconnector
-Version:  2.6.2
+Version:  2.6.3
 Release:  alt1
 
 Summary:  MyConnector - remote desktop client
@@ -141,6 +141,10 @@ msgfmt ru.po -o %buildroot%_datadir/locale/ru/LC_MESSAGES/%name.mo
 %doc docs/*
 
 %changelog
+* Fri Dec 04 2026 Evgeniy Korneechev <ekorneechev@altlinux.org> 2.6.3-alt1
+- [FreeRDP] Fixed disabling the clipboard
+- [FS] Added button for saving default
+
 * Fri Oct 16 2025 Evgeniy Korneechev <ekorneechev@altlinux.org> 2.6.2-alt1
 - [kiosk] Uses x11 instead of wayland on KDE (ALT #56375)
 - Fixed tray indicator (ALT #56313)
