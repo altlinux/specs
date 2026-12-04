@@ -4,7 +4,7 @@
 %def_with check
 
 Name: noctalia-greeter
-Version: 1.7.1
+Version: 1.7.2
 Release: alt1
 
 Summary: Minimal login greeter for greetd matching the look and feel of Noctalia Shell
@@ -101,6 +101,9 @@ export MESON_NUM_PROCESSES=1
 %config(noreplace) %_sysconfdir/greetd/greeters/noctalia-greeter.toml
 
 %changelog
+* Fri Dec 04 2026 Egor Ignatov <egori@altlinux.org> 1.7.2-alt1
+- New version 1.7.2.
+
 * Mon Nov 23 2026 Egor Ignatov <egori@altlinux.org> 1.7.1-alt1
 - New version 1.7.1.
 
