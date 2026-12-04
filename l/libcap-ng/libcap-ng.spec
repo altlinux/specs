@@ -2,7 +2,7 @@
 %def_disable bootstrap
 
 Name: libcap-ng
-Version: 0.9.6
+Version: 1.0
 Release: alt1
 
 Summary: An alternate posix capabilities library
@@ -117,6 +117,9 @@ touch NEWS
 %endif
 
 %changelog
+* Fri Dec 04 2026 Anton Farygin <rider@altlinux.org> 1.0-alt1
+- 0.9.6 -> 1.0
+
 * Sun Sep 13 2026 Anton Farygin <rider@altlinux.org> 0.9.6-alt1
 - 0.9.5 -> 0.9.6
 
