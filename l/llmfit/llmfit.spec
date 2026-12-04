@@ -3,7 +3,7 @@
 %def_with check
 
 Name: llmfit
-Version: 1.1.21
+Version: 1.1.22
 Release: alt1
 
 Summary: Hundreds of models & providers
@@ -37,6 +37,9 @@ well on your machine.
 cargo-vendor-checksum --vendor vendor --all
 
 %build
+%ifarch %ix86
+NPROCS=2
+%endif
 %rust_build
 
 %install
@@ -54,6 +57,9 @@ cargo-vendor-checksum --vendor vendor --all
 %_bindir/%name
 
 %changelog
+* Thu Dec 03 2026 Dmitrii Fomchenkov <sirius@altlinux.org> 1.1.22-alt1
+- new version
+
 * Mon Nov 23 2026 Dmitrii Fomchenkov <sirius@altlinux.org> 1.1.21-alt1
 - new version
 
