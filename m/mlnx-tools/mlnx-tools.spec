@@ -12,7 +12,7 @@
 %define _udevdir /lib/udev
 
 Name: mlnx-tools
-Version: 2701.0.8
+Version: 2701.0.9
 Release: alt1
 
 Summary: Mellanox userland tools and scripts
@@ -70,6 +70,8 @@ chmod +x %buildroot%python3_sitelibdir/%name/dcbnetlink.py
 %_unitdir/mlnx*.service
 %dir %_unitdir/openvswitch.service.d/
 %_unitdir/openvswitch.service.d/hugepages.conf
+%dir %_unitdir/ovs-vswitchd.service.d/
+%_unitdir/ovs-vswitchd.service.d/hugepages.conf
 %_man8dir/ib2ib_setup.8*
 %_man8dir/mlnx*.8*
 %_man8dir/doca-hugepages.8*
@@ -78,6 +80,9 @@ chmod +x %buildroot%python3_sitelibdir/%name/dcbnetlink.py
 %python3_sitelibdir/%name/
 
 %changelog
+* Fri Dec 04 2026 Leontiy Volodin <lvol@altlinux.org> 2701.0.9-alt1
+- New version 2701.0.9.
+
 * Thu Dec 03 2026 Leontiy Volodin <lvol@altlinux.org> 2701.0.8-alt1
 - New version 2701.0.8.
 
