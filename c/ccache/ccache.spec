@@ -1,7 +1,7 @@
 %define _unpackaged_files_terminate_build 1
 
 Name: ccache
-Version: 4.14.3
+Version: 4.14.4
 Release: alt1
 
 Summary: Compiler cache
@@ -65,6 +65,9 @@ EOF
 %prefix/lib/rpm/ccache.filetrigger
 
 %changelog
+* Fri Dec 04 2026 Anton Farygin <rider@altlinux.org> 4.14.4-alt1
+- 4.14.3 -> 4.14.4
+
 * Thu Nov 12 2026 Anton Farygin <rider@altlinux.org> 4.14.3-alt1
 - 4.14.2 -> 4.14.3
 
