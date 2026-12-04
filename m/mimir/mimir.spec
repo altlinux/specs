@@ -2,7 +2,7 @@
 %global _unpackaged_files_terminate_build 1
 
 Name: mimir
-Version: 3.2.6
+Version: 3.2.7
 Release: alt1
 
 Summary: Grafana Mimir provides a scalable long-term storage for Prometheus
@@ -119,6 +119,9 @@ usermod -a -G proc %name ||:
 %_bindir/metaconvert
 
 %changelog
+* Wed Dec 02 2026 Anton Meleshnikov <alton@altlinux.org> 3.2.7-alt1
+- New version 3.2.7.
+
 * Fri Nov 20 2026 Anton Meleshnikov <alton@altlinux.org> 3.2.6-alt1
 - New version 3.2.6 (Fixes: CVE-2026-97054, CVE-2026-116591,
   CVE-2026-81871, CVE-2026-81872, CVE-2026-128085).
