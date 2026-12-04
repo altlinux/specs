@@ -1,6 +1,6 @@
 %define soversion 1
 Name: librime
-Version: 1.17.0
+Version: 1.18.0
 Release: alt1
 License: GPL-3.0-only
 Summary: Rime Input Method Engine Library
@@ -8,6 +8,7 @@ Group: Development/C
 Url: https://rime.im/
 VCS: https://github.com/rime/librime/
 Source0: %name-%version.tar
+Patch0: %name-%version-alt-system-spdlog.patch
 
 BuildRequires: gcc-c++
 BuildRequires(pre): rpm-macros-cmake
@@ -19,6 +20,7 @@ BuildRequires: libyaml-cpp-devel
 BuildRequires: libgflags-devel
 BuildRequires: libmarisa-devel
 BuildRequires: libleveldb-devel
+BuildRequires: libspdlog-devel
 
 %description
 Rime Input Method Engine Library
@@ -63,9 +65,10 @@ The %name-tools package contains tools for %name.
 
 %prep
 %setup
+%patch0 -p1
 
 %build
-%cmake -DCMAKE_BUILD_TYPE=Release
+%cmake -DCMAKE_BUILD_TYPE=Release -DCMAKE_POLICY_DEFAULT_CMP0167=NEW
 %cmake_build
 
 %install
@@ -90,6 +93,9 @@ The %name-tools package contains tools for %name.
 %_bindir/rime_table_decompiler
 
 %changelog
+* Thu Dec 03 2026 Anton Farygin <rider@altlinux.org> 1.18.0-alt1
+- 1.17.0 -> 1.18.0
+
 * Wed Aug 05 2026 Anton Farygin <rider@altlinux.org> 1.17.0-alt1
 - 1.16.1 -> 1.17.0
 
