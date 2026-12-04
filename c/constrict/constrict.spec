@@ -3,7 +3,7 @@
 %define app_id io.github.wartybix.Constrict
 
 Name: constrict
-Version: 26.2
+Version: 26.10
 Release: alt1
 Summary: Compress videos to target sizes
 Group: Video
@@ -64,6 +64,9 @@ at various bitrates yourself.
 %_iconsdir/hicolor/scalable/apps/%app_id.svg
 
 %changelog
+* Mon Nov 30 2026 Vladislav Petrukhin <vladp@altlinux.org> 26.10-alt1
+- New version 26.10.
+
 * Thu Feb 19 2026 Vladislav Petrukhin <vladp@altlinux.org> 26.2-alt1
 - New version 26.2.
 
