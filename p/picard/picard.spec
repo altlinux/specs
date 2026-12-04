@@ -2,7 +2,7 @@
 %def_enable check
 
 Name: picard
-Version: 3.0.5
+Version: 3.0.6
 Release: alt1
 Summary: MusicBrainz-based audio tagger
 License: GPL-2.0-or-later
@@ -77,6 +77,9 @@ cat %name-attributes.lang %name-constants.lang %name-countries.lang >> %name.lan
 %python3_sitelibdir/%{pyproject_distinfo %name}
 
 %changelog
+* Sat Dec 05 2026 Andrew A. Vasilyev <andy@altlinux.org> 3.0.6-alt1
+- release-3.0.6
+
 * Fri Nov 13 2026 Andrew A. Vasilyev <andy@altlinux.org> 3.0.5-alt1
 - release-3.0.5
 
