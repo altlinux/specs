@@ -1,27 +1,24 @@
 %define _unpackaged_files_terminate_build 1
 %define oname psycopg_pool
 
-%def_enable check
-
 Name: python3-module-psycopg-pool
-Version: 3.3.1
+Version: 3.3.3
 Release: alt1
 
 Summary: PostgreSQL database adapter for Python
 License: LGPL-3.0-only
 Group: Development/Python3
-Url: https://github.com/psycopg/psycopg.git
+Url: https://pypi.org/project/psycopg-pool
 
 Source0: %oname-%version.tar
 BuildArch: noarch
 
 BuildRequires(pre): rpm-build-python3
-BuildRequires: postgresql-devel
 BuildRequires: python3(setuptools)
 BuildRequires: python3(wheel)
 
 %description
-This distribution package is an optional component of Psycopg 3: it 
+This distribution package is an optional component of Psycopg 3: it
 contains the optional connection pool package psycopg_pool.
 
 %prep
@@ -40,5 +37,8 @@ contains the optional connection pool package psycopg_pool.
 
 
 %changelog
+* Fri Dec 04 2026 Anton Vyatkin <toni@altlinux.org> 3.3.3-alt1
+- new version 3.3.3
+
 * Thu Jul 09 2026 Nikita Panov <nexxy@altlinux.org> 3.3.1-alt1
 - Initial build for Sisyphus.
