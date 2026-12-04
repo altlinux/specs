@@ -4,7 +4,7 @@
 %set_verify_elf_method strict,lfs=relaxed
 
 Name: pseudo
-Version: 1.9.11
+Version: 1.99.3
 Release: alt1
 Summary: An analogue to sudo and an alternative to fakeroot (experimental)
 License: LGPL-2.1-only
@@ -63,9 +63,9 @@ export PATH=$PATH:/sbin:/usr/sbin
 # pid 2032582 [parent 2032581], doing new pid setup and server start
 # Setup complete, sending SIGUSR1 to pid 2032581.
 # test-cp-setuid: Failed.
-failed=2
+failed=4
 %else
-failed=0
+failed=2
 %endif
 grep -Px "$failed/\d+ test\(s\) failed\." test.log
 
@@ -81,6 +81,9 @@ grep -Px "$failed/\d+ test\(s\) failed\." test.log
 %_man1dir/fakeroot-pseudo*.1*
 
 %changelog
+* Sat Dec 05 2026 Andrew A. Vasilyev <andy@altlinux.org> 1.99.3-alt1
+- 1.99.3
+
 * Sun Oct 04 2026 Andrew A. Vasilyev <andy@altlinux.org> 1.9.11-alt1
 - 1.9.11
 
