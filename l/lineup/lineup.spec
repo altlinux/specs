@@ -1,5 +1,5 @@
 Name:     lineup
-Version:  0.1.1
+Version:  0.1.2
 Release:  alt1
 
 Summary:  Lineup is a tool for running tasks on workers
@@ -51,6 +51,11 @@ mkdir -p %buildroot%_datadir/fish/vendor_completions.d
 %doc doc *.md
 
 %changelog
+* Fri Dec 04 2026 Mikhail Gordeev <obirvalger@altlinux.org> 0.1.2-alt1
+- Fix work with incus 7.7
+- Add more information to history
+- Do not crush on huge stdin
+
 * Wed Feb 25 2026 Mikhail Gordeev <obirvalger@altlinux.org> 0.1.1-alt1
 - Option to save history (completed tasks)
 - Resume mode to run only incomplete tasks
