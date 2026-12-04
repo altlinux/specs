@@ -1,5 +1,5 @@
 Name: mkimage-profiles
-Version: 1.9.7
+Version: 2.0.0
 Release: alt1
 
 Summary: ALT based distribution metaprofile
@@ -60,7 +60,7 @@ In short, setup hasher (http://en.altlinux.org/hasher) and here we go:
 But if you're into regular distro hacking and are not afraid of make
 and modest metaprogramming (some code generation and introspection),
 welcome to the metaprofile itself; read the docs and get the git:
-%url (NB: these are mostly in Russian with translation on demand).
+https://altlinux.space/mkimage-profiles/mkimage-profiles.
 
 %description -l ru_RU.UTF-8
 mkimage-profiles является собранием всего необходимого для
@@ -85,26 +85,25 @@ mkimage-profiles является собранием всего необходи
   head README
   make syslinux.iso
 
-Но если разработка дистрибутивов становится обыденным делом
-и не страшитесь make и чуточки метапрограммирования (немного
-генерирования кода и интроспекции), добро пожаловать в сам
-метапрофиль; гляньте документацию и забирайте git:
-%url
+Но если разработка дистрибутивов становится обыденным деломи не страшитесь
+make и чуточки метапрограммирования (немного генерирования кода и
+интроспекции), добро пожаловать в сам метапрофиль; гляньте документацию и
+забирайте git:
+https://altlinux.space/mkimage-profiles/mkimage-profiles
 
 %package doc
-Summary: %name documentation
+Summary: mkimage-profiles documentation
 Group: Development/Documentation
-%{?_with_doc:BuildRequires: java /proc}
-%{?_with_doc:BuildRequires: asciidoc-a2x fop fonts-ttf-dejavu}
-Summary(ru_RU.UTF-8): документация %name
+%{?_with_doc:BuildRequires: pandoc python3-module-weasyprint fonts-ttf-dejavu libpango}
+Summary(ru_RU.UTF-8): Документация mkimage-profiles
 
 %description doc
-This package holds developer docs for %name
-as a book in HTML and PDF formats.
+This package holds developer docs for mkimage-profiles as a book in HTML and
+PDF formats.
 
 %description -l ru_RU.UTF-8 doc
-Этот пакет содержит документацию разработчика
-для %name в форме книжки (HTML, PDF).
+Этот пакет содержит документацию разработчика для mkimage-profiles в форме
+книжки (HTML, PDF).
 
 %prep
 %setup
@@ -124,17 +123,32 @@ mv %buildroot%mpdir/doc/mkimage-profiles.7 %buildroot%_man7dir/
 %files
 %mpdir/
 %if_with doc
-%_man7dir/*
+%_man7dir/*.7.*
 %endif
 
 %if_with doc
 %files doc
-%doc README
-%doc QUICKSTART
-%doc %docs/*
+%doc README.*.md
+%doc QUICKSTART.*.md
+%doc CHANGELOG.*.md
+%doc %docs/mkimage-profiles.*.html
+%doc %docs/mkimage-profiles.*.pdf
 %endif
 
 %changelog
+* Fri Dec 04 2026 Anton Midyukov <antohami@altlinux.org> 2.0.0-alt1
+- Migrated documentation to Markdown and updated its content.
+- Refactored `tar2fs`: `sudo` is no longer required, and filesystems are now
+  created in isolated chroots.
+- Remove outdated features: homeros, ldm, ltsp, and office.
+- `build-vm`: fixed tarball duplication when using the `VM_SAVE_TARBALL` build
+  variable.
+- `repo`: saved the `genbasedir` command executed during the build to
+  `.disk/genbasedir`.
+- `init`: enabled `dbus-broker` for `systemd` when building for `sisyphus`.
+- `image-scripts`: added execution of the `desktop-icon-cache-updater` command
+  when available.
+
 * Thu Aug 20 2026 Anton Midyukov <antohami@altlinux.org> 1.9.7-alt1
 - mixin.mk: add kmscon target.
 - pkg.in/groups: Split X-Alterator-PackageList on ";" in check-pkglists
