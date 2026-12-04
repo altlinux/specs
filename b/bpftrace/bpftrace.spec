@@ -6,8 +6,8 @@
 # Based on https://github.com/iovisor/bpftrace/blob/master/INSTALL.md
 
 Name: bpftrace
-Version: 0.27.0
-Release: alt1
+Version: 0.27.1
+Release: alt2
 Summary: High-level tracing language for Linux
 Group: Development/Debuggers
 License: Apache-2.0
@@ -52,6 +52,7 @@ BuildRequires: bpftool
 BuildRequires: dwarves
 BuildRequires: iproute2
 BuildRequires: iputils
+BuildRequires: nftables
 BuildRequires: kernel-headers-modules-%kernel_latest
 BuildRequires: libgtest-devel
 BuildRequires: python3(looseversion)
@@ -110,6 +111,8 @@ rm docs/coding_guidelines.md \
 %_cmake__builddir/src/bpftrace --version	 # not requires root
 vm-run %_cmake__builddir/src/bpftrace --info # should be fast enough even w/o kvm
 vm-run --kvm=cond %_cmake__builddir/src/bpftrace -l 'kprobe:*_sleep_*'
+# run unit tests in vm to isolate from system kernel and configuration
+vm-run --kvm=cond %_cmake__builddir/tests/bpftrace_test
 if kvm-ok; then
 	PATH=$PWD/.gear:$PATH
 	cd %_cmake__builddir
@@ -118,7 +121,9 @@ if kvm-ok; then
 %ifarch aarch64
 	sed -i 's/xattr.h/user.h/' tests/runtime/basic
 %endif
-	vm-run --kvm=cond --sbin tests/runtime-tests.sh
+	vm-run --kvm=cond --sbin \
+		--modules='xfs nf_tables kvm' \
+		tests/runtime-tests.sh
 fi
 
 %files
@@ -130,6 +135,14 @@ fi
 %_datadir/bash-completion/completions/bpftrace
 
 %changelog
+* Fri Dec 04 2026 Ivan A. Melnikov <iv@altlinux.org> 0.27.1-alt2
+- Add a fix for dwarf_parser test.
+
+* Thu Oct 29 2026 Ivan A. Melnikov <iv@altlinux.org> 0.27.1-alt1
+- Update to v0.27.1 (2026-10-24).
+- Update bundled libbpf to v1.8.0 (85c0d575, 2026-10-01).
+- Run more tests in %%check.
+
 * Thu Sep 10 2026 Ivan A. Melnikov <iv@altlinux.org> 0.27.0-alt1
 - Update to v0.27.0 (2026-09-10).
 
