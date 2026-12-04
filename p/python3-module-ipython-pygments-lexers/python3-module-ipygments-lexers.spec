@@ -3,7 +3,7 @@
 %def_with check
 
 Name: python3-module-%pypi_name
-Version: 1.1.1
+Version: 1.2.0
 Release: alt1
 
 Summary: Pygments lexers for syntax-highlighting IPython code & sessions
@@ -40,10 +40,12 @@ BuildRequires: python3-module-pygments
 
 %files
 %doc README.*
-%python3_sitelibdir/__pycache__/ipython_pygments_lexers.*.pyc
-%python3_sitelibdir/ipython_pygments_lexers.py
+%python3_sitelibdir/ipython_pygments_lexers
 %python3_sitelibdir/%{pyproject_distinfo %pypi_name}
 
 %changelog
+* Fri Dec 04 2026 Anton Vyatkin <toni@altlinux.org> 1.2.0-alt1
+- New version 1.2.0.
+
 * Fri Mar 07 2025 Anton Vyatkin <toni@altlinux.org> 1.1.1-alt1
 - Initial build for Sisyphus.
