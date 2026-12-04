@@ -1,6 +1,6 @@
 Name:          scummvm
 Version:       2.9.1.8955
-Release:       alt0.1
+Release:       alt0.2
 Summary:       Graphic adventure game interpreter
 Group:         Games/Adventure
 License:       GPLv2
@@ -79,6 +79,9 @@ install -D icons/scummvm.svg %buildroot%_iconsdir/hicolor/scalable/apps/%name.sv
 
 
 %changelog
+* Wed Dec 02 2026 Pavel Skrylev <majioa@altlinux.org> 2.9.1.8955-alt0.2
+- ! Fixed SCUMM detection linking with dynamic plugins.
+
 * Sun Oct 12 2025 Pavel Skrylev <majioa@altlinux.org> 2.9.1.8955-alt0.1
 - * restore the package with patch build version 2.9.1p8955
 
