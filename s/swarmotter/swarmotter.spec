@@ -3,7 +3,7 @@
 %def_with check
 
 Name: swarmotter
-Version: 2.2.0
+Version: 3.3.0
 Release: alt1
 
 Summary: BitTorrent daemon with Web UI and network containment
@@ -16,6 +16,7 @@ VCS: https://github.com/sphildreth/swarmotter
 Source: %name-%version.tar
 Source1: vendor.tar
 Source2: swarmotter.sysusers
+Patch: alt-fix-test-creation-reject.patch
 
 BuildRequires(pre): rpm-macros-rust
 BuildRequires: rpm-build-rust
@@ -33,6 +34,7 @@ traffic containment.
 
 %prep
 %setup -a1
+%patch -p1
 %rust_prep
 
 %build
@@ -80,6 +82,9 @@ export RUST_TEST_THREADS=1
 %attr(0750,_%name,_%name) %dir %_localstatedir/%name/incomplete
 
 %changelog
+* Fri Nov 27 2026 Vladislav Eliseev <general@altlinux.org> 3.3.0-alt1
+- New version 3.3.0.
+
 * Sun Oct 04 2026 Vladislav Eliseev <general@altlinux.org> 2.2.0-alt1
 - New version 2.2.0.
 
