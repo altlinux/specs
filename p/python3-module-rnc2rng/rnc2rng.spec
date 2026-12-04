@@ -4,7 +4,7 @@
 %def_with check
 
 Name: python3-module-%oname
-Version: 2.7.0
+Version: 2.9.0
 Release: alt1
 
 Summary: RELAX NG Compact to RELAX NG conversion library
@@ -35,8 +35,7 @@ Converts RELAX NG schemata in Compact syntax (rnc) to the equivalent schema in t
 %pyproject_install
 
 %check
-export PYTHONPATH=%buildroot%python3_sitelibdir
-%__python3 test.py -v
+%pyproject_run_pytest
 
 %files
 %doc LICENSE README.rst
@@ -46,5 +45,8 @@ export PYTHONPATH=%buildroot%python3_sitelibdir
 
 
 %changelog
+* Fri Dec 04 2026 Anton Vyatkin <toni@altlinux.org> 2.9.0-alt1
+- new version 2.9.0
+
 * Thu Jul 09 2026 Nikita Panov <nexxy@altlinux.org> 2.7.0-alt1
 - Initial build for Sisyphus.
