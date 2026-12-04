@@ -1,6 +1,6 @@
 %global import_path github.com/rootless-containers/rootlesskit
 Name:     rootlesskit
-Version:  3.3.0
+Version:  3.4.0
 Release:  alt1
 
 Summary:  Linux-native "fake root" for implementing rootless containers
@@ -27,6 +27,7 @@ from potential container-breakout attacks.
 
 %prep
 %setup
+sed -i 's/^const Version = .*/const Version = "%version"/' pkg/version/version.go
 
 %build
 export BUILDDIR="$PWD/.build"
@@ -61,6 +62,9 @@ EOF
 %doc *.md
 
 %changelog
+* Wed Dec 02 2026 Mikhail Gordeev <obirvalger@altlinux.org> 3.4.0-alt1
+- new version 3.4.0
+
 * Wed Oct 21 2026 Mikhail Gordeev <obirvalger@altlinux.org> 3.3.0-alt1
 - new version 3.3.0
 
