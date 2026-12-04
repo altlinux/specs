@@ -4,7 +4,7 @@
 %set_verify_elf_method strict
 
 Name: aide
-Version: 0.19.3
+Version: 0.19.5
 Release: alt1
 Summary: Intrusion Detection Environment
 License: GPL-2.0-or-later
@@ -89,6 +89,9 @@ make check
 %_man5dir/*.5*
 
 %changelog
+* Sat Dec 05 2026 Mikhail Gordeev <obirvalger@altlinux.org> 0.19.5-alt1
+- Update to 0.19.5
+
 * Sun Feb 01 2026 Vitaly Chikunov <vt@altlinux.org> 0.19.3-alt1
 - Update to v0.19.3 (2026-01-31).
 
