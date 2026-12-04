@@ -3,7 +3,7 @@
 %define app_id org.altlinux.TunerAlteratorRoot
 
 Name: tuner-alterator-root
-Version: 0.1.0
+Version: 0.1.1
 Release: alt1
 
 Summary: Root account management plugin for Tuner
@@ -48,6 +48,9 @@ It is a frontend for the alterator-root backend, which it drives over D-Bus.
 %doc README.en.md README.ru.md
 
 %changelog
+* Fri Nov 13 2026 Vladislav Petrukhin <vladp@altlinux.org> 0.1.1-alt1
+- New version 0.1.1.
+
 * Mon Oct 26 2026 Vladislav Petrukhin <vladp@altlinux.org> 0.1.0-alt1
 - Initial build.
 
