@@ -3,7 +3,7 @@
 %define optflags_lto %nil
 
 Name: tailscale
-Version: 1.106.3
+Version: 1.106.4
 Release: alt1
 
 Summary: A mesh VPN that makes it easy to connect your devices, wherever they are.
@@ -73,6 +73,9 @@ install -Dm644 cmd/tailscaled/tailscaled.defaults %buildroot%_sysconfdir/sysconf
 %doc README.md LICENSE PATENTS
 
 %changelog
+* Fri Dec 04 2026 Egor Ignatov <egori@altlinux.org> 1.106.4-alt1
+- New version 1.106.4.
+
 * Wed Dec 02 2026 Egor Ignatov <egori@altlinux.org> 1.106.3-alt1
 - New version 1.106.3.
 
