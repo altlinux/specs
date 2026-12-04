@@ -1,6 +1,6 @@
 Name: memtest86+
-Version: 9.00
-Release: alt2
+Version: 9.10
+Release: alt1
 
 Summary: Memory test for x86 architecture
 License: GPL-2.0-or-later
@@ -86,6 +86,9 @@ mkdir -p %buildroot%_sbindir
 %doc README.md
 
 %changelog
+* Fri Dec 04 2026 Anton Midyukov <antohami@altlinux.org> 9.10-alt1
+- New version 9.10.
+
 * Thu Nov 12 2026 Egor Ignatov <egori@altlinux.org> 9.00-alt2
 - Remove the legacy installmemtest86+ script.
 
