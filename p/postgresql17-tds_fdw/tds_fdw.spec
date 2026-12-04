@@ -4,8 +4,8 @@
 
 Summary: TDS Foreign data wrapper
 Name: postgresql%pg_ver-%prog_name
-Version: 2.0.5
-Release: alt2
+Version: 2.0.6
+Release: alt1
 License: PostgreSQL
 Group: Databases
 Url: https://github.com/tds-fdw/tds_fdw
@@ -42,6 +42,10 @@ as Sybase databases and Microsoft SQL server.
 %_datadir/pgsql/extension/*
 
 %changelog
+* Fri Dec 04 2026 Alexei Takaseev <taf@altlinux.org> 2.0.6-alt1
+- 2.0.6
+- Build for PostgreSQL 19
+
 * Thu Mar 19 2026 Alexei Takaseev <taf@altlinux.org> 2.0.5-alt2
 - Use LLVM if it used in PostgreSQL
 
