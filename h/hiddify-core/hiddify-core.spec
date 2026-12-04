@@ -8,7 +8,7 @@
 
 Name:    hiddify-core
 Version: 5.9.15
-Release: alt1
+Release: alt2
 
 Summary: Multi-platform, open-source, secure and ad-free auto-proxy client
 License: GPLv3
@@ -34,6 +34,8 @@ Source12: %name-%version-hiddify-sing-box-replace-tailscale.tar
 Source13: %name-%version-hiddify-sing-box-replace-wireguard-go.tar
 Source14: %name-%version-hiddify-sing-box.tar
 Source15: %name-%version-ray2sing.tar
+
+Patch0: hiddify-core-5.9.15-upstream-bold-loong64.patch
 
 ExclusiveArch: %go_arches
 
@@ -70,6 +72,7 @@ This package provides %name development files.
 
 %prep
 %setup -a1 -a2 -a3 -a4 -a5 -a6 -a7 -a8 -a9 -a10 -a11 -a12 -a13 -a14 -a15
+%patch0 -p1 -d ./vendor/github.com/Psiphon-Labs/bolt
 
 %build
 export CGO_ENABLED=1
@@ -108,6 +111,9 @@ install -Dm755 ./HiddifyCli %buildroot%_bindir/HiddifyCli
 %_includedir/hiddify-core.h
 
 %changelog
+* Fri Dec 04 2026 Ilya Sorochan <k0tran@altlinux.org> 5.9.15-alt2
+- Add patch for bold dependency enabling loongarch64 support.
+
 * Mon Nov 30 2026 Ilya Sorochan <k0tran@altlinux.org> 5.9.15-alt1
 - Update version.
 
