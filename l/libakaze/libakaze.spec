@@ -4,7 +4,7 @@
 
 Name:          lib%{oname}
 Version:       0.1.1
-Release:       alt1
+Release:       alt2
 Summary:       Accelerated-KAZE Features
 License:       BSD-3-Clause
 Group:         System/Libraries
@@ -193,5 +193,8 @@ common 2D image matching applications.
 %_libdir/lib%{oname}*.a
 
 %changelog
+* Wed Dec 02 2026 Pavel Skrylev <majioa@altlinux.org> 0.1.1-alt2
+- ! Fixed builds against OpenCV 5 headers.
+
 * Thu Mar 07 2024 Pavel Skrylev <majioa@altlinux.org> 0.1.1-alt1
 - Initial build v0.1.1 for Sisyphus

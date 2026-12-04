@@ -5,7 +5,7 @@
 
 Name:          %{_gname}-%{_name}
 Version:       1.3.2
-Release:       alt0.2
+Release:       alt0.3
 Summary:       COIN-OR Library for Efficient Modeling and Optimization in Networks
 License:       BSL-1.0
 Group:         Sciences/Mathematics
@@ -131,6 +131,9 @@ University of Technology and Economics.
 
 
 %changelog
+* Wed Dec 02 2026 Pavel Skrylev <majioa@altlinux.org> 1.3.2-alt0.3
+- ! Fixed the GCC 16 build by using allocator traits.
+
 * Fri Apr 25 2025 Pavel Skrylev <majioa@altlinux.org> 1.3.2-alt0.2
 - ![NMU]: fixed FTBS for newer cmake
 

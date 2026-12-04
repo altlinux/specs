@@ -2,8 +2,8 @@
 %define        _stripped_files_terminate_build 1
 
 Name:          regard3d
-Version:       1.0.0
-Release:       alt3
+Version:       1.1.0
+Release:       alt1
 Summary:       A open source structure-from-motion program based on OpenMVG
 License:       MIT
 Group:         Graphics
@@ -11,48 +11,50 @@ Url:           http://www.regard3d.org/
 Vcs:           https://github.com/rhiestan/Regard3D.git
 
 Source:        %name-%version.tar
+Patch:         opencv5.patch
 BuildRequires(pre): rpm-macros-cmake
 BuildRequires: /proc
 BuildRequires: cmake
 BuildRequires: gcc-c++
-BuildRequires: pkgconfig(eigen3-compat)
-BuildRequires: pkgconfig(assimp)
-BuildRequires: pkgconfig(lapack)
-BuildRequires: pkgconfig(openblas)
-BuildRequires: pkgconfig(opencv4)
-BuildRequires: pkgconfig(libglvnd)
 BuildRequires: libwxGTK3.2-devel
-BuildRequires: libOpenSceneGraph-devel
-BuildRequires: libglvnd-devel
-BuildRequires: tbb-devel
 BuildRequires: boost-devel >= 1.53.0
 BuildRequires: boost-filesystem-devel
 BuildRequires: boost-locale-devel
 BuildRequires: boost-geometry-devel
-BuildRequires: libjasper-devel
-BuildRequires: libwebp-devel
-BuildRequires: ceres-solver-devel
-BuildRequires: libglog-devel
-BuildRequires: libsuitesparse-devel
-BuildRequires: libmetis-devel
 BuildRequires: libvlfeat-devel
 BuildRequires: libopenmvg-devel
-BuildRequires: libnlopt-devel
 BuildRequires: libkgraph-devel
 BuildRequires: libakaze-devel
 BuildRequires: minilog-devel
-BuildRequires: libGLU-devel
 BuildRequires: libgomp-devel
 BuildRequires: hnswlib-devel
-BuildRequires: libsqlite3-devel
-BuildRequires: libcoinor-utils-devel
-BuildRequires: libcoinor-osi-devel
-BuildRequires: libcoinor-clp-devel
-BuildRequires: libcoinor-osi-clp-devel
-BuildRequires: libcoinor-lemon-devel
 BuildRequires: libeasyexif-devel
 BuildRequires: cpuid-devel
 BuildRequires: kf5-kdelibs4support-devel
+BuildRequires: cmake(OpenCV)
+BuildRequires: cmake(Ceres)
+BuildRequires: pkgconfig(eigen3-compat)
+BuildRequires: pkgconfig(assimp)
+BuildRequires: pkgconfig(lapack)
+BuildRequires: pkgconfig(openblas)
+BuildRequires: pkgconfig(libglvnd)
+BuildRequires: pkgconfig(minizip)
+BuildRequires: pkgconfig(poly2tri)
+BuildRequires: pkgconfig(openscenegraph)
+BuildRequires: pkgconfig(tbb)
+BuildRequires: pkgconfig(jasper)
+BuildRequires: pkgconfig(libwebp)
+BuildRequires: pkgconfig(libglog)
+BuildRequires: pkgconfig(SuiteSparse_config)
+BuildRequires: pkgconfig(metis)
+BuildRequires: pkgconfig(nlopt)
+BuildRequires: pkgconfig(glu)
+BuildRequires: pkgconfig(sqlite3)
+BuildRequires: pkgconfig(coinutils)
+BuildRequires: pkgconfig(osi)
+BuildRequires: pkgconfig(clp)
+BuildRequires: pkgconfig(osi-clp)
+BuildRequires: pkgconfig(lemon)
 
 %add_optflags -Wno-dev
 
@@ -69,43 +71,42 @@ Group:         Development/C
 
 Requires:      cmake
 Requires:      gcc-c++
-Requires:      pkgconfig(eigen3-compat)
-Requires:      pkgconfig(assimp)
-Requires:      pkgconfig(lapack)
-Requires:      pkgconfig(openblas)
-Requires:      pkgconfig(opencv4)
-Requires:      pkgconfig(libglvnd)
-Requires:      libwxGTK3.0-devel
-Requires:      libOpenSceneGraph-devel
-Requires:      libglvnd-devel
-Requires:      tbb-devel
+Requires:      libwxGTK3.2-devel
 Requires:      boost-devel >= 1.53.0
 Requires:      boost-filesystem-devel
 Requires:      boost-locale-devel
 Requires:      boost-geometry-devel
-Requires:      libjasper-devel
-Requires:      libwebp-devel
-Requires:      ceres-solver-devel
-Requires:      libglog-devel
-Requires:      libsuitesparse-devel
-Requires:      libmetis-devel
 Requires:      libvlfeat-devel
 Requires:      libopenmvg-devel
-Requires:      libnlopt-devel
 Requires:      libkgraph-devel
 Requires:      libakaze-devel
 Requires:      minilog-devel
-Requires:      libGLU-devel
 Requires:      libgomp-devel
 Requires:      hnswlib-devel
-Requires:      libsqlite3-devel
-Requires:      libcoinor-utils-devel
-Requires:      libcoinor-osi-devel
-Requires:      libcoinor-clp-devel
-Requires:      libcoinor-osi-clp-devel
-Requires:      libcoinor-lemon-devel
 Requires:      libeasyexif-devel
 Requires:      cpuid-devel
+Requires:      cmake(OpenCV)
+Requires:      cmake(Ceres)
+Requires:      pkgconfig(eigen3-compat)
+Requires:      pkgconfig(assimp)
+Requires:      pkgconfig(lapack)
+Requires:      pkgconfig(openblas)
+Requires:      pkgconfig(libglvnd)
+Requires:      pkgconfig(openscenegraph)
+Requires:      pkgconfig(tbb)
+Requires:      pkgconfig(jasper)
+Requires:      pkgconfig(libwebp)
+Requires:      pkgconfig(libglog)
+Requires:      pkgconfig(SuiteSparse_config)
+Requires:      pkgconfig(metis)
+Requires:      pkgconfig(nlopt)
+Requires:      pkgconfig(glu)
+Requires:      pkgconfig(sqlite3)
+Requires:      pkgconfig(coinutils)
+Requires:      pkgconfig(osi)
+Requires:      pkgconfig(clp)
+Requires:      pkgconfig(osi-clp)
+Requires:      pkgconfig(lemon)
 
 %description   devel
 A open source structure-from-motion program based on OpenMVG development
@@ -120,6 +121,7 @@ projects, I decided to release Regard3D to the public.
 
 %prep
 %setup
+%autopatch -p1
 
 %build
 cd src
@@ -141,6 +143,15 @@ cd src
 %_bindir/%name
 
 %changelog
+* Wed Dec 02 2026 Pavel Skrylev <majioa@altlinux.org> 1.1.0-alt1
+- ^ 1.0.0 -> 1.1.0
+- * Used CMake and pkg-config capabilities for library dependencies.
+- ! Kept the OpenCV 5 port with the Sisyphus libraries.
+- ! Restricted SSE compiler and linker flags to x86 targets.
+
+* Wed Dec 02 2026 Pavel Skrylev <majioa@altlinux.org> 1.0.0-alt4
+- ! Fixed OpenCV 5 discovery and updated feature headers.
+
 * Sun Aug 02 2026 Pavel Skrylev <majioa@altlinux.org> 1.0.0-alt3
 - ^ requirement for boost to 1.69
 - - requires for boost system

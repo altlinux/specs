@@ -3,7 +3,7 @@
 
 Name:          openmvg
 Version:       2.1.23
-Release:       alt1
+Release:       alt2
 Summary:       open Multiple View Geometry
 License:       MPL-2.0
 Group:         System/Libraries
@@ -209,6 +209,9 @@ rm -f %buildroot%_libdir/libopenMVG_ceres.a
 
 
 %changelog
+* Wed Dec 02 2026 Pavel Skrylev <majioa@altlinux.org> 2.1.23-alt2
+- ! Fixed the OpenCV 5 header used by the KLT tracker.
+
 * Wed Jan 14 2026 Pavel Skrylev <majioa@altlinux.org> 2.1.23-alt1
 - ^ 2.1 -> 2.1p23
 - - removed flann dep

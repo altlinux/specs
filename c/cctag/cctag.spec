@@ -2,7 +2,7 @@
 
 Name:          cctag
 Version:       1.0.4.42
-Release:       alt0.2
+Release:       alt0.3
 Summary:       Detection of CCTag markers made up of concentric circles
 License:       MPL-2.0
 Group:         System/Libraries
@@ -105,6 +105,9 @@ The library is the implementation of the paper:
 
 
 %changelog
+* Wed Dec 02 2026 Pavel Skrylev <majioa@altlinux.org> 1.0.4.42-alt0.3
+- ! Fixed builds against OpenCV 5 by replacing legacy C API uses.
+
 * Mon Aug 17 2026 Ivan A. Melnikov <iv@altlinux.org> 1.0.4.42-alt0.2
 - NMU: drop BR: boost-math-devel (not needed since boost 1.92.0).
 
