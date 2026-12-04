@@ -5,7 +5,7 @@
 #tests disable due to https://bugzilla.altlinux.org/48007
 
 Name: python3-module-%pypi_name
-Version: 2.10.0
+Version: 2.11.0
 Release: alt1
 Summary: Classification schemes for choropleth mapping
 License: BSD-3-Clause
@@ -55,5 +55,8 @@ export SETUPTOOLS_SCM_PRETEND_VERSION=%version
 %python3_sitelibdir/%{pyproject_distinfo %pypi_name}
 
 %changelog
+* Fri Dec 04 2026 Anton Vyatkin <toni@altlinux.org> 2.11.0-alt1
+- New version 2.11.0.
+
 * Mon Sep 29 2025 Nikita Panov <nexxy@altlinux.org> 2.10.0-alt1
 - Initial build for Sisyphus
