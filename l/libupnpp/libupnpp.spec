@@ -1,5 +1,5 @@
 Name: libupnpp
-Version: 1.0.4
+Version: 1.0.5
 Release: alt1
 
 Summary: C++ wrapper for libupnp
@@ -47,6 +47,9 @@ This package contains development part of %name
 %_pkgconfigdir/libupnpp.pc
 
 %changelog
+* Fri Dec 04 2026 Sergey Bolshakov <sbolshakov@altlinux.org> 1.0.5-alt1
+- 1.0.5 released
+
 * Wed Mar 25 2026 Sergey Bolshakov <sbolshakov@altlinux.org> 1.0.4-alt1
 - 1.0.4 released
 
