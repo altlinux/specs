@@ -7,7 +7,7 @@
 %def_with check
 
 Name: python3-module-%pypi_name
-Version: 26.2.2
+Version: 26.3
 Release: alt1
 
 Summary: The PyPA recommended tool for installing Python packages
@@ -17,14 +17,10 @@ Url: https://pypi.org/project/pip
 VCS: https://github.com/pypa/pip.git
 
 Source0: %name-%version.tar
-Source1: %pyproject_deps_config_name
 Patch0: %name-%version-alt.patch
-# manually manage runtime dependencies with metadata
-AutoReq: yes, nopython3
-%pyproject_runtimedeps_metadata
+%pyproject_configure_pypi_package
 %add_findprov_skiplist %python3_sitelibdir/%mod_name/_vendor/*
-BuildRequires(pre): rpm-build-pyproject
-%pyproject_builddeps_build
+BuildRequires(pre): rpm-build-pyproject >= 0.3.0
 
 # namespace package for system seed wheels which will be used within venv
 # created by virtualenv
@@ -34,8 +30,6 @@ BuildRequires: python3(system_seed_wheels)
 # used in tests/functional/test_vcs_git.py
 BuildRequires: /usr/bin/git
 
-%pyproject_builddeps_metadata
-%pyproject_builddeps_check
 %endif
 
 Obsoletes: python3-module-pip-pickles
@@ -77,11 +71,7 @@ rm -r src/%mod_name/_vendor/certifi/tests/
 # never unbundle vendored packages
 # built wheel being installed into virtualenv will lack of unbundled packages
 
-%pyproject_deps_resync_build
-%pyproject_deps_resync_metadata
-%if_with check
-%pyproject_deps_resync_check_depgroup test
-%endif
+%pyproject_setup_deps
 
 %build
 %pyproject_build
@@ -128,6 +118,9 @@ export NO_LATEST_WHEELS=YES
 %system_wheels_path/%{pep427_name %pypi_name}-%version-*.whl
 
 %changelog
+* Tue Nov 03 2026 Stanislav Levin <slev@altlinux.org> 26.3-alt1
+- 26.2.2 -> 26.3
+
 * Wed Oct 21 2026 Stanislav Levin <slev@altlinux.org> 26.2.2-alt1
 - 26.2.1 -> 26.2.2
 

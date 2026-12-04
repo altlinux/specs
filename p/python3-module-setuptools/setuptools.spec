@@ -10,7 +10,7 @@
 Name: python3-module-%pypi_name
 Epoch: 1
 Version: 84.2.1
-Release: alt1
+Release: alt2
 Summary: Most extensible Python build backend with support for C/C++ extension modules
 License: MIT
 Group: Development/Python3
@@ -133,6 +133,9 @@ export PIP_NO_BUILD_ISOLATION=NO
 %system_wheels_path/setuptools-%version-*.whl
 
 %changelog
+* Fri Dec 04 2026 Stanislav Levin <slev@altlinux.org> 1:84.2.1-alt2
+- Fixed FTBFS (pip 26.3).
+
 * Wed Oct 21 2026 Stanislav Levin <slev@altlinux.org> 1:84.2.1-alt1
 - 84.0.0 -> 84.2.1
 
