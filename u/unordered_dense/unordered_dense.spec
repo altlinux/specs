@@ -1,5 +1,5 @@
 Name: unordered_dense
-Version: 5.3.3
+Version: 5.4.0
 Release: alt1
 
 Summary: A fast & densely stored hashmap and hashset based on robin-hood backward shift deletion for C++17 and later.
@@ -50,6 +50,9 @@ Additionally, there are ankerl::unordered_dense::segmented_map and ankerl::unord
 %_cmakedir/%name
 
 %changelog
+* Fri Dec 04 2026 Nazarov Denis <nenderus@altlinux.org> 5.4.0-alt1
+- New version 5.4.0.
+
 * Thu Oct 23 2026 Nazarov Denis <nenderus@altlinux.org> 5.3.3-alt1
 - New version 5.3.3.
 
