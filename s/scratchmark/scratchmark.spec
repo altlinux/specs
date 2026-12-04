@@ -2,7 +2,7 @@
 %define app_id org.scratchmark.Scratchmark
 
 Name: scratchmark
-Version: 1.8.0
+Version: 1.11.0
 Release: alt1
 Summary: Organized markdown editor.
 Group: Editors
@@ -19,6 +19,7 @@ BuildRequires: meson
 BuildRequires: rust-cargo
 BuildRequires: pkgconfig(libadwaita-1)
 BuildRequires: libgtksourceview5-devel
+BuildRequires: pkgconfig(libspelling-1)
 
 %description
 Scratchmark lets you focus on the text without distractions. It's designed both
@@ -52,6 +53,9 @@ install -vpD %SOURCE2 .cargo/config.toml
 %_datadir/%name/language_specs/markdown.lang
 
 %changelog
+* Mon Nov 30 2026 Vladislav Petrukhin <vladp@altlinux.org> 1.11.0-alt1
+- New version 1.11.0.
+
 * Wed Apr 15 2026 Vladislav Petrukhin <vladp@altlinux.org> 1.8.0-alt1
 - New version 1.8.0.
 
