@@ -6,7 +6,7 @@
 %def_without check
 
 Name: python3-module-%pypi_name
-Version: 4.34.0
+Version: 4.35.0
 Release: alt1
 
 Summary: Property-based testing framework for Open API and GraphQL based apps
@@ -76,6 +76,9 @@ test/
 %_bindir/st
 
 %changelog
+* Fri Dec 04 2026 Evgeniy Martynenko <enimalojd@altlinux.org> 4.35.0-alt1
+- New version (4.35.0).
+
 * Mon Nov 23 2026 Evgeniy Martynenko <enimalojd@altlinux.org> 4.34.0-alt1
 - New version (4.34.0).
 

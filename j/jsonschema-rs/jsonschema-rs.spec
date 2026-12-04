@@ -4,7 +4,7 @@
 %define mod_name jsonschema_rs
 
 Name: %pypi_name
-Version: 0.63.0
+Version: 0.64.1
 Release: alt1
 
 Summary: A high-performance JSON Schema validator
@@ -74,6 +74,9 @@ popd
 %python3_sitelibdir/%{pyproject_distinfo %pypi_name}/
 
 %changelog
+* Fri Dec 04 2026 Evgeniy Martynenko <enimalojd@altlinux.org> 0.64.1-alt1
+- New version (0.64.1).
+
 * Mon Nov 23 2026 Evgeniy Martynenko <enimalojd@altlinux.org> 0.63.0-alt1
 - New version (0.63.0).
 
