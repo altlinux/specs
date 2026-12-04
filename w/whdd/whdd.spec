@@ -1,15 +1,13 @@
 Name: whdd
 Version: 3.1
-Release: alt2
+Release: alt3
 
 Summary: Diagnostic and recovery tool for block devices
-License: GPL-3
+Summary(ru_RU.UTF-8): Инструмент диагностики и восстановления данных для блочных устройств
+License: GPL-3.0-only
 Group: System/Kernel and hardware
-Url: https://github.com/whdd/whdd
+URL: https://github.com/whdd/whdd
 
-Packager: Pavel Isopenko <pauli@altlinux.org>
-Summary: HDD diagnostic and data recovery tool for Linux
-Summary(ru_RU.UTF-8): Инструмент диагностики HDD и восстановления данных под Linux
 Source: %name-%version.tar
 Patch1: %name-remove-nested.patch
 
@@ -17,20 +15,30 @@ BuildRequires: gcc-c++ libdialog-devel libncursesw-devel
 
 %description
 WHDD is a HDD diagnostic and data recovery tool for Linux.
-It is capable of testing a hard drive with reading and writing, providing intuitive visualization of the process.
-Visualization or these tests is very similar to MHDD. Amongst others, there is a function for copying the device.
-The copying procedure algorithms are optimized for least harm to already-defective source device.
-WHDD may work with your hard drives on low level, sending ATA commands to device, the benefits are:
-- no system freeze while accessing damaged device (device is soft-reset on timeout)
-- better timing precision
+It is capable of testing a hard drive with reading and writing, providing
+intuitive visualization of the process.
+Visualization or these tests is very similar to MHDD. Amongst others, there is
+a function for copying the device.
+The copying procedure algorithms are optimized for least harm to
+already-defective source device.
+WHDD may work with your hard drives on low level, sending ATA commands to
+device, the benefits are:
+- no system freeze while accessing damaged device (device is soft-reset on
+  timeout).
+- better timing precision.
 
 %description -l ru_RU.UTF-8
 WHDD - инструмент диагностики HDD и восстановления данных для Linux.
-Предназначен для тестирования накопителей на чтение и запись. Даёт наглядное представление процесса,
-визуализация тестов весьма похожа на MHDD. Кроме прочего, имеется функция копирования данных.
-Алгоритм процедуры копирования оптимизирован на минимизацию вреда для уже имеющего дефекты устройства.
-WHDD может работать с жёстким диском на низком уровне, отправляя устройству ATA-команды, что:
-- исключает подвисания при доступе к повреждённому устройству (сброс устройства по таймауту);
+Предназначен для тестирования накопителей на чтение и запись. Даёт наглядное
+представление процесса,
+визуализация тестов весьма похожа на MHDD. Кроме прочего, имеется функция
+копирования данных.
+Алгоритм процедуры копирования оптимизирован на минимизацию вреда для уже
+имеющего дефекты устройства.
+WHDD может работать с жёстким диском на низком уровне, отправляя устройству
+ATA-команды, что:
+- исключает подвисания при доступе к повреждённому устройству (сброс устройства
+  по таймауту);
 - даёт лучшую точность по времени.
 
 %prep
@@ -53,9 +61,14 @@ EOF
 
 %files  -f %name.lang
 %doc README LICENSE COPYING doc/README.developer
-%attr(4711, root, root) %_bindir/%name
+%_bindir/%name
 
 %changelog
+* Fri Dec 04 2026 Anton Midyukov <antohami@altlinux.org> 3.1-alt3
+- Removed suid bit with whdd.
+- Fixed License tag.
+- Cleanup spec.
+
 * Wed May 20 2026 Sergey Gvozdetskiy <serjigva@altlinux.org> 3.1-alt2
 - Added product version output (Closes: #58920)
 
