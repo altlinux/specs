@@ -2,7 +2,7 @@
 %define _stripped_files_terminate_build 1
 
 Name: luks-nuker
-Version: 0.1.1
+Version: 0.1.2
 Release: alt1
 
 Summary: Add support to a password that nukes your cryptsetup.
@@ -36,6 +36,9 @@ Add support to a password that nukes your cryptsetup everywhere you want.
 %doc README
 
 %changelog
+* Fri Dec 04 2026 Egor Shestakov <ved@altlinux.org> 0.1.2-alt1
+- Fix a crash on the opening of logfile.
+
 * Fri Dec 04 2026 Egor Shestakov <ved@altlinux.org> 0.1.1-alt1
 - Don't echo the password.
 - Add --echo flag support.
