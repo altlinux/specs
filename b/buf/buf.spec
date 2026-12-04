@@ -2,7 +2,7 @@
 
 %define _name buf
 %define binary_name %_name
-%define ver_major 1.75
+%define ver_major 1.76
 %define import_path github.com/bufbuild/buf
 
 %def_disable bootstrap
@@ -95,6 +95,9 @@ install -vDm644 $BUILDDIR/manpages/* -t %buildroot/%_man1dir
 %doc *.md
 
 %changelog
+* Fri Dec 04 2026 Yuri N. Sedunov <aris@altlinux.org> 1.76.0-alt1
+- 1.76.0
+
 * Thu Oct 22 2026 Yuri N. Sedunov <aris@altlinux.org> 1.75.0-alt1
 - 1.75.0
 

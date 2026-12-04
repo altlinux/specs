@@ -13,7 +13,7 @@
 %def_enable check
 
 Name: libdex
-Version: %ver_major.0
+Version: %ver_major.1
 Release: alt1%beta
 
 Summary: Dex provides Future-based programming for GLib-based applications
@@ -147,6 +147,9 @@ sed -i 's|pure: true|pure: false|' src/meson.build
 %endif
 
 %changelog
+* Fri Dec 04 2026 Yuri N. Sedunov <aris@altlinux.org> 1.2.1-alt1
+- 1.2.1
+
 * Sun Sep 13 2026 Yuri N. Sedunov <aris@altlinux.org> 1.2.0-alt1
 - 1.2.0
 
