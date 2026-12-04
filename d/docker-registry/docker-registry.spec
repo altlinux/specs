@@ -1,6 +1,6 @@
 %global import_path github.com/docker/distribution
 Name:     docker-registry
-Version:  3.1.2
+Version:  3.1.3
 Release:  alt1
 
 Summary:  The Docker toolset to pack, ship, store, and deliver content
@@ -29,6 +29,7 @@ export GO111MODULE=auto
 export BUILDDIR="$PWD/.build"
 export IMPORT_PATH="%import_path"
 export GOPATH="$BUILDDIR:%go_path"
+export LDFLAGS="${LDFLAGS:-} -X github.com/distribution/distribution/v3/version.version=%version"
 
 %golang_prepare
 
@@ -63,6 +64,9 @@ mkdir -p %buildroot/%_localstatedir/%name
 %dir %_localstatedir/%name
 
 %changelog
+* Fri Dec 04 2026 Mikhail Gordeev <obirvalger@altlinux.org> 3.1.3-alt1
+- New version 3.1.3.
+
 * Fri Sep 25 2026 Mikhail Gordeev <obirvalger@altlinux.org> 3.1.2-alt1
 - New version 3.1.2.
 
