@@ -7,7 +7,7 @@
 %def_disable docs
 
 Name: gtk-vnc
-Version: %ver_major.0
+Version: %ver_major.1
 Release: alt1
 
 Summary: VNC viewer widget
@@ -228,6 +228,9 @@ library.
 %endif
 
 %changelog
+* Fri Dec 04 2026 Yuri N. Sedunov <aris@altlinux.org> 1.6.1-alt1
+- 1.6.1 (fixed CVE-2026-142107)
+
 * Sun Nov 08 2026 Yuri N. Sedunov <aris@altlinux.org> 1.6.0-alt1
 - 1.6.0
 
