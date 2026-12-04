@@ -7,7 +7,7 @@
 %def_without tests
 
 Name: assimp
-Version: 6.0.5
+Version: 6.0.6
 Release: alt1
 Summary: Library to import various 3D model formats into applications
 Group: Graphics
@@ -151,6 +151,13 @@ rm -rf contrib/zlib
 %_pkgconfigdir/%name.pc
 
 %changelog
+* Fri Dec 04 2026 L.A. Kostis <lakostis@altlinux.ru> 6.0.6-alt1
+- 6.0.6.
+- Security fixes:
+  + CVE-2025-3196
+  + CVE-2025-70072
+  + CVE-2025-70069
+
 * Wed May 06 2026 L.A. Kostis <lakostis@altlinux.ru> 6.0.5-alt1
 - 6.0.5.
 
