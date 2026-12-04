@@ -1,5 +1,5 @@
 Name: openjfx
-Version: 25.0.4
+Version: 26.0.2
 Release: alt1
 Epoch: 3
 Summary: OpenJFX graphical user interface toolkit for Java
@@ -7,16 +7,29 @@ Summary: OpenJFX graphical user interface toolkit for Java
 License: GPL-2.0-only WITH Classpath-exception-2.0 AND LGPL-2.1-or-later AND MIT AND IJG
 Group: Development/Java
 URL: https://openjfx.io/
-VCS: https://github.com/openjdk/jfx25u
+VCS: https://github.com/openjdk/jfx26u
 Source: %name.tar
-Patch0: %name-ffmpeg8.patch
+Source1: icu4c-77_1-data-bin-l.zip
+Source2: icu-data.sha256
 Patch1: %name-gradle9.patch
 Patch2: %name-private-libs.patch
 Patch3: %name-swscale.patch
+Patch4: %name-cmake-policy.patch
+Patch5: %name-system-junit.patch
+Patch6: %name-java-texturemapper.patch
+Patch7: %name-webkit-compression.patch
+Patch8: %name-webkit-accessibility.patch
+Patch9: %name-drt-resolve-promise.patch
 ExcludeArch: %ix86
 
 BuildRequires(pre): rpm-build-java
 BuildRequires: java-25-openjdk-devel gradle antlr4 javapackages-local
+BuildRequires: cmake ninja-build gperf python3 perl
+BuildRequires: perl-JSON-PP perl-bignum ruby-devel
+BuildRequires: mvn(org.junit.jupiter:junit-jupiter-api)
+BuildRequires: mvn(org.junit.platform:junit-platform-launcher)
+BuildRequires: mvn(org.apiguardian:apiguardian-api)
+BuildRequires: mvn(org.opentest4j:opentest4j)
 BuildRequires: gcc-c++ make pkgconfig libgtk+3-devel libpango-devel
 BuildRequires: libXtst-devel libXxf86vm-devel libalsa-devel libavcodec-devel libavformat-devel libavutil-devel libswscale-devel
 
@@ -26,11 +39,17 @@ controls, FXML and multimedia support.
 
 %prep
 %setup -n %name
-# Upstream FFmpeg 8 support, followed by system Gradle 9 compatibility.
-%patch0 -p1
 %patch1 -p1
 %patch2 -p1
 %patch3 -p1
+%patch4 -p1
+%patch5 -p1
+%patch6 -p1
+%patch7 -p1
+%patch8 -p1
+%patch9 -p1
+(cd %_sourcedir && sha256sum -c %SOURCE2)
+
 # The system FFmpeg 9 uses ABI 63; the upstream decoder already compiles with it.
 subst 's/61, 62 }/61, 62, 63 }/' modules/javafx.media/src/main/native/gstreamer/gstreamer-lite/gstreamer/gst/gstregistry.c
 
@@ -49,11 +68,12 @@ export JAVA_HOME=%_jvmdir/java-25-openjdk
 export PATH="$JAVA_HOME/bin:$PATH"
 export GRADLE_USER_HOME="$PWD/.gradle-home"
 gradle --offline --no-daemon --max-workers=8 \
-    -PGRADLE_VERSION_CHECK=false -PCOMPILE_MEDIA=true -PCOMPILE_WEBKIT=false \
-    -PCONF=Release -PRELEASE_SUFFIX= -PPROMOTED_BUILD_NUMBER=3 sdk
+    -PGRADLE_VERSION_CHECK=false -PCOMPILE_MEDIA=true -PCOMPILE_WEBKIT=true \
+    -PJFX_DEPS_URL=file://%_sourcedir -PMAX_COMPILE_THREADS=2 \
+    -PCONF=Release -PPROMOTED_BUILD_NUMBER=3 sdk
 
-# Publish only complete modules; WebKit and optional incubators are not built.
-for module in base graphics controls fxml media swing; do
+# Publish the production JavaFX modules.
+for module in base graphics controls fxml media swing web; do
     cat > "build/javafx-$module.pom" <<EOF
 <project xmlns="http://maven.apache.org/POM/4.0.0">
   <modelVersion>4.0.0</modelVersion>
@@ -64,6 +84,7 @@ EOF
     case "$module" in
         base) deps='' ;;
         graphics) deps='base' ;;
+        web) deps='base graphics controls media' ;;
         *) deps='base graphics' ;;
     esac
     for dependency in $deps; do
@@ -84,12 +105,22 @@ done
 install -d %buildroot%_libdir/%name
 install -m755 build/sdk/lib/*.so %buildroot%_libdir/%name/
 install -d %buildroot%_jvmdir/%name
-for module in base graphics controls fxml media swing; do
+for module in base graphics controls fxml media swing web; do
     ln -sr %buildroot%_javadir/%name/javafx.$module.jar %buildroot%_jvmdir/%name/javafx.$module.jar
 done
 for library in build/sdk/lib/*.so; do
     ln -sr %buildroot%_libdir/%name/"${library##*/}" %buildroot%_jvmdir/%name/"${library##*/}"
 done
+
+%check
+export JAVA_HOME=%_jvmdir/java-25-openjdk
+export PATH="$JAVA_HOME/bin:$PATH"
+export GRADLE_USER_HOME="$PWD/.gradle-home"
+gradle --offline --no-daemon --max-workers=8 \
+    -PGRADLE_VERSION_CHECK=false -PCOMPILE_MEDIA=true -PCOMPILE_WEBKIT=true \
+    -PJFX_DEPS_URL=file://%_sourcedir -PMAX_COMPILE_THREADS=2 \
+    -PCONF=Release -PPROMOTED_BUILD_NUMBER=3 -PHEADLESS_TEST=true \
+    :base:test :web:test --tests test.javafx.scene.web.CSSTest
 
 %files -f .mfiles
 %doc LICENSE ADDITIONAL_LICENSE_INFO ASSEMBLY_EXCEPTION README.md legal
@@ -97,6 +128,10 @@ done
 %_jvmdir/%name/
 
 %changelog
+* Fri Dec 04 2026 Ivan Khanas <xeno@altlinux.org> 3:26.0.2-alt1
+- New version.
+- Build the WebKit module.
+
 * Wed Sep 09 2026 Vitaly Lipatov <lav@altlinux.ru> 3:25.0.4-alt1
 - Restore to Sisyphus and update to 25.0.4.
 - Build offline with system Gradle and register Maven artifacts.
