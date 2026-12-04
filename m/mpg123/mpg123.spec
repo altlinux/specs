@@ -23,7 +23,7 @@
 %def_enable check
 
 Name: mpg123
-Version: 1.33.7
+Version: 1.34.0
 Release: alt1
 Epoch: 1
 
@@ -127,6 +127,9 @@ mkdir -p %buildroot%_defaultdocdir/%name-%version/
 
 
 %changelog
+* Fri Dec 04 2026 Yuri N. Sedunov <aris@altlinux.org> 1:1.34.0-alt1
+- 1.34.0
+
 * Sun Aug 09 2026 Yuri N. Sedunov <aris@altlinux.org> 1:1.33.7-alt1
 - 1.33.7
 
