@@ -4,7 +4,7 @@
 %def_with check
 
 Name: llmhost
-Version: 0.7.0beta1
+Version: 0.7.0beta3
 Release: alt1
 
 Summary: run LLMs and image generation locally
@@ -70,5 +70,8 @@ sed -i "s|^ExecStart=.*|ExecStart=%_bindir/llmhostd|" %buildroot%_userunitdir/ll
 %_datadir/bash-completion/completions/lhctl
 
 %changelog
+* Fri Dec 04 2026 Nikolay Strelkov <snk@altlinux.org> 0.7.0beta3-alt1
+- New version 0.7.0beta3.
+
 * Thu Dec 03 2026 Nikolay Strelkov <snk@altlinux.org> 0.7.0beta1-alt1
 - Initial build for Sisyphus
