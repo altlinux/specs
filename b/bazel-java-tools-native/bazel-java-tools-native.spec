@@ -2,7 +2,7 @@
 
 Name: bazel-java-tools-native
 Version: 22.0
-Release: alt1
+Release: alt2
 
 Summary: Source-built Java toolchain tools for Bazel
 License: Apache-2.0
@@ -49,6 +49,7 @@ BuildRequires: mvn(com.google.truth:truth)
 BuildRequires: mvn(com.squareup:javapoet)
 BuildRequires: mvn(junit:junit)
 BuildRequires: mvn(net.ltgt.gradle.incap:incap)
+BuildRequires: mvn(org.checkerframework:dataflow-errorprone)
 BuildRequires: mvn(org.jacoco:org.jacoco.agent)
 BuildRequires: mvn(org.jacoco:org.jacoco.core)
 BuildRequires: mvn(org.jacoco:org.jacoco.report)
@@ -69,6 +70,7 @@ Group: Development/Java
 BuildArch: noarch
 Requires: java-21-openjdk-devel
 Requires: javapackages-tools
+Requires: mvn(org.checkerframework:dataflow-errorprone)
 
 %description -n bazel-java-builder
 JavaBuilder compiler driver with strict dependency checking, annotation
@@ -111,7 +113,6 @@ Requires: java-headless >= 21
 Bazel JaCoCo coverage runner and LCOV formatter, with system dependency
 paths recorded in its manifest for Bazel's single-JAR entry point.
 
-%ifarch x86_64
 %package -n bazel-java-tools-repository
 Summary: System Java toolchain repository for local Bazel builds
 Group: Development/Java
@@ -126,7 +127,6 @@ Requires: java-21-openjdk-devel
 %description -n bazel-java-tools-repository
 Local Java 21 target toolchain definitions backed by system RPM tools.
 The source-built archive, JUnit and JaCoCo tools retain their stable paths.
-%endif
 
 %prep
 %setup -b1
@@ -167,7 +167,6 @@ sed 's|@JAVADIR@|%_javadir|g' .gear/runner/launcher \
     > java-build/runner/launcher
 install -Dpm755 java-build/runner/launcher \
     %buildroot%_bindir/bazel-java-test-runner
-%ifarch x86_64
 install -d %buildroot%_datadir/bazel/rules/java_tools
 install -pm644 .gear/system-repository/BUILD.bazel \
     .gear/system-repository/MODULE.bazel .gear/system-repository/WORKSPACE \
@@ -175,13 +174,12 @@ install -pm644 .gear/system-repository/BUILD.bazel \
 sed -e 's|@BINDIR@|%_bindir|g' -e 's|@JVMDIR@|%_jvmdir|g' \
     .gear/system-repository/rpm_tool.bzl \
     > %buildroot%_datadir/bazel/rules/java_tools/rpm_tool.bzl
-sed 's|@JVMDIR@|%_jvmdir|g' .gear/system-repository/BUILD.bazel \
+sed -e 's|@JVMDIR@|%_jvmdir|g' -e 's|@TARGET_CPU@|%_target_cpu|g' .gear/system-repository/BUILD.bazel \
     > %buildroot%_datadir/bazel/rules/java_tools/BUILD.bazel
 ln -s %_javadir/bazel-java-test-runner/test-runner.jar \
     %buildroot%_datadir/bazel/rules/java_tools/Runner.jar
 ln -s %_javadir/bazel-java-tools/coverage.jar \
     %buildroot%_datadir/bazel/rules/java_tools/JacocoCoverage.jar
-%endif
 
 %check
 ctest --test-dir %_cmake__builddir --output-on-failure
@@ -223,14 +221,16 @@ ALT_RUNNER_JAR="$runner_dir/target/bazel-java-test-runner-%version.jar" \
 
 %files -n bazel-java-tools-coverage -f .mfiles-bazel-java-tools-coverage
 
-%ifarch x86_64
 %files -n bazel-java-tools-repository
 %dir %_datadir/bazel
 %dir %_datadir/bazel/rules
 %_datadir/bazel/rules/java_tools/
-%endif
 
 %changelog
+* Wed Dec 02 2026 Ivan Khanas <xeno@altlinux.org> 22.0-alt2
+- Supply the Checker Framework dataflow runtime to Error Prone in JavaBuilder.
+- Build the system Java toolchain repository on aarch64.
+
 * Mon Nov 02 2026 Ivan Khanas <xeno@altlinux.org> 22.0-alt1
 - Initial build for ALT.
 - Fix FTBFS: align architectures with Bazel and fix repository file ownership.

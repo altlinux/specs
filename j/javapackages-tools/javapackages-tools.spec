@@ -44,7 +44,7 @@ BuildRequires: jpackage-default
 
 Name:           javapackages-tools
 Version:        6.4.1
-Release:        alt3
+Release:        alt4
 Summary:        Macros and scripts for Java packaging support
 License:        BSD
 URL:            https://github.com/fedora-java/javapackages
@@ -91,6 +91,7 @@ Patch37: macros.fjava-to-alt-rpm404.patch
 Patch38: macros.fjava-alt-javadoc-package.patch
 Patch39: macros.jpackage-alt-script.patch
 Patch40: javapackages-tools-6.4.1-remove-gradle-build.patch
+Patch41: fix-versioned-maven-parent.patch
 
 Conflicts:       jpackage-utils < 0:5.0.1
 Obsoletes:       jpackage-utils < 0:5.0.1
@@ -241,6 +242,7 @@ sed -i '/${mandir}/d' install
 %patch38 -p1
 %patch39 -p1
 %patch40 -p1
+%patch41 -p1
 
 # alt specific shabang
 sed -i -e 1,1s,/bin/bash,/bin/sh, java-utils/java-wrapper bin/*
@@ -365,6 +367,9 @@ sed -i '/usr.lib.rpm.fileattrs/d' files-generators
 %doc --no-dereference LICENSE
 
 %changelog
+* Wed Dec 02 2026 Ivan Khanas <xeno@altlinux.org> 1:6.4.1-alt4
+- Fix Requires generation for versioned Maven parents.
+
 * Tue Jun 16 2026 Evgeniy Serov <scala@altlinux.org> 1:6.4.1-alt3
 - Swithed to JDK 17.
 

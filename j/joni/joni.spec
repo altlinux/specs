@@ -1,53 +1,52 @@
+Name: joni
+Version: 2.2.12
+Release: alt1
 Epoch: 0
+
+Summary: Java port of Oniguruma regexp library
+License: MIT
 Group: Development/Other
-BuildRequires: /proc rpm-build-java
-BuildRequires: jpackage-default
-# see https://bugzilla.altlinux.org/show_bug.cgi?id=10382
-%define _localstatedir %{_var}
-Name:           joni
-Version:        2.1.43
-Release:        alt1_3jpp11
-Summary:        Java port of Oniguruma regexp library
-License:        MIT
-URL:            https://github.com/jruby/%{name}
-BuildArch:      noarch
-Source0:        https://github.com/jruby/%{name}/archive/%{name}-%{version}/%{name}-%{version}.tar.gz
-BuildRequires:  maven-local
-BuildRequires:  mvn(junit:junit)
-BuildRequires:  mvn(org.jruby.jcodings:jcodings)
-Source44: import.info
+URL: https://github.com/jruby/%name
+VCS: https://github.com/jruby/joni.git
+
+Source0: %name-%version.tar.gz
+
+BuildArch: noarch
+
+BuildRequires(pre): rpm-macros-java
+BuildRequires: /proc
+BuildRequires: java-11-openjdk-devel
+BuildRequires: maven-local
+BuildRequires: mvn(junit:junit)
+BuildRequires: mvn(org.apache.maven.surefire:surefire-junit4)
+BuildRequires: mvn(org.jruby.jcodings:jcodings)
 
 %description
 joni is a port of Oniguruma, a regular expressions library,
-to java. It is used by jruby.
+to Java. It is used by JRuby.
 
 %{?javadoc_package}
 
 %prep
-# -n: base directory name
-%setup -q -n %{name}-%{name}-%{version}
-
-# delete precompiled jar and class files
-find -type f '(' -iname '*.jar' -o -iname '*.class' ')' -print -delete
-# Remove pointless parent pom
-%pom_remove_parent
-# Remove wagon extension
+%setup -q
 %pom_xpath_remove 'pom:build/pom:extensions'
-# Remove plugins not relevant for downstream RPM builds
-%pom_remove_plugin :maven-javadoc-plugin
+%pom_remove_plugin :central-publishing-maven-plugin
 %pom_remove_plugin :maven-source-plugin
+%pom_remove_plugin :maven-javadoc-plugin
 
 %build
-%mvn_build -- -Dmaven.compiler.source=1.8 -Dmaven.compiler.target=1.8 -Dmaven.javadoc.source=1.8 -Dmaven.compiler.release=8 -Dmaven.compiler.release=8
+%mvn_build
 
 %install
 %mvn_install
 
 %files -f .mfiles
-%doc --no-dereference LICENSE
-%doc README.md
+%doc LICENSE
 
 %changelog
+* Wed Dec 02 2026 Ivan Khanas <xeno@altlinux.org> 0:2.2.12-alt1
+- Update to 2.2.12 with the timeout-aware matcher API.
+
 * Mon Mar 20 2023 Igor Vlasenko <viy@altlinux.org> 0:2.1.43-alt1_3jpp11
 - new version
 

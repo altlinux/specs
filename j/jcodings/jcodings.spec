@@ -7,8 +7,8 @@ BuildRequires: jpackage-default
 %define __jar_repack %{nil}
 
 Name:           jcodings
-Version:        1.0.55
-Release:        alt1_0jpp11
+Version:        1.0.67
+Release:        alt1
 Summary:        Java-based codings helper classes for Joni and JRuby
 
 License:        MIT
@@ -41,15 +41,13 @@ find -name '*.jar' -delete
 
 %mvn_file : %{name}
 
-# Remove pointless parent pom
-%pom_remove_parent
-
 # Remove wagon extension
 %pom_xpath_remove "pom:build/pom:extensions"
 
 # Remove plugins not relevant for downstream RPM builds
 %pom_remove_plugin :maven-javadoc-plugin
 %pom_remove_plugin :maven-source-plugin
+%pom_remove_plugin :central-publishing-maven-plugin
 
 # Generate OSGi metadata by using bundle packaging
 %pom_xpath_inject pom:project "<packaging>bundle</packaging>"
@@ -69,6 +67,9 @@ find -name '*.jar' -delete
 %files javadoc -f .mfiles-javadoc
 
 %changelog
+* Wed Dec 02 2026 Ivan Khanas <xeno@altlinux.org> 1.0.67-alt1
+- new version
+
 * Sat Jul 09 2022 Igor Vlasenko <viy@altlinux.org> 1.0.55-alt1_0jpp11
 - new version
 

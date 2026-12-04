@@ -2,7 +2,7 @@
 
 Name: kotlin-symbol-processing
 Version: 2.3.13
-Release: alt1
+Release: alt2
 
 Summary: Kotlin Symbol Processing libraries and Analysis API implementation
 License: Apache-2.0
@@ -19,7 +19,7 @@ BuildRequires(pre): rpm-macros-gradle
 BuildRequires: java-17-openjdk-devel
 BuildRequires: java-21-openjdk-devel
 BuildRequires: kotlin-bootstrap-libs
-BuildRequires: kotlin-compiler
+BuildRequires: mvn(org.jetbrains.kotlin:kotlin-compiler) >= 2.5.0
 BuildRequires: kotlin-gradle-plugin
 BuildRequires: kotlin-ide
 BuildRequires: xgradle
@@ -28,6 +28,8 @@ BuildRequires: mvn(junit:junit)
 BuildRequires: mvn(org.jetbrains.intellij.deps.kotlinx:kotlinx-coroutines-core-jvm)
 BuildRequires: mvn(org.jetbrains.kotlin:kotlin-reflect)
 BuildRequires: mvn(org.jetbrains.kotlinx:kotlinx-serialization-json-jvm)
+
+Requires: mvn(org.jetbrains.kotlin:kotlin-compiler) >= 2.5.0
 
 %description
 Kotlin Symbol Processing provides an API for developing lightweight compiler
@@ -61,6 +63,9 @@ mkdir config-bootstrap parser-bootstrap
 %doc LICENSE
 
 %changelog
+* Thu Dec 03 2026 Ivan Khanas <xeno@altlinux.org> 2.3.13-alt2
+- Adapt the Analysis API to Kotlin 2.5.
+
 * Sat Nov 07 2026 Ivan Khanas <xeno@altlinux.org> 2.3.13-alt1
 - New version.
 - Use the public Serialization runtime for Analysis API.

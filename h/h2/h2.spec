@@ -2,7 +2,7 @@
 
 Name: h2
 Version: 2.5.252
-Release: alt2
+Release: alt3
 
 Summary: Java SQL database engine
 License: (MPL-2.0 or EPL-1.0) and Apache-2.0
@@ -38,6 +38,14 @@ BuildRequires: mvn(org.openjdk.nashorn:nashorn-core)
 H2 is a SQL database engine with a JDBC API, embedded and server modes,
 in-memory and persistent databases, and a browser based console.
 
+%package mvstore
+Summary: Standalone H2 persistent key-value store
+Group: Development/Java
+
+%description mvstore
+MVStore is H2's persistent map implementation for applications that use the
+key-value API independently of the SQL database engine and JDBC driver.
+
 %package javadoc
 Summary: API documentation for H2 Database
 Group: Development/Documentation
@@ -63,16 +71,34 @@ cd h2
 # Keep the JVM and SQL timezone names consistent in the upstream tests.
 TZ=UTC %mvn_build
 
+# Build the standalone publication with its own OSGi and JPMS identity.
+mkdir -p bin ext temp
+jts_version=$(sed -n 's/.*JTS_VERSION = "\([^"]*\)";.*/\1/p' src/tools/org/h2/build/Build.java)
+test -n "$jts_version"
+ln -sf "$(xmvn-resolve org.locationtech.jts:jts-core)" "ext/jts-core-$jts_version.jar"
+%_jvmdir/java-21/bin/javac -sourcepath src/tools -d bin \
+    src/tools/org/h2/build/*.java
+%_jvmdir/java-21/bin/java -Dversion=11 -Xmx1g -cp bin:temp \
+    org.h2.build.Build jarMVStore
+sed 's/@version@/%version/g' src/installer/pom-mvstore-template.xml > target/h2-mvstore.pom
+
 %install
 cd h2
+%mvn_package com.h2database:h2-mvstore mvstore
+%mvn_artifact target/h2-mvstore.pom bin/h2-mvstore-%version.jar
 %mvn_install
 
 %files -f h2/.mfiles
 %doc LICENSE.txt
 
+%files mvstore -f h2/.mfiles-mvstore
+
 %files javadoc -f h2/.mfiles-javadoc
 
 %changelog
+* Mon Nov 30 2026 Ivan Khanas <xeno@altlinux.org> 2.5.252-alt3
+- Package the upstream standalone MVStore artifact.
+
 * Thu Nov 19 2026 Ivan Khanas <xeno@altlinux.org> 2.5.252-alt2
 - Fix FTBFS: Require the Servlet 5 compatibility API.
 

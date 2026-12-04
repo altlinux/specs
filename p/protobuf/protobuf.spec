@@ -28,7 +28,7 @@
 Name: %oname
 Epoch: 1
 Version: 36.2
-Release: alt3
+Release: alt4
 Summary: Protocol Buffers - Google's data interchange format
 License: BSD-3-Clause
 Group: System/Libraries
@@ -141,6 +141,10 @@ BuildRequires: mvn(org.apache.felix:maven-bundle-plugin)
 BuildRequires: mvn(org.apache.maven.plugins:maven-antrun-plugin)
 BuildRequires: mvn(org.apache.maven.plugins:maven-source-plugin)
 BuildRequires: mvn(org.codehaus.mojo:build-helper-maven-plugin)
+BuildRequires: mvn(org.apache.maven.plugins:maven-jar-plugin)
+BuildRequires: mvn(org.apache.maven.plugin-tools:maven-plugin-annotations)
+BuildRequires: mvn(org.jetbrains.kotlin:kotlin-maven-plugin)
+BuildRequires: mvn(org.jetbrains.kotlin:kotlin-stdlib)
 BuildRequires: mvn(com.google.code.findbugs:jsr305)
 %if_with java_tests
 BuildRequires: mvn(org.mockito:mockito-core)
@@ -154,6 +158,14 @@ Conflicts: %name-compiler < %epoch:%protoc_version
 
 %description java
 This package contains Java Protocol Buffers runtime library.
+
+%package kotlin
+Summary: Kotlin Protocol Buffers runtime library
+Group: Development/Java
+BuildArch: noarch
+
+%description kotlin
+Kotlin DSL and extension functions for the Java Protocol Buffers runtime.
 
 %package javalite
 Summary: Java Protocol Buffers lite runtime library
@@ -344,9 +356,35 @@ find java/ -name '*.java' | xargs sed -ri \
 sed -i '/<module>lite<\/module>/d' java/pom.xml
 sed -i '/<module>core<\/module>/a\    <module>lite</module>' java/pom.xml
 
-# Disable kotlin modules
-%pom_disable_module kotlin java/pom.xml
 %pom_disable_module kotlin-lite java/pom.xml
+
+# Match the inputs of the upstream kotlin_mvn JVM target.
+rm java/kotlin/src/main/kotlin/com/google/protobuf/ProtoHiddenFromObjC.kt
+sed -i \
+    -e 's@/main/java/com/\(google/protobuf/java_features\.proto\)@/\1@' \
+    -e 's/<exec executable=/<exec failonerror="true" executable=/' \
+    java/kotlin/generate-sources-build.xml
+
+# Use the configured JVM compilation with Kotlin 2.x.
+plugins=pom:project/pom:build/pom:plugins/pom:plugin
+%pom_xpath_remove \
+    "$plugins[pom:artifactId='kotlin-maven-plugin']/pom:extensions" java/kotlin
+%pom_xpath_remove \
+    "pom:project/pom:dependencies/pom:dependency[pom:scope='test']" java/kotlin
+%pom_xpath_remove \
+    "$plugins/pom:executions/pom:execution[pom:phase='generate-test-sources' \
+    or pom:id='test-compile']" java/kotlin
+
+%pom_add_plugin org.apache.maven.plugins:maven-jar-plugin java/kotlin '
+<configuration><archive><manifestEntries>
+  <Automatic-Module-Name>com.google.protobuf</Automatic-Module-Name>
+  <Bundle-ManifestVersion>2</Bundle-ManifestVersion>
+  <Bundle-SymbolicName>com.google.protobuf</Bundle-SymbolicName>
+  <Bundle-Name>${project.name}</Bundle-Name>
+  <Bundle-Version>${project.version}</Bundle-Version>
+  <Bundle-License>https://opensource.org/licenses/BSD-3-Clause</Bundle-License>
+  <Import-Package>sun.misc;resolution:=optional</Import-Package>
+</manifestEntries></archive></configuration>'
 
 # Backward compatibility symlink
 %mvn_file :protobuf-java:jar: %{name}/%{name}-java %{name}
@@ -419,9 +457,22 @@ $PROTOC --java_out=java/util/src/main/java \
   src/google/protobuf/json_options.proto \
   src/google/protobuf/json_enumvalue_options.proto
 
+# Ship the schemas and descriptor set exported by java/kotlin:kotlin_mvn.
+kotlin_resources=java/kotlin/src/main/resources
+for schema in $_protos; do
+  install -Dpm644 "$schema" "$kotlin_resources/$schema"
+done
+descriptor=java_features_proto-descriptor-set.proto.bin
+mkdir -p "$kotlin_resources/java/core"
+"$PROTOC" -I src -I java/core/src/main/resources \
+  --descriptor_set_out="$kotlin_resources/java/core/$descriptor" \
+  java/core/src/main/resources/google/protobuf/java_features.proto
+
 # Java tests need generated test proto sources (complex protoc+antrun setup);
 # skip for now - C++ tests cover the same functionality.
-%mvn_build -s --skip-tests -- -f java/pom.xml -Dprotobuf.builddir="$(realpath %_cmake__builddir)"
+%mvn_build -s --skip-tests -- -f java/pom.xml \
+    -Dprotoc="$PROTOC" \
+    -Dprotobuf.builddir="$(realpath %_cmake__builddir)"
 %endif
 
 %if_with ruby
@@ -498,6 +549,9 @@ mv %_builddir/%name-bazel %buildroot%bazel_module_dir
 %doc java/README.md
 %doc LICENSE
 
+%files kotlin -f .mfiles-protobuf-kotlin
+%doc LICENSE
+
 %files java-util -f .mfiles-protobuf-java-util
 
 %files javadoc -f .mfiles-javadoc
@@ -527,6 +581,9 @@ mv %_builddir/%name-bazel %buildroot%bazel_module_dir
 %endif
 
 %changelog
+* Tue Dec 01 2026 Ivan Khanas <xeno@altlinux.org> 1:36.2-alt4
+- Build the protobuf-kotlin JVM runtime with the source compiler.
+
 * Fri Nov 27 2026 Ivan Khanas <xeno@altlinux.org> 1:36.2-alt3
 - Fix recursive initialization of the Java coded input stream.
 
