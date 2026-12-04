@@ -4,7 +4,7 @@
 %def_with check
 
 Name: python3-module-%pypi_name
-Version: 0.11.0
+Version: 0.11.1
 Release: alt1
 
 Summary: minimize python source code to find bugs more easily
@@ -25,6 +25,8 @@ BuildRequires: python3-module-click
 BuildRequires: python3-module-inline-snapshot
 BuildRequires: python3-module-black
 BuildRequires: python3-module-pysource-codegen
+BuildRequires: python3-module-pytest-xdist
+BuildRequires: git-core
 %endif
 
 %description
@@ -40,7 +42,7 @@ BuildRequires: python3-module-pysource-codegen
 %pyproject_install
 
 %check
-%pyproject_run_pytest
+%pyproject_run_pytest -n auto
 
 %files
 %doc README.*
@@ -49,6 +51,9 @@ BuildRequires: python3-module-pysource-codegen
 %python3_sitelibdir/%{pyproject_distinfo %mod_name}
 
 %changelog
+* Fri Dec 04 2026 Anton Vyatkin <toni@altlinux.org> 0.11.1-alt1
+- New version 0.11.1.
+
 * Mon Nov 09 2026 Anton Vyatkin <toni@altlinux.org> 0.11.0-alt1
 - New version 0.11.0.
 
