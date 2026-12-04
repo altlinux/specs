@@ -4,7 +4,7 @@
 %def_with check
 
 Name: python3-module-%module_name
-Version: 8.6.0
+Version: 9.0.1
 Release: alt1
 Summary: A python wrapper for the GitLab API
 License: LGPL-3.0
@@ -58,6 +58,9 @@ rm -rv tests/{install,functional,smoke}
 %python3_sitelibdir/%{pyproject_distinfo %pypi_name}
 
 %changelog
+* Fri Dec 04 2026 Alexander Makeenkov <amakeenk@altlinux.org> 9.0.1-alt1
+- Updated to version 9.0.1.
+
 * Tue Sep 29 2026 Alexander Makeenkov <amakeenk@altlinux.org> 8.6.0-alt1
 - Updated to version 8.6.0.
 
