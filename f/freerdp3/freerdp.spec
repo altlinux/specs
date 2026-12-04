@@ -11,7 +11,7 @@
 %define oname freerdp
 
 Name: freerdp%sover
-Version: 3.33.1
+Version: 3.34.1
 Release: alt1
 
 Group: Networking/Remote access
@@ -566,6 +566,9 @@ install -Dpm0644 %SOURCE5 %buildroot%_sysconfdir/pam.d/freerdp-server
 %_pkgconfigdir/freerdp*.pc
 
 %changelog
+* Thu Dec 03 2026 Andrey Cherepanov <cas@altlinux.org> 3.34.1-alt1
+- New version.
+
 * Sat Nov 14 2026 Andrey Cherepanov <cas@altlinux.org> 3.33.1-alt1
 - New version (fixes: GHSA-x863-43r4-f7c2, GHSA-m33m-4qxh-hq76,
   GHSA-52rf-pppx-qm55, GHSA-3664-pr8r-3254, GHSA-rp99-f9qv-c446,
