@@ -19,7 +19,7 @@
 
 Name:   	claws-mail
 Version:	4.4.0
-Release: 	alt3
+Release: 	alt4
 
 Summary:	Claws Mail is a GTK+ based, user-friendly, lightweight, and fast email client.
 License: 	GPLv3+
@@ -40,6 +40,8 @@ Patch103: fix-bug-4518-Crash-when-unloading-PGP-Core.patch
 Patch104: fix-bug-4935-Manage-Sieve-plugin-segfault-on-NULL-pa.patch
 Patch105: fix-bug-4943-Crash-SIGSEGV-in-notification-plugin-wh.patch
 Patch106: vCalendar-fix-a-crash-when-the-temporary-reply-file-.patch
+Patch107: fix-bug-4942-Build-fails-with-with-libical-4.x.patch
+Patch108: check-for-libical-4.x.x-the-right-way.-thanks-to-Fun.patch
 
 Obsoletes:	%_oldname < %version
 Provides:	%_oldname
@@ -619,6 +621,8 @@ echo 'echo "%version"' >./version
 %patch104 -p1
 %patch105 -p1
 %patch106 -p1
+%patch107 -p1
+%patch108 -p1
 
 # Merge our own and upstream Russian translations
 msgcat --use-first -o merged_ru.po %SOURCE1 po/ru.po
@@ -838,6 +842,9 @@ install -p -m644 src/plugins/litehtml_viewer/litehtml/LICENSE %buildroot%_defaul
 %exclude %_datadir/doc/%name/RELEASE_NOTES
 
 %changelog
+* Fri Dec 04 2026 Mikhail Efremov <sem@altlinux.org> 4.4.0-alt4
+- Patches from upstream git: fixed build with libical-4.x.
+
 * Thu Sep 24 2026 Mikhail Efremov <sem@altlinux.org> 4.4.0-alt3
 - Patches from upstream git:
   + IMAP: check allocations and stop leaking message data when
