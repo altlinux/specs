@@ -3,11 +3,12 @@
 %define soversion_integrators 6
 %define soversion_linear 5
 %define soversion_nonlinear 4
+%define soversion_domeigest 1
 
 %def_with check
 
 Name: sundials
-Version: 7.4.0
+Version: 7.9.0
 Release: alt1
 
 Summary: Suite of nonlinear and differential-algebraic equation solvers
@@ -222,6 +223,30 @@ Group: System/Libraries
 %description -n libsundials-sunnonlinsolnewton%soversion_nonlinear
 This package contains the SUNDIALS Newton nonlinear solver shared library.
 
+%package -n libsundials-sundomeigestarnoldi%soversion_domeigest
+Summary: SUNDIALS Arnoldi dominant eigenvalue estimator
+Group: System/Libraries
+
+%description -n libsundials-sundomeigestarnoldi%soversion_domeigest
+This package contains the SUNDIALS Arnoldi dominant eigenvalue estimator
+shared library.
+
+%package -n libsundials-sundomeigestpower%soversion_domeigest
+Summary: SUNDIALS power iteration dominant eigenvalue estimator
+Group: System/Libraries
+
+%description -n libsundials-sundomeigestpower%soversion_domeigest
+This package contains the SUNDIALS power iteration dominant eigenvalue estimator
+shared library.
+
+%package -n libsundials-sunnonlinsolauto%soversion_nonlinear
+Summary: SUNDIALS automatic nonlinear solver
+Group: System/Libraries
+
+%description -n libsundials-sunnonlinsolauto%soversion_nonlinear
+This package contains the SUNDIALS automatic nonlinear solver
+shared library.
+
 %package devel
 Summary: Development files for SUNDIALS
 Group: Development/C
@@ -250,6 +275,9 @@ Requires: libsundials-sunlinsolspgmr%soversion_linear = %EVR
 Requires: libsundials-sunlinsolsptfqmr%soversion_linear = %EVR
 Requires: libsundials-sunnonlinsolfixedpoint%soversion_nonlinear = %EVR
 Requires: libsundials-sunnonlinsolnewton%soversion_nonlinear = %EVR
+Requires: libsundials-sundomeigestarnoldi%soversion_domeigest = %EVR
+Requires: libsundials-sundomeigestpower%soversion_domeigest = %EVR
+Requires: libsundials-sunnonlinsolauto%soversion_nonlinear = %EVR
 Requires: liblapack-devel libsuitesparse-devel libgomp-devel
 
 %description devel
@@ -267,14 +295,14 @@ by Scilab are included under sundials/internal.
     -DBUILD_SHARED_LIBS=ON \
     -DSUNDIALS_INDEX_SIZE=64 \
     -DSUNDIALS_PRECISION=DOUBLE \
-    -DENABLE_LAPACK=ON \
+    -DSUNDIALS_ENABLE_LAPACK=ON \
     -DBLA_SIZEOF_INTEGER=4 \
-    -DENABLE_KLU=ON \
-    -DENABLE_OPENMP=ON \
+    -DSUNDIALS_ENABLE_KLU=ON \
+    -DSUNDIALS_ENABLE_OPENMP=ON \
     -DBUILD_TESTING=%{with check} \
-    -DEXAMPLES_ENABLE_C=%{with check} \
-    -DEXAMPLES_ENABLE_CXX=OFF \
-    -DEXAMPLES_INSTALL=OFF \
+    -DSUNDIALS_ENABLE_C_EXAMPLES=%{with check} \
+    -DSUNDIALS_ENABLE_CXX_EXAMPLES=OFF \
+    -DSUNDIALS_ENABLE_EXAMPLES_INSTALL=OFF \
     -DSUNDIALS_TEST_ENABLE_UNIT_TESTS=%{with check} \
     -DSUNDIALS_TEST_ENABLE_GTEST=%{with check} \
     -DFETCHCONTENT_FULLY_DISCONNECTED=ON \
@@ -414,6 +442,21 @@ export OMP_NUM_THREADS=2
 %_libdir/libsundials_sunnonlinsolnewton.so.%soversion_nonlinear
 %_libdir/libsundials_sunnonlinsolnewton.so.%soversion_nonlinear.*
 
+%files -n libsundials-sundomeigestarnoldi%soversion_domeigest
+%doc LICENSE NOTICE
+%_libdir/libsundials_sundomeigestarnoldi.so.%soversion_domeigest
+%_libdir/libsundials_sundomeigestarnoldi.so.%soversion_domeigest.*
+
+%files -n libsundials-sundomeigestpower%soversion_domeigest
+%doc LICENSE NOTICE
+%_libdir/libsundials_sundomeigestpower.so.%soversion_domeigest
+%_libdir/libsundials_sundomeigestpower.so.%soversion_domeigest.*
+
+%files -n libsundials-sunnonlinsolauto%soversion_nonlinear
+%doc LICENSE NOTICE
+%_libdir/libsundials_sunnonlinsolauto.so.%soversion_nonlinear
+%_libdir/libsundials_sunnonlinsolauto.so.%soversion_nonlinear.*
+
 %files devel
 %doc README.md
 %_includedir/arkode/
@@ -426,6 +469,7 @@ export OMP_NUM_THREADS=2
 %_includedir/sunadjointcheckpointscheme/
 %_includedir/sunadaptcontroller/
 %_includedir/sundials/
+%_includedir/sundomeigest/
 %_includedir/sunlinsol/
 %_includedir/sunmatrix/
 %_includedir/sunmemory/
@@ -435,5 +479,11 @@ export OMP_NUM_THREADS=2
 %_pkgconfigdir/sundials.pc
 
 %changelog
+* Thu Dec 03 2026 Ajrat Makhmutov <rauty@altlinux.org> 7.9.0-alt1
+- New version.
+- Fix root finding and interpolation in Scilab
+  fixed-step solvers to respect integrator saturation limits.
+- Fix FTBFS caused by flaky error-handling tests during parallel runs.
+
 * Tue Nov 10 2026 Ajrat Makhmutov <rauty@altlinux.org> 7.4.0-alt1
 - First build for ALT.
