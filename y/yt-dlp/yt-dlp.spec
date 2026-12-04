@@ -2,7 +2,7 @@
 
 Name: yt-dlp
 Version: 2026.11.23
-Release: alt1
+Release: alt2
 
 Summary: A tool for downloading from video services for offline watching
 License: Unlicense
@@ -39,6 +39,9 @@ A youtube-dl fork with additional features and fixes.
 %package -n python3-module-%py_name
 Group: Development/Python
 Summary: Python 3 module for yt-dlp
+
+# YouTube progressive formats need the JavaScript challenge solver.
+Requires: python3-module-yt-dlp-ejs
 
 %description -n python3-module-%py_name
 yt-dlp is a small command-line program to retrieve videos from
@@ -78,6 +81,9 @@ rm -r %buildroot%python3_sitelibdir/%py_name/__pyinstaller
 %python3_sitelibdir/%py_name-*.dist-info
 
 %changelog
+* Fri Dec 04 2026 Ajrat Makhmutov <rauty@altlinux.org> 2026.11.23-alt2
+- Require the YouTube JavaScript challenge solver (Closes: 61749).
+
 * Thu Dec 03 2026 Gleb F-Malinovskiy <glebfm@altlinux.org> 2026.11.23-alt1
 - Updated to 2026.11.23.
 
