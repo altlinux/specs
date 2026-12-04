@@ -7,7 +7,7 @@
 %endif
 
 Name: python3-module-%pypi_name
-Version: 1.2.0
+Version: 1.2.1
 Release: alt1
 
 Summary: Python tools for geographic data
@@ -91,6 +91,9 @@ and not test_read_parquet_from_https" \
 %python3_sitelibdir/%pypi_name/conftest.py
 
 %changelog
+* Fri Dec 04 2026 Anton Vyatkin <toni@altlinux.org> 1.2.1-alt1
+- New version 1.2.1.
+
 * Sat Oct 24 2026 Anton Vyatkin <toni@altlinux.org> 1.2.0-alt1
 - New version 1.2.0.
 
