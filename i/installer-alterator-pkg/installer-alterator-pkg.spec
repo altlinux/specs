@@ -1,6 +1,6 @@
 Name: installer-alterator-pkg
-Version: 3.2.7
-Release: alt2
+Version: 3.2.8
+Release: alt1
 
 %add_findreq_skiplist %_libexecdir/alterator/backend3/pkg-init
 %add_findreq_skiplist %_datadir/install2/initinstall.d/*
@@ -72,6 +72,9 @@ Backend for %name.
 %_alterator_backend3dir/*
 
 %changelog
+* Fri Dec 04 2026 Mikhail Efremov <sem@altlinux.org> 3.2.8-alt1
+- Fixed profile groups selection initialization (closes: #61756).
+
 * Fri Nov 06 2026 Anton Midyukov <antohami@altlinux.org> 3.2.7-alt2
 - Separate subpackage installer-alterator-pkg (Closes: 61347).
 
