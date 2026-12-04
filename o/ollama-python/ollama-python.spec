@@ -2,7 +2,7 @@
 %define _unpackaged_files_terminate_build 1
 
 Name: ollama-python
-Version: 0.6.3
+Version: 0.6.5
 Release: alt1
 Summary: Ollama Python library
 License: MIT
@@ -83,6 +83,9 @@ rm -rf /root/.ollama
 %files checkinstall
 
 %changelog
+* Fri Dec 04 2026 Alexander Makeenkov <amakeenk@altlinux.org> 0.6.5-alt1
+- Updated to version 0.6.5.
+
 * Tue Sep 29 2026 Alexander Makeenkov <amakeenk@altlinux.org> 0.6.3-alt1
 - Updated to version 0.6.3.
 - spec: Removed no-op sed for static version in pyproject.toml (upstream uses
