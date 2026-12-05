@@ -1,7 +1,7 @@
 %define oname pycurl
 
 Name: python3-module-pycurl
-Version: 7.47.0
+Version: 7.48.0
 Release: alt1
 
 Summary: Python bindings to libcurl
@@ -35,6 +35,9 @@ This module provides the Python bindings to libcurl.
 %python3_sitelibdir/*
 
 %changelog
+* Sat Dec 05 2026 Anton Farygin <rider@altlinux.org> 7.48.0-alt1
+- 7.47.0 -> 7.48.0
+
 * Wed Jul 22 2026 Anton Farygin <rider@altlinux.org> 7.47.0-alt1
 - 7.46.0 -> 7.47.0
 
