@@ -10,7 +10,7 @@
 %define _tor_root %_localstatedir/%name
 
 Name: tor
-Version: 0.4.9.17
+Version: 0.4.9.18
 Release: alt1
 
 Summary: Anonymizing overlay network for TCP (The onion router)
@@ -78,7 +78,7 @@ install -D -p -m 0644 %SOURCE2 %buildroot/%_unitdir/%{name}.service
 sed 's/@TOR_USER@/%toruser/g' %SOURCE3 > %buildroot%_tmpfilesdir/%name.conf
 
 mkdir -p %buildroot%_sysconfdir/logrotate.d
-cat >%buildroot%_sysconfdir/logrotate.d/%name <<__EOF__
+cat >%buildroot%_sysconfdir/logrotate.d/%name <<'__EOF__'
 %_var/log/%name/*log {
 	weekly
 	rotate 5
@@ -87,7 +87,16 @@ cat >%buildroot%_sysconfdir/logrotate.d/%name <<__EOF__
 	notifempty
 	sharedscripts
 	postrotate
-		%_initdir/%name condreload >/dev/null
+		if %_sbindir/sd_booted; then
+			if %_bindir/systemctl is-active --quiet %name.service; then
+				%_bindir/systemctl reload %name.service
+			else
+				# systemctl returns 3 when the service is not running.
+				test "$?" -eq 3
+			fi
+		else
+			%_initdir/%name condreload >/dev/null
+		fi
 	endscript
 }
 __EOF__
@@ -147,6 +156,10 @@ fi
 %_var/cache/%name
 
 %changelog
+* Sat Dec 05 2026 Anton Farygin <rider@altlinux.org> 0.4.9.18-alt1
+- 0.4.9.17 -> 0.4.9.18
+- fixed log reopening after rotation under systemd (Closes: #61737)
+
 * Mon Nov 23 2026 Anton Farygin <rider@altlinux.org> 0.4.9.17-alt1
 - 0.4.9.15 -> 0.4.9.17
 
