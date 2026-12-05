@@ -4,7 +4,7 @@
 %define oname xapp
 
 Name: python3-module-%oname
-Version: 3.0.3
+Version: 3.0.6
 Release: alt1
 
 Summary: Python Xapp Library
@@ -42,6 +42,9 @@ BuildRequires: meson
 %python3_sitelibdir/%oname/
 
 %changelog
+* Sat Dec 05 2026 Anton Midyukov <antohami@altlinux.org> 3.0.6-alt1
+- New version 3.0.6.
+
 * Sat May 23 2026 Anton Midyukov <antohami@altlinux.org> 3.0.3-alt1
 - New version 3.0.3.
 
