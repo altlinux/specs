@@ -7,7 +7,7 @@
 %define app_id org.guayadeque.Guayadeque
 
 Name: guayadeque
-Version: 1.0.2
+Version: 1.1.1
 Release: alt1
 Summary: Music player
 License: GPL-3.0-or-later and BSD and LGPL-2.0-or-later and wxWidgets
@@ -20,6 +20,7 @@ Patch: xdg-open.patch
 
 BuildRequires(pre): rpm-macros-cmake
 BuildRequires: gcc-c++
+BuildRequires: rpm-build-cmake
 BuildRequires: cmake
 BuildRequires: pkgconfig(jsoncpp)
 BuildRequires: libtag-devel
@@ -30,6 +31,7 @@ BuildRequires: pkgconfig(gstreamer-pbutils-1.0)
 BuildRequires: desktop-file-utils
 BuildRequires: libappstream-glib
 BuildRequires: libwxGTK3.2-devel
+BuildRequires: pkgconfig(gtk+-3.0)
 BuildRequires: libwxsqlite3-devel
 BuildRequires: libdbus-devel
 BuildRequires: libicu-devel
@@ -74,6 +76,9 @@ appstream-util validate-relax --nonet %buildroot%_datadir/metainfo/%app_id.metai
 %_datadir/metainfo/%app_id.metainfo.xml
 
 %changelog
+* Sat Dec 05 2026 Anton Midyukov <antohami@altlinux.org> 1.1.1-alt1
+- New version 1.1.1.
+
 * Sat Oct 17 2026 Anton Midyukov <antohami@altlinux.org> 1.0.2-alt1
 - New version 1.0.2.
 
