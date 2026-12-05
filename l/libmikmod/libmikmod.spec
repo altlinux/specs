@@ -2,7 +2,7 @@
 %def_with pulse
 
 Name: libmikmod
-Version: 3.3.16
+Version: 3.3.17
 Release: alt1
 
 Summary: A portable sound library for Unix
@@ -74,6 +74,9 @@ will use the %name library.
 # - consider --enable-simd (marked unstable as of 3.3.7)
 
 %changelog
+* Sat Dec 05 2026 Michael Shigorin <mike@altlinux.org> 3.3.17-alt1
+- 3.3.17 (security fixes)
+
 * Mon Nov 02 2026 Michael Shigorin <mike@altlinux.org> 3.3.16-alt1
 - 3.3.16 (fixes: CVE-2026-111165, CVE-2026-111166)
 
