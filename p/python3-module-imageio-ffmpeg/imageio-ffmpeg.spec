@@ -4,7 +4,7 @@
 %def_with check
 
 Name: python3-module-%pypi_name
-Version: 0.8.1
+Version: 0.8.2
 Release: alt1
 
 Summary: FFMPEG wrapper for Python
@@ -55,6 +55,9 @@ Requires: ffmpeg
 %python3_sitelibdir/%{pyproject_distinfo %mod_name}
 
 %changelog
+* Sat Dec 05 2026 Alexander Kovalev <alexvk@altlinux.org> 0.8.2-alt1
+- New version 0.8.2.
+
 * Wed Nov 04 2026 Alexander Kovalev <alexvk@altlinux.org> 0.8.1-alt1
 - New version 0.8.1.
 
