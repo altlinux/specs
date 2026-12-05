@@ -4,7 +4,7 @@
 
 Name: gnome-shell-extension-xwayland-indicator
 Version: 50.1
-Release: alt1
+Release: alt2
 Summary: Determine whether a window in GNOME uses xwayland
 License: EUPL-1.2
 Group: Graphical desktop/GNOME
@@ -12,6 +12,7 @@ URL: https://codeberg.org/swsnr/gnome-shell-extension-xwayland-indicator
 VCS: https://codeberg.org/swsnr/gnome-shell-extension-xwayland-indicator.git
 Source0: %name-%version.tar
 Source1: node-modules.tar
+Patch: %name-%version-%release.patch
 
 BuildArch: noarch
 
@@ -41,6 +42,9 @@ cp -a icons %buildroot%_datadir/gnome-shell/extensions/%uuid/
 %doc README.md LICENSE
 
 %changelog
+* Sat Dec 05 2026 Anton Midyukov <antohami@altlinux.org> 50.1-alt2
+- Add gnome-shell 51 support.
+
 * Sun Jul 26 2026 Dmitry Udalov <udalov@altlinux.org> 50.1-alt1
 - Update to 50.1
 - License changed to EUPL-1.2
