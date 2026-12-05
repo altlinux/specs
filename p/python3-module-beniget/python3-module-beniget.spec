@@ -6,8 +6,8 @@
 %def_with check
 
 Name: python3-module-%pypi_name
-Version: 0.5.0
-Release: alt1.1
+Version: 0.5.1
+Release: alt1
 Summary: Extract semantic information about static Python code
 License: BSD-3-Clause
 Group: Development/Python3
@@ -15,13 +15,14 @@ Url: https://pypi.org/project/beniget/
 Vcs: https://github.com/serge-sans-paille/beniget/
 BuildArch: noarch
 Source0: %name-%version.tar
-
-BuildRequires(pre): rpm-build-python3
-BuildRequires: python3-module-wheel
-BuildRequires: python3-module-setuptools
-
+Source1: %pyproject_deps_config_name
+# manually manage runtime dependencies with metadata
+AutoReq: yes, nopython3
+%pyproject_runtimedeps_metadata
+BuildRequires(pre): rpm-build-pyproject
+%pyproject_builddeps_build
 %if_with check
-BuildRequires: python3-module-gast
+%pyproject_builddeps_metadata
 %endif
 
 %description
@@ -31,6 +32,8 @@ each definition.
 
 %prep
 %setup
+%pyproject_deps_resync_build
+%pyproject_deps_resync_metadata
 
 %build
 %pyproject_build
@@ -48,6 +51,12 @@ each definition.
 %python3_sitelibdir/%{pyproject_distinfo %pypi_name}/
 
 %changelog
+* Sat Dec 05 2026 Anton Farygin <rider@altlinux.org> 0.5.1-alt1
+- 0.5.0 -> 0.5.1
+
+* Sat Dec 05 2026 Anton Farygin <rider@altlinux.org> 0.5.0-alt2
+- reverted previous change
+
 * Wed Mar 25 2026 Grigory Ustinov <grenka@altlinux.org> 0.5.0-alt1.1
 - Demodernized packaging.
 
