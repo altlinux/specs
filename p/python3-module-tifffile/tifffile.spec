@@ -3,7 +3,7 @@
 %def_with check
 
 Name: python3-module-%oname
-Version: 2026.8.16
+Version: 2026.11.26
 Release: alt1
 
 Summary: Read and write TIFF(r) files
@@ -83,6 +83,9 @@ export SKIP_HTTP=1
 %python3_sitelibdir/%oname-%version.dist-info
 
 %changelog
+* Sat Dec 05 2026 Anton Farygin <rider@altlinux.org> 2026.11.26-alt1
+- 2026.8.16 -> 2026.11.26
+
 * Sun Aug 23 2026 Anton Farygin <rider@altlinux.org> 2026.8.16-alt1
 - 2026.3.3 -> 2026.8.16
 
