@@ -1,8 +1,8 @@
 %define _unpackaged_files_terminate_build 1
 
 Name: vala-panel-appmenu
-Version: 25.04
-Release: alt2
+Version: 26.11.1
+Release: alt1
 
 Summary: AppMenu plugin for xfce4-panel, mate-panel and vala-panel
 License: LGPLv3
@@ -27,6 +27,8 @@ BuildRequires: pkgconfig(libxfce4panel-2.0)
 BuildRequires: pkgconfig(libxfconf-0)
 #BuildRequires: pkgconfig(budgie-1.0)
 BuildRequires: pkgconfig(systemd)
+BuildRequires: pkgconfig(json-glib-1.0)
+BuildRequires: pkgconfig(wayland-protocols)
 
 %description
 This is Global Menu plugin for using with Xfce Panel, MATE Panel and
@@ -129,6 +131,8 @@ rm -rfv %{buildroot}%{_datadir}/doc/vala-panel-appmenu
 %_datadir/gir-1.0/AppmenuGLibTranslator-*.gir
 %dir %_includedir/appmenu-glib-translator
 %_includedir/appmenu-glib-translator/importer.h
+%_includedir/appmenu-glib-translator/debug.h
+%_includedir/appmenu-glib-translator/exporter.h
 %_libdir/libappmenu-glib-translator.so
 %dir %_includedir/appmenu-gtk-parser
 %_includedir/appmenu-gtk-parser/*.h
@@ -137,6 +141,9 @@ rm -rfv %{buildroot}%{_datadir}/doc/vala-panel-appmenu
 %_libdir/pkgconfig/*.pc
 
 %changelog
+* Sat Dec 05 2026 Nikolay Strelkov <snk@altlinux.org> 26.11.1-alt1
+- New version 26.11.1.
+
 * Fri Nov 28 2025 Aleksandr A. Voyt <sobue@altlinux.org> 25.04-alt2
 - NMU: Moved development files from runtime package to devel package to avoid
   unnecessary dependencies on *-devel packages during installation:
