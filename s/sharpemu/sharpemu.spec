@@ -1,15 +1,15 @@
-%define ffmpeg_tag e95fc79
+%define ffmpeg_tag d1f39dc
 %define ffmpeg_version 7.1.2
 
 # ALT release suffix (e.g. .release.4, .hotfix.2, .rc1).
 # Set to %nil when the upstream version has no suffix.
-%define version_suffix .release.2
+%define version_suffix .violet
 # Upstream tag/source-tarball suffix, dash-separated (e.g. -release.4, -hotfix.2, -rc1).
 # Set to %nil when the upstream version has no suffix.
-%define upstream_suffix -release.2
+%define upstream_suffix -violet
 
 Name: sharpemu
-Version: 0.0.8
+Version: 0.0.9
 Release: alt1%{version_suffix}
 
 Summary: PlayStation 5 emulator
@@ -80,13 +80,13 @@ pushd ../ffmpeg-%ffmpeg_version
     --disable-x86asm \
     --disable-autodetect \
     --disable-everything \
-    --enable-decoder=aac,aac_latm,atrac3,atrac3p,atrac9,bink,bink2,binkaudio_dct,binkaudio_rdft,mp3,opus,pcm_s16le,pcm_s8,h264,hevc,mpeg4,mpeg2video,mjpeg,mjpegb \
+    --enable-decoder=aac,aac_latm,atrac3,atrac3p,atrac9,bink,bink2,binkaudio_dct,binkaudio_rdft,mp3,opus,pcm_s16le,pcm_s8,h264,hevc,mpeg4,mpeg2video,mjpeg,mjpegb,vp9 \
     --enable-encoder=pcm_s16le,ffv1,mpeg4,ljpeg,mjpeg \
     --enable-muxer=avi \
     --enable-demuxer=bink,h265,h264,m4v,mp3,mpegvideo,mpegps,mjpeg,mov,avi,aac,pmp,oma,pcm_s16le,pcm_s8,wav \
-    --enable-parser=h264,hevc,mpeg4video,mpegaudio,mpegvideo,mjpeg,aac,aac_latm \
+    --enable-parser=h264,hevc,mpeg4video,mpegaudio,mpegvideo,mjpeg,aac,aac_latm,vp9 \
     --enable-protocol=file \
-    --enable-bsf=mjpeg2jpeg
+    --enable-bsf=mjpeg2jpeg,vp9_superframe_split
 %make_build
 popd
 
@@ -181,6 +181,11 @@ chmod +x %buildroot%_bindir/%name
 %_libexecdir/%name/
 
 %changelog
+* Fri Dec 05 2026 Nazarov Denis <nenderus@altlinux.org> 0.0.9-alt1.violet
+- Update to v0.0.9-violet
+- Enable FFmpeg VP9 decoder, parser and vp9_superframe_split BSF (ffmpeg-core
+  d1f39dc): sceVideodec2 serves VP9 streams as well as H.264
+
 * Tue Dec 01 2026 Nazarov Denis <nenderus@altlinux.org> 0.0.8-alt1.release.2
 - Update to v0.0.8-release.2
 - Refresh the NuGet cache: add SkiaSharp.HarfBuzz 3.119.4 (new dependency of
