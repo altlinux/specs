@@ -1,5 +1,5 @@
 Name: make-initrd
-Version: 2.61.0
+Version: 2.62.0
 Release: alt2
 
 Summary: Creates an initramfs image
@@ -12,8 +12,11 @@ Packager: Alexey Gladkov <legion@altlinux.ru>
 
 %define _unpackaged_files_terminate_build 1
 %add_verify_elf_skiplist %_libdir/initrd/*
+%add_verify_elf_skiplist %_prefix/libexec/make-initrd/features/network/lib/uevent/sources/ueventd-net
 %add_findreq_skiplist %_libdir/initrd/*
+%add_findreq_skiplist %_prefix/libexec/make-initrd/features/network/lib/uevent/sources/ueventd-net
 %add_debuginfo_skiplist %_libdir/initrd/*
+%add_debuginfo_skiplist %_prefix/libexec/make-initrd/features/network/lib/uevent/sources/ueventd-net
 
 %def_with clevis
 %def_with iscsi
@@ -76,8 +79,16 @@ Requires: cpio
 AutoReq: noshell, noshebang
 
 Source0: %name-%version.tar
-Patch0: 0001-runtime-Suppress-messages-from-udevadm.patch
-Patch1: 0001-kernel-install-Drop-the-initrd-generator-override.patch
+Patch0: 0001-busybox-Enable-yes-utility.patch
+Patch1: 0002-feature-kickstart-resize.f2fs-skip-a-blocking-cautio.patch
+Patch2: 0001-runtime-Add-INITRD_MOUNTS-config.patch
+Patch3: 0002-runtime-Add-mount-sh-functions.patch
+Patch4: 0003-runtime_Separate_etc_initrd.patch
+Patch5: 0004-feature_plymouth_Declare_dev_pts.patch
+Patch6: 0005-feature_dropbear_Declare_dev_pts.patch
+Patch7: 0006-feature_telnetd_Declare_dev_pts.patch
+Patch8: 0007-docs_Document-initramfs-mounts.patch
+Patch9: 0001-feature-plymouth-pass-attach-to-session-to-plymouthd.patch
 
 %description
 make-initrd is a new, uevent-driven initramfs infrastructure based around udev.
@@ -313,6 +324,7 @@ sed -r -i \
 %ifarch %e2k
 sed -i '/+= hash_sha.*x86-..\.o/d' \
 	external/busybox/upstream/libbb/Kbuild.src
+sed -i '/#define __nonnull/c #define __nonnull(...)' include/compiler.h
 %endif
 
 make
@@ -342,6 +354,7 @@ fi
 %_datadir/%name
 %_man1dir/*
 %_libdir/initrd
+%_prefix/libexec/%name
 %prefix/lib/kernel/install.d/50-make-initrd.install
 %exclude %_datadir/%name/features/clevis
 %exclude %_datadir/%name/features/devmapper
@@ -353,9 +366,7 @@ fi
 %exclude %_datadir/%name/features/plymouth
 %exclude %_datadir/%name/features/mdadm
 %exclude %_datadir/%name/features/ucode
-%exclude %_datadir/%name/guess/ucode
 %exclude %_datadir/%name/features/kickstart
-%exclude %_datadir/%name/guess/smart-card
 %exclude %_datadir/%name/features/sshfsroot
 %exclude %_datadir/%name/features/smart-card
 %exclude %_datadir/%name/features/bootconfig
@@ -394,7 +405,6 @@ fi
 %ifarch %ix86 x86_64
 %files ucode
 %_datadir/%name/features/ucode
-%_datadir/%name/guess/ucode
 %endif
 
 %if_with iscsi
@@ -410,7 +420,6 @@ fi
 %_datadir/%name/features/sshfsroot
 
 %files smartcard
-%_datadir/%name/guess/smart-card
 %_datadir/%name/features/smart-card
 
 %ifnarch %e2k
@@ -430,6 +439,47 @@ fi
 %endif
 
 %changelog
+* Fri Dec 04 2026 Anton Midyukov <antohami@altlinux.org> 2.62.0-alt2
+- Add upstream commits:
+  + feature/kickstart: resize.f2fs: skip a blocking caution dialogue.
+  + feature/plymouth: mount /dev/pts.
+- feature/plymouth: pass --attach-to-session to plymouthd (Closes: 60204).
+
+* Sat Nov 28 2026 Anton Midyukov <antohami@altlinux.org> 2.62.0-alt1
+- Add feature shutdown.
+- Add feature crash.
+- Feature network:
+  + Add ueventd-net NETLINK_ROUTE observer daemon and switch 400-network
+    to track kernel-observed carrier, address, and route state.
+  + Trigger DHCP (udhcpc/udhcpc6) asynchronously on carrier.up instead
+    of blocking the network event queue.
+  + Improve network-up wait logic to support $device-daemon (udev and
+    mdev), avoid hanging on unplugged secondary NICs under default DHCP
+    configuration, and enforce NETWORK_UP_TIMEOUT.
+- Feature runtime:
+  + Extract udevd into standalone device-daemon-udev feature and
+    introduce USE_DEVICE_DAEMON (defaulting to udev).
+  + Supervise /lib/uevent/sources/ueventd-* event source daemons
+    (ueventd-mounts, ueventd-net, ueventd-zfs) directly in ueventd with
+    automatic restart backoff and graceful shutdown.
+  + Suppress spurious udevadm varlink connection error messages during
+    quiet boot with udev 262+.
+  + Enable gzip, bzip2, lzop, and sync applets in BusyBox.
+- Feature modules-virtio:
+  + Include VirtIO bus transport drivers (virtio_pci, virtio_mmio) by
+    matching register_virtio_device.
+- Autodetection:
+  + Replace recursive Make guess loop with Bash guess-runner,
+    structured guess.tsv logging, and declarative guess-requires
+    feature dependencies.
+  + Convert built-in guess modules into feature guess/ actions
+    (promoting modules-keyboard, modules-touchscreen,
+    modules-device-tree, and resume to features) while preserving
+    legacy AUTODETECT and DISABLE_GUESS aliases.
+  + Speed up storage autodetection by caching visited sysfs device
+    nodes and adding device.filter hook support.
+- Add e2k build fix (thanks to Ilya Kurdyukov).
+
 * Wed Nov 25 2026 Egor Ignatov <egori@altlinux.org> 2.61.0-alt2
 - Kernel-install integration:
   + Drop the initrd generator override.
