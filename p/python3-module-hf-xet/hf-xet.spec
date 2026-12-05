@@ -5,7 +5,7 @@
 %def_with check
 
 Name: python3-module-%pypi_name
-Version: 1.6.0
+Version: 1.8.0
 Release: alt1
 Summary: hf-xet xet client tech, used in huggingface_hub
 License: Apache-2.0
@@ -95,6 +95,11 @@ cd %mod_name
 %python3_sitelibdir/%{pyproject_distinfo %pypi_name}/
 
 %changelog
+* Sat Dec 05 2026 Pavel Shilov <zerospirit@altlinux.org> 1.8.0-alt1
+- Update to new version 1.8.0.
+- Fix CVE-2026-111943, CVE-2026-123609, CVE-2026-123610, CVE-2026-123611,
+  CVE-2026-123612, CVE-2026-123613, CVE-2026-145176 (RustSec advisories).
+
 * Tue Aug 04 2026 Pavel Shilov <zerospirit@altlinux.org> 1.6.0-alt1
 - Update to new version 1.6.0.
 
