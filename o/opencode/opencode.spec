@@ -28,8 +28,22 @@
 # ALT rpm does not define the AppStream metainfo directory.
 %global _metainfodir %_datadir/metainfo
 
+# Since 2.4.5 upstream bundles ripgrep into release builds: the CLI build
+# script downloads the release archive from GitHub unless the extracted tree
+# already sits in packages/cli/.cache/ripgrep (seeded in %%build below). The
+# version and the platform -> archive mapping live in
+# packages/core/src/ripgrep/release.ts; the archives are pinned there by
+# sha256, which the build script verifies on every use.
+%global rg_version 16.0.0
+%ifarch x86_64
+%global rg_platform x86_64-unknown-linux-musl
+%endif
+%ifarch aarch64
+%global rg_platform aarch64-unknown-linux-gnu
+%endif
+
 Name: opencode
-Version: 2.4.4
+Version: 2.4.5
 Release: alt1
 
 # bun build --compile output carries no DWARF and breaks under eu-strip (see
@@ -58,6 +72,10 @@ Source1: %name-vendor-%version.tar
 Source2: %name-tree-sitter-%version.tar
 Source3: %{name}_grammars
 Source4: %{name}_vendor
+# The ripgrep release archives the CLI build embeds into the binary; see the
+# %%build comment. Static names: the version pins ripgrep, not opencode.
+Source5: ripgrep-16.0.0-x86_64-unknown-linux-musl.tar.gz
+Source6: ripgrep-16.0.0-aarch64-unknown-linux-gnu.tar.gz
 # Upstream's build script fails unless bun satisfies a caret range around the
 # version it pins. The range is satisfied by the distribution bun, so the patch
 # is inert today; kept because both versions float and a major bump on either
@@ -174,6 +192,14 @@ export OPENCODE_CHANNEL=latest
 # into the CLI below and the desktop renderer further down.
 git init -q
 git add -A
+
+# Seed the ripgrep cache the CLI build reads (packages/cli/script/ripgrep.ts):
+# upstream's script takes its offline path when the extracted tree is already
+# in place, so no archive is fetched from GitHub at build time. Layout must
+# match exactly: <cache>/<version>-<platform>/ripgrep-<version>-<platform>/rg.
+rgcache=packages/cli/.cache/ripgrep/%rg_version-%rg_platform
+%__mkdir_p "$rgcache"
+%__tar -xzf %_sourcedir/ripgrep-%rg_version-%rg_platform.tar.gz -C "$rgcache"
 
 cd packages/cli
 # OPENCODE_TARGET builds exactly one target: the plain flavour for the
@@ -366,6 +392,8 @@ fi
 %_metainfodir/ai.opencode.desktop.metainfo.xml
 
 %changelog
+* Sat Dec 05 2026 Nazarov Denis <nenderus@altlinux.org> 2.4.5-alt1
+- Update to 2.4.5
 * Thu Dec 03 2026 Nazarov Denis <nenderus@altlinux.org> 2.4.4-alt1
 - Update to 2.4.4
 - Plugins can answer model HTTP requests directly from the
