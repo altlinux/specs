@@ -8,7 +8,7 @@
 %endif
 
 Name: ngtcp2
-Version: 1.25.0
+Version: 1.26.0
 Release: alt1
 Summary: An implementation of the RFC9000 QUIC protocol
 
@@ -89,6 +89,9 @@ rm -rf %buildroot%_defaultdocdir/%name
 %_libdir/*.so
 
 %changelog
+* Sat Dec 05 2026 Anton Farygin <rider@altlinux.org> 1.26.0-alt1
+- 1.25.0 -> 1.26.0
+
 * Tue Aug 04 2026 Anton Farygin <rider@altlinux.org> 1.25.0-alt1
 - 1.24.0 -> 1.25.0
 

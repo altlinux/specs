@@ -2,7 +2,7 @@
 %define soname 9
 
 Name: nghttp3
-Version: 1.18.0
+Version: 1.19.0
 Release: alt1
 Summary: nghttp3 is an implementation of RFC 9114 HTTP/3 mapping over QUIC and RFC 9204 QPACK in C
 
@@ -65,6 +65,9 @@ rm -rf %buildroot%_defaultdocdir/%name
 %_libdir/*.so
 
 %changelog
+* Sat Dec 05 2026 Anton Farygin <rider@altlinux.org> 1.19.0-alt1
+- 1.18.0 -> 1.19.0
+
 * Tue Aug 04 2026 Anton Farygin <rider@altlinux.org> 1.18.0-alt1
 - 1.17.0 -> 1.18.0
 

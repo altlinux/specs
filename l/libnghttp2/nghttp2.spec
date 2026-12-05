@@ -6,7 +6,7 @@
 %{?optflags_lto:%global optflags_lto %optflags_lto -ffat-lto-objects}
 
 Name: libnghttp2
-Version: 1.70.0
+Version: 1.71.0
 Release: alt1
 
 Summary: HTTP/2.0 C Library
@@ -83,6 +83,9 @@ Requires: %name = %EVR
 %exclude %_datadir/doc/nghttp2/README.rst
 
 %changelog
+* Sat Dec 05 2026 Anton Farygin <rider@altlinux.org> 1.71.0-alt1
+- 1.70.0 -> 1.71.0
+
 * Thu Aug 06 2026 Anton Farygin <rider@altlinux.org> 1.70.0-alt1
 - 1.69.0 -> 1.70.0
 
