@@ -1,9 +1,10 @@
 %define _unpackaged_files_terminate_build 1
 %define oname org.kde.drawy
 %define soname 0
+%define soname2 1
 
 Name: drawy
-Version: 1.0.2
+Version: 1.1.0
 Release: alt1
 Epoch: 1
 
@@ -19,13 +20,23 @@ ExcludeArch: i586
 Source: %name-%version.tar
 
 BuildRequires(pre): rpm-build-kf6
-BuildRequires: cmake extra-cmake-modules qt6-base-devel
-BuildRequires: kf6-kcrash-devel kf6-kcoreaddons-devel
-BuildRequires: kf6-kwidgetsaddons-devel libzstd-devel
-BuildRequires: qt6-tools-devel kf6-kconfig-devel qt6-declarative-devel
-BuildRequires: kf6-kconfigwidgets-devel kf6-kxmlgui-devel kf6-ki18n-devel
-BuildRequires: kf6-kcolorscheme-devel kf6-kiconthemes-devel
+BuildRequires: cmake
+BuildRequires: extra-cmake-modules
+BuildRequires: qt6-base-devel
+BuildRequires: kf6-kcrash-devel
+BuildRequires: kf6-kcoreaddons-devel
+BuildRequires: kf6-kwidgetsaddons-devel
+BuildRequires: libzstd-devel
+BuildRequires: qt6-tools-devel
+BuildRequires: kf6-kconfig-devel
+BuildRequires: qt6-declarative-devel
+BuildRequires: kf6-kconfigwidgets-devel
+BuildRequires: kf6-kxmlgui-devel
+BuildRequires: kf6-ki18n-devel
+BuildRequires: kf6-kcolorscheme-devel
+BuildRequires: kf6-kiconthemes-devel
 BuildRequires: kf6-syntax-highlighting-devel
+BuildRequires: kf6-sonnet-devel
 
 %description
 Drawy is a work-in-progress infinite whiteboard tool written in Qt/C++,
@@ -89,17 +100,20 @@ Summary: %name library
 
 %files -n lib%{name}gui%soname
 %_libdir/lib%{name}gui.so.%soname
-%_libdir/lib%{name}gui.so.%version
+%_libdir/lib%{name}gui.so.%{soname2}.*
 
 %files -n lib%{name}widgets%soname
 %_libdir/lib%{name}widgets.so.%soname
-%_libdir/lib%{name}widgets.so.%version
+%_libdir/lib%{name}widgets.so.%{soname2}.*
 
 %files -n libstandardformplugin%soname
 %_libdir/libstandardformplugin.so.%soname
-%_libdir/libstandardformplugin.so.%version
+%_libdir/libstandardformplugin.so.%{soname2}.*
 
 %changelog
+* Sun Dec 06 2026 Aleksandr Shamaraev <shad@altlinux.org> 1:1.1.0-alt1
+- 1.0.2 -> 1.1.0
+
 * Wed Jun 24 2026 Aleksandr Shamaraev <shad@altlinux.org> 1:1.0.2-alt1
 - 1.0.1 -> 1.0.2
 
