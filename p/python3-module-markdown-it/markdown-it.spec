@@ -7,7 +7,7 @@
 %def_with check
 
 Name: python3-module-%oname
-Version: 4.2.0
+Version: 4.3.0
 Release: alt1
 
 Summary: Python port of markdown-it. Markdown parsing, done right!
@@ -87,6 +87,9 @@ For more details see: https://markdown-it-py.readthedocs.io.
 %_bindir/%oname
 
 %changelog
+* Sat Dec 05 2026 Anton Farygin <rider@altlinux.org> 4.3.0-alt1
+- 4.2.0 -> 4.3.0
+
 * Thu Aug 20 2026 Anton Farygin <rider@altlinux.org> 4.2.0-alt1
 - 4.0.0 -> 4.2.0
 
