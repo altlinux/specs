@@ -3,7 +3,7 @@
 %define pypi_name_kebab huggingface-hub
 
 Name: python3-module-%pypi_name_kebab
-Version: 1.31.0
+Version: 2.6.0
 Release: alt1
 
 Summary: The official Python client for the Huggingface Hub
@@ -34,13 +34,16 @@ huggingface.co hub
 
 %files
 %_bindir/hf
-%_bindir/huggingface-cli
 %_bindir/tiny-agents
 %python3_sitelibdir_noarch/%pypi_name
 %python3_sitelibdir_noarch/%pypi_name-%version.dist-info
 %doc README.md
 
 %changelog
+* Sat Dec 05 2026 Anton Farygin <rider@altlinux.org> 2.6.0-alt1
+- 1.31.0 -> 2.6.0
+- Removed the obsolete huggingface-cli entry; use hf instead
+
 * Sun Sep 13 2026 Maxim Tulskiy <tulskijms@altlinux.org> 1.31.0-alt1
 - NMU: updated to v1.31.0.
 
