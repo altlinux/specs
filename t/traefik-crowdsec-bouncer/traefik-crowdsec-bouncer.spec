@@ -1,12 +1,13 @@
 %global _unpackaged_files_terminate_build 1
 
 Name: traefik-crowdsec-bouncer
-Version: 0.6.1
-Release: alt2.git9c39a03
+Version: 1.0.2
+Release: alt1
 Summary: A service to verify request and bounce them according to decisions made by CrowdSec
 License: MIT
 Group: System/Servers
-Url: https://github.com/freifunkMUC/traefik-crowdsec-bouncer
+URL: https://github.com/freifunkMUC/traefik-crowdsec-bouncer
+VCS: https://github.com/freifunkMUC/traefik-crowdsec-bouncer
 
 Source: %name-%version.tar
 Source1: vendor.tar
@@ -21,9 +22,7 @@ This repository aims to implement a CrowdSec bouncer for the router
 Traefik to block malicious IPs from accessing your services.
 
 %prep
-# go mod vendor
-# git add vendor -f && git commit -m "Updated go vendor modules."
-%setup -a 1
+%setup -a1
 
 %build
 go build -o %name
@@ -49,6 +48,9 @@ install -m 0644 %SOURCE3 %buildroot%_sysconfdir/sysconfig/%name
 %doc LICENSE
 
 %changelog
+* Sat Dec 05 2026 Alexander Makeenkov <amakeenk@altlinux.org> 1.0.2-alt1
+- Updated to version 1.0.2.
+
 * Sat Dec 06 2025 Alexander Makeenkov <amakeenk@altlinux.org> 0.6.1-alt2.git9c39a03
 - Updated to latest upstream git.
 
