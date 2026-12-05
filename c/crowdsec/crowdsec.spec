@@ -1,22 +1,21 @@
 %global _unpackaged_files_terminate_build 1
 %global import_path github.com/crowdsecurity/crowdsec
 # git rev-parse --short v%version
-%global commit_hash 027974f
+%global commit_hash 3d369d6
 %global _libexecdir %_prefix/libexec
 %global cmd_path .gopath/src/%import_path/cmd
 
 Name: crowdsec
-Version: 1.7.7
-Release: alt2
+Version: 1.8.2
+Release: alt1
 Summary: Security solution offering crowdsourced protection against malicious IPs
 License: MIT
 Group: System/Servers
-Url: https://www.crowdsec.net
+URL: https://www.crowdsec.net
 VCS: https://github.com/crowdsecurity/crowdsec
 
 Source: %name-%version.tar
 Source1: vendor.tar
-Patch: alt-fix-build-vendor-cre2.patch
 
 BuildRequires(pre): rpm-macros-golang
 BuildRequires: rpm-build-golang
@@ -29,10 +28,7 @@ offering crowdsourced protection against malicious IPs and
 access to the most advanced real-world CTI.
 
 %prep
-# go mod vendor
-# git add vendor -f && git commit -m "Updated go vendor modules."
 %setup -a 1
-%patch -p1
 
 %build
 export BUILDDIR=$PWD/.gopath
@@ -146,6 +142,9 @@ echo "{}" > %buildroot%_sysconfdir/%name/hub/.index.json
 %doc LICENSE
 
 %changelog
+* Sat Dec 05 2026 Alexander Makeenkov <amakeenk@altlinux.org> 1.8.2-alt1
+- Updated to version 1.8.2.
+
 * Sat Jun 27 2026 Alexander Makeenkov <amakeenk@altlinux.org> 1.7.7-alt2
 - FTBFS fixed.
 
