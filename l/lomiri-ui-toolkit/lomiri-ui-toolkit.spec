@@ -7,7 +7,7 @@
 %define lomiri_intver 5.5.0
 
 Name: lomiri-ui-toolkit
-Version: 1.3.5908
+Version: 1.3.5909
 Release: alt1
 
 Summary: Qt Components for Lomiri
@@ -17,7 +17,7 @@ Url: https://gitlab.com/ubports/development/core/lomiri-ui-toolkit
 
 Source: %name-%version.tar
 
-# sync with version 1.3.5110+dfsg-2 from Debian unstable + fix qmlscene issues
+# sync with version 1.3.6000~really1.3.5909-6 from Debian unstable + fix qmlscene issues
 Patch: %name-%version-%release.patch
 
 BuildRequires(pre): rpm-build-python3
@@ -93,15 +93,6 @@ Requires: %name = %version-%release
 %description devel
 This package contains development files needed for lomiri-ui-toolkit.
 
-%package -n python3-module-lomiriuitoolkit
-Summary: Python3 files for Lomiri-ui-toolkit
-Requires: %name = %version-%release
-Group: Development/Python
-BuildArch: noarch
-
-%description -n python3-module-lomiriuitoolkit
-Python3 files for Lomiri-ui-toolkit.
-
 %package doc
 Summary: Documentation for Lomiri-ui-toolkit
 Group: Documentation
@@ -130,10 +121,6 @@ lrelease-qt5 lomiri-sdk.pro
            CONFIG+=nostrip \
            CONFIG+=debian_build
 
-pushd tests/autopilot
-%pyproject_build
-popd
-
 %make_build
 
 sed -i "s/Qt5 = 5/Qt5/g" lib/pkgconfig/*.pc
@@ -149,11 +136,6 @@ mv -v %buildroot%_datadir/qt5/bin/lomiri-appstart-profile %buildroot%_bindir/
 mv -v %buildroot%_datadir/qt5/bin/lomiri-appstart-test %buildroot%_bindir/
 
 rm -rfv %buildroot%_qt5_qmldir/Extinct
-
-pushd tests/autopilot
-%pyproject_install
-mv -v lomiriuitoolkit/{tests,_custom_proxy_objects} -t %buildroot%python3_sitelibdir_noarch/lomiriuitoolkit/
-popd
 
 %find_lang %name
 %find_lang %{name}-gallery
@@ -199,15 +181,6 @@ xvfb-run make -j1 check
 %_includedir/qt5/LomiriMetrics/
 %_includedir/qt5/LomiriToolkit/
 
-%files -n python3-module-lomiriuitoolkit
-%doc README.md
-%dir %python3_sitelibdir_noarch/lomiriuitoolkit
-%python3_sitelibdir_noarch/lomiriuitoolkit/*.py
-%python3_sitelibdir_noarch/lomiriuitoolkit/_custom_proxy_objects/
-%python3_sitelibdir_noarch/lomiriuitoolkit/__pycache__/
-%python3_sitelibdir_noarch/lomiriuitoolkit/tests/
-%python3_sitelibdir_noarch/lomiriuitoolkit-%{version}.dist-info/
-
 %files doc
 %doc COPYING.CC-BY-SA-3.0
 %_qt5_docdir/*.qch
@@ -226,6 +199,9 @@ xvfb-run make -j1 check
 %exclude %_datadir/qt5/share/locale/zh_LATN@pinyin/LC_MESSAGES/lomiri-ui-toolkit-gallery.mo
 
 %changelog
+* Sat Dec 05 2026 Nikolay Strelkov <snk@altlinux.org> 1.3.5909-alt1
+- New version 1.3.5909.
+
 * Sat Sep 12 2026 Nikolay Strelkov <snk@altlinux.org> 1.3.5908-alt1
 - New version 1.3.5908.
 
