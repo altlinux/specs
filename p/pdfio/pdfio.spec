@@ -2,7 +2,7 @@
 %define soname 1
 
 Name: pdfio
-Version: 1.6.6
+Version: 1.6.7
 Release: alt1
 
 Summary: Simple C library for reading and writing PDF files
@@ -98,6 +98,9 @@ PDFio is a simple C library for reading and writing PDF files.
 %_defaultdocdir/pdfio/examples/
 
 %changelog
+* Sat Dec 05 2026 Anton Farygin <rider@altlinux.org> 1.6.7-alt1
+- 1.6.6 -> 1.6.7
+
 * Thu Oct 29 2026 Anton Farygin <rider@altlinux.org> 1.6.6-alt1
 - 1.6.5 -> 1.6.6
 
