@@ -1,7 +1,7 @@
 %define soname 4
 
 Name: libspandsp
-Version: 3.1.1
+Version: 3.1.2
 Release: alt1
 
 Summary: DSP library for VoIP, FAX and T.38 support
@@ -58,6 +58,9 @@ Provides: libspandsp3-devel = %EVR
 %_pkgconfigdir/spandsp.pc
 
 %changelog
+* Sat Dec 05 2026 Anton Farygin <rider@altlinux.org> 3.1.2-alt1
+- 3.1.1 -> 3.1.2
+
 * Fri Aug 14 2026 Anton Farygin <rider@altlinux.org> 3.1.1-alt1
 - 3.0.0 -> 3.1.1
 - renamed source package to libspandsp and adopted SharedLibsPolicy
