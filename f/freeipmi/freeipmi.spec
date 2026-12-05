@@ -9,8 +9,8 @@
 %define docdir %_defaultdocdir/%name-%version
 
 Name: freeipmi
-Version: 1.6.19
-Release: alt2
+Version: 1.6.20
+Release: alt1
 
 Summary: GNU FreeIPMI - Intelligent Platform Management System
 Group: Monitoring
@@ -199,6 +199,9 @@ touch %_localstatedir/%name/ipckey
 %_infodir/%name-faq.info*
 
 %changelog
+* Sat Dec 05 2026 Anton Farygin <rider@altlinux.org> 1.6.20-alt1
+- 1.6.19 -> 1.6.20
+
 * Thu Oct 01 2026 Ilya Kurdyukov <ilyakurdyukov@altlinux.org> 1.6.19-alt2
 - e2k build fix
 
