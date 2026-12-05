@@ -2,7 +2,7 @@
 %define _unpackaged_files_terminate_build 1
 
 Name: gnome-shell-extension-gtk4-desktop-icons-ng
-Version: 100.29.1
+Version: 100.32
 Release: alt1
 Summary: Extension for the GNOME Shell that renders icons on the desktop
 
@@ -77,6 +77,9 @@ rm -r %buildroot%_datadir/locale/zh-Hant
 %doc DEBUGGING.md FEATURES.md HISTORY.md ISSUES.md README.md
 
 %changelog
+* Sat Dec 05 2026 Anton Midyukov <antohami@altlinux.org> 100.32-alt1
+- New version 100.32.
+
 * Mon Sep 21 2026 Anton Midyukov <antohami@altlinux.org> 100.29.1-alt1
 - New version 100.29.1.
 
