@@ -16,7 +16,7 @@
 %def_enable freetype
 %def_enable cairo
 %def_enable libthai
-%def_disable sysprof
+%def_enable sysprof
 # 25/29 /layout/valid-20.layout FAIL for sisyphus
 %ifarch %ix86 armh
 %def_disable check
@@ -25,7 +25,7 @@
 %endif
 
 Name: lib%_name
-Version: %ver_major.2
+Version: %ver_major.3
 Release: alt1
 
 Summary: System for layout and rendering of internationalized text
@@ -229,6 +229,9 @@ rm -f tests/layouts/valid-20.layout
 
 
 %changelog
+* Sat Dec 05 2026 Yuri N. Sedunov <aris@altlinux.org> 1.58.3-alt1
+- 1.58.3
+
 * Sun Aug 09 2026 Yuri N. Sedunov <aris@altlinux.org> 1.58.2-alt1
 - 1.58.2
 

@@ -1,4 +1,4 @@
-%def_enable snapshot
+%def_disable snapshot
 
 %define _libexecdir %_prefix/libexec
 %define _name vte
@@ -9,7 +9,7 @@
 %define bind_ver 3.91
 
 Name: %{_name}3
-Version: %ver_major.2
+Version: %ver_major.3
 Release: alt1
 
 %def_disable static
@@ -242,6 +242,9 @@ install -p -m644 doc/*.txt %buildroot%pkgdocdir/
 %endif
 
 %changelog
+* Sat Dec 05 2026 Yuri N. Sedunov <aris@altlinux.org> 0.84.3-alt1
+- 0.84.3
+
 * Sun Nov 22 2026 Yuri N. Sedunov <aris@altlinux.org> 0.84.2-alt1
 - 0.84.2
 

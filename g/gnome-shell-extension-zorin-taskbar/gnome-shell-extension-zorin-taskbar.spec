@@ -10,7 +10,7 @@
 %def_enable check
 
 Name: gnome-shell-extension-%_name
-Version: %ver_major
+Version: %ver_major.1
 Release: alt1
 
 Summary: The official taskbar for Zorin OS
@@ -52,6 +52,9 @@ The official taskbar for Zorin OS.
 %doc README.md
 
 %changelog
+* Sat Dec 05 2026 Yuri N. Sedunov <aris@altlinux.org> 74.1-alt1
+- 74.1
+
 * Fri Oct 09 2026 Yuri N. Sedunov <aris@altlinux.org> 74-alt1
 - 74 (GNOME-51 supported)
 
