@@ -3,13 +3,12 @@
 %undefine _strict_symbol_defs_build
 
 Name: qmplay2
-Version: 25.09.11
+Version: 26.08.02
 Release: alt1
 Group: Video
 Summary: A Qt based media player, streamer and downloader
 # LGPL-3.0-or-later: QMPlay2
 # MIT: src/qmvk, src/modules/AudioFilters/bs2b
-# Public-Domain: src/modules/Modplug/libmodplug
 License: LGPL-3.0-or-later AND MIT
 Url: https://github.com/zaps166/QMPlay2
 Source: %url/releases/download/%version/%pname-src-%version.tar.xz
@@ -63,13 +62,12 @@ Requires: yt-dlp
 
 # These have been converted to C++ and otherwise modified, not cleanly unbundleable
 Provides: bundled(libbs2b) = 3.1.0
-Provides: bundled(libmodplug)
 # Private library from the same project
 Provides: bundled(qmvk)
 
 %description
 %name is a video player, it can play and stream all formats supported by
-ffmpeg and libmodplug (including J2B). It has an integrated Youtube browser.
+ffmpeg. It has an integrated Youtube browser.
 
 %package devel
 Summary: %pname development files
@@ -95,7 +93,6 @@ sed -i -r 's/vk::(DispatchLoaderDynamic|DynamicLoader)/vk::detail::\1/g' \
     src/qmvk/*.[ch]pp src/qmplay2/vulkan/VulkanInstance.cpp
 
 cp src/qmvk/LICENSE LICENSE.qmvk
-cp src/modules/Modplug/libmodplug/COPYING COPYING.libmodplug
 
 %build
 %cmake \
@@ -119,7 +116,7 @@ desktop-file-validate %buildroot%_datadir/applications/%{pname}*.desktop
 appstream-util validate-relax --nonet %buildroot%_metainfodir/%pname.appdata.xml
 
 %files -f %name.lang
-%doc AUTHORS ChangeLog README.md LICENSE LICENSE.qmvk COPYING.libmodplug
+%doc AUTHORS ChangeLog README.md LICENSE LICENSE.qmvk
 %_bindir/%pname
 %_libdir/%name/
 %_libdir/libqmplay2.so
@@ -138,6 +135,9 @@ appstream-util validate-relax --nonet %buildroot%_metainfodir/%pname.appdata.xml
 %_includedir/%pname/
 
 %changelog
+* Sat Dec  5 2026 Artyom Bystrov <arbars@altlinux.org>  26.08.02-alt1
+- Update to new version
+
 * Tue Dec 30 2025 Artyom Bystrov <arbars@altlinux.org> 25.09.11-alt1
 - Update to new version
 
