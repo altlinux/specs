@@ -1,18 +1,19 @@
 Name: phosphor-user-manager
 Version: 0.1
-Release: alt3.git19c0883.1
+Release: alt3.git19c0883.2
 
 Summary: Tools for working with LDAP and CA certificates
 License: Apache-2.0
 Group: Other
-Url: https://github.com/openbmc/phosphor-user-manager
-Vcs: https://github.com/openbmc/phosphor-user-manager.git
+URL: https://github.com/openbmc/phosphor-user-manager
+VCS: https://github.com/openbmc/phosphor-user-manager.git
 
 Source: %name-%version.tar
 
-Patch: add_dbus_config_and_systemd_unit_file.patch
+Patch:  add_dbus_config_and_systemd_unit_file.patch
+Patch1: 0001-test-fix-gmock-deprecation-and-nodiscard-warnings.patch
 
-BuildRequires(Pre): rpm-macros-meson
+BuildRequires(pre): rpm-macros-meson
 
 BuildRequires: boost-filesystem-devel
 BuildRequires: cereal-devel
@@ -52,6 +53,9 @@ Requires: phosphor-certificate-manager
 %_datadir/phosphor-certificate-manager/nslcd
 
 %changelog
+* Mon Nov 9 2026 Anatoly Mukosey <mukav@altlinux.org> 0.1-alt3.git19c0883.2
+- Add patch fixing gmock deprecation and nodiscard warnings.
+
 * Wed Jun 26 2026 Anatoly Mukosey <mukav@altlinux.org> 0.1-alt3.git19c0883.1
 - New snapshot.
 

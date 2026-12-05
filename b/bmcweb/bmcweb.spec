@@ -5,13 +5,13 @@
 
 Name: bmcweb
 Version: 1.0
-Release: alt2.gitf917a46.1
+Release: alt2.gitf917a46.2
 
 Summary: A do everything Redfish, KVM, GUI, and DBus webserver for OpenBMC
 License: Apache-2.0
 Group: Other
-Url: https://github.com/openbmc/bmcweb
-Vcs: https://github.com/openbmc/bmcweb.git
+URL: https://github.com/openbmc/bmcweb
+VCS: https://github.com/openbmc/bmcweb.git
 
 Source: %name-%version.tar
 
@@ -19,9 +19,9 @@ Patch:  0001-PATCH-fix-bmcweb-installation-path.patch
 Patch1: 0002-PATCH-Fix-pam-rules-for-alt-OS.patch
 Patch2: 0003-PATCH-Add-boost_url-and-boost_process-link-flags.patch
 
-BuildRequires(Pre): rpm-macros-meson
-BuildRequires(Pre): rpm-macros-webserver-common
-BuildRequires(Pre): webserver-common
+BuildRequires(pre): rpm-macros-meson
+BuildRequires(pre): rpm-macros-webserver-common
+BuildRequires(pre): webserver-common
 
 BuildRequires: boost-asio-devel
 BuildRequires: boost-beast-devel
@@ -69,8 +69,16 @@ The webserver implements a few distinct interfaces:
 %setup
 %autopatch -p1
 
+#Enabled the following to support firmware update and logging over Redfish:
+# * redfish-updateservice-use-dbus - route UpdateService through the Software.Update
+#   D-Bus interface instead of dropping images into /tmp/images
+# * http-body-limit=512 - allow large firmware image uploads (up to 512 MiB)
+# * redfish-dbus-log - expose D-Bus event logs via Redfish LogServices
 %build
-%meson
+%meson \
+        -Dredfish-updateservice-use-dbus=enabled \
+        -Dhttp-body-limit=512 \
+        -Dredfish-dbus-log=enabled
 %meson_build
 
 %install
@@ -98,6 +106,9 @@ useradd -M -r -g %pseudouser -G _webserver -c 'OpenBMC bmcweb' \
 %_unitdir/%name.socket
 
 %changelog
+* Fri Nov 13 2026 Anatoly Mukosey <mukav@altlinux.org> 1.0-alt2.gitf917a46.2
+- Enabled support for firmware update and logging over Redfish.
+
 * Mon Jun 29 2026 Anatoly Mukosey <mukav@altlinux.org> 1.0-alt2.gitf917a46.1
 - New snapshot.
 

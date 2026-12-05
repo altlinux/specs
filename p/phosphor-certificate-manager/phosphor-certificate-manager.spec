@@ -3,17 +3,17 @@
 
 Name: phosphor-certificate-manager
 Version: 0.0.1
-Release: alt2.gitefe7c29.1
+Release: alt3.gitfcda7ed.1
 
 Summary: Certificate management allows the user to install a certificates
 License: Apache-2.0
 Group: Other
-Url: https://github.com/openbmc/phosphor-certificate-manager
-Vcs: https://github.com/openbmc/phosphor-certificate-manager.git
+URL: https://github.com/openbmc/phosphor-certificate-manager
+VCS: https://github.com/openbmc/phosphor-certificate-manager.git
 
 Source: %name-%version.tar
 
-BuildRequires(Pre): rpm-macros-meson
+BuildRequires(pre): rpm-macros-meson
 
 BuildRequires: cli11-devel
 BuildRequires: gcc-c++
@@ -53,6 +53,9 @@ client certificates.
 %_datadir/phosphor-certificate-manager
 
 %changelog
+* Fri Nov 13 2026 Anatoly Mukosey <mukav@altlinux.org> 0.0.1-alt3.gitfcda7ed.1
+- Merge with upstream fcda7ed.
+
 * Thu Jul 23 2026 Anatoly Mukosey <mukav@altlinux.org> 0.0.1-alt2.gitefe7c29.1
 - Merge with upstream efe7c29.
 - Update build for Sisyphus.

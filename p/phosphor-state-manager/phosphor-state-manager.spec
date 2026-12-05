@@ -19,13 +19,13 @@
 
 Name: phosphor-state-manager
 Version: 0.1
-Release: alt2.git52eae86.1
+Release: alt2.git52eae86.2
 
 Summary: Tracking and controlling the state of different objects
 License: Apache-2.0
 Group: Other
-Url: https://github.com/openbmc/phosphor-state-manager
-Vcs: https://github.com/openbmc/phosphor-state-manager.git
+URL: https://github.com/openbmc/phosphor-state-manager
+VCS: https://github.com/openbmc/phosphor-state-manager.git
 
 Source0: %name-%version.tar
 #
@@ -38,9 +38,10 @@ Source1: libgpiod-1.6.3.tar.gz
 # https://wrapdb.mesonbuild.com/v2/libgpiod_1.6.3-1/get_patch
 Source2: libgpiod_1.6.3-1_patch.zip
 
-Patch: fix-phosphor-state-manager-ALT-libgpiod-1.6.3-linker.patch
+Patch:  fix-phosphor-state-manager-ALT-libgpiod-1.6.3-linker.patch
+Patch1: 0001-Drop-deprecated-gmock-Invoke-wrappers.patch
 
-BuildRequires(Pre): rpm-macros-meson
+BuildRequires(pre): rpm-macros-meson
 
 BuildRequires: cereal-devel
 BuildRequires: cli11-devel
@@ -181,6 +182,9 @@ sed -i "s|ExecStart=/usr/libexec/phosphor-state-manager/|ExecStart=%_libexecdir/
 %_unitdir/phosphor-chassis-wait-for-smp-poweron.service
 
 %changelog
+* Fri Nov 13 2026 Anatoly Mukosey <mukav@altlinux.org> 0.1-alt2.git52eae86.2
+- Add patch fixing gmock deprecation.
+
 * Wed Jun 25 2026 Anatoly Mukosey <mukav@altlinux.org> 0.1-alt2.git52eae86.1
 - New snapshot.
 - Restore path to binary in unit files.

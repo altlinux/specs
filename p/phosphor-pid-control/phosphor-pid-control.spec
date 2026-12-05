@@ -5,17 +5,18 @@
 
 Name: phosphor-pid-control
 Version: 1.0.0
-Release: alt3.git1125042.1
+Release: alt3.git1125042.2
 
 Summary: OpenBMC PID-based Thermal Control Daemon
 License: Apache-2.0
 Group: Other
-Url: https://github.com/openbmc/phosphor-pid-control
-Vcs: https://github.com/openbmc/phosphor-pid-control.git
+URL: https://github.com/openbmc/phosphor-pid-control
+VCS: https://github.com/openbmc/phosphor-pid-control.git
 
 Source: %name-%version.tar
 
-Patch: Print_fail_reason_why_zone_enters_failsafe_mode.patch
+Patch:  Print_fail_reason_why_zone_enters_failsafe_mode.patch
+Patch1: 0001-tests-drop-deprecated-gmock-Invoke-wrappers.patch 
 
 BuildRequires(pre): rpm-macros-meson
 
@@ -83,6 +84,9 @@ Requires: libmanualcmds = %EVR
 %_libdir/ipmid-providers/libmanualcmds.so
 
 %changelog
+* Fri Nov 13 2026 Anatoly Mukosey <mukav@altlinux.org> 1.0.0-alt3.git1125042.2
+- Add patch fixing gmock deprecation.
+
 * Wed Jun 27 2026 Anatoly Mukosey <mukav@altlinux.org> 1.0.0-alt3.git1125042.1
 - New snapshot.
 

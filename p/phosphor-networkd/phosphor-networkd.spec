@@ -2,12 +2,12 @@
 
 Name:    phosphor-networkd
 Version: 1.0.0
-Release: alt2.git09916b5.1
+Release: alt2.git09916b5.2
 
 Summary: dBUS-based network manager
 License: Apache-2.0
 Group:   Other
-Url:     https://github.com/openbmc/phosphor-networkd.git
+URL:     https://github.com/openbmc/phosphor-networkd.git
 
 Source: %name-%version.tar
 
@@ -44,7 +44,8 @@ interface object.
 %autopatch -p1
 
 %build
-%meson
+# Disable autoconfiguration of Link-Local addresses.
+%meson -Ddefault-link-local-autoconf=false
 %meson_build
 
 %install
@@ -65,6 +66,9 @@ rm -rf %buildroot%_includedir/xyz/openbmc_project/Network
 %_datadir/dbus-1/system.d/*.conf
 
 %changelog
+* Fri Nov 13 2026 Anatoly Mukosey <mukav@altlinux.org> 1.0.0-alt2.git09916b5.2
+- Disable autoconfiguration of Link-Local addresses.
+
 * Thu Jun 26 2026 Anatoly Mukosey <mukav@altlinux.org> 1.0.0-alt2.git09916b5.1
 - New snapshot.
 - Enable tests.
