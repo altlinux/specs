@@ -5,7 +5,7 @@
 %define _localstatedir %_var/lib
 
 Name: slick-greeter
-Version: 2.2.10
+Version: 2.2.12
 Release: alt1
 Summary: A slick-looking LightDM greeter
 Group: Graphical desktop/Other
@@ -90,6 +90,9 @@ printf '%_datadir/xgreeters/lightdm-default-greeter.desktop\t%_datadir/xgreeters
 %_man8dir/slick-greeter.8.*
 
 %changelog
+* Sat Dec 05 2026 Anton Midyukov <antohami@altlinux.org> 2.2.12-alt1
+- New version 2.2.12.
+
 * Mon Nov 23 2026 Anton Midyukov <antohami@altlinux.org> 2.2.10-alt1
 - New version 2.2.10.
 
