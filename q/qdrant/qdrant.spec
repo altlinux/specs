@@ -1,6 +1,6 @@
 ExcludeArch: %ix86
 Name: qdrant
-Version: 1.20.2
+Version: 1.20.3
 Release: alt1
 
 Summary: Qdrant Vector Search Engine
@@ -79,6 +79,9 @@ fi
 %_unitdir/qdrant.service
 
 %changelog
+* Sat Dec 05 2026 Anton Farygin <rider@altlinux.org> 1.20.3-alt1
+- 1.20.2 -> 1.20.3
+
 * Sun Nov 22 2026 Anton Farygin <rider@altlinux.org> 1.20.2-alt1
 - 1.20.1 -> 1.20.2
 
