@@ -1,7 +1,7 @@
 %define _unpackaged_files_terminate_build 1
 
 Name: libm17n-db
-Version: 1.8.19
+Version: 1.8.20
 Release: alt1
 
 Summary: Multilingualization datafiles for m17n-lib
@@ -51,6 +51,9 @@ This package contains development files for m17n-db.
 %_datadir/pkgconfig/*
 
 %changelog
+* Sat Dec 05 2026 Aleksandr Shamaraev <shad@altlinux.org> 1.8.20-alt1
+- 1.8.19 -> 1.8.20
+
 * Fri Nov 27 2026 Aleksandr Shamaraev <shad@altlinux.org> 1.8.19-alt1
 - 1.8.18 -> 1.8.19
 
