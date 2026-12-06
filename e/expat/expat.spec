@@ -1,7 +1,7 @@
 %define pkgdocdir %_docdir/%name-%version
 
 Name: expat
-Version: 2.7.4
+Version: 2.11.0
 Release: alt1
 
 Summary: An XML parser written in C
@@ -101,6 +101,9 @@ popd
 %pkgdocdir/examples
 
 %changelog
+* Tue Nov 24 2026 Grigory Ustinov <grenka@altlinux.org> 2.11.0-alt1
+- Automatically updated to 2.11.0.
+
 * Wed Feb 04 2026 Grigory Ustinov <grenka@altlinux.org> 2.7.4-alt1
 - Automatically updated to 2.7.4.
 
