@@ -1,11 +1,14 @@
 Name:       fs-uae
 Version:    3.2.35
-Release:    alt2
+Release:    alt3
 License:    GPLv2
 URL:        https://fs-uae.net
 Group:      Emulators
 Summary:    An Amiga emulator based on UAE/WinUAE, with a focus on emulating games
 Source:     %name-%version.tar.gz
+
+# https://github.com/FrodeSolheim/fs-uae/commit/32f73eb04faf0cd861e392620311786171751486
+Patch0: Rename_statusline_numbers_to_avoid_clash_with_std::numbers.patch
 
 # Automatically added by buildreq on Mon Jan 18 2021
 # optimized out: glibc-kernheaders-generic glibc-kernheaders-x86 gnu-config libX11-devel libXext-devel libXfixes-devel libglvnd-devel libstdc++-devel pkg-config python-modules python2-base sh4 tzdata xorg-proto-devel zlib-devel
@@ -33,6 +36,7 @@ Amiga games against (or with) friends over the Internet.
 
 %prep
 %setup
+%patch0 -p1
 ./bootstrap
 %configure %subst_enable jit
 
@@ -52,6 +56,9 @@ Amiga games against (or with) friends over the Internet.
 %_datadir/mime/*
 
 %changelog
+* Sat Dec  5 2026 Artyom Bystrov <arbars@altlinux.ru> 3.2.35-alt3
+- Add patch to fix FTBFS
+
 * Tue Jan 20 2026 Artyom Bystrov <arbars@altlinux.ru> 3.2.35-alt2
 - Add zlib-devel in BR
 
