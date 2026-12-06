@@ -2,7 +2,7 @@
 %def_without test
 
 Name:    pgbadger
-Version: 13.3
+Version: 13.4
 Release: alt1
 
 Summary: A fast PostgreSQL Log Analyzer
@@ -40,6 +40,9 @@ PostgreSQL log analyzer with fully detailed reports and graphs.
 %_man1dir/%name.1*
 
 %changelog
+* Sun Dec 06 2026 Andrey Cherepanov <cas@altlinux.org> 13.4-alt1
+- New version.
+
 * Wed Nov 04 2026 Andrey Cherepanov <cas@altlinux.org> 13.3-alt1
 - New version.
 
