@@ -1,8 +1,8 @@
 %def_enable check
 
 Name: python3-module-transformers
-Version: 5.24.0
-Release: alt2
+Version: 5.26.0
+Release: alt1
 
 Summary: State-of-the-art machine learning for text, vision and audio
 License: Apache-2.0
@@ -50,6 +50,7 @@ model, additional optional dependencies. Pretrained weights are not included.
 export HF_HUB_OFFLINE=1
 export HF_HUB_DISABLE_TELEMETRY=1
 export HF_HOME="$PWD/.hf-cache"
+export EXPECTED_TRANSFORMERS_VERSION=%{version}
 %pyproject_run -- python3 %SOURCE1
 %endif
 
@@ -60,6 +61,9 @@ export HF_HOME="$PWD/.hf-cache"
 %python3_sitelibdir/%pyproject_distinfo transformers
 
 %changelog
+* Sat Dec 05 2026 Anton Farygin <rider@altlinux.org> 5.26.0-alt1
+- 5.24.0 -> 5.26.0
+
 * Mon Nov 23 2026 Stanislav Levin <slev@altlinux.org> 5.24.0-alt2
 - Resynced deps to get Python requirement.
 
