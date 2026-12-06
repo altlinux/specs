@@ -6,8 +6,8 @@
 %define soname 42
 
 Name: vips
-Version: 8.18.6
-Release: alt2
+Version: 8.19.0
+Release: alt1
 
 Summary: Large image processing library
 
@@ -226,6 +226,9 @@ rm -v %buildroot%_docdir/vips-cpp/html/*.map
 # - package python bindings
 
 %changelog
+* Sun Dec 06 2026 L.A. Kostis <lakostis@altlinux.ru> 8.19.0-alt1
+- 8.19.0 (closes #61728).
+
 * Sun Nov 01 2026 Ilya Kurdyukov <ilyakurdyukov@altlinux.org> 8.18.6-alt2
 - e2k build fix
 
