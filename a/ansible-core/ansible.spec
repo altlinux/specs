@@ -2,8 +2,8 @@
 
 Name: ansible-core
 Summary: A radically simple IT automation system
-Version: 2.22.0
-Release: alt2
+Version: 2.22.1
+Release: alt1
 
 License: GPL-3.0
 Group: System/Configuration/Other
@@ -86,6 +86,9 @@ rm -rf %buildroot%python3_sitelibdir/ansible_test
 %python3_sitelibdir/%{rname}*
 
 %changelog
+* Sun Dec 06 2026 Andrey Cherepanov <cas@altlinux.org> 2.22.1-alt1
+- New version (fixes: CVE-2026-130644).
+
 * Fri Nov 13 2026 Andrey Cherepanov <cas@altlinux.org> 2.22.0-alt2
 - Required python3-module-ansible with same version (ALT #61465).
 
