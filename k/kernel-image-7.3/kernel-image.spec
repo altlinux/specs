@@ -2,7 +2,7 @@ Name: kernel-image-7.3
 Release: alt1
 %define kernel_src_version	7.3
 %define kernel_base_version	7.3
-%define kernel_sublevel	.7
+%define kernel_sublevel	.8
 %define kernel_extra_version	%nil
 %define kversion	%kernel_base_version%kernel_sublevel%kernel_extra_version
 %define kernel_latest	latest
@@ -626,6 +626,11 @@ check-pesign-helper
 %files checkinstall
 
 %changelog
+* Sun Dec 06 2026 Kernel Bot <kernelbot@altlinux.org> 7.3.8-alt1
+- v7.3.8 (2026-12-06).
+- config: Build VIRTIO_PCI into the kernel.
+- config: Build VIRTIO_CONSOLE and HW_RANDOM_VIRTIO into the kernel.
+
 * Mon Nov 30 2026 Kernel Bot <kernelbot@altlinux.org> 7.3.7-alt1
 - v7.3.7 (2026-11-30).
 
@@ -640,7 +645,7 @@ check-pesign-helper
   + enable more audio drivers (ALT#61423);
   + enable most of the CODEC drivers;
   + enable HW_RANDOM_TPM (see ALT#36373);
-  + enable BRIDGE_NF_EBTABLES_LEGACY (see ALT#36373);
+  + enable BRIDGE_NF_EBTABLES_LEGACY (see ALT#60373);
   + disalbe CONFIG_NET_SCH_QFQ (see ALT#57934);
   + enable MCTP and its transports;
   + enable TOUCHSCREEN_WACOM_W9000, CONFIG_CAN_VIRTIO_CAN,
