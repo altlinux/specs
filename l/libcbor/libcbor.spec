@@ -7,7 +7,7 @@
 %define soversion 0.15
 
 Name: libcbor
-Version: %soversion.0
+Version: %soversion.1
 Release: alt1
 
 Summary: A C library for parsing and generating CBOR
@@ -90,6 +90,9 @@ install -pD -m0644 doc/man/libcbor.3 %buildroot/%_man3dir/libcbor.3
 %_man3dir/libcbor.3*
 
 %changelog
+* Sun Dec 06 2026 Anton Zhukharev <ancieg@altlinux.org> 0.15.1-alt1
+- Updated to 0.15.1 (fixes GHSA-395p-m7q2-jqh7).
+
 * Mon Nov 16 2026 Anton Zhukharev <ancieg@altlinux.org> 0.15.0-alt1
 - Updated to 0.15.0.
 
@@ -118,5 +121,5 @@ install -pD -m0644 doc/man/libcbor.3 %buildroot/%_man3dir/libcbor.3
 * Sat Aug 27 2022 Anton Zhukharev <ancieg@altlinux.org> 0.9.0-alt2
 - add strict ELF verification
 
-* Wed May 01 2022 Anton Zhukharev <ancieg@altlinux.org> 0.9.0-alt1
+* Sun May 01 2022 Anton Zhukharev <ancieg@altlinux.org> 0.9.0-alt1
 - initial build for Sisyphus
