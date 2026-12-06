@@ -7,8 +7,6 @@
 %define websocket_version 5.7.6
 %define browser_version 2.27.6
 
-# must match libcef<abi> package in the repository
-%define cef_abi 156
 # libcef is only built for these architectures
 %ifarch x86_64 aarch64
 %def_with browser
@@ -20,7 +18,7 @@ Name: obs-studio
 Summary: Free and open source software for video recording and live streaming
 Summary(ru_RU.UTF-8): Свободная программа для записи и трансляции видеопотока
 Version: 33.0.3
-Release: alt1
+Release: alt2
 License: GPL-2.0-or-later
 Group: Video
 URL: https://obsproject.com/
@@ -200,13 +198,15 @@ sed -i '/^[[:space:]]*None$/a\    NOCONFIG' \
 # Stage the CEF SDK from libcef-devel the way OBS FindCEF expects it:
 # include/, Release/libcef.so and a wrapper library built from libcef_dll/.
 cef_root=$PWD/cef-root
-rm -rf $cef_root
-cp -a %_datadir/cef $cef_root
-rm -f $cef_root/Release
-mkdir $cef_root/Release
-ln -s %_libdir/cef%cef_abi/libcef.so.%cef_abi $cef_root/Release/libcef.so
-cmake -S $cef_root -B $cef_root/build -G Ninja -DCMAKE_BUILD_TYPE=Release
-ninja -C $cef_root/build libcef_dll_wrapper
+cef_library=$(readlink -e %_libdir/libcef.so)
+cef_runtime_dir=$(dirname "$cef_library")
+rm -rf "$cef_root"
+cp -a %_datadir/cef "$cef_root"
+rm -f "$cef_root/Release"
+mkdir "$cef_root/Release"
+ln -s "$cef_library" "$cef_root/Release/libcef.so"
+cmake -S "$cef_root" -B "$cef_root/build" -G Ninja -DCMAKE_BUILD_TYPE=Release
+ninja -C "$cef_root/build" libcef_dll_wrapper
 %endif
 
 %add_optflags -I%_sourcedir/%name-%version/libobs
@@ -218,8 +218,8 @@ ninja -C $cef_root/build libcef_dll_wrapper
 	-DOBS_COMPILE_DEPRECATION_AS_WARNING=ON \
 %if_with browser
 	-DENABLE_BROWSER=ON \
-	-DCEF_ROOT_DIR=$cef_root \
-	-DOBS_SYSTEM_CEF_DIR=%_libdir/cef%cef_abi \
+	-DCEF_ROOT_DIR="$cef_root" \
+	-DOBS_SYSTEM_CEF_DIR="$cef_runtime_dir" \
 	-DOBS_BROWSER_NO_SHARED_TEXTURE=ON \
 %else
 	-DENABLE_BROWSER=OFF \
@@ -282,6 +282,10 @@ ninja -C $cef_root/build libcef_dll_wrapper
 %_libdir/pkgconfig/obs-frontend-api.pc
 
 %changelog
+* Sun Dec 06 2026 Ajrat Makhmutov <rauty@altlinux.org> 33.0.3-alt2
+- Fix FTBFS with CEF 158: use the installed CEF library symlink
+  to locate the matching library and browser resources.
+
 * Tue Dec 01 2026 Evgeniy Serov <scala@altlinux.org> 33.0.3-alt1
 - New version 33.0.3.
 

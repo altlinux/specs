@@ -1,6 +1,5 @@
 %define _unpackaged_files_terminate_build 1
-%define abiversion 156
-%define chromium_version 156.0.8078.79
+%define abiversion %(echo %version | cut -d. -f1)
 %define llvm_version 22.1
 %define target out/Release
 %define cef_arch %_target_cpu
@@ -24,8 +23,8 @@
 %define api_key               AIzaSyAIIWz7zaCwYcUSe3ZaRPviXjMjkBP4-xY
 
 Name: cef
-Version: 156.0.15
-Release: alt2
+Version: 158.0.6
+Release: alt1
 
 Summary: Chromium Embedded Framework
 License: BSD-3-Clause and LGPL-2.1+
@@ -33,12 +32,14 @@ Group: System/Libraries
 URL: https://github.com/chromiumembedded/cef
 VCS: https://github.com/chromiumembedded/cef.git
 
-# The engine and ALT patches come from chromium-%chromium_version-alt1.
 Source0: chromium.tar.zst
+Source1: chromium-third-party.tar.zst
+Source2: chromium-llvm.tar.zst
 Source500: cef-%version.tar.gz
 Source501: cef_source_version.json
 Source502: cef-check-host-tools.py
 Source503: cef-check-host-tools-test.py
+Source504: chromium-unbundle
 Patch500: cef-alt-chromium156.patch
 Patch501: cef-alt-source-archive.patch
 Patch502: cef-tests-platform.patch
@@ -53,7 +54,6 @@ Patch509: cef-tests-cors.patch
 Patch510: cef-system-libraries.patch
 Patch511: cef-typescript-stdlib.patch
 Patch512: cef-156.0.15-alt-pipewire-compat.patch
-Patch513: cef-156.0.15-alt-osr-input-order.patch
 Patch001: 0001-OPENSUSE-enables-reading-of-the-master-preference.patch
 Patch002: 0002-ALT-Set-appropriate-desktop-file-name-for-default-br.patch
 Patch003: 0003-DEBIAN-manpage-fixes.patch
@@ -104,7 +104,6 @@ Patch050: 0050-OPENSUSE-chromium-155-v8_include_cpp.patch
 Patch051: 0051-OPENMANDRIVA-if-chromeos-can-do-it-so-can-linux.patch
 Patch052: 0052-OPENMANDRIVA-enable-hw-video-encode.patch
 Patch053: 0053-OPENMANDRIVA-drop-workarounds-for-ancient-mesa-bugs.patch
-Patch054: 0054-DEBIAN-disable-tos-dialog.patch
 Patch055: 0055-DEBIAN-llvm-22-clang22.patch
 Patch056: 0056-ALT-highway-path.patch
 Patch057: 0057-DEBIAN-llvm-22-shut-up-clang.patch
@@ -129,11 +128,12 @@ Patch075: 0075-DEBIAN-llvm-19-keyfactory.patch
 Patch076: 0076-DEBIAN-tsc-split-comp.patch
 Patch077: 0077-DEBIAN-llvm-19-raw-ref-map-find.patch
 Patch078: 0078-DEBIAN-revert-v8-sanitize.patch
-Patch079: 0079-DEBIAN-arm-logging.patch
 Patch091: 0091-DEBIAN-partition-alloc-serialize-pool-init.patch
-Patch092: 0092-DEBIAN-rust-prebuilt-stdlib-libs.patch
 Patch093: 0093-OPENSUSE-chromium-156-blink_static_cast.patch
 Patch094: 0094-OPENSUSE-chromium-146-value_or.patch
+Patch095: 0095-ALT-color-parser-string-iterators.patch
+Patch096: 0096-ALT-value-counter-complete-entry.patch
+Patch097: 0097-ALT-pdfium-system-highway.patch
 
 BuildRequires(pre): rpm-macros-python3
 BuildRequires: bison
@@ -262,8 +262,7 @@ ExcludeArch: %ix86
 
 %description
 The Chromium Embedded Framework embeds Chromium in native applications.
-This package is built from CEF %version and the ALT Chromium
-%chromium_version engine sources and patches.
+This package is built from CEF %version and its vendored Chromium engine.
 
 %package -n libcef%abiversion
 Summary: Chromium Embedded Framework runtime, ABI %abiversion
@@ -285,25 +284,26 @@ The C++ wrapper sources are built by each consumer for its selected C API.
 Use %cef_sdkdir as CEF_ROOT with the upstream CMake build interface.
 
 %prep
-%setup -q -n chromium -a500
+%setup -q -n chromium -a1 -a2 -a500
 mv cef-%version cef
 %autopatch -p1
+subst 's/@ALT_CEF_ABI@/%abiversion/g' cef/tools/make_distrib.py cef/cmake/cef_variables.cmake.in cef/bazel/linux/variables.bzl
 cp %SOURCE501 cef/cef_source_version.json
 
 # CEF generators use the same system compiler as Chromium.
 mkdir -p third_party/llvm-build/Release+Asserts/bin
-ln -s %_bindir/clang third_party/llvm-build/Release+Asserts/bin/clang
+ln -sf %_bindir/clang third_party/llvm-build/Release+Asserts/bin/clang
 sed -i \
         -e 's/"-ffile-compilation-dir=."//g' \
         -e 's/"-no-canonical-prefixes"//g' \
         -e 's/"-no-opaque-pointers",//g' \
         build/config/compiler/BUILD.gn
 sed -i -e 's/-Wundef,//' tools/gn/build/gen.py
-subst 's/-static-libstdc++/--stdlib=libc++/' \
-    $(grep -Rl 'static-libstdc++' *)
+subst "s/'-static-libstdc++'/'--stdlib=libc++'/" tools/gn/build/gen.py
+subst 's/"-static-libstdc++"/"--stdlib=libc++"/' build/config/chromecast/BUILD.gn
 
 mkdir -p third_party/node/linux/node-linux-x64/bin
-ln -s %_bindir/node third_party/node/linux/node-linux-x64/bin/node
+ln -sf %_bindir/node third_party/node/linux/node-linux-x64/bin/node
 
 # Upstream Linux host paths are shared by native x86_64 and aarch64 builds.
 ln -sf %_bindir/tsgo third_party/typescript/linux-amd64/src/lib/tsc
@@ -402,7 +402,7 @@ gn_arg+=( fatal_linker_warnings=false )
 gn_arg+=( system_libdir=\"%_lib\" )
 gn_arg+=( enable_nocompile_tests=false )
 
-gn_arg+=( v8_use_metagen_instance_types=false )
+gn_arg+=( v8_use_metagen=false )
 
 # toolkit
 gn_arg+=( use_qt5=false )
@@ -443,6 +443,7 @@ gn_arg+=( rtc_use_pipewire=true )
 gn_arg+=( rtc_link_pipewire=true )
 
 gn_arg+=( clang_base_path=\"$LLVM_PREFIX\" )
+gn_arg+=( clang_version=\"$CLANG_MAJVER\" )
 gn_arg+=( is_clang=true )
 gn_arg+=( clang_use_chrome_plugins=false )
 gn_arg+=( use_lld=true )
@@ -452,7 +453,12 @@ gn_arg+=( is_cfi=false )
 gn_arg+=( use_cfi_icall=false )
 gn_arg+=( chrome_pgo_phase=0 )
 
+# ALT builds Rust and Clang with independently updated LLVM versions.
+gn_arg+=( toolchain_supports_rust_thin_lto=false )
+
 # use system rust
+# ALT libstd includes DWARF backtrace and compressed section support.
+gn_arg+=( 'added_rust_stdlib_libs=["addr2line","adler2","gimli","miniz_oxide"]' )
 export RUSTC_BOOTSTRAP=1
 gn_arg+=( rust_sysroot_absolute=\"$(rustc --print sysroot)\" )
 rust_version=$(rustc --version 2>/dev/null | awk -v OFS='-' '{print $1,$2}')
@@ -480,7 +486,7 @@ gn_arg+=( google_api_key=\"%api_key\" )
 gn_arg+=( clang_base_path=\"/usr/lib/llvm-%llvm_version\" )
 
 # Remove bundled libraries for which we will use the system copies.
-.rpm/scripts/unbundle
+%__python3 %SOURCE504
 # Sisyphus provides the required libdrm and OpenH264 interfaces.
 %__python3 build/linux/unbundle/replace_gn_files.py \
     --system-libraries libdrm openh264
@@ -565,6 +571,21 @@ dbus-run-session -- %__python3 testing/xvfb.py %cef_target/ceftests \
 %cef_sdkdir
 
 %changelog
+* Sat Dec 05 2026 Ajrat Makhmutov <rauty@altlinux.org> 158.0.6-alt1
+- New version.
+- Fix FTBFS with LLVM 23-based rustc and LLD 22 by disabling Rust ThinLTO.
+- Fix FTBFS with libc++ by defining the ValueCounter vector accessors
+  after the element type is complete.
+- Use system Highway headers in PDFium's SIMD image stretcher.
+- Fix libcef linking by removing the profile startup call to the
+  disabled permission prediction provider.
+- Use the packaged libcef ABI when exporting the SDK and generating
+  its CMake and Bazel library paths.
+- Check the character code for Aura character events in the keyboard test.
+- Stabilize the off-screen popup scrolling test by waiting for the
+  hovered option to repaint before sending the scroll gesture.
+- Wait for a click to reach the child frame before testing IME retargeting.
+
 * Mon Nov 16 2026 Ajrat Makhmutov <rauty@altlinux.org> 156.0.15-alt2
 - Fix FTBFS on p11 with Ninja before 1.13 in the host tool check.
 - Fix FTBFS on p11 with PipeWire before 1.5 (openSUSE).
