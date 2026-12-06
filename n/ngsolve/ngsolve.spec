@@ -4,7 +4,7 @@
 %def_without unittests
 
 Name: ngsolve
-Version: 6.2.2606
+Version: 6.2.2608
 Release: alt1
 Summary: NGSolve Finite Element Library
 License: LGPL-2.1
@@ -18,12 +18,13 @@ Source: %name-%version.tar
 
 Patch1: %name-alt-version-detection.patch
 Patch2: %name-alt-return-type.patch
+Patch3: %name-6.2.2608-alt-link-ngbla-ngstd.patch
+Patch4: %name-6.2.2608-alt-install-metal-wrapper-conditionally.patch
 
 BuildRequires(pre): rpm-build-python3
 BuildRequires: gcc-c++
 BuildRequires: cmake
 BuildRequires: OCE-devel
-BuildRequires: doxygen
 BuildRequires: libXmu-devel
 BuildRequires: libavformat-devel
 BuildRequires: libjpeg-devel
@@ -38,7 +39,6 @@ BuildRequires: python3-module-netgen
 BuildRequires: tcl-togl-devel
 %endif
 
-%add_findreq_skiplist %_datadir/%name/py_tutorials/*.py
 %add_python3_req_skip netgen.webgui ngsolve._ngscuda petsc4py.PETSc webgui_jupyter_widgets webgui_jupyter_widgets.widget
 
 %define base_description \
@@ -88,19 +88,12 @@ Requires: lib%name = %EVR
 
 This package contains demos for NGSolve.
 
-%package docs
-Summary: Documentation for NGSolve
-Group: Development/Documentation
-BuildArch: noarch
-
-%description docs %base_description
-
-This package contains development documentation for NGSolve.
-
 %prep
 %setup
 %patch1 -p1
 %patch2 -p1
+%patch3 -p1
+%patch4 -p1
 
 echo -n v%version > version.txt
 
@@ -130,8 +123,6 @@ echo -n v%version > version.txt
 
 %cmake_build
 
-doxygen
-
 %install
 %cmakeinstall_std
 
@@ -140,7 +131,6 @@ sed -i "s|/usr/bin/bash|/bin/bash|" %buildroot%_bindir/ngsld
 
 %files
 %_bindir/ngsolve.tcl
-%_datadir/%name
 
 %files -n lib%name
 %_libdir/*.so
@@ -153,14 +143,17 @@ sed -i "s|/usr/bin/bash|/bin/bash|" %buildroot%_bindir/ngsld
 %_bindir/*
 %exclude %_bindir/ngsolve.tcl
 
-%files docs
-%doc doxy/html
-
 %files -n python3-module-%name
 %python3_sitelibdir/%name
 %python3_sitelibdir/%name-py3.egg-info
 
 %changelog
+* Sat Dec 05 2026 Anton Farygin <rider@altlinux.org> 6.2.2608-alt1
+- 6.2.2606 -> 6.2.2608
+- fixed libngbla linkage against libngstd
+- removed obsolete PDE tutorial directory from the file list
+- excluded the Metal Python wrapper from builds without Metal support
+
 * Thu Jul 16 2026 Anton Farygin <rider@altlinux.org> 6.2.2606-alt1
 - 6.2.2605 -> 6.2.2606
 

@@ -20,7 +20,7 @@
 %set_verify_elf_method unresolved=relaxed
 
 Name: netgen
-Version: 6.2.2606
+Version: 6.2.2608
 Release: alt1
 Summary: Automatic 3d tetrahedral mesh generator
 License: LGPLv2
@@ -54,6 +54,7 @@ Patch9: netgen-alt-nglib-link-public-libraries.patch
 Patch13: netgen-alt-build-shared-togl.patch
 Patch14: netgen-6.2.2406-alt-using-namespace-std-in-enconding.patch
 Patch15: netgen-debian-fix-version-exception.patch
+Patch16: netgen-6.2.2608-alt-skip-system-occ-rpath.patch
 
 BuildRequires(pre): rpm-build-tcl
 BuildRequires(pre): rpm-build-python3
@@ -213,6 +214,7 @@ tar xf %SOURCE4
 %patch9 -p1
 %patch14 -p1
 %patch15 -p1
+%patch16 -p1
 
 %ifarch %e2k
 sed -i "/data{_mm/{s|{|(|;s|}|)|}" libsrc/core/simd_{sse,avx}.hpp
@@ -421,6 +423,10 @@ rm -f %buildroot%python3_sitelibdir/%name/__pycache__/webgui.*
 %endif #openmpi
 
 %changelog
+* Sat Dec 05 2026 Anton Farygin <rider@altlinux.org> 6.2.2608-alt1
+- 6.2.2606 -> 6.2.2608
+- Fixed build with system OpenCascade libraries.
+
 * Thu Jul 16 2026 Anton Farygin <rider@altlinux.org> 6.2.2606-alt1
 - 6.2.2605 -> 6.2.2606
 
