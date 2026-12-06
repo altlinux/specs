@@ -1,15 +1,11 @@
-%define sover 7
-
 %def_disable snapshot
-# have no kyua for armh
-%ifarch armh
-%def_disable check
-%else
+%define ver_major 3.0
+%define sover 8
+
 %def_enable check
-%endif
 
 Name: pkgconf
-Version: 2.5.1
+Version: %ver_major.11
 Release: alt1
 
 Summary: Package compiler and linker metadata toolkit
@@ -29,7 +25,9 @@ Requires: lib%name = %EVR
 
 BuildRequires(pre): rpm-macros-meson
 BuildRequires(pre): meson
-%{?_enable_check:BuildRequires: kyua atf-tests}
+
+BuildRequires(pre): rpm-macros-meson
+BuildRequires(pre): meson
 
 %description
 pkgconf is a program which helps to configure compiler and linker flags
@@ -57,12 +55,11 @@ This package provides development files for lib%name.
 %setup
 
 %build
-%meson %{?_disable_check:-Dtests=disabled}
-%nil
+%meson
 %meson_build
 
 %check
-%__meson_test
+%meson_test
 
 %install
 %meson_install
@@ -74,10 +71,14 @@ mkdir -p %buildroot%_datadir/pkgconfig/personality.d
 %dir %_datadir/pkgconfig/personality.d
 %_bindir/%name
 %_bindir/bomtool
+%_bindir/pccritic
+%_bindir/spdxtool
 %_man1dir/%name.1*
 %_man5dir/pc.5*
 %_man5dir/%name-personality.5*
 %_man1dir/bomtool.1*
+%_man1dir/pccritic.1*
+%_man1dir/spdxtool.1*
 %doc README.md AUTHORS NEWS
 
 %files -n lib%name
@@ -93,6 +94,9 @@ mkdir -p %buildroot%_datadir/pkgconfig/personality.d
 
 
 %changelog
+* Sun Dec 06 2026 Yuri N. Sedunov <aris@altlinux.org> 3.0.11-alt1
+- 3.0.11
+
 * Wed Jun 25 2025 Yuri N. Sedunov <aris@altlinux.org> 2.5.1-alt1
 - 2.5.1
 

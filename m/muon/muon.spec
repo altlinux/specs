@@ -1,8 +1,11 @@
+%def_disable snapshot
 %define __builddir %_target_platform
 
-%define ver_major 0.3
+%define ver_major 0.7
 %define _libexecdir %_prefix/libexec
-%define pkgconf_ver 1.8.0
+%define pkgconf_ver 3.0.4
+%define meson_docs_ver 589bc119dfc06bb678fb1688488e508ec51a87b8
+%define meson_tests_ver fc9f5953819851cbd63d25c9ed9d521a90473fd2
 
 %def_disable bootstrap
 
@@ -12,19 +15,23 @@
 %def_disable check
 
 Name: muon
-Version: %ver_major.0
+Version: %ver_major.1
 Release: alt1
 
 Summary: C-implemetation of Meson build system
 License: GPL-3.0-only
 Group: Development/Other
-Url: https://github.com/annacrombie/muon
+Url: https://github.com/muon-build/muon
 
-Vcs: https://github.com/annacrombie/muon.git
+Vcs: https://github.com/muon-build/muon.git
 
+%if_disabled snapshot
+Source: https://github.com/muon-build/muon/archive/%version/%name-%version.tar.gz
+%else
 Source: %name-%version.tar
-Source1: https://mochiro.moe/wrap/meson-docs-1.5.1-18-g587869c37.tar.gz
-#Source2: https://mochiro.moe/wrap/samurai-1.2-32-g81cef5d.tar.gz
+%endif
+Source1: https://github.com/muon-build/meson-docs/archive/%meson_docs_ver/meson-docs-%meson_docs_ver.tar.gz
+Source2: https://github.com/muon-build/meson-tests/archive/%meson_tests_ver/meson-tests-%meson_tests_ver.tar.gz
 Source3: %name.macros
 Source4: %name.env
 
@@ -61,8 +68,9 @@ BuildArch: noarch
 Developpment documentation for %name.
 
 %prep
-%setup -a1
-mv meson-docs subprojects/
+%setup -a1 -a2
+mv meson-docs* subprojects/meson-docs
+mv meson-tests* subprojects/meson-tests
 mkdir %__builddir
 
 %build
@@ -70,6 +78,7 @@ mkdir %__builddir
 CC=gcc ./bootstrap.sh ./
 CFLAGS="${CFLAGS:-%optflags %(getconf LFS_CFLAGS)}"; export CFLAGS;
 ./muon setup \
+    -Dbuildtype=release \
     -Dprefix=%{_prefix} \
     -Dbindir=%{_bindir} \
     -Dsamurai=enabled \
@@ -116,6 +125,9 @@ install -Dpm 0755 %SOURCE4 %buildroot%_rpmmacrosdir/%name.env
 
 
 %changelog
+* Sun Dec 06 2026 Yuri N. Sedunov <aris@altlinux.org> 0.7.1-alt1
+- 0.7.1
+
 * Wed Sep 25 2024 Yuri N. Sedunov <aris@altlinux.org> 0.3.0-alt1
 - 0.3.0
 
