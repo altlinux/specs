@@ -5,7 +5,7 @@
 %def_with check
 
 Name: python3-module-%pypi_name
-Version: 0.31.0
+Version: 0.32.0
 Release: alt1
 
 Summary: A fast PostgreSQL Database Client Library for Python/asyncio
@@ -15,21 +15,15 @@ Url: https://pypi.org/project/asyncpg/
 Vcs: https://github.com/MagicStack/asyncpg
 
 Source0: %name-%version.tar
-Source1: submodules.tar
-Source2: %pyproject_deps_config_name
+Source1: %name-%version-pgproto.tar
 Patch0: %name-%version-alt.patch
 
-# manually manage runtime dependencies with metadata
-AutoReq: yes, nopython3
-%pyproject_runtimedeps_metadata
-BuildRequires(pre): rpm-build-pyproject
-%pyproject_builddeps_build
+%pyproject_configure_pypi_package
+BuildRequires(pre): rpm-build-pyproject >= 0.3.0
 %if_with check
-%pyproject_builddeps_metadata
-%pyproject_builddeps_check
 BuildRequires: libpq-devel
-BuildRequires: postgresql18-server
-BuildRequires: postgresql18-contrib
+BuildRequires: postgresql19-server
+BuildRequires: postgresql19-contrib
 %endif
 
 %description
@@ -38,17 +32,13 @@ and Python/asyncio. asyncpg is an efficient, clean implementation of PostgreSQL
 server binary protocol for use with Python's asyncio framework.
 
 asyncpg requires Python 3.9 or later and is supported for PostgreSQL
-versions 9.5 to 18. Older PostgreSQL versions or other databases implementing
+versions 9.5 to 19. Older PostgreSQL versions or other databases implementing
 the PostgreSQL protocol may work, but are not being actively tested.
 
 %prep
 %setup -a1
 %autopatch -p1
-%pyproject_deps_resync_build
-%pyproject_deps_resync_metadata
-%if_with check
-%pyproject_deps_resync_check_depgroup test
-%endif
+%pyproject_setup_deps
 
 %build
 %pyproject_build
@@ -68,6 +58,9 @@ rm -rv %buildroot%python3_sitelibdir/%mod_name/_testbase/
 %python3_sitelibdir/%{pyproject_distinfo %pypi_name}/
 
 %changelog
+* Sun Dec 06 2026 Anton Zhukharev <ancieg@altlinux.org> 0.32.0-alt1
+- Updated to 0.32.0.
+
 * Mon Mar 23 2026 Anton Zhukharev <ancieg@altlinux.org> 0.31.0-alt1
 - Updated to 0.31.0.
 
