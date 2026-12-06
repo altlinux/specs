@@ -1,5 +1,5 @@
 Name: libHX
-Version: 5.6
+Version: 5.7
 Release: alt1
 Summary: General-purpose library for typical low-level operations
 
@@ -55,6 +55,9 @@ developing applications that use %name
 %_pkgconfigdir/libHX.pc
 
 %changelog
+* Sun Dec 06 2026 Andrey Cherepanov <cas@altlinux.org> 5.7-alt1
+- New version.
+
 * Thu Nov 19 2026 Andrey Cherepanov <cas@altlinux.org> 5.6-alt1
 - New version.
 
