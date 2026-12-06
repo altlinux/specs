@@ -2,7 +2,7 @@ Name: kernel-image-for-vm
 Release: alt1
 %define kernel_src_version	6.18
 %define kernel_base_version	6.18
-%define kernel_sublevel 	.66
+%define kernel_sublevel 	.67
 %define kernel_extra_version	%nil
 %define kversion	%kernel_base_version%kernel_sublevel%kernel_extra_version
 %define kernel_latest	latest
@@ -669,6 +669,12 @@ check-pesign-helper
 %files checkinstall
 
 %changelog
+* Sun Dec 06 2026 Anton Farygin <rider@altlinux.org> 6.18.67-alt1
+- 6.18.66 -> 6.18.67
+- enabled automatic kernel lockdown under UEFI Secure Boot
+- disabled CONFIG_NET_SCH_QFQ (see #57934)
+- built CONFIG_BRIDGE_NF_EBTABLES_LEGACY as a module
+
 * Tue Dec 01 2026 Anton Farygin <rider@altlinux.org> 6.18.66-alt1
 - 6.18.65 -> 6.18.66
 
