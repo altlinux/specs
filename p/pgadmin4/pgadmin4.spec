@@ -2,7 +2,7 @@
 
 Name:          pgadmin4
 Version:       9.16
-Release:       alt2
+Release:       alt3
 Summary:       pgAdmin is the most popular and feature rich Open Source administration and development platform for PostgreSQL
 License:       MIT
 Group:         Networking/WWW
@@ -49,6 +49,7 @@ BuildRequires: pkgconfig(xcursor)
 BuildRequires: pkgconfig(xdamage)
 BuildRequires: pkgconfig(xkbcommon)
 BuildRequires: nodejs
+BuildRequires: python3-module-sphinx
 BuildRequires: npm
 
 Requires:      nginx
@@ -158,6 +159,7 @@ test -s pgadmin/static/js/generated/app.bundle.js
 test -s pgadmin/static/js/generated/vendor.others.js
 
 %build
+sphinx-build -b html -d docs/en_US/_build/doctrees docs/en_US docs/en_US/_build/html
 
 %install
 mkdir -p -- \
@@ -173,6 +175,8 @@ mkdir -p -- \
 	%buildroot/%_sysconfdir/sysconfig \
 
 cp -rp web/* %buildroot%_libexecdir/%name/
+mkdir -p %buildroot%_libexecdir/%name/pgadmin/help/docs
+cp -a docs/en_US/_build/html/. %buildroot%_libexecdir/%name/pgadmin/help/docs/
 install -Dm0644 %SOURCE1 %buildroot%_sysconfdir/sysconfig/%name
 install -Dm0644 %SOURCE2 %buildroot%_logrotatedir/%name
 install -Dm0644 %SOURCE3 %buildroot%_unitdir/%name.service
@@ -229,6 +233,10 @@ ln -sf %_sysconfdir/nginx/sites-available.d/%name.conf %_sysconfdir/nginx/sites-
 
 
 %changelog
+* Thu Dec 03 2026 Pavel Skrylev <majioa@altlinux.org> 9.16-alt3
+- ! Fixed startup with Psycopg 3.3.5 and later (ALT #61220).
+- ! Fixed the Web Help menu by installing the HTML documentation (ALT #52403).
+
 * Thu Jul 30 2026 Pavel Vasenkov <pav@altlinux.org> 9.16-alt2
 - Added compatibility with the legacy cryptography CFB8 namespace.
 
