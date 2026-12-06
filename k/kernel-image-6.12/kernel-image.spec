@@ -2,7 +2,7 @@ Name: kernel-image-6.12
 Release: alt1
 %define kernel_src_version	6.12
 %define kernel_base_version	6.12
-%define kernel_sublevel	.120
+%define kernel_sublevel	.121
 %define kernel_extra_version	%nil
 %define kversion	%kernel_base_version%kernel_sublevel%kernel_extra_version
 %define kernel_latest	latest
@@ -613,6 +613,13 @@ check-pesign-helper
 %files checkinstall
 
 %changelog
+* Sun Dec 06 2026 Kernel Bot <kernelbot@altlinux.org> 6.12.121-alt1
+- v6.12.121 (2026-12-06).
+- config: Build HW_RANDOM_TPM, HW_RANDOM_VIRTIO and VIRTIO_CONSOLE into the kernel.
+- config: Disalbe CONFIG_NET_SCH_QFQ (ALT#57934).
+- config: Compile LRU_GEN (multi-gen LRU), but don't enable it.
+- config: Enable MCTP and its transports.
+
 * Mon Nov 30 2026 Kernel Bot <kernelbot@altlinux.org> 6.12.120-alt1
 - v6.12.120 (2026-11-30).
 - arm64: dts: rockchip: enable the USB 3.0 host ports on Orange Pi 5 Plus.
