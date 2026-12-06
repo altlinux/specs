@@ -1,7 +1,7 @@
 %define _unpackaged_files_terminate_build 1
 
 Name: btrfs-assistant
-Version: 3.0.0
+Version: 3.1.0
 Summary: GUI management tool to make managing a Btrfs filesystem easier
 Release: alt1
 License: GPL-3.0
@@ -74,6 +74,9 @@ appstream-util validate-relax --nonet %buildroot%_datadir/metainfo/%name.metainf
 %_datadir/%name
 
 %changelog
+* Sun Dec 06 2026 Alexander Makeenkov <amakeenk@altlinux.org> 3.1.0-alt1
+- Updated to version 3.1.0.
+
 * Tue Oct 20 2026 Alexander Makeenkov <amakeenk@altlinux.org> 3.0.0-alt1
 - Updated to version 3.0.0.
 
