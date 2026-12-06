@@ -2,7 +2,7 @@
 %define pypi_name mammoth
 
 Name: python3-module-%pypi_name
-Version: 1.13.0
+Version: 1.13.1
 Release: alt1
 
 Summary: Convert Word documents (.docx files) to HTML
@@ -53,6 +53,9 @@ if you only use styles to semantically mark up your document.
 %python3_sitelibdir/%{pyproject_distinfo %pypi_name}
 
 %changelog
+* Sun Dec 06 2026 Aleksandr Shamaraev <shad@altlinux.org> 1.13.1-alt1
+- 1.13.0 -> 1.13.1
+
 * Sun Sep 27 2026 Aleksandr Shamaraev <shad@altlinux.org> 1.13.0-alt1
 - 1.12.2 -> 1.13.0
 
