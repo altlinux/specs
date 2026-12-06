@@ -2,7 +2,7 @@ Name: kernel-image-rockchip64
 Release: alt1
 %define kernel_src_version	6.18
 %define kernel_base_version	6.18
-%define kernel_sublevel	.66
+%define kernel_sublevel	.67
 %define kernel_extra_version	%nil
 %define kversion	%kernel_base_version%kernel_sublevel%kernel_extra_version
 %define kernel_latest	latest
@@ -253,9 +253,10 @@ Patch0212: rk3588-1211-arm64-dts-rk3588s-roc-pc-Enable-HDMI-audio.patch
 Patch0213: rk3588-1212-arm64-dts-Automatic-fan-speed-and-USB-3.0-Type-A-por.patch
 Patch0214: rk3588-1213-arm64-dts-rk3588s-roc-pc-Enable-USB-type-C-port.patch
 Patch0215: rk3588-1230-can-rockchip-add-rk3588-can-support.patch
-Patch0216: rk3588-1301-drm-dw-hdmi-qp-HDMI-2.0-scrambling.patch
-Patch0217: temporary-workaround-dma-reset.patch
-Patch0218: wifi-4003-add-bcm43342-chip.patch
+Patch0216: rk3588-Revert-drm-rockchip-dw_hdmi_qp-remove-attach-encoder-call.patch
+Patch0217: rockchip-inno-usb2-keep-peripheral-phy-active-on-dcp.patch
+Patch0218: temporary-workaround-dma-reset.patch
+Patch0219: wifi-4003-add-bcm43342-chip.patch
 
 # ALT Patches
 Patch1000: 1000-drm_rockchip_dwhdmiqp-rockchip_attach_next_bridge_to_the_HDMI_bridge.patch
@@ -590,6 +591,21 @@ truncate -s0 %buildroot%modules_dir/modules.*.bin
 %modules_dir/build
 
 %changelog
+* Sun Dec 06 2026 Alexei Takaseev <taf@altlinux.org> 6.18.67-alt1
+- v6.18.67 (2026-12-06).
+- config-rockchip64:
+  + minor cleanup;
+- config updates:
+  + build VIRTIO_PCI into the kernel;
+  + minor cleanup;
+  + enable LRU_GEN (multi-gen LRU) by default (ALT#58459);
+  + enable HW_RANDOM_TPM (see ALT#36373);
+  + build VIRTIO_CONSOLE and HW_RANDOM_VIRTIO into the kernel;
+  + enable BRIDGE_NF_EBTABLES_LEGACY (see ALT#60373);
+  + disalbe CONFIG_NET_SCH_QFQ (see ALT#57934);
+  + enable MCTP and its transports.
+- Update patch 1000-drm_rockchip_dwhdmiqp-rockchip_attach_next_bridge_to_the_HDMI_bridge.patch
+
 * Tue Dec 01 2026 Alexei Takaseev <taf@altlinux.org> 6.18.66-alt1
 - v6.18.66 (2026-11-30).
 
