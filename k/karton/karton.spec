@@ -2,7 +2,7 @@
 %define oname org.kde.karton
 
 Name: karton
-Version: 20261202
+Version: 20261205
 Release: alt1
 
 Summary: A libvirt-based Virtual Machine Manager for KDE
@@ -55,7 +55,16 @@ BuildRequires: kf6-kirigami-addons-devel
 %install
 %K6install
 
-%files
+for locale in po/*; do
+ mkdir -p %buildroot%_datadir/locale/${locale}/LC_MESSAGES
+ msgfmt -o "%buildroot%_datadir/locale/${locale}/LC_MESSAGES/%name.mo" "${locale}/%name.po"
+done
+mv -v %buildroot%_datadir/locale/po/* %buildroot%_datadir/locale/
+rm -rv %buildroot%_datadir/locale/po
+
+%find_lang --all-name %name
+
+%files -f %name.lang
 %_bindir/%name
 %_desktopdir/%oname.desktop
 %_iconsdir/hicolor/*/apps/*.svg
@@ -63,6 +72,10 @@ BuildRequires: kf6-kirigami-addons-devel
 %doc *.md LICENSES
 
 %changelog
+* Mon Dec 07 2026 Aleksandr Shamaraev <shad@altlinux.org> 20261205-alt1
+- updated to git.8ee63c0d78
+- builded with locales
+
 * Thu Dec 03 2026 Aleksandr Shamaraev <shad@altlinux.org> 20261202-alt1
 - updated to git.cf276c334e
 
