@@ -1,5 +1,5 @@
 Name:    utf8cpp
-Version: 5.0.0
+Version: 5.0.1
 Release: alt1
 
 Summary: UTF-8 with C++ in a Portable Way
@@ -46,6 +46,9 @@ cmake -Wno-dev \
 %_libdir/cmake/*
 
 %changelog
+* Sun Dec 06 2026 Andrey Cherepanov <cas@altlinux.org> 5.0.1-alt1
+- New version.
+
 * Sun Nov 15 2026 Andrey Cherepanov <cas@altlinux.org> 5.0.0-alt1
 - New version.
 
