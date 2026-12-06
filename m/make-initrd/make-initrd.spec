@@ -1,6 +1,6 @@
 Name: make-initrd
 Version: 2.62.0
-Release: alt2
+Release: alt3
 
 Summary: Creates an initramfs image
 License: GPL-3.0
@@ -332,6 +332,10 @@ make
 %install
 %make_install DESTDIR=%buildroot install
 
+# integration shutdown feature with systemd
+install -pDm 0644 features/shutdown/system/make-initrd-shutdown.service \
+	%buildroot%_unitdir/make-initrd-shutdown.service
+
 %triggerin -- %name < 0.8.1-alt1
 c="%_sysconfdir/initrd.mk"
 if [ -s "$c" ] && ! grep -qs '^AUTODETECT[[:space:]]*=[[:space:]]*all[[:space:]]*' "$c"; then
@@ -355,6 +359,7 @@ fi
 %_man1dir/*
 %_libdir/initrd
 %_prefix/libexec/%name
+%_unitdir/make-initrd-shutdown.service
 %prefix/lib/kernel/install.d/50-make-initrd.install
 %exclude %_datadir/%name/features/clevis
 %exclude %_datadir/%name/features/devmapper
@@ -368,6 +373,7 @@ fi
 %exclude %_datadir/%name/features/ucode
 %exclude %_datadir/%name/features/kickstart
 %exclude %_datadir/%name/features/sshfsroot
+%exclude %_libexecdir/%name/features/sshfsroot
 %exclude %_datadir/%name/features/smart-card
 %exclude %_datadir/%name/features/bootconfig
 %exclude %_datadir/%name/features/zfs
@@ -439,6 +445,10 @@ fi
 %endif
 
 %changelog
+* Sun Dec 06 2026 Anton Midyukov <antohami@altlinux.org> 2.62.0-alt3
+- Add make-initrd-shutdown.service.
+- Exclude sshfsroot file from make-initrd package.
+
 * Fri Dec 04 2026 Anton Midyukov <antohami@altlinux.org> 2.62.0-alt2
 - Add upstream commits:
   + feature/kickstart: resize.f2fs: skip a blocking caution dialogue.
