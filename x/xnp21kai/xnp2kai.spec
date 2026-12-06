@@ -1,7 +1,7 @@
 Name: xnp21kai
 Version: rev.22
-Release: alt1.git253ef65
-Summary: PC-9801 series emulator	
+Release: alt2.git253ef65
+Summary: PC-9801 series emulator
 Group: Emulators
 License: BSD3
 Url: http://domisan.sakura.ne.jp/article/np2kai/np2kai.html
@@ -78,6 +78,9 @@ cp x/resources/* %buildroot%_datadir/%name
 %_man1dir/%name.1.*
 
 %changelog
+* Sun Dec  6 2026 Artyom Bystrov <arbars@altlinux.org> rev.22-alt2.git253ef65
+- Fix build
+
 * Mon Oct  5 2026 Artyom Bystrov <arbars@altlinux.org> rev.22-alt1.git253ef65
 - Update to new version
 - Switch to stock GCC version
