@@ -1,15 +1,14 @@
 %define _unpackaged_files_terminate_build 1
 
-# Add option to build without examples
 %def_without examples
-# Add option to build without tools
 %def_with tools
+%def_without cuda
 %def_disable docs
 
 %def_enable afxdp
 
 Name: dpdk
-Version: 23.11.8
+Version: 26.11
 Release: alt1
 Url: https://www.dpdk.org/
 VCS: https://github.com/DPDK/dpdk
@@ -20,8 +19,6 @@ Group: System/Libraries
 Source: %name-%version.tar
 Source999: watch
 
-Patch0001: 0001-Do-not-redefine-strlcpy-and-strlcat.patch
-
 #
 # The DPDK is designed to optimize througput of network traffic using, among
 # other techniques, carefully crafted assembly instructions.  As such it
@@ -29,13 +26,21 @@ Patch0001: 0001-Do-not-redefine-strlcpy-and-strlcat.patch
 #
 ExclusiveArch: x86_64 %{ix86} aarch64 ppc64le riscv64 loongarch64
 
-BuildRequires(pre): meson >= 0.53.2
+BuildRequires(pre): meson >= 0.61
 BuildRequires(pre): rpm-build-python3
 BuildRequires: glibc-kernheaders libpcap-devel zlib-devel libssl-devel libisal-devel
-BuildRequires: libnuma-devel libelf-devel libfdt-devel libjansson-devel
+BuildRequires: libnuma-devel libelf-devel libfdt-devel libjansson-devel libarchive-devel
 BuildRequires: rdma-core-devel libmnl-devel python3(elftools)
-%{?_enable_afxdp:BuildRequires: libbpf-devel libxdp-devel}
+BuildRequires: bpftool clang libbpf-devel
+%{?_enable_afxdp:BuildRequires: libxdp-devel}
 %{?_enable_docs:BuildRequires: doxygen /usr/bin/sphinx-build python3-module-sphinx_rtd_theme}
+%ifarch x86_64
+BuildRequires: libintel-ipsec-mb-devel
+%endif
+%ifarch x86_64 aarch64
+%{?_with_cuda:%global build_cuda 1}
+%{?_with_cuda:BuildRequires: nvidia-cuda-devel}
+%endif
 Requires: lib%name = %EVR
 
 %description
@@ -56,9 +61,10 @@ Group: System/Libraries
 Provides: lib%name-devel = %EVR
 Requires: %name = %EVR
 Requires: pkgconfig(libmlx5) pkgconfig(libibverbs) pkgconfig(libcrypto)
-Requires: pkgconfig(libxdp) >= 1.2.2 pkgconfig(libbpf) pkgconfig(zlib)
+%{?_enable_afxdp:Requires: pkgconfig(libxdp) >= 1.2.2}
+Requires: pkgconfig(libbpf) pkgconfig(zlib)
 Requires: pkgconfig(jansson) pkgconfig(libmana) pkgconfig(libmlx4)
-Requires: pkgconfig(libpcap) pkgconfig(libisal) pkgconfig(libelf)
+Requires: pkgconfig(libpcap) pkgconfig(libisal) pkgconfig(libelf) pkgconfig(libarchive)
 
 %description devel
 This package contains the headers and other files needed for developing
@@ -96,15 +102,22 @@ as L2 and L3 forwarding.
 %define incdir %_includedir/%name
 %define pmddir %name-pmds
 
+%ifarch %{ix86}
+%define core_apps proc-info,test-pmd
+%else
+%define core_apps dumpcap,proc-info,test-pmd
+%endif
+
 %prep
 %setup
-%patch0001 -p2
 
 %build
 %add_optflags -fcommon
 %meson --includedir=include/dpdk \
        -Ddrivers_install_subdir=%pmddir \
-       -Dmachine=default \
+       -Dplatform=generic \
+       -Ddisable_drivers=%{!?_enable_afxdp:net/af_xdp,}%{!?build_cuda:gpu/cuda} \
+       %{!?_with_tools:-Denable_apps=%core_apps} \
        %{?_with_examples:-Dexamples=all} \
        %{?_enable_docs:-Denable_docs=true} \
        --default-library=shared
@@ -114,6 +127,9 @@ as L2 and L3 forwarding.
 %install
 %meson_install
 rm -f %buildroot%_libdir/*.a
+%if_without tools
+rm -f %buildroot%_bindir/dpdk-*.py
+%endif
 
 %files
 # BSD
@@ -131,6 +147,7 @@ rm -f %buildroot%_libdir/*.a
 %files doc
 #BSD
 %docdir
+%_mandir/man3/*
 %endif
 
 %files devel
@@ -147,10 +164,13 @@ rm -f %buildroot%_libdir/*.a
 %files tools
 %ifnarch %{ix86}
 %_bindir/dpdk-pdump
+%_bindir/dpdk-validate-bpf
 %endif
+%_bindir/dpdk-fips_validation
 %_bindir/dpdk-graph
 %_bindir/dpdk-test
 %_bindir/dpdk-test-*
+%_bindir/dpdk-wycheproof_validation
 %_bindir/dpdk-*.py
 %endif
 
@@ -161,6 +181,11 @@ rm -f %buildroot%_libdir/*.a
 %endif
 
 %changelog
+* Sat Dec 05 2026 Anton Farygin <rider@altlinux.org> 26.11-alt1
+- 23.11.8 -> 26.11
+- Enabled compressed firmware support and TAP RSS build dependencies.
+- Fixed optional tools, documentation and driver packaging.
+
 * Thu Nov 26 2026 Anton Farygin <rider@altlinux.org> 23.11.8-alt1
 - 23.11.6 -> 23.11.8
 
