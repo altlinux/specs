@@ -2,7 +2,7 @@
 %def_with check
 
 Name: mitos
-Version: 0.2.1
+Version: 0.3.0
 Release: alt1
 Summary: Mitos is a fast and minimal modal text editor
 License: MPL-2.0
@@ -91,6 +91,9 @@ export CARGO_PROFILE_RELEASE_STRIP=false
 %_libdir/%name/grammars/*.so
 
 %changelog
+* Sun Dec 06 2026 Alexander Makeenkov <amakeenk@altlinux.org> 0.3.0-alt1
+- Updated to version 0.3.0.
+
 * Mon Nov 09 2026 Alexander Makeenkov <amakeenk@altlinux.org> 0.2.1-alt1
 - Updated to version 0.2.1.
 
