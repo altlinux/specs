@@ -1,7 +1,7 @@
 %define sover 3
 
 Name: SheenBidi
-Version: 3.0.0
+Version: 3.1.0
 Release: alt1
 
 Summary: A lightweight, fast and stable implementation of the Unicode Bidirectional Algorithm
@@ -96,5 +96,8 @@ This package contains the header files and development libraries for %name.
 %_pkgconfigdir/sheenbidi.pc
 
 %changelog
+* Sun Dec 06 2026 Nazarov Denis <nenderus@altlinux.org> 3.1.0-alt1
+- New version 3.1.0.
+
 * Fri May 15 2026 Nazarov Denis <nenderus@altlinux.org> 3.0.0-alt1
 - Initial build for ALT Linux
