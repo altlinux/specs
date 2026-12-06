@@ -1,11 +1,12 @@
+%define _unpackaged_files_terminate_build 1
 %set_autoconf_version 2.60
 %def_with gpm
 %def_with lua
 %def_with doc
 
 Name: elinks
-Version: 0.20.0
-Release: alt2
+Version: 0.20.1
+Release: alt1
 
 Summary: Lynx-like text WWW browser with many features
 License: GPLv2
@@ -73,6 +74,7 @@ sed -i '/rm -f \$\*.h/s/^/# /' src/intl/gettext/Makefile
 cat config/m4/*.m4 >acinclude.m4
 %autoreconf
 export ac_cv_prog_HAVE_SMBCLIENT=no
+%add_optflags -Wno-unused-label
 %configure %{subst_enable debug} \
 	--sysconfdir=/etc/elinks \
 	--without-x \
@@ -135,6 +137,9 @@ echo '<html><body>TEST</body></html>' | %buildroot%_bindir/elinks -no-numbering 
 %endif
 
 %changelog
+* Sun Dec 06 2026 Aleksandr Shamaraev <shad@altlinux.org> 0.20.1-alt1
+- 0.20.0 -> 0.20.1
+
 * Fri Nov 06 2026 Aleksandr Shamaraev <shad@altlinux.org> 0.20.0-alt2
 - fixed FTBFS: set autoconf version 2.60
 
