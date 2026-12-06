@@ -1,7 +1,7 @@
 %define _unpackaged_files_terminate_build 1
 
 Name: hwloc
-Version: 2.14.0
+Version: 2.16.0
 Release: alt1
 Summary: Portable Hardware Locality (hwloc)
 License: BSD
@@ -125,6 +125,9 @@ This package contains documentation for hwloc.
 %doc doc/doxygen-doc/html
 
 %changelog
+* Sun Dec 06 2026 Andrey Cherepanov <cas@altlinux.org> 2.16.0-alt1
+- New version.
+
 * Wed Jun 17 2026 Andrey Cherepanov <cas@altlinux.org> 2.14.0-alt1
 - New version.
 
