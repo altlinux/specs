@@ -44,12 +44,15 @@
 
 Name: opencode
 Version: 2.4.5
-Release: alt1
+Release: alt2
 
 # bun build --compile output carries no DWARF and breaks under eu-strip (see
 # %%__strip at the top), so the binary is deliberately without debuginfo: keep
 # find-debuginfo off it (this also silences the brp "stripped ELF" warning).
 %add_debuginfo_skiplist %_bindir/%name
+# The daemon binary from the vendor tree is an upstream release artifact:
+# no debuginfo, keep find-debuginfo off it too.
+%add_debuginfo_skiplist %_bindir/%{name}-pty
 # The desktop app directory embeds a prebuilt Node-API pty module; there is no
 # debuginfo for it either, and find-debuginfo must not walk the directory.
 %add_debuginfo_skiplist %_libexecdir/%name-desktop
@@ -106,6 +109,13 @@ Patch7: %name-desktop-bundle-runtime-deps.patch
 # stage cleanup, which sweeps the executable's parent directory, stays away
 # from the app directory for the same reason.
 Patch8: %name-desktop-no-cli-staging.patch
+# Re-export from bun's builtin ws only the names every bun provides: the
+# missing two killed the server at module parse for binaries compiled with
+# older bun (ALT #61782, p11's #61486).
+Patch6: %name-ws-named-exports.patch
+# Run the packaged opencode-pty daemon from PATH instead of unpacking the
+# embedded copy into ~/.cache/opencode/bin at run time (ALT #61781).
+Patch9: %name-pty-system-path.patch
 
 BuildRequires: bun
 # Bun's shell resolves its own executable through /proc; without this the
@@ -165,6 +175,8 @@ The client does not update itself: updates arrive with the package.
 %patch1 -p1
 %patch2 -p1
 %patch3 -p1
+%patch6 -p1
+%patch9 -p1
 %patch4 -p1
 %patch5 -p1
 %patch7 -p1
@@ -247,6 +259,18 @@ cd ../..
 # CLI.
 %__install -Dpm 0755 packages/cli/dist/%cli_dist/bin/%name \
     %buildroot%_bindir/%name
+
+# The opencode-pty daemon (PersistentPty). Upstream builds it from
+# packages/process-daemon and publishes per-platform binaries as the
+# @opencode/pty-linux-* npm packages; the build embeds one into the CLI
+# (bun.lock pins the version and the vendor tree carries the bytes) and the
+# CLI unpacks it into ~/.cache/opencode/bin on first use. Ship the same
+# binary in the package instead: Patch9 makes the CLI prefer the PATH copy,
+# so nothing lands in the user's home and rpm -V covers the executable.
+# Source1 unpacks the vendor tree over the source root, hence the path.
+%__install -Dpm 0755 \
+    node_modules/.bun/@opencode+pty-linux-%node_arch-gnu@*/node_modules/@opencode/pty-linux-%node_arch-gnu/bin/opencode-pty \
+    %buildroot%_bindir/%{name}-pty
 
 # Shell completions generated in %%build.
 %__mkdir_p %buildroot%_datadir/bash-completion/completions \
@@ -341,6 +365,9 @@ done
 %buildroot%_bindir/%name --version
 test "$(%buildroot%_bindir/%name --version)" = "%name v%version"
 test -d %buildroot%_datadir/%name/tree-sitter
+# The daemon the CLI will resolve from PATH (Patch9): present and executable.
+test -x %buildroot%_bindir/%{name}-pty
+head -c 4 %buildroot%_bindir/%{name}-pty | grep -q ELF
 
 # The completion scripts were generated from this same binary: check they
 # name the command and carry the real completion definitions.
@@ -378,6 +405,7 @@ fi
 %files
 %doc LICENSE README*.md CONTRIBUTING.md SECURITY.md
 %_bindir/%name
+%_bindir/%{name}-pty
 %dir %_datadir/%name
 %_datadir/%name/tree-sitter
 %_datadir/bash-completion/completions/%name
@@ -392,6 +420,15 @@ fi
 %_metainfodir/ai.opencode.desktop.metainfo.xml
 
 %changelog
+* Sun Dec 06 2026 Nazarov Denis <nenderus@altlinux.org> 2.4.5-alt2
+- Ship the opencode-pty daemon as /usr/bin/opencode-pty and make the CLI
+  prefer it over the copy embedded at build time: the embedded binary was
+  unpacked into ~/.cache/opencode/bin and run from there, which left an
+  rpm-foreign executable in the user's home (closes: #61781)
+- Drop 'extension' and 'subprotocol' from the ws named re-export the build
+  script injects: a binary compiled against a bun whose builtin ws module
+  lacks them died at startup, before the server bound (closes: #61782);
+  bun 1.4.2 is affected, the versions Sisyphus currently ships are not
 * Sat Dec 05 2026 Nazarov Denis <nenderus@altlinux.org> 2.4.5-alt1
 - Update to 2.4.5
 * Thu Dec 03 2026 Nazarov Denis <nenderus@altlinux.org> 2.4.4-alt1
