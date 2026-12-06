@@ -13,7 +13,7 @@
 
 Name: uhd
 Version: 4.11.0.0
-Release: alt1
+Release: alt2
 
 Summary: The USRP(TM) (Universal Software Radio Peripheral) Hardware Driver
 License: GPL-3.0-or-later
@@ -65,8 +65,8 @@ BuildRequires: libtic-devel
 BuildRequires: libtinfo-devel
 BuildRequires: libgps-devel
 BuildRequires: libudev-devel
-BuildRequires: dpdk-devel
 BuildRequires: libnumpy-py3-devel
+BuildRequires: zlib-devel
 BuildRequires: python3-module-setuptools
 BuildRequires: python3-module-Cheetah
 BuildRequires: python3-module-docutils
@@ -271,6 +271,9 @@ install -Dpm 0755 tools/usrp_x3xx_fpga_jtag_programmer.sh %buildroot%_bindir/usr
 %python3_sitelibdir/usrp_mpm/
 
 %changelog
+* Sun Dec 06 2026 Anton Midyukov <antohami@altlinux.org> 4.11.0.0-alt2
+- Rebuild without dpdk.
+
 * Wed Oct 14 2026 Valery Zabrovsky <brow@altlinux.org> 4.11.0.0-alt1
 - New version 4.11.0.0.
 - Update summaries and descriptions.
