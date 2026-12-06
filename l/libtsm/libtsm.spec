@@ -1,14 +1,15 @@
 %define _unpackaged_files_terminate_build 1
 
 Name: libtsm
-Version: 4.8.0
+Version: 4.8.1
 Release: alt1
 Summary: Terminal-emulator State Machine
 Group: System/Libraries
 License: MIT
-Url: https://github.com/kmscon/libtsm
-Vcs: https://github.com/kmscon/libtsm.git
+URL: https://github.com/kmscon/libtsm
+VCS: https://github.com/kmscon/libtsm.git
 Source: %name-%version.tar
+Patch: %name-%version-%release.patch
 BuildRequires(pre): rpm-macros-meson
 BuildRequires: meson
 BuildRequires: pkgconfig(xkbcommon)
@@ -35,7 +36,7 @@ xterm-color256 with any TSM based terminal emulator.
 %package devel
 Summary: Development files for %name
 Group: Development/C
-Requires: %name = %version-%release
+Requires: %name = %EVR
 
 %description devel
 This package contains libraries and header files for
@@ -43,6 +44,7 @@ developing applications that use %name.
 
 %prep
 %setup
+%autopatch -p1
 
 %build
 %meson
@@ -61,6 +63,9 @@ developing applications that use %name.
 %_pkgconfigdir/*.pc
 
 %changelog
+* Sun Dec 06 2026 Anton Midyukov <antohami@altlinux.org> 4.8.1-alt1
+- New version 4.8.1.
+
 * Sun Sep 27 2026 Anton Midyukov <antohami@altlinux.org> 4.8.0-alt1
 - New version 4.8.0.
 
