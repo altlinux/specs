@@ -1,5 +1,5 @@
 Name: fceux
-Version: 2.7.0
+Version: 2.8.0
 Release: alt1
 
 Summary: FCEUX is a Nintendo Entertainment System (NES), Famicom, and Famicom Disk System (FDS) emulator
@@ -134,7 +134,7 @@ install -D -m 644 %SOURCE3 %buildroot/%_pixmapsdir/%name-big.png
 
 %files
 %_bindir/*
-%doc ChangeLog NewPPUtests.txt README NEWS TODO-SDL documentation/*
+%doc ChangeLog NewPPUtests.txt README NEWS documentation/*
 %_iconsdir/*
 %_desktopdir/*
 %_pixmapsdir/*
@@ -147,6 +147,9 @@ install -D -m 644 %SOURCE3 %buildroot/%_pixmapsdir/%name-big.png
 
 
 %changelog
+* Mon Dec 07 2026 Ilya Mashkin <oddity@altlinux.ru> 2.8.0-alt1
+- 2.8.0
+
 * Fri Oct 23 2026 Ilya Mashkin <oddity@altlinux.ru> 2.7.0-alt1
 - 2.7.0
 
