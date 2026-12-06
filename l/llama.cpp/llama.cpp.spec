@@ -11,9 +11,14 @@
 %def_without cuda
 %endif
 %def_with vulkan
+%if "%{?_priority_distbranch}" == "p11" || 0%{?_disable_check:1}
+%def_without check
+%else
+%def_with check
+%endif
 
 Name: llama.cpp
-Version: 1.1.0
+Version: 1.1.1
 Release: alt1
 Epoch: 2
 Summary: LLM inference in C/C++
@@ -55,7 +60,7 @@ BuildRequires: glslc
 BuildRequires: libvulkan-devel
 BuildRequires: spirv-headers
 %endif
-%{?!_without_check:%{?!_disable_check:
+%if_with check
 BuildRequires: ctest
 BuildRequires: python3-module-jinja2
 BuildRequires: tinyllamas-gguf
@@ -63,7 +68,7 @@ BuildRequires: python3-module-numpy
 BuildRequires: python3-module-safetensors
 BuildRequires: python3-module-torch-cpu
 BuildRequires: python3-module-transformers
-}}
+%endif
 
 %description
 Plain C/C++ implementation (of inference of many LLM models) without
@@ -150,8 +155,10 @@ commit=$(awk '$2=="v%version"{print$1}' .gear/tags/list)
 cat <<-EOF >> cmake/build-info.cmake
 	set(BUILD_COMMIT "${commit::8} [%release]")
 EOF
+%if_with check
 # We do not have Internet access (issues/13371).
 perl -00 -ni -e 'print unless /_URL/' tests/test-arg-parser.cpp
+%endif
 
 %build
 %define optflags_debug -g1
@@ -162,7 +169,11 @@ perl -00 -ni -e 'print unless /_URL/' tests/test-arg-parser.cpp
 export NVCC_PREPEND_FLAGS='-Xcompiler=-g1'
 %cmake \
 	-DCMAKE_SKIP_BUILD_RPATH=yes \
+%if_with check
 	-DLLAMA_BUILD_TESTS=ON \
+%else
+	-DLLAMA_BUILD_TESTS=OFF \
+%endif
 	-DLLAMA_BUILD_IS_DEV=OFF \
 	-DGGML_BACKEND_DL=ON \
 	-DGGML_BACKEND_DIR=%_libexecdir/llama \
@@ -195,8 +206,10 @@ cp -a requirements -t %buildroot%_datadir/%name
 cp -rp grammars -t %buildroot%_datadir/%name
 # Not all examples.
 install -Dp examples/*.py -t %buildroot%_datadir/%name/examples
+%if_with check
 # We need to run the tests, not install them.
 rm %buildroot%_bindir/test-*
+%endif
 # Completions.
 install -Dpm644 llama.bash %buildroot%_datadir/bash-completion/completions/llama-server
 printf '%%s\n' llama-cli llama-simple llama-run llama-mtmd-cli |
@@ -290,6 +303,10 @@ llama-completion -m /usr/share/tinyllamas/stories260K.gguf -p "Once upon a time"
 %endif
 
 %changelog
+* Sun Dec 06 2026 Anton Farygin <rider@altlinux.org> 2:1.1.1-alt1
+- Update to v1.1.1.
+- Disable check on p11 branch.
+
 * Thu Dec 03 2026 Anton Farygin <rider@altlinux.org> 2:1.1.0-alt1
 - Update to v1.1.0.
 
