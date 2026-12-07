@@ -1,10 +1,11 @@
 %define _unpackaged_files_terminate_build 1
 %define dist Cache-FastMmap
 Name: perl-%dist
-Version: 1.66
+Version: 1.67
 Release: alt1
 
 Summary: Uses an mmap'ed file to act as a shared memory interprocess cache
+
 License: GPL or Artistic
 Group: Development/Perl
 
@@ -20,7 +21,7 @@ etc), it's common to want to cache information, but have that
 cache shared between processes.
 
 %prep
-%setup -q -n %{dist}-%{version}
+%setup -n %{dist}-%{version}
 
 %build
 %perl_vendor_build
@@ -34,6 +35,10 @@ cache shared between processes.
 %perl_vendor_autolib/Cache
 
 %changelog
+* Mon Dec 07 2026 Vitaly Lipatov <lav@altlinux.ru> 1.67-alt1
+- new version 1.67.
+- updated spec preparation and formatting.
+
 * Mon Oct 12 2026 Vitaly Lipatov <lav@altlinux.ru> 1.66-alt1
 - NMU: new version 1.66.
 
