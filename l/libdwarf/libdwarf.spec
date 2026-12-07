@@ -1,5 +1,5 @@
 Name: libdwarf
-Version: 2.3.3
+Version: 2.3.4
 Release: alt1
 Epoch: 1
 
@@ -57,6 +57,9 @@ to access DWARF debug information.
 %_man1dir/dwarfdump.1*
 
 %changelog
+* Mon Dec 07 2026 Sergey Bolshakov <sbolshakov@altlinux.org> 1:2.3.4-alt1
+- 2.3.4 released
+
 * Fri Sep 25 2026 Sergey Bolshakov <sbolshakov@altlinux.org> 1:2.3.3-alt1
 - 2.3.3 released
 
