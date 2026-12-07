@@ -2,7 +2,7 @@
 %define _stripped_files_terminate_build 1
 
 Name: neovide
-Version: 0.17.2
+Version: 0.17.7
 Release: alt1
 
 Summary: No Nonsense Neovim Gui
@@ -15,10 +15,10 @@ Source0: %name-%version.tar
 Source1: %name-%version-vendor.tar
 # Required Skia revision: see vendor/skia-bindings/Cargo.toml ([package.metadata] skia).
 # Refresh with: .gear/vendor-skia.sh <revision>
-Source2: skia-m156.5.tar
-Source3: wuffs-7411f488fe2e2c205c3d3b3d28638b7356522930.tar
+Source2: skia-m158.4.tar
+Source3: wuffs-3bbda65fd6e7266f6cd80bc48f0c7ebce4e8f24b.tar
 Source4: cargo-config.toml
-Source5: freetype-891f904e2e7b4289f615598cd4b69832f87d2f3a.tar
+Source5: freetype-a5877f48fff8dd6cf8d53c505ce055499376aee2.tar
 Patch0: %name-%version-alt.patch
 
 # from website/docs/installation.md
@@ -89,6 +89,9 @@ done
 %_iconsdir/hicolor/*/apps/neovide.*
 
 %changelog
+* Mon Dec 07 2026 Anton Zhukharev <ancieg@altlinux.org> 0.17.7-alt1
+- Updated to 0.17.7.
+
 * Thu Nov 05 2026 Anton Zhukharev <ancieg@altlinux.org> 0.17.2-alt1
 - Updated to 0.17.2.
 
