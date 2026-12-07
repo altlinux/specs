@@ -5,17 +5,17 @@
 %global __find_debuginfo_files %nil
 
 Name: deepin-terminal
-Version: 6.5.41
+Version: 6.5.43
 Release: alt1
 
 Summary: Default terminal emulation application for Deepin
 
 License: GPL-3.0+ and (LGPL-2.0+ and GPL-2.0+ and BSD-3-Clause)
 Group: Terminals
-Url: https://github.com/linuxdeepin/deepin-terminal
-Vcs: https://github.com/linuxdeepin/deepin-terminal
+URL: https://github.com/linuxdeepin/deepin-terminal
+VCS: https://github.com/linuxdeepin/deepin-terminal
 
-# Source-url: %url/archive/%version/%name-%version.tar.gz
+# Source-url: https://github.com/linuxdeepin/deepin-terminal/archive/%version/%name-%version.tar.gz
 Source: %name-%version.tar
 Patch: %name-%version-%release.patch
 
@@ -25,7 +25,7 @@ Requires: terminalwidget6-data = %EVR
 Requires: libdqt6-gui = %_dqt6_version
 
 BuildRequires(pre): rpm-build-ninja rpm-macros-dqt6 patchelf rpm-macros-cmake
-BuildRequires: cmake dqt6-5compat-devel dqt6-lxqt-build-tools dqt6-tools-devel dtk6-common-devel libchardet-devel libdtk6widget-devel libicu-devel libsecret-devel libuchardet-devel libxcbutil-icccm-devel vulkan-headers
+BuildRequires: cmake dqt6-5compat-devel dqt6-lxqt-build-tools dqt6-tools-devel dtk6-common-devel libchardet-devel libdtk6widget-devel libicu-devel libsecret-devel libuchardet-devel libxcbutil-icccm-devel vulkan-headers wayland-protocols libwayland-egl-devel libwayland-server-devel wayland-devel
 
 %description
 %summary.
@@ -69,8 +69,11 @@ Development package for QTermWidget. Contains headers and dev-libs.
 %prep
 %setup
 %patch -p1
+sed -i 's|Qt6::WaylandClientPrivate|Qt6::WaylandClient|g' \
+  $(find ./ -name "CMakeLists.txt")
 
 %build
+export CPLUS_INCLUDE_PATH=%_dqt6_headerdir/QtWaylandClient/%_dqt6_version:%_dqt6_headerdir/QtWaylandGlobal/%_dqt6_version:%_dqt6_headerdir/QtWaylandClient/%_dqt6_version/QtWaylandClient:$CPLUS_INCLUDE_PATH
 export CMAKE_PREFIX_PATH=%_dqt6_datadir/cmake:$CMAKE_PREFIX_PATH
 %DQ6build -DDTKCORE_TOOL_DIR=%_libexecdir/dtk6/DCore/bin
 # find Qt6 libs in a non-standart location
@@ -128,6 +131,10 @@ patchelf %buildroot%_libdir/libterminalwidget6.so.%twver --add-rpath %_dqt6_libd
 %_includedir/terminalwidget6/
 
 %changelog
+* Mon Dec 07 2026 Leontiy Volodin <lvol@altlinux.org> 6.5.43-alt1
+- New version 6.5.43.
+- Built with layer-shell support.
+
 * Mon Nov 16 2026 Leontiy Volodin <lvol@altlinux.org> 6.5.41-alt1
 - New version 6.5.41.
 
