@@ -1,6 +1,6 @@
 Name:           ee4j-parent
-Version:        2.0.0
-Release:        alt1.1
+Version:        2.0.6
+Release:        alt1
 
 Summary:        Eclipse EE4J Top-level Project and community related issues
 License:        EPL-2.0
@@ -10,8 +10,9 @@ VCS:            https://github.com/eclipse-ee4j/ee4j
 
 Source:         %name-%version.tar
 
-BuildRequires(pre):  maven-local
+BuildRequires(pre):  rpm-macros-java
 BuildRequires:  jpackage-default
+BuildRequires:  maven-local
 
 BuildArch:      noarch
 
@@ -38,6 +39,9 @@ baseline for creating new standards.
 %doc ../LICENSE.txt ../*.md
 
 %changelog
+* Wed Dec 02 2026 Evgeniy Serov <scala@altlinux.org> 2.0.6-alt1
+- Automatically updated to 2.0.6.
+
 * Wed Mar 04 2026 Evgeniy Serov <scala@altlinux.org> 2.0.0-alt1.1
 - Cosmetic fixes.
 
