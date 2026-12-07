@@ -1,4 +1,4 @@
-%def_enable snapshot
+%def_disable snapshot
 
 %define _name Glide
 %define ver_major 0.6
@@ -9,8 +9,8 @@
 %def_disable bootstrap
 
 Name: glide
-Version: %ver_major.9
-Release: alt2
+Version: %ver_major.10
+Release: alt1
 
 Summary: Media player based on GStreamer and GTK
 License: GPL-3.0-or-later
@@ -75,6 +75,9 @@ tar -cf %_sourcedir/%name-%version-cargo.tar .cargo/ vendor/}
 %doc README* TODO
 
 %changelog
+* Mon Dec 07 2026 Yuri N. Sedunov <aris@altlinux.org> 0.6.10-alt1
+- 0.6.10
+
 * Sun Nov 29 2026 Yuri N. Sedunov <aris@altlinux.org> 0.6.9-alt2
 - updated to 0.6.9-35-gfbcc1d6
 
