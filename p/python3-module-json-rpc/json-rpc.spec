@@ -3,7 +3,7 @@
 %def_with check
 
 Name: python3-module-%oname
-Version: 1.15.2
+Version: 1.15.3
 Release: alt1
 
 Summary: JSON-RPC transport realisation
@@ -67,6 +67,9 @@ sed -i 's|#!/usr/bin/env python|#!/usr/bin/env python3|' \
 
 
 %changelog
+* Mon Dec 07 2026 Anton Vyatkin <toni@altlinux.org> 1.15.3-alt1
+- new version 1.15.3
+
 * Mon Nov 30 2026 Anton Vyatkin <toni@altlinux.org> 1.15.2-alt1
 - new version 1.15.2
 
