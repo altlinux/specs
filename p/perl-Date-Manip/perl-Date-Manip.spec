@@ -2,7 +2,7 @@
 BuildRequires: perl-podlators perl(File/Find/Rule.pm)
 %define dist Date-Manip
 Name: perl-Date-Manip
-Version: 7.00
+Version: 7.01
 Release: alt1
 
 Summary: Date manipulation routines
@@ -12,7 +12,6 @@ Group: Development/Perl
 URL: %CPAN %dist
 Source0: http://www.cpan.org/authors/id/S/SB/SBECK/%{dist}-%{version}.tar.gz
 Patch1: CVE-2026-60074.patch
-Patch2: CVE-2026-60075.patch
 
 %add_findprov_skiplist */Date/Manip/Offset/*.pm
 %add_findprov_skiplist */Date/Manip/TZ/*.pm
@@ -38,9 +37,8 @@ scripts for %name
 
 
 %prep
-%setup -q -n %{dist}-%{version}
+%setup -n %{dist}-%{version}
 %patch1 -p1
-%patch2 -p1
 
 %build
 %perl_vendor_build
@@ -69,6 +67,10 @@ scripts for %name
 %_man1dir/*
 
 %changelog
+* Mon Dec 07 2026 Vitaly Lipatov <lav@altlinux.ru> 7.01-alt1
+- new version 7.01
+- drop the obsolete string-length patch; use the upstream configurable limit.
+
 * Fri Oct 16 2026 Vitaly Lipatov <lav@altlinux.ru> 7.00-alt1
 - new version 7.00 (tzdata 2026c).
 - security fixes:
