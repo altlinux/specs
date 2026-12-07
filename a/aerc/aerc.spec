@@ -1,8 +1,8 @@
 %define gobuild go build
 
 Name: aerc
-Version: 0.22.0
-Release: alt2
+Version: 0.22.1
+Release: alt1
 Summary: Email client for your terminal
 
 License: MIT
@@ -79,6 +79,9 @@ desktop-file-validate %buildroot/%_desktopdir/aerc.desktop
 %_man7dir/aerc-*.7.*
 
 %changelog
+* Mon Dec 07 2026 Vitaly Lipatov <lav@altlinux.ru> 0.22.1-alt1
+- New version 0.22.1
+
 * Tue Oct 13 2026 Vitaly Lipatov <lav@altlinux.ru> 0.22.0-alt2
 - Build with notmuch backend (pass -tags=notmuch via GOFLAGS) (closes: #55228).
 - Require sysctl-conf-userns for html filter (closes: #56796).
