@@ -18,7 +18,7 @@
 %def_disable python_tests
 
 Name: lib%_name
-Version: 1.13.2
+Version: 1.13.3
 Release: alt1
 
 Summary: X.Org X11 XKB parsing library
@@ -161,6 +161,9 @@ sed -i 's/--undefined-version,//' meson.build
 %_man1dir/xkbcli*
 
 %changelog
+* Mon Dec 07 2026 Yuri N. Sedunov <aris@altlinux.org> 1.13.3-alt1
+- 1.13.3
+
 * Sun May 31 2026 Yuri N. Sedunov <aris@altlinux.org> 1.13.2-alt1
 - 1.13.2
 
