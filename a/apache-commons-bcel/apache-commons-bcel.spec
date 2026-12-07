@@ -1,6 +1,6 @@
 Name:           apache-commons-bcel
 Epoch:          1
-Version:        6.14.0
+Version:        6.14.1
 Release:        alt1
 
 Summary:        Byte Code Engineering Library
@@ -62,6 +62,9 @@ to help out or you might want to have a look into the ASM project at objectweb.
 %doc README.md SECURITY.md
 
 %changelog
+* Wed Dec 02 2026 Evgeniy Serov <scala@altlinux.org> 1:6.14.1-alt1
+- Automatically updated to 6.14.1.
+
 * Fri Nov 27 2026 Evgeniy Serov <scala@altlinux.org> 1:6.14.0-alt1
 - Automatically updated to 6.14.0.
 
