@@ -6,7 +6,7 @@
 %define zsh_completionsdir %_datadir/zsh/site-functions
 
 Name: codewhale
-Version: 0.10.2
+Version: 0.10.4
 Release: alt1
 
 Summary: Open-source coding agent for your terminal
@@ -22,7 +22,7 @@ ExcludeArch: %ix86
 
 Source0: %name-%version.tar
 Source1: %name-%version-vendor.tar
-Source2: config.toml
+Source2: cargo-config.toml
 Patch0: %name-%version-alt.patch
 
 BuildRequires: rust-cargo
@@ -37,7 +37,8 @@ agents with different models and roles.
 %prep
 %setup -a1
 %autopatch -p1
-install -vpD %SOURCE2 .cargo/config.toml
+[ -d .cargo ] || mkdir .cargo
+cat %SOURCE2 >> .cargo/config.toml
 
 %build
 export CARGO_PROFILE_RELEASE_LTO=thin
@@ -68,6 +69,9 @@ mkdir -p %buildroot%zsh_completionsdir
 %zsh_completionsdir/_codewhale
 
 %changelog
+* Mon Dec 07 2026 Anton Zhukharev <ancieg@altlinux.org> 0.10.4-alt1
+- Updated to 0.10.4.
+
 * Thu Nov 05 2026 Anton Zhukharev <ancieg@altlinux.org> 0.10.2-alt1
 - Updated to 0.10.2.
 
