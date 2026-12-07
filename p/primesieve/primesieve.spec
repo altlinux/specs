@@ -1,7 +1,7 @@
-%define soname 12
+%define soname 13
 
 Name: primesieve
-Version: 12.18
+Version: 13.0
 Release: alt1
 Summary: A prime number generator
 License: BSD-2-Clause
@@ -85,6 +85,9 @@ ctest
 %_pkgconfigdir/primesieve.pc
 
 %changelog
+* Mon Dec 07 2026 Leontiy Volodin <lvol@altlinux.org> 13.0-alt1
+- New version 13.0.
+
 * Mon Nov 16 2026 Leontiy Volodin <lvol@altlinux.org> 12.18-alt1
 - New version 12.18.
 
