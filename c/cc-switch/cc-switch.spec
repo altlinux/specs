@@ -1,5 +1,5 @@
 Name: cc-switch
-Version: 4.0.47
+Version: 4.0.48
 Release: alt1
 
 Summary: All-in-One Assistant for Claude Code, Codex and Gemini CLI
@@ -97,6 +97,9 @@ install -Dm644 flatpak/com.ccswitch.desktop.metainfo.xml %buildroot%_datadir/met
 %doc LICENSE
 
 %changelog
+* Mon Dec 07 2026 Vitaly Lipatov <lav@altlinux.ru> 4.0.48-alt1
+- New version 4.0.48
+
 * Thu Dec 03 2026 Vitaly Lipatov <lav@altlinux.ru> 4.0.47-alt1
 - New version 4.0.47
 
