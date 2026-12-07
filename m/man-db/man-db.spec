@@ -1,7 +1,7 @@
 Summary: Tools for searching and reading man pages
 Name: man-db
-Version: 2.13.1
-Release: alt2
+Version: 2.13.3
+Release: alt1
 # GPLv2+ .. man-db
 # GPLv3+ .. gnulib
 License: GPL-2.0-or-later and GPL-3.0-or-later
@@ -159,6 +159,9 @@ rm -rf -- %cache/*
 %config(noreplace) %_sysconfdir/cron.daily/man-db.cron
 
 %changelog
+* Fri Dec 04 2026 Ivan A. Melnikov <iv@altlinux.org> 2.13.3-alt1
+- New version (2.13.3).
+
 * Wed Jan 28 2026 Ivan A. Melnikov <iv@altlinux.org> 2.13.1-alt2
 - Use external xz utility for large pages or pages that require
   a lot of RAM to decompress (fixes handling of pages compressed
