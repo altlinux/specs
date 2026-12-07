@@ -2,7 +2,7 @@
 %def_with check
 
 Name: gitsign
-Version: 0.18.0
+Version: 0.18.1
 Release: alt1
 
 Summary: Keyless Git signing using Sigstore
@@ -16,6 +16,7 @@ Source1: %name-%version-vendor.tar
 
 BuildRequires(pre): rpm-build-golang
 BuildRequires: git
+BuildRequires: golang >= 1.27.4
 BuildRequires: rpm-macros-systemd
 
 %if_with check
@@ -88,6 +89,10 @@ sed -i 's|^ExecStart=.*|ExecStart=%_bindir/gitsign-credential-cache --systemd-so
 %_userunitdir/gitsign-credential-cache.socket
 
 %changelog
+* Mon Dec 07 2026 Egor Ignatov <egori@altlinux.org> 0.18.1-alt1
+- New version 0.18.1.
+- Require Go 1.27.4 or newer for the build.
+
 * Wed Oct 21 2026 Egor Ignatov <egori@altlinux.org> 0.18.0-alt1
 - New version 0.18.0.
 
