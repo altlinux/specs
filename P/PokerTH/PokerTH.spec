@@ -1,7 +1,7 @@
 # vim: set ft=spec: -*- rpm-spec -*-
 
 Name: PokerTH
-Version: 2.1.11
+Version: 2.1.12
 Release: alt1
 
 Summary: Texas Hold'em poker game
@@ -178,6 +178,9 @@ rm %buildroot%_datadir/pokerth/data/fonts/NotoColorEmoji.ttf
 %_bindir/pokerth_official_server
 
 %changelog
+* Mon Dec 07 2026 Mikhail Efremov <sem@altlinux.org> 2.1.12-alt1
+- Updated to 2.1.12.
+
 * Wed Nov 11 2026 Mikhail Efremov <sem@altlinux.org> 2.1.11-alt1
 - Moved common data to separate subpackage.
 - Updated to 2.1.11.
