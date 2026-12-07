@@ -50,7 +50,7 @@
 
 Name: vim
 %define branch 9.2
-Version: %branch.1067
+Version: %branch.1478
 Release: alt1
 Epoch: 4
 
@@ -1080,6 +1080,9 @@ fi
 
 # {{{ changelog
 %changelog
+* Mon Dec 07 2026 Alexander Danilov <admsasha@altlinux.org> 4:9.2.1478-alt1
+- Updated to v9.2.1478.
+
 * Fri Sep 11 2026 Alexander Danilov <admsasha@altlinux.org> 4:9.2.1067-alt1
 - Updated to v9.2.1067 (fixes CVE-2026-73078, CVE-2026-73077, CVE-2026-73076,
   CVE-2026-73072).
