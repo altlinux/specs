@@ -4,7 +4,7 @@
 %define major 1.13
 
 Name: sofia-sip
-Version: 1.13.19
+Version: 1.13.20
 Release: alt1
 BuildRequires:  gcc-c++
 BuildRequires:  openssl-devel >= 0.9.7
@@ -148,6 +148,9 @@ install -pm0644 man/man1/* %buildroot/%_man1dir/
 %_man1dir/*
 
 %changelog
+* Mon Dec 07 2026 Anton Farygin <rider@altlinux.org> 1.13.20-alt1
+- 1.13.19 -> 1.13.20
+
 * Mon Nov 16 2026 Anton Farygin <rider@altlinux.org> 1.13.19-alt1
 - 1.13.18 -> 1.13.19
 
