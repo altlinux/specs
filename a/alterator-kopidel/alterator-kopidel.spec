@@ -9,8 +9,11 @@
 %define _common_libdir %prefix/lib
 %define _common_libexecdir %prefix/libexec
 
+%filter_from_requires /^\/usr\/lib\/systemd\/systemd$/d
+%filter_from_requires /^systemd$/d
+
 Name: alterator-kopidel
-Version: 1.1.9
+Version: 1.1.10
 Release: alt1
 
 Summary: Creating a bootable image that copies the file system
@@ -51,7 +54,6 @@ Requires: installer-common-scripts
 Requires: installer-common-functions
 Requires: installer-alterator-pkg-backend
 Requires: installer-scripts-remount-stage2
-Requires: systemd
 Requires: console-scripts
 Requires: kbd
 
@@ -64,6 +66,8 @@ BuildRequires: guile22-devel
 BuildRequires: alterator-fbi
 BuildRequires: gettext-tools
 %if_with check
+BuildRequires: acl
+BuildRequires: attr
 BuildRequires: bats
 BuildRequires: openssh-common
 BuildRequires: /proc
@@ -163,6 +167,27 @@ tests/vm/vmcheck.sh "%_specdir/%name.spec" "%_sourcedir/%name-%version.tar"
 %_localstatedir/alterator-kopidel/
 
 %changelog
+* Mon Dec 07 2026 Ajrat Makhmutov <rauty@altlinux.org> 1.1.10-alt1
+- Preserve ACLs and extended attributes when copying and deploying systems.
+- Generate a unique machine ID for each deployed system.
+- Reject target drives backing mounted volumes, active swap devices
+  or active swap files before repartitioning.
+- Reject multiple build targets on the command line.
+- Exclude FAT filesystems from the working directory list and handle
+  paths containing spaces or backslashes in the CLI and Alterator.
+- Estimate archive size with tar using the same metadata and exclusions
+  as the copy. Accept size estimates when files change during the scan
+  and report estimation failures when listing targets.
+- Reserve space for RAW images on Btrfs before partitioning.
+- Stop deployment if EVMS rejects the disk profile. Report when a single
+  target disk is too small, including with the lsblk version in p11.
+- Diagnose directories passed as file exclusion lists.
+- Honor the CLI locale and use the Alterator request language
+  for build step titles and exclusion list errors.
+- Document the alterator-setup dependency.
+- Drop RPM requirements on systemd and /usr/lib/systemd/systemd
+  to fix package resolution when building p11 Workstation images.
+
 * Sat Nov 28 2026 Ajrat Makhmutov <rauty@altlinux.org> 1.1.9-alt1
 - Fix FTBFS on p11 with gettext-tools 0.21 by normalizing the POT header
   and validating printf placeholders with c-format.
