@@ -1,25 +1,26 @@
 %define _unpackaged_files_terminate_build 1
 %define oname django-recaptcha
+%define pypi_name django-recaptcha
 
 Name: python3-module-%oname
-Version: 2.0.6
+Version: 4.1.0
 Release: alt1
 
 Summary: Django recaptcha form field/widget app
 License: BSD
 Group: Development/Python3
-Url: https://pypi.python.org/pypi/django-recaptcha/
+Url: https://github.com/django-recaptcha/django-recaptcha
+
 BuildArch: noarch
 
-# https://github.com/praekelt/django-recaptcha.git
+# Source-url: %__pypi_url %pypi_name
 Source0: %name-%version.tar.gz
 
-BuildRequires(pre): rpm-build-python3
-
+BuildRequires: rpm-build-python3
+BuildRequires: python3-module-setuptools python3-module-wheel
 
 %description
-django-recaptcha uses a modified version of the Python reCAPTCHA client
-which is included in the package as client.py.
+django-recaptcha provides a Django field and widget for Google reCAPTCHA.
 
 %package tests
 Summary: Tests for %oname
@@ -27,33 +28,35 @@ Group: Development/Python3
 Requires: %name = %EVR
 
 %description tests
-django-recaptcha uses a modified version of the Python reCAPTCHA client
-which is included in the package as client.py.
-
 This package contains tests for %oname.
 
 %prep
 %setup
 
-sed -i 's|#!/usr/bin/env python|#!/usr/bin/env python3|' \
-    $(find ./ -name '*.py')
-
 %build
-%python3_build_debug
+%pyproject_build
 
 %install
-%python3_install
+%pyproject_install
 
 %files
-%doc *.rst
-%python3_sitelibdir/*
-%exclude %python3_sitelibdir/*/tests
+%doc README.md CHANGELOG.md
+%python3_sitelibdir/django_recaptcha/
+%exclude %python3_sitelibdir/django_recaptcha/tests
+%python3_sitelibdir/%{pyproject_distinfo %pypi_name}/
 
 %files tests
-%python3_sitelibdir/*/tests
-
+%python3_sitelibdir/django_recaptcha/tests/
 
 %changelog
+* Sat Oct 31 2026 Vitaly Lipatov <lav@altlinux.ru> 4.1.0-alt1
+- NMU: new version 4.1.0.
+- Module renamed upstream to django_recaptcha
+  (no conflict with django-simple-captcha).
+- Switched to pyproject build.
+- Added BuildRequires: python3-module-setuptools, python3-module-wheel
+  (pyproject build backend).
+
 * Thu Nov 26 2020 Grigory Ustinov <grenka@altlinux.org> 2.0.6-alt1
 - Automatically updated to 2.0.6.
 - Fix packaging tests (Closes: #39264).

@@ -4,30 +4,27 @@
 
 Name: python3-module-%pypi_name
 Version: 0.7.0
-Release: alt1
+Release: alt2
 
 Summary: A very simple, yet powerful, Django captcha application
 
-License: BSD
+License: BSD-3-Clause
 Group: Development/Python3
 Url: https://pypi.org/project/django-simple-captcha/
 
 BuildArch: noarch
 
+# django-recaptcha before 4.x uses the same captcha Python package.
+Conflicts: python3-module-django-recaptcha < 4
+
 # Source-url: https://github.com/mbi/django-simple-captcha/archive/refs/tags/v%version.tar.gz
 Source: %name-%version.tar
 
-Conflicts: python3-module-django-recaptcha
-
 BuildRequires(pre): rpm-build-intro
-BuildRequires(pre): rpm-build-python3
+BuildRequires: rpm-build-python3
 
 BuildRequires: python3(setuptools)
 BuildRequires: python3(wheel)
-
-# https://lists.altlinux.org/pipermail/devel/2024-July/218790.html
-AutoProv: no
-
 
 %description
 Django Simple Captcha is an extremely simple,
@@ -48,8 +45,11 @@ yet highly customizable Django application to add captcha images to any Django f
 %python3_sitelibdir/%mod_name/
 %python3_sitelibdir/%{pyproject_distinfo %pypi_name}/
 
-
 %changelog
+* Sat Oct 31 2026 Vitaly Lipatov <lav@altlinux.ru> 0.7.0-alt2
+- restore automatic Python module provides
+- allow installation with python3-module-django-recaptcha >= 4
+
 * Sun Oct 11 2026 Vitaly Lipatov <lav@altlinux.ru> 0.7.0-alt1
 - new version 0.7.0
 
