@@ -4,7 +4,7 @@
 %def_disable clang
 
 Name: deepin-system-monitor
-Version: 6.5.49
+Version: 6.5.51
 Release: alt1
 
 Summary: A more user-friendly system monitor
@@ -17,15 +17,14 @@ VCS: https://github.com/linuxdeepin/deepin-system-monitor
 # Source-url: https://github.com/linuxdeepin/deepin-system-monitor/archive/%version/%name-%version.tar.gz
 Source: %name-%version.tar
 Patch0: %name-%version-%release.patch
-Patch1: deepin-system-monitor-6.5.8-alt-fix-GNUInstallDirs.patch
-Patch2: deepin-system-monitor-6.0.12-alt-fix-build-gcc13.patch
-Patch3: deepin-system-monitor-6.0.12-alt-fix-build-ppc64le.patch
+Patch1: deepin-system-monitor-6.0.12-alt-fix-build-gcc13.patch
+Patch2: deepin-system-monitor-6.5.51-alt-fix-build-ppc64le.patch
 
 BuildRequires(pre): rpm-build-ninja rpm-build-xdg desktop-file-utils rpm-macros-dqt6
 # Automatically added by buildreq on Thu Mar 13 2025
 # optimized out: cmake cmake-modules dqt6-base-devel dqt6-tools gcc-c++ glibc-kernheaders-generic glibc-kernheaders-x86 icu-utils libdouble-conversion3 libdqt6-concurrent libdqt6-core libdqt6-dbus libdqt6-gui libdqt6-network libdqt6-printsupport libdqt6-svg libdqt6-waylandclient libdqt6-widgets libdqt6-xml libdtk6core-devel libdtk6gui-devel libdtk6log-devel libglvnd-devel libgpg-error libicu-devel libp11-kit libpolkit-qt6-agent libpolkit-qt6-core libpolkit-qt6-gui libsasl2-3 libssl-devel libstartup-notification libstdc++-devel libwayland-client libwayland-cursor libxcb-devel libxcbutil-icccm libxkbcommon-devel ninja-build perl perl-Config-Tiny perl-Encode perl-XML-LibXML perl-parent pkg-config python3 python3-base sh5 vulkan-headers
-BuildRequires: dde-dock-devel deepin-gettext-tools dqt6-svg-devel dqt6-tools-devel dtk6-common-devel libXext-devel libcups-devel libdtk6widget-devel libnl-devel libpcap-devel libpolkitqt6-dqt6-devel libudev-devel libxcbutil-icccm-devel libwayland-client-devel
-BuildRequires: libdqt6-concurrent vulkan-headers libicu-devel
+BuildRequires: dde-dock-devel deepin-gettext-tools dqt6-svg-devel dqt6-tools-devel dqt6-declarative-devel dtk6-common-devel libXext-devel libcups-devel libdtk6widget-devel libnl-devel libpcap-devel libpolkitqt6-dqt6-devel libudev-devel libxcbutil-icccm-devel libwayland-client-devel
+BuildRequires: libdqt6-concurrent vulkan-headers libicu-devel libdqt6-quick
 
 %if_enabled clang
 BuildRequires: clang-devel
@@ -40,6 +39,8 @@ BuildRequires: gcc-c++
 %prep
 %setup
 %autopatch -p1
+sed -i 's|lib/dde-dock/plugins|%_lib/dde-dock/plugins|g' \
+  $(find ./ -name "CMakeLists.txt")
 
 %build
 %if_enabled clang
@@ -57,7 +58,7 @@ export LDFLAGS="-fuse-ld=lld $LDFLAGS"
 
 %install
 %DQ6install
-%find_lang --with-qt --output=%name.lang %name %{name}-plugin %{name}-plugin-popup
+%find_lang --with-qt --output=%name.lang %name %{name}-plugin %{name}-plugin-popup %{name}-dde-shell-plugin
 
 %check
 desktop-file-validate %buildroot%_desktopdir/%name.desktop ||:
@@ -75,6 +76,7 @@ desktop-file-validate %buildroot%_desktopdir/%name.desktop ||:
 %dir %_libdir/dde-dock/
 %dir %_libdir/dde-dock/plugins/
 %_libdir/dde-dock/plugins/libdeepin-system-monitor-plugin.so
+%_libdir/dde-dock/plugins/libsystem-monitor.so
 %dir %_datadir/dde-dock/
 %dir %_datadir/dde-dock/icons/
 %dir %_datadir/dde-dock/icons/dcc-setting/
@@ -94,6 +96,9 @@ desktop-file-validate %buildroot%_desktopdir/%name.desktop ||:
 %_datadir/%name-plugin/translations/%name-plugin.qm
 %dir %_datadir/%name-plugin-popup/
 %dir %_datadir/%name-plugin-popup/translations/
+%dir %_datadir/%name-dde-shell-plugin/
+%dir %_datadir/%name-dde-shell-plugin/translations/
+%_datadir/%name-dde-shell-plugin/translations/%name-dde-shell-plugin.qm
 # ---
 %_datadir/glib-2.0/schemas/com.deepin.dde.dock.module.system-monitor.gschema.xml
 %dir %_datadir/deepin-service-manager/
@@ -123,6 +128,9 @@ desktop-file-validate %buildroot%_desktopdir/%name.desktop ||:
 %_datadir/deepin-log-viewer/deepin-log.conf.d/org.deepin.system-monitor.json
 
 %changelog
+* Mon Dec 07 2026 Leontiy Volodin <lvol@altlinux.org> 6.5.51-alt1
+- New version 6.5.51.
+
 * Thu Nov 12 2026 Leontiy Volodin <lvol@altlinux.org> 6.5.49-alt1
 - New version 6.5.49.
 - Cleanup spec.
