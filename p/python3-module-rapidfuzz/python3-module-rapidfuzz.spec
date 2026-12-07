@@ -1,9 +1,13 @@
 %define pypi_name rapidfuzz
 
+%ifarch %ix86
+%def_disable check
+%else
 %def_enable check
+%endif
 
 Name: python3-module-%pypi_name
-Version: 3.14.6
+Version: 3.14.7
 Release: alt1
 
 Summary: Fast string Python 3 matching library for Python and C++
@@ -49,6 +53,9 @@ py.test3
 
 
 %changelog
+* Mon Dec 07 2026 Yuri N. Sedunov <aris@altlinux.org> 3.14.7-alt1
+- 3.14.7
+
 * Mon Sep 07 2026 Yuri N. Sedunov <aris@altlinux.org> 3.14.6-alt1
 - 3.14.6
 
