@@ -2,11 +2,11 @@
 
 Name: kernel-image-pine
 Release: alt1
-epoch:1
+Epoch: 1
 %define kernel_need_version	6.18
 # Used when kernel-source-x.y does not currently exist in repository.
 %define kernel_base_version	6.18
-%define kernel_sublevel .66
+%define kernel_sublevel .67
 %define kernel_extra_version	%nil
 # kernel version is need version
 Version: %kernel_need_version%kernel_sublevel%kernel_extra_version
@@ -426,6 +426,9 @@ grep -qE '^(\[ *[0-9]+\.[0-9]+\] *)?reboot: Power down' boot.log || {
 %endif
 
 %changelog
+* Mon Dec 07 2026 Valery Inozemtsev <shrek@altlinux.ru> 1:6.18.67-alt1
+- 6.18.67
+
 * Tue Dec 01 2026 Valery Inozemtsev <shrek@altlinux.ru> 1:6.18.66-alt1
 - 6.18.66
 
