@@ -1,5 +1,5 @@
 Name:           joda-time
-Version:        2.14.0
+Version:        2.15.1
 Release:        alt1
 
 Summary:        Joda-Time is the widely used replacement for the Java date and time classes prior to Java SE 8
@@ -10,8 +10,9 @@ VCS:            https://github.com/JodaOrg/joda-time
 
 Source0:        %name-%version.tar
 
-BuildRequires(pre):  maven-local
+BuildRequires(pre):  rpm-macros-java
 BuildRequires:  jpackage-default
+BuildRequires:  maven-local
 
 BuildRequires:  mvn(org.codehaus.mojo:exec-maven-plugin)
 BuildRequires:  mvn(org.codehaus.mojo:build-helper-maven-plugin)
@@ -45,6 +46,9 @@ zone, duration, format and parsing.
 %doc RELEASE-NOTES.txt LICENSE.txt NOTICE.txt *.md
 
 %changelog
+* Wed Dec 02 2026 Evgeniy Serov <scala@altlinux.org> 2.15.1-alt1
+- Automatically updated to 2.15.1.
+
 * Thu Mar 05 2026 Evgeniy Seroc <scala@altlinux.org> 2.14.0-alt1
 - Updated to 2.14.0.
 - Returned to Sisyphus.
