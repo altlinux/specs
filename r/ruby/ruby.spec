@@ -9,7 +9,7 @@
 
 Name:          ruby
 Version:       %ruby_version
-Release:       alt5.2
+Release:       alt5.3
 Summary:       An Interpreted Object-Oriented Scripting Language
 License:       BSD-2-Clause or Ruby
 Group:         Development/Ruby
@@ -22,6 +22,8 @@ Source2:       ruby.macros.erb
 Source3:       ruby.env
 Source4:       ruby.alternatives.erb
 Source5:       ruby-stdlibs.alternatives.erb
+# not Patch on intent, do not "fix" anymore
+Source2000:    %name-e2k.patch
 Patch1:        use_system_dirs.patch
 Patch2:        single_instantiating.patch
 Patch3:        alt_support_multiple_gem_trees.patch
@@ -29,9 +31,6 @@ Patch5:        alt_block_install_gems.patch
 Patch6:        ac.patch
 Patch7:        rearrange_loadpath.patch
 Patch8:        relax.patch
-%ifarch %e2k
-Patch2000:     %name-e2k.patch
-%endif
 BuildRequires(pre): rpm-macros-valgrind
 #NOTE enabled or a while
 BuildRequires: ruby
@@ -248,6 +247,9 @@ rpm macros for Ruby packages.
 %prep
 %setup
 %autopatch -p1
+%ifarch %e2k
+patch -p1 -i %SOURCE2000
+%endif
 
 %install
 DESTDIR=%buildroot INSTALL=/bin/install rvm reinstall . \
@@ -373,6 +375,9 @@ rm -rf %buildroot%_libexecdir/%name/gemie/gems/*
 %_rpmmacrosdir/ruby.env
 
 %changelog
+* Mon Dec 07 2026 Michael Shigorin <mike@altlinux.org> 3.3.12-alt5.3
+- spec: fix applying e2k patch
+
 * Wed Sep 30 2026 Pavel Skrylev <majioa@altlinux.org> 3.3.12-alt5.2
 - ! moved ruby arch vendor dir to %%_libdir/%%name/vendor_ruby
 
