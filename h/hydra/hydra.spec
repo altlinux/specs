@@ -1,5 +1,5 @@
 Name: hydra
-Version: 9.7
+Version: 9.9
 Release: alt1
 
 Summary: A very fast network logon cracker which support many different services
@@ -157,6 +157,9 @@ install -pD -m644 pw-inspector.1.bz2 %buildroot%_man1dir/pw-inspector.1.bz2
 %_man1dir/pw-inspector*
 
 %changelog
+* Tue Dec 08 2026 Ilya Mashkin <oddity@altlinux.ru> 9.9-alt1
+- 9.9
+
 * Tue May 05 2026 Ilya Mashkin <oddity@altlinux.ru> 9.7-alt1
 - 9.7
 
