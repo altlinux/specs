@@ -13,7 +13,7 @@
 %endif
 
 Name: %bname-utils
-Version: 2.2.9
+Version: 2.3.1
 Release: alt1
 
 Summary: Utilities for managing NILFS v2 filesystems
@@ -39,7 +39,7 @@ Utilities to work with NILFS v2 filesystems.
 %package -n %lname
 Summary: NILFS v2 libraries
 Group: System/Libraries
-License: LGPLv2
+License: LGPL-2.0-or-later
 
 %description -n %lname
 This package contains shared code for %name and other utilities dealing
@@ -50,7 +50,7 @@ with NILFS v2 filesystems.
 Summary: NILFS v2 filesystem-specific headers
 Group: Development/C
 Requires: %lname%{?_disable_shared:-devel-static} = %version-%release
-License: LGPLv2
+License: LGPL-2.0-or-later
 
 %description -n %lname-devel
 This package contains the header files needed to develop NILFS v2
@@ -61,7 +61,7 @@ filesystem-specific programs.
 Summary: NILFS v2 static libraries
 Group: Development/C
 Requires: %lname-devel = %version-%release
-License: LGPLv2+
+License: LGPL-2.0-or-later
 
 %description -n %lname-devel-static
 This package contains NILFS v2 static libraries.
@@ -102,12 +102,11 @@ done
 %files
 %doc AUTHORS ChangeLog.*
 %config(noreplace) %_sysconfdir/%{bname}_cleanerd.conf
-/sbin/*
 %_sbindir/*
 %_bindir/*
-%_man1dir/*
-%_man5dir/*
-%_man8dir/*
+%_man1dir/*.1.*
+%_man5dir/*.5.*
+%_man8dir/*.8.*
 
 %if_enabled shared
 %files -n %lname
@@ -124,70 +123,63 @@ done
 %endif
 
 %changelog
+* Sun Dec 06 2026 Anton Midyukov <antohami@altlinux.org> 2.3.1-alt1
+- 2.3.1.
+
 * Tue Aug 15 2023 Anton Midyukov <antohami@altlinux.org> 2.2.9-alt1
-- 2.2.9
+- 2.2.9.
 
 * Mon Dec 06 2021 Anton Midyukov <antohami@altlinux.org> 2.2.8-alt1
-- 2.2.8
-- enable -ffat-lto-objects for build static
+- 2.2.8.
+- Enable -ffat-lto-objects for build static.
 
 * Thu Jan 18 2018 Michael Shigorin <mike@altlinux.org> 2.2.7-alt1
-- 2.2.7
-- minor spec cleanup
+- 2.2.7.
+- Minor spec cleanup.
 
 * Wed Apr 23 2014 Led <led@altlinux.ru> 2.2.0-alt2
-- upstream fixes
+- Upstream fixes.
 
 * Wed Apr 09 2014 Led <led@altlinux.ru> 2.2.0-alt1
-- 2.2.0
+- 2.2.0.
 
 * Sat Feb 01 2014 Led <led@altlinux.ru> 2.1.6-alt1
-- 2.1.6
+- 2.1.6.
 
 * Fri Oct 18 2013 Led <led@altlinux.ru> 2.1.5-alt2
-- cleanerd: fix wrong cleaner speed of manual clean mode
+- Cleanerd: fix wrong cleaner speed of manual clean mode.
 
 * Sun Jul 14 2013 Led <led@altlinux.ru> 2.1.5-alt1
-- 2.1.5
+- 2.1.5.
 
 * Thu Feb 14 2013 Led <led@altlinux.ru> 2.1.4-alt1
-- 2.1.4
-- fixed License for libraries
-- enabled static libraries
-- moved devel libraries to default %%_libdir
+- 2.1.4.
+- Fixed License for libraries.
+- Enabled static libraries.
+- Moved devel libraries to default %%_libdir.
 
 * Thu Jun 23 2011 Michael Shigorin <mike@altlinux.org> 2.0.23a-alt1
-- retrofitted upstream commit to fix m4/ nanoissue
-  (thx Ryusuke Konishi)
+- Retrofitted upstream commit to fix m4/ nanoissue
+  (thx Ryusuke Konishi).
 
 * Mon Jun 20 2011 Michael Shigorin <mike@altlinux.org> 2.0.23-alt2
-- fix build (thx led@)
+- Fix build (thx led@).
 
 * Thu May 19 2011 Michael Shigorin <mike@altlinux.org> 2.0.23-alt1
-- 2.0.23
+- 2.0.23.
 
 * Tue Apr 05 2011 Michael Shigorin <mike@altlinux.org> 2.0.21-alt1
-- 2.0.21 (closes: #25389)
+- 2.0.21 (closes: #25389).
 
 * Sun Feb 21 2010 Michael Shigorin <mike@altlinux.org> 2.0.15-alt1
-- 2.0.15 (trivial fixes)
-- dropped the (upstream) patch
+- 2.0.15 (trivial fixes).
+- Dropped the (upstream) patch.
 
 * Fri Nov 27 2009 Michael Shigorin <mike@altlinux.org> 2.0.14-alt2
-- fixed FTBFS (updated buildrequires)
-- minor spec cleanup
+- Fixed FTBFS (updated buildrequires).
+- Minor spec cleanup.
 
 * Wed Nov 04 2009 Michael Shigorin <mike@altlinux.org> 2.0.14-alt1
-- built for ALT Linux (starting off a fedora proposed package)
-- considerable spec cleanup
-- replaced patch/hacks with two upstream git commits
-
-* Thu Jul 30 2009 Eric Sandeen <sandeen@redhat.com> 2.0.14-2
-- Fix libuuid-devel dep, fix odd chown in make install
-
-* Wed Jul 29 2009 Eric Sandeen <sandeen@redhat.com> 2.0.14-1
-- New upstream release
-
-* Wed Jun 10 2009 Eric Sandeen <sandeen@redhat.com> 2.0.12-1
-- Initial fedora package
-
+- Built for ALT Linux (starting off a fedora proposed package)
+- Considerable spec cleanup.
+- Replaced patch/hacks with two upstream git commits.

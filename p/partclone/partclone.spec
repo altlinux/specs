@@ -6,10 +6,11 @@
 # configure: error: *** jfs depend library (libjfs) not found
 %def_disable jfs
 
-# raiserfs no longer supported by the Linux Kernel
+# raiserfs is disabled in the ALT Linux kernels 6.18+,
+# it is no longer supported by the mainline kernels 6.13+
 %def_disable reiserfs
 
-# raiser4 no longer supported by the Linux Kernel
+# raiser4 has never been supported by the mainline kernel
 %def_disable reiser4
 
 %def_enable xfs
@@ -19,17 +20,17 @@
 %def_enable checkfs
 
 Name: partclone
-Version: 0.3.47
-Release: alt3
+Version: 0.3.56
+Release: alt1
 
 Summary: File System Clone Utilities
-License: GPLv2+
+License: GPL-2.0-or-later
 Group: Archiving/Backup
 
-Url: https://partclone.org/
-Vcs: https://github.com/Thomas-Tsai/partclone.git
+URL: https://partclone.org/
+VCS: https://github.com/Thomas-Tsai/partclone.git
 # Upstream: http://sf.net/projects/partclone/files/
-Source: https://github.com/Thomas-Tsai/partclone/archive/%{version}/%{name}-%{version}.tar.gz
+Source: %name-%version.tar
 Patch0: partclone-0.3.47-build.patch
 
 BuildRequires: libblkid-devel
@@ -69,6 +70,7 @@ BuildRequires: libreiser4-devel
 
 # Checkfs requires
 %if_enabled checkfs
+BuildRequires: /proc
 BuildRequires: e2fsprogs
 BuildRequires: btrfs-progs
 BuildRequires: dosfstools
@@ -85,7 +87,7 @@ BuildRequires: exfatprogs
 %endif
 
 %if_enabled reiserfs
-BuildRequires: progsreiserfs
+BuildRequires: reiserfsprogs
 %endif
 
 %if_enabled reiser4
@@ -105,7 +107,7 @@ minix, f2fs,%{?_enable_reiserfs: reiserfs,}%{?_enable_reiser4: reiser4,}%{?_enab
 echo '#define git_version "%version"' > src/version.h
 
 %build
-%autoreconf
+%autoreconf -i -f
 sed -i -E 's/\r$//g' IMAGE_FORMATS.md
 # NB: Due to buggy configure checks --disable-somefeature options does not
 # switch off configure requirement for correspondent devel packages and
@@ -135,7 +137,6 @@ sed -i -E 's/\r$//g' IMAGE_FORMATS.md
 %install
 %makeinstall_std
 %find_lang %name
-mv -f %buildroot%_datadir/bash-completion/completions/%name{-completion,}
 
 %check
 %if_enabled checkfs
@@ -149,6 +150,9 @@ cd tests && make check
 %doc AUTHORS CONTRIBUTORS ChangeLog README.md IMAGE_FORMATS.md SECURITY_TESTING.md
 
 %changelog
+* Mon Dec 07 2026 Anton Midyukov <antohami@altlinux.org> 0.3.56-alt1
+- New version 0.3.56.
+
 * Sat Jun 13 2026 Anton Midyukov <antohami@altlinux.org> 0.3.47-alt3
 - NMU: fix build requirements to fix FTBFS.
 
