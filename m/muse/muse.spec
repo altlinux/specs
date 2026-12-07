@@ -1,5 +1,5 @@
 Name: muse
-Version: 4.3.0
+Version: 4.3.1
 Release: alt1
 
 Summary: MIDI/Audio sequencer
@@ -69,6 +69,9 @@ rm -fr %buildroot%_datadir/muse/pybridge
 %_man1dir/grepmidi.1*
 
 %changelog
+* Mon Dec 07 2026 Sergey Bolshakov <sbolshakov@altlinux.org> 4.3.1-alt1
+- 4.3.1 released
+
 * Tue Oct 20 2026 Sergey Bolshakov <sbolshakov@altlinux.org> 4.3.0-alt1
 - 4.3.0 released
 
