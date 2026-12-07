@@ -1,8 +1,8 @@
 %define _unpackaged_files_terminate_build 1
-%define abiversion 61
+%define abiversion 62
 
 Name: libfilezilla
-Version: 0.59.0
+Version: 0.60.0
 Release: alt1
 Summary: Small and modern C++ library
 License: GPL-2.0-or-later
@@ -126,6 +126,9 @@ LC_ALL=en_US.UTF-8 make check
 %_pkgconfigdir/%name.pc
 
 %changelog
+* Mon Dec 07 2026 Anton Farygin <rider@altlinux.org> 0.60.0-alt1
+- 0.59.0 -> 0.60.0
+
 * Tue Nov 17 2026 Anton Farygin <rider@altlinux.org> 0.59.0-alt1
 - 0.57.0 -> 0.59.0
 
