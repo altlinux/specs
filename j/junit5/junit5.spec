@@ -9,7 +9,7 @@
 
 Name: junit5
 Version: 5.14.4
-Release: alt3
+Release: alt4
 
 Summary: The programmer-friendly testing framework for Java and the JVM
 License: EPL-2.0
@@ -55,6 +55,7 @@ BuildRequires(pre): rpm-macros-java
 BuildRequires: java-21-openjdk-devel
 BuildRequires: maven-local
 BuildRequires: mvn(org.assertj:assertj-core)
+BuildRequires: mvn(org.apache.maven.plugins:maven-shade-plugin)
 BuildRequires: mvn(org.apache.maven.plugins:maven-antrun-plugin)
 BuildRequires: mvn(com.univocity:univocity-parsers)
 BuildRequires: mvn(info.picocli:picocli)
@@ -77,6 +78,9 @@ cp -p %SOURCE100 pom.xml
 cp -p %SOURCE200 junit-platform-commons/pom.xml
 cp -p %SOURCE201 junit-platform-console/pom.xml
 cp -p %SOURCE202 junit-platform-console-standalone/pom.xml
+install -Dpm644 -t junit-platform-console-standalone/src/main/resources/META-INF \
+    junit-platform-console/LICENSE-picocli.md \
+    junit-jupiter-params/LICENSE-univocity-parsers.md
 cp -p %SOURCE203 junit-platform-engine/pom.xml
 cp -p %SOURCE205 junit-platform-launcher/pom.xml
 cp -p %SOURCE206 junit-platform-runner/pom.xml
@@ -122,7 +126,50 @@ done
 %pom_add_dep info.picocli:picocli junit-platform-console
 %pom_add_dep com.univocity:univocity-parsers:2.5.4 junit-jupiter-params
 
-%pom_disable_module junit-platform-console-standalone
+# Assemble the executable console with the engines from this reactor.
+standalone=junit-platform-console-standalone
+# pom_add_dep prepends dependencies; preserve the engine discovery order.
+%pom_add_dep org.junit.vintage:junit-vintage-engine:%vintage_version \
+    "$standalone"
+%pom_add_dep org.junit.jupiter:junit-jupiter-params:%jupiter_version \
+    "$standalone"
+%pom_add_dep org.junit.jupiter:junit-jupiter-engine:%jupiter_version \
+    "$standalone"
+%pom_add_dep org.junit.platform:junit-platform-suite-engine:%platform_version \
+    "$standalone"
+%pom_add_dep org.junit.platform:junit-platform-console:%platform_version \
+    "$standalone"
+
+resource=org.apache.maven.plugins.shade.resource
+%pom_add_plugin org.apache.maven.plugins:maven-shade-plugin "$standalone" \
+    "<executions><execution>
+      <phase>package</phase>
+      <goals><goal>shade</goal></goals>
+      <configuration>
+        <filters><filter>
+          <artifact>*:*</artifact>
+          <excludes>
+            <exclude>**/module-info.class</exclude>
+            <exclude>META-INF/*.SF</exclude>
+            <exclude>META-INF/*.RSA</exclude>
+            <exclude>META-INF/*.DSA</exclude>
+          </excludes>
+        </filter></filters>
+        <transformers>
+          <transformer implementation='$resource.ServicesResourceTransformer'/>
+          <transformer implementation='$resource.ManifestResourceTransformer'>
+            <mainClass>org.junit.platform.console.ConsoleLauncher</mainClass>
+            <manifestEntries>
+              <Automatic-Module-Name>org.junit.platform.console.standalone</Automatic-Module-Name>
+              <Multi-Release>true</Multi-Release>
+              <Engine-Version-junit-jupiter>%jupiter_version</Engine-Version-junit-jupiter>
+              <Engine-Version-junit-vintage>%vintage_version</Engine-Version-junit-vintage>
+            </manifestEntries>
+          </transformer>
+        </transformers>
+      </configuration>
+    </execution></executions>"
+
 %pom_remove_dep org.junit.platform:junit-platform-reporting \
 	junit-platform-console
 
@@ -142,6 +189,9 @@ cp -pr \
 %doc *.md
 
 %changelog
+* Mon Dec 07 2026 Ivan Khanas <xeno@altlinux.org> 5.14.4-alt4
+- Package the standalone JUnit Platform console (Closes: #57053).
+
 * Tue Nov 24 2026 Ivan Khanas <xeno@altlinux.org> 5.14.4-alt3
 - Package the JUnit Platform Suite engine and aggregator.
 - Package the Kotlin assertion and argument extensions.

@@ -1,10 +1,11 @@
 %define _unpackaged_files_terminate_build 1
 %define javaver 17
+%define junit_console %_javadir/junit5/junit-platform-console-standalone.jar
 %def_without check
 
 Name: jtreg
 Version: 8.3+1
-Release: alt2
+Release: alt3
 
 Summary: Regression Test Harness for the OpenJDK platform: jtreg
 License: Apache-2.0
@@ -15,8 +16,6 @@ Vcs: https://github.com/openjdk/jtreg
 ExcludeArch: %ix86
 
 Source0: %name-%version.tar
-# Temporary solution while bug: 57053 is open
-Source1: junit-platform-console-standalone-6.0.1.jar
 Patch: %name-%version-alt.patch
 
 BuildRequires(pre): rpm-macros-java
@@ -29,9 +28,10 @@ BuildRequires: java-%javaver-openjdk-devel
 BuildRequires: beust-jcommander
 BuildRequires: google-guice
 BuildRequires: apiguardian
-BuildRequires: junit5
+BuildRequires: mvn(org.junit.platform:junit-platform-console-standalone)
 BuildRequires: make
 BuildRequires: zip
+Requires: mvn(org.junit.platform:junit-platform-console-standalone)
 
 %description
 This framework is intended primarily for regression tests. It can also
@@ -48,16 +48,17 @@ precompile any test classes.
 %prep
 %setup
 %autopatch -p1
-install -m 0644 %SOURCE1 %_builddir/%name-%version/
 
 %build
 cd make
 chmod +x build.sh
-./build.sh
+JUNIT_JAR=%junit_console ./build.sh
 
 %install
 find make/build/images/%name/lib/ -type f \
     -exec install -m 0644 -Dpvt %buildroot%_javadir/%name/lib/ {} \;
+
+ln -srf %buildroot%junit_console %buildroot%_javadir/%name/lib/
 
 install -D -m 0755 -t %buildroot%_bindir/ make/build/images/%name/bin/{jtreg,jtdiff}
 
@@ -78,7 +79,7 @@ mkdir -p %buildroot%_javadir/%name/{bin,doc}
 export JDKHOME=/usr/lib/jvm/java-%javaver-openjdk
 export JAVATEST_JAR=/usr/share/java/javatest.jar
 export ASMTOOLS_JAR=/usr/share/java/openjdk-asmtools/asmtools.jar
-export JUNIT_JARS=%SOURCE1
+export JUNIT_JARS=%junit_console
 export TESTNG_JARS=/usr/share/java/testng.jar
 export JCOMMANDER_JAR=/usr/share/java/beust-jcommander/jcommander.jar
 export GOOGLE_GUICE_JAR=/usr/share/java/guice/google-guice.jar
@@ -97,6 +98,9 @@ make test
 %doc LICENSE README.md
 
 %changelog
+* Mon Dec 07 2026 Ivan Khanas <xeno@altlinux.org> 8.3+1-alt3
+- Use the system JUnit Platform console instead of the bundled JAR.
+
 * Fri Aug 7 2026 Timofei Fedotov <sovtouch@altlinux.org> 8.3+1-alt2
 - Replaced hardcoded paths and versions with dynamic lookups.
 

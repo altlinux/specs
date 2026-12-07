@@ -2,7 +2,7 @@
 
 Name:    projectlibre
 Version: 1.9.8
-Release: alt3
+Release: alt4
 
 Summary: ProjectLibre - The open source replacement of Microsoft Project
 License: CPAL
@@ -120,6 +120,9 @@ install -Dm0644 projectlibre_build/resources/%name.png %buildroot%_pixmapsdir/%n
 %_pixmapsdir/*
 
 %changelog
+* Mon Dec 07 2026 Ivan Khanas <xeno@altlinux.org> 1.9.8-alt4
+- Fix the project information and working calendar dialogs (Closes: #61032).
+
 * Fri Sep 25 2026 Anton Meleshnikov <alton@altlinux.org> 1.9.8-alt3
 - Fixed build with vendor itext and jakarta-poi.
 

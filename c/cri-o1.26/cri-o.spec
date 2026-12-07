@@ -17,7 +17,7 @@
 
 Name: %prog_name%cri_o_major.%cri_o_minor
 Version: %cri_o_major.%cri_o_minor.%cri_o_patch
-Release: alt5
+Release: alt6
 Summary: Kubernetes Container Runtime Interface for OCI-based containers
 Group: Development/Other
 License: Apache-2.0
@@ -45,6 +45,7 @@ BuildRequires(pre): rpm-build-golang
 BuildRequires(pre): golang >= 1.19
 BuildRequires: glib2-devel
 BuildRequires: glibc-devel-static
+BuildRequires: libatomic-devel-static
 BuildRequires: libbtrfs-devel
 BuildRequires: libdevmapper-devel
 BuildRequires: libgpgme-devel libassuan-devel
@@ -138,6 +139,9 @@ install -p -m 644 contrib/cni/99-loopback.conflist %buildroot%_sysconfdir/cni/ne
 %_datadir/zsh/site-functions/*
 
 %changelog
+* Mon Dec 07 2026 Ivan Khanas <xeno@altlinux.org> 1.26.4-alt6
+- Set the default container process limit to unlimited (Closes: #57892).
+
 * Thu May 08 2025 Alexander Stepchenko <geochip@altlinux.org> 1.26.4-alt5
 - Fix systemd service disabling before package deletion (Closes: #49768)
 

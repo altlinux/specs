@@ -17,7 +17,7 @@
 
 Name: %prog_name%cri_o_major.%cri_o_minor
 Version: %cri_o_major.%cri_o_minor.%cri_o_patch
-Release: alt2
+Release: alt3
 Summary: Kubernetes Container Runtime Interface for OCI-based containers
 Group: Development/Other
 License: Apache-2.0
@@ -27,6 +27,7 @@ ExclusiveArch: %go_arches
 
 Source: %name-%version.tar
 Patch1: .gear/cri-o-vendored-cilium-ebpf-loongarch64-support.patch
+Patch2: .gear/cri-o-1.27.8-alt-pids-limit-default.patch
 
 Provides: %prog_name = %EVR
 Conflicts: %prog_name < %EVR
@@ -45,6 +46,7 @@ BuildRequires(pre): rpm-build-golang
 BuildRequires(pre): golang >= 1.20
 BuildRequires: glib2-devel
 BuildRequires: glibc-devel-static
+BuildRequires: libatomic-devel-static
 BuildRequires: libbtrfs-devel
 BuildRequires: libdevmapper-devel
 BuildRequires: libgpgme-devel libassuan-devel
@@ -62,6 +64,7 @@ Provides: cri-runtime
 %prep
 %setup
 %patch1 -p1
+%patch2 -p1
 
 sed -i 's/\/local//' contrib/systemd/crio.service
 sed -i 's/\/local//' contrib/systemd/crio-wipe.service
@@ -138,6 +141,9 @@ install -p -m 644 contrib/cni/99-loopback.conflist %buildroot%_sysconfdir/cni/ne
 %_datadir/zsh/site-functions/*
 
 %changelog
+* Mon Dec 07 2026 Ivan Khanas <xeno@altlinux.org> 1.27.8-alt3
+- Set the default container process limit to unlimited.
+
 * Thu May 08 2025 Alexander Stepchenko <geochip@altlinux.org> 1.27.8-alt2
 - Fix systemd service disabling before package deletion (Closes: #49768)
 

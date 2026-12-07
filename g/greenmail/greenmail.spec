@@ -3,8 +3,8 @@
 %define greenmail_webapp_dir %_datadir/%name
 
 Name: greenmail
-Version: 2.1.8
-Release: alt3
+Version: 2.1.17
+Release: alt1
 
 Summary: Email test server for integration tests
 License: Apache-2.0
@@ -17,12 +17,15 @@ Source0: %name-%version.tar
 Source1: greenmail
 Source2: greenmail-webapp
 Source3: greenmail-standalone.classpath
+Patch0: greenmail-ephemeral-tls.patch
 
 BuildRequires(pre): rpm-macros-java
 BuildRequires: /proc
 BuildRequires: rpm-build-java
 BuildRequires: jpackage-17-compat
 BuildRequires: maven-local
+BuildRequires: mvn(org.bouncycastle:bcpkix-jdk18on)
+BuildRequires: mvn(org.bouncycastle:bcprov-jdk18on)
 BuildRequires: maven-war-plugin
 BuildRequires: jackson-bom
 BuildRequires: maven-failsafe-plugin
@@ -94,6 +97,7 @@ GreenMail integration helpers for JUnit 5 tests.
 
 %prep
 %setup
+%patch0 -p1
 
 # Spring modules are not available in target repository.
 %pom_disable_module greenmail-spring pom.xml
@@ -107,6 +111,11 @@ GreenMail integration helpers for JUnit 5 tests.
 
 sed -i 's|<artifactId>jakarta.mail</artifactId>|<artifactId>angus-mail</artifactId>|g' pom.xml greenmail-core/pom.xml
 
+# The system provider and PKIX modules are packaged without the upstream BOM.
+%pom_remove_dep org.bouncycastle:bc-jdk18on-bom
+%pom_xpath_inject "pom:dependency[pom:groupId='org.bouncycastle']" \
+    '<version>any</version>' greenmail-core
+
 # Parent POM is only a build aggregator.
 %mvn_package :greenmail-parent __noinstall
 
@@ -115,7 +124,8 @@ sed -i 's|<artifactId>jakarta.mail</artifactId>|<artifactId>angus-mail</artifact
 
 %build
 # Skip tests because of no network access.
-%mvn_build -s -j -f
+%mvn_build -s -j -f -- \
+    -Dproject.build.outputTimestamp="$(stat -c %%Y README.md)"
 
 %install
 %mvn_install
@@ -149,6 +159,10 @@ chmod 0755 %buildroot%_bindir/greenmail-webapp
 %files junit4 -f .mfiles-greenmail-junit4
 %files junit5 -f .mfiles-greenmail-junit5
 %changelog
+* Mon Dec 07 2026 Ivan Khanas <xeno@altlinux.org> 2.1.17-alt1
+- New version.
+- Generate the default TLS identity in memory (Closes: #60792).
+
 * Thu Nov 19 2026 Ivan Khanas <xeno@altlinux.org> 2.1.8-alt3
 - Fix FTBFS: Use Jakarta Servlet in the webapp.
 
