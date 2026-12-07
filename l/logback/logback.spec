@@ -1,5 +1,5 @@
 Name:           logback
-Version:        1.6.7
+Version:        1.6.8
 Release:        alt1
 
 Summary:        The reliable, generic, fast and flexible logging framework for Java
@@ -12,8 +12,9 @@ Source0:        %name-%version.tar
 
 Patch0:         jline-module-name.patch
 
-BuildRequires(pre):  maven-local
+BuildRequires(pre):  rpm-macros-java
 BuildRequires:  java-21-openjdk-devel
+BuildRequires:  maven-local
 
 BuildRequires:  mvn(org.apache.felix:maven-bundle-plugin)
 BuildRequires:  mvn(org.codehaus.janino:janino)
@@ -99,6 +100,7 @@ Kryo serialization support for the Logback Classic module.
 
 %build
 
+# Tests need the unavailable SLF4J test JAR and several other dependencies
 %mvn_build -f -s
 
 %install
@@ -115,6 +117,9 @@ Kryo serialization support for the Logback Classic module.
 %files classic-kryo -f .mfiles-classic-kryo
 
 %changelog
+* Wed Dec 02 2026 Evgeniy Serov <scala@altlinux.org> 1.6.8-alt1
+- Automatically updated to 1.6.8.
+
 * Sat Nov 14 2026 Ivan Khanas <xeno@altlinux.org> 1.6.7-alt1
 - New version.
 
