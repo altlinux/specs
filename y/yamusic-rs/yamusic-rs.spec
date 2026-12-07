@@ -1,5 +1,5 @@
 Name: yamusic-rs
-Version: 1.1.11
+Version: 1.2.0
 Release: alt1
 
 Summary: Unofficial Yandex Music desktop client written in Rust
@@ -49,6 +49,12 @@ an equalizer, MPRIS integration and lyrics, without Electron.
 %conf
 %ifdef bootstrap
 cargo vendor
+# Patched slint crates live under vendor/ as [patch.crates-io] path
+# deps without .cargo-checksum.json; the directory source cargo builds
+# for vendored-sources requires a checksum file in every member dir.
+for d in vendor/i-slint-core vendor/i-slint-compiler; do
+	test -d "$d" && echo '{"files":{}}' > "$d/.cargo-checksum.json"
+done
 tar cf %SOURCE1 .cargo vendor
 # find out required skia version
 skia_ver=$(sed -n '/^\[package.metadata\]/,/^\[/p' \
@@ -87,6 +93,9 @@ done
 %_iconsdir/hicolor/*/apps/%name.png
 
 %changelog
+* Mon Dec 07 2026 Sergey Bolshakov <sbolshakov@altlinux.org> 1.2.0-alt1
+- 1.2.0 released
+
 * Mon Nov 30 2026 Sergey Bolshakov <sbolshakov@altlinux.org> 1.1.11-alt1
 - 1.1.11 released
 
