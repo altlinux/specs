@@ -13,8 +13,8 @@
 %def_with xslt
 
 Name: angie
-Version: 1.12.4
-Release: alt1
+Version: 1.12.6
+Release: alt2
 
 Summary: Efficient, powerful and scalable reverse proxy and web server
 License: BSD-2-Clause
@@ -75,14 +75,15 @@ Requires: angie = %EVR
 Perl for Angie
 %endif
 
+%if_with xslt
 %package xslt
 Summary: XSLT module for Angie
 Group: System/Servers
-%def_with xslt
 Requires: angie = %EVR
 
 %description xslt
 XSLT module for Angie
+%endif
 
 %prep
 %setup -a1
@@ -90,16 +91,17 @@ XSLT module for Angie
 
 # https://en.angie.software/angie/docs/installation/sourcebuild/#paths
 %build
-export PERL_MM_OPT=INSTALLSITEARCH=%perlpath
+export PERL_MM_OPT='INSTALLSITEARCH=%perlpath NO_PACKLIST=1 NO_PERLLOCAL=1'
 ./configure \
   --prefix=/ \
-  --group=%angie_user \
+  --group=%angie_group \
   --user=%angie_user \
   --conf-path=%angie_etc/angie.conf \
-  --error-log-path=%angie_log/errors.log \
+  --error-log-path=%angie_log/error.log \
   --http-client-body-temp-path=%angie_spool/tmp/client \
   --http-fastcgi-temp-path=%angie_spool/tmp/fastcgi \
   --http-log-path=%angie_log/access.log \
+  --http-proxy-temp-path=%angie_spool/tmp/proxy \
   --http-scgi-temp-path=%angie_spool/tmp/scgi \
   --http-uwsgi-temp-path=%angie_spool/tmp/uwsgi \
   --lock-path=%_var/run/angie.lock \
@@ -133,6 +135,7 @@ export PERL_MM_OPT=INSTALLSITEARCH=%perlpath
   --with-mail \
   --with-mail_ssl_module \
   --with-stream \
+  --with-stream_acme_module `#angie` \
   --with-stream_mqtt_preread_module `#angie` \
   --with-stream_rdp_preread_module `#angie` \
   --with-stream_realip_module `#angie` \
@@ -154,18 +157,13 @@ mkdir -p \
   %buildroot%angie_log \
   %buildroot%angie_spool/tmp/{client,proxy,fastcgi,scgi,uwsgi} \
   %buildroot%_datadir/angie/html \
-  %buildroot%_lockdir/angie \
   %buildroot%modpath \
   #
 
 %makeinstall_std
 
-%if_with perl
-rm -rf %buildroot%perlpath/auto/nginx/.packlist \
-       %buildroot%perlpath/*-linux-thread-multi
-%endif
-
-for s in %buildroot/%modpath/*.so; do
+for s in %buildroot%modpath/*.so; do
+  [ -f "$s" ] || continue
   fn=${s##*/}
   module=${fn%%.so}
   module=${module#ngx_}
@@ -183,8 +181,9 @@ install -Dpm 644 dist/default.conf \
 
 install -Dpm 644 dist/example.conf \
   -t %buildroot%_sysconfdir/angie/stream.d
+# Use a new basename: older RPMs used logrotate.d/angie as a directory.
 install -Dpm 644 dist/angie.logrotate \
-  -t %buildroot%_sysconfdir/logrotate.d/angie
+  %buildroot%_sysconfdir/logrotate.d/angie.conf
 
 mv %buildroot/html/{50x.html,index.html} \
    %buildroot%_datadir/angie/html
@@ -196,14 +195,14 @@ mv %buildroot/html/{50x.html,index.html} \
   -g %angie_group -G _webserver -d /dev/null -s /dev/null -n %angie_user \
   2> /dev/null > /dev/null ||:
 
+%post
+%post_systemd angie.service
+
 %preun
 %systemd_preun angie.service
 
-%postun
-%systemd_postun angie.service
-
 %files
-%doc README.rst
+%doc README.rst LICENSE
 %config(noreplace) %angie_etc/angie.conf
 %config(noreplace) %angie_etc/fastcgi.conf
 %config(noreplace) %angie_etc/fastcgi_params
@@ -212,9 +211,8 @@ mv %buildroot/html/{50x.html,index.html} \
 %config(noreplace) %angie_etc/prometheus_all.conf
 %config(noreplace) %angie_etc/scgi_params
 %config(noreplace) %angie_etc/uwsgi_params
-%config(noreplace) %_sysconfdir/logrotate.d/angie
-%dir %attr(0700,root,root) %_lockdir/angie
-%dir %attr(1770,root,%angie_group) %angie_log
+%config(noreplace) %_sysconfdir/logrotate.d/angie.conf
+%dir %attr(0750,root,%angie_group) %angie_log
 %dir %attr(1770,root,%angie_group) %angie_spool
 %dir %attr(1770,root,%angie_group) %angie_spool/tmp
 %dir %attr(1770,root,%angie_group) %angie_spool/tmp/client
@@ -223,8 +221,13 @@ mv %buildroot/html/{50x.html,index.html} \
 %dir %attr(1770,root,%angie_group) %angie_spool/tmp/scgi
 %dir %attr(1770,root,%angie_group) %angie_spool/tmp/uwsgi
 %dir %angie_etc
+%dir %angie_etc/conf-available.d
+%dir %angie_etc/conf-enabled.d
 %dir %angie_etc/http.d
 %dir %angie_etc/modules-available.d
+%dir %angie_etc/modules-enabled.d
+%dir %angie_etc/sites-available.d
+%dir %angie_etc/sites-enabled.d
 %dir %angie_etc/stream.d
 %dir %_datadir/angie
 %dir %_libdir/angie
@@ -264,11 +267,21 @@ mv %buildroot/html/{50x.html,index.html} \
 %perlpath
 %endif
 
+%if_with xslt
 %files xslt
 %config(noreplace) %angie_etc/modules-available.d/http_xslt_filter.conf
 %modpath/ngx_http_xslt_filter_module.so
+%endif
 
 %changelog
+* Mon Dec 07 2026 Anton Farygin <rider@altlinux.org> 1.12.6-alt2
+- Fixed the proxy temporary path and the logrotate configuration.
+- Aligned the systemd unit and enabled configuration directories with nginx.
+- Fixed builds without dynamic modules and removed Perl install metadata.
+
+* Mon Dec 07 2026 Anton Farygin <rider@altlinux.org> 1.12.6-alt1
+- 1.12.4 -> 1.12.6
+
 * Sun Nov 08 2026 Anton Farygin <rider@altlinux.org> 1.12.4-alt1
 - 1.12.1 -> 1.12.4
 - Switched from LibreSSL to system OpenSSL to support variables in
