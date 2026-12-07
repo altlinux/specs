@@ -5,7 +5,7 @@
 %def_with check
 
 Name: python3-module-%oname
-Version: 5.1.2
+Version: 5.1.3
 Release: alt1
 
 Summary: The Reportlab Toolkit
@@ -73,6 +73,9 @@ popd
 %doc docs/build/html docs/userguide demos
 
 %changelog
+* Mon Dec 07 2026 Vitaly Lipatov <lav@altlinux.ru> 5.1.3-alt1
+- new version 5.1.3
+
 * Sat Nov 28 2026 Vitaly Lipatov <lav@altlinux.ru> 5.1.2-alt1
 - new version 5.1.2
 
