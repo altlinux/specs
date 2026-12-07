@@ -7,7 +7,7 @@
 
 Name: rapidjson
 Version: 1.1.0
-Release: alt9.git473553bd
+Release: alt10.git473553bd
 
 Summary: Fast JSON parser and generator for C++
 
@@ -23,6 +23,7 @@ Patch1: rapidjson-1.1.0-do_not_include_gtest_src_dir.patch
 
 BuildRequires(pre): rpm-macros-cmake
 BuildRequires(pre): rpm-macros-valgrind
+BuildRequires: rpm-build-cmake
 BuildRequires: cmake gcc-c++
 BuildRequires: libgtest-devel
 %{?_enable_valgrind:BuildRequires: valgrind}
@@ -110,11 +111,10 @@ cp -a example examples
 find . -type f -name 'CMakeLists.txt' -print0 |
 	xargs -r0 sed -i -e's![ \t]*-march=native!!g' -e's![ \t]*-Werror!!g'
 
-# c++11 does not work with gtest 1.13+
-sed -i 's/ -std=c++11//' CMakeLists.txt
-
 %build
 %cmake \
+    -DRAPIDJSON_BUILD_CXX11=OFF \
+    -DCMAKE_CXX_STANDARD=17 \
     -DDOC_INSTALL_DIR=%_docdir/%name-doc-%version \
     -DGTESTSRC_FOUND=TRUE \
     -DGTEST_SOURCE_DIR=.
@@ -149,6 +149,10 @@ find %buildroot -type f -name 'CMake*.txt' -print0 |
 %endif # docs
 
 %changelog
+* Mon Dec 07 2026 Valery Zabrovsky <brow@altlinux.org> 1.1.0-alt10.git473553bd
+- Fix tests by rebuild with -std=c++17.
+- Add BR: rpm-build-cmake.
+
 * Sun Jan 11 2026 Anton Midyukov <antohami@altlinux.org> 1.1.0-alt9.git473553bd
 - Fix RapidJSONConfig.cmake (Closes: 57462).
 
