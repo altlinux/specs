@@ -1,5 +1,5 @@
 Name: alterator-module-backend3
-Version: 0.3.0
+Version: 0.4.0
 Release: alt1
 
 Summary: Module for using backend3 scripts
@@ -33,6 +33,15 @@ Alterator-manager module for using backend3 scripts.
 /usr/libexec/alterator/*
 
 %changelog
+* Mon Dec 07 2026 Ivan Savin <svn17@altlinux.org> 0.4.0-alt1
+- ci(svace): update (shishkovna@).
+- Fix unescape strings in backend3 output (the-nexi@).
+- Feat support legacy list forms in output (the-nexi@).
+- Fix invalid UTF-8 in backend3 output (the-nexi@).
+- Fix double reply after a fast (the-nexi@).
+- Fix wait for full reply without trailing newline (the-nexi@).
+- Fix deadlock in is_module_busy() (the-nexi@).
+
 * Thu Nov 12 2026 Ivan Savin <svn17@altlinux.org> 0.3.0-alt1
 - Update svace workflow (shishkovna@).
 - Add allowed_parameters and immutable_defaults to method descriptors to
