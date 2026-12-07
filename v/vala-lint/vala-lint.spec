@@ -9,7 +9,7 @@
 
 Name: vala-lint
 Version: 0.1.0
-Release: alt2.34124fb3.1
+Release: alt3.34124fb3.1
 Epoch: 1
 
 Summary: Check code-style of Vala code files
@@ -109,6 +109,9 @@ ln -s %app_id %buildroot%_bindir/%name
 %_datadir/gir-1.0/%gir_vlint_name-%api_version.gir
 
 %changelog
+* Sun Dec 06 2026 Vladimir Romanov <rirusha@altlinux.org> 1:0.1.0-alt3.34124fb3.1
+- Fixed a discrepancy between the linter and the vala documentation.
+
 * Sun Nov 29 2026 Vladimir Romanov <rirusha@altlinux.org> 1:0.1.0-alt2.34124fb3.1
 - New snapshot.
 
