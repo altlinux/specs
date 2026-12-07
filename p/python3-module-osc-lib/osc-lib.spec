@@ -3,7 +3,7 @@
 %def_with docs
 
 Name: python3-module-%oname
-Version: 4.7.0
+Version: 4.7.1
 Release: alt1
 
 Summary: OpenStackClient Library
@@ -116,6 +116,9 @@ install -pDm 644 man/openstackclientclibase.1 %buildroot%_man1dir/openstackclien
 %endif
 
 %changelog
+* Mon Dec 07 2026 Vitaly Lipatov <lav@altlinux.ru> 4.7.1-alt1
+- New version 4.7.1
+
 * Wed Oct 28 2026 Vitaly Lipatov <lav@altlinux.ru> 4.7.0-alt1
 - New version 4.7.0
 - Fix build with current openstacksdk.
