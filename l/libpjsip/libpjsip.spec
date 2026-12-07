@@ -1,6 +1,6 @@
 Name: libpjsip
 Version: 2.18
-Release: alt1
+Release: alt2
 
 Summary: Libraries for building embedded/non-embedded VoIP applications
 
@@ -50,7 +50,7 @@ Header information for:
            --with-external-speex  \
            --with-external-srtp   \
            --enable-sound         \
-           --enable-resample      \
+           --enable-speex-resample \
            --disable-video        \
            --disable-v4l2         \
            --disable-libyuv       \
@@ -80,7 +80,6 @@ find %buildroot%_libdir -type f -name '*.a' -delete
 %_libdir/libpjsip.so.2
 %_libdir/libpjsua.so.2
 %_libdir/libpjsua2.so.2
-%_libdir/libresample.so.2
 
 %files devel
 %_libdir/lib*.so
@@ -102,6 +101,9 @@ find %buildroot%_libdir -type f -name '*.a' -delete
 %_pkgconfigdir/libpjproject.pc
 
 %changelog
+* Thu Dec 03 2026 Vitaly Lipatov <lav@altlinux.ru> 2.18-alt2
+- use speexdsp resampler instead of bundled libresample (conflicted with it)
+
 * Thu Dec 03 2026 Vitaly Lipatov <lav@altlinux.ru> 2.18-alt1
 - new version 2.18
 
