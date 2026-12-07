@@ -4,8 +4,8 @@
 %define python3_name python3-module-notcurses
 
 Name: notcurses
-Version: 3.0.17
-Release: alt2
+Version: 3.0.18
+Release: alt1
 
 Summary: Character graphics and TUI library
 License: Apache-2.0
@@ -184,6 +184,9 @@ rm -r %buildroot%_defaultdocdir/notcurses
 %python3_sitelibdir/*.so
 
 %changelog
+* Mon Dec 07 2026 Evgeniy Martynenko <enimalojd@altlinux.org> 3.0.18-alt1
+- New version (3.0.18).
+
 * Wed Jul 29 2026 Evgeniy Martynenko <enimalojd@altlinux.org> 3.0.17-alt2
 - Cleaned up the spec file.
 
