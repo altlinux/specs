@@ -3,7 +3,7 @@
 %def_with check
 
 Name: python3-module-%oname
-Version: 3.0.2
+Version: 4.0.0
 Release: alt1
 
 Summary: A pure python, thread-safe, minimalistic and pythonic RabbitMQ client library
@@ -49,6 +49,9 @@ libraries.
 %python3_sitelibdir/%oname-%version.dist-info
 
 %changelog
+* Mon Dec 07 2026 Anton Vyatkin <toni@altlinux.org> 4.0.0-alt1
+- New version 4.0.0.
+
 * Wed Sep 09 2026 Anton Vyatkin <toni@altlinux.org> 3.0.2-alt1
 - New version 3.0.2.
 
