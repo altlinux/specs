@@ -2,7 +2,7 @@
 
 Name: mattermost-desktop
 Version: 6.4.0
-Release: alt1
+Release: alt2
 
 Summary: Mattermost desktop client
 License: Apache-2.0
@@ -15,6 +15,7 @@ Source1: node_modules.tar
 Source2: %name.desktop
 
 Patch0: system-electron-integration.patch
+Patch1: disable-update-notifications.patch
 
 ExcludeArch: %ix86
 
@@ -87,5 +88,8 @@ install -Dpm0644 src/assets/linux/app_icon.png \
 %_iconsdir/hicolor/512x512/apps/%name.png
 
 %changelog
+* Mon Dec 07 2026 Evgeniy Serov <scala@altlinux.org> 6.4.0-alt2
+- Disable update checks.
+
 * Tue Dec 01 2026 Evgeniy Serov <scala@altlinux.org> 6.4.0-alt1
 - Initial build for Sisyphus.
