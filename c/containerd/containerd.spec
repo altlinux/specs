@@ -3,7 +3,7 @@
 %global __find_debuginfo_files %nil
 %global _unpackaged_files_terminate_build 1
 
-%global commit      6f589cf13dc01a5b493911355427e05b2ff005d7
+%global commit      4c315d1b6e22360ebab31214e9e4302f503988df
 %global shortcommit %(c=%{commit}; echo ${c:0:7})
 
 %set_verify_elf_method unresolved=no
@@ -11,7 +11,7 @@
 %brp_strip_none %_bindir/*
 
 Name:		containerd
-Version:	2.3.7
+Version:	2.4.3
 Release:	alt1
 Summary:	A daemon to control runC
 
@@ -86,6 +86,9 @@ install -p -D -m 0644 %SOURCE4 %buildroot%_sysconfdir/%name/config.toml
 %_man8dir/*
 
 %changelog
+* Mon Dec 07 2026 Ivan Khanas <xeno@altlinux.org> 2.4.3-alt1
+- New version.
+
 * Thu Oct 15 2026 Ivan Khanas <xeno@altlinux.org> 2.3.7-alt1
 - New version.
 

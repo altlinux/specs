@@ -7,11 +7,11 @@
 %global servicename     docker
 
 %global import_path %{provider}.%{provider_tld}/%{project}/%{repo}
-%global commit      b26fb77d3e7b01f9d21b89539c1ab428f5ca431f
+%global commit      54cd494d0b39abfc7a958fcc876f706271f8b909
 %global shortcommit %(c=%{commit}; echo ${c:0:7})
 
 Name:    docker-engine
-Version: 29.9.1
+Version: 29.10.1
 Release: alt1
 Summary: The open-source application container engine
 License: Apache-2.0
@@ -145,6 +145,9 @@ exit 0
 %dir %{_sharedstatedir}/docker
 
 %changelog
+* Mon Dec 07 2026 Ivan Khanas <xeno@altlinux.org> 29.10.1-alt1
+- New version.
+
 * Thu Oct 15 2026 Ivan Khanas <xeno@altlinux.org> 29.9.1-alt1
 - New version.
 

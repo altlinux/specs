@@ -6,11 +6,11 @@
 %global repo            cli
 
 %global import_path %{provider}.%{provider_tld}/%{project}/%{repo}
-%global commit      dfc520dcc28994c4c699b9b219fd2f5a6bcec0ff
+%global commit      c48360f51c53d2029ab6721ad4d012f9e14df846
 %global shortcommit %(c=%{commit}; echo ${c:0:7})
 
 Name:       docker-cli
-Version:    29.9.1
+Version:    29.10.1
 Release: alt1
 Summary: Docker CLI
 License: Apache-2.0
@@ -94,6 +94,9 @@ install -d %{buildroot}%{_libexecdir}/docker/cli-plugins
 %dir %{_libexecdir}/docker/cli-plugins
 
 %changelog
+* Mon Dec 07 2026 Ivan Khanas <xeno@altlinux.org> 29.10.1-alt1
+- New version.
+
 * Thu Oct 15 2026 Ivan Khanas <xeno@altlinux.org> 29.9.1-alt1
 - New version.
 
