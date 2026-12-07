@@ -1,5 +1,5 @@
 Name: python3-module-zstandard
-Version: 0.25.0
+Version: 0.26.0
 Release: alt1
 
 Summary: Python bindings for zstandard compression library
@@ -40,6 +40,9 @@ rm -r zstandard
 %python3_sitelibdir/zstandard-%version.dist-info
 
 %changelog
+* Mon Dec 07 2026 Sergey Bolshakov <sbolshakov@altlinux.org> 0.26.0-alt1
+- 0.26.0 released
+
 * Mon Oct 06 2025 Sergey Bolshakov <sbolshakov@altlinux.org> 0.25.0-alt1
 - 0.25.0 released
 
