@@ -162,7 +162,7 @@
 
 Name: qemu
 Version: 10.2.4
-Release: alt2
+Release: alt3
 
 Summary: QEMU CPU Emulator
 License: BSD-2-Clause AND BSD-3-Clause AND GPL-2.0-only AND GPL-2.0-or-later AND LGPL-2.1-or-later AND MIT
@@ -1500,6 +1500,9 @@ groupadd -r -f %_group
 %exclude %docdir/LICENSE
 
 %changelog
+* Mon Dec 07 2026 Ivan A. Melnikov <iv@altlinux.org> 10.2.4-alt3
+- Backport upstream fix for building on loongarch64 with gcc16.
+
 * Thu Sep 24 2026 Alexey Shabalin <shaba@altlinux.org> 10.2.4-alt2
 - Update vitastor block driver from vitastor/3.2.1.
 
