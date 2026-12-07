@@ -1,5 +1,5 @@
 Name: jpegoptim
-Version: 1.5.6
+Version: 1.5.7
 Release: alt1
 
 Summary: Utility to optimize jpeg files
@@ -35,6 +35,9 @@ maximum quality factor.
 %doc README
 
 %changelog
+* Mon Dec 07 2026 Yuri N. Sedunov <aris@altlinux.org> 1.5.7-alt1
+- 1.5.7
+
 * Mon Sep 15 2025 Yuri N. Sedunov <aris@altlinux.org> 1.5.6-alt1
 - 1.5.6
 

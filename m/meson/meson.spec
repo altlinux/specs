@@ -13,7 +13,7 @@
 
 Name: meson
 Version: %ver_major.1
-Release: alt1
+Release: alt1.1
 
 Summary: High productivity build system
 Group: Development/Python3
@@ -140,6 +140,10 @@ MESON_PRINT_TEST_OUTPUT=1 ./run_tests.py
 %endif
 
 %changelog
+* Sun Dec 06 2026 Yuri N. Sedunov <aris@altlinux.org> 1.12.1-alt1.1
+- meson.macros:
+  added %meson_test_prereq macro for tests with "build_by_default: false."
+
 * Sat Sep 26 2026 Yuri N. Sedunov <aris@altlinux.org> 1.12.1-alt1
 - 1.12.1
 
