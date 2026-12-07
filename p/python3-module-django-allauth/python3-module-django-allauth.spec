@@ -5,7 +5,7 @@
 %def_with check
 
 Name: python3-module-%pypi_name
-Version: 65.22.1
+Version: 65.23.1
 Release: alt1
 Summary: Integrated set of Django applications for account authentication
 License: MIT
@@ -25,10 +25,12 @@ BuildRequires(pre): rpm-build-pyproject
 %pyproject_builddeps_build
 %if_with check
 BuildRequires: python3-module-django-dbbackend-sqlite3
+BuildRequires: python3-module-cryptography
 #not packaged in Sisyphus
 %add_pyproject_deps_check_filter django-ninja
 %add_pyproject_deps_check_filter djlint
 %add_pyproject_deps_check_filter pylsp-rope
+%pyproject_builddeps_metadata_extra headless
 %pyproject_builddeps_check
 %endif
 
@@ -65,6 +67,9 @@ export DJANGO_SETTINGS_MODULE=tests.projects.account_only.settings
 %python3_sitelibdir/%{pyproject_distinfo %pypi_name}/
 
 %changelog
+* Mon Dec 07 2026 Evgeniy Martynenko <enimalojd@altlinux.org> 65.23.1-alt1
+- New version (65.23.1).
+
 * Mon Nov 16 2026 Evgeniy Martynenko <enimalojd@altlinux.org> 65.22.1-alt1
 - New version (65.22.1).
 
