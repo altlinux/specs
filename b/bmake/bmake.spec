@@ -1,6 +1,6 @@
 Name: bmake
 Version: 20260912
-Release: alt1
+Release: alt2
 
 Summary: The NetBSD make(1) tool
 
@@ -9,7 +9,8 @@ Group: Development/Tools
 Url: ftp://ftp.NetBSD.org/pub/NetBSD/misc/sjg/
 
 Source: %name-%version.tar.gz
-BuildRequires: tcsh pdksh bc
+Patch1: bmake-cmd-interrupt-test.patch
+BuildRequires: tcsh bc
 
 #Requires: pkgsrc-mk-files
 
@@ -29,6 +30,7 @@ Please install mk-files or pkgsrc-mk-files to use bmake.
 
 %prep
 %setup -n %name
+%patch1 -p1
 
 %build
 unset MAKEFLAGS
@@ -51,6 +53,10 @@ install -pDm755 Linux/bmake %buildroot%_bindir/bmake
 %dir %_datadir/mk/
 
 %changelog
+* Wed Nov 25 2026 Vitaly Lipatov <lav@altlinux.ru> 20260912-alt2
+- drop pdksh from BuildRequires (pdksh is removed)
+- make interrupt test independent of build process-group behavior
+
 * Mon Oct 12 2026 Vitaly Lipatov <lav@altlinux.ru> 20260912-alt1
 - new version 20260912
 
