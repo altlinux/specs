@@ -5,7 +5,7 @@
 %endif
 
 Name: starship
-Version: 1.27.0
+Version: 1.28.0
 Release: alt1
 Summary: The minimal, blazing-fast, and infinitely customizable prompt for any shell
 License: ISC
@@ -56,6 +56,9 @@ cargo test -- --skip expiration_date_set
 %doc LICENSE
 
 %changelog
+* Mon Dec 07 2026 Alexander Makeenkov <amakeenk@altlinux.org> 1.28.0-alt1
+- Updated to version 1.28.0.
+
 * Sun Oct 18 2026 Alexander Makeenkov <amakeenk@altlinux.org> 1.27.0-alt1
 - Updated to version 1.27.0 with CVE fixes (GHSA-x486-6jjc-phfp, GHSA-679r-jwc5-r5m3).
 
