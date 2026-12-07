@@ -1,7 +1,7 @@
 %define oname PrismLauncher
 Name: prismlauncher
-Version: 11.1.1
-Release: alt2
+Version: 12.0.0
+Release: alt1
 
 Summary: Minecraft launcher with ability to manage multiple instances
 
@@ -75,6 +75,9 @@ A custom launcher for Minecraft that allows you to easily manage multiple instal
 %_datadir/qlogging-categories6/
 
 %changelog
+* Mon Dec 07 2026 Vitaly Lipatov <lav@altlinux.ru> 12.0.0-alt1
+- new version 12.0.0
+
 * Sat Oct 17 2026 Vitaly Lipatov <lav@altlinux.ru> 11.1.1-alt2
 - fix FTBFS with JDK 26+: compile java parts with --release 8 (java.applet API)
 - replaced BuildRequires: cmake with rpm-build-cmake
