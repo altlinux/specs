@@ -10,7 +10,7 @@
 
 Name: %{_name}3
 Version: %ver_major.3
-Release: alt1
+Release: alt2
 
 %def_disable static
 %def_enable gtk3
@@ -76,30 +76,44 @@ BuildRequires: pkgconfig(simdutf) >= %simdutf_ver
 %description
 VTE is a terminal emulator widget for use with GTK+3
 
+%if_enabled gtk4
 %package gtk4
 Summary: VTE Terminal for GTK4
 Group: Terminals
-Requires: lib%name = %EVR
+Requires: lib%name-gtk4 = %EVR
 
 %description gtk4
 GTK4-based VTE terminal emulator
+%endif
 
-%package utils
-Summary: VTE utilities and test programs
-Group: Terminals
-Requires: lib%name = %EVR
+%package -n lib%name-common
+Summary: Common files for VTE libraries
+Group: System/Libraries
 
-%description utils
-Utilities, samples and test programs distributed with VTE, a terminal
-emulator widget for use with GTK+3.
+%description -n lib%name-common
+VTE is a terminal emulator widget. This package contains files shared
+between VTE libraries built against different toolkits: shell
+integration scripts, helper binaries and translations.
 
 %package -n lib%name
 Summary: Terminal emulator widget library for use with GTK+3
 Group: System/Libraries
+Requires: lib%name-common = %EVR
 
 %description -n lib%name
 VTE is a terminal emulator widget for use with GTK+3.
 This package contains the VTE shared libraries.
+
+%if_enabled gtk4
+%package -n lib%name-gtk4
+Summary: VTE terminal emulator widget library for GTK4
+Group: System/Libraries
+Requires: lib%name-common = %EVR
+
+%description -n lib%name-gtk4
+VTE is a terminal emulator widget. This package contains the GTK4
+version of the VTE shared libraries.
+%endif
 
 %package -n lib%name-devel
 Summary: Development files for VTE
@@ -150,6 +164,64 @@ Requires: lib%name-devel = %EVR
 %description -n lib%name-gir-devel
 GObject introspection devel data for the %name library
 
+%if_enabled gtk4
+%package -n lib%name-gtk4-devel
+Summary: Development files for the GTK4 version of VTE
+Group: Development/C
+Requires: lib%name-gtk4 = %EVR
+
+%description -n lib%name-gtk4-devel
+VTE is a terminal emulator widget. This package contains the files
+needed for building applications using the GTK4 version of VTE.
+%endif
+
+%if_enabled docs
+%if_enabled gtk4
+%package -n lib%name-gtk4-devel-doc
+Summary: Development documentation for the GTK4 version of VTE
+Group: Development/Documentation
+BuildArch: noarch
+
+%description -n lib%name-gtk4-devel-doc
+API documentation for the GTK4 version of the VTE library.
+%endif
+%endif
+
+%if_enabled static
+%if_enabled gtk4
+%package -n lib%name-gtk4-devel-static
+Summary: Static libraries for the GTK4 version of VTE
+Group: Development/C
+Requires: lib%name-gtk4-devel = %EVR
+
+%description -n lib%name-gtk4-devel-static
+This package contains the GTK4 version of the VTE static library,
+needed for building applications statically linked with VTE.
+%endif
+%endif
+
+%if_enabled introspection
+%if_enabled gtk4
+%package -n lib%name-gtk4-gir
+Summary: GObject introspection data for the %name GTK4 library
+Group: System/Libraries
+Requires: lib%name-gtk4 = %EVR
+
+%description -n lib%name-gtk4-gir
+GObject introspection data for the %name GTK4 library
+
+%package -n lib%name-gtk4-gir-devel
+Summary: GObject introspection devel data for the %name GTK4 library
+Group: System/Libraries
+BuildArch: noarch
+Requires: lib%name-gtk4-gir = %EVR
+Requires: lib%name-gtk4-devel = %EVR
+
+%description -n lib%name-gtk4-gir-devel
+GObject introspection devel data for the %name GTK4 library
+%endif
+%endif
+
 
 %define pkgdocdir %_docdir/%name-%version
 
@@ -191,57 +263,94 @@ install -p -m644 doc/*.txt %buildroot%pkgdocdir/
 %_desktopdir/%xdg_name.App.Gtk3.desktop
 %_datadir/xdg-terminals/%xdg_name.App.Gtk3.desktop
 
+%if_enabled gtk4
 %files gtk4
 %_bindir/%_name-%api_ver-gtk4
 %_desktopdir/%xdg_name.App.Gtk4.desktop
 %_datadir/xdg-terminals/%xdg_name.App.Gtk4.desktop
+%endif
 
-%files -n lib%name -f %name.lang
-%dir %pkgdocdir
-%pkgdocdir/AUTHORS
-%pkgdocdir/README.md
-%{?_enable_gtk3:%_libdir/lib%_name-%api_ver.so.*}
-%{?_enable_gtk4:%_libdir/lib%_name-%api_ver-gtk4.so.*}
+%files -n lib%name-common -f %name.lang
 %_sysconfdir/profile.d/vte.*sh
 %_libexecdir/vte-urlencode-cwd
 %_userunitdir/vte-spawn-.scope.d/defaults.conf
 
+%files -n lib%name
+%dir %pkgdocdir
+%pkgdocdir/AUTHORS
+%pkgdocdir/README.md
+%_libdir/lib%_name-%api_ver.so.*
+
+%if_enabled gtk4
+%files -n lib%name-gtk4
+%_libdir/lib%_name-%api_ver-gtk4.so.*
+%endif
+
 %files -n lib%name-devel
 %pkgdocdir/*.txt
-%_includedir/*
-%{?_enable_gtk3:%_libdir/lib%_name-%api_ver.so
+%_includedir/%_name-%api_ver
+%_libdir/lib%_name-%api_ver.so
 %_pkgconfigdir/%_name-%api_ver.pc
-%_vapidir/%_name-%api_ver.*}
-%{?_enable_gtk4:%_libdir/lib%_name-%api_ver-gtk4.so
-%_pkgconfigdir/%_name-%api_ver-gtk4.pc
-%_vapidir/%_name-%api_ver-gtk4.*}
+%_vapidir/%_name-%api_ver.*
 %if_enabled glade
 %_datadir/glade/catalogs/vte-%api_ver.xml
 %_datadir/glade/pixmaps/hicolor/*x*/actions/widget-vte-terminal.png
 %endif
 
+%if_enabled gtk4
+%files -n lib%name-gtk4-devel
+%_includedir/%_name-%api_ver-gtk4
+%_libdir/lib%_name-%api_ver-gtk4.so
+%_pkgconfigdir/%_name-%api_ver-gtk4.pc
+%_vapidir/%_name-%api_ver-gtk4.*
+%endif
+
 %if_enabled docs
 %files -n lib%name-devel-doc
-%{?_enable_gtk3:%_datadir/doc/%_name-%api_ver}
-%{?_enable_gtk4:%_datadir/doc/%_name-%api_ver-gtk4}
+%_datadir/doc/%_name-%api_ver
+
+%if_enabled gtk4
+%files -n lib%name-gtk4-devel-doc
+%_datadir/doc/%_name-%api_ver-gtk4
+%endif
 %endif
 
 %if_enabled static
 %files -n lib%name-devel-static
-%_libdir/*.a
+%_libdir/lib%_name-%api_ver.a
+
+%if_enabled gtk4
+%files -n lib%name-gtk4-devel-static
+%_libdir/lib%_name-%api_ver-gtk4.a
+%endif
 %endif	# enabled static
 
 %if_enabled introspection
 %files -n lib%name-gir
-%{?_enable_gtk3:%_typelibdir/Vte-%api_ver.typelib}
-%{?_enable_gtk4:%_typelibdir/Vte-%bind_ver.typelib}
+%_typelibdir/Vte-%api_ver.typelib
 
 %files -n lib%name-gir-devel
-%{?_enable_gtk3:%_girdir/Vte-%api_ver.gir}
-%{?_enable_gtk4:%_girdir/Vte-%bind_ver.gir}
+%_girdir/Vte-%api_ver.gir
+
+%if_enabled gtk4
+%files -n lib%name-gtk4-gir
+%_typelibdir/Vte-%bind_ver.typelib
+
+%files -n lib%name-gtk4-gir-devel
+%_girdir/Vte-%bind_ver.gir
+%endif
 %endif
 
 %changelog
+* Mon Dec 07 2026 Yuri N. Sedunov <aris@altlinux.org> 0.84.3-alt2
+- gtk4 library split out into libvte3-gtk4 subpackage
+  (devel/gir/devel-doc/static subpackages included) (ALT #60086)
+- introduced libvte3-common subpackage for files shared between
+  gtk3 and gtk4 libraries (shell integration, helper binaries,
+  translations)
+- dropped empty utils subpackage
+- co-authored with Alice AI :)
+
 * Sat Dec 05 2026 Yuri N. Sedunov <aris@altlinux.org> 0.84.3-alt1
 - 0.84.3
 
@@ -602,4 +711,5 @@ install -p -m644 doc/*.txt %buildroot%pkgdocdir/
 
 * Thu Feb 24 2011 Yuri N. Sedunov <aris@altlinux.org> 0.27.90-alt1
 - first build for Sisyphus.
+
 
