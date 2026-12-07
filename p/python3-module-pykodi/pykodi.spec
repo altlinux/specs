@@ -1,6 +1,6 @@
 Name: python3-module-pykodi
-Version: 0.5.0
-Release: alt2
+Version: 0.7.0
+Release: alt1
 
 Summary: Python interface for Kodi
 License: BSD
@@ -47,6 +47,9 @@ BuildRequires(pre): rpm-build-pyproject
 %python3_sitelibdir/pykodi-%version.dist-info
 
 %changelog
+* Mon Dec 07 2026 Sergey Bolshakov <sbolshakov@altlinux.org> 0.7.0-alt1
+- 0.7.0 released
+
 * Wed Dec 02 2026 Sergey Bolshakov <sbolshakov@altlinux.org> 0.5.0-alt2
 - deselect 2 tests asserting on aiohttp < 3.14 exception message internals
 
