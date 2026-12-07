@@ -1,5 +1,5 @@
 Name: northstar
-Version: 1.0.26
+Version: 1.0.28
 Release: alt1
 
 Summary: Small GTK web browser written from scratch in C
@@ -8,12 +8,15 @@ Group: Networking/WWW
 URL: https://nordstjernen.org
 VCS: https://github.com/nordstjernen-web/northstar-web-browser
 
-Source: %name-%version.tar
+Source0: %name-%version.tar
+Source1: deps-%version.tar
 
 BuildRequires: gcc-c++ meson ninja-build
+BuildRequires: glslang-devel
 BuildRequires: pkgconfig(cairo) >= 1.18
 BuildRequires: pkgconfig(dav1d)
 BuildRequires: pkgconfig(enchant-2)
+BuildRequires: pkgconfig(epoxy)
 BuildRequires: pkgconfig(fontconfig) >= 2.15
 BuildRequires: pkgconfig(fribidi) >= 1.0.6
 BuildRequires: pkgconfig(glib-2.0) >= 2.80
@@ -27,11 +30,15 @@ BuildRequires: pkgconfig(libpsl)
 BuildRequires: pkgconfig(libseccomp)
 BuildRequires: pkgconfig(openh264)
 BuildRequires: pkgconfig(opus)
-BuildRequires: pkgconfig(quickjs-ng)
-BuildRequires: pkgconfig(sdl2)
+BuildRequires: pkgconfig(opusfile)
+BuildRequires: pkgconfig(sdl3)
 BuildRequires: pkgconfig(sqlite3)
 BuildRequires: pkgconfig(uchardet)
+BuildRequires: pkgconfig(vorbisfile)
 BuildRequires: pkgconfig(vpx)
+%ifdef bootstrap
+BuildRequires: git-core
+%endif
 
 Requires: icon-theme-hicolor
 
@@ -46,10 +53,16 @@ small, secure, and readable by a single person end to end.
 * No telemetry: it does not phone home and does not track the user.
 
 %prep
-%setup
+%setup -a1
+
+%conf
+%ifdef bootstrap
+meson subprojects download quickjs wuffs wamr pdfjs-dist
+tar cf %SOURCE1 subprojects
+%endif
 
 %build
-%meson -Djs_engine=quickjs-ng
+%meson
 %meson_build
 
 %install
@@ -65,6 +78,9 @@ rm %buildroot%_bindir/open-internet-browser
 %_iconsdir/*/*/*/*.*
 
 %changelog
+* Mon Dec 07 2026 Sergey Bolshakov <sbolshakov@altlinux.org> 1.0.28-alt1
+- 1.0.28 released
+
 * Fri Nov 27 2026 Sergey Bolshakov <sbolshakov@altlinux.org> 1.0.26-alt1
 - 1.0.26 released
 
