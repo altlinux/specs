@@ -7,7 +7,7 @@
 %define optflags_lto %nil
 
 Name: nss
-Version: 3.133
+Version: 3.135
 Release: alt1
 
 Summary: Netscape Network Security Services(NSS)
@@ -27,7 +27,6 @@ Source6: system-pkcs11.txt
 Patch001: 0001-Disable-test-dbtest-r-w-in-a-readonly-directory.patch
 Patch002: 0002-ALT-Disable-flaky-tests.patch
 Patch003: 0003-Disable-ssl_policy_pkix_ocsp-test.patch
-Patch004: 0004-Bug-2087030-fall-back-to-deriving-CKA_ID-from-encode.patch
 ### End Patches
 
 BuildRequires: gcc-c++
@@ -120,6 +119,7 @@ sed -i 's/-Werror/-Wno-error/g' coreconf/{Werror.mk,werror.py}
 %build
 mkdir -p bin
 export PATH="$PWD/bin:$PATH"
+export DIST="$PWD/dist"
 
 ln -s %_bindir/python3 bin/python
 
@@ -129,6 +129,7 @@ cd nss
 CFLAGS="%optflags" \
 CXXFLAGS="%optflags" \
 ./build.sh \
+	--dist="$DIST" \
 	--gcc \
 	--opt \
 	--system-nspr \
@@ -163,7 +164,7 @@ done
 mkdir -p -- %buildroot%unsupported_bindir
 for n in \
 	bltest ecperf fbectest shlibsign atob btoa derdump listsuites \
-	ocspclnt pp selfserv signtool strsclnt symkeyutil tstclnt vfyserv \
+	ocspclnt pp selfserv strsclnt symkeyutil tstclnt vfyserv \
 	vfychain \
 	;
 do
@@ -278,6 +279,25 @@ popd
 %files -n libnss-nssckbi-checkinstall
 
 %changelog
+* Tue Dec 08 2026 Ajrat Makhmutov <rauty@altlinux.org> 3.135-alt1
+- New version.
+- Drop the superseded patch for certificates with unknown key algorithms.
+- Drop signtool from the package after its removal in NSS 3.134.
+- Certificate Authority Changes:
+  + Remove CN=Buypass Class 2 Root CA
+  + Remove CN=Buypass Class 3 Root CA
+  + Turn off email trust for CN=DigiCert Global Root G2
+  + Turn off email trust for CN=DigiCert Global Root G3
+  + Turn off email trust for CN=emSign Root CA - G1
+  + Turn off email trust for CN=IdenTrust Commercial Root CA 1
+  + Turn off email trust for CN=UCA Global G2 Root
+  + Turn off website trust for CN=Certigna Root CA
+  + Turn off website trust for CN=QuoVadis Root CA 1 G3
+  + Turn off website trust for CN=QuoVadis Root CA 3 G3
+  + Distrust website certificates issued after 2026-08-06 for CN=Autoridad de Certificacion Firmaprofesional CIF A62634068
+  + Distrust website certificates issued after 2026-09-14 for CN=DigiCert Trusted Root G4
+  + Distrust website certificates issued after 2026-11-16 for CN=emSign Root CA - G1
+
 * Wed Nov 11 2026 Ajrat Makhmutov <rauty@altlinux.org> 3.133-alt1
 - New version.
 
