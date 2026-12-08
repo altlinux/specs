@@ -1,5 +1,5 @@
 Name: python3-module-tidalapi
-Version: 0.8.11
+Version: 0.9.0
 Release: alt1
 
 Summary: Python API for TIDAL music streaming service
@@ -38,6 +38,9 @@ BuildRequires(pre): rpm-build-pyproject
 %python3_sitelibdir/tidalapi-%version.dist-info
 
 %changelog
+* Tue Dec 08 2026 Sergey Bolshakov <sbolshakov@altlinux.org> 0.9.0-alt1
+- 0.9.0 released
+
 * Thu Apr 16 2026 Sergey Bolshakov <sbolshakov@altlinux.org> 0.8.11-alt1
 - 0.8.11 released
 
