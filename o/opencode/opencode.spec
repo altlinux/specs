@@ -43,8 +43,8 @@
 %endif
 
 Name: opencode
-Version: 2.4.5
-Release: alt2
+Version: 2.4.6
+Release: alt1
 
 # bun build --compile output carries no DWARF and breaks under eu-strip (see
 # %%__strip at the top), so the binary is deliberately without debuginfo: keep
@@ -420,6 +420,9 @@ fi
 %_metainfodir/ai.opencode.desktop.metainfo.xml
 
 %changelog
+* Tue Dec 08 2026 Nazarov Denis <nenderus@altlinux.org> 2.4.6-alt1
+- Update to 2.4.6
+
 * Sun Dec 06 2026 Nazarov Denis <nenderus@altlinux.org> 2.4.5-alt2
 - Ship the opencode-pty daemon as /usr/bin/opencode-pty and make the CLI
   prefer it over the copy embedded at build time: the embedded binary was
