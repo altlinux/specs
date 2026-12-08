@@ -1,7 +1,7 @@
 %define _unpackaged_files_terminate_build 1
 
 Name: studiofx
-Version: 0.4.4
+Version: 0.4.5
 Release: alt1
 
 Summary: Audio and video enhancer app implementing RNN for noise cancellation.
@@ -63,6 +63,9 @@ on session start.
 %_modules_loaddir/v4l2loopback.conf
 
 %changelog
+* Mon Dec 07 2026 Pavel Mitrofanov <cobalt@altlinux.org> 0.4.5-alt1
+- Update version.
+
 * Wed Dec 02 2026 Pavel Mitrofanov <cobalt@altlinux.org> 0.4.4-alt1
 - Update version.
 
