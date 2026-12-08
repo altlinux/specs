@@ -2,7 +2,7 @@
 %def_with wayland
 
 Name: xpra
-Version: 7.0
+Version: 7.0.1
 Release: alt1
 
 Summary: X Persistent Remote Applications
@@ -255,6 +255,9 @@ ln -fs %_sysconfdir/%name/ssl/private/xpra.pem %_sysconfdir/%name/ssl-cert.pem
 %_datadir/gnome-shell/extensions/%{gnome_shell_extension}
 
 %changelog
+* Mon Dec 07 2026 Vitaly Lipatov <lav@altlinux.ru> 7.0.1-alt1
+- new version 7.0.1
+
 * Thu Nov 26 2026 Vitaly Lipatov <lav@altlinux.ru> 7.0-alt1
 - new version 7.0
 
