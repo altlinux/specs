@@ -6,8 +6,8 @@
 %add_findprov_skiplist %_libexecdir/uranium/*
 
 Name: Uranium
-Version: 5.14.0
-Release: alt2
+Version: 5.14.1
+Release: alt1
 
 Summary: A Python framework for building 3D printing desktop applications
 License: LGPL-3.0-or-later
@@ -77,6 +77,9 @@ if st and st.type == "link" then
 end
 
 %changelog
+* Mon Dec 07 2026 Valery Zabrovsky <brow@altlinux.org> 5.14.1-alt1
+- New version 5.14.1.
+
 * Tue Nov 24 2026 Valery Zabrovsky <brow@altlinux.org> 5.14.0-alt2
 - Add pretrans script for Uranium locale dir (ALT #61587).
 

@@ -4,7 +4,7 @@
 
 Name: CuraEngine
 Epoch: 1
-Version: 5.14.0
+Version: 5.14.1
 Release: alt1
 
 Summary: Powerful, fast and robust engine for converting 3D models into g-code
@@ -14,22 +14,18 @@ URL: https://github.com/Ultimaker/CuraEngine
 VCS: https://github.com/Ultimaker/CuraEngine
 
 Source: %name-%version.tar
-# Header-only libraries for basic geometric operations:
-# unions, intersections, differences, and XORs.
-# Distributed under BSL-1.0.
-Source1: mapbox-geometry.tar
-Source2: mapbox-wagyu.tar
 # This is some kind of "public" layer of a private logging thing
 # It's header-only and not usable as a system library,
 # so I (churchyard) decided to bundle it for now. Shame on me.
 # It's AGPL-3.0-or-later.
-Source3: scripta.tar
+Source1: scripta.tar
 
 Patch: %name-%version-%release.patch
 
 BuildRequires(pre): rpm-macros-cmake
-BuildRequires: gcc-c++
+BuildRequires: rpm-build-cmake
 BuildRequires: cmake
+BuildRequires: gcc-c++
 BuildRequires: boost-devel-headers
 BuildRequires: boost-geometry-devel
 BuildRequires: boost-polygon-devel
@@ -42,9 +38,19 @@ BuildRequires: libprotobuf-devel
 BuildRequires: librange-v3-devel
 BuildRequires: libspdlog-devel
 BuildRequires: libstb-devel
+BuildRequires: mapbox-wagyu-devel
 BuildRequires: rapidjson-devel
 BuildRequires: tbb-devel
 BuildRequires: zlib-devel
+BuildRequires: semver-devel
+BuildRequires: CuraEngine-grpc-definitions
+BuildRequires: asio-grpc-devel
+BuildRequires: boost-asio-devel
+BuildRequires: libgrpc-devel
+BuildRequires: grpc-plugins
+BuildRequires: libre2-devel
+BuildRequires: libcares-devel
+BuildRequires: libssl-devel
 %if_with check
 BuildRequires: ctest
 BuildRequires: libgtest-devel
@@ -58,14 +64,14 @@ You can use CuraEngine separately, in other applications and integrate it
 into your own app.
 
 %prep
-%setup -a1 -a2 -a3
+%setup -a1
 %autopatch -p1
 
 %build
 %cmake \
     -DCURA_ENGINE_VERSION=%version \
     -DENABLE_TESTING=%{?_with_check:ON}%{!?_with_check:OFF} \
-    -DENABLE_PLUGINS=OFF
+    -DENABLE_REMOTE_PLUGINS=ON
 %cmake_build
 
 %install
@@ -79,6 +85,11 @@ into your own app.
 %_bindir/%name
 
 %changelog
+* Mon Dec 07 2026 Valery Zabrovsky <brow@altlinux.org> 1:5.14.1-alt1
+- New version 5.14.1.
+- Enable plugins.
+- Unbundle mapbox header-only libs.
+
 * Wed Nov 11 2026 Valery Zabrovsky <brow@altlinux.org> 1:5.14.0-alt1
 - New version 5.14.0.
 - Switch to build from Gear tags.

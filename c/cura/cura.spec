@@ -7,7 +7,7 @@
 
 Name: cura
 Epoch: 1
-Version: 5.14.0
+Version: 5.14.1
 Release: alt1
 
 Summary: 3D printer / slicing GUI
@@ -107,6 +107,9 @@ install -pD -m644 resources/images/%name-icon-32.png \
 %_iconsdir/hicolor/*/apps/%name-icon.png
 
 %changelog
+* Mon Dec 07 2026 Valery Zabrovsky <brow@altlinux.org> 1:5.14.1-alt1
+- New version 5.14.1.
+
 * Thu Nov 19 2026 Valery Zabrovsky <brow@altlinux.org> 1:5.14.0-alt1
 - New version 5.14.0.
 - Update summary and description.
