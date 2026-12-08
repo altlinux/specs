@@ -3,7 +3,7 @@
 %define sover 0
 
 Name: deepin-service-manager
-Version: 1.0.25
+Version: 6.2.2
 Release: alt1
 
 Summary: Manage DBus service on Deepin
@@ -107,6 +107,9 @@ export READELF="llvm-readelf"
 %_pkgconfigdir/deepin-qdbus-service.pc
 
 %changelog
+* Tue Dec 08 2026 Leontiy Volodin <lvol@altlinux.org> 6.2.2-alt1
+- New version 6.2.2.
+
 * Wed Nov 18 2026 Leontiy Volodin <lvol@altlinux.org> 1.0.25-alt1
 - New version 1.0.25.
 

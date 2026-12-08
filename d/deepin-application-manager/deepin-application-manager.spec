@@ -5,17 +5,17 @@
 %define _libexecdir %_prefix/libexec
 
 Name: deepin-application-manager
-Version: 1.2.63
+Version: 6.2.2
 Release: alt1
 
 Summary: App manager for Deepin
 
 License: LGPL-3.0-or-later
 Group: Graphical desktop/Other
-Url: https://github.com/linuxdeepin/dde-application-manager
-Vcs: https://github.com/linuxdeepin/dde-application-manager
+URL: https://github.com/linuxdeepin/dde-application-manager
+VCS: https://github.com/linuxdeepin/dde-application-manager
 
-# Source-url: %url/archive/%version/%repo-%version.tar.gz
+# Source-url: https://github.com/linuxdeepin/dde-application-manager/archive/%version/%repo-%version.tar.gz
 Source: %repo-%version.tar
 Patch: %name-%version-%release.patch
 
@@ -81,8 +81,9 @@ rm -rf %buildroot%_sysconfdir/dpkg/dpkg.cfg.d/am-update-hook
 %dir %_libexecdir/deepin/application-manager/
 %_libexecdir/deepin/application-manager/app-launch-helper
 %_libexecdir/deepin/application-manager/app-update-notifier
-%_libexecdir/deepin/application-manager/debFix.sh
 %_libexecdir/deepin/application-manager/dde-autostart
+%dir %_libexecdir/%repo/
+%_libexecdir/%repo/debFix.sh
 %_unitdir/org.desktopspec.ApplicationUpdateNotifier1.service
 %_userunitdir/org.desktopspec.ApplicationManager1.service
 %_userunitdir/dde-autostart*.service
@@ -112,6 +113,9 @@ rm -rf %buildroot%_sysconfdir/dpkg/dpkg.cfg.d/am-update-hook
 %_libdir/cmake/DDEApplicationManager/DDEApplicationManagerConfig.cmake
 
 %changelog
+* Tue Dec 08 2026 Leontiy Volodin <lvol@altlinux.org> 6.2.2-alt1
+- New version 6.2.2.
+
 * Thu Nov 05 2026 Leontiy Volodin <lvol@altlinux.org> 1.2.63-alt1
 - New version 1.2.63.
 

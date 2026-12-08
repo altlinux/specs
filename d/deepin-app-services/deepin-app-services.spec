@@ -4,8 +4,8 @@
 %define repo dde-app-services
 
 Name: deepin-app-services
-Version: 1.0.29
-Release: alt4
+Version: 1.0.48
+Release: alt1
 Epoch: 1
 
 Summary: Service collection of DDE applications
@@ -72,7 +72,6 @@ chmod +x %buildroot%_datadir/bash-completion/completions/dde-dconfig
 %files -f %name.lang
 %doc LICENSE README.md debian/changelog
 %_bindir/dde-dconfig*
-%_sysusersdir/dde-dconfig-daemon.conf
 %_datadir/dbus-1/interfaces/org.desktopspec.ConfigManager*.xml
 %_datadir/dbus-1/system.d/org.desktopspec.ConfigManager.conf
 %_datadir/dbus-1/system-services/org.desktopspec.ConfigManager.service
@@ -101,6 +100,12 @@ chmod +x %buildroot%_datadir/bash-completion/completions/dde-dconfig
 %_datadir/dsg/configs/overrides/dconfig-example/example/dconf-example.override.json
 %_datadir/dsg/configs/overrides/dconfig-example/example/dconf-example.override.a.json
 %_datadir/dsg/configs/overrides/dconfig-example/example/a/dconf-example.override.a.json
+%dir %_datadir/deepin-debug-config/
+%dir %_datadir/deepin-debug-config/deepin-debug-config.d/
+%_datadir/deepin-debug-config/deepin-debug-config.d/dde-dconfig-daemon.json
+%dir %_datadir/deepin-log-viewer/
+%dir %_datadir/deepin-log-viewer/deepin-log.conf.d/
+%_datadir/deepin-log-viewer/deepin-log.conf.d/dde-dconfig-daemon.json
 
 %if_with docs
 %files doc
@@ -108,6 +113,9 @@ chmod +x %buildroot%_datadir/bash-completion/completions/dde-dconfig
 %endif
 
 %changelog
+* Tue Dec 08 2026 Leontiy Volodin <lvol@altlinux.org> 1:1.0.48-alt1
+- New version 1.0.48.
+
 * Mon Jun 15 2026 Leontiy Volodin <lvol@altlinux.org> 1:1.0.29-alt4
 - Fixed build on dqt6-declarative 6.10.3.
 

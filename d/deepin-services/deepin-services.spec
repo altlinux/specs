@@ -5,7 +5,7 @@
 %define _libexecdir %_prefix/libexec
 
 Name: deepin-services
-Version: 1.0.50.1
+Version: 6.2.2
 Release: alt1
 
 Summary: Manage DBus service on DDE
@@ -142,6 +142,9 @@ export AR="llvm-ar"
 %_libdir/cmake/DdeShortcutI18n/DdeShortcutI18nConfig.cmake
 
 %changelog
+* Tue Dec 08 2026 Leontiy Volodin <lvol@altlinux.org> 6.2.2-alt1
+- New version 6.2.2.
+
 * Wed Dec 02 2026 Leontiy Volodin <lvol@altlinux.org> 1.0.50.1-alt1
 - New version 1.0.50.1.
 

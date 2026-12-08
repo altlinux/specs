@@ -3,7 +3,7 @@
 %define repo dde-session-ui
 
 Name: deepin-session-ui
-Version: 6.0.51
+Version: 6.0.53
 Release: alt1
 
 Summary: Deepin desktop-environment - Session UI module
@@ -82,6 +82,8 @@ export READELF="llvm-readelf"
 %_bindir/dde-wm-chooser
 %_bindir/dde-hints-dialog
 %_bindir/deepin-login-reminder
+%_bindir/dde-user-notice*
+%_bindir/user_notice_check.sh
 %dir %_libexecdir/deepin-daemon/
 %_libexecdir/deepin-daemon/dde-bluetooth-dialog
 %_libexecdir/deepin-daemon/dde-lowpower
@@ -97,6 +99,10 @@ export READELF="llvm-readelf"
 %_datadir/dbus-1/services/*.service
 %_desktopdir/org.deepin.dde*.desktop
 %_xdgconfigdir/autostart/deepin-login-reminder.desktop
+%dir %_datadir/dde-session-shell/
+%dir %_datadir/dde-session-shell/greeters.d/
+%dir %_datadir/dde-session-shell/greeters.d/launch.conf.d/
+%_datadir/dde-session-shell/greeters.d/launch.conf.d/109_user_notice_conf.json
 # outside %%find_lang
 %dir %_datadir/%repo/
 %dir %_datadir/%repo/translations/
@@ -110,6 +116,9 @@ export READELF="llvm-readelf"
 %_datadir/dsg/configs/org.deepin.dde.session.ui/org.deepin.dde.session.ui.json
 
 %changelog
+* Tue Dec 08 2026 Leontiy Volodin <lvol@altlinux.org> 6.0.53-alt1
+- New version 6.0.53.
+
 * Fri Nov 13 2026 Leontiy Volodin <lvol@altlinux.org> 6.0.51-alt1
 - New version 6.0.51.
 
