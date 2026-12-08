@@ -3,7 +3,7 @@
 %define rname kcm-howdy
 
 Name: %rname
-Version: 6.0.2
+Version: 6.0.3
 Release: alt1
 
 Summary: KDE Workspace 6 Howdy configuration module
@@ -84,6 +84,10 @@ sed -i "s/^minimum-uid=.*/minimum-uid=$UID_MIN/" %module_config_file
 %_K6dbus_sys_srv/org.kde.kcontrol.kcmhowdy.service
 
 %changelog
+* Mon Dec 07 2026 Anton Golubev <golubevan@altlinux.org> 6.0.3-alt1
+- avoid using dlib::cv_image (ALT #61783) (tnx rider@)
+- hide KCM keys in the onboarding view (ALT #53628) (tnx rider@)
+
 * Thu Feb 06 2025 Anton Golubev <golubevan@altlinux.org> 6.0.2-alt1
 - import OpenBLAS via PkgConfig (fix FTBFS)
 
