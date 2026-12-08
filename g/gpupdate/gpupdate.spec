@@ -81,7 +81,7 @@
 
 
 Name: gpupdate
-Version: 0.16.4
+Version: 0.16.5
 Release: alt1
 
 Summary: GPT applier
@@ -139,7 +139,10 @@ Requires: python3-module-pygobject3
 Requires: python3-module-smbc >= 1.0.23-alt3
 Requires: python3-module-libcng_dpapi
 Requires: python3-module-defusedxml
+Requires: python3-module-cryptography >= 42
+Requires: ca-trust
 Requires: libgvdb-gir
+Requires: dconf
 
 %description -n gpoa-lib
 gpoa-lib is a shared library providing policy appliers, storage,
@@ -214,8 +217,16 @@ install -Dm0644 dist/%name-user.timer %buildroot%{_user_unitdir}/%name-user.time
 install -Dm0644 dist/system-policy-%name %buildroot%_sysconfdir/pam.d/system-policy-%name
 install -Dm0644 dist/%name-remote-policy %buildroot%_sysconfdir/pam.d/%name-remote-policy
 install -Dm0644 dist/%name.ini %buildroot%_sysconfdir/%name/%name.ini
+install -Dm0644 dist/secure-paths.conf %buildroot%_sysconfdir/%name/secure-paths.conf
 install -Dm0644 doc/gpoa.1 %buildroot/%_man1dir/gpoa.1
 install -Dm0644 doc/gpupdate.1 %buildroot/%_man1dir/gpupdate.1
+install -Dm0644 doc/gpupdate.service.1 \
+    %buildroot/%_man1dir/gpupdate.service.1
+install -Dm0644 doc/gpupdate-user.service.1 \
+    %buildroot/%_man1dir/gpupdate-user.service.1
+install -Dm0644 doc/gpupdate.ini.5 %buildroot/%_man5dir/gpupdate.ini.5
+install -Dm0644 doc/secure-paths.conf.5 \
+    %buildroot/%_man5dir/secure-paths.conf.5
 install -Dm0644 completions/gpoa %buildroot/%_datadir/bash-completion/completions/gpoa
 install -Dm0644 completions/gpupdate %buildroot/%_datadir/bash-completion/completions/gpupdate
 install -Dm0644 completions/gpupdate-setup %buildroot/%_datadir/bash-completion/completions/gpupdate-setup
@@ -267,6 +278,10 @@ fi
 %_unitdir/%name.timer
 %_man1dir/gpoa.1.*
 %_man1dir/gpupdate.1.*
+%_man1dir/gpupdate.service.1.*
+%_man1dir/gpupdate-user.service.1.*
+%_man5dir/gpupdate.ini.5.*
+%_man5dir/secure-paths.conf.5.*
 %_datadir/bash-completion/completions/gpoa
 %_datadir/bash-completion/completions/gpupdate
 %_datadir/bash-completion/completions/gpupdate-setup
@@ -277,6 +292,7 @@ fi
 %_sysconfdir/control.d/facilities/*
 %config(noreplace) %_sysconfdir/%name/environment
 %config(noreplace) %_sysconfdir/%name/%name.ini
+%config(noreplace) %attr(0644,root,root) %_sysconfdir/%name/secure-paths.conf
 %config(noreplace) %_sysconfdir/pam.d/system-policy-%name
 %config(noreplace) %_sysconfdir/pam.d/%name-remote-policy
 %dir %attr(0700, root, root) %_cachedir/%name
@@ -293,8 +309,42 @@ fi
 %exclude %python3_sitelibdir/gpoa_lib/test
 %doc API_REFERENCE.md API_REFERENCE_RU.md
 %doc README.md PLUGIN_DEVELOPMENT_GUIDE.md PLUGIN_DEVELOPMENT_GUIDE_RU.md EXAMPLES.md
+%doc doc
 
 %changelog
+* Mon Dec 07 2026 Valery Sinelnikov <greh@altlinux.org> 0.16.5-alt1
+- Use effective dconf profiles by default and add policy-only registry inputs.
+- Restore original Control, GSettings and browser settings on policy withdrawal.
+- Add configurable sensitive-path protection with fixed permission profiles.
+- Protect cron Files deployment and warn about ignored job names (W64).
+- Keep cron tables nonexecutable and prevent unsafe Create activation.
+- Report blocked file preferences on secure-path configuration errors (E98).
+- Install configuration and service manuals in their man sections.
+- Filter GPOs by ALT branch and reject incomplete policy updates.
+- Integrate APT repositories with the Source plugin and block package
+  installation until prerequisites are ready.
+- Add opt-in machine certificate trust for ALT and Windows Root policies.
+- Add preferred Samba controllers, failover and qualified user-name support.
+- Validate FreeIPA Policy Master readiness and SYSVOL snapshot versions.
+- Fix Windows LAPS routing in profile and policy modes.
+
+* Thu Nov 12 2026 Valery Sinelnikov <greh@altlinux.org> 0.16.4.1-alt1
+- Added standalone execution APIs for registered plugins and NTP policies.
+- Added opt-in plugin compliance checks with structured reports and a
+  file-metadata reference checker.
+- Added Python handler discovery, mixed-key batches and Control readback.
+- Added explicit dconf paths and opt-in profile inputs for gpoa and SDK.
+- Added optional per-handler SDK progress callbacks.
+- Fixed typed dconf inputs and user-context validation in standalone APIs.
+- Fixed CUPS preference actions and printer connection settings.
+- Fixed local path checks, computer-name expansion and handling of
+  unsupported preference families during merging.
+- Fixed StorageWriter chaining, types, UID suffixes and compile errors.
+- Fixed Polkit state isolation and on-demand local SID lookup.
+- Fixed FreeIPA setup diagnostics and credential-cache isolation.
+- Hardened application result validation and status/Control process cleanup.
+- Updated API references, plugin development guides and examples.
+
 * Thu Oct 15 2026 Valery Sinelnikov <greh@altlinux.org> 0.16.4-alt1
 - Added:
   gpupdate-machine-run for commands with isolated machine Kerberos credentials
