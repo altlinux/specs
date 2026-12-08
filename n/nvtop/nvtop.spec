@@ -6,8 +6,8 @@
 %def_enable tests
 
 Name: nvtop
-Version: 3.3.2
-Release: alt3
+Version: 3.4.0
+Release: alt1
 
 Summary: (h)top like task monitor for AMD, Intel and Nvidia GPUs
 Group: Monitoring
@@ -18,27 +18,42 @@ Vcs: https://github.com/Syllo/nvtop
 Packager: L.A. Kostis <lakostis@altlinux.org>
 
 Source: %name-%version.tar
-Patch: %name-%version-%release.patch
+Patch0: %name-%version-%release.patch
+Patch1: %name-%version-alt-disable-tests.patch
 
 BuildRequires(pre): cmake
 BuildRequires: gcc-c++ libsystemd-devel libudev-devel libdrm-devel libncurses-devel
+# qualcomm NPU performance monitoring
+%ifarch aarch64
+BuildRequires: libqcnpuperf-devel
+%endif
 %if_enabled tests
 BuildRequires: libgtest-devel ctest
 %endif
 
 %description
-Nvtop stands for Neat Videocard TOP, a (h)top like task monitor for AMD, Intel
-and NVIDIA GPUs. It can handle multiple GPUs and print information about them in
-a htop familiar way.
+NVTOP stands for Neat Videocard TOP, a (h)top like task monitor for GPUs and
+accelerators. It can handle multiple GPUs and print information about them in a
+htop-familiar way.
+
+Currently supported vendors are AMD (Linux amdgpu driver), Apple (limited M1 &
+M2 support), Huawei (Ascend), Intel (Linux i915/Xe drivers), NVIDIA (Linux
+proprietary divers), Qualcomm Adreno (Linux MSM driver), Broadcom VideoCore
+(Linux v3d driver), Rockchip, MetaX (MXSML driver), Enflame (Linux EFML
+driver), Tenstorrent (Linux tt-kmd driver).  Rockchip, MetaX (MXSML driver),
+Enflame (Linux EFML driver), Iluvatar CoreX (ixML / libixml).
 
 %prep
 %setup
-%patch -p1
+%autopatch -p1
 
 %build
 %_cmake \
 	-DNVIDIA_SUPPORT=ON \
 	-DAMDGPU_SUPPORT=ON \
+%ifarch x86_64 %ix86
+	-DRADEON_SUPPORT=ON \
+%endif
 %if_enabled tests
 	-DBUILD_TESTING=ON \
 %endif
@@ -64,6 +79,12 @@ popd
 %_datadir/metainfo/io.github.syllo.%name.metainfo.xml
 
 %changelog
+* Mon Dec 07 2026 L.A. Kostis <lakostis@altlinux.ru> 3.4.0-alt1
+- 3.4.0.
+- Enable legacy radeon support.
+- Disable nvidia uma tests.
+- BR: added libqcnpuperf-devel (QCOM NPU support).
+
 * Mon May 11 2026 L.A. Kostis <lakostis@altlinux.ru> 3.3.2-alt3
 - Drop libnvidia-ml requirement (closes #59079).
 
