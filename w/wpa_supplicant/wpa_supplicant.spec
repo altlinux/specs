@@ -1,5 +1,5 @@
 Name: wpa_supplicant
-Version: 2.12.1
+Version: 2.12.2
 Release: alt1
 
 Summary: wpa_supplicant is an implementation of the WPA Supplicant component
@@ -85,6 +85,9 @@ install -pm0644 %name/doc/docbook/wpa_{cli,passphrase,background,priv}.8 %buildr
 %_man8dir/wpa_passphrase.*
 
 %changelog
+* Tue Dec 08 2026 Sergey Bolshakov <sbolshakov@altlinux.org> 2.12.2-alt1
+- 2.12.2 released
+
 * Wed Dec 02 2026 Sergey Bolshakov <sbolshakov@altlinux.org> 2.12.1-alt1
 - 2.12.1 released
 
