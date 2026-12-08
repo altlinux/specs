@@ -3,7 +3,7 @@
 
 Name: %rname
 Version: 26.08.3
-Release: alt1
+Release: alt2
 %K6init
 
 Group: Graphics
@@ -16,7 +16,8 @@ ExcludeArch: %not_qt6_qtwebengine_arches
 Provides:  kde5-skanpage = %EVR
 Obsoletes: kde5-skanpage < %EVR
 
-Requires: qt6-imageformats kde6-kquickimageeditor
+Requires: qt6-imageformats kde6-kquickimageeditor kf6-purpose kf6-kconfig kf6-kirigami
+Requires: kde6-runtime
 
 Source: %rname-%version.tar
 
@@ -57,6 +58,9 @@ sed -i 's|#include <KSaneCore/|#include <KSaneCore6/|' src/*.{h,cpp}
 
 
 %changelog
+* Tue Dec 08 2026 Sergey V Turchin <zerg@altlinux.org> 26.08.3-alt2
+- fix requires (closes: 61810)
+
 * Fri Nov 06 2026 Sergey V Turchin <zerg@altlinux.org> 26.08.3-alt1
 - new version
 
