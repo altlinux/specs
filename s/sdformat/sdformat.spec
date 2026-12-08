@@ -4,7 +4,7 @@
 
 Name: sdformat
 Version: 16.1.0
-Release: alt1
+Release: alt2
 
 Summary: Simulation Description Format (SDFormat) parser and description files
 License: Apache-2.0
@@ -13,6 +13,7 @@ Url: https://gazebosim.org/libs/sdformat/
 Vcs: https://github.com/gazebosim/sdformat
 
 Source: %name-%version.tar
+Patch0: %name-%version-alt.patch
 
 BuildRequires(pre): cmake
 BuildRequires(pre): rpm-build-ninja
@@ -69,6 +70,7 @@ This package provides Python bindings for sdformat.
 
 %prep
 %setup
+%autopatch -p1
 # We don't use vendored gtest.
 rm -rf tests/gtest_vendor
 
@@ -114,6 +116,9 @@ rm -rf tests/gtest_vendor
 %endif
 
 %changelog
+* Mon Dec 07 2026 Pavel Petrykin <silverducks@altlinux.org> 16.1.0-alt2
+- Fix FTBFS: Add missing include to pyLink.cc.
+
 * Mon Aug 10 2026 Pavel Petrykin <silverducks@altlinux.org> 16.1.0-alt1
 - New version.
 - Enable python bindings.
