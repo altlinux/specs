@@ -1,7 +1,7 @@
 Summary:   Library to program and control the FTDI USB serial controllers
 Name:      libftdi1
 Version:   1.5
-Release:   alt3.2
+Release:   alt3.3
 License:   LGPL for libftdi and GPLv2+linking exception for the C++ wrapper
 Group:     System/Libraries
 URL:       http://www.intra2net.com/en/developer/libftdi
@@ -166,6 +166,9 @@ fi
 %exclude %_man3dir/ftdi_eeprom*
 
 %changelog
+* Mon Dec 07 2026 Valery Zabrovsky <brow@altlinux.org> 1.5-alt3.3
+- NMU: Fix FTBFS with SWIG 4.5.
+
 * Tue Sep 16 2025 Grigory Ustinov <grenka@altlinux.org> 1.5-alt3.2
 - NMU: fixed FTBFS
 
