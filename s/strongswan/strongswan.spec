@@ -20,8 +20,8 @@
 %define beta %nil
 
 Name: strongswan
-Version: 6.1.0
-Release: alt2
+Version: 6.2.0
+Release: alt1
 
 Summary: strongSwan IPsec implementation
 License: GPLv2+
@@ -29,7 +29,7 @@ Group: System/Servers
 
 # git://git.strongswan.org/strongswan.git
 Url: http://www.strongswan.org
-Source0: %name-%version%beta.tar.bz2
+Source0: %{name}-%{version}.tar.gz
 Source1: %name.init
 Source100: strongswan.watch
 Patch10: strongswan-5.6.0-uintptr_t.patch
@@ -347,6 +347,14 @@ fi
 # - review configurables (see also fedora-proposed spec)
 
 %changelog
+* Tue Dec 08 2026 Michael Shigorin <mike@altlinux.org> 6.2.0-alt1
+- new version (watch file uupdate)
+- Fixes:
+  CVE-2026-132811, CVE-2026-132812, CVE-2026-132813,
+  CVE-2026-132815, CVE-2026-132816, CVE-2026-132817,
+  CVE-2026-132818, CVE-2026-132819, CVE-2026-132820,
+  CVE-2026-132821
+
 * Fri Oct 16 2026 Andrey Cherepanov <cas@altlinux.org> 6.1.0-alt2
 - NMU: built with --enable-ikev1 (ALT #60664)
 
