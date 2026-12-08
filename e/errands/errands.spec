@@ -8,7 +8,7 @@
 %def_disable check
 
 Name: errands
-Version: %ver_major.2.8
+Version: %ver_major.3
 Release: alt1
 
 Summary: Todo application for GNOME
@@ -65,6 +65,9 @@ Todo application for those who prefer simplicity.
 %doc README*
 
 %changelog
+* Tue Dec 08 2026 Yuri N. Sedunov <aris@altlinux.org> 51.3-alt1
+- 51.3
+
 * Tue Dec 01 2026 Yuri N. Sedunov <aris@altlinux.org> 51.2.8-alt1
 - 51.2.8
 
