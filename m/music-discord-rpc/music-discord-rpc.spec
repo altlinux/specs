@@ -1,5 +1,7 @@
+%define _unpackaged_files_terminate_build 1
+
 Name: music-discord-rpc
-Version: 0.7.0
+Version: 0.8.0
 Release: alt1
 
 Summary: Cross-platform Discord rich presence for music with album cover and progress bar support
@@ -51,6 +53,9 @@ EOF
 %_bindir/%name
 
 %changelog
+* Wed Dec 09 2026 Aleksandr Shamaraev <shad@altlinux.org> 0.8.0-alt1
+- 0.7.0 -> 0.8.0
+
 * Wed May 20 2026 Aleksandr Shamaraev <shad@altlinux.org> 0.7.0-alt1
 - Initial build for ALT Linux.
 
