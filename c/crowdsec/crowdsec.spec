@@ -1,12 +1,12 @@
 %global _unpackaged_files_terminate_build 1
 %global import_path github.com/crowdsecurity/crowdsec
 # git rev-parse --short v%version
-%global commit_hash 3d369d6
+%global commit_hash 8a7a177
 %global _libexecdir %_prefix/libexec
 %global cmd_path .gopath/src/%import_path/cmd
 
 Name: crowdsec
-Version: 1.8.2
+Version: 1.8.3
 Release: alt1
 Summary: Security solution offering crowdsourced protection against malicious IPs
 License: MIT
@@ -142,6 +142,9 @@ echo "{}" > %buildroot%_sysconfdir/%name/hub/.index.json
 %doc LICENSE
 
 %changelog
+* Tue Dec 08 2026 Alexander Makeenkov <amakeenk@altlinux.org> 1.8.3-alt1
+- Updated to version 1.8.3.
+
 * Sat Dec 05 2026 Alexander Makeenkov <amakeenk@altlinux.org> 1.8.2-alt1
 - Updated to version 1.8.2.
 
