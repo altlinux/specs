@@ -3,7 +3,7 @@
 %define libdnf5_dir %_sharedstatedir/libdnf5
 
 Name: dnf5
-Version: 5.4.8.0
+Version: 5.4.9.0
 Release: alt1
 
 Summary: Command-line package manager
@@ -435,6 +435,10 @@ rm -rf %buildroot%_datadir/locale/zh_Hant
 %doc %python3_sitelibdir/libdnf_plugins/README
 
 %changelog
+* Mon Dec 07 2026 Vitaly Lipatov <lav@altlinux.ru> 5.4.9.0-alt1
+- new version 5.4.9.0
+- dnf5: re-download the APT-RPM pkglist on --refresh.
+
 * Mon Nov 16 2026 Vitaly Lipatov <lav@altlinux.ru> 5.4.8.0-alt1
 - new version 5.4.8.0
 - fixes:
