@@ -1,5 +1,5 @@
 Name: python3-module-uvicorn
-Version: 0.55.0
+Version: 0.56.0
 Release: alt1
 
 Summary: An ASGI web server, for Python
@@ -57,6 +57,9 @@ export UV_DYNAMIC_VERSIONING_BYPASS=%version
 %python3_sitelibdir/uvicorn-%version.dist-info
 
 %changelog
+* Tue Dec 08 2026 Sergey Bolshakov <sbolshakov@altlinux.org> 0.56.0-alt1
+- 0.56.0 released
+
 * Mon Nov 30 2026 Sergey Bolshakov <sbolshakov@altlinux.org> 0.55.0-alt1
 - 0.55.0 released
 
