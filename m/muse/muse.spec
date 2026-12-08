@@ -1,5 +1,5 @@
 Name: muse
-Version: 4.3.1
+Version: 5.0.0
 Release: alt1
 
 Summary: MIDI/Audio sequencer
@@ -12,11 +12,12 @@ Source: %name-%version.tar
 
 BuildRequires: cmake extra-cmake-modules gcc-c++ ladspa_sdk
 BuildRequires: rpm-build-python3
-BuildRequires: pkgconfig(Qt5)
-BuildRequires: pkgconfig(Qt5UiTools)
-BuildRequires: pkgconfig(Qt5Widgets)
-BuildRequires: pkgconfig(Qt5Svg)
-BuildRequires: pkgconfig(Qt5Xml)
+BuildRequires: pkgconfig(Qt6)
+BuildRequires: pkgconfig(Qt6UiTools)
+BuildRequires: pkgconfig(Qt6Widgets)
+BuildRequires: pkgconfig(Qt6Svg)
+BuildRequires: pkgconfig(Qt6Xml)
+BuildRequires: pkgconfig(Qt6Linguist)
 BuildRequires: pkgconfig(alsa)
 BuildRequires: pkgconfig(sndfile)
 BuildRequires: pkgconfig(samplerate)
@@ -69,6 +70,9 @@ rm -fr %buildroot%_datadir/muse/pybridge
 %_man1dir/grepmidi.1*
 
 %changelog
+* Tue Dec 08 2026 Sergey Bolshakov <sbolshakov@altlinux.org> 5.0.0-alt1
+- 5.0.0 released
+
 * Mon Dec 07 2026 Sergey Bolshakov <sbolshakov@altlinux.org> 4.3.1-alt1
 - 4.3.1 released
 
