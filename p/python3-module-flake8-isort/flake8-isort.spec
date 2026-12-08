@@ -5,7 +5,7 @@
 %def_with check
 
 Name: python3-module-%pypi_name
-Version: 7.0.0
+Version: 7.1.0
 Release: alt1
 
 Summary: Flake8 plugin that integrates isort
@@ -43,12 +43,15 @@ BuildRequires: python3-module-pytest
 %pyproject_run_pytest run_tests.py
 
 %files
-%doc LICENSE README.rst
+%doc LICENSE README.md
 %python3_sitelibdir/__pycache__/%mod_name.*
 %python3_sitelibdir/%mod_name.py
 %python3_sitelibdir/%{pyproject_distinfo %mod_name}/
 
 %changelog
+* Tue Dec 08 2026 Timofei Fedotov <sovtouch@altlinux.org> 7.1.0-alt1
+- Updated to 7.1.0.
+
 * Fri Nov 14 2025 Timofei Fedotov <sovtouch@altlinux.org> 7.0.0-alt1
 - Updated to 7.0.0.
 

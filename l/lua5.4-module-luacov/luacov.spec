@@ -4,7 +4,7 @@
 
 Name: lua5.4-module-luacov
 Version: 0.17.0
-Release: alt1_lr%luarocks_revision
+Release: alt2_lr%luarocks_revision
 BuildArch: noarch
 
 Summary: LuaCov is a simple coverage analyzer for Lua code
@@ -31,6 +31,8 @@ BuildRequires: lua5.4-module-busted
 
 %prep
 %setup
+sed -i '1s|^#!/usr/bin/env lua$|#!/usr/bin/lua5.4|' \
+    src/bin/luacov
 
 %build
 luarocks-5.4 make --verbose --local --deps-mode all --pack-binary-rock \
@@ -39,6 +41,9 @@ luarocks-5.4 make --verbose --local --deps-mode all --pack-binary-rock \
 %install
 luarocks-5.4 install --verbose --local --deps-mode none \
 	--no-manifest --tree %buildroot%prefix *.rock
+
+install -pm0755 src/bin/luacov %buildroot%_bindir/luacov
+
 
 %check
 luarocks-5.4 test --test-type busted \
@@ -52,6 +57,9 @@ luarocks-5.4 test --test-type busted \
 %doc LICENSE README.md
 
 %changelog
+* Tue Dec 08 2026 Timofei Fedotov <sovtouch@altlinux.org> 0.17.0-alt2_lr1
+- Fix FTBFS.
+
 * Tue Feb 10 2026 Timofei Fedotov <sovtouch@altlinux.org> 0.17.0-alt1_lr1
 - Updated to 0.17.0.
 

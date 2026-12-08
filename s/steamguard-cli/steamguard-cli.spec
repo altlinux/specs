@@ -3,7 +3,7 @@
 %def_with check
 
 Name: steamguard-cli
-Version: 0.18.4
+Version: 0.19.0
 Release: alt1
 
 Summary: Command-line utility for Steam Guard two-factor authentication
@@ -26,24 +26,11 @@ encrypted, use the system keyring, and work with QR codes.
 
 %prep
 %setup -a1
-
 %rust_prep
 
-mkdir -p .cargo
-cat > .cargo/config.toml <<'EOF'
-[source.crates-io]
-replace-with = "vendored-sources"
-
-[source.vendored-sources]
-directory = "vendor"
-
-[net]
-offline = true
-EOF
-
 %build
-%ifarch i586
-export CARGO_PROFILE_RELEASE_LTO=off
+%ifarch %ix86
+export CARGO_PROFILE_RELEASE_LTO=thin
 %endif
 
 %rust_build \
@@ -61,7 +48,6 @@ ln -s steamguard \
 %check
 %rust_test \
     --workspace \
-    --frozen \
     --no-default-features \
     --features qr,keyring
 
@@ -71,5 +57,8 @@ ln -s steamguard \
 %_bindir/steamguard-cli
 
 %changelog
+* Thu Dec 08 2026 Timofei Fedotov <sovtouch@altlinux.org> 0.19.0-alt1
+- Updated to 0.19.0.
+
 * Thu Oct 02 2026 Timofei Fedotov <sovtouch@altlinux.org> 0.18.4-alt1
 - Initial build for ALT Sisyphus.
