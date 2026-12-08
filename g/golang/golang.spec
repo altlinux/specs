@@ -52,7 +52,7 @@
 %def_enable fail_on_tests
 
 Name:    golang
-Version: 1.27.4
+Version: 1.27.5
 Release: alt1
 Summary: The Go Programming Language
 Group:   Development/Other
@@ -406,6 +406,16 @@ popd
 %exclude %go_root/src/runtime/runtime-gdb.py
 
 %changelog
+* Tue Dec 08 2026 Alexey Shabalin <shaba@altlinux.org> 1.27.5-alt1
+- Update to 1.27.4.
+- Fixes:
+  + CVE-2026-97053
+  + CVE-2026-97044
+  + CVE-2026-97050
+  + CVE-2026-97049
+  + CVE-2026-97048
+  + CVE-2026-97047
+
 * Wed Nov 11 2026 Alexey Shabalin <shaba@altlinux.org> 1.27.4-alt1
 - Update to 1.27.4.
 - Fixes:
