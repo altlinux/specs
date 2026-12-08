@@ -1,6 +1,6 @@
 Name: cups
-Version: 2.4.20
-Release: alt2
+Version: 2.4.21
+Release: alt1
 
 Summary: Common Unix Printing System - server package
 License: Apache-2.0
@@ -55,7 +55,6 @@ Patch112: Ubuntu-9100-ppd-cache-add-auto-presets.patch
 
 ## ALT patches
 Patch501: ALT-build_po.patch
-Patch502: ALT-remove_BSD.patch
 Patch504: ALT-1.6.2-lpd-utf8.patch
 Patch506: ALT-2.4.18-lspp-SE.patch
 Patch507: ALT-1.7.0-docroot-i18n.patch
@@ -173,7 +172,6 @@ services using the main CUPS library "libcups".
 
 ## ALT apply patches
 %patch501 -p1
-%patch502 -p1
 %patch504 -p1
 %patch506 -p1
 %patch507 -p1
@@ -405,6 +403,10 @@ fi
 %config(noreplace) %_sysconfdir/xinetd.d/%name-lpd
 
 %changelog
+* Tue Dec 08 2026 Anton Farygin <rider@altlinux.org> 2.4.21-alt1
+- 2.4.20 -> 2.4.21 (Fixes: CVE-2026-118978, CVE-2026-107885,
+  CVE-2026-107655)
+
 * Wed Oct 07 2026 Anton Farygin <rider@altlinux.org> 2.4.20-alt2
 - dropped preset cleanup loop duplicated with upstream (ALT#60860)
 
