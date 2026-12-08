@@ -1,6 +1,6 @@
 Name: make-initrd
-Version: 2.62.0
-Release: alt3
+Version: 2.63.0
+Release: alt1
 
 Summary: Creates an initramfs image
 License: GPL-3.0
@@ -79,16 +79,6 @@ Requires: cpio
 AutoReq: noshell, noshebang
 
 Source0: %name-%version.tar
-Patch0: 0001-busybox-Enable-yes-utility.patch
-Patch1: 0002-feature-kickstart-resize.f2fs-skip-a-blocking-cautio.patch
-Patch2: 0001-runtime-Add-INITRD_MOUNTS-config.patch
-Patch3: 0002-runtime-Add-mount-sh-functions.patch
-Patch4: 0003-runtime_Separate_etc_initrd.patch
-Patch5: 0004-feature_plymouth_Declare_dev_pts.patch
-Patch6: 0005-feature_dropbear_Declare_dev_pts.patch
-Patch7: 0006-feature_telnetd_Declare_dev_pts.patch
-Patch8: 0007-docs_Document-initramfs-mounts.patch
-Patch9: 0001-feature-plymouth-pass-attach-to-session-to-plymouthd.patch
 
 %description
 make-initrd is a new, uevent-driven initramfs infrastructure based around udev.
@@ -445,6 +435,9 @@ fi
 %endif
 
 %changelog
+* Tue Dec 08 2026 Anton Midyukov <antohami@altlinux.org> 2.63.0-alt1
+- New version 2.63.0.
+
 * Sun Dec 06 2026 Anton Midyukov <antohami@altlinux.org> 2.62.0-alt3
 - Add make-initrd-shutdown.service.
 - Exclude sshfsroot file from make-initrd package.
