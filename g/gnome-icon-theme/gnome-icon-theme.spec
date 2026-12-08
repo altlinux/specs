@@ -3,7 +3,7 @@
 
 Name: gnome-icon-theme
 Version: %ver_major.0
-Release: alt1.2
+Release: alt1.3
 
 Summary: A set of icons for GNOME 2 desktop
 License: LGPL-3.0-or-later
@@ -19,8 +19,6 @@ Source: ftp://ftp.gnome.org/pub/gnome/sources/%name/%ver_major/%name-%version.ta
 Provides: icon-theme-gnome = %version-%release
 
 %define icon_naming_utils_ver 0.8.7
-
-Requires: icon-naming-utils >= %icon_naming_utils_ver
 
 # From configure.in
 BuildRequires: intltool >= 0.40.0
@@ -78,6 +76,9 @@ fi
 %doc AUTHORS README TODO
 
 %changelog
+* Tue Dec 08 2026 Yuri N. Sedunov <aris@altlinux.org> 3.12.0-alt1.3
+- removed icon-naming-utils from runtime dependencies (ALT #40793)
+
 * Fri Nov 15 2024 Yuri N. Sedunov <aris@altlinux.org> 3.12.0-alt1.2
 - added "Inherits=hicolor" to index.theme (ALT #52051)
 

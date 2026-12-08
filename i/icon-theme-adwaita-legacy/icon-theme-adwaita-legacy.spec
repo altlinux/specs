@@ -4,7 +4,7 @@
 
 Name: icon-theme-adwaita-legacy
 Version: %ver_major.2
-Release: alt1%beta
+Release: alt1.1%beta
 
 Summary: Legacy Adwaita icons theme
 License: CC-BY-SA-3.0 and LGPL-3.0
@@ -19,7 +19,6 @@ Source: ftp://ftp.gnome.org/pub/gnome/sources/%_name/%ver_major/%_name-%version%
 Provides: %_name = %version-%release
 Conflicts: gnome-theme-standard < 3.13.0
 
-Requires: icon-naming-utils
 BuildRequires(pre): rpm-macros-meson
 BuildRequires: meson icon-naming-utils gtk4-update-icon-cache %_bindir/gtk-encode-symbolic-svg
 
@@ -46,6 +45,9 @@ for more info.
 %doc NEWS COPYING README*
 
 %changelog
+* Tue Dec 08 2026 Yuri N. Sedunov <aris@altlinux.org> 46.2-alt1.1
+- removed icon-naming-utils from runtime dependencies (ALT #40793)
+
 * Fri May 17 2024 Yuri N. Sedunov <aris@altlinux.org> 46.2-alt1
 - first build for Sisyphus
 

@@ -2,7 +2,7 @@
 
 Name: gnome-icon-theme-symbolic
 Version: %ver_major.0
-Release: alt1
+Release: alt1.1
 
 Summary: Additional set of icons for GNOME desktop
 License: Creative Commons Attribution-Share Alike 3.0
@@ -17,12 +17,10 @@ Source: ftp://ftp.gnome.org/pub/gnome/sources/%name/%ver_major/%name-%version.ta
 
 %define icon_naming_utils_ver 0.8.7
 
-Requires: icon-naming-utils >= %icon_naming_utils_ver
-
 # From configure.in
-BuildPreReq: intltool >= 0.40.0 perl-XML-Parser
-BuildPreReq: pkgconfig >= 0.19
-BuildPreReq: icon-naming-utils >= %icon_naming_utils_ver
+BuildRequires: intltool >= 0.40.0 perl-XML-Parser
+BuildRequires: pkgconfig >= 0.19
+BuildRequires: icon-naming-utils >= %icon_naming_utils_ver
 BuildRequires: gtk-update-icon-cache git-core inkscape
 
 %description
@@ -54,6 +52,9 @@ the regular name.
 %doc AUTHORS README NEWS COPYING
 
 %changelog
+* Tue Dec 08 2026 Yuri N. Sedunov <aris@altlinux.org> 3.12.0-alt1.1
+- removed icon-naming-utils from runtime dependencies (ALT #40793)
+
 * Tue Mar 25 2014 Yuri N. Sedunov <aris@altlinux.org> 3.12.0-alt1
 - 3.12.0
 

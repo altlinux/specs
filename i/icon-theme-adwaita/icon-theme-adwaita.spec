@@ -6,7 +6,7 @@
 
 Name: icon-theme-adwaita
 Version: %ver_major.0
-Release: alt1%beta
+Release: alt1.1%beta
 
 Summary: Adwaita icon theme
 License: CC-BY-SA-3.0 and LGPL-3.0
@@ -27,7 +27,7 @@ Provides: %_name = %version-%release
 Conflicts: gnome-theme-standard < 3.13.0
 
 #Requires: %name-legacy
-Requires: icon-naming-utils icon-theme-hicolor
+Requires: icon-theme-hicolor
 
 BuildRequires(pre): rpm-macros-meson
 BuildRequires: meson icon-naming-utils gtk4-update-icon-cache %_bindir/gtk-encode-symbolic-svg
@@ -53,6 +53,9 @@ Adwaita icon theme for GTK.
 %doc AUTHORS NEWS COPYING
 
 %changelog
+* Tue Dec 08 2026 Yuri N. Sedunov <aris@altlinux.org> 51.0-alt1.1
+- removed icon-naming-utils from runtime dependencies (ALT #40793)
+
 * Tue Sep 15 2026 Yuri N. Sedunov <aris@altlinux.org> 51.0-alt1
 - 51.0
 
