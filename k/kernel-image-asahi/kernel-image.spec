@@ -1,9 +1,9 @@
 Name: kernel-image-asahi
 Release: alt1
-%define kernel_src_version	7.0
-%define kernel_base_version	7.3
-%define kernel_sublevel	.4
-%define kernel_extra_version    %nil
+%define kernel_src_version	   7.0
+%define kernel_base_version    7.3
+%define kernel_sublevel        .7
+%define kernel_extra_version   %nil
 %define kversion	%kernel_base_version%kernel_sublevel%kernel_extra_version
 %define kernel_latest	mainline
 Version: %kversion
@@ -357,6 +357,9 @@ truncate -s0 %buildroot%modules_dir/modules.*.bin
 %modules_dir/build
 
 %changelog
+* Tue Dec 08 2026 David Sultaniiazov <x1z53@altlinux.org> 7.3.7-alt1
+- New verison.
+
 * Thu Nov 26 2026 David Sultaniiazov <x1z53@altlinux.org> 7.3.4-alt1
 - Version 7.3.4-2.
 
