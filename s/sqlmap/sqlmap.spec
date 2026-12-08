@@ -1,5 +1,5 @@
 Name: sqlmap
-Version: 1.10.11
+Version: 1.10.12
 Release: alt1
 
 Summary: Automatic SQL injection and database takeover tool
@@ -88,6 +88,11 @@ popd
 %config(noreplace) %_sysconfdir/%name.conf
 
 %changelog
+* Mon Dec 07 2026 Vitaly Lipatov <lav@altlinux.ru> 1.10.12-alt1
+- new version 1.10.12
+- fixes:
+  + CVE-2026-133305: fix credential leak via cross-host HTTP redirects.
+
 * Wed Nov 04 2026 Vitaly Lipatov <lav@altlinux.ru> 1.10.11-alt1
 - new version 1.10.11
 
