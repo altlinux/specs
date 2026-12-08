@@ -4,7 +4,7 @@
 %define mod_name etesync_dav
 
 Name: etesync-dav
-Version: 0.36.0
+Version: 0.37.0
 Release: alt1
 
 Summary: CalDAV and CardDAV adapter for EteSync
@@ -27,12 +27,13 @@ Patch4: 0006-setup.py-allow-Radicale-3.3-and-newer.patch
 Patch5: 0007-Use-peewee.SqliteDatabase-for-peewee-4-compatibility.patch
 # https://bugzilla.altlinux.org/60849 (attachment 22355)
 Patch6: 0007-Fix-Radicale-3.8-metadata-and-last-modified.patch
+Patch7: 0008-Fix-compatibility-with-radicale-3.9.0.patch
 
 BuildArch: noarch
 
 BuildRequires(pre): rpm-build-python3
 BuildRequires(pre): rpm-macros-systemd
-BuildRequires: python3-module-setuptools python3-module-wheel
+BuildRequires: python3-module-setuptools python3-module-wheel python3-module-hatchling
 
 %if_with check
 BuildRequires: python3-module-radicale >= 3.5.10
@@ -93,13 +94,18 @@ done
 %__python3 -c 'import urllib.request; r = urllib.request.urlopen("http://127.0.0.1:37358/.web/add/").read().decode(); assert "Add User" in r, r'
 
 %files
-%doc README.md ChangeLog.md DESCRIPTION.rst LICENSE
+%doc README.md ChangeLog.md LICENSE
 %_bindir/etesync-dav
 %_userunitdir/%name.service
 %python3_sitelibdir/%mod_name/
 %python3_sitelibdir/%{pyproject_distinfo %pypi_name}/
 
 %changelog
+* Mon Dec 07 2026 Vitaly Lipatov <lav@altlinux.ru> 0.37.0-alt1
+- new version 0.37.0
+- added BuildRequires: python3-module-hatchling (for build backend).
+- support Radicale 3.9.
+
 * Tue Nov 03 2026 Vitaly Lipatov <lav@altlinux.ru> 0.36.0-alt1
 - new version 0.36.0
 
