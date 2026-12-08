@@ -2,7 +2,7 @@
 %define import_path github.com/charmbracelet/glow/v1.5.1
 
 Name: glow
-Version: 3.0.0
+Version: 3.1.0
 Release: alt1
 
 Summary: Render markdown on the CLI, with pizzazz!
@@ -46,6 +46,9 @@ export IGNORE_SOURCES=1
 %_bindir/%name
 
 %changelog
+* Tue Dec 08 2026 Ajrat Makhmutov <rauty@altlinux.org> 3.1.0-alt1
+- updated from 3.0.0 to 3.1.0
+
 * Wed Aug 12 2026 Ajrat Makhmutov <rauty@altlinux.org> 3.0.0-alt1
 - updated from 2.1.2 to 3.0.0
 
