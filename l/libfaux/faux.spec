@@ -3,7 +3,7 @@
 
 Name: libfaux
 Version: 2.2.1
-Release: alt1
+Release: alt2
 
 Summary: A library with a set of auxiliary functions
 
@@ -15,7 +15,8 @@ Vcs: https://src.libcode.org/pkun/faux
 Packager: Paul Wolneykien <manowar@altlinux.org>
 
 Source0: %name-%version.tar
-Patch0: %name-%version-alt.patch
+Patch0: faux-sys-exit-err-failed-pidfile.patch
+Patch100: %name-%version-alt.patch
 
 %description
 The library contains a set of auxiliary functions.
@@ -83,5 +84,8 @@ This package contains the development files for the library.
 %_libdir/%name.so
 
 %changelog
+* Wed Dec 09 2026 Paul Wolneykien <manowar@altlinux.org> 2.2.1-alt2
+- Fix: Make faux_daemon() handle the errors (patch).
+
 * Tue Dec 08 2026 Paul Wolneykien <manowar@altlinux.org> 2.2.1-alt1
 - Initial build for Sisyphus.

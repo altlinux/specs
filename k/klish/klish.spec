@@ -3,7 +3,7 @@
 
 Name: klish
 Version: 3.2.0
-Release: alt1
+Release: alt2
 
 Summary: A framework for implementing a CISCO-like or Juniper-like CLI on UNIX systems
 
@@ -15,7 +15,11 @@ Vcs: https://src.libcode.org/pkun/klish
 Packager: Paul Wolneykien <manowar@altlinux.org>
 
 Source0: %name-%version.tar
-Patch0: %name-%version-alt.patch
+Source1: klishd.sysvinit
+Source2: klishd.service
+
+Patch0: klish-dont-log-start-on-fail.patch
+Patch100: %name-%version-alt.patch
 
 BuildRequires: libfaux-devel libxml2-devel
 
@@ -119,6 +123,16 @@ mv -v %buildroot%_bindir/klishd %buildroot%_sbindir/
 mkdir -p %buildroot%_sysconfdir/%name
 echo "See the example files in %_docdir/%name-%version." >%buildroot%_sysconfdir/%name/README
 
+# Install the service scripts:
+install -D -m0755 %SOURCE1 %buildroot%_initdir/klishd
+install -D -m0644 %SOURCE2 %buildroot%_unitdir/klishd.service
+
+%post
+%post_service %name
+
+%preun
+%preun_service %name
+
 %files
 %doc LICENCE README.md CHANGES.md docs/*.md docs/*.png
 %doc klish.xsd *.conf examples
@@ -126,6 +140,8 @@ echo "See the example files in %_docdir/%name-%version." >%buildroot%_sysconfdir
 %_sbindir/klishd
 %dir %_sysconfdir/%name
 %_sysconfdir/%name/README
+%_initdir/klishd
+%_unitdir/klishd.service
 
 %files -n lib%name%sover
 %_libdir/lib%name.so.%sover
@@ -149,6 +165,10 @@ echo "See the example files in %_docdir/%name-%version." >%buildroot%_sysconfdir
 %_libdir/libtinyrl*.so
 
 %changelog
+* Wed Dec 09 2026 Paul Wolneykien <manowar@altlinux.org> 3.2.0-alt2
+- Fix: Don't report successful daemon start on error.
+- Add some daemon init scripts (SysV-init and systemd).
+
 * Tue Dec 08 2026 Paul Wolneykien <manowar@altlinux.org> 3.2.0-alt1
 - New version 3.2.0.
 
