@@ -4,7 +4,7 @@
 %def_enable xfwm4
 
 Name: yaru-theme
-Version: 26.10.3
+Version: 27.04.0
 Release: alt1
 
 Summary: Ubuntu Yaru theme suite
@@ -30,7 +30,7 @@ BuildRequires(pre): rpm-macros-meson
 
 BuildRequires: libgtk+3-devel
 BuildRequires: sassc
-BuildRequires: meson >= 0.60
+BuildRequires: meson >= 1.4.0
 BuildRequires: xvfb-run
 BuildRequires: inkscape
 
@@ -158,6 +158,9 @@ popd
 %_datadir/folder-color-switcher/colors.d/Yaru.json
 
 %changelog
+* Tue Dec 08 2026 Alexander Kovalev <alexvk@altlinux.org> 27.04.0-alt1
+- New version 27.04.0.
+
 * Sun Sep 20 2026 Alexander Kovalev <alexvk@altlinux.org> 26.10.3-alt1
 - New version 26.10.3.
 
