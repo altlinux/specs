@@ -1,8 +1,8 @@
 %define appdir %_libdir/%name
 
 Name: mattermost-desktop
-Version: 6.4.0
-Release: alt2
+Version: 6.4.1
+Release: alt1
 
 Summary: Mattermost desktop client
 License: Apache-2.0
@@ -88,6 +88,9 @@ install -Dpm0644 src/assets/linux/app_icon.png \
 %_iconsdir/hicolor/512x512/apps/%name.png
 
 %changelog
+* Tue Dec 08 2026 Evgeniy Serov <scala@altlinux.org> 6.4.1-alt1
+- Updated to 6.4.1.
+
 * Mon Dec 07 2026 Evgeniy Serov <scala@altlinux.org> 6.4.0-alt2
 - Disable update checks.
 
