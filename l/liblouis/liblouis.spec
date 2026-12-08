@@ -3,8 +3,8 @@
 %define sover 20
 
 Name: liblouis
-Version: 3.39.0
-Release: alt2
+Version: 3.40.0
+Release: alt1
 Summary: Braille translation and back-translation library
 
 # LGPL-2.1-or-later: the project as a whole
@@ -212,6 +212,9 @@ LD_LIBRARY_PATH=%buildroot/%_libdir %make check
 %doc doc/%name.pdf README AUTHORS NEWS ChangeLog TODO COPYING.LESSER
 
 %changelog
+* Tue Dec 08 2026 Artem Semenov <savoptik@altlinux.org> 3.40.0-alt1
+- New version 3.40.0.
+
 * Thu Sep 17 2026 Artem Semenov <savoptik@altlinux.org> 3.39.0-alt2
 - Added req to data package.
 
