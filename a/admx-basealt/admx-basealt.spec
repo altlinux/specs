@@ -1,7 +1,7 @@
 %define _destdir %_datadir/PolicyDefinitions
 
 Name: admx-basealt
-Version: 0.9.0
+Version: 0.10.0
 Release: alt1
 
 Summary: BaseALT-specific ADMX policy templates
@@ -36,6 +36,17 @@ done
 %_destdir
 
 %changelog
+* Thu Nov 05 2026 Valentin Sokolov <sova@altlinux.org> 0.10.0-alt1
+- Added KDE Plasma 6 power management policies
+- Added shutdown on inactivity to KDE Plasma 6 power policies
+- Improved Plasma power management category names and Russian suspend method labels
+- Renamed CUPS scheduler policy to printing service
+- Fixed Russian and English service policy names and descriptions
+- Clarified service policy states and NetworkManager service warnings
+- Add GPOBranchFilter policy (thx Valery Sinelnikov)
+- Add TrustedCA policy (thx Valery Sinelnikov)
+- Add IniFilesWriteEmptyValues policy (thx Valery Sinelnikov)
+
 * Wed Oct 14 2026 Valentin Sokolov <sova@altlinux.org> 0.9.0-alt1
 - Added GPUpdateSSHLogin policy
 - Added KdeScreenlockerWallpaper policy
