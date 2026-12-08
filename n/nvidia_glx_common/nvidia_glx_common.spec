@@ -16,7 +16,7 @@
 %define nv_version 620
 %define nv_release 73
 %define nv_minor 04
-%define pkg_rel alt326
+%define pkg_rel alt327
 
 %define tbver %{nv_version}.%{nv_release}
 %if "%nv_minor" != "%nil"
@@ -65,6 +65,8 @@
 %add_findreq_skiplist %_bindir/nvidia-bug-report*.sh
 %filter_from_requires \/libnvidiacurrent\//d
 %filter_from_requires \/libnvidia32current\//d
+%filter_from_requires /systemd/d
+%filter_from_requires /systemctl/d
 
 Name: nvidia_glx_common
 %if "%nv_minor" == "%nil"
@@ -361,6 +363,9 @@ fi
 %_udevrulesdir/*nvidia*.rules
 
 %changelog
+* Tue Dec 08 2026 Sergey V Turchin <zerg@altlinux.org> 620.73.04-alt327
+- clean from systemd requires
+
 * Thu Dec 03 2026 Sergey V Turchin <zerg@altlinux.org> 620.73.04-alt326
 - relax conflict with libnvoptix
 
