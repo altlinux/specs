@@ -1,7 +1,7 @@
 %define  modulename bitarray
 
 Name:    python3-module-%modulename
-Version: 3.12.4
+Version: 3.12.5
 Release: alt1
 
 Summary: Efficient arrays of booleans for Python
@@ -45,6 +45,9 @@ make test PYTHON=%__python3
 %doc LICENSE *.rst doc/*.rst
 
 %changelog
+* Tue Dec 08 2026 Andrew A. Vasilyev <andy@altlinux.org> 3.12.5-alt1
+- 3.12.5
+
 * Wed Nov 18 2026 Andrew A. Vasilyev <andy@altlinux.org> 3.12.4-alt1
 - 3.12.4
 
