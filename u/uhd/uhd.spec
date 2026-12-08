@@ -1,19 +1,17 @@
 # Unpackaged files in buildroot should terminate build
 %define _unpackaged_files_terminate_build 1
-# Build artifact directory path sometimes affects documentation generation.
-%define _cmake__builddir BUILD
 
 # see https://bugzilla.altlinux.org/show_bug.cgi?id=10382
 %define _localstatedir %_var
 
 # Excess precision results in failing tests; force IEEE-754 compliance
 %ifarch %ix86
-%global optflags %optflags -ffloat-store
+%add_optflags -mfpmath=sse -msse2
 %endif
 
 Name: uhd
 Version: 4.11.0.0
-Release: alt2
+Release: alt3
 
 Summary: The USRP(TM) (Universal Software Radio Peripheral) Hardware Driver
 License: GPL-3.0-or-later
@@ -271,6 +269,10 @@ install -Dpm 0755 tools/usrp_x3xx_fpga_jtag_programmer.sh %buildroot%_bindir/usr
 %python3_sitelibdir/usrp_mpm/
 
 %changelog
+* Tue Dec 08 2026 Valery Zabrovsky <brow@altlinux.org> 4.11.0.0-alt3
+- Fix build with DPDK 26.11.
+- i586: Use SSE2 flags instead of -ffloat-store.
+
 * Sun Dec 06 2026 Anton Midyukov <antohami@altlinux.org> 4.11.0.0-alt2
 - Rebuild without dpdk.
 
