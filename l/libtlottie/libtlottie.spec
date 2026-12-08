@@ -4,8 +4,8 @@
 %define sover 1
 
 Name: libtlottie
-Version: 1.0.6
-Release: alt2
+Version: 1.0.7
+Release: alt1
 
 Summary: Rust Lottie renderer with a C API
 
@@ -21,6 +21,9 @@ Url: https://github.com/dkaraush/tlottie
 Source: %name-%version.tar
 Source1: %name-development-%version.tar
 Source2: config.toml
+
+Patch0: tlottie-avx-kernels.patch
+Patch1: tlottie-cargo-lock.patch
 
 BuildRequires(pre): rpm-macros-rust
 BuildRequires: rpm-build-rust /proc
@@ -55,6 +58,8 @@ applications with tlottie.
 
 %prep
 %setup -a1
+%patch0 -p1
+%patch1 -p1
 
 install -vD %SOURCE2 .cargo/config.toml
 
@@ -102,6 +107,10 @@ install -pD -m644 tlottie.pc %buildroot%_pkgconfigdir/tlottie.pc
 %_pkgconfigdir/tlottie.pc
 
 %changelog
+* Mon Dec 07 2026 Vitaly Lipatov <lav@altlinux.ru> 1.0.7-alt1
+- new version 1.0.7
+- backport upstream build fixes (AVX imports and Cargo.lock, from Arch Linux).
+
 * Thu Oct 08 2026 Vitaly Lipatov <lav@altlinux.ru> 1.0.6-alt2
 - build shared library libtlottie.so.1 instead of the static one
 
