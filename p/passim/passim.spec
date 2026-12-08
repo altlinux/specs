@@ -3,7 +3,7 @@
 %def_enable check
 
 Name: passim
-Version: 0.1.12
+Version: 0.1.13
 Release: alt1
 
 Summary: Local caching server
@@ -94,6 +94,9 @@ appstream-util validate-relax --nonet %buildroot%_datadir/metainfo/org.freedeskt
 %_pkgconfigdir/passim.pc
 
 %changelog
+* Tue Dec 08 2026 Ajrat Makhmutov <rauty@altlinux.org> 0.1.13-alt1
+- updated from 0.1.12 to 0.1.13
+
 * Wed Sep 02 2026 Ajrat Makhmutov <rauty@altlinux.org> 0.1.12-alt1
 - updated from 0.1.9 to 0.1.12
 
