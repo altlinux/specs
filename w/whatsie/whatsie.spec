@@ -1,5 +1,5 @@
 Name: whatsie
-Version: 6.2.0
+Version: 6.3.0
 Release: alt1
 
 Summary: Feature rich WhatsApp Client for Desktop Linux
@@ -58,6 +58,9 @@ Feature rich WhatsApp Client for Desktop Linux.
 %_datadir/whatsie/qtwebengine_dictionaries/*.bdic
 
 %changelog
+* Mon Dec 07 2026 Vitaly Lipatov <lav@altlinux.ru> 6.3.0-alt1
+- new version 6.3.0
+
 * Sun Nov 15 2026 Vitaly Lipatov <lav@altlinux.ru> 6.2.0-alt1
 - new version 6.2.0
 
