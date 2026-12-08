@@ -1,5 +1,5 @@
 Name: alterator-module-remote
-Version: 0.8.0
+Version: 0.8.1
 Release: alt1
 
 Summary: Module for accessing alterator d-bus interface on a remote machine
@@ -35,6 +35,12 @@ remote machine.
 /usr/libexec/alterator/*
 
 %changelog
+* Tue Dec 08 2026 Ivan Savin <svn17@altlinux.org> 0.8.1-alt1
+- ci(svace): update (shishkovna@).
+- Disable default timeout for forwarded method (alxvmr@).
+- Fix uninformative messages. Error messages encountered when establishing a
+  connection or invoking a remote method have become more informative.
+
 * Mon Nov 16 2026 Ivan Savin <svn17@altlinux.org> 0.8.0-alt1
 - ci(secret-check): change runner (shishkovna@).
 - ci(svace): update workflow (shishkovna@).
