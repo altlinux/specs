@@ -10,17 +10,17 @@
 %define systemdsessionunitdir %_prefix/lib/systemd/user
 
 Name: dbus
-Version: 1.16.2
+Version: 1.16.4
 Release: alt1
 
 Summary: D-BUS is a simple IPC framework based on messages.
-License: AFL/GPL
+License: AFL-2.1 GPL-2.0-or-later
 Group: System/Servers
 Url: http://www.freedesktop.org/Software/dbus
 
 Packager: Valery Inozemtsev <shrek@altlinux.ru>
 
-PreReq: shadow-utils
+Requires(pre,postun): shadow-utils
 Requires: lib%name = %version-%release
 Provides: /bin/dbus-run-session /bin/dbus-send
 
@@ -209,6 +209,9 @@ fi
 %_man1dir/dbus-test-tool.1*
 
 %changelog
+* Tue Dec 08 2026 Valery Inozemtsev <shrek@altlinux.ru> 1.16.4-alt1
+- 1.16.4
+
 * Fri Feb 28 2025 Valery Inozemtsev <shrek@altlinux.ru> 1.16.2-alt1
 - 1.16.2
 
