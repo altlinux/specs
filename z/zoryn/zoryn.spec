@@ -2,7 +2,7 @@
 %def_with check
 ExcludeArch: %ix86
 Name: zoryn
-Version: 0.55.0
+Version: 0.56.0
 Release: alt1
 Summary: Maintainer assistant for ALT Linux package maintenance
 Group: System/Configuration/Packaging
@@ -12,7 +12,7 @@ VCS: https://altlinux.space/rider/zoryn
 Source0: %name-%version.tar
 Patch0: %name-%version-dev.patch
 
-BuildRequires: ocaml >= 4.08.0
+BuildRequires: ocaml >= 5.5.0
 BuildRequires: libcurl-devel
 BuildRequires: dune >= 3.0
 BuildRequires: ocaml-cmdliner-devel >= 2.1.0
@@ -33,6 +33,7 @@ BuildRequires: ocaml-markup-devel
 BuildRequires: libev-devel
 
 %if_with check
+BuildRequires: python3
 BuildRequires: ocaml-alcotest-devel >= 1.7.0
 BuildRequires: ocaml-crowbar-devel >= 0.2.2
 BuildRequires: ocaml-bisect_ppx-devel
@@ -110,6 +111,23 @@ developing applications that use %name.
 %files -n ocaml-%name-devel -f ocaml-files.devel
 
 %changelog
+* Tue Dec 08 2026 Anton Farygin <rider@altlinux.org> 0.56.0-alt1
+- up and flow:
+  + added --quit to discard saved progress without rolling back Git changes
+  + ran hooks with the interpreter selected by their shebang
+- devenv:
+  + added shared Podman networks and per-service DNS aliases
+  + added removal of multiple named containers
+  + fixed DNS and routing with interface-bound outbound traffic
+- build:
+  + recorded successful build durations and available logical CPU counts
+  + fixed dependency resync when Requires-Python changed
+- mesh:
+  + shared background SSH polling across local workers
+  + fixed cleanup of poller sockets and locks after parent exit
+- packaging:
+  + required OCaml 5.5.0 for source builds
+
 * Sat Nov 21 2026 Anton Farygin <rider@altlinux.org> 0.55.0-alt1
 - build:
   + added experimental SSH mesh build status with zoryn network status
