@@ -4,7 +4,7 @@
 
 %set_verify_elf_method textrel=relaxed 
 Name: deadbeef
-Version: 1.10.3
+Version: 1.10.4
 Release: alt1
 Summary: DeaDBeeF is an audio player
 Url: https://github.com/Alexey-Yakovenko/deadbeef
@@ -645,6 +645,7 @@ rm -rf %buildroot/%_libdir/%name/*.la
 %_desktopdir/*.desktop
 %_datadir/%name
 %_iconsdir/*/*/*/%name.*
+%_libdir/%name/ui_layouts
 
 # Output plugins
 %files -n %name-out-pulseaudio
@@ -739,7 +740,7 @@ rm -rf %buildroot/%_libdir/%name/*.la
 %_libdir/%name/psf.*
 
 %files -n %name-in-sc68
-%_libdir/%name/data68/Replay/*
+%_libdir/%name/data68
 %_libdir/%name/in_sc68.*
 
 # General plugins
@@ -814,6 +815,9 @@ rm -rf %buildroot/%_libdir/%name/*.la
 %files -n %name-incomplete
 
 %changelog
+* Tue Dec 08 2026 Andrew A. Vasilyev <andy@altlinux.org> 1.10.4-alt1
+- new version
+
 * Sun Sep 20 2026 Andrew A. Vasilyev <andy@altlinux.org> 1.10.3-alt1
 - new version
 
