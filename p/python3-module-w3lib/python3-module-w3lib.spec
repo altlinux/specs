@@ -3,7 +3,7 @@
 %def_enable check
 
 Name: python3-module-%pypi_name
-Version: 2.4.1
+Version: 2.6.0
 Release: alt1
 
 Summary: Python library of web-related functions
@@ -23,7 +23,8 @@ BuildRequires(pre): rpm-build-python3
 BuildRequires: python3(wheel) python3(hatchling)
 %{?_enable_check:BuildRequires: python3(tox) python3(pytest)
 BuildRequires: python3-module-pytest-cov python3(flake8) python3(mypy)
-BuildRequires: python3(pylint) python3(black)}
+BuildRequires: python3(pylint) python3(black) python3(xdist) python3(hypothesis)
+BuildRequires: python3(frostwork)}
 
 %description
 This package provides Python library of web-related functions, such as:
@@ -47,7 +48,7 @@ extract arguments from urls
 %pyproject_install
 
 %check
-%tox_check
+%pyproject_run_pytest
 
 %files
 %python3_sitelibdir/%pypi_name/
@@ -55,6 +56,12 @@ extract arguments from urls
 %doc README*
 
 %changelog
+* Fri Nov 06 2026 Yuri N. Sedunov <aris@altlinux.org> 2.6.0-alt1
+- 2.6.0
+
+* Thu Oct 01 2026 Yuri N. Sedunov <aris@altlinux.org> 2.5.0-alt1
+- 2.5.0
+
 * Sun Mar 22 2026 Yuri N. Sedunov <aris@altlinux.org> 2.4.1-alt1
 - 2.4.1
 
