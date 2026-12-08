@@ -2,7 +2,7 @@
 %define enable_llvm %(if pg_server_config --configure | grep -q LLVM_CONFIG ; then echo 1; else echo 0; fi)
 
 Name: postgresql%pg_ver-pgvector
-Version: 0.8.7
+Version: 1.0.0
 Release: alt1
 Summary: Open-source vector similarity search for Postgres
 License: PostgreSQL
@@ -53,6 +53,10 @@ sed -i "s|OPTFLAGS = -march=native|OPTFLAGS =|g" Makefile
 %_includedir/pgsql/server/extension/*
 
 %changelog
+* Tue Dec 08 2026 Alexei Takaseev <taf@altlinux.org> 1.0.0-alt1
+- 1.0.0
+- Dropped support for Postgres 13 and 14
+
 * Fri Oct 02 2026 Alexei Takaseev <taf@altlinux.org> 0.8.7-alt1
 - 0.8.7 (Fixes: CVE-2026-103484)
 
