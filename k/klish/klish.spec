@@ -1,232 +1,144 @@
 %define _unpackaged_files_terminate_build 1
+%define sover 3
 
 Name: klish
-Version: 2.2.4
-Release: alt2
+Version: 3.2.0
+Release: alt1
 
-Summary: A framework for implementing a CISCO-like CLI on a UNIX systems
+Summary: A framework for implementing a CISCO-like or Juniper-like CLI on UNIX systems
 
 Group: System/Configuration/Other
 License: BSD-like
-Url: http://libcode.org/projects/klish/
+Url: https://src.libcode.org/pkun/klish
+Vcs: https://src.libcode.org/pkun/klish
 
 Packager: Paul Wolneykien <manowar@altlinux.org>
 
 Source0: %name-%version.tar
-Source1: %name.watch
+Patch0: %name-%version-alt.patch
 
-BuildRequires: libexpat-devel
+BuildRequires: libfaux-devel libxml2-devel
+
+%add_verify_elf_skiplist %_libdir/lib%name-*.so
+%add_verify_elf_skiplist %_libdir/lib%name-*.so.*
+
+Requires: lib%name%sover = %EVR
+Requires: %name-plugins = %EVR
 
 %description
-The klish is a framework for implementing a CISCO-like CLI on a UNIX
-systems. It is configurable by XML files. The KLISH stands for Kommand
-Line Interface Shell.
+The klish is a framework for implementing a CISCO-like or Juniper-like
+CLI on UNIX systems. It is configurable by XML files. The KLISH stands
+for Kommand Line Interface Shell.
 
-%package konfd
+%package -n lib%name%sover
 Group: System/Configuration/Other
 License: BSD-like
-Summary: The 'konfd' daemon to store/merge the user configuration commands
+Summary: The base library of KLISH -- a CISCO-like or Juniper-like CLI on UNIX systems
 
-%description konfd
-The klish is a framework for implementing a CISCO-like CLI on a UNIX
-systems. It is configurable by XML files. The KLISH stands for Kommand
-Line Interface Shell.
+%description -n lib%name%sover
+The klish is a framework for implementing a CISCO-like or Juniper-like
+CLI on a UNIX systems. It is configurable by XML files. The KLISH
+stands for Kommand Line Interface Shell.
 
-This package contains:
+This package contains the base library of KLISH.
 
-  * 'konfd' daemon to store/merge the user configuration commands;
-  * 'konf' util to access the daemon.
-
-%package libclish
+%package -n lib%name-devel
 Group: System/Configuration/Other
 License: BSD-like
-Summary: A library for implementing a CISCO-like CLI on a UNIX systems
+Summary: The base library of KLISH -- a CISCO-like or Juniper-like CLI on UNIX systems
 
-%description libclish
-The klish is a framework for implementing a CISCO-like CLI on a UNIX
-systems. It is configurable by XML files. The KLISH stands for Kommand
-Line Interface Shell.
+%description -n lib%name-devel
+The klish is a framework for implementing a CISCO-like or Juniper-like
+CLI on a UNIX systems. It is configurable by XML files. The KLISH
+stands for Kommand Line Interface Shell.
 
-This package contains the clish "CLI Shell" library.
+This package contains the development files for the base library of KLISH.
 
-The library provides the core functionality for a shell to implement a 
-CISCO-like user interface. The look and feel is fully defined by a set of
-XML files which are loaded when the shell starts up.
-
-The schema for these XML files can be found in 
-
-http://clish.sourceforge.net/XMLSchema/clish.xsd
-
-and in the %name-doc package.
-
-%package libclish-devel
+%package plugins
 Group: System/Configuration/Other
 License: BSD-like
-Summary: A library for implementing a CISCO-like CLI on a UNIX systems (development files)
+Summary: The set of standard plugins for KLISH -- a CISCO-like or Juniper-like CLI on UNIX systems
+Requires: lib%name%sover = %EVR
 
-%description libclish-devel
-The klish is a framework for implementing a CISCO-like CLI on a UNIX
-systems. It is configurable by XML files. The KLISH stands for Kommand
-Line Interface Shell.
+%description plugins
+The klish is a framework for implementing a CISCO-like or Juniper-like
+CLI on a UNIX systems. It is configurable by XML files. The KLISH
+stands for Kommand Line Interface Shell.
 
-This package contains the development files for the clish "CLI Shell"
-library.
-
-The library provides the core functionality for a shell to implement a 
-CISCO-like user interface. The look and feel is fully defined by a set of
-XML files which are loaded when the shell starts up.
-
-The schema for these XML files can be found in 
-http://clish.sourceforge.net/XMLSchema/clish.xsd
-
-%package libkonf
-Group: System/Configuration/Other
-License: BSD-like
-Summary: Configuration library for the 'klish' CISCO-like CLI framework
-
-%description libkonf
-The klish is a framework for implementing a CISCO-like CLI on a UNIX
-systems. It is configurable by XML files. The KLISH stands for Kommand
-Line Interface Shell.
-
-This package contains the configuration library for the 'klish'
-CISCO-like CLI framework.
-
-%package libkonf-devel
-Group: System/Configuration/Other
-License: BSD-like
-Summary: Configuration library for the 'klish' CISCO-like CLI framework (development files)
-
-%description libkonf-devel
-The klish is a framework for implementing a CISCO-like CLI on a UNIX
-systems. It is configurable by XML files. The KLISH stands for Kommand
-Line Interface Shell.
-
-This package contains the development files for the configuration
-library for the 'klish' CISCO-like CLI framework.
-
-%package liblub
-Group: System/Configuration/Other
-License: BSD-like
-Summary: General-purpose library for the 'klish' CISCO-like CLI framework
-
-%description liblub
-The klish is a framework for implementing a CISCO-like CLI on a UNIX
-systems. It is configurable by XML files. The KLISH stands for Kommand
-Line Interface Shell.
-
-This package contains the "Little Useful Bits" library. Is is a general
-purpose library of small utilities. The design and implementation are
-intended for embedded devices, ie. minimise footprint and maximise
-performance.
-
-%package liblub-devel
-Group: System/Configuration/Other
-License: BSD-like
-Summary: General-purpose library for the 'klish' CISCO-like CLI framework (development files)
-
-%description liblub-devel
-The klish is a framework for implementing a CISCO-like CLI on a UNIX
-systems. It is configurable by XML files. The KLISH stands for Kommand
-Line Interface Shell.
-
-This package contains the "Little Useful Bits" library. Is is a general
-purpose library of small utilities. The design and implementation are
-intended for embedded devices, ie. minimise footprint and maximise
-performance.
+This package contains the set of standard plugins for KLISH.
 
 %package libtinyrl
 Group: System/Configuration/Other
 License: BSD-like
-Summary: A readline replacement library for the 'klish' CISCO-like CLI framework
+Summary: A readline replacement library used by KLISH -- a CISCO-like or Juniper-like CLI on UNIX systems
 
 %description libtinyrl
-The klish is a framework for implementing a CISCO-like CLI on a UNIX
-systems. It is configurable by XML files. The KLISH stands for Kommand
-Line Interface Shell.
+The klish is a framework for implementing a CISCO-like or Juniper-like
+CLI on a UNIX systems. It is configurable by XML files. The KLISH
+stands for Kommand Line Interface Shell.
 
-This package contains the "Tiny Readline" library.
-
-The library provides a simple replacement of the "readline" functionality.
-(The readline interface and implementation has some fundamental flaws when
-it comes to try and run it within a single memory space envrioment.)
+This package contains the "Tiny Readline" library -- a readline
+replacement library used by KLISH.
 
 %package libtinyrl-devel
 Group: System/Configuration/Other
 License: BSD-like
-Summary: A readline replacement library for the 'klish' CISCO-like CLI framework (development files)
+Summary: A readline replacement library used by KLISH -- a CISCO-like or Juniper-like CLI on UNIX systems.
 
 %description libtinyrl-devel
-The klish is a framework for implementing a CISCO-like CLI on a UNIX
-systems. It is configurable by XML files. The KLISH stands for Kommand
-Line Interface Shell.
+The klish is a framework for implementing a CISCO-like or Juniper-like
+CLI on a UNIX systems. It is configurable by XML files. The KLISH
+stands for Kommand Line Interface Shell.
 
-This package contains the "Tiny Readline" library.
-
-The library provides a simple replacement of the "readline" functionality.
-
-%package doc
-Group: System/Configuration/Other
-License: BSD-like
-Summary: Documentation for the 'klish' CISCO-like CLI framework
-
-%description doc
-The klish is a framework for implementing a CISCO-like CLI on a UNIX
-systems. It is configurable by XML files. The KLISH stands for Kommand
-Line Interface Shell.
-
-This package contains the package documentation, the clish XML Schema
-file and the example CLI description files. To run the example CISCO-like
-CLI use
-
-  clish -x %_docdir/%name-%version/clish
-
-See %_docdir/%name-%version for other examples.
+This package contains development files for the "Tiny Readline"
+library -- a readline replacement library used by KLISH.
 
 %prep
 %setup -q -n %name-%version
+%autopatch -p1
 
 %build
 %autoreconf
-%configure --disable-static
+%configure \
+    --disable-static \
+    --with-libxml2 \
+    %nil
 %make_build
 
 %install
 %makeinstall_std
 
+# Delete static stuff:
+rm -fv %buildroot%_libdir/libklish-helper-xml.a
+
+# Move the daemon to %_sbindir
+mkdir -p %buildroot%_sbindir
+mv -v %buildroot%_bindir/klishd %buildroot%_sbindir/
+
+# Create the configuration directory with a README file:
+mkdir -p %buildroot%_sysconfdir/%name
+echo "See the example files in %_docdir/%name-%version." >%buildroot%_sysconfdir/%name/README
+
 %files
-%_bindir/clish
+%doc LICENCE README.md CHANGES.md docs/*.md docs/*.png
+%doc klish.xsd *.conf examples
+%_bindir/klish
+%_sbindir/klishd
+%dir %_sysconfdir/%name
+%_sysconfdir/%name/README
 
-%files konfd
-%_bindir/konfd
-%_bindir/konf
-%exclude %_bindir/sigexec
+%files -n lib%name%sover
+%_libdir/lib%name.so.%sover
+%_libdir/lib%name.so.%sover.*
 
-%files libclish
-%_libdir/libclish*.so.*
-%_libdir/clish_plugin_clish.so
-%_libdir/clish_plugin_clish.la
+%files -n lib%name-devel
+%dir %_includedir/klish
+%_includedir/klish/*.h
+%_libdir/lib%name.so
 
-%files libclish-devel
-%dir %_includedir/clish
-%_includedir/clish/*.h
-%_libdir/libclish*.so
-
-%files libkonf
-%_libdir/libkonf*.so.*
-
-%files libkonf-devel
-%dir %_includedir/konf
-%_includedir/konf/*.h
-%_libdir/libkonf*.so
-
-%files liblub
-%_libdir/liblub*.so.*
-
-%files liblub-devel
-%dir %_includedir/lub
-%_includedir/lub/*.h
-%_libdir/liblub*.so
+%files plugins
+%_libdir/libklish-*.so
+%_libdir/libklish-*.so.*
 
 %files libtinyrl
 %_libdir/libtinyrl*.so.*
@@ -236,13 +148,10 @@ See %_docdir/%name-%version for other examples.
 %_includedir/tinyrl/*.h
 %_libdir/libtinyrl*.so
 
-%files doc
-%doc README
-%doc clish.xsd
-%doc xml-examples/clish
-%doc xml-examples/klish
-
 %changelog
+* Tue Dec 08 2026 Paul Wolneykien <manowar@altlinux.org> 3.2.0-alt1
+- New version 3.2.0.
+
 * Tue Oct 19 2021 Paul Wolneykien <manowar@altlinux.org> 2.2.4-alt2
 - Package the /usr/include/* dirs.
 
