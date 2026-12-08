@@ -4,7 +4,7 @@ Name: gap-autpgrp
 Summary: GAP: Computing the Automorphism Group of a p-Group
 License: GPL-2.0-or-later
 Group: Sciences/Mathematics
-Version: 1.13.0
+Version: 1.13.1
 Release: alt1
 Url: https://gap-packages.github.io/autpgrp/
 VCS: https://github.com/gap-packages/autpgrp
@@ -16,7 +16,7 @@ Patch: autpgrp-%version-%release.patch
 BuildPreReq: rpm-macros-gap
 
 BuildArch: noarch
-Requires: gap >= 4.7
+Requires: gap >= 4.12
 
 %description
 The AutPGrp package introduces a new function to compute the
@@ -38,6 +38,9 @@ the ANUPQ method.
 %gap_sitelib/%repo/
 
 %changelog
+* Tue Dec 08 2026 Leontiy Volodin <lvol@altlinux.org> 1.13.1-alt1
+- New version 1.13.1.
+
 * Thu Sep 24 2026 Leontiy Volodin <lvol@altlinux.org> 1.13.0-alt1
 - New version 1.13.0.
 
