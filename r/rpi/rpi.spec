@@ -2,7 +2,7 @@
 %def_with check
 
 Name: rpi
-Version: 0.36.0
+Version: 1.0.1
 Release: alt1
 Summary: Coding-agent runtime and terminal CLI inspired by Pi
 License: MIT
@@ -44,6 +44,9 @@ https://rpi.bigfisharc.cn/packages.html.
 %_bindir/rpi
 
 %changelog
+* Tue Dec 08 2026 Alexander Makeenkov <amakeenk@altlinux.org> 1.0.1-alt1
+- Updated to version 1.0.1.
+
 * Wed Dec 02 2026 Alexander Makeenkov <amakeenk@altlinux.org> 0.36.0-alt1
 - Updated to version 0.36.0.
 
