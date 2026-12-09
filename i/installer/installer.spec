@@ -1,6 +1,6 @@
 Name: installer
-Version: 1.16.39
-Release: alt3
+Version: 1.16.40
+Release: alt1
 
 Summary: Installer common parts
 License: GPL-2.0-or-later
@@ -212,6 +212,9 @@ touch %buildroot%_datadir/installer-livecd-steps
 %ghost %_datadir/installer-livecd-steps
 
 %changelog
+* Wed Dec 09 2026 Dmitry Terekhin <jqt4@altlinux.org> 1.16.40-alt1
+- install2.service: add systemd-udev-settle.service to Wants
+
 * Wed Nov 11 2026 Anton Midyukov <antohami@altlinux.org> 1.16.39-alt3
 - Add build dependency on libatomic-devel-static (Fix FTBFS).
 
