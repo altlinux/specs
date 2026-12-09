@@ -3,7 +3,7 @@
 %define boring_commit 156c7b75ae9b8c3b3f847acf264f17594c3859fb
 
 Name: curl-impersonate
-Version: 2.3.2
+Version: 2.3.3
 Release: alt1
 
 Summary: curl with browser TLS and HTTP fingerprints
@@ -187,6 +187,9 @@ cmp test-input test-output
 %_libdir/cmake/CurlImpersonate/
 
 %changelog
+* Fri Dec 04 2026 Vitaly Lipatov <lav@altlinux.ru> 2.3.3-alt1
+- new version 2.3.3
+
 * Sat Nov 07 2026 Vitaly Lipatov <lav@altlinux.ru> 2.3.2-alt1
 - initial build for Sisyphus.
 - exclude %%ix86: pinned BoringSSL requires SSE2.

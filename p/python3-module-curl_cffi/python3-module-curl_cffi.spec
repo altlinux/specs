@@ -2,7 +2,7 @@
 
 Name: python3-module-curl_cffi
 Version: 0.17.0
-Release: alt1
+Release: alt2
 
 Summary: Python CFFI bindings for curl with browser impersonation
 
@@ -66,6 +66,9 @@ PY
 %python3_sitelibdir/%{pyproject_distinfo %pypi_name}/
 
 %changelog
+* Fri Dec 04 2026 Vitaly Lipatov <lav@altlinux.ru> 0.17.0-alt2
+- rebuild against curl-impersonate 2.3.3.
+
 * Sat Nov 07 2026 Vitaly Lipatov <lav@altlinux.ru> 0.17.0-alt1
 - initial build for Sisyphus.
 - exclude %%ix86: libcurl-impersonate is unavailable on this architecture.
