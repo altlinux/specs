@@ -13,7 +13,7 @@
 %def_enable check
 
 Name: libgtop
-Version: %ver_major.4
+Version: %ver_major.5
 Release: alt1
 
 Summary: LibGTop library
@@ -191,6 +191,9 @@ rm -rf doc/*.info
 %endif
 
 %changelog
+* Wed Dec 09 2026 Yuri N. Sedunov <aris@altlinux.org> 2.41.5-alt1
+- 2.41.5
+
 * Tue Nov 17 2026 Yuri N. Sedunov <aris@altlinux.org> 2.41.4-alt1
 - 2.41.4
 
