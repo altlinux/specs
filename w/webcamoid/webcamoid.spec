@@ -1,5 +1,5 @@
 %define subname		avkys
-%define major	9.4
+%define major	10.0
 %define libname lib%name
 
 Name: webcamoid
@@ -17,11 +17,10 @@ Packager: Alexei Mezin <alexvm@altlinux.ru>
 
 # Source-url: https://github.com/webcamoid/webcamoid/archive/%version.tar.gz
 Source: %name-%version.tar
-Patch0: %{name}_manpath.patch
 
 BuildRequires(pre): rpm-macros-cmake
 BuildRequires(pre): rpm-macros-qt6
-BuildRequires: cmake
+BuildRequires: rpm-build-cmake
 
 
 BuildRequires: qt6-base-devel
@@ -47,6 +46,11 @@ Requires: %libname = %EVR
 # QML modules are imported from qrc resources, so autodep can't detect them
 Requires: libqt6-qmlcore
 Requires: libqt6-labssettings
+Requires: libqt6-quickcontrols2
+Requires: libqt6-quickcontrols2basic
+Requires: libqt6-quicklayouts
+Requires: libqt6-quickshapes
+Requires: libqt6-multimediaquick
 
 %description
 Webcamoid is a full featured webcam capture application.
@@ -80,7 +84,6 @@ applications which will use avkys library as webcamoid.
 
 %prep
 %setup
-#patch0 -p1
 sed -i -e 's|/qt/qml|/qt6/qml|' -e 's|/qt/plugins|/qt6/plugins|' CMakeLists.txt libAvKys/cmake/ProjectCommons.cmake
 
 %build
@@ -108,6 +111,12 @@ sed -i -e 's|/qt/qml|/qt6/qml|' -e 's|/qt/plugins|/qt6/plugins|' CMakeLists.txt 
 %_libdir/*.so
 
 %changelog
+* Tue Dec 08 2026 Vitaly Lipatov <lav@altlinux.ru> 10.0.0-alt1
+- new version 10.0.0
+- add runtime dependency for the bundled QtMultimedia QML module.
+- add runtime dependencies for QML modules embedded in resources.
+- replace BuildRequires: cmake with rpm-build-cmake.
+
 * Tue Oct 06 2026 Vitaly Lipatov <lav@altlinux.ru> 9.4.0-alt1
 - new version 9.4.0
 - add BR: qt6-multimedia-devel (new qtcamera/qtscreen plugins)
