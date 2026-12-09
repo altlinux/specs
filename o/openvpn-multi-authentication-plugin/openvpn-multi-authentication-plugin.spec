@@ -1,6 +1,6 @@
 Name: openvpn-multi-authentication-plugin
 Version: 1.0.1
-Release: alt1
+Release: alt2
 
 Summary: Multi-provider authentication plugin for OpenVPN
 License: GPL-3.0-only
@@ -23,6 +23,8 @@ BuildRequires: rpm-build-golang rpm-build-rust
 BuildRequires: gcc pkg-config libssl-devel openvpn-devel
 BuildRequires(pre): rpm-macros-systemd
 Requires: openvpn ca-certificates
+Requires(pre): glibc-utils shadow-utils
+Requires(post): coreutils
 
 %description
 OpenVPN authentication plugin with LDAP/LDAPS and RADIUS support.
@@ -98,7 +100,21 @@ install -m600 %SOURCE7 \
 install -Dm644 %SOURCE8 \
     %buildroot%_sysusersdir/openvpn-auth-service.conf
 
+%pre
+# Create the account before RPM applies the configuration file ownership.
+set -e
+getent group openvpn-auth >/dev/null || groupadd -r openvpn-auth
+getent passwd openvpn-auth >/dev/null || \
+    useradd -r -M -g openvpn-auth -d /dev/null -s /sbin/nologin \
+        -c "OpenVPN authentication service" openvpn-auth
+
 %post
+# RPM can keep the old group on a locally modified noreplace config.
+config=%_sysconfdir/%name/auth-service.yml
+if [ "$1" -gt 1 ] && [ -f "$config" ] && [ ! -L "$config" ] &&
+   [ "$(stat -c '%%u:%%g' "$config")" = 0:0 ]; then
+    chgrp -h openvpn-auth "$config" || exit 1
+fi
 %post_systemd openvpn-auth-service.service
 
 %preun
@@ -117,5 +133,9 @@ install -Dm644 %SOURCE8 \
 %config(noreplace) %attr(0600,root,root) %_sysconfdir/%name/openvpn-plugin.yml
 
 %changelog
+* Tue Dec 08 2026 Olesya Shuster <lesyafox@altlinux.org> 1.0.1-alt2
+- Create the openvpn-auth account before unpacking configuration files (ALT #61394).
+- Fix configuration group ownership when upgrading with local changes.
+
 * Tue Oct 27 2026 Olesya Shuster <lesyafox@altlinux.org> 1.0.1-alt1
 - Initial build for ALT Linux Sisyphus.
