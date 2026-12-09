@@ -1,5 +1,5 @@
 Name:    SG-323
-Version: 1.2.0
+Version: 1.3.0
 Release: alt1
 
 %define common_summary Emulation of the Ursa Major Stargate 323 digital reverb
@@ -99,6 +99,9 @@ cp -a "VST3/SG-323.vst3" %buildroot%_libdir/vst3
 
 
 %changelog
+* Tue Dec 08 2026 Ivan A. Melnikov <iv@altlinux.org> 1.3.0-alt1
+- 1.3.0
+
 * Thu Sep 03 2026 Ivan A. Melnikov <iv@altlinux.org> 1.2.0-alt1
 - 1.2.0
 
