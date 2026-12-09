@@ -5,7 +5,7 @@
 
 Name: proftpd
 Version: %ver
-Release: alt4.c
+Release: alt5.f
 
 %define _libexecdir %{expand:%_libdir}
 # TODO
@@ -80,6 +80,8 @@ Patch6: %name-1.3.2rc1-mod_sql_mysql.patch
 Patch7: %name-1.3.6-mod_sql_postgres.patch
 Patch9: %name-1.3.0-alt-ltdl.patch
 Patch10: %name-1.3.6-inc-pcre.patch
+Patch11: %name-alt-tests.patch
+Patch12: mod_proxy-alt-tests-deps.patch
 
 # Debian patches
 Patch50: %name-deb-change_pam_name.patch
@@ -109,7 +111,7 @@ BuildRequires: libsodium-devel
 %{?_with_mod_facl:BuildRequires: libacl-devel}
 %{?_with_mod_sql_sqlite:BuildRequires: libsqlite3-devel}
 %{?_with_mod_facl:BuildRequires: libacl-devel}
-%{?_enable_tests:BuildRequires: libcheck-devel perl-devel perl-Test-Unit perl-Net-FTPSSL perl-Sys-HostAddr perl-Net-INET6Glue-FTP}
+%{?_enable_tests:BuildRequires: libcheck-devel perl-devel perl-Test-Unit perl-Net-FTPSSL perl-Sys-HostAddr perl-Net-Address-IP-Local}
 %{?_with_mod_proxy:BuildRequires: libssl-devel libsqlite3-devel zlib-devel libsodium-devel}
 
 %description
@@ -414,6 +416,10 @@ subst 's,^#include <mysql\.h,#include <mysql/mysql.h,' contrib/mod_sql_mysql.c
 #patch10 -p2
 subst 's,^# include\ <\(pcre.*\),#include <pcre/\1,' include/regexp.h
 subst 's,^#include\ <\(pcre.*\),#include <pcre/\1,' src/regexp.c
+%patch11 -p2
+pushd mod_proxy-%mod_proxy_ver
+%patch12 -p2
+popd
 
 # debian patches
 %patch50 -p1
@@ -528,8 +534,10 @@ popd
 %endif
 
 %if_enabled tests
+# only do api checks, commands require a lot from host
 %check
-%make check
+%make check-api
+%{?_with_mod_proxy:pushd modules/mod_proxy; %make check; popd}
 %endif
 
 %pre
@@ -767,6 +775,9 @@ fi
 %_controldir/%name
 
 %changelog
+* Wed Dec 09 2026 L.A. Kostis <lakostis@altlinux.ru> 1.3.9-alt5.f
+- 1.3.9f.
+
 * Wed Jul 08 2026 L.A. Kostis <lakostis@altlinux.ru> 1.3.9-alt4.c
 - 1.3.9c.
 
