@@ -3,7 +3,7 @@
 %def_with check
 
 Name: gputaskman
-Version: 0.5.0
+Version: 0.5.2
 Release: alt1
 
 Summary: An htop for what is inside your GPU, not just how full it is
@@ -54,6 +54,9 @@ sed -i "s|docs/screenshots/||g" README.md
 %_bindir/gtm
 
 %changelog
+* Wed Dec 09 2026 Nikolay Strelkov <snk@altlinux.org> 0.5.2-alt1
+- New version 0.5.2.
+
 * Thu Dec 03 2026 Nikolay Strelkov <snk@altlinux.org> 0.5.0-alt1
 - New version 0.5.0.
 
