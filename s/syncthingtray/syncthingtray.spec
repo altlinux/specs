@@ -2,7 +2,7 @@
 %define _stripped_files_terminate_build 1
 
 Name: syncthingtray
-Version: 2.1.9
+Version: 2.1.10
 Release: alt1
 
 Summary: Desktop integration for Syncthing
@@ -98,7 +98,8 @@ integration with KDE Plasma when compared to the multidesktop tray applet.
        -DPACKAGE_NAMESPACE=martchus \
        -DNO_LIBSYNCTHING=ON \
        -DQT_PACKAGE_PREFIX=Qt6 \
-       -DKF_PACKAGE_PREFIX=KF6
+       -DKF_PACKAGE_PREFIX=KF6 \
+       -DPLASMOID_AS_QML_MODULE=OFF
 %cmake_build
 
 %install
@@ -260,6 +261,9 @@ cat syncthingfileitemaction.lang syncthingplasmoid.lang > %{name}-kde.lang
 %dir %_datadir/syncthingplasmoid/translations
 
 %changelog
+* Wed Dec 09 2026 Nikolay Strelkov <snk@altlinux.org> 2.1.10-alt1
+- New version 2.1.10.
+
 * Sun Oct 25 2026 Nikolay Strelkov <snk@altlinux.org> 2.1.9-alt1
 - New version 2.1.9.
 

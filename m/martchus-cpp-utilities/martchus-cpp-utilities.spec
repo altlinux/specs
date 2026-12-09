@@ -2,7 +2,7 @@
 %define _stripped_files_terminate_build 1
 
 Name: martchus-cpp-utilities
-Version: 5.37.0
+Version: 5.38.0
 Release: alt1
 
 Summary: useful C++ classes and routines used by Martchus' applications
@@ -179,6 +179,9 @@ sed -i "s|https://github.com/Martchus/cpp-utilities/blob/master/doc/buildvariabl
 %_datadir/martchus-c++utilities/tests/calculateoverallcoverage.awk
 
 %changelog
+* Wed Dec 09 2026 Nikolay Strelkov <snk@altlinux.org> 5.38.0-alt1
+- New version 5.38.0.
+
 * Mon Sep 28 2026 Nikolay Strelkov <snk@altlinux.org> 5.37.0-alt1
 - New version 5.37.0.
 

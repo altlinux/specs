@@ -2,7 +2,7 @@
 %define _stripped_files_terminate_build 1
 
 Name: martchus-qtutilities
-Version: 6.23.0
+Version: 6.24.0
 Release: alt1
 
 Summary: Common Qt related C++ classes and routines used by my applications such as dialogs, widgets and models
@@ -122,6 +122,7 @@ you intend to compile programs that use this library.
 %_datadir/martchus-qtutilities/cmake/modules/QtGuiConfig.cmake
 %_datadir/martchus-qtutilities/cmake/modules/QtJsProviderConfig.cmake
 %_datadir/martchus-qtutilities/cmake/modules/QtLinkage.cmake
+%_datadir/martchus-qtutilities/cmake/modules/QtUtilitiesIcons.cmake
 %_datadir/martchus-qtutilities/cmake/modules/QtWebViewProviderConfig.cmake
 %dir %_datadir/martchus-qtutilities/cmake/templates
 %_datadir/martchus-qtutilities/cmake/templates/jsdefs.h.in
@@ -132,6 +133,9 @@ you intend to compile programs that use this library.
 %dir %_datadir/martchus-qtutilities/translations
 
 %changelog
+* Wed Dec 09 2026 Nikolay Strelkov <snk@altlinux.org> 6.24.0-alt1
+- New version 6.24.0.
+
 * Sun Oct 25 2026 Nikolay Strelkov <snk@altlinux.org> 6.23.0-alt1
 - New version 6.23.0.
 

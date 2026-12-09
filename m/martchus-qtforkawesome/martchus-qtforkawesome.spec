@@ -1,7 +1,7 @@
 %define _unpackaged_files_terminate_build 1
 
 Name: martchus-qtforkawesome
-Version: 0.3.4
+Version: 0.3.5
 Release: alt1
 
 Summary: Library that bundles ForkAwesome for use within Qt applications
@@ -131,6 +131,9 @@ that, at this time, Qt ForkAwesome's ABI changes with every release.
 %_datadir/martchus-qtquickforkawesome/cmake/martchus-qtquickforkawesomeTargets.cmake
 
 %changelog
+* Wed Dec 09 2026 Nikolay Strelkov <snk@altlinux.org> 0.3.5-alt1
+- New version 0.3.5.
+
 * Sat Jul 11 2026 Nikolay Strelkov <snk@altlinux.org> 0.3.4-alt1
 - New version 0.3.4.
 
