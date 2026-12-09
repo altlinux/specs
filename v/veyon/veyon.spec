@@ -1,7 +1,7 @@
 %define _unpackaged_files_terminate_build 1
 
 Name: veyon
-Version: 4.11.5
+Version: 4.11.6
 Release: alt1
 
 Summary: Open source computer monitoring and classroom management
@@ -23,12 +23,12 @@ Patch3: alt-policy-russian-translation.patch
 Patch4: 0001-veyon-fix-shutdown-reboot-4.11.5.patch
 Patch5: 0002-veyon-desktop-workflows-qml-4.11.5.patch
 Patch6: 0003-veyon-demo-context-menu-recipients-4.11.5.patch
+Patch7: 0004-veyon-parent-file-dialogs-4.11.6.patch
 
 Requires: polkit qca-qt6-ossl qt6-translations
 Obsoletes: italc3
 
 BuildRequires(pre): rpm-macros-cmake
-BuildRequires(pre): rpm-macros-ubt
 BuildRequires: rpm-build-kf6
 BuildRequires: gcc-c++ make cmake
 BuildRequires: qt6-base-devel
@@ -118,7 +118,7 @@ sed -i "s/QOverload<int>::of(&QComboBox::/(void(QComboBox::*)(int))(\&QComboBox:
 	-DWITH_LTO=OFF \
 %endif
 	-DSYSTEMD_SERVICE_INSTALL_DIR:PATH=%_unitdir \
-%if %__ubt_branch_id == "S4"
+%if %__gcc_version >= 16
 	-DCMAKE_CXX_FLAGS="-Wno-error=sfinae-incomplete"\
 %endif
 	%nil
@@ -156,6 +156,13 @@ fi
 %_datadir/lightdm/lightdm.conf.d/90-veyon-login.conf
 
 %changelog
+* Wed Dec 09 2026 Ilya Muhamadeev <nicourced@altlinux.org> 4.11.6-alt1
+- New version.
+- Fix redisign:
+  + Add text field enlargement on cut lines (Closes: 61820).
+  + Remove empty spaces in menu (Closes: 61822).
+  + Fix keys import and export (Closes: 61819).
+
 * Mon Nov 23 2026 Ilya Muhamadeev <nicourced@altlinux.org> 4.11.5-alt1
 - New version.
 - New UI by rauty.
