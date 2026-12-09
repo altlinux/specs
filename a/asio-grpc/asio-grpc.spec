@@ -4,7 +4,7 @@
 
 Name: asio-grpc
 Version: 3.7.0
-Release: alt1
+Release: alt2
 
 Summary: Asynchronous gRPC with Asio
 License: Apache-2.0
@@ -60,8 +60,8 @@ Asio's stackless coroutines, callbacks, sender/receiver and more.
 %build
 # cpp20 tests require libunifex
 %cmake \
-    -DASIO_GRPC_BUILD_TESTS={?_with_check:ON}{!?_with_check:OFF} \
-    -DASIO_GRPC_DISCOVER_TESTS={?_with_check:ON}{!?_with_check:OFF} \
+    -DASIO_GRPC_BUILD_TESTS=%{?_with_check:ON}%{!?_with_check:OFF} \
+    -DASIO_GRPC_DISCOVER_TESTS=%{?_with_check:ON}%{!?_with_check:OFF} \
     -DASIO_GRPC_ENABLE_CPP20_TESTS_AND_EXAMPLES=OFF \
     -DASIO_GRPC_CMAKE_CONFIG_INSTALL_DIR=%_datadir/cmake/%name
 %cmake_build
@@ -78,5 +78,8 @@ Asio's stackless coroutines, callbacks, sender/receiver and more.
 %_datadir/cmake/%name
 
 %changelog
+* Wed Dec 09 2026 Valery Zabrovsky <brow@altlinux.org> 3.7.0-alt2
+- Fix check macros expansion.
+
 * Fri Dec 04 2026 Valery Zabrovsky <brow@altlinux.org> 3.7.0-alt1
 - Initial build for ALT Sisyphus.
