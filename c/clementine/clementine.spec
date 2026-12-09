@@ -1,14 +1,15 @@
 %define gst_api_ver 1.0
 
 Name: clementine
-Version: 1.4.7.6
-Release: alt1.g634dabd00
+Version: 1.4.9
+Release: alt1.g7bfc7d4
 Summary: A music player and library organiser
 
 Group: Sound
 License: GPL-3.0-or-later AND GPL-2.0-or-later AND BSL-1.0 AND LGPL-2.0-or-later AND LGPL-2.1-only AND Apache-2.0 AND (LGPL-2.1-only WITH Qt-LGPL-exception-1.1 OR GPL-3.0-only) AND (LGPL-2.1-only WITH Qt-LGPL-exception-1.1 OR LGPL-3.0-only WITH Qt-LGPL-exception-1.1) AND MIT
 
 Url: https://www.clementine-player.org/
+Vcs: https://github.com/clementine-player/Clementine/releases/download/%%version/clementine-%%version.tar.xz
 
 Source0: %name-%version.tar.gz
 Patch1: 01-fix-version.patch
@@ -160,6 +161,9 @@ appstream-util validate-relax --nonet %buildroot%_datadir/metainfo/org.clementin
 
 
 %changelog
+* Wed Dec 09 2026 Andrew A. Vasilyev <andy@altlinux.org> 1.4.9-alt1.g7bfc7d4
+- Update upstream source to 1.4.9
+
 * Thu Nov 26 2026 Andrew A. Vasilyev <andy@altlinux.org> 1.4.7.6-alt1.g634dabd00
 - Update upstream source to 1.4.7-006-g634dabd00
 
