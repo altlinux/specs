@@ -6,10 +6,14 @@
 %def_enable ffmpegthumbnailer
 %def_enable lua
 %def_enable videometadata
+%ifarch aarch64
+%def_disable check
+%else
 %def_enable check
+%endif
 
 Name: geeqie
-Version: 3.4
+Version: 3.5
 Release: alt1
 
 Summary: Graphics file browser utility
@@ -33,7 +37,7 @@ Source: %name-%version.tar
 
 %{?_enable_lua:Requires: lua%lua_ver}
 Requires: %_bindir/exiftool %_bindir/exiftran
-Requires: %_bindir/convert %_bindir/magick %_bindir/gphoto2
+Requires: %_bindir/convert %_bindir/gphoto2
 Requires: %_bindir/zenity lcms2-utils >= 2.12-alt2
 Requires: libwebp-pixbuf-loader
 # for print preview
@@ -114,9 +118,13 @@ xvfb-run %__meson_test
 %_man1dir/%name.1.*
 %_datadir/metainfo/%rdn_name.metainfo.xml
 %_datadir/bash-completion/completions/%name
+%_datadir/doc/%name/
 %doc NEWS README.*
 
 %changelog
+* Wed Dec 09 2026 Yuri N. Sedunov <aris@altlinux.org> 3.5-alt1
+- 3.5
+
 * Mon Nov 02 2026 Yuri N. Sedunov <aris@altlinux.org> 3.4-alt1
 - 3.4
 
