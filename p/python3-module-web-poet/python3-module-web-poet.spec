@@ -1,10 +1,11 @@
 %define modname web-poet
 %define pypi_name web_poet
 # can be anabled after zyte_common_items build
+# and fixed https://bugzilla.altlinux.org/61824
 %def_disable check
 
 Name: python3-module-%modname
-Version: 0.24.1
+Version: 0.25.0
 Release: alt1
 
 Summary: Web Poet - a declarative web page parsing library for Python
@@ -56,6 +57,9 @@ export TLDEXTRACT_CACHE=$PWD/.tld_cache
 %python3_sitelibdir/%{pyproject_distinfo %pypi_name}
 
 %changelog
+* Wed Dec 09 2026 Yuri N. Sedunov <aris@altlinux.org> 0.25.0-alt1
+- 0.25.0
+
 * Fri Nov 06 2026 Yuri N. Sedunov <aris@altlinux.org> 0.24.1-alt1
 - first build for Sisyphus
 

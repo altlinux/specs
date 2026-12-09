@@ -6,7 +6,7 @@
 %def_disable check
 
 Name: python3-module-%modname
-Version: 2.25.907
+Version: 2.25.909
 Release: alt1
 
 Summary: Powerful HTTP 1.1, 2, and 3 client for Python
@@ -54,6 +54,9 @@ negotiation, multiplexing, connection pooling, and post-quantum TLS.
 %doc README* CHANGES*
 
 %changelog
+* Wed Dec 09 2026 Yuri N. Sedunov <aris@altlinux.org> 2.25.909-alt1
+- 2.25.909
+
 * Fri Nov 27 2026 Yuri N. Sedunov <aris@altlinux.org> 2.25.907-alt1
 - first build for Sisyphus
 
