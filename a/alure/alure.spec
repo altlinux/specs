@@ -1,9 +1,10 @@
 Summary: ALURE is a utility library to help manage common tasks with OpenAL applications
 Name: alure
 Version: 1.2
-Release: alt3
+Release: alt4
 Source0: %name-%version.tar
 Patch0: alure-cmake-cflags.patch
+Patch1: alure-fluidsynth-soname.patch
 License: MIT
 Packager: Slava Dubrovskiy <dubrsl@altlinux.ru>
 Group: System/Libraries
@@ -64,8 +65,9 @@ Group: Sound
 The %name-examples package contains example program for %name
 
 %prep
-%setup -q
+%setup
 %patch -P 0 -p1
+%patch -P 1 -p1
 
 %build
 %cmake	-DBUILD_STATIC=OFF \
@@ -92,6 +94,9 @@ The %name-examples package contains example program for %name
 %_bindir/*
 
 %changelog
+* Wed Dec 09 2026 Vitaly Lipatov <lav@altlinux.ru> 1.2-alt4
+- Fix FluidSynth soname loading for MIDI playback (closes: #61732).
+
 * Wed Oct 28 2026 Vitaly Lipatov <lav@altlinux.ru> 1.2-alt3
 - Fix FTBFS caused by CMake pkg-config flags.
 - Replace cmake with rpm-build-cmake in BuildRequires.
