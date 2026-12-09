@@ -1,14 +1,16 @@
 %define sover 1
 
 Name: imlib2
-Version: 1.12.7
+Version: 1.13.0
 Release: alt1
 
 Summary: Image loading, saving, rendering, and manipulation library
 License: Imlib2
 Group: System/Libraries
 Url: https://git.enlightenment.org/old/legacy-imlib2
-VCS: https://git.enlightenment.org/old/legacy-imlib2
+
+Vcs: https://git.enlightenment.org/old/legacy-imlib2
+
 # Source-url: https://sourceforge.net/projects/enlightenment/files/imlib2-src/%version/%name-%version.tar.xz
 Source: %name-%version.tar
 Patch: %name-%version-%release.patch
@@ -16,14 +18,15 @@ Patch: %name-%version-%release.patch
 %def_disable static
 %def_enable mmx
 
-# Automatically added by buildreq on Sun Sep 16 2012
-# optimized out: gnu-config libX11-devel pkg-config xorg-xextproto-devel xorg-xproto-devel zlib-devel
 BuildRequires: gcc-c++ libgomp-devel
-BuildRequires: bzlib-devel libXext-devel libfreetype-devel libgif-devel libjpeg-devel libpng-devel libwebp-devel libtiff-devel libid3tag-devel libraw-devel libyuv-devel libavif-devel
+BuildRequires: bzlib-devel libXext-devel libfreetype-devel libgif-devel
+BuildRequires: libjpeg-devel libpng-devel libwebp-devel libtiff-devel
+BuildRequires: libid3tag-devel libraw-devel libyuv-devel libavif-devel
 %ifnarch armh
 BuildRequires: libjxl-devel
 %endif
-BuildRequires: libheif-devel librsvg-devel liblzma-devel libopenjpeg2.0-devel libspectre-devel
+BuildRequires: libheif-devel librsvg-devel liblzma-devel
+BuildRequires: libopenjpeg2.0-devel libspectre-devel
 
 %description
 Imlib 2 is a library that does image file loading and saving as well as
@@ -36,7 +39,7 @@ series.  The architecture is more modular, simple, and flexible.
 %package devel
 Summary: Imlib2 development files
 Group: Development/C
-Requires: %name = %version-%release
+Requires: %name = %EVR
 
 %description devel
 This package contains development files for Imlib2.
@@ -52,7 +55,7 @@ Imlib2 static libraries.
 %package utils
 Summary: Imlib2 image manipulation and testing utilities.
 Group: Graphics
-Requires: %name = %version-%release
+Requires: %name = %EVR
 
 %description utils
 Imlib2 is an advanced replacement library for libraries like libXpm
@@ -72,6 +75,7 @@ sed -i '1a#include <stdbool.h>' \
   src/modules/loaders/loader_gif.c
 
 %build
+%add_optflags %(getconf LFS_CFLAGS)
 export LIBS+=" -lwebp -L/%_lib -lm"
 %autoreconf
 %configure \
@@ -93,7 +97,7 @@ export LIBS+=" -lwebp -L/%_lib -lm"
 find %buildroot%_libdir/ -name '*.la' -delete
 
 %check
-make check
+%make -k check VERBOSE=1
 
 %files
 %_libdir/*.so.%{sover}*
@@ -120,6 +124,10 @@ make check
 %endif
 
 %changelog
+* Wed Dec 09 2026 Yuri N. Sedunov <aris@altlinux.org> 1.13.0-alt1
+- 1.13.0
+- built against libjxl.so.0.13
+
 * Tue Sep 15 2026 Leontiy Volodin <lvol@altlinux.org> 1.12.7-alt1
 - New version 1.12.7.
 
