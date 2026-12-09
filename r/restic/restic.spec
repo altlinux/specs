@@ -5,7 +5,7 @@
 %global import_path github.com/restic/restic
 Name:     restic
 Version: 0.20.0
-Release: alt1
+Release: alt2
 Summary:  Fast, secure, efficient backup program
 License:  BSD-2-Clause
 Group:    Archiving/Backup
@@ -74,7 +74,7 @@ restic --repo ../test backup .
 restic --repo ../test restore latest -t ../x
 cd ../x
 restic --repo ../test backup .
-S=($(restic --repo ../test snapshots | grep localhost | cut -d' ' -f1))
+S=($(restic --repo ../test snapshots | grep -F -- "$(hostname)" | cut -d' ' -f1))
 restic --repo ../test diff ${S[*]}
 restic --repo ../test check --read-data
 cd ..
@@ -90,6 +90,9 @@ diff -qr %name-%version x
 %_datadir/fish/vendor_completions.d/%name.fish
 
 %changelog
+* Wed Dec 09 2026 Mikhail Gordeev <obirvalger@altlinux.org> 0.20.0-alt2
+- Use the current hostname in the smoke test (Closes: 61851)
+
 * Fri Nov 20 2026 Mikhail Gordeev <obirvalger@altlinux.org> 0.20.0-alt1
 - new version 0.20.0
 
