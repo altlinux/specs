@@ -10,8 +10,8 @@
 %define systemdsessionunitdir %_prefix/lib/systemd/user
 
 Name: dbus
-Version: 1.16.4
-Release: alt2
+Version: 1.16.6
+Release: alt1
 
 Summary: D-BUS is a simple IPC framework based on messages.
 License: AFL-2.1 GPL-2.0-or-later
@@ -234,6 +234,9 @@ fi
 %_man1dir/dbus-test-tool.1*
 
 %changelog
+* Wed Dec 09 2026 Valery Inozemtsev <shrek@altlinux.ru> 1.16.6-alt1
+- 1.16.6
+
 * Wed Dec 09 2026 Anton Midyukov <antohami@altlinux.org> 1.16.4-alt2
 - Add control facility for dbus-daemon-launch-helper.
 
