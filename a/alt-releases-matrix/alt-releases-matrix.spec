@@ -14,7 +14,7 @@
 %define oname alt_releases_matrix
 
 Name: alt-releases-matrix
-Version: 0.3.2
+Version: 0.3.3
 Release: alt1
 
 Summary: A comprehensive, cross-language set of constants and definitions related to ALT Linux repositories and distributions
@@ -157,6 +157,11 @@ popd
 %files -n ocaml-%name -f generated/ocaml/ocaml-files.runtime
 
 %changelog
+* Tue Dec 08 2026 Danil Shein <dshein@altlinux.org> 0.3.3-alt1
+- Add the p11_e2k and c11f1_e2k branches and map them to alt_p11 for Repology.
+- Add e2k to the supported distribution image architectures.
+- Declare the generated JavaScript package as an ES module.
+
 * Mon Aug 24 2026 Danil Shein <dshein@altlinux.org> 0.3.2-alt1
 - added c11f1 branch definitions
 - added upgrade_predecessors mapping
