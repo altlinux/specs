@@ -1,7 +1,7 @@
 %define _unpackaged_files_terminate_build 1
 
 Name: neatvi
-Version: 20
+Version: 21
 Release: alt1
 
 Summary: Small vi/ex editor for editing UTF-8 text
@@ -11,6 +11,7 @@ Url: https://github.com/aligrudi/neatvi
 Vcs: https://github.com/aligrudi/neatvi.git
 
 Source: %name-%version.tar
+Patch:  %name-%version-fix-filter-stdin-race.patch
 
 %description
 Neatvi is a small vi/ex editor for editing UTF-8 text.  It supports
@@ -19,6 +20,7 @@ keymaps
 
 %prep
 %setup
+%autopatch -p1
 
 %build
 %make_build
@@ -36,6 +38,9 @@ install -Dpm755 stag %buildroot%_bindir/stag
 %_bindir/stag
 
 %changelog
+* Wed Dec 09 2026 Mikhail Nogin <joycap@altlinux.org> 21-alt1
+- Updated to version 21.
+
 * Tue Sep 08 2026 Mikhail Nogin <joycap@altlinux.org> 20-alt1
 - Updated to version 20.
 
