@@ -2,7 +2,7 @@
 %define oname org.libvips.nip4
 
 Name: nip4
-Version: 9.1.5
+Version: 9.2.3
 Release: alt1
 
 Summary: Image processing spreadsheet
@@ -58,6 +58,9 @@ computation is driven by the user interface, down to the pixel level.
 %_datadir/%name
 
 %changelog
+* Wed Dec 09 2026 Aleksandr Shamaraev <shad@altlinux.org> 9.2.3-alt1
+- 9.1.5 -> 9.2.3
+
 * Thu Aug 06 2026 Aleksandr Shamaraev <shad@altlinux.org> 9.1.5-alt1
 - Initial build for ALT Linux.
 
