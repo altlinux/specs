@@ -19,7 +19,7 @@
 
 Name: gnome-builder
 Version: %ver_major.0
-Release: alt1.1%beta
+Release: alt1.2%beta
 
 Summary: Builder - Develop software for GNOME
 License: GPL-3.0-or-later
@@ -89,10 +89,11 @@ BuildRequires: libpanel-devel >= %panel_ver
 BuildRequires: libgtksourceview%gtksourceview_api_ver-devel >= %gtksourceview_ver
 BuildRequires: libgit2-glib-devel >= %git2_ver libdevhelp-devel >= %devhelp_ver
 BuildRequires: libwebkitgtk%webkit_api_ver-devel >= %webkit_ver
-BuildRequires: libxml2-devel >= %xml_ver libpeas2-devel >= %peas_ver libvte3-devel >= %vte_ver
+BuildRequires: libxml2-devel >= %xml_ver libpeas2-devel >= %peas_ver
+BuildRequires: pkgconfig(vte-2.91-gtk4) >= %vte_ver
 BuildRequires: libjson-glib-devel >= %json_glib_ver libpcre2-devel
 BuildRequires: python3-devel python3-module-pygobject3-devel
-BuildRequires: gobject-introspection-devel libgtk4-gir-devel libpanel-gir-devel libvte3-gir-devel
+BuildRequires: gobject-introspection-devel libgtk4-gir-devel libpanel-gir-devel libvte3-gtk4-gir-devel
 BuildRequires: libgtksourceview%gtksourceview_api_ver-gir-devel libgit2-glib-gir-devel libpeas2-gir-devel
 BuildRequires: libjson-glib-gir-devel libsoup3.0-gir-devel >= %soup3_ver libwebkitgtk%webkit_api_ver-gir-devel
 BuildRequires: libvala-devel >= %vala_ver vala-tools
@@ -202,6 +203,9 @@ This package provides files for Gnome Builder to work with Clang/LLVW.
 %{?_enable_help:%_datadir/doc/%name/}
 
 %changelog
+* Wed Dec 09 2026 Yuri N. Sedunov <aris@altlinux.org> 50.0-alt1.2
+- fixed BR
+
 * Fri Apr 24 2026 Yuri N. Sedunov <aris@altlinux.org> 50.0-alt1.1
 - enabled docs
 
