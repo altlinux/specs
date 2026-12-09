@@ -1,5 +1,5 @@
 Name: seafile-fuse
-Version: 3.0.27
+Version: 3.0.28
 Release: alt1
 
 Summary: SeaDrive daemon with FUSE interface
@@ -12,7 +12,6 @@ Packager: Vitaly Lipatov <lav@altlinux.ru>
 
 # Source-url: https://github.com/haiwen/seadrive-fuse/archive/refs/tags/v%version.tar.gz
 Source: %name-%version.tar
-Patch0: %name-%version-rpc-relative-import.patch
 
 BuildRequires(pre): rpm-build-python3
 BuildRequires(pre): rpm-macros-cmake
@@ -53,7 +52,6 @@ The python3 module with Seafile fuse.
 
 %prep
 %setup
-%patch0 -p1
 
 %build
 %autoreconf
@@ -71,6 +69,10 @@ The python3 module with Seafile fuse.
 
 
 %changelog
+* Tue Dec 08 2026 Vitaly Lipatov <lav@altlinux.ru> 3.0.28-alt1
+- new version 3.0.28
+- drop obsolete RPC import patch; fix is upstream.
+
 * Tue Oct 27 2026 Vitaly Lipatov <lav@altlinux.ru> 3.0.27-alt1
 - new version 3.0.27
 - use rpm-build-cmake for building.

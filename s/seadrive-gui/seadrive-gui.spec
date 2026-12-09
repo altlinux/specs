@@ -1,5 +1,5 @@
 Name: seadrive-gui
-Version: 3.0.27
+Version: 3.0.28
 Release: alt1
 
 Summary: Seafile Drive client
@@ -11,7 +11,6 @@ Url: https://github.com/haiwen/seadrive-gui
 # Source-url: https://github.com/haiwen/seadrive-gui/archive/v%version.tar.gz
 Source: %name-%version.tar
 Patch0: seadrive-gui-no-return-error.patch
-Patch1: seadrive-gui-cmake-dbus-link.patch
 
 # seadrive daemon is packaged as seafile-fuse
 Requires: seafile-fuse >= %version
@@ -19,7 +18,7 @@ Requires: seafile-fuse >= %version
 # Qt6 build requires Qt6 WebEngine
 ExclusiveArch: %qt6_qtwebengine_arches
 
-BuildRequires(pre): rpm-build-cmake
+BuildRequires: rpm-build-cmake
 BuildRequires(pre): rpm-macros-qt6
 BuildRequires(pre): rpm-macros-qt6-webengine
 
@@ -56,7 +55,6 @@ The seadrive daemon is provided by the seafile-fuse package.
 %prep
 %setup
 %patch0 -p1
-%patch1 -p1
 
 %build
 export PATH=%_qt6_bindir:$PATH
@@ -75,6 +73,10 @@ export PATH=%_qt6_bindir:$PATH
 %_pixmapsdir/*
 
 %changelog
+* Mon Dec 07 2026 Vitaly Lipatov <lav@altlinux.ru> 3.0.28-alt1
+- new version 3.0.28
+- drop obsolete Qt6 DBus patch; fix is upstream
+
 * Wed Oct 28 2026 Vitaly Lipatov <lav@altlinux.ru> 3.0.27-alt1
 - new version 3.0.27
 
