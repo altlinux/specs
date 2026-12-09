@@ -14,6 +14,7 @@
 %def_without prev_jdk
 # Build with system libraries
 %def_with system_libs
+%def_with JAVAZI
 
 %define include_staticlibs 0
 
@@ -85,6 +86,7 @@
 # while JDK is a techpreview(is_system_jdk=0), some provides are turned off. Once jdk stops to be an techpreview, move it to 1
 # as sytem JDK, we mean any JDK which can run whole system java stack without issues (like bytecode issues, module issues, dependencies...)
 %define is_system_jdk 1
+%define is_lts_jdk 0
 
 %define aarch64         aarch64 arm64 armv8
 # we need to distinguish between big and little endian PPC64
@@ -363,7 +365,7 @@
 
 Name: java-27-openjdk
 Version: %featurever.%interimver.%updatever.%patchver.%buildver
-Release: alt1
+Release: alt2
 # java-1.5.0-ibm from jpackage.org set Epoch to 1 for unknown reasons
 # and this change was brought into RHEL-4. java-1.5.0-ibm packages
 # also included the epoch in their virtual provides. This created a
@@ -401,7 +403,7 @@ VCS: https://git.openjdk.org/jdk27u
 # Define what url should JVM offer in case of a crash report
 # order may be important, epel may have rhel declared
 %define oj_vendor_bug_url https://bugzilla.altlinux.org
-%define oj_vendor_version (alt-%version-%release)
+%define oj_vendor_version (%version-%release)
 
 #define top_level_dir_name %vcstag_new
 %define top_level_dir_name %name-%version
@@ -587,10 +589,12 @@ Provides: jre-%javaver = %EVR
 Provides: jre-%javaver-%origin = %EVR
 Provides: java-%javaver = %EVR
 %if %is_system_jdk
+%if %is_lts_jdk
 Provides: java-%origin = %EVR
 Provides: jre-%origin = %EVR
 Provides: java = %EVR
 Provides: jre = %EVR
+%endif
 %endif
 
 %filter_from_provides /^(%_privatelibs|%_publiclibs)$/d
@@ -600,6 +604,7 @@ Provides: jre = %EVR
 %define label -%name
 %define javaws_ver %javaver
 
+%if %is_lts_jdk
 %if "%_lib" == "lib64"
 Provides: %_libexecdir/jvm/jre/lib/server/libjvm.so()(64bit)
 Provides: %_libexecdir/jvm/jre/lib/server/libjvm.so(SUNWprivate_1.1)(64bit)
@@ -610,6 +615,7 @@ Provides: %_libexecdir/jvm/jre/lib/server/libjvm.so()
 Provides: %_libexecdir/jvm/jre/lib/server/libjvm.so(SUNWprivate_1.1)
 Provides: %_jvmdir/%sdkdir/lib/server/libjvm.so()
 Provides: %_jvmdir/%sdkdir/lib/server/libjvm.so(SUNWprivate_1.1)
+%endif
 %endif
 
 %description
@@ -647,16 +653,18 @@ Requires: javapackages-filesystem
 # Require zone-info data provided by tzdata-java sub-package
 # 2020a required as of JDK-8243541 in 11.0.8+4
 Requires: tzdata-java >= 2020b
-Requires: fonts-type1-xorg
+Requires: fonts-ttf-core
 
 # Standard JPackage base provides
 Provides: jre-%javaver-%origin-headless = %EVR
 Provides: jre-%javaver-headless = %EVR
 Provides: java-%javaver-headless = %EVR
 %if %is_system_jdk
+%if %is_lts_jdk
 Provides: jre-%origin-headless = %EVR
 Provides: jre-headless = %EVR
 Provides: java-headless = %EVR
+%endif
 %endif
 Requires: java-common
 Requires: /proc
@@ -682,10 +690,12 @@ Provides: java-sdk-%javaver-%origin = %EVR
 Provides: java-sdk-%javaver = %EVR
 Provides: java-%javaver-devel = %EVR
 %if %is_system_jdk
+%if %is_lts_jdk
 Provides: java-sdk-%origin = %EVR
 Provides: java-devel = %EVR
 Provides: java-%origin-devel = %EVR
 Provides: java-sdk = %EVR
+%endif
 %endif
 
 %description devel
@@ -755,7 +765,9 @@ Group: Development/Java
 Requires: %name-headless = %EVR
 
 %if %is_system_jdk
+%if %is_lts_jdk
 Provides: java-jmods = %EVR
+%endif
 %endif
 
 %description jmods
@@ -771,8 +783,10 @@ Requires: %name = %EVR
 Requires: %name-headless%{?_isa} = %EVR
 
 %if %is_system_jdk
+%if %is_lts_jdk
 Provides: java-demo = %EVR
 Provides: java-%origin-demo = %EVR
+%endif
 %endif
 
 %description demo
@@ -806,7 +820,9 @@ Requires: %name-headless%{?_isa} = %EVR
 
 # Standard JPackage javadoc provides
 %if %is_system_jdk
+%if %is_lts_jdk
 Provides: java-javadoc = %EVR
+%endif
 %endif
 
 %description javadoc
@@ -1451,9 +1467,12 @@ echo java-javadoc >java-javadoc-buildreq-substitute
 mkdir -p %buildroot%_sysconfdir/buildreqs/packages/substitute.d
 install -m644 java-javadoc-buildreq-substitute \
 %buildroot%_sysconfdir/buildreqs/packages/substitute.d/%name-javadoc
+
+%if %is_lts_jdk
 install -d %buildroot%_altdir; cat >%buildroot%_altdir/%altname-javadoc<<EOF
 %_javadocdir/java	%_javadocdir/%uniquejavadocdir/api	%priority
 EOF
+%endif
 
 ##################################################
 # --- alt linux specific, shared with openjdk ---#
@@ -1516,6 +1535,7 @@ install -m644 j2se-headless-buildreq-substitute \
 install -m644 j2se-devel-buildreq-substitute \
 %buildroot%_sysconfdir/buildreqs/packages/substitute.d/%name-devel
 
+%if %is_lts_jdk
 install -d %buildroot%_altdir
 
 # J2SE alternative
@@ -1540,6 +1560,7 @@ cat <<EOF >>%buildroot%_altdir/%name-java
 %_bindir/jcontrol	%_jvmdir/%sdkdir/bin/jcontrol	%_jvmdir/%sdkdir/bin/java
 EOF
 %endif
+
 # ----- JPackage compatibility alternatives ------
 cat <<EOF >>%buildroot%_altdir/%name-java-headless
 %_jvmdir/jre	%_jvmdir/%sdkdir	%_jvmdir/%sdkdir/bin/java
@@ -1585,6 +1606,7 @@ cat <<EOF >>%buildroot%_altdir/%name-javac-versioned
 EOF
 
 # ----- end: JPackage compatibility alternatives ------
+%endif
 
 # hack (see #11383) to enshure that all man pages will be compressed
 #for i in %buildroot%_man1dir/*.1; do
@@ -1594,6 +1616,11 @@ EOF
 # Make symlink to libjvm.so to main library directory
 ln -s server/libjvm.so %buildroot%_jvmdir/%sdkdir/lib/libjvm.so
 
+# timezone
+%if_with JAVAZI
+rm -f %buildroot%_jvmdir/%sdkdir/lib/tzdb.dat
+ln -s %_datadir/javazi-1.8/tzdb.dat %buildroot%_jvmdir/%sdkdir/lib/tzdb.dat
+%endif
 ##################################################
 # - END alt linux specific, shared with openjdk -#
 ##################################################
@@ -1699,7 +1726,9 @@ rm -f %buildroot%_datadir/javadoc/java-zip
 
 %if %include_normal_build
 %files headless
+%if %is_lts_jdk
 %_altdir/%name-java-headless
+%endif
 %_sysconfdir/buildreqs/packages/substitute.d/%name-headless
 # important note, see https://bugzilla.redhat.com/show_bug.cgi?id=1038092 for whole issue
 # all config/noreplace files (and more) have to be declared in pretrans. See pretrans
@@ -1833,8 +1862,10 @@ rm -f %buildroot%_datadir/javadoc/java-zip
 
 %if %include_normal_build
 %files devel
+%if %is_lts_jdk
 %_altdir/%name-javac
 %_altdir/%name-javac-versioned
+%endif
 %_sysconfdir/buildreqs/packages/substitute.d/%name-devel
 %dir %_jvmdir/%sdkdir/bin
 %_jvmdir/%sdkdir/bin/jar
@@ -1955,7 +1986,9 @@ rm -f %buildroot%_datadir/javadoc/java-zip
 %_jvmdir/%sdkdir/lib/src.zip
 
 %files javadoc
+%if %is_lts_jdk
 %_altdir/%name-javadoc
+%endif
 %_sysconfdir/buildreqs/packages/substitute.d/%name-javadoc
 %doc %_javadocdir/%uniquejavadocdir
 %if %is_system_jdk
@@ -1977,6 +2010,12 @@ rm -f %buildroot%_datadir/javadoc/java-zip
 %endif
 
 %changelog
+* Tue Dec 08 2026 Artem Semenov <savoptik@altlinux.org> 27.0.1.3.1-alt2
+- Uzing javazi fore timezone.
+- Changed req to fonts-ttf-core (Closes: 61195).
+- Disabled provides fore latest java.
+- Fixed ojverndor-version.
+
 * Thu Nov 19 2026 Artem Semenov <savoptik@altlinux.org> 27.0.1.3.1-alt1
 - New version (fixes: CVE-2026-114938, CVE-2026-114939, CVE-2026-114940,
   CVE-2026-114941, CVE-2026-114942, CVE-2026-114943,
