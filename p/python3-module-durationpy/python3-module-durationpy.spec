@@ -1,7 +1,7 @@
 %define  modulename durationpy
 
 Name:     python3-module-%modulename
-Version:  0.11
+Version:  0.12
 Release:  alt1
 
 Summary:  Module for converting between datetime.timedelta and Go's Duration strings
@@ -38,6 +38,9 @@ BuildRequires: python3(twine)
 %python3_sitelibdir/*
 
 %changelog
+* Wed Dec 09 2026 Andrew A. Vasilyev <andy@altlinux.org> 0.12-alt1
+- 0.12
+
 * Thu Aug 27 2026 Andrew A. Vasilyev <andy@altlinux.org> 0.11-alt1
 - 0.11
 
