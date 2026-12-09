@@ -13,7 +13,7 @@
 %def_disable check
 
 Name: gnome-games-%_name
-Version: %ver_major.1
+Version: %ver_major.2
 Release: alt1%beta
 
 Summary: Classic Chinese Tile Game
@@ -73,6 +73,9 @@ version of the classic Eastern tile game, Mahjongg.
 %_man6dir/%__name.*
 
 %changelog
+* Wed Dec 09 2026 Yuri N. Sedunov <aris@altlinux.org> 51.2-alt1
+- 51.2
+
 * Sat Sep 26 2026 Yuri N. Sedunov <aris@altlinux.org> 51.1-alt1
 - 51.1
 

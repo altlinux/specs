@@ -11,7 +11,7 @@
 %def_disable check
 
 Name: %_name
-Version: %ver_major.2
+Version: %ver_major.3
 Release: alt1
 
 Summary: Planify
@@ -118,6 +118,9 @@ This package contains files necessary to develop Planify plugins.
 %_vapidir/%_name.*
 
 %changelog
+* Wed Dec 09 2026 Yuri N. Sedunov <aris@altlinux.org> 4.21.3-alt1
+- 4.21.3
+
 * Sat Dec 05 2026 Yuri N. Sedunov <aris@altlinux.org> 4.21.2-alt1
 - 4.21.2
 

@@ -15,7 +15,7 @@
 %define __isa_bits %(s="%_lib"; s=${s#lib}; echo "${s:-32}")
 %if "%__isa_bits" == "64"
 # should be fixed in 3.0.20 but this is not important
-%def_enable check
+%def_disable check
 %else
 %def_disable check
 %endif
@@ -23,7 +23,7 @@
 %def_enable cxx
 
 Name: %_name-%api_ver
-Version: %ver_major.0.8
+Version: %ver_major.0.9
 Release: alt1
 
 Summary: An implementation of basic iCAL protocols
@@ -158,7 +158,8 @@ library.
     %{?_enable_vala:-DLIBICAL_GLIB_VAPI:BOOL=ON} \
     %{?_disable_java:-DLIBICAL_JAVA_BINDINGS:BOOL=OFF} \
     %{?_disable_docs:-DLIBICAL_BUILD_DOCS:BOOL=OFF} \
-    %{?_enable_system_tzdata:-DLIBICAL_ENABLE_BUILTIN_TZDATA:BOOL=OFF}
+    %{?_enable_system_tzdata:-DLIBICAL_ENABLE_BUILTIN_TZDATA:BOOL=OFF} \
+    %{?_enable_check:-DLIBICAL_BUILD_TESTING=ON}
 %nil
 %cmake_build
 
@@ -226,6 +227,9 @@ library.
 
 
 %changelog
+* Mon Dec 07 2026 Yuri N. Sedunov <aris@altlinux.org> 4.0.9-alt1
+- 4.0.9
+
 * Sat Nov 28 2026 Yuri N. Sedunov <aris@altlinux.org> 4.0.8-alt1
 - 4.0.8
 

@@ -1,11 +1,12 @@
 %def_disable snapshot
+%define _libexecdir %_prefix/libexec
 # removed in 1.12, restored in 1.20
 %def_enable ffmpeg
 # test_rpm failed
 %def_disable check
 
 Name: libextractor
-Version: 1.20
+Version: 1.21
 Release: alt1
 
 Summary: libextractor is a simple library for keyword extraction
@@ -95,6 +96,7 @@ export LIBEXTRACTOR_PREFIX=%buildroot%_libdir
 %_libdir/*.so.*
 %dir %_libdir/%name
 %_libdir/%name/*.so
+%_libdir/%name/%name-helper
 %doc AUTHORS README NEWS TODO
 
 %files -n extract
@@ -109,6 +111,9 @@ export LIBEXTRACTOR_PREFIX=%buildroot%_libdir
 %_man3dir/*
 
 %changelog
+* Wed Dec 09 2026 Yuri N. Sedunov <aris@altlinux.org> 1.21-alt1
+- 1.21
+
 * Wed Nov 11 2026 Yuri N. Sedunov <aris@altlinux.org> 1.20-alt1
 - 1.20
 
