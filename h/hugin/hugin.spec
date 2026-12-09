@@ -8,8 +8,8 @@
 %def_enable epoxy
 
 Name: hugin
-Version: 2025.0.1
-Release: alt2
+Version: 2026.0.0
+Release: alt1
 
 Summary: hugin - Goal: an easy to use cross-platform GUI for Panorama Tools.
 Group: Graphics
@@ -19,8 +19,6 @@ Url: https://hugin.sourceforge.net/
 #tarball: https://downloads.sourceforge.net/%name/%name-%version.tar.bz2
 Source: %name-%version.tar
 Patch1: Add-translations-in-desktop-files.patch
-Patch2: hugin-2025.0.1-backport-vigra-version-parsing-fix.patch
-Patch3: hugin-2025.0.1-fix-PyInt_AsLong.patch
 
 %define boost_ver 1.54
 %define pano_ver 2.9.21
@@ -105,6 +103,9 @@ done
 
 
 %changelog
+* Wed Dec 09 2026 Andrew A. Vasilyev <andy@altlinux.org> 2026.0.0-alt1
+- 2026.0.0
+
 * Wed Nov 04 2026 Andrew A. Vasilyev <andy@altlinux.org> 2025.0.1-alt2
 - NMU: fix FTBFS with new Python
 
