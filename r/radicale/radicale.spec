@@ -3,7 +3,7 @@
 %define pypi_name radicale
 
 Name: radicale
-Version: 3.9.2
+Version: 3.9.3
 Release: alt1
 
 Summary: CalDAV and CardDAV server
@@ -107,6 +107,9 @@ mkdir -p %buildroot%_localstatedir/%name/collections %buildroot%_cachedir/%name
 %python3_sitelibdir/%{pyproject_distinfo %pypi_name}/
 
 %changelog
+* Tue Dec 08 2026 Vitaly Lipatov <lav@altlinux.ru> 3.9.3-alt1
+- new version 3.9.3
+
 * Tue Nov 24 2026 Vitaly Lipatov <lav@altlinux.ru> 3.9.2-alt1
 - new version 3.9.2
 - add openssl to test build requirements.
