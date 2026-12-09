@@ -1,9 +1,9 @@
 %define kernel_base_version	7.3
-%define kernel_sublevel        .4
+%define kernel_sublevel        .8
 
 Name: kernel-image-mp
 Version: %kernel_base_version%kernel_sublevel
-Release: alt2
+Release: alt1
 
 %define kversion	%kernel_base_version%kernel_sublevel
 %define krelease	%release
@@ -13,7 +13,7 @@ Release: alt2
 Summary: The Linux kernel (the core of the Linux operating system)
 License: GPL-2.0-only
 Group: System/Kernel and hardware
-URL: http://www.kernel.org/
+URL: https://www.kernel.org/
 VCS: https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux-stable
 
 Patch0: %name-%version-%release.patch
@@ -94,6 +94,9 @@ rm -vf %buildroot%kerneldir/build
 %ghost %kerneldir/modules.symbols.bin
 
 %changelog
+* Wed Dec 09 2026 Sergey Bolshakov <sbolshakov@altlinux.org> 7.3.8-alt1
+- 7.3.8
+
 * Tue Nov 17 2026 Sergey Bolshakov <sbolshakov@altlinux.org> 7.3.4-alt2
 - dtbs relocated to kernel-install preferred path (closes: 61494)
 
