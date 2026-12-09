@@ -1,5 +1,5 @@
 Name: python3-module-zeroconf
-Version: 0.154.0
+Version: 0.154.1
 Release: alt1
 Epoch: 1
 
@@ -43,6 +43,9 @@ export SKIP_IPV6=1
 %python3_sitelibdir/zeroconf-%version.dist-info
 
 %changelog
+* Wed Dec 09 2026 Sergey Bolshakov <sbolshakov@altlinux.org> 1:0.154.1-alt1
+- 0.154.1 released
+
 * Mon Nov 09 2026 Sergey Bolshakov <sbolshakov@altlinux.org> 1:0.154.0-alt1
 - 0.154.0 released
 
