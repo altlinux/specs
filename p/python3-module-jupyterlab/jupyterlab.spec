@@ -8,7 +8,7 @@
 %endif
 
 Name: python3-module-%pypi_name
-Version: 4.6.6
+Version: 4.6.7
 Release: alt1
 Summary: JupyterLab computational environment
 License: BSD-3-Clause
@@ -107,6 +107,26 @@ mv %buildroot/usr/etc/jupyter/jupyter_server_config.d/jupyterlab.json \
 %python3_sitelibdir/%pypi_name/browser_check.py
 
 %changelog
+* Fri Dec 04 2026 Anton Vyatkin <toni@altlinux.org> 4.6.7-alt1
+- new version 4.6.7
+- Fixes:
+  + GHSA-2v7v-5fcf-3c6m
+  + GHSA-x6gv-jwhv-j8w6
+  + GHSA-qcpv-rmvf-89r5
+  + GHSA-54j3-mrh5-8564
+  + GHSA-5ww6-jv8j-qg83
+  + GHSA-w3jj-j4c7-fxhj
+  + GHSA-7f3q-4xm7-hwc8
+  + GHSA-qm7h-2957-7cc3
+  + GHSA-7mxp-rxgc-hxp8
+  + GHSA-f74x-hgwm-2849
+  + GHSA-3hvx-gjq6-v8qw
+  + GHSA-mrp8-89fh-4g5j
+  + GHSA-mv93-4788-vq8f
+  + GHSA-wjrj-337v-c7f7
+  + GHSA-629w-8cx8-mwcf
+  + GHSA-q69v-j5mh-8mqg
+
 * Sat Nov 07 2026 Anton Vyatkin <toni@altlinux.org> 4.6.6-alt1
 - new version 4.6.6
 
