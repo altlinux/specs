@@ -1,5 +1,5 @@
 Name: tree-sitter
-Version: 0.26.11
+Version: 0.27.2
 Release: alt1
 
 Summary: Parser generator tool and an incremental parsing library
@@ -97,6 +97,9 @@ install -d %{buildroot}%{_libdir}/%name
 %endif
 
 %changelog
+* Tue Dec 08 2026 Ilya Sorochan <k0tran@altlinux.org> 0.27.2-alt1
+- new version
+
 * Wed Jul 15 2026 Vladimir Didenko <cow@altlinux.ru> 0.26.11-alt1
 - new version
 
