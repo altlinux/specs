@@ -8,7 +8,7 @@
 
 Name: dhcpcd
 Epoch: 1
-Version: 10.5.2
+Version: 10.5.3
 Release: alt1
 
 Summary: DHCP Client
@@ -19,6 +19,9 @@ URL: https://roy.marples.name/projects/%name
 Vcs: https://github.com/NetworkConfiguration/dhcpcd.git
 Source: %name-%version.tar
 Patch0: %name-%version-%release.patch
+
+# Patch from upstream git
+Patch100: privsep-Guard-against-duplicate-daemonisations.patch
 
 AutoReq: yes, noshell
 
@@ -39,6 +42,8 @@ which it is running. It also tries to renew the lease time according to RFC2131.
 %prep
 %setup -q
 %patch0 -p1
+
+%patch100 -p1
 
 %build
 %configure \
@@ -102,6 +107,11 @@ fi
 %exclude %_datadir/%name/
 
 %changelog
+* Wed Dec 09 2026 Mikhail Efremov <sem@altlinux.org> 1:10.5.3-alt1
+- Patch from upstream git:
+  + privsep: Guard against duplicate daemonisations.
+- Updated to 10.5.3 (closes: #61855).
+
 * Wed Aug 19 2026 Mikhail Efremov <sem@altlinux.org> 1:10.5.2-alt1
 - Updated to 10.5.2.
 
