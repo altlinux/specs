@@ -4,20 +4,19 @@
 %def_without clang
 
 Name: deepin-shell
-Version: 2.0.61.1
+Version: 6.2.2
 Release: alt1
 
 Summary: Plugins for DDE
 
 License: GPL-3.0-or-later
 Group: Graphical desktop/Other
-Url: https://github.com/linuxdeepin/dde-shell
-Vcs: https://github.com/linuxdeepin/dde-shell
+URL: https://github.com/linuxdeepin/dde-shell
+VCS: https://github.com/linuxdeepin/dde-shell
 
-# Source-url: %url/archive/%version/%repo-%version.tar.gz
+# Source-url: https://github.com/linuxdeepin/dde-shell/archive/%version/%repo-%version.tar.gz
 Source: %repo-%version.tar
-Patch0: %name-%version-%release.patch
-Patch1: deepin-shell-2.0.61-archlinux-qt6.10.patch
+Patch: %name-%version-%release.patch
 
 BuildRequires(pre): rpm-build-ninja rpm-macros-dqt6 patchelf
 BuildRequires: cmake deepin-extra-cmake-modules dqt6-base-devel dqt6-tools-devel dqt6-5compat-devel dqt6-declarative-devel dqt6-wayland-devel libdqt6-waylandcompositor dtk6-common-devel libdtk6widget-devel wayland-protocols libwayland-egl-devel libwayland-server-devel libxcbutil-icccm-devel libXtst-devel libxcbutil-devel libsystemd-devel libyaml-cpp-devel deepin-tray-loader-devel dde-dock-devel libcups-devel treeland-protocols deepin-application-manager-devel libicu-devel libgtest-devel deepin-api-devel
@@ -130,6 +129,7 @@ patchelf %buildroot%_dqt6_qmldir/org/deepin/ds/dock/libdock-plugin.so --add-need
 %dir %_datadir/%repo/org.deepin.ds*/
 %_datadir/%repo/org.deepin.ds*/*.json
 %_datadir/%repo/org.deepin.ds*/*.qml
+%_datadir/%repo/org.deepin.ds*/*.png*
 %_datadir/%repo/org.deepin.ds*/icons/
 %dir %_datadir/deepin-debug-config/
 %dir %_datadir/deepin-debug-config/deepin-debug-config.d/
@@ -191,6 +191,9 @@ patchelf %buildroot%_dqt6_qmldir/org/deepin/ds/dock/libdock-plugin.so --add-need
 %_includedir/dde-shell/dock/*.h
 
 %changelog
+* Wed Dec 09 2026 Leontiy Volodin <lvol@altlinux.org> 6.2.2-alt1
+- New version 6.2.2.
+
 * Mon Nov 16 2026 Leontiy Volodin <lvol@altlinux.org> 2.0.61.1-alt1
 - New version 2.0.61.1.
 
