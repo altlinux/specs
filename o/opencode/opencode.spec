@@ -43,7 +43,7 @@
 %endif
 
 Name: opencode
-Version: 2.5.0
+Version: 2.5.1
 Release: alt1
 
 # bun build --compile output carries no DWARF and breaks under eu-strip (see
@@ -420,6 +420,14 @@ fi
 %_metainfodir/ai.opencode.desktop.metainfo.xml
 
 %changelog
+* Thu Dec 10 2026 Nazarov Denis <nenderus@altlinux.org> 2.5.1-alt1
+- Update to 2.5.1
+- Company sign-in identities and a LiteLLM provider with SSO sign-in and
+  model discovery; experimental write-only environment secrets, a model
+  preset menu, a Settings Roles page and reply media previews; the Google
+  AI Ultra plan sign-in is turned on; top-level codemode calls are repaired
+  against their input schema; cross-spawn bumped to 7.1.2
+
 * Tue Dec 09 2026 Nazarov Denis <nenderus@altlinux.org> 2.5.0-alt1
 - Update to 2.5.0
 
