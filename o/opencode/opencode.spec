@@ -43,7 +43,7 @@
 %endif
 
 Name: opencode
-Version: 2.4.6
+Version: 2.5.0
 Release: alt1
 
 # bun build --compile output carries no DWARF and breaks under eu-strip (see
@@ -420,6 +420,9 @@ fi
 %_metainfodir/ai.opencode.desktop.metainfo.xml
 
 %changelog
+* Tue Dec 09 2026 Nazarov Denis <nenderus@altlinux.org> 2.5.0-alt1
+- Update to 2.5.0
+
 * Tue Dec 08 2026 Nazarov Denis <nenderus@altlinux.org> 2.4.6-alt1
 - Update to 2.4.6
 
