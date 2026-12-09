@@ -1,7 +1,7 @@
 %define pname canvas
 
 Name: node-canvas
-Version: 3.2.3
+Version: 3.2.4
 Release: alt1
 
 Summary: node-canvas is a Cairo-backed Canvas implementation for Node.js
@@ -57,6 +57,14 @@ rm -rf %buildroot/%nodejs_sitelib/%pname/{prebuild,examples,src,test,binding.gyp
 %nodejs_sitelib/%pname/
 
 %changelog
+* Tue Dec 08 2026 Vitaly Lipatov <lav@altlinux.ru> 3.2.4-alt1
+- new version 3.2.4
+- fixes:
+  + GHSA-79f2-v2cr-r237: fix uncaught C++ exceptions in font size parsing.
+  + GHSA-8884-hwhm-cgpf: fix integer overflow in JPEG loading.
+  + GHSA-jw8c-jm6q-w46q: fix integer overflow in BMP parsing.
+  + GHSA-vj6q-rxfv-jjgq: fix out-of-bounds reads in PNG loading.
+
 * Fri Jul 17 2026 Vitaly Lipatov <lav@altlinux.ru> 3.2.3-alt1
 - new version 3.2.3
 
