@@ -2,7 +2,7 @@
 %def_with check
 
 Name: mdcat
-Version: 2.20.1
+Version: 2.20.2
 Release: alt1
 Summary: cat for markdown
 License: MPL-2.0
@@ -84,6 +84,9 @@ install -Dm 0644 mdpick.fish %buildroot%_datadir/fish/vendor_completions.d/mdpic
 %_datadir/fish/vendor_completions.d/mdpick.fish
 
 %changelog
+* Wed Dec 09 2026 Alexander Makeenkov <amakeenk@altlinux.org> 2.20.2-alt1
+- Updated to version 2.20.2.
+
 * Tue Nov 17 2026 Alexander Makeenkov <amakeenk@altlinux.org> 2.20.1-alt1
 - Updated to version 2.20.1.
 
