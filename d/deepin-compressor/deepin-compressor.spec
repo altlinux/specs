@@ -1,7 +1,7 @@
 %def_disable clang
 
 Name: deepin-compressor
-Version: 6.5.40
+Version: 6.5.41
 Release: alt1
 Epoch: 1
 
@@ -101,6 +101,9 @@ desktop-file-validate %buildroot%_desktopdir/%name.desktop
 %_datadir/dsg/configs/org.deepin.compressor/org.deepin.compressor*.json
 
 %changelog
+* Wed Dec 09 2026 Leontiy Volodin <lvol@altlinux.org> 1:6.5.41-alt1
+- New version 6.5.41.
+
 * Thu Nov 12 2026 Leontiy Volodin <lvol@altlinux.org> 1:6.5.40-alt1
 - New version 6.5.40.
 
