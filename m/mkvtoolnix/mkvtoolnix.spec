@@ -12,7 +12,7 @@
 %undefine _configure_gettext
 
 Name: mkvtoolnix
-Version: 103.0
+Version: 104.0
 Release: alt1
 Summary: Tools to create, alter and inspect Matroska files
 License: GPL-2
@@ -164,6 +164,9 @@ rake V=1 tests:run_unit
 %endif
 
 %changelog
+* Wed Dec 09 2026 L.A. Kostis <lakostis@altlinux.ru> 104.0-alt1
+- 104.0.
+
 * Wed Nov 04 2026 L.A. Kostis <lakostis@altlinux.ru> 103.0-alt1
 - 103.0.
 - Security fix: CVE-2026-90783 (fixed in 102.0).
