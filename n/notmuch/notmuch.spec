@@ -1,6 +1,6 @@
 Name: notmuch
 Version: 0.40
-Release: alt1
+Release: alt2
 
 Summary: new email reading system called notmuch
 
@@ -13,9 +13,10 @@ Packager: Vitaly Lipatov <lav@altlinux.ru>
 # Source-git: git://notmuchmail.org/git/notmuch
 # Source-url: http://mirror.yandex.ru/fedora/linux/development/rawhide/Everything/source/tree/Packages/n/notmuch-0.40-9.fc46.src.rpm
 Source: %name-%version.tar
+Patch1: notmuch-gpgme2-session-key.patch
 
 BuildRequires: rpm-macros-emacs
-BuildRequires: gcc-c++ libgmime3.0-devel libtalloc-devel libxapian-devel zlib-devel gnupg
+BuildRequires: gcc-c++ libgmime3.0-devel libtalloc-devel libxapian-devel zlib-devel gnupg2 gpgme2-devel
 BuildRequires: emacs-devel emacs-nox emacs-gnus
 BuildRequires: python3-module-sphinx python3-module-sphinx-sphinx-build-symlink
 
@@ -66,8 +67,12 @@ based on lib%name
 
 %prep
 %setup
+%patch1 -p1
 
 %build
+mkdir -p .build-bin
+ln -sf /usr/bin/gpg2 .build-bin/gpg
+export PATH="$PWD/.build-bin:$PATH"
 export CFLAGS="%optflags"
 export CXXFLAGS="%optflags"
 ./configure \
@@ -135,6 +140,10 @@ rm -v %buildroot%_man1dir/nmbug.1*
 %_libdir/lib%name.so
 
 %changelog
+* Wed Dec 09 2026 Vitaly Lipatov <lav@altlinux.ru> 0.40-alt2
+- Added BuildRequires: gpgme2-devel and gnupg2 (for GPGME support).
+- Fix FTBFS: continue when GPGME 2 cannot export session keys.
+
 * Tue Nov 03 2026 Vitaly Lipatov <lav@altlinux.ru> 0.40-alt1
 - New version 0.40
 
