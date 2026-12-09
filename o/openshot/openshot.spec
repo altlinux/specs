@@ -1,9 +1,9 @@
 %def_disable snapshot
 
-%define ver_major 4.1
+%define ver_major 4.3
 %define xdg_name org.openshot.OpenShot
 Name: openshot
-Version: %ver_major.1
+Version: %ver_major.0
 Release: alt1
 
 Summary: Non Linear Video Editor using Python and MLT
@@ -28,7 +28,7 @@ Source: %_name-%version.tar
 ExcludeArch: i586 armh
 
 Requires: blender
-Requires: python3-module-%name >= 1.1
+Requires: python3-module-%name >= 1.3
 Requires: inkscape xdg-utils
 # https://bugzilla.altlinux.org/45836
 Requires: python3-module-pyside6 python3-module-zmq
@@ -72,6 +72,9 @@ Xbox, and many more common formats.
 %doc AUTHORS* README*
 
 %changelog
+* Wed Dec 09 2026 Yuri N. Sedunov <aris@altlinux.org> 4.3.0-alt1
+- 4.3.0
+
 * Mon Nov 02 2026 Yuri N. Sedunov <aris@altlinux.org> 4.1.1-alt1
 - 4.1.1
 

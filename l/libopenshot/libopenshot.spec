@@ -1,8 +1,8 @@
 %def_disable snapshot
 %define _name openshot
 
-%define ver_major 1.1
-%define api_ver 33
+%define ver_major 1.3
+%define api_ver 34
 
 %def_enable python
 %def_enable opencv
@@ -11,8 +11,8 @@
 %def_disable check
 
 Name: lib%_name
-Version: %ver_major.1
-Release: alt1.1
+Version: %ver_major.0
+Release: alt1
 
 Summary: OpenShot Video Library
 Group: System/Libraries
@@ -29,13 +29,11 @@ Source: %name-%version.tar
 %endif
 #https://github.com/OpenShot/libopenshot/pull/1088.patch
 Patch10: libopenshot-1.0.0-ffmpeg7-codec-capabilities.patch
-# https://github.com/opencv/opencv/pull/29948
-Patch11: libopenshot-1.1.1-alt-opencv5.patch
 Patch2000: libopenshot-0.3.0-entityfx-e2k.patch
 
 BuildRequires(pre): rpm-macros-cmake rpm-build-python3
 BuildRequires: /proc cmake gcc-c++
-BuildRequires: %name-audio-devel >= 1.0.2
+BuildRequires: %name-audio-devel >= 1.2.0
 BuildRequires: python3(setuptools._distutils)
 BuildRequires: libgomp-devel libunittest-cpp-devel jsoncpp-devel
 BuildRequires: libalsa-devel qt6-multimedia-devel qt6-svg-devel qt-resvg-devel
@@ -80,7 +78,6 @@ This package provides Python3 bindings for OpenShot Video Library.
 %prep
 %setup
 #%%patch10 -p1
-%patch11 -p1
 
 %ifarch %e2k
 %patch2000 -p1
@@ -120,6 +117,9 @@ This package provides Python3 bindings for OpenShot Video Library.
 %python3_sitelibdir/*
 
 %changelog
+* Wed Dec 09 2026 Yuri N. Sedunov <aris@altlinux.org> 1.3.0-alt1
+- 1.3.0
+
 * Wed Nov 18 2026 Yuri N. Sedunov <aris@altlinux.org> 1.1.1-alt1.1
 - fixed build with opencv-5.1 (rauty@)
 
