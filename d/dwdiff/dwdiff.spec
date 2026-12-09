@@ -1,12 +1,12 @@
 Name: dwdiff
 Version: 2.1.4
-Release: alt1
+Release: alt2
 
 Summary: front-end for the diff program that operates at the word level
 
-License: OSL
+License: GPL-3.0-only
 Group: Text tools
-Url: http://os.ghalkes.nl/dwdiff.html
+Url: https://os.ghalkes.nl/dwdiff.html
 
 Source: http://os.ghalkes.nl/dist/%name-%version.tar
 
@@ -43,6 +43,10 @@ rm -rf %buildroot%_mandir/nl*
 %_docdir/%name-%version/
 
 %changelog
+* Tue Dec 08 2026 Vitaly Lipatov <lav@altlinux.ru> 2.1.4-alt2
+- correct license to GPL-3.0-only.
+- (closes: #61711)
+
 * Fri Feb 26 2021 Vitaly Lipatov <lav@altlinux.ru> 2.1.4-alt1
 - new version 2.1.4 (with rpmrb script)
 
