@@ -2,7 +2,7 @@
 %define _stripped_files_terminate_build 1
 
 Name: mangowc
-Version: 0.19.9
+Version: 0.19.13
 Release: alt1
 
 Summary: wayland compositor base wlroots and scenefx (dwm but wayland)
@@ -71,6 +71,9 @@ https://github.com/DreamMaoMao/mangowc/wiki .
 %_datadir/xdg-desktop-portal/mango-portals.conf
 
 %changelog
+* Wed Dec 09 2026 Nikolay Strelkov <snk@altlinux.org> 0.19.13-alt1
+- New version 0.19.13.
+
 * Thu Dec 03 2026 Nikolay Strelkov <snk@altlinux.org> 0.19.9-alt1
 - New version 0.19.9.
 
