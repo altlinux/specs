@@ -8,7 +8,7 @@ BuildRequires: perl(IO/Socket/IP.pm)
 %define __spec_autodep_custom_pre export PERL5OPT='-I%buildroot%perl_vendor_privlib -MNet::DNS'
 
 Name: perl-%module
-Version: 1.57
+Version: 1.58
 Release: alt1
 
 Summary: Net::DNS is a DNS resolver implemented in Perl
@@ -45,12 +45,11 @@ perform nearly any type of DNS query from a Perl script.
 %files
 %doc Changes README demo contrib
 %perl_vendor_privlib/Net
-#%perl_vendor_autolib/Net
-# no more installed
-#exclude %perl_vendor_archlib/Net/DNS/Resolver/Cygwin.pm
-#exclude %perl_vendor_archlib/Net/DNS/Resolver/Win32.pm
 
 %changelog
+* Wed Dec 09 2026 Andrew A. Vasilyev <andy@altlinux.org> 1.58-alt1
+- new version
+
 * Thu Sep 17 2026 Andrew A. Vasilyev <andy@altlinux.org> 1.57-alt1
 - new version
 
