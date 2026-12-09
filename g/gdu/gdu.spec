@@ -1,5 +1,5 @@
 Name: gdu
-Version: 5.39.0
+Version: 6.0.0
 Release: alt1
 
 Summary: Fast disk usage analyzer with console interface written in Go
@@ -33,9 +33,9 @@ However HDDs work as well, but the performance gain is not so huge.
 
 %build
 export GOFLAGS="-mod=vendor -trimpath -modcacherw -pgo=default.pgo"
-export LDFLAGS="-s -w -X 'github.com/dundee/gdu/v5/build.Version=%version-%release'"
+export LDFLAGS="-s -w -X 'github.com/dundee/gdu/v6/build.Version=%version-%release'"
 #export CGO_ENABLED=0
-%gobuild github.com/dundee/gdu/v5/cmd/gdu
+%gobuild github.com/dundee/gdu/v6/cmd/gdu
 #go build -o dist/%name
 
 %install
@@ -48,6 +48,10 @@ install -Dpm 0755 %name.1 %buildroot%_man1dir/gdu.1
 %_bindir/%name
 
 %changelog
+* Tue Dec 08 2026 Vitaly Lipatov <lav@altlinux.ru> 6.0.0-alt1
+- new version 6.0.0
+- updated the Go module path to v6.
+
 * Sun Nov 08 2026 Vitaly Lipatov <lav@altlinux.ru> 5.39.0-alt1
 - new version 5.39.0
 
