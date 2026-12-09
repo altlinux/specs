@@ -26,7 +26,7 @@
 
 Name: gdcm
 Version: 3.2.11
-Release: alt1
+Release: alt2
 
 Summary: Cross-platform DICOM implementation
 License: BSD-3-Clause
@@ -38,6 +38,7 @@ Source0: %name-%version.tar
 Source1: gdcmData.tar
 Patch1: %name-%version-%release.patch
 Patch3: gdcm-3.0.24-alt-export-variables.patch
+Patch4: gdcm-3.0.24-poppler-26.08.0.patch
 
 BuildRequires(pre): rpm-build-java
 BuildRequires(pre): rpm-build-python3
@@ -409,6 +410,9 @@ excluded_tests="$excluded_tests|TestvtkGDCMImageWriter1|TestvtkGDCMMetaImageWrit
 %python3_sitelibdir/vtkgdcm/
 
 %changelog
+* Wed Dec 09 2026 Sergey V Turchin <zerg@altlinux.org> 3.2.11-alt2
+- NMU: fix to build with poppler 26.08
+
 * Wed Oct 07 2026 Anton Farygin <rider@altlinux.org> 3.2.11-alt1
 - 3.2.5 -> 3.2.11
 - disabled checks on %%ix86: the platform is only supported in relaxed mode.
