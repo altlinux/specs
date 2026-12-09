@@ -1,5 +1,5 @@
 Name: cowrie
-Version: 3.1.10
+Version: 3.1.11
 Release: alt1
 Summary: SSH and Telnet honeypot
 
@@ -157,6 +157,9 @@ rm -rf %buildroot%python3_sitelibdir/cowrie/test
 %config(noreplace) %attr(-,cowrie,cowrie) /var/lib/cowrie/honeyfs/
 
 %changelog
+* Tue Dec 08 2026 Vitaly Lipatov <lav@altlinux.ru> 3.1.11-alt1
+- new version 3.1.11
+
 * Tue Dec 01 2026 Vitaly Lipatov <lav@altlinux.ru> 3.1.10-alt1
 - new version 3.1.10
 - fix setuptools_scm configuration handling.
