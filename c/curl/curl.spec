@@ -31,7 +31,7 @@
 %endif
 
 Name: curl
-Version: 8.23.0
+Version: 8.24.0
 Release: alt1
 
 Summary: Gets a file from a FTP, GOPHER or HTTP server
@@ -232,6 +232,13 @@ popd
 %endif
  
 %changelog
+* Wed Dec 09 2026 Anton Farygin <rider@altlinux.org> 8.24.0-alt1
+- 8.23.0 -> 8.24.0
+- Fixes:
+  * CVE-2026-125701: HTTP/2 proxy CONNECT leaks auth to HTTP/3 origin
+  * CVE-2026-115529: Schannel TLS auto client session resumption
+  * CVE-2026-111483: GnuTLS accepts non-successful OCSP staples
+
 * Wed Oct 14 2026 Anton Farygin <rider@altlinux.org> 8.23.0-alt1
 - 8.22.0 -> 8.23.0
 - Fixes:
