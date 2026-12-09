@@ -8,19 +8,17 @@
 %define _unpackaged_files_terminate_build 1
 
 Name: NetworkManager-sstp
-Version: 1.3.2
-Release: alt2.2
+Version: 1.3.3
+Release: alt1
 
 Summary:  NetworkManager VPN plugin for SSTP
 License: GPLv2+
 Group: System/Configuration/Networking
 
-Url: https://github.com/enaess/network-manager-sstp/
+Url: https://gitlab.gnome.org/GNOME/network-manager-sstp
 Source: %name-%version.tar
 Patch: %name-%version-%release.patch
-Patch1: %name-const-qualifier.patch
-Patch2: %name-tls-ext-default.patch
-Patch3: %name-cve-2026-91838.patch
+Patch1: %name-tls-ext-default.patch
 
 BuildRequires: ppp-devel libsstp-devel >= 1.0.10
 BuildRequires: libnm-devel >= %nm_version
@@ -68,8 +66,6 @@ This package contains files for GTK4 applications to use %name.
 %setup
 %patch -p1
 %patch1 -p1
-%patch2 -p1
-%patch3 -p1
 
 %build
 rm -f m4/{intltool,libtool,lt~obsolete,ltoptions,ltsugar,ltversion}.m4
@@ -118,6 +114,11 @@ rm -f m4/{intltool,libtool,lt~obsolete,ltoptions,ltsugar,ltversion}.m4
 %endif
 
 %changelog
+* Tue Dec 08 2026 Vitaly Lipatov <lav@altlinux.ru> 1.3.3-alt1
+- Update to 1.3.3 (with upstream master fixes up to 9e1bcbb).
+- Fix SNI for profiles without tls-ext (closes: #51393).
+- Fix GTK4 editor loading (closes: #56012).
+
 * Tue Oct 20 2026 Vitaly Lipatov <lav@altlinux.ru> 1.3.2-alt2.2
 - NMU: Enable TLS hostname extension (SNI) by default
 - Security fixes:
