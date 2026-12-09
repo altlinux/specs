@@ -4,8 +4,8 @@
 %def_with check
 
 Name: python3-module-%pypi_name
-Version: 1.1.1
-Release: alt2
+Version: 1.1.3
+Release: alt1
 
 Summary: Python bindings for ls-qpack
 License: BSD-3-Clause
@@ -50,6 +50,9 @@ with QPACK.
 %python3_sitelibdir/%{pyproject_distinfo %pypi_name}
 
 %changelog
+* Tue Dec 08 2026 Alexandr Shashkin <dutyrok@altlinux.org> 1.1.3-alt1
+- Updated to 1.1.3.
+
 * Mon Nov 23 2026 Stanislav Levin <slev@altlinux.org> 1.1.1-alt2
 - Resynced deps to get Python requirement.
 

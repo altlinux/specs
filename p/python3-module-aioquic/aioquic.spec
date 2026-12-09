@@ -4,8 +4,8 @@
 %def_with check
 
 Name: python3-module-%pypi_name
-Version: 1.8.0
-Release: alt2
+Version: 1.9.2
+Release: alt1
 
 Summary: QUIC and HTTP/3 implementation in Python
 License: BSD-3-Clause
@@ -51,6 +51,9 @@ regularly tested for interoperability against other QUIC implementations.
 %python3_sitelibdir/%{pyproject_distinfo %pypi_name}
 
 %changelog
+* Tue Dec 08 2026 Alexandr Shashkin <dutyrok@altlinux.org> 1.9.2-alt1
+- Updated to 1.9.2.
+
 * Mon Nov 23 2026 Stanislav Levin <slev@altlinux.org> 1.8.0-alt2
 - Resynced deps to get Python requirement.
 
