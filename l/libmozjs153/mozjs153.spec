@@ -19,7 +19,7 @@
 %endif
 
 Name: libmozjs%ver_major
-Version: %ver_major.8.0
+Version: %ver_major.9.0
 Release: alt1
 
 Summary: JavaScript interpreter and libraries
@@ -188,6 +188,9 @@ cp -p js/src/js-config.h %buildroot/%_includedir/mozjs-%ver_major
 %_libdir/*.a
 
 %changelog
+* Wed Dec 09 2026 Yuri N. Sedunov <aris@altlinux.org> 153.9.0-alt1
+- 153.9.0
+
 * Wed Nov 25 2026 Yuri N. Sedunov <aris@altlinux.org> 153.8.0-alt1
 - 153.8.0
 
