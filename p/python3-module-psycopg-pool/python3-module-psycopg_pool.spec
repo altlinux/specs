@@ -2,7 +2,7 @@
 %define oname psycopg_pool
 
 Name: python3-module-psycopg-pool
-Version: 3.3.3
+Version: 3.3.4
 Release: alt1
 
 Summary: PostgreSQL database adapter for Python
@@ -37,6 +37,9 @@ contains the optional connection pool package psycopg_pool.
 
 
 %changelog
+* Wed Dec 09 2026 Anton Vyatkin <toni@altlinux.org> 3.3.4-alt1
+- new version 3.3.4
+
 * Fri Dec 04 2026 Anton Vyatkin <toni@altlinux.org> 3.3.3-alt1
 - new version 3.3.3
 
