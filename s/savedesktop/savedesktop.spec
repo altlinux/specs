@@ -3,8 +3,8 @@
 %def_without check
 
 Name: savedesktop
-Version: 4.1
-Release: alt2
+Version: 4.2
+Release: alt1
 
 Summary: Save your desktop configuration
 License: GPL-3.0-or-later
@@ -83,10 +83,14 @@ sed -i "s|/data/screenshots/||g" README.md
 %_iconsdir/hicolor/symbolic/apps/io.github.vikdevelop.SaveDesktop-symbolic.svg
 %exclude %_datadir/locale/zh_Hans/LC_MESSAGES/savedesktop.mo
 %_datadir/metainfo/io.github.vikdevelop.SaveDesktop.metainfo.xml
+%_datadir/mime/packages/io.github.vikdevelop.SaveDesktop.Mime.xml
 %dir %_datadir/savedesktop
 %_datadir/savedesktop/*
 
 %changelog
+* Wed Dec 09 2026 Nikolay Strelkov <snk@altlinux.org> 4.2-alt1
+- New version 4.2.
+
 * Sun Oct 18 2026 Nikolay Strelkov <snk@altlinux.org> 4.1-alt2
 - Fixed FTBFS by skipping check.
 
