@@ -2,7 +2,7 @@
 %define oname trytond_party
 
 Name: python3-module-%oname
-Version: 8.2.1
+Version: 8.2.2
 Release: alt1
 
 Summary: Tryton module with parties and addresses
@@ -49,6 +49,9 @@ This package contains tests for %oname.
 
 
 %changelog
+* Wed Dec 09 2026 Anton Vyatkin <toni@altlinux.org> 8.2.2-alt1
+- new version 8.2.2
+
 * Wed Dec 02 2026 Anton Vyatkin <toni@altlinux.org> 8.2.1-alt1
 - new version 8.2.1
 
