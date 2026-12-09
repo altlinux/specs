@@ -1,7 +1,7 @@
 %define _unpackaged_files_terminate_build 1
 
 Name: hub-ruler
-Version: 0.3
+Version: 0.4
 Release: alt1
 
 Summary: Tools for working with infra
@@ -45,6 +45,10 @@ BuildRequires: dbus
 %_bindir/ruler
 
 %changelog
+* Wed Dec 09 2026 Vladimir Romanov <rirusha@altlinux.org> 0.4-alt1
+- New version: 0.4.
+- Fixed eol detection.
+
 * Tue Dec 08 2026 Vladimir Romanov <rirusha@altlinux.org> 0.3-alt1
 - New version: 0.3.
 
