@@ -3,7 +3,7 @@
 %def_disable check
 
 Name: python3-module-%modname
-Version: 3.13.10
+Version: 3.17.10
 Release: alt1
 
 Summary: Type hints (PEP 484) support for the Sphinx autodoc extension
@@ -21,6 +21,7 @@ Provides: python3-module-%pypi_name = %EVR
 
 BuildRequires(pre): rpm-build-python3
 BuildRequires: python3(wheel) python3(hatchling) python3(hatch-vcs)
+BuildRequires: python3(hatch-fancy-pypi-readme) python3-module-python-sbom+hatch
 %{?_enable_check:BuildRequires: python3-module-tox >= 4.23.2
 BuildRequires: python3-module-sphinx-tests python3-module-snowballstemmer >= 2.0
 BuildRequires: python3-module-diff-cover
@@ -52,6 +53,9 @@ functions.
 
 
 %changelog
+* Wed Dec 09 2026 Yuri N. Sedunov <aris@altlinux.org> 3.17.10-alt1
+- 3.17.10
+
 * Thu Oct 15 2026 Yuri N. Sedunov <aris@altlinux.org> 3.13.10-alt1
 - 3.13.10
 

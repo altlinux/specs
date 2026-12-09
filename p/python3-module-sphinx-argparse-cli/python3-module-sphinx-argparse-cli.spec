@@ -4,7 +4,7 @@
 %def_enable check
 
 Name: python3-module-%modname
-Version: 1.24.0
+Version: 1.24.5
 Release: alt1
 
 Summary: CLI arguments renderer for Sphinx
@@ -15,9 +15,11 @@ Url: https://pypi.org/project/%modname
 Vcs: https://github.com/tox-dev/sphinx-argparse-cli.git
 
 %if_disabled snapshot
-Source: https://pypi.io/packages/source/s/%pypi_name/%pypi_name-%version.tar.gz
+# test data, README, CHANGELG .. in pypi tarball
+#Source: https://pypi.io/packages/source/s/%pypi_name/%pypi_name-%version.tar.gz
+Source: https://github.com/tox-dev/sphinx-argparse-cli/archive/%version/%pypi_name-%version.tar.gz
 # tar -cf sphinx_argparse_cli-1.21.4-roots.tar roots/
-Source1: %pypi_name-%version-roots.tar
+#Source1: %pypi_name-%version-roots.tar
 %else
 Source: %pypi_name-%version.tar
 %endif
@@ -28,7 +30,8 @@ Provides: python3-module-%pypi_name = %EVR
 %define sphinx_ver 6.1.3
 
 BuildRequires(pre): rpm-build-python3 >= 0.1.19
-BuildRequires: python3(hatchling) python3-module-hatch-vcs python3(wheel)
+BuildRequires: python3(wheel) python3(hatchling) python3-module-hatch-vcs
+BuildRequires: python3(hatch-fancy-pypi-readme) python3-module-python-sbom+hatch
 %{?_enable_check:BuildRequires: python3-module-sphinx-tests >= %sphinx_ver python3-module-pytest-cov
 BuildRequires: python3-module-covdefaults}
 
@@ -36,9 +39,10 @@ BuildRequires: python3-module-covdefaults}
 Render CLI arguments (sub-commands friendly) defined by the argparse module.
 
 %prep
-%setup -n %pypi_name-%version -a1
+%setup -n %modname-%version
 
 %build
+export VCS_VERSIONING_PRETEND_VERSION=%version
 %pyproject_build
 
 %install
@@ -51,10 +55,13 @@ py.test3
 %files
 %python3_sitelibdir_noarch/%pypi_name
 %python3_sitelibdir_noarch/%{pyproject_distinfo %pypi_name}
-%doc README*
+%doc README* CHANGELOG*
 
 
 %changelog
+* Wed Dec 09 2026 Yuri N. Sedunov <aris@altlinux.org> 1.24.5-alt1
+- 1.24.5
+
 * Thu Oct 15 2026 Yuri N. Sedunov <aris@altlinux.org> 1.24.0-alt1
 - 1.24.0
 
