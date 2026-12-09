@@ -4,7 +4,7 @@
 %global binary_name kubectl-radar
 
 Name:    radar
-Version: 1.14.1
+Version: 1.23.1
 Release: alt1
 
 Summary: Modern local-first Kubernetes UI and kubectl plugin
@@ -91,6 +91,9 @@ install -Dpm755 .build/src/%import_path/%binary_name \
 %_bindir/%binary_name
 
 %changelog
+* Tue Dec 08 2026 Roman Efimenkov <trogjan@altlinux.org> 1.23.1-alt1
+- Updated to 1.23.1.
+
 * Wed Sep 23 2026 Roman Efimenkov <trogjan@altlinux.org> 1.14.1-alt1
 - Updated to 1.14.1.
 
