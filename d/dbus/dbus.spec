@@ -11,7 +11,7 @@
 
 Name: dbus
 Version: 1.16.4
-Release: alt1
+Release: alt2
 
 Summary: D-BUS is a simple IPC framework based on messages.
 License: AFL-2.1 GPL-2.0-or-later
@@ -129,11 +129,35 @@ d /run/dbus 0755 root root -
 d /run/dbus/users 1777 root root -
 __EOF__
 
+# Add control facility for dbus-daemon-launch-helper
+mkdir -p %buildroot%_sysconfdir/control.d/facilities
+cat << '__EOF__' > %buildroot%_sysconfdir/control.d/facilities/dbus-daemon-launch-helper
+#!/bin/sh
+
+. /etc/control.d/functions
+
+BINARY=/usr/lib/dbus-1/dbus-daemon-launch-helper
+
+new_fmode enabled 4710 root messagebus
+new_fmode disabled 700 root messagebus
+
+new_help enabled "Allow D-Bus system bus service activation via dbus-daemon-launch-helper"
+new_help disabled "Forbid D-Bus system bus service activation via dbus-daemon-launch-helper"
+
+new_summary "D-Bus system bus activation helper"
+
+control_fmode "$BINARY" "$*" || exit 1
+__EOF__
+
+chmod 755 %buildroot%_sysconfdir/control.d/facilities/dbus-daemon-launch-helper
+
 %pre
 %_sbindir/groupadd -r -f %dbus_group 2> /dev/null ||:
 %_sbindir/useradd -r -n -g %dbus_group -d %system_socket_dir -s /dev/null -c "D-Bus System User" %dbus_user 2> /dev/null ||:
+%pre_control dbus-daemon-launch-helper
 
 %post
+%post_control -s enabled dbus-daemon-launch-helper
 if [ $1 -eq 1 ] ; then
 	/sbin/chkconfig --add messagebus
 else
@@ -145,6 +169,7 @@ fi
 %preun_service messagebus
 
 %files
+%_sysconfdir/control.d/facilities/dbus-daemon-launch-helper
 %dir %_sysconfdir/dbus-1
 %config(noreplace) %_sysconfdir/dbus-1/*.conf
 %dir %_sysconfdir/dbus-1/system.d
@@ -209,6 +234,9 @@ fi
 %_man1dir/dbus-test-tool.1*
 
 %changelog
+* Wed Dec 09 2026 Anton Midyukov <antohami@altlinux.org> 1.16.4-alt2
+- Add control facility for dbus-daemon-launch-helper.
+
 * Tue Dec 08 2026 Valery Inozemtsev <shrek@altlinux.ru> 1.16.4-alt1
 - 1.16.4
 
