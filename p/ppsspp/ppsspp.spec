@@ -1,24 +1,23 @@
-%define armips_commit a8d71f0f279eb0d30ecf6af51473b66ae0cf8e8d
+%define armips_commit 62adab4ef30da765f5cf22a451eb08a59c54dc8b
 %define discord_rpc_commit 963aa9f3e5ce81a4682c6ca3d136cddda614db33
 %define glslang_commit 50e0708ec3a5c16020c4f845c654b80b8edb80bd
-%define spirv_cross_commit 4212eef67ed0ca048cb726a6767185504e7695e5
+%define spirv_cross_version vulkan-sdk-1.4.363.0
 %define cpu_features_commit fd4ffc1632db7b4e763bd28ffa6fc9d761cf3587
 %define filesystem_commit 3f1c185ab414e764c694b8171d1c4d8c5c437517
-%define ffmpeg_commit 1e3b4965632f60b1d85360261d1b9dd45444bc71
-%define rcheevos_commit ebfe8ca1bf944358e27200d66964fcb4e00e2487
-%define libchdr_commit 8bba7745d758627258b315997a860039244cedaf
+%define rcheevos_commit eea6461f172d37d36b0d56568f13a505e0a9fd86
+%define libchdr_commit 47d794151b2b64f6aba60304e6480f4f5a2bc24b
 %define rapidjson_commit 73063f5002612c6bf64fe24f851cd5cc0d83eef9
 %define lua_commit 7648485f14e8e5ee45e8e39b1eb4d3206dbd405a
-%define aemu_postoffice_commit 530fee545c27ffb8524a8f496cbbcfdb687fe8c5
+%define aemu_postoffice_commit 5605688fa5b5c8d44934b726a01e0a4cb938bb50
 %define nanosvg_commit 478dbb8f7ed11c3d9b20b3986a8ee2283f483ef7
-%define libretro_common_commit 76a3d54feb0ee0ce9d59b90aa24694f3782063d3
+%define libretro_common_commit 4ed412f88fedd38750c898f75178b4f7d15274fb
 
 %ifarch %ix86
 %set_verify_elf_method textrel=relaxed
 %endif
 
 Name: ppsspp
-Version: 1.20.4
+Version: 2.0
 Release: alt1
 
 Summary: PlayStation Portable Emulator
@@ -38,32 +37,31 @@ Source1: armips-%armips_commit.tar
 Source2: discord-rpc-%discord_rpc_commit.tar
 # https://github.com/hrydgard/glslang/archive/%glslang_commit/glslang-%glslang_commit.tar.gz
 Source3: glslang-%glslang_commit.tar
-# https://github.com/KhronosGroup/SPIRV-Cross/archive/%spirv_cross_commit/SPIRV-Cross-%spirv_cross_commit.tar.gz
-Source4: SPIRV-Cross-%spirv_cross_commit.tar
+# https://github.com/KhronosGroup/SPIRV-Cross/archive/v%spirv_cross_version/SPIRV-Cross-%spirv_cross_version.tar.gz
+Source4: SPIRV-Cross-%spirv_cross_version.tar
 # https://github.com/google/cpu_features/archive/%cpu_features_commit/cpu_features-%cpu_features_commit.tar.gz
 Source5: cpu_features-%cpu_features_commit.tar
 # https://github.com/Kingcom/filesystem/archive/%filesystem_commit/filesystem-%filesystem_commit.tar.gz
 Source6: filesystem-%filesystem_commit.tar
-# https://github.com/hrydgard/%name-ffmpeg/archive/%ffmpeg_commit/%name-ffmpeg-%ffmpeg_commit.tar.gz
-Source7: %name-ffmpeg-%ffmpeg_commit.tar
 # https://github.com/RetroAchievements/rcheevos/archive/%rcheevos_commit/rcheevos-%rcheevos_commit.tar.gz
-Source8: rcheevos-%rcheevos_commit.tar
+Source7: rcheevos-%rcheevos_commit.tar
 # https://github.com/rtissera/libchdr/archive/%libchdr_commit/libchdr-%libchdr_commit.tar.gz
-Source9: libchdr-%libchdr_commit.tar
+Source8: libchdr-%libchdr_commit.tar
 # https://github.com/Tencent/rapidjson/archive/%rapidjson_commit/rapidjson-%rapidjson_commit.tar.gz
-Source10: rapidjson-%rapidjson_commit.tar
+Source9: rapidjson-%rapidjson_commit.tar
 # https://github.com/hrydgard/ppsspp-lua/archive/%lua_commit/ppsspp-lua-%lua_commit.tar.gz
-Source11: ppsspp-lua-%lua_commit.tar
+Source10: ppsspp-lua-%lua_commit.tar
 # https://github.com/Kethen/aemu_postoffice/archive/%aemu_postoffice_commit/aemu_postoffice-%aemu_postoffice_commit.tar.gz
-Source12: aemu_postoffice-%aemu_postoffice_commit.tar
+Source11: aemu_postoffice-%aemu_postoffice_commit.tar
 # https://github.com/hrydgard/nanosvg/archive/%nanosvg_commit/nanosvg-%nanosvg_commit.tar.gz
-Source13: nanosvg-%nanosvg_commit.tar
+Source12: nanosvg-%nanosvg_commit.tar
 # https://github.com/libretro/libretro-common/archive/%libretro_common_commit/libretro-common-%libretro_common_commit.tar.gz
-Source14: libretro-common-%libretro_common_commit.tar
+Source13: libretro-common-%libretro_common_commit.tar
 
 Patch0: %name-alt-git.patch
 
 Requires: %name-common = %EVR
+Obsoletes: %name-qt < %version
 
 BuildRequires(pre): fontconfig-devel
 BuildRequires(pre): libpng-devel
@@ -71,17 +69,18 @@ BuildRequires(pre): libfreetype-devel
 
 BuildRequires: /proc
 BuildRequires: cmake
-BuildRequires: libGLEW-devel
-BuildRequires: libSDL2_ttf-devel
+BuildRequires: gcc-c++
+BuildRequires: libGLU-devel
+BuildRequires: libSDL3-devel
+BuildRequires: libSDL3_ttf-devel
 BuildRequires: libminiupnpc-devel
+BuildRequires: openxr-devel
 BuildRequires: libsnappy-devel
 BuildRequires: libwayland-cursor-devel
 BuildRequires: libwayland-egl-devel
 BuildRequires: libwayland-server-devel
 BuildRequires: libzip-devel
 BuildRequires: libzstd-devel
-BuildRequires: openxr-devel
-BuildRequires: qt5-multimedia-devel
 
 %description
 PPSSPP is a PSP emulator written in C++, and translates PSP CPU instructions directly into optimized x86, x64 and ARM machine code, using JIT recompilers (dynarecs).
@@ -112,25 +111,15 @@ Requires: retroarch
 PPSSPP is a PSP emulator written in C++, and translates PSP CPU instructions directly into optimized x86, x64 and ARM machine code, using JIT recompilers (dynarecs).
 This build using the libretro frontend.
 
-%package qt
-Summary: PlayStation Portable Emulator (Qt frontend)
-Group: Emulators
-Requires: %name-common = %EVR
-
-%description qt
-PPSSPP is a PSP emulator written in C++, and translates PSP CPU instructions directly into optimized x86, x64 and ARM machine code, using JIT recompilers (dynarecs).
-This build using the Qt frontend.
-
 %prep
-%setup -b 1 -b 2 -b 3 -b 4 -b 5 -b 6 -b 7 -b 8 -b 9 -b 10 -b 11 -b 12 -b 13 -b 14
+%setup -b 1 -b 2 -b 3 -b 4 -b 5 -b 6 -b 7 -b 8 -b 9 -b 10 -b 11 -b 12 -b 13
 
 %__mv -Tf ../armips-%armips_commit ext/armips
 %__mv -Tf ../discord-rpc-%discord_rpc_commit ext/discord-rpc
 %__mv -Tf ../glslang-%glslang_commit ext/glslang
-%__mv -Tf ../SPIRV-Cross-%spirv_cross_commit ext/SPIRV-Cross
+%__mv -Tf ../SPIRV-Cross-%spirv_cross_version ext/SPIRV-Cross
 %__mv -Tf ../cpu_features-%cpu_features_commit ext/cpu_features
 %__mv -Tf ../filesystem-%filesystem_commit ext/armips/ext/filesystem
-%__mv -Tf ../%name-ffmpeg-%ffmpeg_commit ffmpeg
 %__mv -Tf ../rcheevos-%rcheevos_commit ext/rcheevos
 %__mv -Tf ../libchdr-%libchdr_commit ext/libchdr
 %__mv -Tf ../rapidjson-%rapidjson_commit ext/rapidjson
@@ -206,45 +195,12 @@ const char *PPSSPP_GIT_VERSION = \"%{version}\";
 
 %cmake_build
 
-# Build Qt version
-
-%define _cmake__builddir %_target_platform-qt
-
-%cmake \
-	-DCMAKE_BUILD_TYPE:STRING=Release \
-	-DUSE_SYSTEM_SNAPPY:BOOL=TRUE \
-	-DUSE_SYSTEM_LIBZIP:BOOL=TRUE \
-	-DUSE_SYSTEM_ZSTD:BOOL=TRUE \
-	-DUSE_SYSTEM_MINIUPNPC:BOOL=TRUE \
-	-DUSE_SYSTEM_FREETYPE:BOOL=TRUE \
-	-DUSING_QT_UI:BOOL=TRUE \
-	-DLIBZIP_INCLUDE_DIR=%_includedir \
-%ifarch %arm
-	-DUSING_GLES2:BOOL=TRUE \
-%else
-	-DOpenGL_GL_PREFERENCE:STRING=GLVND \
-%endif
-	-Wno-dev
-
-echo "// This is a generated file.
-
-const char *PPSSPP_GIT_VERSION = \"%{version}\";
-
-// If you don't want this file to update/recompile, change to 1.
-#define PPSSPP_GIT_VERSION_NO_UPDATE 1
-" > %_cmake__builddir/git-version.cpp
-
-%cmake_build
-
 %install
 %define _cmake__builddir %_target_platform
 %cmake_install
 %__install -Dp -m0755 %_target_platform/PPSSPPHeadless %buildroot%_bindir/
 %__mkdir_p %buildroot%_libexecdir/libretro
 %__install -Dp -m0644 %_target_platform-libretro/lib/%{name}_libretro.so %buildroot%_libexecdir/libretro/
-
-%define _cmake__builddir %_target_platform-qt
-%cmake_install
 
 %files
 %_bindir/PPSSPPSDL
@@ -263,11 +219,10 @@ const char *PPSSPP_GIT_VERSION = \"%{version}\";
 %files libretro
 %_libexecdir/libretro/%{name}_libretro.so
 
-%files qt
-%_bindir/PPSSPPQt
-%_desktopdir/PPSSPPQt.desktop
-
 %changelog
+* Wed Dec 09 2026 Nazarov Denis <nenderus@altlinux.org> 2.0-alt1
+- Version 2.0
+
 * Wed Jun 17 2026 Nazarov Denis <nenderus@altlinux.org> 1.20.4-alt1
 - Version 1.20.4
 
