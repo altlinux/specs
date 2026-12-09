@@ -3,7 +3,7 @@
 
 Name: salt-exporter
 Version: 0.13.0
-Release: alt2
+Release: alt3
 
 Summary: Prometheus exporter for Salt events
 License: MIT
@@ -16,6 +16,7 @@ Source2: salt-exporter.service
 Source3: config.yml
 
 BuildRequires(pre): rpm-build-golang
+BuildRequires: git-core
 BuildRequires: golang >= 1.26.0
 
 %description
@@ -29,9 +30,13 @@ metrics about Salt jobs, responses and minion health.
 %build
 export BUILDDIR="$PWD/.build"
 export IMPORT_PATH="%import_path"
-export GOFLAGS="-mod=vendor"
+export GOFLAGS="-mod=vendor -buildvcs=false"
 export GOPATH="$BUILDDIR"
 export CGO_ENABLED=0
+
+source_commit=$(git get-tar-commit-id < "%SOURCE0")
+build_date=$(date -u ${SOURCE_DATE_EPOCH:+-d "@$SOURCE_DATE_EPOCH"} +%%Y-%%m-%%dT%%H:%%M:%%SZ)
+export LDFLAGS="-X main.version=%version-%release -X main.commit=$source_commit -X main.date=$build_date"
 
 %golang_prepare
 
@@ -59,7 +64,9 @@ install -Dpm0644 %SOURCE3 \
 %config(noreplace) %_sysconfdir/salt-exporter/config.yml
 
 %changelog
-%changelog
+* Tue Dec 08 2026 Olesya Shuster <lesyafox@altlinux.org> 0.13.0-alt3
+- Embed the package version, build date and source commit (ALT #61301).
+
 * Mon Nov 02 2026 Olesya Shuster <lesyafox@altlinux.org> 0.13.0-alt2
 - Backport upstream fix for Salt 3006.26+ event bus message format.
 
