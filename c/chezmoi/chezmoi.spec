@@ -2,7 +2,7 @@
 %def_with check
 
 Name: chezmoi
-Version: 2.74.2
+Version: 2.75.0
 Release: alt1
 
 Summary: Manage your dotfiles across multiple diverse machines, securely
@@ -67,6 +67,9 @@ install -vDm 644 completions/chezmoi.fish \
 %_datadir/fish/vendor_completions.d/chezmoi.fish
 
 %changelog
+* Wed Dec 09 2026 Egor Ignatov <egori@altlinux.org> 2.75.0-alt1
+- New version 2.75.0.
+
 * Mon Nov 23 2026 Egor Ignatov <egori@altlinux.org> 2.74.2-alt1
 - New version 2.74.2.
 
