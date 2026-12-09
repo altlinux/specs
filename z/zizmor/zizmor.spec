@@ -15,7 +15,7 @@ export CARGO_FEATURE_UNPREFIXED_MALLOC_ON_SUPPORTED_PLATFORMS=1 \
 %nil
 
 Name: %pypi_name
-Version: 1.32.0
+Version: 1.33.1
 Release: alt1
 
 Summary: Static analysis for GitHub Actions
@@ -90,6 +90,9 @@ cargo test %_smp_mflags --release --no-fail-fast -p zizmor
 %python3_sitelibdir/%{pyproject_distinfo %pypi_name}/
 
 %changelog
+* Tue Dec 08 2026 Alexandr Shashkin <dutyrok@altlinux.org> 1.33.1-alt1
+- Updated to 1.33.1.
+
 * Thu Nov 05 2026 Alexandr Shashkin <dutyrok@altlinux.org> 1.32.0-alt1
 - Updated to 1.32.0.
 
