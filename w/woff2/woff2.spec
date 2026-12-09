@@ -1,6 +1,8 @@
+%def_enable check
+
 Name: woff2
-Version: 1.0.2
-Release: alt4
+Version: 1.0.3
+Release: alt1
 
 Summary: WOFF2 compress/decompress tools
 License: MIT
@@ -10,14 +12,16 @@ Url: https://github.com/google/woff2
 Packager: Vitaly Lipatov <lav@altlinux.ru>
 
 Vcs: https://github.com/google/woff2.git
+
 Source: %name-%version.tar
 #Source: %url/archive/v%version/%name-%version.tar.gz
 
-Requires: lib%name = %version-%release
+Requires: lib%name = %EVR
 
-BuildRequires(pre): cmake
-BuildRequires: gcc-c++
-BuildRequires: libbrotli-devel >= 0.6.0
+BuildRequires(pre): rpm-macros-cmake
+BuildRequires: cmake >= 3.5 gcc-c++
+BuildRequires: libbrotli-devel >= 1.2.1
+%{?_enable_check:BuildRequires: ctest}
 
 %description
 Web Open Font Format (WOFF) 2.0 is an update to the existing WOFF 1.0
@@ -42,7 +46,7 @@ This package provides WOFF2 compress/decompress shared libraries.
 %package -n lib%name-devel
 Summary: WOFF2 compress/decompress libraries
 Group: Development/C++
-Requires: lib%name = %version-%release
+Requires: lib%name = %EVR
 
 %description -n lib%name-devel
 Web Open Font Format (WOFF) 2.0 is an update to the existing WOFF 1.0
@@ -70,6 +74,9 @@ libraries.
 mkdir -p %buildroot%_bindir/
 cp -a %_cmake__builddir/woff2_* %buildroot%_bindir/
 
+%check
+%ctest
+
 %files
 %_bindir/woff2_compress
 %_bindir/woff2_decompress
@@ -88,6 +95,9 @@ cp -a %_cmake__builddir/woff2_* %buildroot%_bindir/
 
 
 %changelog
+* Sun Dec 06 2026 Yuri N. Sedunov <aris@altlinux.org> 1.0.3-alt1
+- 1.0.3
+
 * Wed Apr 22 2026 Yuri N. Sedunov <aris@altlinux.org> 1.0.2-alt4
 - updated to v1.0.2-12-g1c69169 (fixed build with gcc-15)
 
