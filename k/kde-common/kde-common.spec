@@ -1,5 +1,5 @@
 Name: kde-common
-Version: 25.12
+Version: 26.12
 Release: alt1
 
 Summary: The basic files for KDE
@@ -29,6 +29,9 @@ install -m 0644 %SOURCE1 %buildroot/%_xdgconfigdir/
 %config(noreplace) %_xdgconfigdir/kdeglobals
 
 %changelog
+* Wed Dec 09 2026 Sergey V Turchin <zerg@altlinux.org> 26.12-alt1
+- add URL about kiosk configuration keys
+
 * Tue Dec 09 2025 Sergey V Turchin <zerg@altlinux.org> 25.12-alt1
 - obsolete kde5-profile
 
