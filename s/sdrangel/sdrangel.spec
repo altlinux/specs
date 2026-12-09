@@ -2,7 +2,7 @@
 %define _stripped_files_terminate_build 1
 
 Name: sdrangel
-Version: 8.2.0
+Version: 8.3.0
 Release: alt1
 
 Summary: Qt-based SDR front-end for various devices
@@ -66,7 +66,7 @@ BuildRequires: pkgconfig(libbladeRF)
 BuildRequires: pkgconfig(libhackrf)
 BuildRequires: limesuite
 BuildRequires: pkgconfig(libiio)
-BuildRequires: pkgconfig(libmirisdr)
+#BuildRequires: pkgconfig(libmirisdr)
 BuildRequires: pkgconfig(librtlsdr)
 BuildRequires: pkgconfig(uhd)
 BuildRequires: pkgconfig(SoapySDR)
@@ -216,6 +216,10 @@ patchelf %buildroot%_libdir/sdrangel/pluginssrv/*.so --add-rpath %_libdir/sdrang
 %_datadir/metainfo/org.sdrangel.SDRangel.metainfo.xml
 
 %changelog
+* Wed Dec 09 2026 Nikolay Strelkov <snk@altlinux.org> 8.3.0-alt1
+- New version 8.3.0.
+- Disabled MiriSDR (0.0.20240620-alt1_2.78a874b) functionality as not buildable.
+
 * Sat Nov 14 2026 Nikolay Strelkov <snk@altlinux.org> 8.2.0-alt1
 - New version 8.2.0.
 
