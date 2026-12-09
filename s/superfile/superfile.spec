@@ -4,8 +4,8 @@
 %def_with check
 
 Name: superfile
-Version: 1.6.0
-Release: alt2
+Version: 1.6.1
+Release: alt1
 Summary: Pretty fancy and modern terminal file manager
 License: MIT
 Group: File tools
@@ -65,6 +65,9 @@ cd "$BUILDDIR/src/$IMPORT_PATH"
 %doc README.md LICENSE
 
 %changelog
+* Wed Dec 09 2026 Alexander Makeenkov <amakeenk@altlinux.org> 1.6.1-alt1
+- Updated to version 1.6.1.
+
 * Thu Aug 13 2026 Alexander Makeenkov <amakeenk@altlinux.org> 1.6.0-alt2
 - Added requires to nerd fonts (closes: #60049).
 
