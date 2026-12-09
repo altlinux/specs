@@ -18,8 +18,8 @@
 %define _unpackaged_files_terminate_build 1
 
 Name:   	claws-mail
-Version:	4.4.0
-Release: 	alt4
+Version:	4.4.1
+Release: 	alt1
 
 Summary:	Claws Mail is a GTK+ based, user-friendly, lightweight, and fast email client.
 License: 	GPLv3+
@@ -31,17 +31,6 @@ Vcs:		git://git.claws-mail.org/claws.git
 Source: %name-%version.tar
 Source1: ru.po
 Patch:	%name-%version-%release.patch
-
-# Patches from upstream git:
-Patch100: IMAP-check-allocations-and-stop-leaking-message-data.patch
-Patch101: IMAP-fix-a-crash-when-a-fetched-message-carries-no-f.patch
-Patch102: PGP-fix-a-crash-in-key-selection-when-a-key-has-no-u.patch
-Patch103: fix-bug-4518-Crash-when-unloading-PGP-Core.patch
-Patch104: fix-bug-4935-Manage-Sieve-plugin-segfault-on-NULL-pa.patch
-Patch105: fix-bug-4943-Crash-SIGSEGV-in-notification-plugin-wh.patch
-Patch106: vCalendar-fix-a-crash-when-the-temporary-reply-file-.patch
-Patch107: fix-bug-4942-Build-fails-with-with-libical-4.x.patch
-Patch108: check-for-libical-4.x.x-the-right-way.-thanks-to-Fun.patch
 
 Obsoletes:	%_oldname < %version
 Provides:	%_oldname
@@ -614,16 +603,6 @@ echo 'echo "%version"' >./version
 
 %patch -p1
 
-%patch100 -p1
-%patch101 -p1
-%patch102 -p1
-%patch103 -p1
-%patch104 -p1
-%patch105 -p1
-%patch106 -p1
-%patch107 -p1
-%patch108 -p1
-
 # Merge our own and upstream Russian translations
 msgcat --use-first -o merged_ru.po %SOURCE1 po/ru.po
 mv -f merged_ru.po po/ru.po
@@ -842,6 +821,10 @@ install -p -m644 src/plugins/litehtml_viewer/litehtml/LICENSE %buildroot%_defaul
 %exclude %_datadir/doc/%name/RELEASE_NOTES
 
 %changelog
+* Wed Dec 09 2026 Mikhail Efremov <sem@altlinux.org> 4.4.1-alt1
+- Dropped obsoleted patches.
+- Updated to 4.4.1.
+
 * Fri Dec 04 2026 Mikhail Efremov <sem@altlinux.org> 4.4.0-alt4
 - Patches from upstream git: fixed build with libical-4.x.
 
