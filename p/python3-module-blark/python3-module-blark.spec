@@ -2,7 +2,7 @@
 
 Name: python3-module-blark
 Version: 0.8.3
-Release: alt1
+Release: alt2
 
 Summary: Beckhoff TwinCAT IEC 61131-3 parsing tools
 
@@ -54,9 +54,6 @@ Add 'blark.sphinxdomain' to your Sphinx extensions to use.
 %install
 %pyproject_install
 %python3_prune
-# apischema_compat.py requires python3-module-apischema (not packaged yet)
-# To restore: package apischema from https://pypi.org/project/apischema/ and remove this rm
-rm -f %buildroot%python3_sitelibdir/blark/apischema_compat.py
 
 %files
 %python3_sitelibdir/blark/
@@ -72,6 +69,9 @@ rm -f %buildroot%python3_sitelibdir/blark/apischema_compat.py
 %python3_sitelibdir/blark/__pycache__/sphinxdomain.*
 
 %changelog
+* Tue Dec 08 2026 Vitaly Lipatov <lav@altlinux.ru> 0.8.3-alt2
+- enable JSON output with the apischema dependency (closes: #61696).
+
 * Sat Apr 04 2026 Vitaly Lipatov <lav@altlinux.ru> 0.8.3-alt1
 - initial build for ALT Sisyphus
 
