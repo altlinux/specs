@@ -1,10 +1,10 @@
 %define _unpackaged_files_terminate_build 1
 
 %define _dotnet_major 10.0
-%define _dotnet_coreversion 10.0.14
+%define _dotnet_coreversion 10.0.16
 
-%define _dotnet_corerelease 10.0.14
-%define _dotnet_corerelease1 10.0.14
+%define _dotnet_corerelease 10.0.16
+%define _dotnet_corerelease1 10.0.16
 
 %define _dotnet_aspnetcorerelease %_dotnet_corerelease1
 %define _dotnet_aspnetcoreapprefrelease %_dotnet_corerelease1
@@ -22,6 +22,7 @@ License: MIT
 Url: https://github.com/dotnet/aspnetcore
 Group: Development/Other
 
+# Source-url: https://github.com/dotnet/aspnetcore/archive/refs/tags/v%{_dotnet_corerelease}.tar.gz
 Source: %name-%version.tar
 
 ExclusiveArch: aarch64 x86_64
@@ -103,7 +104,7 @@ applications and micro-services.
 
 
 %prep
-%setup
+%setup -n aspnetcore-%version
 
 %install
 mkdir -p %buildroot%_dotnet_aspnetcoreapp
@@ -132,6 +133,50 @@ cp -a %bootstrapdir/packs/Microsoft.AspNetCore.App.Ref/%_dotnet_aspnetcoreappref
 %_dotnet_aspnetcoreappref/
 
 %changelog
+* Wed Dec 09 2026 Vitaly Lipatov <lav@altlinux.ru> 10.0.16-alt1
+- ASP.NET Core 10.0.16
+- use upstream source directory name during unpack.
+- fixes:
+  + CVE-2026-133284: .NET Security Feature Bypass Vulnerability
+  + CVE-2026-133298: ASP.NET Core Denial of Service Vulnerability
+  + CVE-2026-133290: ASP.NET Core Elevation of Privilege Vulnerability
+  + CVE-2026-133291: ASP.NET Core Denial of Service Vulnerability
+  + CVE-2026-136581: ASP.NET Core Denial of Service Vulnerability
+  + CVE-2026-136568: ASP.NET Core Denial of Service Vulnerability
+  + CVE-2026-133295: ASP.NET Core Denial of Service Vulnerability
+  + CVE-2026-136567: NuGet Client Remote Code Execution Vulnerability
+  + CVE-2026-133296: ASP.NET Core Denial of Service Vulnerability
+  + CVE-2026-133301: .NET Security Feature Bypass Vulnerability
+  + CVE-2026-133288: ASP.NET Core Denial of Service Vulnerability
+  + CVE-2026-133292: ASP.NET Core Denial of Service Vulnerability
+  + CVE-2026-133299: ASP.NET Core Denial of Service Vulnerability
+  + CVE-2026-133285: .NET Denial of Service Vulnerability
+  + CVE-2026-128145: .NET Denial of Service Vulnerability
+  + CVE-2026-133297: ASP.NET Core Information Disclosure Vulnerability
+  + CVE-2026-133286: .NET Denial of Service Vulnerability
+  + CVE-2026-133287: .NET Information Disclosure Vulnerability
+  + CVE-2026-136570: .NET Denial of Service Vulnerability
+  + CVE-2026-133289: ASP.NET Core Denial of Service Vulnerability
+  + CVE-2026-133293: .NET Remote Code Execution Vulnerability
+  + CVE-2026-135352: fix Microsoft QUIC Remote Code Execution Vulnerability
+  + CVE-2026-139922: fix Microsoft QUIC Remote Code Execution Vulnerability
+  + CVE-2026-114146: ASP.NET Core Elevation of Privilege Vulnerability
+  + CVE-2026-109475: .NET Denial of Service Vulnerability
+  + CVE-2026-114147: ASP.NET Core Denial of Service Vulnerability
+  + CVE-2026-105544: .NET Elevation of Privilege Vulnerability
+  + CVE-2026-114149: ASP.NET Core Denial of Service Vulnerability
+  + CVE-2026-114151: fix Visual Studio Remote Code Execution Vulnerability
+  + CVE-2026-114152: fix Visual Studio Remote Code Execution Vulnerability
+  + CVE-2026-114154: ASP.NET Core Denial of Service Vulnerability
+  + CVE-2026-109476: ASP.NET Core Information Disclosure Vulnerability
+  + CVE-2026-118745: fix Visual Studio Remote Code Execution Vulnerability
+  + CVE-2026-114155: .NET Elevation of Privilege Vulnerability
+  + CVE-2026-70175: ASP.NET Core Elevation of Privilege Vulnerability
+  + CVE-2026-118747: .NET Denial of Service Vulnerability
+  + CVE-2026-114157: ASP.NET Core Security Feature Bypass Vulnerability
+  + CVE-2026-114158: fix Visual Studio Remote Code Execution Vulnerability
+  + CVE-2026-114159: fix Visual Studio Remote Code Execution Vulnerability
+  + CVE-2026-118741: ASP.NET Core Elevation of Privilege Vulnerability
 * Thu Oct 29 2026 Vitaly Lipatov <lav@altlinux.ru> 10.0.14-alt1
 - update to 10.0.14
 - fixes:
