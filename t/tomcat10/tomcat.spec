@@ -22,8 +22,8 @@
 %global workdir %cachedir/work
 
 Name: tomcat10
-Version: 10.1.62
-Release: alt3
+Version: 10.1.63
+Release: alt1
 Epoch: 1
 Summary: Apache Servlet/JSP Engine, RI for Servlet %servletspec/JSP %jspspec API
 License: Apache-2.0
@@ -442,6 +442,9 @@ exit 0
 %appdir/ROOT
 
 %changelog
+* Thu Dec 10 2026 Stanislav Levin <slev@altlinux.org> 1:10.1.63-alt1
+- 10.1.62 -> 10.1.63
+
 * Fri Nov 20 2026 Ivan Khanas <xeno@altlinux.org> 1:10.1.62-alt3
 - Package the upstream embedded core JAR and Maven POM.
 
