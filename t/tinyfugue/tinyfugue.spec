@@ -1,5 +1,5 @@
 Name: tinyfugue
-Version: 5.2.2
+Version: 5.2.4
 Release: alt1
 Summary: Console MUD client
 License: GPLv2
@@ -8,7 +8,6 @@ Url: https://github.com/ingwarsw/tinyfugue
 Packager: %packager
 
 Source: %name-%version.tar
-Patch0: %%name-5.2.2-alt-remove-ICU_CFLAGS.patch
 
 # Automatically added by buildreq on Mon May 25 2026
 BuildRequires: libicu-devel libncurses-devel libpcre2-devel zlib-devel
@@ -27,7 +26,6 @@ TinyFugue или tf - это свободный клиент для игр MUD
 
 %prep
 %setup
-%patch0 -p1
 
 %build
 %add_optflags -fcommon
@@ -54,6 +52,9 @@ install -pm644 README.md %buildroot%docdir/
 %docdir/*
 
 %changelog
+* Wed Dec 09 2026 Andrey Bergman <vkni@altlinux.org> 5.2.4-alt1
+- Update to new version
+
 * Mon May 25 2026 Andrey Bergman <vkni@altlinux.org> 5.2.2-alt1
 - Change upstream (Ken Keys is no longer developing it, new author Karol Lassak)
 
