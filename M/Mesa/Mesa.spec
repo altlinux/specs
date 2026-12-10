@@ -87,7 +87,7 @@
 %vulkan_drivers_add swrast
 
 %define ver_major 26.3
-%define ver_minor 1
+%define ver_minor 2
 
 Name: Mesa
 Version: %ver_major.%ver_minor
@@ -326,17 +326,16 @@ export ALTWRAP_LLVM_VERSION=%llvmver
 %ifarch armh
 	-Dlibunwind=false \
 %endif
-	-Dgles1=disabled \
-	-Dopengl=true \
-	-Dglvnd=enabled \
-	-Ddri-drivers-path=%_libdir/X11/modules/dri \
 %ifarch %gallium_opencl_arches
 	-Dgallium-rusticl=true \
 %endif
 %ifarch aarch64
 	-Dteflon=true \
 %endif
-	-Db_ndebug=true
+	-Dgles1=disabled \
+	-Dopengl=true \
+	-Dglvnd=enabled \
+	-Ddri-drivers-path=%_libdir/X11/modules/dri
 
 %meson_build
 
@@ -531,6 +530,9 @@ ln -s libGLX_mesa.so.0.0.0 %buildroot%_libdir/libGLX_indirect.so.0
 %files -n mesa-dri-drivers
 
 %changelog
+* Wed Dec 09 2026 Valery Inozemtsev <shrek@altlinux.ru> 4:26.3.2-alt1
+- 26.3.2
+
 * Thu Nov 19 2026 Valery Inozemtsev <shrek@altlinux.ru> 4:26.3.1-alt1
 - 26.3.1
 
