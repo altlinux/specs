@@ -1,5 +1,5 @@
 Name: librist
-Version: 0.2.20
+Version: 0.2.21
 Release: alt1
 
 Summary: RIST protocol support
@@ -66,5 +66,8 @@ This package contains several RIST tools.
 %_bindir/*
 
 %changelog
+* Wed Dec 09 2026 Sergey Bolshakov <sbolshakov@altlinux.org> 0.2.21-alt1
+- 0.2.21
+
 * Thu Sep 24 2026 Sergey Bolshakov <sbolshakov@altlinux.org> 0.2.20-alt1
 - initial
