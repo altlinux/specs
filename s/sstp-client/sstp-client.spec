@@ -1,8 +1,8 @@
 %define ppp_version %(pkg-config --modversion pppd 2>/dev/null || (%{__awk} '/^#define VERSION/ { print $NF }' /usr/include/pppd/patchlevel.h 2>/dev/null||echo none)|/usr/bin/tr -d '"')
 
 Name: sstp-client
-Version: 1.0.20
-Release: alt2
+Version: 1.0.21
+Release: alt1
 Summary: Secure Socket Tunneling Protocol (SSTP) Client
 Group: System/Servers
 License: GPL-2.0-or-later
@@ -74,12 +74,12 @@ install -Dpm 644 %SOURCE2 %buildroot%_tmpfilesdir/%name.conf
 %files
 %doc AUTHORS COPYING DEVELOPERS NEWS README TODO USING
 %doc ChangeLog
-%doc sstp-test-nopty.example sstp-test.example
 %_sbindir/sstpc
 %_man8dir/sstpc.8*
 %_libdir/pppd/%ppp_version/*.so
 %dir %attr(755,sstpc,sstpc) %_runtimedir/sstpc
 %_tmpfilesdir/%name.conf
+%_docdir/%name/sstp-test*
 %exclude %_libdir/pppd/%ppp_version/*.la
 
 %files -n libsstp
@@ -91,6 +91,11 @@ install -Dpm 644 %SOURCE2 %buildroot%_tmpfilesdir/%name.conf
 %_pkgconfigdir/*.pc
 
 %changelog
+* Wed Dec 09 2026 Vitaly Lipatov <lav@altlinux.ru> 1.0.21-alt1
+- NMU: New version 1.0.21.
+- fixes:
+  + CVE-2026-138700: Fix HTTP response parsing stack buffer overflow.
+
 * Wed Feb 19 2025 Alexey Shabalin <shaba@altlinux.org> 1.0.20-alt2
 - Fix path to system CA path.
 
