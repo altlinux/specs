@@ -10,7 +10,7 @@
 %def_disable installed_tests
 
 Name: gnome-boxes
-Version: %ver_major.1
+Version: %ver_major.2
 Release: alt1%beta
 
 Summary: A GNOME 3 application to access virtual systems
@@ -134,6 +134,9 @@ the functionality of the Boxes.
 %exclude %_includedir/%name/
 
 %changelog
+* Thu Dec 10 2026 Yuri N. Sedunov <aris@altlinux.org> 50.2-alt1
+- 50.2
+
 * Sat Nov 28 2026 Yuri N. Sedunov <aris@altlinux.org> 50.1-alt1
 - 50.1
 

@@ -4,7 +4,7 @@
 %def_disable check
 
 Name: python3-module-%pypi_name
-Version: 1.39.0
+Version: 1.40.0
 Release: alt1
 
 Summary: Microsoft Authentication Library (MSAL) for Python
@@ -47,6 +47,9 @@ py.test-3 tests/
 %python3_sitelibdir_noarch/%{pyproject_distinfo %pypi_name}
 
 %changelog
+* Thu Dec 10 2026 Yuri N. Sedunov <aris@altlinux.org> 1.40.0-alt1
+- 1.40.0
+
 * Sat Sep 26 2026 Yuri N. Sedunov <aris@altlinux.org> 1.39.0-alt1
 - 1.39.0
 

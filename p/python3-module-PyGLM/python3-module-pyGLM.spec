@@ -7,7 +7,7 @@
 %def_disable check
 
 Name: python3-module-%modname
-Version: 2.8.4
+Version: 2.8.5
 Release: alt1
 
 Summary: OpenGL Mathematics (GLM) library for Python
@@ -59,6 +59,9 @@ py.test-3 test/PyGLM_test.py -v
 
 
 %changelog
+* Thu Dec 10 2026 Yuri N. Sedunov <aris@altlinux.org> 2.8.5-alt1
+- 2.8.5
+
 * Thu Nov 19 2026 Yuri N. Sedunov <aris@altlinux.org> 2.8.4-alt1
 - 2.8.4 (with glm-1.0.2)
 
