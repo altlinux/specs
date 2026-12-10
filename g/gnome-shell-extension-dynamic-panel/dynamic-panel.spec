@@ -3,8 +3,9 @@
 %define nameS org.gnome.shell.extensions.dynamic-panel
 
 Name: gnome-shell-extension-dynamic-panel
-Version: 4.11.1
-Release: alt3
+Version: 20261210
+Release: alt1
+Epoch: 1
 
 Summary: Dynamic top panel
 Summary(ru_RU.UTF-8): Динамическая верхняя панель
@@ -14,11 +15,9 @@ BuildArch: noarch
 License: M.W.B License
 Group:  Graphical desktop/GNOME
 Url: https://github.com/velade/dynamic-panel
-VCS: https://github.com/velade/dynamic-panel.git
+VCS: https://github.com/velade/dynamic-panel
 
 Source: %nameU-%version.tar
-
-Patch: 38.patch
 
 Requires: gnome-shell >= 51.0
 
@@ -34,7 +33,6 @@ dark mode and light mode switching.
 
 %prep
 %setup -n %nameU-%version
-%patch -p1
 #subst 's|"49"|"49", "50"|' metadata.json
 
 %build
@@ -55,6 +53,9 @@ cp -a *.js *.json LICENSE %buildroot%_datadir/gnome-shell/extensions/%exID/
 %doc *.md LICENSE 
 
 %changelog
+* Fri Dec 11 2026 Aleksandr Shamaraev <shad@altlinux.org> 1:20261210-alt1
+- updated to git.3233738705
+
 * Sat Sep 26 2026 Aleksandr Shamaraev <shad@altlinux.org> 4.11.1-alt3
 - added support GNOME 51
 
