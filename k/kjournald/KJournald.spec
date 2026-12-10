@@ -3,7 +3,7 @@
 %define nameL org.kde.kjournaldbrowser
 
 Name: kjournald
-Version: 26.08.3
+Version: 26.12.0
 Release: alt1
 
 Summary: Framework for interacting with systemd-journald
@@ -48,6 +48,9 @@ BuildRequires: kf6-kconfig-devel kf6-kirigami-devel kf6-kirigami-addons-devel
 %_datadir/qlogging-categories?/%name.categories
 
 %changelog
+* Thu Dec 10 2026 Aleksandr Shamaraev <shad@altlinux.org> 26.12.0-alt1
+- 26.08.3 -> 26.12.0
+
 * Fri Nov 06 2026 Aleksandr Shamaraev <shad@altlinux.org> 26.08.3-alt1
 - 26.08.2 -> 26.08.3
 
