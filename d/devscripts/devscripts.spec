@@ -1,5 +1,5 @@
 Name: devscripts
-Version: 2.26.16
+Version: 2.26.18
 Release: alt1
 Source: %{name}_%version.tar.xz
 Source1: devscripts-po4a.conf
@@ -12,6 +12,7 @@ Summary: Scripts to make the life of a Debian Package maintainer easier
 
 # Automatically added by buildreq on Mon Jun 20 2022
 # optimized out: glibc-kernheaders-generic glibc-kernheaders-x86 libgpg-error perl perl-Dpkg perl-Encode perl-Encode-Locale perl-File-Which perl-HTTP-Date perl-HTTP-Message perl-Locale-gettext perl-Pod-Escapes perl-Pod-Parser perl-Pod-Simple perl-Pod-Usage perl-Tie-RefHash perl-Time-Piece perl-Try-Tiny perl-URI perl-parent perl-podlators pkg-config python3 python3-base python3-dev sh4 xml-common xz
+BuildRequires: python3-module-build python3-module-installer
 BuildRequires: docbook5-style-xsl dpkg help2man perl-File-HomeDir perl-JSON-PP perl-Pod-Checker perl-String-ShellQuote perl-autodie perl-libwww po4a python3-module-setuptools xsltproc
 
 BuildRequires: perl-DB_File perl-HTTP-Tiny perl-File-DesktopEntry perl-Git-Wrapper perl-List-Compare perl-Moo perl-IPC-Run perl-TimeDate perl-GitLab-API-v4 perl-File-DirList perl-File-Touch perl(JSON.pm) perl-Config-IniFiles perl-IO-String perl-MetaCPAN-Client
@@ -111,6 +112,11 @@ mv %buildroot/%_bindir/dget %buildroot/%_bindir/dget-debian
 %python3_sitelibdir_noarch/*
 
 %changelog
+* Thu Dec 10 2026 Vitaly Lipatov <lav@altlinux.ru> 2.26.18-alt1
+- New version 2.26.18.
+- Added BuildRequires: python3-module-build.
+- Added BuildRequires: python3-module-installer for wheel installation.
+
 * Mon Nov 30 2026 Vitaly Lipatov <lav@altlinux.ru> 2.26.16-alt1
 - New version 2.26.16
 
