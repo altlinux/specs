@@ -3,7 +3,7 @@
 %def_without pam
 
 Name: moodle
-Version: 5.3.1
+Version: 5.3.2
 Release: alt1
 
 Summary: The world's open source learning platform
@@ -254,6 +254,13 @@ install -Dpm0644 %SOURCE3 %buildroot%_sysconfdir/php/%php_version/apache2-mod_ph
 %endif
 
 %changelog
+* Thu Dec 10 2026 Andrey Cherepanov <cas@altlinux.org> 5.3.2-alt1
+- New version (fixes: CVE-2026-133059, CVE-2026-133060, CVE-2026-133061,
+  CVE-2026-133062, CVE-2026-133063, CVE-2026-133064, CVE-2026-133065,
+  CVE-2026-133066, CVE-2026-133067, CVE-2026-133068, CVE-2026-133069,
+  CVE-2026-133070, CVE-2026-133071, CVE-2026-133072, CVE-2026-133073,
+  CVE-2026-133074, CVE-2026-133075).
+
 * Thu Nov 12 2026 Andrey Cherepanov <cas@altlinux.org> 5.3.1-alt1
 - New version (fixes: CVE-2026-47759, CVE-2026-47761, CVE-2026-47762,
   CVE-2026-123655).
