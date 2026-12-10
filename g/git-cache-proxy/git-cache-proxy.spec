@@ -1,7 +1,7 @@
 %define _unpackaged_files_terminate_build 1
 
 Name: git-cache-proxy
-Version: 0.3.0
+Version: 0.3.1
 Release: alt1
 
 Summary: Read-only caching proxy for Git repositories
@@ -61,6 +61,10 @@ install -d -m0750 %buildroot/var/cache/%name
 %attr(0750,%name,%name) %dir /var/cache/%name
 
 %changelog
+* Tue Dec 08 2026 Olesya Shuster <lesyafox@altlinux.org> 0.3.1-alt1
+- New version 0.3.1.
+- Refresh vendored dependencies.
+
 * Tue Dec 01 2026 Olesya Shuster <lesyafox@altlinux.org> 0.3.0-alt1
 - New version 0.3.0.
 
