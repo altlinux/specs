@@ -16,7 +16,7 @@
 
 Name: %rname
 Version: 6.7.6
-Release: alt3
+Release: alt4
 #Epoch: 1
 %K6init
 
@@ -232,6 +232,9 @@ touch touch-%_arch
 
 
 %changelog
+* Thu Dec 10 2026 Sergey V Turchin <zerg@altlinux.org> 6.7.6-alt4
+- update dict word filter
+
 * Thu Nov 19 2026 Sergey V Turchin <zerg@altlinux.org> 6.7.6-alt3
 - update dict word filter
 
