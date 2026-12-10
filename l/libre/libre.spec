@@ -1,7 +1,7 @@
 %define oname re
 %define sover 46
 Name: libre
-Version: 4.13.0
+Version: 4.14.0
 Release: alt1
 
 Summary: Generic library for real-time communications with async IO support
@@ -52,6 +52,9 @@ rm -f %buildroot/%_libdir/%name.a
 %_pkgconfigdir/%name.pc
 
 %changelog
+* Thu Dec 10 2026 Ilya Demyanov <turbid@altlinux.org> 4.14.0-alt1
+- new version 4.14.0
+
 * Wed Nov 11 2026 Ilya Demyanov <turbid@altlinux.org> 4.13.0-alt1
 - new version 4.13.0
 

@@ -1,7 +1,7 @@
-%define sover 30 
+%define sover 30
 Name: baresip
-Version: 4.13.0
-Release: alt1
+Version: 4.14.0
+Release: alt2
 
 Summary: Baresip is a portable and modular SIP User-Agent with audio and video support
 License: BSD-3-Clause
@@ -13,7 +13,7 @@ Url: https://github.com/baresip/baresip
 Source: %name-%version.tar
 
 BuildRequires: rpm-build-cmake gcc-c++ libssl-devel zlib-devel
-BuildRequires: libre-devel >= 4.13.0
+BuildRequires: libre-devel >= 4.14.0
 
 Obsoletes: %{name}-mpa < 4.3.0
 Obsoletes: %{name}-g726 < 4.8.0
@@ -25,11 +25,10 @@ Obsoletes: %{name}-directfb < 4.10.0
 baresip is a bare-bones SIP user agent. It supports SIP, SDP, RTP/RTCP,
 and STUN/TURN/ICE, and IPv4 and IPv6, and is RFC-compliant and has
 portable C89 and C99 source code. A modular plugin architecture provides
-stdio, cons, and evdev user interfaces, codec2, g711, g722, ilbc, l16,
-and opus codecs, alsa, pulseaudio, pipewire, jack, coreaudio, gst, portaudio,
-winwave, opensles and sndio audio drivers, the audio filters, av1, h264, h265,
-vp8, vp9 video codec, avformat, acvapture and v4l2 video sources, sdl2,
-and x11 video display drivers, and srtp media encoding.
+stdio, cons, and evdev user interfaces, codec2, g711, g722, l16 and opus
+codecs, alsa, pulseaudio, pipewire, jack, gst, portaudio audio drivers,
+the audio filters, av1, h264, h265, vp8, vp9 video codec, avformat, avcapture and
+v4l2 video sources, sdl2, and x11 video display drivers, and srtp media encoding.
 
 %package -n lib%name%sover
 Summary: Shared library of baresip SIP User-Agent
@@ -49,7 +48,7 @@ Obsoletes: %name-devel < %EVR
 
 %description -n lib%name-devel
 The lib%name-devel package includes libraries and header files for developing
-appications which use the baresip C library.
+applications which use the baresip C library.
 
 %package aac
 Summary: AAC audio codec module for baresip
@@ -147,7 +146,7 @@ Baresip is a portable and modular SIP User-Agent with audio and video support
 This module provides the Codec2 low-bitrate speech audio codec.
 
 %package ctrl_dbus
-Summary: D-BUS module for baresip
+Summary: D-Bus module for baresip
 Group: Communications
 BuildRequires: libgio-devel
 Requires: %name = %version-%release
@@ -155,12 +154,12 @@ Requires: %name = %version-%release
 %description ctrl_dbus
 Baresip is a portable and modular SIP User-Agent with audio and video support
 
-This module provides the communication channel to control and monitor baresip via D-BUS.
+This module provides the communication channel to control and monitor baresip via D-Bus.
 
 %package g722
 Summary: G.722 audio codec module for baresip
 Group: Communications
-BuildRequires: libspandsp3-devel
+BuildRequires: libspandsp-devel
 Requires: %name = %version-%release
 
 %description g722
@@ -177,7 +176,7 @@ Requires: %name = %version-%release
 %description gst
 Baresip is a portable and modular SIP User-Agent with audio and video support
 
-This module provides the Gstreamer framework to play external media
+This module provides the GStreamer framework to play external media
 and provide this as an internal audio source.
 
 %package gtk
@@ -209,7 +208,7 @@ BuildRequires: libmosquitto-devel
 Requires: %name = %version-%release
 
 %description mqtt
-Baresip is a modular SIP user-agent with audio and video support.
+Baresip is a portable and modular SIP User-Agent with audio and video support
 
 This module provides the Message Queue Telemetry Transport (MQTT)
 management module.
@@ -226,7 +225,7 @@ Baresip is a portable and modular SIP User-Agent with audio and video support
 This module provides the Opus speech and audio codec.
 
 %package pipewire
-Summary: Pipewire audio driver module for baresip
+Summary: PipeWire audio driver module for baresip
 Group: Communications
 BuildRequires: pipewire-libs-devel
 Requires: %name = %version-%release
@@ -234,12 +233,12 @@ Requires: %name = %version-%release
 %description pipewire
 Baresip is a portable and modular SIP User-Agent with audio and video support
 
-This module provides the Pipewire audio driver.
+This module provides the PipeWire audio driver.
 
 %package plc
 Summary: Packet Loss Concealment module for baresip
 Group: Communications
-BuildRequires: libspandsp3-devel
+BuildRequires: libspandsp-devel
 Requires: %name = %version-%release
 
 %description plc
@@ -292,7 +291,7 @@ Baresip is a portable and modular SIP User-Agent with audio and video support
 This module takes snapshots of the video-stream and save them as PNG images.
 
 %package sndfile
-Summary: Snapshot module for baresip
+Summary: Audio dumper using libsndfile for baresip
 Group: Communications
 BuildRequires: libsndfile-devel
 Requires: %name = %version-%release
@@ -510,6 +509,13 @@ This module provides the X11 video output driver.
 %_libdir/%name/modules/x11.so
 
 %changelog
+* Thu Dec 10 2026 Ilya Demyanov <turbid@altlinux.org> 4.14.0-alt2
+- rename libspandsp3-devel to libspandsp-devel
+- minor fixes and typo corrections
+
+* Thu Dec 10 2026 Ilya Demyanov <turbid@altlinux.org> 4.14.0-alt1
+- new version 4.14.0
+
 * Wed Nov 11 2026 Ilya Demyanov <turbid@altlinux.org> 4.13.0-alt1
 - new version 4.13.0
 
