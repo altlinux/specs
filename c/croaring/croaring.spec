@@ -1,7 +1,7 @@
-%define abiversion 31
+%define abiversion 32
 
 Name: croaring
-Version: 5.5.5
+Version: 5.6.1
 Release: alt1
 
 Summary: Roaring bitmaps in C (and C++)
@@ -63,6 +63,10 @@ Header files and CMake configuration for developing with CRoaring.
 %_libdir/pkgconfig/roaring.pc
 
 %changelog
+* Mon Dec 07 2026 Vitaly Lipatov <lav@altlinux.ru> 5.6.1-alt1
+- new version 5.6.1
+- switch to libroaring32 (SONAME bump).
+
 * Thu Nov 12 2026 Vitaly Lipatov <lav@altlinux.ru> 5.5.5-alt1
 - new version 5.5.5
 
@@ -85,4 +89,3 @@ Header files and CMake configuration for developing with CRoaring.
 
 * Mon Mar 30 2026 Vitaly Lipatov <lav@altlinux.ru> 4.3.2-alt1
 - initial build for ALT Sisyphus
-

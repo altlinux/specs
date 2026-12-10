@@ -4,7 +4,7 @@
 
 Name: manticore
 Version: 29.9.0
-Release: alt2.2
+Release: alt2.4
 
 Summary: Manticore full-text search server
 
@@ -40,7 +40,8 @@ BuildRequires: libicu-devel
 BuildRequires: libmanticore-columnar-devel >= 14.3.1
 BuildRequires: libroaring-devel
 
-BuildRequires(pre): rpm-build-cmake
+BuildRequires(pre): rpm-macros-cmake
+BuildRequires: rpm-build-cmake
 BuildRequires: gcc-c++
 BuildRequires: /proc
 
@@ -183,6 +184,10 @@ done
 %_bindir/index_converter
 
 %changelog
+* Mon Dec 07 2026 Vitaly Lipatov <lav@altlinux.ru> 29.9.0-alt2.4
+- add rpm-macros-cmake as a pre-build dependency.
+- rebuild for libroaring ABI 32.
+
 * Thu Nov 05 2026 Vitaly Lipatov <lav@altlinux.ru> 29.9.0-alt2.2
 - rebuild with libroaring31.
 
