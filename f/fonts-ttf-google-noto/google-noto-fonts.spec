@@ -23,7 +23,7 @@ in Unicode.\
 
 Name:           fonts-ttf-google-noto
 Version:        20181223
-Release:        alt1_2
+Release:        alt2
 Summary:        Hinted and Non Hinted OpenType fonts for Unicode scripts
 License:        OFL
 URL:            https://github.com/googlei18n/noto-fonts/
@@ -121,6 +121,8 @@ Source200:      %{fontname}.metainfo.xml
 
 BuildArch:      noarch
 BuildRequires:  fontpackages-devel
+BuildRequires:  fonttools
+BuildRequires:  xmlstarlet
 Source49: import.info
 
 %description
@@ -3930,6 +3932,20 @@ Noto font Serif Tibetan.
 
 
 %build
+# Resolve glyph names from cmap: static and variable fonts name the symbols differently.
+%define symbol_maps /ttFont/cmap/*/map[@code="0x26a2" or @code="0x26a3" or @code="0x26a7"]
+for font in hinted/NotoSansSymbols-*.ttf \
+            phaseIII_only/unhinted/variable-ttf/NotoSansSymbols-VF.ttf; do
+    ttx -q -t GlyphOrder -t cmap -o glyphs.xml "$font"
+    xmlstarlet sel -t --var 'removed=%{symbol_maps}/@name' \
+        -m '/ttFont/GlyphOrder/GlyphID[not(@name = $removed)]' \
+        -v @name -n glyphs.xml > keep-glyphs.txt
+    pyftsubset "$font" --output-file="$font.subset" --glyphs-file=keep-glyphs.txt \
+        --retain-gids --no-layout-closure --layout-features='*' --legacy-kern \
+        --legacy-cmap --name-IDs='*' --name-languages='*' --name-legacy \
+        --glyph-names --notdef-outline --passthrough-tables
+    mv "$font.subset" "$font"
+done
 
 %install
 %global fontname %{_fontname}
@@ -4208,6 +4224,9 @@ done
 
 
 %changelog
+* Tue Dec 08 2026 Grant Makyan <karonus@altlinux.org> 20181223-alt2
+- Remove U+26A2, U+26A3, and U+26A7 from Noto Sans Symbols.
+
 * Fri Sep 18 2020 Igor Vlasenko <viy@altlinux.ru> 20181223-alt1_2
 - fixed build
 

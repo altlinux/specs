@@ -6,7 +6,7 @@
 
 Name: fonts-font-awesome
 Version: 4.7.0
-Release: alt3
+Release: alt4
 Summary: Iconic font set, web files
 Group: System/Fonts/True type
 License: OFL-1.1 and MIT
@@ -15,9 +15,13 @@ URL: http://fontawesome.io
 Source0: http://fontawesome.io/assets/font-awesome-%version.zip
 Source1: %oldname-fontconfig.conf
 Source2: README-Trademarks.txt
+Source3: repack-eot.py
+Patch0: %name-%version-alt-remove-svg-icons.patch
 
 BuildArch: noarch
 BuildRequires: unzip
+BuildRequires: fonttools
+BuildRequires: python3-module-brotli
 
 Provides: fonts-ttf-fontawesome-web = %version-%release
 Obsoletes: fonts-ttf-fontawesome-web < %version-%release
@@ -45,7 +49,27 @@ This package contains OpenType font files which are typically used locally.
 
 %prep
 %setup -q -n font-awesome-%version
+%autopatch -p1
 cp -p %SOURCE2 .
+
+%build
+cd fonts
+mkdir -p ../subset
+subset_font() {
+    font=$1
+    shift
+    pyftsubset "$font" --output-file="../subset/$font" "$@" \
+        --unicodes=0-F223,F228-10FFFF --retain-gids --no-layout-closure \
+        --layout-features='*' --name-IDs='*' --name-languages='*' \
+        --name-legacy --legacy-cmap --glyph-names --notdef-outline --passthrough-tables
+}
+subset_font FontAwesome.otf
+subset_font fontawesome-webfont.ttf
+subset_font fontawesome-webfont.woff --flavor=woff
+subset_font fontawesome-webfont.woff2 --flavor=woff2
+python3 %SOURCE3 fontawesome-webfont.eot fontawesome-webfont.ttf \
+    ../subset/fontawesome-webfont.ttf ../subset/fontawesome-webfont.eot
+mv ../subset/* .
 
 %install
 mkdir -p %buildroot%_datadir/%name/{fonts,css,less,scss}
@@ -85,6 +109,9 @@ ln -s %_datadir/fontconfig/conf.avail/%fontconf %buildroot%_sysconfdir/fonts/con
 
 
 %changelog
+* Fri Dec 04 2026 Grant Makyan <karonus@altlinux.org> 4.7.0-alt4
+- Remove the selected icon mappings from all Font Awesome font formats.
+
 * Mon Feb 24 2025 Sergey Konev <darisishe@altlinux.org> 4.7.0-alt3
 - More Policy-Friendly packaging approach
 

@@ -3,7 +3,7 @@
 
 Name: fonts-ttf-%fname
 Version: 2.37
-Release: alt2
+Release: alt3
 
 Summary: A font family based on the Bitstream Vera Fonts with a wider set of characters
 License: Freely distributable
@@ -16,6 +16,8 @@ Packager: Alexey Rusakov <ktirf@altlinux.ru>
 
 BuildArch: noarch
 BuildPreReq: rpm-build-fonts >= 0.3
+BuildRequires: fonttools
+BuildRequires: xmlstarlet
 PreReq: fontconfig >= 2.4.2
 
 Obsoletes: %fname-fonts-ttf < 2.10
@@ -38,6 +40,19 @@ DejaVu - это набор шрифтов, основанных на Bitstream V
 %prep
 %setup -n %_name-%version
 
+%build
+# Keep unencoded glyphs used by OpenType layout as well as Unicode-mapped glyphs.
+for font in ttf/DejaVuSans{,Condensed}{,-Bold,-Oblique,-BoldOblique}.ttf; do
+    ttx -q -t GlyphOrder -o glyphs.xml "$font"
+    xmlstarlet sel -t -m '//GlyphID[not(@name="uni26A2" or @name="uni26A3" or @name="uni26A7")]' \
+        -v @name -n glyphs.xml > keep-glyphs.txt
+    pyftsubset "$font" --output-file="$font.subset" --glyphs-file=keep-glyphs.txt \
+        --retain-gids --no-layout-closure --layout-features='*' --legacy-kern \
+        --legacy-cmap --name-IDs='*' --name-languages='*' --name-legacy \
+        --glyph-names --notdef-outline --passthrough-tables
+    mv "$font.subset" "$font"
+done
+
 %install
 pushd ttf
 %ttf_fonts_install %fname
@@ -51,6 +66,9 @@ install -m644 -pD fontconfig/{??-unhint-small-dejavu*.conf,??-dejavu*.conf} \
 %doc AUTHORS BUGS LICENSE NEWS README* status.txt unicover.txt
 
 %changelog
+* Fri Dec 04 2026 Grant Makyan <karonus@altlinux.org> 2.37-alt3
+- Remove U+26A2, U+26A3, and U+26A7 from DejaVu Sans.
+
 * Wed Dec 25 2019 Fr. Br. George <george@altlinux.ru> 2.37-alt2
 - Rebuild for eliminating symlink
 

@@ -2,7 +2,7 @@
 
 Name: fonts-ttf-google-noto-emoji
 Version: 2.051
-Release: alt1
+Release: alt2
 Epoch: 1
 
 Summary: Google "Noto Color Emoji" font
@@ -16,8 +16,11 @@ BuildArch: noarch
 
 Source: %name-%version.tar
 Source1: com.google.fonts.noto-color-emoji.metainfo.xml
+Source2: filter-emoji.py
+Source3: filter-emoji-sequences.json
 
 BuildRequires(pre): rpm-build-fonts
+BuildRequires: fonttools
 
 # Was a separate -color subpackage until the black-and-white font was
 # dropped upstream; fold it into the main package.
@@ -32,11 +35,13 @@ This package provides the Google "Noto Color Emoji" font.
 %prep
 %setup
 
-%install
+%build
 # %%ttf_fonts_install takes every *.ttf in the current directory and upstream
 # ships eight variants of the font, so stage the one that is packaged.
 mkdir -p noto-color-emoji
-cp -al fonts/NotoColorEmoji.ttf noto-color-emoji/
+python3 %SOURCE2 %SOURCE3 fonts/NotoColorEmoji.ttf noto-color-emoji/NotoColorEmoji.ttf
+
+%install
 cd noto-color-emoji
 %ttf_fonts_install google-noto-emoji
 cd ..
@@ -50,6 +55,9 @@ install -m 0644 -p %{SOURCE1} %buildroot%_datadir/metainfo/
 %_datadir/metainfo/com.google.fonts.noto-color-emoji.metainfo.xml
 
 %changelog
+* Tue Dec 08 2026 Grant Makyan <karonus@altlinux.org> 1:2.051-alt2
+- Remove selected emoji glyphs and their ligatures.
+
 * Tue Sep 22 2026 Ajrat Makhmutov <rauty@altlinux.org> 1:2.051-alt1
 - New version.
 - Drop the black-and-white NotoEmoji font, removed by upstream.
