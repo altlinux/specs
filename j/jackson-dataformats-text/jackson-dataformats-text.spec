@@ -1,37 +1,38 @@
 %define _unpackaged_files_terminate_build 1
 
-Name: jackson-dataformats-text
-Version: 2.22.4
-Release: alt1
+Name:           jackson-dataformats-text
+Version:        2.23.0
+Release:        alt1
 
-Summary: Jackson standard text-format data format backends
-License: Apache-2.0
-Group: Development/Java
-Url: https://github.com/FasterXML/jackson-dataformats-text
-VCS: https://github.com/FasterXML/jackson-dataformats-text
-BuildArch: noarch
+Summary:        Jackson standard text-format data format backends
+License:        Apache-2.0
+Group:          Development/Java
+URL:            https://github.com/FasterXML/jackson-dataformats-text
+VCS:            https://github.com/FasterXML/jackson-dataformats-text
+BuildArch:      noarch
 
-Source: %name-%version.tar
-Patch0: jflex17-skeleton.patch
+Source:         %name-%version.tar
+Patch0:         jflex17-skeleton.patch
 
-BuildRequires(pre): rpm-macros-java
-BuildRequires: jflex
-BuildRequires: jpackage-default
-BuildRequires: maven-local
-BuildRequires: mvn(com.fasterxml.jackson.core:jackson-annotations)
-BuildRequires: mvn(com.fasterxml.jackson.core:jackson-databind)
-BuildRequires: mvn(com.fasterxml.jackson:jackson-base:pom:)
-BuildRequires: mvn(com.google.code.maven-replacer-plugin:replacer)
-BuildRequires: mvn(org.jetbrains:annotations)
-BuildRequires: mvn(org.moditect:moditect-maven-plugin)
-BuildRequires: mvn(org.yaml:snakeyaml)
+BuildRequires(pre):  rpm-macros-java
+BuildRequires:  jpackage-default
+BuildRequires:  maven-local
+
+BuildRequires:  jflex
+BuildRequires:  mvn(com.fasterxml.jackson.core:jackson-annotations)
+BuildRequires:  mvn(com.fasterxml.jackson.core:jackson-databind)
+BuildRequires:  mvn(com.fasterxml.jackson:jackson-base:pom:)
+BuildRequires:  mvn(com.google.code.maven-replacer-plugin:replacer)
+BuildRequires:  mvn(org.jetbrains:annotations)
+BuildRequires:  mvn(org.moditect:moditect-maven-plugin)
+BuildRequires:  mvn(org.yaml:snakeyaml)
 
 %description
 Parent pom for Jackson text-format dataformats.
 
 %package -n     jackson-dataformat-csv
-Group: Development/Java
-Summary: Support for reading and writing CSV-encoded data via Jackson abstractions
+Group:          Development/Java
+Summary:        Support for reading and writing CSV-encoded data via Jackson abstractions
 
 %description -n jackson-dataformat-csv
 Jackson data format module for reading and writing CSV encoded data, either
@@ -39,8 +40,8 @@ as "raw" data (sequence of String arrays), or via data binding to/from Java
 Objects (POJOs).
 
 %package -n     jackson-dataformat-properties
-Group: Development/Java
-Summary: Support for reading and writing content of "Java Properties" files
+Group:          Development/Java
+Summary:        Support for reading and writing content of "Java Properties" files
 
 %description -n jackson-dataformat-properties
 Jackson data format module that supports reading and writing Java Properties
@@ -49,8 +50,8 @@ assuming dotted notation, but configurable from non-nested to other
 separators).
 
 %package -n     jackson-dataformat-yaml
-Group: Development/Java
-Summary: Support for reading and writing YAML-encoded data via Jackson abstractions
+Group:          Development/Java
+Summary:        Support for reading and writing YAML-encoded data via Jackson abstractions
 
 %description -n jackson-dataformat-yaml
 Jackson extension component for reading and writing YAML encoded data.
@@ -59,8 +60,9 @@ necessary abstractions on top to make things work with other Jackson
 functionality.
 
 %package -n     jackson-dataformat-toml
-Group: Development/Java
-Summary: Support for reading and writing TOML data with Jackson
+Group:          Development/Java
+Summary:        Support for reading and writing TOML data with Jackson
+License:        Apache-2.0 AND MIT AND BSD-3-Clause
 
 %description -n jackson-dataformat-toml
 Jackson data format module for parsing and generating TOML documents,
@@ -113,6 +115,9 @@ jflex --skel toml/src/main/jflex/skeleton-toml \
 %doc toml/README.md LICENSE
 
 %changelog
+* Wed Dec 02 2026 Evgeniy Serov <scala@altlinux.org> 2.23.0-alt1
+- Automatically updated to 2.23.0.
+
 * Thu Oct 29 2026 Ivan Khanas <xeno@altlinux.org> 2.22.4-alt1
 - New version.
 - Build TOML support with the system JFlex generator.

@@ -1,5 +1,5 @@
 Name:          jackson-module-jsonSchema
-Version:       2.22.1
+Version:       2.23.0
 Release:       alt1
 
 Summary:       Jackson JSON Schema Module
@@ -44,9 +44,12 @@ This module supports the creation of a JSON Schema (v3).
 %mvn_install
 
 %files -f .mfiles
-%doc LICENSE *.md
+%doc LICENSE README.md SECURITY.md
 
 %changelog
+* Wed Dec 02 2026 Evgeniy Serov <scala@altlinux.org> 2.23.0-alt1
+- Automatically updated to 2.23.0.
+
 * Wed Oct 21 2026 Evgeniy Serov <scala@altlinux.org> 2.22.1-alt1
 - Updated to 2.22.1.
 - Returned to Sisyphus.

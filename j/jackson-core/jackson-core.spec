@@ -1,28 +1,32 @@
 %define _unpackaged_files_terminate_build 1
 
-Name: jackson-core
-Version: 2.22.4
-Release: alt1
+Name:           jackson-core
+Version:        2.23.0
+Release:        alt1
 
-Summary: Core part of Jackson
-License: Apache-2.0
-Group: Development/Java
-Url: https://github.com/FasterXML/jackson-core
-Vcs: https://github.com/FasterXML/jackson-core.git
-BuildArch: noarch
+Summary:        Core part of Jackson
+License:        Apache-2.0
+Group:          Development/Java
+URL:            https://github.com/FasterXML/jackson-core
+VCS:            https://github.com/FasterXML/jackson-core.git
+BuildArch:      noarch
 
-Source0: %name-%version.tar
-Patch0: 0001-Remove-fastdoubleparser-dep-alt-patch.patch
+Source0:        %name-%version.tar
 
-BuildRequires(pre): rpm-macros-java
-BuildRequires: /proc
-BuildRequires: rpm-build-java
-BuildRequires: jpackage-default
-BuildRequires: maven-local
-BuildRequires: jackson-bom
-BuildRequires: replacer
-BuildRequires: maven-plugin-bundle
-BuildRequires: mvn(org.moditect:moditect-maven-plugin)
+Patch0:         0001-Require-fastdoubleparser-module.patch
+
+BuildRequires(pre):  rpm-macros-java
+BuildRequires:  jpackage-default
+BuildRequires:  maven-local
+
+BuildRequires:  mvn(ch.randelshofer:fastdoubleparser)
+BuildRequires:  mvn(com.fasterxml.jackson:jackson-base:pom:)
+BuildRequires:  mvn(com.google.code.maven-replacer-plugin:replacer)
+BuildRequires:  mvn(org.apache.felix:maven-bundle-plugin)
+BuildRequires:  mvn(org.assertj:assertj-core)
+BuildRequires:  mvn(org.junit.jupiter:junit-jupiter)
+BuildRequires:  mvn(org.junit.jupiter:junit-jupiter-api)
+BuildRequires:  mvn(org.moditect:moditect-maven-plugin)
 
 %description
 Core part of Jackson that defines Streaming API as well
@@ -41,15 +45,16 @@ as basic shared abstractions.
 # Remove shade plugin to get a jar with JPMS support.
 %pom_remove_plugin ":maven-shade-plugin"
 
-%pom_remove_dep ch.randelshofer:fastdoubleparser
 %pom_remove_plugin :gradle-module-metadata-maven-plugin
 %pom_remove_plugin :cyclonedx-maven-plugin
+
+# The parser is supplied as a separate jar rather than shaded into jackson-core.
+%pom_xpath_set pom:properties/pom:osgi.import '*'
 
 %mvn_file : %name
 
 %build
-# tests disabled cause missing FastDoubleParser
-%mvn_build -f
+%mvn_build
 
 %install
 %mvn_install
@@ -59,6 +64,10 @@ as basic shared abstractions.
 %doc LICENSE
 
 %changelog
+* Wed Dec 02 2026 Evgeniy Serov <scala@altlinux.org> 2.23.0-alt1
+- Updated to 2.23.0.
+- Switched build dependencies to Maven coordinates.
+
 * Thu Nov 26 2026 Pavel Skrylev <majioa@altlinux.org> 2.22.4-alt1
 - ^ 2.22.1 -> 2.22.4
 

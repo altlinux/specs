@@ -1,5 +1,5 @@
 Name:           jackson-modules-base
-Version:        2.22.1
+Version:        2.23.0
 Release:        alt1
 
 Summary:        Uber-project for foundational modules of Jackson that build directly on core components but nothing else; not including data format or datatype modules
@@ -12,8 +12,9 @@ Source:         %name-%version.tar
 
 Patch1:         0001-Replace-javax-with-jakarta.patch
 
-BuildRequires(pre):  maven-local
+BuildRequires(pre):  rpm-macros-java
 BuildRequires:  jpackage-default
+BuildRequires:  maven-local
 
 BuildRequires:  mvn(com.google.code.maven-replacer-plugin:maven-replacer-plugin)
 BuildRequires:  mvn(org.apache.maven.plugins:maven-shade-plugin)
@@ -26,6 +27,7 @@ BuildRequires:  mvn(jakarta.activation:jakarta.activation-api)
 BuildRequires:  mvn(org.mockito:mockito-core)
 BuildRequires:  mvn(org.glassfish.jaxb:jaxb-runtime)
 BuildRequires:  mvn(com.google.auto.service:auto-service)
+BuildRequires:  mvn(com.thoughtworks.paranamer:paranamer)
 
 BuildArch:      noarch
 
@@ -93,6 +95,13 @@ ability for databinder to construct implementation classes for Java interfaces
 and abstract classes, as part of deserialization. Extension plugs in using
 standard Module interface, and requires Jackson 2.0 or above.
 
+%package -n     jackson-module-no-ctor-deser
+Summary:        Jackson deserialization for classes without constructors
+Group:          Development/Java
+
+%description -n jackson-module-no-ctor-deser
+Jackson module for deserializing objects without invoking their constructors.
+
 %package -n     jackson-module-osgi
 Summary:        Jackson module to inject OSGI services in deserialized beans
 Group:          Development/Java
@@ -102,6 +111,14 @@ This module provides a way to inject OSGI services into deserialized objects.
 Thanks to the JacksonInject annotations, the OsgiJacksonModule will search for
 the required service in the OSGI service registry and injects it in the object
 while deserializing.
+
+%package -n     jackson-module-paranamer
+Summary:        Jackson integration with Paranamer parameter introspection
+Group:          Development/Java
+
+%description -n jackson-module-paranamer
+Jackson module that uses Paranamer to discover constructor and method parameter
+names for data binding.
 
 %package -n     jackson-module-spi-subtypes
 Summary:        Jackson module: SPI Subtypes Annotation Support
@@ -124,11 +141,6 @@ Registering subtypes through SPI without annotating the parent class.
 
 # test fails since mockito was upgraded to 2.x
 rm osgi/src/test/java/com/fasterxml/jackson/module/osgi/InjectOsgiServiceTest.java
-
-# paranamer removed from sisyphus
-%pom_disable_module paranamer
-
-%pom_disable_module no-ctor-deser
 
 # no need
 %pom_disable_module android-record
@@ -172,8 +184,16 @@ rm osgi/src/test/java/com/fasterxml/jackson/module/osgi/InjectOsgiServiceTest.ja
 %doc mrbean/README.md mrbean/release-notes
 %doc LICENSE
 
+%files -n jackson-module-no-ctor-deser -f .mfiles-jackson-module-no-ctor-deser
+%doc no-ctor-deser/README.md
+%doc LICENSE
+
 %files -n jackson-module-osgi -f .mfiles-jackson-module-osgi
 %doc osgi/README.md osgi/release-notes
+%doc LICENSE
+
+%files -n jackson-module-paranamer -f .mfiles-jackson-module-paranamer
+%doc paranamer/README.md
 %doc LICENSE
 
 %files -n jackson-module-spi-subtypes -f .mfiles-jackson-module-spi-subtypes
@@ -181,6 +201,10 @@ rm osgi/src/test/java/com/fasterxml/jackson/module/osgi/InjectOsgiServiceTest.ja
 %doc LICENSE
 
 %changelog
+* Wed Dec 02 2026 Evgeniy Serov <scala@altlinux.org> 2.23.0-alt1
+- Updated to 2.23.0.
+- Enabled no-ctor-deser and paranamer modules.
+
 * Wed Aug 05 2026 Evgeniy Serov <scala@altlinux.org> 2.22.1-alt1
 - Updated to 2.22.1.
 

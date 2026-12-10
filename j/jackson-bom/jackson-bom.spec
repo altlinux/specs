@@ -1,5 +1,5 @@
 Name:           jackson-bom
-Version:        2.22.4
+Version:        2.23.0
 Release:        alt1
 
 Summary:        Bill of materials POM for Jackson projects
@@ -34,9 +34,12 @@ A "bill of materials" POM for Jackson dependencies.
 %mvn_install
 
 %files -f .mfiles
-%doc *.md LICENSE
+%doc README.md SECURITY.md LICENSE
 
 %changelog
+* Wed Dec 02 2026 Evgeniy Serov <scala@altlinux.org> 2.23.0-alt1
+- Automatically updated to 2.23.0.
+
 * Thu Nov 26 2026 Pavel Skrylev <majioa@altlinux.org> 2.22.4-alt1
 - ^ 2.22.1 -> 2.22.4
 

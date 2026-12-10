@@ -1,5 +1,5 @@
 Name:          jackson-parent
-Version:       2.22
+Version:       2.23
 Release:       alt1
 
 Summary:       Parent pom for all Jackson components
@@ -39,6 +39,9 @@ not be used at all with Jackson 3.x.
 %doc README.md release-notes/VERSION
 
 %changelog
+* Wed Dec 02 2026 Evgeniy Serov <scala@altlinux.org> 2.23-alt1
+- Automatically updated to 2.23.
+
 * Fri Aug 07 2026 Evgeniy Serov <scala@altlinux.org> 2.22-alt1
 - Updated to 2.22.
 

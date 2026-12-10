@@ -1,5 +1,5 @@
 Name:           jackson-jaxrs-providers
-Version:        2.22.1
+Version:        2.23.0
 Release:        alt1
 
 Summary:        Jackson JAX-RS providers
@@ -114,17 +114,33 @@ Jersey and RESTeasy) using standard Jackson data binding.
 %mvn_install
 
 %files -f .mfiles-jackson-jaxrs-providers
-%doc *.md LICENSE
+%doc README.md SECURITY.md LICENSE
 
 %files -n jackson-jaxrs-base -f .mfiles-jackson-jaxrs-base
+%doc LICENSE README.md
+
 %files -n jackson-datatype-jaxrs -f .mfiles-jackson-datatype-jaxrs
+%doc LICENSE README.md
+
 %files -n jackson-jaxrs-cbor-provider -f .mfiles-jackson-jaxrs-cbor-provider
+%doc LICENSE README.md
+
 %files -n jackson-jaxrs-json-provider -f .mfiles-jackson-jaxrs-json-provider
+%doc LICENSE README.md
+
 %files -n jackson-jaxrs-smile-provider -f .mfiles-jackson-jaxrs-smile-provider
+%doc LICENSE README.md
+
 %files -n jackson-jaxrs-xml-provider -f .mfiles-jackson-jaxrs-xml-provider
+%doc LICENSE README.md
+
 %files -n jackson-jaxrs-yaml-provider -f .mfiles-jackson-jaxrs-yaml-provider
+%doc LICENSE README.md
 
 %changelog
+* Wed Dec 02 2026 Evgeniy Serov <scala@altlinux.org> 2.23.0-alt1
+- Automatically updated to 2.23.0.
+
 * Wed Aug 19 2026 Evgeniy Serov <scala@altlinux.org> 2.22.1-alt1
 - Updated to 2.22.1.
 

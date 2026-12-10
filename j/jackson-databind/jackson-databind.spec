@@ -1,28 +1,28 @@
 %define _unpackaged_files_terminate_build 1
 
-Name: jackson-databind
-Version: 2.22.4
-Release: alt1
+Name:           jackson-databind
+Version:        2.23.0
+Release:        alt1
 
-Summary: General data-binding package for Jackson (2.x)
-License: Apache-2.0
-Group: Development/Java
-Url: https://github.com/FasterXML/jackson-databind
-Vcs: https://github.com/FasterXML/jackson-databind.git
-BuildArch: noarch
+Summary:        General data-binding package for Jackson (2.x)
+License:        Apache-2.0
+Group:          Development/Java
+URL:            https://github.com/FasterXML/jackson-databind
+VCS:            https://github.com/FasterXML/jackson-databind.git
+BuildArch:      noarch
 
-Source0: %name-%version.tar
+Source0:        %name-%version.tar
 
-BuildRequires(pre): rpm-macros-java
-BuildRequires: jpackage-default
-BuildRequires: maven-local
+BuildRequires(pre):  rpm-macros-java
+BuildRequires:  jpackage-default
+BuildRequires:  maven-local
 
-BuildRequires: jackson-annotations
-BuildRequires: jackson-core
-BuildRequires: jackson-bom
-BuildRequires: replacer
-BuildRequires: maven-plugin-bundle
-BuildRequires: moditect-maven-plugin
+BuildRequires:  mvn(com.fasterxml.jackson.core:jackson-annotations)
+BuildRequires:  mvn(com.fasterxml.jackson.core:jackson-core)
+BuildRequires:  mvn(com.fasterxml.jackson:jackson-base:pom:)
+BuildRequires:  mvn(com.google.code.maven-replacer-plugin:replacer)
+BuildRequires:  mvn(org.apache.felix:maven-bundle-plugin)
+BuildRequires:  mvn(org.moditect:moditect-maven-plugin)
 
 %description
 The general-purpose data-binding functionality and tree-model for Jackson Data
@@ -41,7 +41,6 @@ Jackson Annotations for configuration.
 %pom_remove_plugin :cyclonedx-maven-plugin
 
 cp -p src/main/resources/META-INF/NOTICE .
-sed -i 's/\r//' LICENSE NOTICE
 
 # unavailable test deps
 %pom_remove_dep javax.measure:jsr-275
@@ -61,9 +60,13 @@ rm src/test/java/com/fasterxml/jackson/databind/ser/jdk/JDKTypeSerializationTest
 
 %files -f .mfiles
 %doc README.md release-notes/*
-%doc --no-dereference LICENSE NOTICE
+%doc LICENSE NOTICE
 
 %changelog
+* Wed Dec 02 2026 Evgeniy Serov <scala@altlinux.org> 2.23.0-alt1
+- Automatically updated to 2.23.0.
+- Switched build dependencies to Maven coordinates.
+
 * Thu Nov 26 2026 Pavel Skrylev <majioa@altlinux.org> 2.22.4-alt1
 - ^ 2.22.1 -> 2.22.4
 
