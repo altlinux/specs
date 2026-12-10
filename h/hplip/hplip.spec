@@ -29,8 +29,8 @@
 %def_with new_systemd
 
 Name:    hplip
-Version: 3.26.6
-Release: alt2
+Version: 3.26.10
+Release: alt1
 Epoch:   1
 
 Summary: Solution for printing, scanning, and faxing with Hewlett-Packard inkjet and laser printers.
@@ -195,6 +195,7 @@ Patch20: hplip-alt-add-debug-to-hp-plugin.patch
 Patch21: hplip-alt-disable-resize-to-scan-area.patch
 Patch22: hplip-alt-checksum-for-3.25.8.patch
 Patch23: hplip-alt-hp-plugin-mirror.patch
+Patch24: hplip-alt-show-prompt-in-console-in-hp-plugin.patch
 
 # fedora patches
 Patch101: hplip-pstotiff-is-rubbish.patch
@@ -358,9 +359,6 @@ Patch157: hplip-plugin-udevissues.patch
 # - /lib64/libm.so is not symlink but ld script, which cannot be used in dlopen()
 Patch158: hplip-no-libhpmud-libm-warnings.patch
 Patch160: hplip-plugin-script.patch
-# C99 compatibility fixes by fweimer - use explicit int
-# Submitted upstream: <https://bugs.launchpad.net/hplip/+bug/1997875>
-Patch161: hplip-pserror-c99.patch
 # C99 compatibility patch by fweimer - several undefined functions in hpaio
 # backend are declared in orblite.h
 # Submitted upstream: <https://bugs.launchpad.net/hplip/+bug/1997875>
@@ -385,12 +383,6 @@ Patch167: hplip-fix-parsing-lpstat.patch
 # fix SyntaxWarning from python3.12
 # https://bugs.launchpad.net/hplip/+bug/2029480
 Patch169: hplip-use-raw-strings.patch
-# FTBFS GCC 14
-# https://bugs.launchpad.net/hplip/+bug/2048780
-Patch170: hplip-hpaio-gcc14.patch
-# function prototype did not specify argument's data types
-# https://bugs.launchpad.net/hplip/+bug/2096650
-Patch172: hplip-gcc15-stdc23.patch
 # status history table shows unformatted QDateTime values
 # https://bugs.launchpad.net/hplip/+bug/1956547
 Patch173: hplip-format-qdatetime.patch
@@ -409,7 +401,6 @@ Patch308: add-lidil-two-cartridge-modes.patch
 Patch310: hp-systray-make-menu-title-visible-in-sni-qt-indicator.patch
 Patch311: hp-systray-make-menu-appear-in-sni-qt-indicator-with-kde.patch
 Patch312: hpaio-option-duplex.diff
-Patch314: pcardext-python3-workaround-upstream.patch
 Patch315: hpscan-deskjet-3520-aio-allow-non-jpeg-scanning.patch
 Patch318: install-check-plugin.diff
 Patch319: HP-LaserJet_4000-PostScript-PPD.patch
@@ -661,7 +652,6 @@ mv prnt/drv/hpijs.drv.in{,.deviceIDs-drv-hpijs}
 %patch124 -p1 -b .no-ernie
 rm prnt/hpcups/ErnieFilter.{cpp,h} prnt/hpijs/ernieplatform.h
 %endif
-#%%patch125 -p1 -b .appdata
 %patch126 -p1 -b .check-cups
 %patch127 -p1 -b .typo
 %patch128 -p1 -b .use-binary-str
@@ -696,16 +686,12 @@ rm -f prnt/hpcups/libImageProcessor-*.so
 %patch156 -p1 -b .gpgdir-perms
 %patch157 -p1 -b .hpplugin-udevperms
 %patch158 -p1 -b .no-libm-libhpmud-warn
-#%%patch160 -p1 -b .plugin-patch
-%patch161 -p1 -b .pserror-int
 %patch162 -p1 -b .hpaio-orblite-defs
 %patch163 -p1 -b .orblite-undefs
 %patch164 -p1 -b .pcardext-disable
 %patch165 -p1 -b .sclpml-strcasestr
 %patch167 -p1 -b .lpstat-parse
 %patch169 -p1 -b .raw-strings
-%patch170 -p1 -b .hpaio-gcc14
-%patch172 -p1 -b .gcc-strc23
 %patch173 -p1 -b .format-qdatetime
 %patch177 -p1 -b .no-urlopener
 
@@ -725,7 +711,6 @@ sed -i.duplex-constraints \
 %patch310 -p1
 %patch311 -p1
 %patch312 -p1
-%patch314 -p2
 %patch315 -p1
 %patch318 -p1
 %patch319 -p1
@@ -753,6 +738,7 @@ tar -xf %SOURCE6
 %patch21 -p2
 %patch22 -p2
 %patch23 -p1
+%patch24 -p2
 
 egrep -lZr '#!/usr/bin/python$' . | xargs -r0 sed -i 's,#!/usr/bin/python$,#!/usr/bin/python%{pysuffix},'
 fgrep -lZr '#!/usr/bin/env python' . | xargs -r0 sed -i 's,#!/usr/bin/env python,#!/usr/bin/python%{pysuffix},'
@@ -1290,6 +1276,16 @@ fi
 #SANE - merge SuSE trigger on installing sane
 
 %changelog
+* Thu Dec 10 2026 Andrey Cherepanov <cas@altlinux.org> 1:3.26.10-alt1
+- New version (fixes: CVE-2026-123979, CVE-2026-123980, CVE-2026-123981,
+  CVE-2026-123978, CVE-2026-123983, CVE-2026-123984).
+- Added support for the following new printers and scanners:
+  + HP Color LaserJet 4701
+  + HP Color LaserJet MFP 4801
+  + HP Color LaserJet MFP X476
+  + HP Color LaserJet X451
+- hp-plugin: shown console output in interactive mode (ALT #59488).
+
 * Sat Sep 19 2026 Andrey Cherepanov <cas@altlinux.org> 1:3.26.6-alt2
 - Fixed systemd services and udev rules location across repositories.
 
