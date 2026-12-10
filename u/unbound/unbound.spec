@@ -1,7 +1,7 @@
 %def_disable static
 
 Name: unbound
-Version: 1.26.2
+Version: 1.26.3
 Release: alt1
 License: BSD
 Url: http://unbound.net/
@@ -238,6 +238,12 @@ rm -f %buildroot%python3_sitelibdir/*.la
 %endif
 
 %changelog
+* Thu Dec 10 2026 Alexei Takaseev <taf@altlinux.org> 1.26.3-alt1
+- 1.26.3 (Fixes: CVE-2026-129515, CVE-2026-129554, CVE-2026-131913,
+                 CVE-2026-133557, CVE-2026-133569, CVE-2026-133572,
+                 CVE-2026-134904, CVE-2026-134909, CVE-2026-134912,
+                 CVE-2026-134918, CVE-2026-137154)
+
 * Wed Oct 21 2026 Alexei Takaseev <taf@altlinux.org> 1.26.2-alt1
 - 1.26.2 (Fixes: CVE-2026-35501, CVE-2026-50106, CVE-2026-96405,
                  CVE-2026-97206, CVE-2026-109125)
