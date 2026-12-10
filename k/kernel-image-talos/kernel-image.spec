@@ -7,7 +7,7 @@ Name: kernel-image-talos
 Release: alt1
 %define kernel_src_version	6.18
 %define kernel_base_version	6.18
-%define kernel_sublevel	.60
+%define kernel_sublevel	.67
 %define kernel_extra_version	%nil
 %define kversion	%kernel_base_version%kernel_sublevel%kernel_extra_version
 %define kernel_latest	latest
@@ -73,6 +73,7 @@ BuildRequires: flex
 BuildRequires: gcc%kgcc_version
 BuildRequires: gcc%kgcc_version-c++
 BuildRequires: gcc%kgcc_version-plugin-devel
+BuildRequires: libatomic-devel-static
 BuildRequires: kernel-source-%kernel_src_version
 BuildRequires: kmod
 BuildRequires: libdb4-devel
@@ -462,6 +463,9 @@ check-pesign-helper
 %files checkinstall
 
 %changelog
+* Wed Dec 09 2026 Maxim Slipenko <maks1ms@altlinux.org> 6.18.67-alt1
+- v6.18.67 (2026-12-06).
+
 * Mon Nov 02 2026 Alexander Stepchenko <geochip@altlinux.org> 6.18.60-alt1
 - v6.18.60 (2026-10-30).
 
