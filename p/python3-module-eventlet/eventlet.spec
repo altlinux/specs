@@ -10,7 +10,7 @@
 
 Name: python3-module-%oname
 Version: 0.41.2
-Release: alt1
+Release: alt2
 
 Summary: Highly concurrent networking library
 License: MIT
@@ -125,6 +125,7 @@ export PYTHONPATH=%buildroot%python3_sitelibdir
 %endif
 
 %check
+export PYTHONWARNINGS='ignore:::dns.dnssecalgs.dsa'
 %pyproject_run_pytest -v -k "\
 not test_dns_methods_are_green \
 and not test_noraise_dns_tcp \
@@ -142,6 +143,9 @@ and not test_raise_dns_tcp"
 %endif
 
 %changelog
+* Thu Dec 10 2026 Vitaly Lipatov <lav@altlinux.ru> 0.41.2-alt2
+- fix tests with current cryptography warnings.
+
 * Mon Oct 12 2026 Vitaly Lipatov <lav@altlinux.ru> 0.41.2-alt1
 - new version 0.41.2
 - rebase deprecation warning revert patch (drop the new startup warning)
