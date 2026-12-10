@@ -1,6 +1,6 @@
 Name:    apache-zookeeper
 Version: 3.8.6
-Release: alt1
+Release: alt2
 Summary: The Apache ZooKeeper system for distributed coordination is a high-performance service for building distributed applications
 
 Group:   Development/Java
@@ -29,9 +29,8 @@ BuildRequires: mvn(org.apache.yetus:audience-annotations)
 BuildRequires: mvn(ch.qos.logback:logback-core)
 BuildRequires: mvn(io.netty:netty-transport-native-epoll)
 BuildRequires: mvn(io.dropwizard.metrics:metrics-core)
-BuildRequires: mvn(org.eclipse.jetty:jetty-security)
-BuildRequires: mvn(org.eclipse.jetty:jetty-server)
-BuildRequires: mvn(org.eclipse.jetty:jetty-util)
+BuildRequires: jetty9-servlet
+BuildRequires: jetty9-client
 
 BuildArch: noarch
 Requires: java >= 1.6.0
@@ -42,6 +41,7 @@ Obsoletes: zookeeper < %EVR
 Requires: jetty9-server
 Requires: jetty9-security
 Requires: jetty9-util
+Requires: jetty9-servlet
 Requires: metrics
 Requires: snappy-java
 
@@ -114,5 +114,9 @@ getent passwd zookeeper >/dev/null || /usr/sbin/useradd -r \
 %attr(0750,zookeeper,zookeeper) %dir %_sharedstatedir/zookeeper
 
 %changelog
+* Thu Dec 10 2026 Anton Meleshnikov <alton@altlinux.org> 3.8.6-alt2
+- FTBFS fix.
+- Added requires jetty-servlet 9.
+
 * Wed Sep 09 2026 Andrey Cherepanov <cas@altlinux.org> 3.8.6-alt1
 - Initial build for Sisyphus.
