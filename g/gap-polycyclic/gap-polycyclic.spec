@@ -1,7 +1,7 @@
 %define repo polycyclic
 
 Name: gap-polycyclic
-Version: 2.18
+Version: 2.19
 Release: alt1
 Summary: GAP: Computation with polycyclic groups
 License: GPL-2.0+
@@ -53,6 +53,9 @@ The features of this package include
 %gap_sitelib/%repo/
 
 %changelog
+* Thu Dec 10 2026 Leontiy Volodin <lvol@altlinux.org> 2.19-alt1
+- New version 2.19.
+
 * Fri Apr 10 2026 Leontiy Volodin <lvol@altlinux.org> 2.18-alt1
 - New version 2.18.
 
