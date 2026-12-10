@@ -5,10 +5,11 @@ BuildRequires: perl(charnames.pm)
 Epoch: 1
 %define dist JSON-PP
 Name: perl-%dist
-Version: 4.18
+Version: 4.19
 Release: alt1
 
 Summary: JSON::XS compatible pure-Perl module
+
 License: GPL or Artistic
 Group: Development/Perl
 
@@ -25,7 +26,7 @@ JSON::PP was inculded in JSON distribution (CPAN module).
 It comes to be a perl core module in Perl 5.14.
 
 %prep
-%setup -q -n %{dist}-%{version}
+%setup -n %{dist}-%{version}
 
 %build
 %perl_vendor_build
@@ -40,6 +41,14 @@ It comes to be a perl core module in Perl 5.14.
 %_man1dir/json_pp*
 
 %changelog
+* Thu Dec 10 2026 Vitaly Lipatov <lav@altlinux.ru> 1:4.19-alt1
+- new version 4.19
+- fixes:
+  + CVE-2026-118864: reject NUL bytes in incremental parsing
+  + CVE-2026-118863: avoid quadratic decoding time
+  + CVE-2026-118862: count tagged values towards max_depth
+  + CVE-2026-118861: avoid huge BigFloat exponent expansion
+
 * Thu Oct 15 2026 Vitaly Lipatov <lav@altlinux.ru> 1:4.18-alt1
 - new version 4.18
 
