@@ -1,5 +1,5 @@
 Name: python3-module-protobuf
-Version: 7.36.2
+Version: 7.37.0
 Release: alt1
 
 Summary: Protocol Buffers for Python
@@ -36,6 +36,9 @@ BuildRequires(pre): rpm-build-pyproject >= 0.2.0
 %python3_sitelibdir/protobuf-%version.dist-info
 
 %changelog
+* Wed Dec 09 2026 Sergey Bolshakov <sbolshakov@altlinux.org> 7.37.0-alt1
+- 7.37.0 released
+
 * Mon Sep 21 2026 Sergey Bolshakov <sbolshakov@altlinux.org> 7.36.2-alt1
 - 7.36.2 released
 
