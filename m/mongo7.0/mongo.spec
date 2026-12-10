@@ -3,7 +3,7 @@
 %endif
 
 Name: mongo7.0
-Version: 7.0.48
+Version: 7.0.50
 Release: alt1
 Summary: mongo server, sharding server,  and support scripts
 License: SSPL-1.0
@@ -205,6 +205,13 @@ rm -fr build
 %attr(0750,mongod,mongod) %dir %_runtimedir/mongo
 
 %changelog
+* Thu Dec 10 2026 Alexei Takaseev <taf@altlinux.org> 7.0.50-alt1
+- 7.0.50 (Fixes: CVE-2026-141604, CVE-2026-141615, CVE-2026-141616, CVE-2026-141617,
+                 CVE-2026-141618, CVE-2026-141620, CVE-2026-141621, CVE-2026-141622,
+                 CVE-2026-141625, CVE-2026-141626, CVE-2026-141628, CVE-2026-141629,
+                 CVE-2026-141630, CVE-2026-141631, CVE-2026-141633, CVE-2026-141636,
+                 CVE-2026-141637, CVE-2026-141638, CVE-2026-147581, CVE-2026-147582)
+
 * Fri Nov 13 2026 Alexei Takaseev <taf@altlinux.org> 7.0.48-alt1
 - 7.0.48 (Fixes: CVE-2026-118383, CVE-2026-120804, CVE-2026-120805, CVE-2026-120806,
                  CVE-2026-120807, CVE-2026-120808, CVE-2026-120810, CVE-2026-120811,
