@@ -1,5 +1,5 @@
 Name: python3-module-jsonrpc-base
-Version: 2.3.0
+Version: 2.4.0
 Release: alt1
 
 Summary: JSON-RPC client implementation interface python code
@@ -45,6 +45,9 @@ BuildRequires(pre): rpm-build-pyproject
 %python3_sitelibdir/jsonrpc_base-%version.dist-info
 
 %changelog
+* Thu Dec 10 2026 Sergey Bolshakov <sbolshakov@altlinux.org> 2.4.0-alt1
+- 2.4.0 released
+
 * Tue Dec 01 2026 Sergey Bolshakov <sbolshakov@altlinux.org> 2.3.0-alt1
 - 2.3.0 released
 
