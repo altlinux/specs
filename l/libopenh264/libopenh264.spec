@@ -1,5 +1,5 @@
 %define _name openh264
-%define sover 7
+%define sover 8
 
 %def_enable check
 %def_with meson
@@ -7,8 +7,8 @@
 %def_disable static
 
 Name: lib%_name
-Version: 2.6.0
-Release: alt2
+Version: 2.7.0
+Release: alt1
 
 Summary: H.264 codec library
 License: BSD-2-Clause
@@ -125,6 +125,9 @@ sed -i -e 's|^SHAREDLIB_DIR=.*$|SHAREDLIB_DIR=%{_libdir}|' Makefile
 %endif
 
 %changelog
+* Thu Dec 10 2026 Yuri N. Sedunov <aris@altlinux.org> 2.7.0-alt1
+- 2.7.0 (bumped soname)
+
 * Mon Mar 24 2025 Ilya Kurdyukov <ilyakurdyukov@altlinux.org> 2.6.0-alt2
 - e2k build fix
 
