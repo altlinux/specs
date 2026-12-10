@@ -1,6 +1,6 @@
 Name:		ongres-scram
 Version:	3.2
-Release:	alt1
+Release:	alt2
 
 Summary:	SCRAM (RFC 5802) Java implementation
 License:	BSD-2-Clause
@@ -51,7 +51,13 @@ This package contains the %name parent POM.
 %prep
 %setup
 
+sed -i -e '/^import org.jetbrains.annotations.Unmodifiable;$/d' \
+       -e 's/@Unmodifiable[[:space:]]*//g' \
+    scram-common/src/main/java/com/ongres/scram/common/ScramMechanism.java
+
 %pom_remove_plugin :maven-enforcer-plugin scram-parent
+
+%mvn_package com.ongres.scram:scram-aggregator __noinstall
 
 %pom_xpath_inject 'pom:plugin[pom:artifactId="maven-jar-plugin"]/pom:configuration/pom:archive' '
 <manifestEntries>
@@ -60,7 +66,7 @@ This package contains the %name parent POM.
 ' scram-parent
 
 %build
-%mvn_build -s
+%mvn_build -s -f -- -DrootDirectory="$PWD"
 
 %install
 %mvn_install
@@ -75,6 +81,11 @@ This package contains the %name parent POM.
 %doc LICENSE *.md
 
 %changelog
+* Thu Dec 10 2026 Evgeniy Serov <scala@altlinux.org> 3.2-alt2
+- Fixed license inclusion with Maven 3.
+- Removed Unmodifiable annotations for compatibility with older JetBrains annotations.
+- Disabled tests due to incompatibility with older JUnit.
+
 * Sat Mar 21 2026 Evgeniy Serov <scala@altlinux.org> 3.2-alt1
 - Fixed FTBFS.
 - Updated to 3.2.
