@@ -13,7 +13,7 @@
 %endif
 
 Name: geeqie
-Version: 3.5
+Version: 3.6
 Release: alt1
 
 Summary: Graphics file browser utility
@@ -78,6 +78,7 @@ ExifTool.
 %{?_enable_ffmpegthumbnailer:%add_optflags -Wno-error=unused-function}
 
 %meson \
+    -Dbuildtype=release \
     -Dgq_bindir='%_lib/%name' \
     -Dgq_helpdir='share/%name' \
     %{subst_enable_meson_feature ffmpegthumbnailer videothumbnailer} \
@@ -122,6 +123,9 @@ xvfb-run %__meson_test
 %doc NEWS README.*
 
 %changelog
+* Thu Dec 10 2026 Yuri N. Sedunov <aris@altlinux.org> 3.6-alt1
+- 3.6
+
 * Wed Dec 09 2026 Yuri N. Sedunov <aris@altlinux.org> 3.5-alt1
 - 3.5
 

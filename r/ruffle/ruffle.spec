@@ -1,13 +1,13 @@
 %def_disable snapshot
 %define _name ruffle
-%define ver_major 2025.08
+%define ver_major 2026.12
 %define rdn_name rs.ruffle.Ruffle
 
 %def_disable bootstrap
 %def_enable check
 
 Name: %_name
-Version: %ver_major.12
+Version: %ver_major.10
 Release: alt1
 
 Summary: A Flash Player emulator written in Rust
@@ -37,8 +37,10 @@ BuildRequires: gcc-c++
 BuildRequires: itstool
 BuildRequires: libalsa-devel
 BuildRequires: pkgconfig(udev)
+BuildRequires: pkgconfig(fontconfig)
+BuildRequires: pkgconfig(openssl)
 # for ruffle_core
-BuildRequires: /usr/bin/java /proc
+BuildRequires: java-devel /proc
 # mentioned in README but not used
 #BuildRequires: pkgconfig(xcb-cursor)
 #BuildRequires: pkgconfig(xcb-shape)
@@ -105,6 +107,9 @@ export VERGEN_GIT_COMMIT_DATE=%(date --iso-8601)
 %doc README*
 
 %changelog
+* Thu Dec 10 2026 Yuri N. Sedunov <aris@altlinux.org> 2026.12.10-alt1
+- 2026.12.10
+
 * Mon Dec 08 2025 Yuri N. Sedunov <aris@altlinux.org> 2025.08.12-alt1
 - 2025.08.12
 
