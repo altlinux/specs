@@ -1,5 +1,5 @@
 Name: pgmodeler
-Version: 2.0.0
+Version: 2.0.1
 Release: alt1
 
 Summary: PostgreSQL Database Modeler
@@ -54,6 +54,9 @@ of entity-relationship diagrams and the features that PostgreSQL implements as e
 %_libdir/%name/
 
 %changelog
+* Thu Dec 10 2026 Vitaly Lipatov <lav@altlinux.ru> 2.0.1-alt1
+- new version 2.0.1
+
 * Thu Nov 26 2026 Vitaly Lipatov <lav@altlinux.ru> 2.0.0-alt1
 - new version 2.0.0
 - switched to CMake.
