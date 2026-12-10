@@ -14,9 +14,9 @@
 # version-release
 
 %define nv_version 620
-%define nv_release 73
-%define nv_minor 04
-%define pkg_rel alt327
+%define nv_release 85
+%define nv_minor 02
+%define pkg_rel alt328
 
 %define tbver %{nv_version}.%{nv_release}
 %if "%nv_minor" != "%nil"
@@ -363,6 +363,9 @@ fi
 %_udevrulesdir/*nvidia*.rules
 
 %changelog
+* Wed Dec 09 2026 Sergey V Turchin <zerg@altlinux.org> 620.85.02-alt328
+- new version
+
 * Tue Dec 08 2026 Sergey V Turchin <zerg@altlinux.org> 620.73.04-alt327
 - clean from systemd requires
 

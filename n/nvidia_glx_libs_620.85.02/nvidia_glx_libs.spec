@@ -19,8 +19,8 @@
 %endif
 
 %define nv_version 620
-%define nv_release 73
-%define nv_minor   04
+%define nv_release 85
+%define nv_minor   02
 %define pkg_rel alt1
 %define nv_version_full %nv_version.%nv_release.%nv_minor
 %if "%nv_minor" == "%nil"
@@ -311,6 +311,9 @@ install -m 0644 %SOURCE300 %buildroot/%_unitdir/
 %endif
 
 %changelog
+* Thu Dec 10 2026 Sergey V Turchin <zerg@altlinux.org> 620.85.02-alt1
+- new version
+
 * Wed Nov 25 2026 Sergey V Turchin <zerg@altlinux.org> 620.73.04-alt1
 - new version
 

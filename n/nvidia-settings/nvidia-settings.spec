@@ -4,7 +4,7 @@
 %define libxnvctrl libxnvctrl%sover
 
 Name: nvidia-settings
-Version: 620.70.06
+Version: 620.85.02
 Release: alt1
 
 Group: System/Configuration/Hardware
@@ -153,6 +153,9 @@ install -m 0644 src/libXNVCtrl/*.h %buildroot/%_includedir/NVCtrl/
 #%_libdir/lib*.a
 
 %changelog
+* Fri Dec 04 2026 Sergey V Turchin <zerg@altlinux.org> 620.85.02-alt1
+- new version
+
 * Thu Nov 05 2026 Sergey V Turchin <zerg@altlinux.org> 620.70.06-alt1
 - new version
 
