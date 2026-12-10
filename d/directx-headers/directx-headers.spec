@@ -2,7 +2,7 @@
 %def_disable test
 
 Name: directx-headers
-Version: 1.619.5
+Version: 1.620.2
 Release: alt1
 
 Summary: Official DirectX headers available under an open source license
@@ -51,6 +51,12 @@ find . -type f -exec dos2unix {} \;
 %_pkgconfigdir/*.pc
 
 %changelog
+* Thu Dec 10 2026 L.A. Kostis <lakostis@altlinux.ru> 1.620.2-alt1
+- Update to v1.620.2.
+
+* Thu Nov 05 2026 L.A. Kostis <lakostis@altlinux.ru> 1.620.1-alt1
+- Update to v1.620.1.
+
 * Tue Aug 04 2026 L.A. Kostis <lakostis@altlinux.ru> 1.619.5-alt1
 - Update to 1.619.5.
 
