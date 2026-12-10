@@ -1,5 +1,5 @@
 Name: python3-module-pyotp
-Version: 2.12.4
+Version: 2.12.5
 Release: alt1
 
 Summary: Python library for generating and verifying one-time passwords.
@@ -48,6 +48,9 @@ export SETUPTOOLS_SCM_PRETEND_VERSION=%version
 %python3_sitelibdir/pyotp-%version.dist-info
 
 %changelog
+* Thu Dec 10 2026 Sergey Bolshakov <sbolshakov@altlinux.org> 2.12.5-alt1
+- 2.12.5 released
+
 * Thu Dec 03 2026 Sergey Bolshakov <sbolshakov@altlinux.org> 2.12.4-alt1
 - 2.12.4 released
 
