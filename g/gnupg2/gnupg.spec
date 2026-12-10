@@ -1,6 +1,6 @@
 Name: gnupg2
 Version: 2.5.24
-Release: alt1
+Release: alt2
 
 Group: Text tools
 Summary: The GNU Privacy Guard suite
@@ -56,6 +56,7 @@ Patch0017: 0017-SUSE-set-umask-before-open-outfile.patch
 Patch0018: 0018-gpg-Prefer-SHA-512-and-SHA-384-in-personal-digest-pr.patch
 Patch0019: 0019-ALT-disable-warning-about-development-mode.patch
 Patch0020: 0020-ALT-gpg2-hack.patch
+Patch0021: 0021-g10-Fix-the-sexp-of-ECDH-keys-in-build_mode1003_sexp.patch
 Patch100:  %name-%version.patch
 
 BuildRequires: libldap-devel
@@ -197,6 +198,10 @@ ln -s gpg bin/gpg2 # hack
 %doc tools/addgnupghome tools/applygnupgdefaults
 
 %changelog
+* Wed Dec 09 2026 Paul Wolneykien <manowar@altlinux.org> 2.5.24-alt2
+- Fixed importing rfc-9980 unprotected ECDH secret keys (reported
+  by lav@; closes: #61859).
+
 * Mon Nov 30 2026 Paul Wolneykien <manowar@altlinux.org> 2.5.24-alt1
 - New version 2.5.24.
 - Fixes:
