@@ -2,28 +2,39 @@
 
 %define oname prettytable
 
-%def_disable check
+%def_with check
 
-Name: python3-module-%oname
-Version: 2.1.0
+Name: 	 python3-module-%oname
+Version: 3.19.0
 Release: alt1
-Summary: Python3 library for easily displaying tabular data in a visually appealing ASCII table format
 
-Group: Development/Python3
-License: BSD
-Source: %name-%version.tar
-Patch: %name-%version-%release.patch
-Url: https://github.com/jazzband/prettytable
+Summary: Python library for displaying tabular data in ASCII tables
+License: BSD-3-Clause
+Group:   Development/Python3
+Url:     https://pypi.org/project/prettytable
+Vcs:     https://github.com/prettytable/prettytable
+
 BuildArch: noarch
 
+Source:  %name-%version.tar
+
+Patch:	 %name-%version-%release.patch
+
 BuildRequires(pre): rpm-build-python3
-BuildRequires: python3-devel
-BuildRequires: python3-module-setuptools python3-module-setuptools_scm
-%if_enabled check
-BuildRequires: python3-module-pytest-cov python3-module-tox python3-module-wcwidth python3-module-coverage
+BuildRequires: python3-module-wheel python3-module-setuptools
+BuildRequires: python3-module-setuptools_scm
+BuildRequires: python3-module-hatchling
+BuildRequires: python3-module-hatch-vcs
+
+%if_with check
+BuildRequires: python3-module-pytest
+BuildRequires: python3-module-pytest-lazy-fixtures
+BuildRequires: python3-module-wcwidth
+BuildRequires: python3-modules-sqlite3
 %endif
 
-%py3_provides %oname
+# Python autoreq misses the lazy import of wcwidth used to render tables.
+Requires: python3-module-wcwidth
 
 %description
 PrettyTable is a simple Python library designed to make it quick and
@@ -39,24 +50,27 @@ and printing of "sub-tables" by specifying a row range.
 
 %build
 export SETUPTOOLS_SCM_PRETEND_VERSION=%version
-%python3_build
+%pyproject_build
 
 %install
 export SETUPTOOLS_SCM_PRETEND_VERSION=%version
-%python3_install
+%pyproject_install
 
 %check
-export SETUPTOOLS_SCM_PRETEND_VERSION=%version
-export PIP_NO_INDEX=YES
-export TOXENV=py%{python_version_nodots python3}
-#tox.py3 --sitepackages -r -vv
-tox.py3 -e py%{python_version_nodots python3} -v
+%pyproject_run_pytest tests
 
 %files
-%doc README.md COPYING CHANGELOG.md
-%python3_sitelibdir/*
+%doc README.md LICENSE CHANGELOG.md
+%python3_sitelibdir/%oname/
+%python3_sitelibdir/%{pyproject_distinfo %oname}
 
 %changelog
+* Thu Dec 03 2026 Nikita Shmatko <nash@altlinux.org> 3.19.0-alt1
+- 3.19.0 (closes: #58494)
+- switched to pyproject build macros
+- enabled tests
+- added missing wcwidth runtime dependency
+
 * Wed Apr 07 2021 Alexey Shabalin <shaba@altlinux.org> 2.1.0-alt1
 - 2.1.0
 
