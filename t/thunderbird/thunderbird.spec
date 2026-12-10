@@ -17,7 +17,7 @@
 %define tbird_develdir   %tbird_prefix-devel
 
 Name: thunderbird
-Version: 161.0
+Version: 162.0
 Release: alt1
 
 Summary: Thunderbird is Mozilla's e-mail client
@@ -387,6 +387,135 @@ xvfb-run -a -s '-screen 0 1920x1080x24' ./mach mochitest comm/
 %_iconsdir/hicolor/symbolic/apps/thunderbird-symbolic.svg
 
 %changelog
+* Wed Dec 09 2026 Ajrat Makhmutov <rauty@altlinux.org> 162.0-alt1
+- New version.
+- Attach files pasted from the clipboard (Mozilla bug 480736).
+- Suppress empty or stale Today Pane tooltips (Closes: 61745).
+- Compact the account removal result dialog (Closes: 61763).
+- Disable automatic donation appeals by default (antohami@).
+- Fixes:
+  + CVE-2026-147702: Crash when classifying a crafted email with the junk mail filter
+  + CVE-2026-147703: Sender spoofing through a bare carriage return in message headers
+  + CVE-2026-147704: S/MIME certificate e-mail addresses not covered by name constraints
+  + CVE-2026-147717: Denial-of-service via malformed S/MIME message
+  + CVE-2026-147705: Incorrect "From " escaping when writing messages to local mbox folders
+  + CVE-2026-147706: Responses to encrypted calendar invitations were sent unencrypted
+  + CVE-2026-147707: Content injection through a quoted VALUE parameter in calendar invitations
+  + CVE-2026-147141: Information disclosure in the Toolkit component
+  + CVE-2026-147061: Privilege escalation due to use-after-free in the Graphics: CanvasWebGL component
+  + CVE-2026-147062: Site isolation issue in the Graphics: CanvasWebGL component
+  + CVE-2026-147025: Incorrect boundary conditions in the Networking: Cache component
+  + CVE-2026-147063: Same-origin policy bypass in the DOM: Navigation component
+  + CVE-2026-147026: Uninitialized memory in the Graphics: CanvasWebGL component
+  + CVE-2026-147064: Sandbox escape due to incorrect boundary conditions in the XPCOM component
+  + CVE-2026-147065: Sandbox escape due to use-after-free in the Places component
+  + CVE-2026-147027: Use-after-free in the SVG component
+  + CVE-2026-147028: Sandbox escape due to invalid pointer in the Storage: IndexedDB component
+  + CVE-2026-147029: Use-after-free in the Layout component
+  + CVE-2026-147030: Sandbox escape due to use-after-free in the Networking: Cache component
+  + CVE-2026-147066: Use-after-free in the DOM: Core & HTML component
+  + CVE-2026-147031: Incorrect boundary conditions in the Web Audio component
+  + CVE-2026-147032: Use-after-free in the SVG component
+  + CVE-2026-147067: Use-after-free in the JavaScript: GC component
+  + CVE-2026-147033: Use-after-free in the JavaScript Engine component
+  + CVE-2026-147034: Incorrect boundary conditions in the SVG component
+  + CVE-2026-147035: Use-after-free in the Layout: Block and Inline component
+  + CVE-2026-147068: Sandbox escape due to use-after-free in the IPC component
+  + CVE-2026-147036: Use-after-free in the CSS Parsing and Computation component
+  + CVE-2026-147037: Incorrect boundary conditions in the Audio/Video component
+  + CVE-2026-147069: Use-after-free in the Layout component
+  + CVE-2026-147038: Use-after-free in the Layout component
+  + CVE-2026-147039: Use-after-free in the DOM: Service Workers component
+  + CVE-2026-147040: Use-after-free in the CSS Parsing and Computation component
+  + CVE-2026-147041: Sandbox escape due to incorrect boundary conditions in the Console component
+  + CVE-2026-147042: Frame poisoning in the Layout component
+  + CVE-2026-147043: Invalid pointer in the XPConnect component
+  + CVE-2026-147044: Invalid pointer in the Layout component
+  + CVE-2026-147070: Privilege escalation in the Safe Browsing component
+  + CVE-2026-147071: Privilege escalation in the DOM: Navigation component
+  + CVE-2026-147045: Sandbox escape in the Graphics: WebRender component
+  + CVE-2026-147072: Use-after-free in the JavaScript: GC component
+  + CVE-2026-147073: Sandbox escape in the Safe Browsing component
+  + CVE-2026-147046: Use-after-free in the Layout component
+  + CVE-2026-147047: Sandbox escape due to incorrect boundary conditions in the Graphics: WebRender component
+  + CVE-2026-147074: Use-after-free in the DOM: Core & HTML component
+  + CVE-2026-147048: Use-after-free in the Layout: Grid component
+  + CVE-2026-147049: Incorrect boundary conditions in the DOM: Editor component
+  + CVE-2026-147075: Use-after-free in the Networking component
+  + CVE-2026-147076: Use-after-free in the Layout component
+  + CVE-2026-147050: Privilege escalation due to incorrect boundary conditions in the Networking: HTTP component
+  + CVE-2026-147051: Use-after-free in the DOM: Navigation component
+  + CVE-2026-147052: Incorrect boundary conditions in the Layout component
+  + CVE-2026-147077: Invalid pointer in the JavaScript Engine component
+  + CVE-2026-147053: Use-after-free in the XSLT component
+  + CVE-2026-147054: Privilege escalation in the Networking component
+  + CVE-2026-147078: Use-after-free in the Layout component
+  + CVE-2026-147055: Sandbox escape due to invalid pointer in the Storage: IndexedDB component
+  + CVE-2026-147079: Use-after-free in the Layout: Text and Fonts component
+  + CVE-2026-147080: Use-after-free in the Graphics: ImageLib component
+  + CVE-2026-147056: Use-after-free in the Layout: Images, Video, and HTML Frames component
+  + CVE-2026-147057: Incorrect boundary conditions in the JavaScript Engine: JIT component
+  + CVE-2026-147058: Undefined behavior in the JavaScript Engine: JIT component
+  + CVE-2026-147081: Invalid pointer in the SVG component
+  + CVE-2026-147082: Incorrect boundary conditions in the JavaScript Engine component
+  + CVE-2026-147083: Use-after-free in the CSS Parsing and Computation component
+  + CVE-2026-147084: Incorrect boundary conditions in the Memory Allocator component
+  + CVE-2026-147059: Incorrect boundary conditions in the CSS Parsing and Computation component
+  + CVE-2026-147085: Use-after-free in the JavaScript: GC component
+  + CVE-2026-147086: Use-after-free in the Networking: HTTP component
+  + CVE-2026-147087: Privilege escalation in the Graphics: CanvasWebGL component
+  + CVE-2026-147088: Mitigation bypass in the Networking: HTTP component
+  + CVE-2026-147089: Sandbox escape in the DOM: Workers component
+  + CVE-2026-147090: Privilege escalation in the New Tab Page component
+  + CVE-2026-147091: Sandbox escape due to incorrect boundary conditions in the DLL Services component
+  + CVE-2026-147092: Privilege escalation in the WebExtensions component
+  + CVE-2026-147093: Site isolation issue in the Networking: HTTP component
+  + CVE-2026-147094: Privilege escalation due to incorrect boundary conditions in the Audio/Video component
+  + CVE-2026-147095: Privilege escalation due to use-after-free in the Machine Learning: On Device component
+  + CVE-2026-147096: Information disclosure, site isolation issue in the Networking: Cookies component
+  + CVE-2026-147097: Incorrect boundary conditions in the Audio/Video: Playback component
+  + CVE-2026-147098: Sandbox escape due to incorrect boundary conditions in the Graphics: WebGPU component
+  + CVE-2026-147099: Sandbox escape due to incorrect boundary conditions in the Graphics: CanvasWebGL component
+  + CVE-2026-147100: Incorrect boundary conditions in the DOM: Editor component
+  + CVE-2026-147101: Information disclosure in the Machine Learning: Frontend component
+  + CVE-2026-147102: Information disclosure in the Crash Reporting component
+  + CVE-2026-147103: Information disclosure in the Session Restore component
+  + CVE-2026-147104: Information disclosure in the Layout: Form Controls component
+  + CVE-2026-147106: Information disclosure in the Crash Reporting component
+  + CVE-2026-147107: Incorrect boundary conditions in the Networking: Cache component
+  + CVE-2026-147108: Incorrect boundary conditions in the JavaScript Engine: JIT component
+  + CVE-2026-147109: Use-after-free in the Audio/Video component
+  + CVE-2026-147110: Incorrect boundary conditions in the JavaScript Engine: JIT component
+  + CVE-2026-147111: Site isolation issue in the DOM: Navigation component
+  + CVE-2026-147112: Same-origin policy bypass in the Networking: HTTP component
+  + CVE-2026-147113: Site isolation issue in the WebExtensions component
+  + CVE-2026-147114: Information disclosure in the Networking: HTTP component
+  + CVE-2026-147115: Incorrect boundary conditions, invalid pointer in the WebRTC: Networking component
+  + CVE-2026-147116: Use-after-free in the JavaScript Engine component
+  + CVE-2026-147060: Use-after-free in the Graphics: WebRender component
+  + CVE-2026-147117: Site isolation issue in the Graphics: WebRender component
+  + CVE-2026-147118: Use-after-free in the CSS Parsing and Computation component
+  + CVE-2026-147119: Invalid pointer in the JavaScript Engine component
+  + CVE-2026-147120: Frame poisoning in the Layout: Ruby component
+  + CVE-2026-147121: Mitigation bypass in the DOM: Web Authentication component
+  + CVE-2026-147122: Information disclosure in the Networking: Cookies component
+  + CVE-2026-147123: Mitigation bypass in the DOM: Networking component
+  + CVE-2026-147124: Mitigation bypass in the DOM: Web Authentication component
+  + CVE-2026-147125: Incorrect boundary conditions in the Web Audio component
+  + CVE-2026-147126: Race condition in the Networking: Cache component
+  + CVE-2026-147127: Race condition in the Networking: Cache component
+  + CVE-2026-147128: Information disclosure in the DOM: Push Subscriptions component
+  + CVE-2026-147129: Other issue in the DOM: Credential Management component
+  + CVE-2026-147130: Mitigation bypass in the CSS Parsing and Computation component
+  + CVE-2026-147131: Mitigation bypass in the DOM: Core & HTML component
+  + CVE-2026-147132: Mitigation bypass in the DOM: Networking component
+  + CVE-2026-147133: Mitigation bypass in the DOM: Security component
+  + CVE-2026-147134: Other issue in the CSS Parsing and Computation component
+  + CVE-2026-147135: Frame poisoning in the Layout: Flexbox component
+  + CVE-2026-147136: Frame poisoning due to invalid pointer in the Layout component
+  + CVE-2026-147137: Privilege escalation in the Request Handling component
+  + CVE-2026-147138: Denial-of-service in the Networking: HTTP component
+
 * Sat Nov 28 2026 Ajrat Makhmutov <rauty@altlinux.org> 161.0-alt1
 - New version.
 - Show attachment icons for unopened EWS messages (Mozilla Bug 2060849).
