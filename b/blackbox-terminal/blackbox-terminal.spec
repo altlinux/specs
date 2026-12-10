@@ -3,7 +3,7 @@
 
 Name: blackbox-terminal
 Version: 0.15.2
-Release: alt1
+Release: alt2
 
 Summary: A beautiful GTK 4 terminal
 License: GPL-3.0
@@ -28,6 +28,7 @@ BuildRequires: vala
 BuildRequires: libgio-devel
 BuildRequires: libgtk4-devel
 BuildRequires: libvte3-devel >= %vte_ver
+BuildRequires: libvte3-gtk4-devel
 BuildRequires: libadwaita-devel
 BuildRequires: libpcre2-devel libxml2-devel
 BuildRequires: librsvg-devel
@@ -83,6 +84,9 @@ EOF
 %_datadir/nautilus-python/extensions/open-blackbox.py
 
 %changelog
+* Thu Dec 10 2026 Vladimir Didenko <cow@altlinux.org> 0.15.2-alt2
+- Add missed build requirement
+
 * Tue Jun 16 2026 Vladimir Didenko <cow@altlinux.org> 0.15.2-alt1
 - New version
 
