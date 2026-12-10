@@ -2,7 +2,7 @@
 
 Name: format-ripper
 Version: 1.3.0
-Release: alt1
+Release: alt2
 
 Summary: Binary format parsing and signature verification for JVM
 License: Apache-2.0
@@ -13,6 +13,7 @@ BuildArch: noarch
 
 Source: %name-%version.tar
 Patch: offline-jvm.patch
+Patch1: 0002-Use-non-null-enum-element-types-for-Java-EnumSet.patch
 
 BuildRequires(pre): rpm-macros-gradle
 BuildRequires: java-17-openjdk-devel
@@ -42,7 +43,7 @@ package.
 
 %prep
 %setup
-%patch -p1
+%autopatch -p1
 
 %build
 cd jvm
@@ -65,5 +66,8 @@ cd jvm
 %doc LICENSE
 
 %changelog
+* Tue Dec 08 2026 Ivan Khanas <xeno@altlinux.org> 1.3.0-alt2
+- Fix FTBFS: use non-null enum element bounds with Kotlin 2.5.
+
 * Wed Nov 04 2026 Ivan Khanas <xeno@altlinux.org> 1.3.0-alt1
 - Initial build for ALT.

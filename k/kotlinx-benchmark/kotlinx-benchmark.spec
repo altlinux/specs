@@ -4,7 +4,7 @@
 
 Name: kotlinx-benchmark
 Version: 0.5.0
-Release: alt1
+Release: alt2
 
 Summary: Kotlin benchmarking runtime and Gradle plugin
 License: Apache-2.0
@@ -83,5 +83,8 @@ marker_pom="$plugin_repo/%plugin_marker/%version"
 %files plugin -f .mfiles-plugin
 
 %changelog
+* Tue Dec 08 2026 Ivan Khanas <xeno@altlinux.org> 0.5.0-alt2
+- Fix FTBFS: adapt the build and report validation to Kotlin 2.5.
+
 * Thu Nov 05 2026 Ivan Khanas <xeno@altlinux.org> 0.5.0-alt1
 - Initial build for ALT.

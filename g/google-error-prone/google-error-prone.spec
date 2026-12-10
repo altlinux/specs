@@ -2,7 +2,7 @@
 
 Name: google-error-prone
 Version: 2.52.0
-Release: alt2
+Release: alt3
 
 Summary: Catch common Java mistakes as compile-time errors
 License: Apache-2.0
@@ -74,7 +74,7 @@ BuildRequires: mvn(com.google.truth.extensions:truth-proto-extension)
 BuildRequires: mvn(com.google.truth:truth)
 BuildRequires: mvn(com.ibm.icu:icu4j)
 BuildRequires: mvn(io.github.java-diff-utils:java-diff-utils)
-BuildRequires: mvn(io.netty:netty-all)
+BuildRequires: mvn(io.netty:netty-transport)
 BuildRequires: mvn(javax.inject:javax.inject)
 BuildRequires: mvn(joda-time:joda-time)
 BuildRequires: mvn(junit:junit)
@@ -237,6 +237,9 @@ surefire="$surefire[pom:artifactId='maven-surefire-plugin']"
 %files docgen-processor -f .mfiles-error_prone_docgen_processor
 
 %changelog
+* Tue Dec 08 2026 Ivan Khanas <xeno@altlinux.org> 2.52.0-alt3
+- Fix FTBFS: use Netty transport for the ChannelFuture test.
+
 * Wed Nov 11 2026 Ivan Khanas <xeno@altlinux.org> 2.52.0-alt2
 - Add the J2ObjC annotations build dependency.
 

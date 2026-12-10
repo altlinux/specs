@@ -1,7 +1,7 @@
 %define _unpackaged_files_terminate_build 1
 
 Name: jetty-quiche-native
-Version: 0.30.0
+Version: 0.30.1
 Release: alt1
 
 Summary: Native Quiche resource library for Jetty
@@ -52,5 +52,8 @@ cp -a %_docdir/quiche-common-%version/vendor-notices src/main/resources/META-INF
 %doc LICENSE.txt NOTICE.txt README.md
 
 %changelog
+* Tue Dec 08 2026 Ivan Khanas <xeno@altlinux.org> 0.30.1-alt1
+- New version.
+
 * Sun Nov 15 2026 Ivan Khanas <xeno@altlinux.org> 0.30.0-alt1
 - Initial build for ALT.

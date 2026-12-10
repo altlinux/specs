@@ -9,7 +9,7 @@
 
 Name: bazel
 Version: 9.3.1
-Release: alt1
+Release: alt2
 
 Summary: A fast, scalable, multi-language and extensible build system
 License: Apache-2.0
@@ -186,6 +186,9 @@ bash .gear/coverage/check-bazel.sh
 %_datadir/bazel/rules/coverage_tools/
 
 %changelog
+* Tue Dec 08 2026 Ivan Khanas <xeno@altlinux.org> 9.3.1-alt2
+- Fix FTBFS: resolve installed Netty native JARs.
+
 * Mon Nov 02 2026 Ivan Khanas <xeno@altlinux.org> 9.3.1-alt1
 - New version.
 - Apply JetBrains 9.3.1-jb_20261029_142 patches.

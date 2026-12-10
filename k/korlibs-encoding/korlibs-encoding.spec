@@ -2,7 +2,7 @@
 
 Name: korlibs-encoding
 Version: 6.1.0
-Release: alt1
+Release: alt2
 
 Summary: Kotlin encoding utilities from Korlibs
 License: MIT
@@ -13,6 +13,7 @@ VCS: https://github.com/korlibs/korlibs-encoding.git
 Source: %name-%version.tar
 Source1: LICENSE
 Patch0: 0001-Build-the-Common-and-JVM-publications.patch
+Patch1: 0002-Resolve-the-Kotlin-plugin-only-in-the-library-subproject.patch
 
 BuildArch: noarch
 BuildRequires(pre): rpm-macros-gradle
@@ -58,5 +59,8 @@ esac
 %doc LICENSE
 
 %changelog
+* Tue Dec 08 2026 Ivan Khanas <xeno@altlinux.org> 6.1.0-alt2
+- Fix FTBFS: resolve the Kotlin plugin only in the library subproject.
+
 * Mon Nov 23 2026 Ivan Khanas <xeno@altlinux.org> 6.1.0-alt1
 - Initial build for ALT.

@@ -1,6 +1,6 @@
 Name: mutiny
 Version: 1.10.0
-Release: alt1
+Release: alt2
 
 Summary: Reactive Streams programming library for Java
 License: Apache-2.0
@@ -13,6 +13,7 @@ Source: %name-%version.tar
 Patch0: 0001-Build-the-Mutiny-core-module-with-the-installed-Mave.patch
 Patch1: 0002-Run-the-Mutiny-Reactive-Streams-tests-with-RxJava-3.patch
 Patch2: 0003-Declare-the-Mutiny-API-note-tag-in-the-offline-Javad.patch
+Patch3: 0004-Publish-the-emitOn-failure-before-the-terminal-state.patch
 
 BuildRequires(pre): rpm-macros-java
 BuildRequires: java-21-openjdk-devel
@@ -49,5 +50,8 @@ applications. Includes the Mutiny Uni and Multi APIs used by Spring.
 %doc LICENSE
 
 %changelog
+* Tue Dec 08 2026 Ivan Khanas <xeno@altlinux.org> 1.10.0-alt2
+- Fix FTBFS: publish the emitOn failure before setting done.
+
 * Tue Nov 24 2026 Ivan Khanas <xeno@altlinux.org> 1.10.0-alt1
 - Initial build for ALT.

@@ -2,7 +2,7 @@
 
 Name: jetbrains-markdown
 Version: 0.7.18
-Release: alt1
+Release: alt2
 
 Summary: Kotlin Markdown parser and HTML generator
 License: Apache-2.0
@@ -46,5 +46,8 @@ mv buildSrc buildSrc.upstream
 %doc LICENSE
 
 %changelog
+* Tue Dec 08 2026 Ivan Khanas <xeno@altlinux.org> 0.7.18-alt2
+- Fix FTBFS: adapt the lexers and language levels to Kotlin 2.5.
+
 * Tue Nov 03 2026 Ivan Khanas <xeno@altlinux.org> 0.7.18-alt1
 - Initial build for ALT.

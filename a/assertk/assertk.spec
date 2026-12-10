@@ -2,7 +2,7 @@
 
 Name: assertk
 Version: 0.28.1
-Release: alt1
+Release: alt2
 
 Summary: Fluent assertions for Kotlin and coroutines
 License: MIT
@@ -56,5 +56,8 @@ AssertK and its coroutines assertions module.
 %doc LICENSE README.md CHANGELOG.md
 
 %changelog
+* Tue Dec 08 2026 Ivan Khanas <xeno@altlinux.org> 0.28.1-alt2
+- Fix FTBFS: adapt assertion returns to Kotlin 2.5.
+
 * Fri Oct 30 2026 Ivan Khanas <xeno@altlinux.org> 0.28.1-alt1
 - Initial build for ALT.

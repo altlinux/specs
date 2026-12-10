@@ -1,7 +1,7 @@
 %define _unpackaged_files_terminate_build 1
 
 Name: ktor
-Version: 3.6.1
+Version: 3.6.2
 Release: alt1
 
 Summary: Kotlin framework for asynchronous HTTP clients and servers
@@ -917,13 +917,19 @@ The ktor-websockets library module for Ktor.
 %setup
 %autopatch -p1
 
-# The 32-bit Gradle JVM cannot reserve the upstream 6 GiB heap.
+# Keep the Gradle and Kotlin daemon heaps within the 32-bit address space.
 if [ "$(getconf LONG_BIT)" = 32 ]; then
-    sed -i '/^org\.gradle\.jvmargs=/s/-Xms2g -Xmx6g -XX:MaxMetaspaceSize=1g/-Xms256m -Xmx1536m -XX:MaxMetaspaceSize=384m/' gradle.properties
+    sed -i \
+        -e '/^org\.gradle\.jvmargs=/ {
+            s/-Xms2g -Xmx6g/-Xms256m -Xmx1536m/
+            s/MaxMetaspaceSize=1g/MaxMetaspaceSize=384m/
+        }' \
+        -e '/^kotlin\.daemon\.jvmargs=/s/-Xms512m -Xmx2g/-Xms256m -Xmx1024m/' \
+        gradle.properties
 fi
 
 %build
-%gradle_publish
+%gradle_publish -PpackageVersion=%version
 
 %install
 %mvn_package io.ktor:ktor-call-id call-id
@@ -1139,7 +1145,8 @@ if "$java" -XshowSettings:properties -version 2>&1 | \
     echo 'Skipping Ktor tests on i586.'
     exit 0
 fi
-%gradle_check --continue
+# The integration suites use short wall-clock timeouts.
+%gradle_check -PpackageVersion=%version --max-workers=1 --continue
 
 %files call-id -f .mfiles-call-id
 
@@ -1345,5 +1352,8 @@ fi
 %files websockets -f .mfiles-websockets
 
 %changelog
+* Tue Dec 08 2026 Ivan Khanas <xeno@altlinux.org> 3.6.2-alt1
+- New version.
+
 * Sat Nov 21 2026 Ivan Khanas <xeno@altlinux.org> 3.6.1-alt1
 - Initial build for ALT.

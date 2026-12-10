@@ -2,7 +2,7 @@
 
 Name: yamlkt
 Version: 0.13.0
-Release: alt1
+Release: alt2
 
 Summary: Kotlin Multiplatform YAML parser and serializer
 License: Apache-2.0
@@ -47,5 +47,8 @@ This package provides the JVM implementation.
 %doc LICENSE
 
 %changelog
+* Tue Dec 08 2026 Ivan Khanas <xeno@altlinux.org> 0.13.0-alt2
+- Fix FTBFS: remove Apple targets dropped by Kotlin 2.5.
+
 * Sun Nov 15 2026 Ivan Khanas <xeno@altlinux.org> 0.13.0-alt1
 - Initial build for ALT.

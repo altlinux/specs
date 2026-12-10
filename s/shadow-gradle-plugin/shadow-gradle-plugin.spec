@@ -5,7 +5,7 @@
 
 Name: shadow-gradle-plugin
 Version: 9.6.1
-Release: alt1
+Release: alt2
 
 Summary: Gradle plugin for creating fat/uber JARs
 License: Apache-2.0
@@ -62,6 +62,9 @@ repo="%{_mavenrepolocal}/repository/com/gradleup/shadow"
 %doc LICENSE NOTICE
 
 %changelog
+* Tue Dec 08 2026 Ivan Khanas <xeno@altlinux.org> 9.6.1-alt2
+- Fix FTBFS: resolve the Gradle Kotlin runtime offline.
+
 * Thu Oct 29 2026 Ivan Khanas <xeno@altlinux.org> 9.6.1-alt1
 - New version.
 - Bundle plugin runtime libraries from the offline cache.

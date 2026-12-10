@@ -2,7 +2,7 @@
 
 Name: evas-java
 Version: 1.5.0
-Release: alt1
+Release: alt2
 
 Summary: Kotlin event bus and state container
 License: MIT
@@ -54,5 +54,8 @@ cd alt-jvm
 %files compose -f alt-jvm/.mfiles-compose
 
 %changelog
+* Tue Dec 08 2026 Ivan Khanas <xeno@altlinux.org> 1.5.0-alt2
+- Fix FTBFS: raise Kotlin language and API levels to 2.2.
+
 * Tue Nov 10 2026 Ivan Khanas <xeno@altlinux.org> 1.5.0-alt1
 - Initial build for ALT.

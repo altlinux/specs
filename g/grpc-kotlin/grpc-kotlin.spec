@@ -4,7 +4,7 @@
 
 Name: grpc-kotlin
 Version: 1.5.0
-Release: alt1
+Release: alt2
 
 Summary: Kotlin coroutine support and code generation for gRPC
 License: Apache-2.0
@@ -17,6 +17,7 @@ Patch0: 0001-Build-gRPC-Kotlin-with-system-dependencies.patch
 Patch1: 0002-Clean-up-in-process-resources-in-tests.patch
 Patch2: 0003-Assert-grpc-trailer-with-nullability.patch
 Patch3: 0004-Align-unary-RPC-tests-with-gRPC-Java.patch
+Patch4: 0005-Resolve-the-Kotlin-JVM-plugin-through-xgradle.patch
 
 BuildRequires(pre): rpm-macros-gradle
 BuildRequires: xgradle
@@ -99,5 +100,8 @@ LC_ALL=C.UTF-8 %gradle_check -p gradle/altlinux \
 %doc LICENSE
 
 %changelog
+* Tue Dec 08 2026 Ivan Khanas <xeno@altlinux.org> 1.5.0-alt2
+- Fix FTBFS: resolve the system Kotlin Gradle plugin without its former version pin.
+
 * Fri Nov 27 2026 Ivan Khanas <xeno@altlinux.org> 1.5.0-alt1
 - Initial build for ALT.

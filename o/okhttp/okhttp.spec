@@ -8,7 +8,7 @@
 
 Name: okhttp
 Version: 5.5.1
-Release: alt1
+Release: alt2
 
 Summary: HTTP client for JVM applications
 License: Apache-2.0
@@ -73,5 +73,8 @@ rm -rf %_mavenrepolocal
 %doc LICENSE.txt README.md
 
 %changelog
+* Tue Dec 08 2026 Ivan Khanas <xeno@altlinux.org> 5.5.1-alt2
+- Fix FTBFS: use local returns in the query builder for Kotlin 2.5.
+
 * Fri Oct 30 2026 Ivan Khanas <xeno@altlinux.org> 5.5.1-alt1
 - Initial build for ALT.

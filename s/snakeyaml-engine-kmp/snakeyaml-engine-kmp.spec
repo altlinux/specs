@@ -2,7 +2,7 @@
 
 Name: snakeyaml-engine-kmp
 Version: 5.0.0
-Release: alt1
+Release: alt2
 
 Summary: YAML 1.2 processor for Kotlin Multiplatform
 License: Apache-2.0 AND MIT
@@ -51,5 +51,8 @@ fi
 %doc LICENSE.txt
 
 %changelog
+* Tue Dec 08 2026 Ivan Khanas <xeno@altlinux.org> 5.0.0-alt2
+- Fix FTBFS: retain unused-return diagnostics as warnings with Kotlin 2.5.
+
 * Mon Nov 09 2026 Ivan Khanas <xeno@altlinux.org> 5.0.0-alt1
 - Initial build for ALT.

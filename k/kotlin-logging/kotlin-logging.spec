@@ -2,7 +2,7 @@
 
 Name: kotlin-logging
 Version: 8.0.7
-Release: alt1
+Release: alt2
 
 Summary: Lightweight multiplatform logging framework for Kotlin
 License: Apache-2.0
@@ -12,6 +12,7 @@ VCS: https://github.com/oshai/kotlin-logging
 
 Source0: %name-%version.tar
 Patch0: 0001-Build-Kotlin-Logging-JVM-with-Sisyphus-dependencies.patch
+Patch1: 0002-Use-a-language-level-supported-by-Kotlin-2.5.patch
 
 BuildRequires(pre): rpm-macros-gradle
 BuildRequires: xgradle
@@ -56,5 +57,8 @@ This package publishes the upstream JVM artifact io.github.oshai:kotlin-logging-
 %doc LICENSE
 
 %changelog
+* Tue Dec 08 2026 Ivan Khanas <xeno@altlinux.org> 8.0.7-alt2
+- Fix FTBFS: raise Kotlin language and API levels to 2.2.
+
 * Fri Nov 27 2026 Ivan Khanas <xeno@altlinux.org> 8.0.7-alt1
 - Initial build for ALT.

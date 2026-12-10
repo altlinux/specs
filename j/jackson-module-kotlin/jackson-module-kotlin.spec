@@ -2,7 +2,7 @@
 
 Name: jackson-module-kotlin
 Version: 2.22.4
-Release: alt1
+Release: alt2
 
 Summary: Jackson module for Kotlin data classes
 License: Apache-2.0
@@ -46,9 +46,9 @@ default arguments, nullability and Kotlin reflection.
 %autopatch -p1
 
 %pom_xpath_set pom:properties/pom:version.kotlin 2.4.21
-# Kotlin 2.4 removed the upstream 1.9 language mode; keep Java 8 bytecode.
-%pom_xpath_set //pom:apiVersion 2.0
-%pom_xpath_set //pom:languageVersion 2.0
+# Kotlin 2.5 requires language and API levels of at least 2.2.
+%pom_xpath_set //pom:apiVersion 2.2
+%pom_xpath_set //pom:languageVersion 2.2
 %pom_remove_plugin :gradle-module-metadata-maven-plugin
 %pom_remove_plugin :cyclonedx-maven-plugin
 # The offline target has no previous release for the binary ABI comparison.
@@ -68,5 +68,8 @@ default arguments, nullability and Kotlin reflection.
 %doc LICENSE
 
 %changelog
+* Tue Dec 08 2026 Ivan Khanas <xeno@altlinux.org> 2.22.4-alt2
+- Fix FTBFS: raise Kotlin language and API levels to 2.2.
+
 * Fri Nov 20 2026 Ivan Khanas <xeno@altlinux.org> 2.22.4-alt1
 - Initial build for ALT.

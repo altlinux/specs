@@ -2,7 +2,7 @@
 
 Name: cash-burst
 Version: 2.14.0
-Release: alt1
+Release: alt2
 
 Summary: Parameterized Kotlin tests with a compiler and Gradle plugin
 License: Apache-2.0
@@ -67,5 +67,8 @@ install -d %buildroot%_javadir %buildroot%_mavenpomdir
 %_mavenpomdir/%name/app.cash.burst.gradle.plugin.pom
 
 %changelog
+* Tue Dec 08 2026 Ivan Khanas <xeno@altlinux.org> 2.14.0-alt2
+- Fix FTBFS: implement Kotlin 2.5's scripting library lookup in tests.
+
 * Wed Nov 04 2026 Ivan Khanas <xeno@altlinux.org> 2.14.0-alt1
 - Initial build for ALT.

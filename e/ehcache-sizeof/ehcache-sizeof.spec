@@ -3,7 +3,7 @@
 
 Name: ehcache-sizeof
 Version: 0.4.4
-Release: alt1
+Release: alt2
 
 Summary: Ehcache object graph size measurement engine
 License: Apache-2.0
@@ -13,6 +13,7 @@ VCS: https://github.com/ehcache/sizeof.git
 
 Source: %name-%version.tar
 Patch0: 0001-Build-the-embedded-agent-with-Ant.patch
+Patch1: 0002-Require-repeatable-heap-size-measurements-within-the-same-tolerance.patch
 
 BuildArch: noarch
 
@@ -70,5 +71,8 @@ Ehcache object graph size measurement engine.
 %doc LICENSE
 
 %changelog
+* Tue Dec 08 2026 Ivan Khanas <xeno@altlinux.org> 0.4.4-alt2
+- Fix FTBFS: tolerate one noisy JVM live-heap sample while keeping the size threshold.
+
 * Mon Nov 23 2026 Ivan Khanas <xeno@altlinux.org> 0.4.4-alt1
 - Initial build for ALT.

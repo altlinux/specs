@@ -1,7 +1,7 @@
 %define _unpackaged_files_terminate_build 1
 Name: jazzer
 Version: 0.30.0
-Release: alt1
+Release: alt2
 
 Summary: Coverage-guided JVM fuzzing engine and JUnit integration
 License: Apache-2.0 AND Apache-2.0 WITH LLVM-exception AND BSD-3-Clause AND EPL-2.0
@@ -25,6 +25,7 @@ Source11: jazzer-find-requires.py
 Source12: jazzer-rules-jvm-java-info.patch
 Patch0: jazzer-offline-build-definitions.patch
 Patch1: 0002-Use-the-public-Kotlin-toolchain-API.patch
+Patch2: 0003-Use-language-and-API-levels-supported-by-Kotlin-25.patch
 
 %define __find_requires /usr/bin/python3 %{SOURCE11}
 BuildRequires(pre): rpm-macros-java
@@ -189,6 +190,9 @@ install -pm 0644 "$kotlin_docs/license/NOTICE.txt" NOTICE.Kotlin
 %files junit -f .mfiles-jazzer-junit
 
 %changelog
+* Tue Dec 08 2026 Ivan Khanas <xeno@altlinux.org> 0.30.0-alt2
+- Fix FTBFS: raise the Kotlin toolchain language and API levels to 2.2.
+
 * Thu Nov 26 2026 Ivan Khanas <xeno@altlinux.org> 0.30.0-alt1
 - Initial build for ALT.
 - Fix FTBFS: use the packaged SingleJar on aarch64.

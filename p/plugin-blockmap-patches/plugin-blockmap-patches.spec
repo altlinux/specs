@@ -3,7 +3,7 @@
 
 Name: plugin-blockmap-patches
 Version: 1.0.10
-Release: alt1
+Release: alt2
 
 Summary: JetBrains Blockmap library for incremental updates
 License: Apache-2.0
@@ -49,5 +49,8 @@ metadata for incremental plugin updates.
 %doc LICENSE
 
 %changelog
+* Tue Dec 08 2026 Ivan Khanas <xeno@altlinux.org> 1.0.10-alt2
+- Fix FTBFS: raise Kotlin language and API levels to 2.2.
+
 * Thu Nov 26 2026 Ivan Khanas <xeno@altlinux.org> 1.0.10-alt1
 - Initial build for ALT.

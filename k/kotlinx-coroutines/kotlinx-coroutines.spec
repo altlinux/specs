@@ -2,7 +2,7 @@
 
 Name: kotlinx-coroutines
 Version: 1.11.0
-Release: alt4
+Release: alt5
 
 Summary: Kotlin coroutines JVM runtime and integrations
 License: Apache-2.0
@@ -16,6 +16,7 @@ Source1: kotlinx-coroutines-intellij-%version.tar
 Patch: offline-jvm.patch
 Patch1: intellij-jvm-tests.patch
 Patch2: 0001-Use-Mono.flux-in-the-Reactor-adapter-regression-test.patch
+Patch3: 0001-Use-implicit-builder-inference-in-legacy-produce.patch
 
 BuildRequires(pre): rpm-macros-gradle
 BuildRequires: animal-sniffer
@@ -95,8 +96,10 @@ The Maven bill of materials for the packaged Kotlin coroutines modules.
 %setup -a1
 %patch -p1
 %patch2 -p1
+%patch3 -p1
 pushd kotlinx-coroutines-intellij-%version
 %patch1 -p1
+%patch3 -p1
 popd
 cp -a alt-jvm kotlinx-coroutines-intellij-%version/
 # ConsoleAppender requires an encoder with the system Logback.
@@ -192,6 +195,9 @@ export ASM_JARDIR=%_javadir/objectweb-asm
 %files bom -f .mfiles-bom
 
 %changelog
+* Tue Dec 08 2026 Ivan Khanas <xeno@altlinux.org> 1.11.0-alt5
+- Fix FTBFS: remove the BuilderInference annotation rejected by Kotlin 2.5.
+
 * Tue Nov 24 2026 Ivan Khanas <xeno@altlinux.org> 1.11.0-alt4
 - Package the Reactive Streams and Reactor integration modules and the BOM.
 

@@ -2,7 +2,7 @@
 
 Name: mockk
 Version: 1.14.12
-Release: alt1
+Release: alt2
 
 Summary: Kotlin mocking library for the JVM
 License: Apache-2.0
@@ -14,6 +14,7 @@ BuildArch: noarch
 Source: %name-%version.tar
 Patch0: 0001-Publish-the-MockK-JVM-variants-with-system-Gradle.patch
 Patch1: 0002-Keep-the-legacy-Kotlin-default-method-fixture.patch
+Patch2: 0003-Explicitly-type-the-reference-count-decrement-result.patch
 
 BuildRequires(pre): rpm-macros-gradle
 BuildRequires: java-21-openjdk-devel
@@ -127,5 +128,8 @@ JAVA_HOME=%_jvmdir/java-21-openjdk \
 %files context-parameters -f .mfiles-context-parameters
 
 %changelog
+* Tue Dec 08 2026 Ivan Khanas <xeno@altlinux.org> 1.14.12-alt2
+- Fix FTBFS: declare the reference-count decrement return type for Kotlin 2.5.
+
 * Tue Nov 24 2026 Ivan Khanas <xeno@altlinux.org> 1.14.12-alt1
 - Initial build for ALT.

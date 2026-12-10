@@ -2,7 +2,7 @@
 
 Name: korlibs-number
 Version: 6.1.0
-Release: alt1
+Release: alt2
 
 Summary: Kotlin fixed point and extended number types
 License: MIT
@@ -47,5 +47,8 @@ cp %SOURCE1 LICENSE
 %doc LICENSE
 
 %changelog
+* Tue Dec 08 2026 Ivan Khanas <xeno@altlinux.org> 6.1.0-alt2
+- Fix FTBFS: resolve the Kotlin plugin only in the library subproject.
+
 * Mon Nov 09 2026 Ivan Khanas <xeno@altlinux.org> 6.1.0-alt1
 - Initial build for ALT.

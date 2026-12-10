@@ -2,7 +2,7 @@
 
 Name: poko
 Version: 0.23.2
-Release: alt1
+Release: alt2
 
 Summary: Kotlin compiler plugin for plain Kotlin objects
 License: Apache-2.0
@@ -80,5 +80,8 @@ find poko-compiler-plugin/build/test-results/test poko-tests/build/test-results/
 %files gradle-plugin -f .mfiles-gradle-plugin
 
 %changelog
+* Tue Dec 08 2026 Ivan Khanas <xeno@altlinux.org> 0.23.2-alt2
+- Fix FTBFS: import the Kotlin 2.5 FIR type parameter extension.
+
 * Wed Nov 25 2026 Ivan Khanas <xeno@altlinux.org> 0.23.2-alt1
 - Initial build for ALT.

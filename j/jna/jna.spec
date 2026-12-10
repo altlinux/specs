@@ -17,7 +17,7 @@ BuildRequires: jpackage-default
 
 Name:           jna
 Version:        5.19.1
-Release:        alt1
+Release:        alt2
 Summary:        Pure Java access to native libraries
 # Most of code is dual-licensed under either LGPL 2.1+ only or Apache
 # License 2.0.  WeakIdentityHashMap.java was taken from Apache CXF,
@@ -198,6 +198,9 @@ ant -Dant.build.javac.source=1.8 -Dant.build.javac.target=1.8 -Drelease -Dcompat
 
 
 %changelog
+* Tue Dec 08 2026 Ivan Khanas <xeno@altlinux.org> 5.19.1-alt2
+- Fix FTBFS: isolate JNI class loader tests from installed JNA.
+
 * Mon Nov 23 2026 Ivan Khanas <xeno@altlinux.org> 5.19.1-alt1
 - New version.
 

@@ -2,7 +2,7 @@
 
 Name: xmlutil
 Version: 1.0.2.1
-Release: alt1
+Release: alt2
 
 Summary: Kotlin Multiplatform XML serialization library
 License: Apache-2.0
@@ -184,5 +184,8 @@ fi
 %files bom -f .mfiles-bom
 
 %changelog
+* Tue Dec 08 2026 Ivan Khanas <xeno@altlinux.org> 1.0.2.1-alt2
+- Fix FTBFS: adapt Apple targets and serialization to Kotlin 2.5.
+
 * Fri Nov 13 2026 Ivan Khanas <xeno@altlinux.org> 1.0.2.1-alt1
 - Initial build for ALT.

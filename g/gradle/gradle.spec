@@ -8,7 +8,7 @@
 
 Name: gradle
 Version: 9.9.3
-Release: alt1
+Release: alt2
 
 Summary: A highly scalable build automation tool
 License: Apache-2.0
@@ -23,6 +23,7 @@ Source2: %name-%version-tags.tar
 Source3: commit.sh
 Source4: gradle-api.gradle
 Source5: gradle-api.pom
+Source6: vendor-repository.init.gradle
 
 Patch0: 0001-Gradle-adoptium-alt-patch.patch
 Patch1: 0002-Gradle-set-buildtime-alt-patch.patch
@@ -32,6 +33,7 @@ Patch2: 0003-Gradle-set-git-specifications-alt-patch.patch
 # The annotations artifact ships inside the distribution, so it stays at 2.50.0.
 Patch4: 0005-Gradle-downgrade-error-prone-alt-patch.patch
 Patch5: 0006-Gradle-limit-minify-heap-on-32-bit.patch
+Patch6: 0007-Gradle-verify-bootstrap-jars.patch
 
 BuildRequires(pre): rpm-macros-java
 BuildRequires: gradle
@@ -100,6 +102,7 @@ COMMITHASH=$(./commit.sh)
 # Skip task :docs:javadocAll that requires .git directory.
 gradle --version
 gradle installAll \
+  --init-script %SOURCE6 \
   :kotlin-dsl-plugins:publishToMavenLocal \
   -Dmaven.repo.local="$PWD/kotlin-dsl-maven" \
   -x :docs:javadocAll \
@@ -169,6 +172,9 @@ sed 's/@VERSION@/%version/' %SOURCE5 >gradle-api.pom
 %files api -f .mfiles-api
 
 %changelog
+* Tue Dec 08 2026 Ivan Khanas <xeno@altlinux.org> 9.9.3-alt2
+- Fix FTBFS: resolve vendored build plugins offline.
+
 * Tue Dec 01 2026 Ivan Khanas <xeno@altlinux.org> 9.9.3-alt1
 - New version.
 - Package the Gradle API for IDE integration.

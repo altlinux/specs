@@ -2,7 +2,7 @@
 
 Name: korlibs-serialization
 Version: 6.1.0
-Release: alt1
+Release: alt2
 
 Summary: Structured data formats for Kotlin
 License: MIT
@@ -50,5 +50,8 @@ cp %SOURCE1 LICENSE
 %doc LICENSE
 
 %changelog
+* Tue Dec 08 2026 Ivan Khanas <xeno@altlinux.org> 6.1.0-alt2
+- Fix FTBFS: resolve the Kotlin plugin only in the library subproject.
+
 * Tue Nov 03 2026 Ivan Khanas <xeno@altlinux.org> 6.1.0-alt1
 - Initial build for ALT.

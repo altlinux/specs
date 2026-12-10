@@ -2,7 +2,7 @@
 
 Name: mordant
 Version: 3.1.1
-Release: alt1
+Release: alt2
 
 Summary: Multiplatform styled text and terminal interaction library for Kotlin
 License: Apache-2.0
@@ -85,5 +85,8 @@ grep '^<testsuite ' "$report"
 %files jvm-jna -f .mfiles-jvm-jna
 
 %changelog
+* Tue Dec 08 2026 Ivan Khanas <xeno@altlinux.org> 3.1.1-alt2
+- Fix FTBFS: share the Kotlin Gradle plugin across modules.
+
 * Sun Nov 29 2026 Ivan Khanas <xeno@altlinux.org> 3.1.1-alt1
 - Initial build for ALT Linux.

@@ -1,7 +1,7 @@
 %define _unpackaged_files_terminate_build 1
 
 Name: kotlin-compile-testing
-Version: 0.14.0
+Version: 0.16.0
 Release: alt1
 
 Summary: Kotlin compiler and annotation processor testing harness
@@ -25,7 +25,6 @@ BuildRequires: kotlin-ide
 BuildRequires: kotlin-test
 BuildRequires: kotlin-symbol-processing
 BuildRequires: kotlinpoet
-BuildRequires: mockito-kotlin
 BuildRequires: auto-service
 BuildRequires: classgraph
 BuildRequires: okio-jvm
@@ -49,7 +48,7 @@ cp alt-build.gradle build.gradle
 cp alt-settings.gradle settings.gradle
 
 %build
-%gradle_publish --no-daemon --max-workers=2 \
+%gradle_publish -PpackageVersion=%version --no-daemon --max-workers=2 \
     -Pkotlin.compiler.execution.strategy=in-process
 
 %install
@@ -57,12 +56,15 @@ cp alt-settings.gradle settings.gradle
 %gradle_install
 
 %check
-%gradle_check --no-daemon --max-workers=2 \
+%gradle_check -PpackageVersion=%version --no-daemon --max-workers=2 \
     -Pkotlin.compiler.execution.strategy=in-process
 
 %files -f .mfiles
 %doc LICENSE
 
 %changelog
+* Tue Dec 08 2026 Ivan Khanas <xeno@altlinux.org> 0.16.0-alt1
+- New version.
+
 * Wed Nov 04 2026 Ivan Khanas <xeno@altlinux.org> 0.14.0-alt1
 - Initial build for ALT.

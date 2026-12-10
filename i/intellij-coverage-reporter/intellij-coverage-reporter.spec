@@ -2,7 +2,7 @@
 
 Name: intellij-coverage-reporter
 Version: 1.0.777
-Release: alt1
+Release: alt2
 
 Summary: IntelliJ coverage reporter
 License: Apache-2.0 AND BSD-3-Clause AND LGPL-2.1-or-later
@@ -50,5 +50,8 @@ coverage reports.
 %doc LICENSE LICENSE-BSD-3-Clause LICENSE-LGPL-2.1-or-later
 
 %changelog
+* Tue Dec 08 2026 Ivan Khanas <xeno@altlinux.org> 1.0.777-alt2
+- Fix FTBFS: match crossinline bytecode counts from Kotlin 2.5.
+
 * Sun Nov 29 2026 Ivan Khanas <xeno@altlinux.org> 1.0.777-alt1
 - Package the IDEA coverage reporter separately from the coverage agent.
