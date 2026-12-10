@@ -1,5 +1,5 @@
 Name: qa-robot
-Version: 0.3.11
+Version: 0.3.12
 Release: alt1
 
 Summary: Simple notification system
@@ -76,6 +76,10 @@ popd
 %_man1dir/rpmpeek*
 
 %changelog
+* Wed Dec 09 2026 Gleb F-Malinovskiy <glebfm@altlinux.org> 0.3.12-alt1
+- bugs: Fetch the bug list page by page, since bugzilla.altlinux.org now
+  returns at most 1000 bugs per request.
+
 * Wed Jul 22 2026 Arseny Maslennikov <arseny@altlinux.org> 0.3.11-alt1
 - Stopped gzipping message body parts.
 - csv2tab: Explicitly set encoding of standard streams to UTF-8.
