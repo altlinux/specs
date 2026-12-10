@@ -5,7 +5,7 @@
 
 Summary: Dynamic Kernel Module Support Framework
 Name: dkms
-Version: 3.4.5
+Version: 3.5.1
 Release: alt1
 License: GPL-2.0-or-later
 Group: System/Kernel and hardware
@@ -134,10 +134,14 @@ rm -rf /usr/src/dkms_test-1.0
 %_man8dir/dkms.8*
 %_datadir/bash-completion/completions/dkms
 %_datadir/zsh/site-functions/_dkms
+%_libexecdir/rpm/macros.d/macros.dkms
 
 %files checkinstall
 
 %changelog
+* Wed Dec 09 2026 Andrey Cherepanov <cas@altlinux.org> 3.5.1-alt1
+- New version.
+
 * Thu Nov 12 2026 Andrey Cherepanov <cas@altlinux.org> 3.4.5-alt1
 - New version.
 
