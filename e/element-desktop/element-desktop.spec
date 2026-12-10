@@ -1,5 +1,5 @@
 Name: element-desktop
-Version: 1.12.30
+Version: 1.12.36
 Release: alt1
 
 Summary: A glossy Matrix collaboration client
@@ -84,6 +84,16 @@ cp -a apps/desktop/lib desktop-runtime/
 mkdir desktop-runtime/build
 cp apps/desktop/build/icon.png desktop-runtime/build/
 python3 %SOURCE2 apps/desktop desktop-runtime
+# System Electron reads the desktop file identity from the runtime manifest.
+python3 - <<'PY'
+import json
+
+p = 'desktop-runtime/package.json'
+d = json.load(open(p))
+d['desktopName'] = 'element-desktop.desktop'
+json.dump(d, open(p, 'w'), indent=2)
+open(p, 'a').write('\n')
+PY
 
 %check
 # Load the production copies, including the locally compiled Node-API addons.
@@ -117,6 +127,19 @@ ln -s element-desktop %buildroot%_bindir/riot-desktop
 %_iconsdir/hicolor/*/apps/element-desktop.png
 
 %changelog
+* Wed Dec 09 2026 Vitaly Lipatov <lav@altlinux.ru> 1.12.36-alt1
+- new version 1.12.36.
+- align Electron Wayland app ID with installed desktop entry (closes: #61815).
+
+- fixes:
+  + CVE-2026-119407, GHSA-c88w-7h6p-27xr: prevent
+    malicious-link logout and data loss.
+  + GHSA-x2rg-2g77-mx2w: remove unsafe integration manager links
+    that leak access tokens.
+  + GHSA-jx97-gwvc-pfxx: prevent denial of service from crafted
+    glob patterns.
+  + GHSA-pqp6-f7wc-6498: prevent crashes on malformed Ed25519 keys.
+
 * Wed Oct 07 2026 Vitaly Lipatov <lav@altlinux.ru> 1.12.30-alt1
 - new version 1.12.30 (closes: #45590).
 - Build from the shared upstream repository using the element-web RPM.

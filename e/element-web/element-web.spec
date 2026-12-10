@@ -1,5 +1,5 @@
 Name: element-web
-Version: 1.12.30
+Version: 1.12.36
 Release: alt1
 
 Summary: A glossy Matrix collaboration client
@@ -88,6 +88,18 @@ ln -s %_sysconfdir/%name/config.json %buildroot/var/www/html/%name/config.json
 /var/www/html/%name/
 
 %changelog
+* Wed Dec 09 2026 Vitaly Lipatov <lav@altlinux.ru> 1.12.36-alt1
+- new version 1.12.36
+
+- fixes:
+  + CVE-2026-119407, GHSA-c88w-7h6p-27xr: prevent
+    malicious-link logout and data loss.
+  + GHSA-x2rg-2g77-mx2w: remove unsafe integration manager links
+    that leak access tokens.
+  + GHSA-jx97-gwvc-pfxx: prevent denial of service from crafted
+    glob patterns.
+  + GHSA-pqp6-f7wc-6498: prevent crashes on malformed Ed25519 keys.
+
 * Wed Oct 07 2026 Vitaly Lipatov <lav@altlinux.ru> 1.12.30-alt1
 - new version 1.12.30.
 - Keep Element Desktop in a separate source package.
