@@ -4,8 +4,8 @@
 %def_with check
 
 Name: python3-module-%pypi_name
-Version: 2.28.0
-Release: alt2
+Version: 2.29.0
+Release: alt1
 Summary: A set of server components for JupyterLab and JupyterLab like applications
 License: BSD-3-Clause
 Group: Development/Python3
@@ -69,6 +69,9 @@ done
 %python3_sitelibdir/%{pyproject_distinfo %mod_name}
 
 %changelog
+* Thu Dec 10 2026 Evgeniy Martynenko <enimalojd@altlinux.org> 2.29.0-alt1
+- New version (2.29.0).
+
 * Mon Aug 17 2026 Evgeniy Martynenko <enimalojd@altlinux.org> 2.28.0-alt2
 - NMU: added support for openapi-core 0.23.x.
 
