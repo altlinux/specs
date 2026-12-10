@@ -2,7 +2,7 @@
 %global _unpackaged_files_terminate_build 1
 
 Name: forgejo
-Version: 15.0.12
+Version: 15.0.13
 Release: alt1
 
 Summary: Self-hosted lightweight software forge
@@ -109,6 +109,9 @@ useradd -r -g %name -c 'Forgejo daemon' \
 %_datadir/zsh/site-functions/_%name
 
 %changelog
+* Thu Dec 10 2026 Maxim Slipenko <maks1ms@altlinux.org> 15.0.13-alt1
+- 15.0.13.
+
 * Thu Nov 19 2026 Maxim Slipenko <maks1ms@altlinux.org> 15.0.12-alt1
 - 15.0.12.
 
