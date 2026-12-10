@@ -1,7 +1,7 @@
 %{!?runselftest:%global runselftest 0}
 
 Name:		postgresql-jdbc
-Version:	42.7.10
+Version:	42.7.15
 Release:	alt1
 
 Summary:        JDBC driver for PostgreSQL
@@ -13,8 +13,9 @@ Source0:	postgresql-%version-jdbc-src.tar.gz
 
 Provides:	pgjdbc = %version-%release
 
-BuildRequires(pre):  maven-local
+BuildRequires(pre):  rpm-macros-java
 BuildRequires:  jpackage-default
+BuildRequires:  maven-local
 
 BuildRequires:  mvn(org.apache.maven.plugins:maven-shade-plugin)
 BuildRequires:  mvn(com.ongres.scram:scram-client)
@@ -83,6 +84,12 @@ opts="-f"
 %doc LICENSE README.md
 
 %changelog
+* Thu Dec 10 2026 Evgeniy Serov <scala@altlinux.org> 42.7.15-alt1
+- Updated to 42.7.15 (fixes: CVE-2026-42198, CVE-2026-54291,
+  CVE-2026-107315, CVE-2026-134841, CVE-2026-134842, CVE-2026-134843,
+  CVE-2026-134844, CVE-2026-134845, CVE-2026-134846, CVE-2026-134847,
+  CVE-2026-134848).
+
 * Mon Apr 06 2026 Evgeniy Serov <scala@altlinux.org> 42.7.10-alt1
 - Updated to 42.7.10.
 
