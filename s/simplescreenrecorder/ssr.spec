@@ -9,18 +9,18 @@
 
 Name: simplescreenrecorder
 Version: 0.4.4.0.23.9559
-Release: alt5
+Release: alt6
 
 Summary: Simple Screen Recording with OpenGL capture
 
 License: GPL-3.0 and ISC and GPL-3.0+ and Zlib
 Group: Video
-Url: https://www.maartenbaert.be/simplescreenrecorder/
-Vcs: git://github.com/MaartenBaert/ssr.git
+URL: https://www.maartenbaert.be/simplescreenrecorder/
+VCS: https://github.com/MaartenBaert/ssr
 
 Source: https://github.com/MaartenBaert/ssr/archive/%version/ssr-%version.tar.gz
-Patch0: simplescreenrecorder-0.4.4-alt-hide-window-on-the-screen-recording.patch
-Patch1: simplescreenrecorder-0.4.4-alt-fix-russian-translations.patch
+Patch0: simplescreenrecorder-%version-%release.patch
+Patch1: simplescreenrecorder-0.4.4-alt-hide-window-on-the-screen-recording.patch
 Patch2: simplescreenrecorder-0.4.4-alt-ffmpeg9.patch
 
 BuildRequires(pre): rpm-build-ninja
@@ -52,8 +52,8 @@ Obsoletes: simplescreenrecording
 
 %prep
 %setup -n ssr-%version
-%patch0 -p2
-%patch1 -p1
+%patch0 -p1
+%patch1 -p2
 %patch2 -p1
 f="data/simplescreenrecorder.desktop"
 for s in "GenericName=Simple screen recorder" \
@@ -95,6 +95,9 @@ rm -f %buildroot%_libdir/*.la
 %_datadir/metainfo/*
 
 %changelog
+* Thu Dec 10 2026 Leontiy Volodin <lvol@altlinux.org> 0.4.4.0.23.9559-alt6
+- Update Russian translations.
+
 * Sat Oct 31 2026 Vitaly Lipatov <lav@altlinux.ru> 0.4.4.0.23.9559-alt5
 - Fix build with FFmpeg 9.
 - Use rpm-build-cmake for the %%cmake macros.
