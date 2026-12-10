@@ -1,5 +1,5 @@
 Name:		odyssey
-Version:	1.5.3
+Version:	1.5.5
 Release:	alt1
 Summary:	Advanced multi-threaded PostgreSQL connection pooler and request router
 Group:		Databases
@@ -55,6 +55,9 @@ useradd  -r -g %name -s /sbin/nologin -c "Odyssey Server" -M -d /run/%name %name
 %_unitdir/*
 
 %changelog
+* Thu Dec 10 2026 Alexei Takaseev <taf@altlinux.org> 1.5.5-alt1
+- 1.5.5
+
 * Wed Nov 25 2026 Alexei Takaseev <taf@altlinux.org> 1.5.3-alt1
 - 1.5.3
 
