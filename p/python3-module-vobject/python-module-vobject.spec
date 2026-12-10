@@ -3,7 +3,7 @@
 %def_with check
 
 Name: python3-module-%modulename
-Version: 0.9.9
+Version: 0.9.10
 Release: alt1
 
 Summary: Python module for parsing and generating vCard files
@@ -37,7 +37,10 @@ components are understood in a sophisticated way.
 
 %prep
 %setup
+# fix line endings
+sed -i 's/\r$//' tests.py setup.py
 %patch1 -p1
+
 
 # remove win32 files
 rm -f vobject/win32tz.py
@@ -55,13 +58,16 @@ sed -i "s/version = attr: vobject.VERSION/version = %version/" setup.cfg
 %pyproject_run_pytest -v -k 'not test_change_tz' tests.py
 
 %files
-%doc ACKNOWLEDGEMENTS.txt LICENSE-2.0.txt README.md
+%doc ACKNOWLEDGEMENTS.txt README.md
 %_bindir/change_tz
 %_bindir/ics_diff
 %python3_sitelibdir/%modulename
 %python3_sitelibdir/%modulename-%version.dist-info
 
 %changelog
+* Tue Dec 01 2026 Anton Vyatkin <toni@altlinux.org> 0.9.10-alt1
+- New version 0.9.10.
+
 * Wed Feb 18 2026 Anton Vyatkin <toni@altlinux.org> 0.9.9-alt1
 - New version 0.9.9.
 
