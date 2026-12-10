@@ -3,7 +3,7 @@
 %def_enable clang
 
 Name: dtkdeclarative
-Version: 6.7.55
+Version: 6.7.56
 Release: alt1
 
 Summary: Widget development toolkit for Deepin
@@ -166,6 +166,9 @@ cmake --build %_cmake__builddir -j%__nprocs
 %_datadir/qtcreator/templates/wizards/projects/qml5-app-template/
 
 %changelog
+* Thu Dec 10 2026 Leontiy Volodin <lvol@altlinux.org> 6.7.56-alt1
+- New version 6.7.56.
+
 * Thu Dec 03 2026 Leontiy Volodin <lvol@altlinux.org> 6.7.55-alt1
 - New version 6.7.55.
 

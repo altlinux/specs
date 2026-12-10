@@ -3,7 +3,7 @@
 %define sover 0
 
 Name: dtklog
-Version: 6.7.55
+Version: 6.7.56
 Release: alt1
 
 Summary: Deepin tool kit log modules
@@ -131,6 +131,9 @@ DESTDIR=%buildroot cmake --install build5 --verbose
 %_dqt6_mkspecsdir/modules/qt_lib_dtklog.pri
 
 %changelog
+* Thu Dec 10 2026 Leontiy Volodin <lvol@altlinux.org> 6.7.56-alt1
+- New version 6.7.56.
+
 * Thu Dec 03 2026 Leontiy Volodin <lvol@altlinux.org> 6.7.55-alt1
 - New version 6.7.55.
 
