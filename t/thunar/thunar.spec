@@ -3,6 +3,7 @@
 %def_enable libcanberra
 %def_disable docs
 %define soname 0
+%define xfce_vers 4.20.0
 
 %if %{expand:%%{!?_without_check:%%{!?_disable_check:1}}0}
 %def_enable tests
@@ -11,7 +12,7 @@
 %endif
 
 Name: thunar
-Version: 4.21.7
+Version: 4.21.8
 Release: alt1
 
 Summary: Thunar File Manager for the Xfce Desktop Environment
@@ -27,8 +28,8 @@ Patch: %name-%version-%release.patch
 
 BuildRequires(pre): rpm-build-xfce4 >= 0.2.0 xfce4-dev-tools
 BuildRequires(pre): meson rpm-macros-meson >= 1.3.1-alt1
-BuildRequires: libxfce4panel-gtk3-devel >= 4.14.0 libxfconf-devel >= 4.12.0
-BuildRequires: libxfce4util >= 4.17.2
+BuildRequires: libxfce4panel-gtk3-devel >= %xfce_vers libxfconf-devel >= %xfce_vers
+BuildRequires: libxfce4util >= %xfce_vers
 BuildRequires: libxfce4ui-gtk3-devel >= 4.21.8
 BuildRequires: libxfce4session-client-devel >= 4.21.2
 BuildRequires: libpcre2-devel
@@ -187,6 +188,9 @@ desktop-file-install --dir %buildroot%_desktopdir \
 %endif
 
 %changelog
+* Sat Dec 12 2026 Mikhail Efremov <sem@altlinux.org> 4.21.8-alt1
+- Updated to 4.21.8.
+
 * Mon Oct 12 2026 Mikhail Efremov <sem@altlinux.org> 4.21.7-alt1
 - Updated to 4.21.7.
 
