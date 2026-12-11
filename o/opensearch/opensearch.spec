@@ -1,7 +1,7 @@
 %def_without bootstrap
 
 Name:    opensearch
-Version: 3.9.0
+Version: 3.10.1
 Release: alt1
 
 Summary: Open source distributed and RESTful search engine
@@ -132,6 +132,9 @@ fi
 %config(noreplace) %_tmpfilesdir/%name.conf
 
 %changelog
+* Fri Dec 11 2026 Andrey Cherepanov <cas@altlinux.org> 3.10.1-alt1
+- New version.
+
 * Wed Sep 30 2026 Andrey Cherepanov <cas@altlinux.org> 3.9.0-alt1
 - New version (fixes: CVE-2026-63136).
 
