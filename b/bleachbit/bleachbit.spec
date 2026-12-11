@@ -1,5 +1,5 @@
 Name:    bleachbit
-Version: 6.0.6
+Version: 6.0.7
 Release: alt1
 
 Summary: Remove unnecessary files, free space, and maintain privacy
@@ -72,6 +72,9 @@ rm -f %buildroot%_datadir/%name/Windows.py*
 %_datadir/polkit-1/actions/*.policy
 
 %changelog
+* Fri Dec 11 2026 Andrey Cherepanov <cas@altlinux.org> 6.0.7-alt1
+- New version.
+
 * Sun Oct 18 2026 Andrey Cherepanov <cas@altlinux.org> 6.0.6-alt1
 - New version.
 
