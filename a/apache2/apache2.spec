@@ -12,7 +12,7 @@
 %define macrosname %name-build
 
 Name:    apache2
-Version: 2.4.71
+Version: 2.4.72
 Release: alt1
 Epoch: 1
 
@@ -1434,6 +1434,24 @@ exit 0
 %_mandir/man8/suexec*
 
 %changelog
+* Fri Dec 11 2026 Anton Farygin <rider@altlinux.org> 1:2.4.72-alt1
+- 2.4.71 -> 2.4.72
+- Fixes:
+  * CVE-2026-58577: mod_http2 Use-After-Free in nghttp2 user_data
+  * CVE-2026-141404: mod_http2 assertion in stream setup
+  * CVE-2026-140065: mod_ssl per-directory SSLVerifyDepth bypass
+  * CVE-2026-138785: mod_http2 race condition in allocator
+  * CVE-2026-138782: mod_http2 method pseudo-header NULL pointer dereference
+  * CVE-2026-137884: mod_http2 mmap() use-after-free
+  * CVE-2026-137827: mod_http2 RCE via host name lookups
+  * CVE-2026-136280: event MPM defer_linger_chain UAF
+  * CVE-2026-135118: mod_authnz_ldap incorrect authorization with "AuthLDAPCompareDNOnServer ON" and "Require ldap-dn"
+  * CVE-2026-130902: htcacheclean escalation of privileges
+  * CVE-2026-130807: mod_ssl UAF in connection shutdown with HTTP/2
+  * CVE-2026-128881: mod_authn_socache race conditions
+  * CVE-2026-121991: mod_ssl: use after free affecting ssl_callback_SSLVerify with per-directory SSLVerifyClient
+  * CVE-2026-106165: mod_ssl HTTP/2 per-location authentication bypass
+
 * Thu Nov 12 2026 Anton Farygin <rider@altlinux.org> 1:2.4.71-alt1
 - 2.4.70 -> 2.4.71
 - Fixes:
