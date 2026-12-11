@@ -1,7 +1,7 @@
 %define goipath github.com/linuxdeepin/dde-api
 
 Name: deepin-api
-Version: 6.2.2
+Version: 6.3.0
 Release: alt1
 
 Summary: Golang bingding for dde-daemon
@@ -93,6 +93,9 @@ export GOPATH="%go_path"
 %_datadir/cmake/DDEAPI/DDEAPIConfig.cmake
 
 %changelog
+* Fri Dec 11 2026 Leontiy Volodin <lvol@altlinux.org> 6.3.0-alt1
+- New version 6.3.0.
+
 * Fri Dec 04 2026 Leontiy Volodin <lvol@altlinux.org> 6.2.2-alt1
 - New version 6.2.2.
 
