@@ -5,8 +5,8 @@
 ExcludeArch: %ix86
 
 Name: postgresql%pg_ver-%prog_name
-Version: 4.7.3
-Release: alt3
+Version: 4.7.4
+Release: alt1
 Summary: Pgpool is a connection pooling/replication server for PostgreSQL
 License: BSD
 Group: Databases
@@ -137,6 +137,10 @@ fi
 %attr(1775,root,postgres) %dir %_logdir/%sname
 
 %changelog
+* Fri Dec 11 2026 Alexei Takaseev <taf@altlinux.org> 4.7.4-alt1
+- 4.7.4 (Fixes: CVE-2026-92872, CVE-2026-92873)
+- Build for PostgreSQL 19
+
 * Mon Oct 05 2026 Alexei Takaseev <taf@altlinux.org> 4.7.3-alt3
 - Fix start in SysV-init (ALT #36161)
 
