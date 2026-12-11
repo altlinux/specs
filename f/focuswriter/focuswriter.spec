@@ -1,5 +1,5 @@
 Name:		focuswriter
-Version:	1.9.0
+Version:	1.9.1
 Release:	alt1
 Summary:	FocusWriter is a fullscreen, distraction-free word processor
 License:	GPLv3
@@ -47,6 +47,9 @@ rm -f %buildroot%_pixmapsdir/*.xpm
 %_iconsdir/hicolor/*/apps/*
 
 %changelog
+* Sat Dec 12 2026 Ilya Mashkin <oddity@altlinux.ru> 1.9.1-alt1
+- 1.9.1
+
 * Sat Feb 14 2026 Ilya Mashkin <oddity@altlinux.ru> 1.9.0-alt1
 - 1.9.0
 
