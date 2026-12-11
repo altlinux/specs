@@ -1,5 +1,5 @@
 Name: hass
-Version: 2026.12.1
+Version: 2026.12.2
 Release: alt1
 
 Summary: Home automation platform
@@ -88,6 +88,9 @@ sed -re 's,^,%%exclude ,' < rest.files > core.files
 %files -n python3-module-hass -f rest.files
 
 %changelog
+* Fri Dec 11 2026 Sergey Bolshakov <sbolshakov@altlinux.org> 2026.12.2-alt1
+- 2026.12.2 released
+
 * Wed Dec 09 2026 Sergey Bolshakov <sbolshakov@altlinux.org> 2026.12.1-alt1
 - 2026.12.1 released
 
