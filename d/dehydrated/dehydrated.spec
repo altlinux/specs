@@ -3,7 +3,7 @@
 
 Name: dehydrated
 Version: 0.7.2
-Release: alt1
+Release: alt2
 
 Summary: ACME client for signing certificates implemented in Bash
 
@@ -77,6 +77,10 @@ touch -- %buildroot%_sysconfdir/%name/conf.d/local.sh
 %pre
 %_sbindir/groupadd -r -f _%name &>/dev/null ||:
 
+# sudo use is conditional on DEHYDRATED_USER set
+%filter_from_requires /^sudo$/d
+# no-op for packaged scripts
+%filter_from_requires /^git-core$/d
 
 %files
 %doc README.md CHANGELOG LICENSE
@@ -102,6 +106,10 @@ touch -- %buildroot%_sysconfdir/%name/conf.d/local.sh
 
 
 %changelog
+* Fri Dec 11 2026 Sergey Bolshakov <sbolshakov@altlinux.org> 0.7.2-alt2
+- filtered out sudo hard requirement (closes: 61459)
+- filtered out git hard requirement (closes: 61882)
+
 * Sat Oct 04 2025 Nikolay A. Fetisov <naf@altlinux.org> 0.7.2-alt1
 - New version
   + compatibility with OpenSSL version 3.2+
