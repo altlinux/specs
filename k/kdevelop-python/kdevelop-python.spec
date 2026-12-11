@@ -18,8 +18,8 @@
 %define libkdevpythonparser libkdevpythonparser%sover
 
 Name: kdevelop-python
-Version: 26.04.3
-Release: alt5
+Version: 26.08.3
+Release: alt1
 
 Group: Development/Other
 Summary: Python 3 language plugin for KDevelop
@@ -138,6 +138,9 @@ rm -v %buildroot%_datadir/kdevappwizard/templates/django_project.tar.bz2
 %_K6lib/libkdevpythonparser.so.*
 
 %changelog
+* Fri Dec 11 2026 Sergey V Turchin <zerg@altlinux.org> 26.08.3-alt1
+- new version
+
 * Mon Sep 28 2026 Sergey V Turchin <zerg@altlinux.org> 26.04.3-alt5
 - add fix for old python
 

@@ -7,8 +7,8 @@
 %define libkdevphpparser libkdevphpparser%sover
 
 Name: kdevelop-php
-Version: 26.04.3
-Release: alt3
+Version: 26.08.3
+Release: alt1
 %K6init
 
 Group: Development/Other
@@ -118,6 +118,9 @@ Requires: %name-common >= %EVR
 %_K6lib/libkdevphpparser.so.*
 
 %changelog
+* Fri Dec 11 2026 Sergey V Turchin <zerg@altlinux.org> 26.08.3-alt1
+- new version
+
 * Thu Sep 24 2026 Sergey V Turchin <zerg@altlinux.org> 26.04.3-alt3
 - fix requires
 

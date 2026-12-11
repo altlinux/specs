@@ -2,7 +2,7 @@
 
 %add_findreq_skiplist %_K6bin/kdevplatform_shell_environment.sh
 
-%define sover 65
+%define sover 66
 %define libkdevcmakecommon libkdevcmakecommon%sover
 %define libkdevclangprivate libkdevclangprivate%sover
 %define libkdevplatformdebugger libkdevplatformdebugger%sover
@@ -21,8 +21,8 @@
 
 %define rname kdevelop
 Name: %rname
-Version: 26.04.3
-Release: alt2
+Version: 26.08.3
+Release: alt1
 Epoch: 3
 
 Summary: Cross-platform IDE for C, C++, Python, QML/JavaScript and PHP
@@ -325,6 +325,9 @@ Requires: %name-common >= %EVR
 %_K6lib/libKDevCompileAnalyzerCommon.so.*
 
 %changelog
+* Fri Dec 11 2026 Sergey V Turchin <zerg@altlinux.org> 3:26.08.3-alt1
+- new version
+
 * Tue Sep 15 2026 Sergey V Turchin <zerg@altlinux.org> 3:26.04.3-alt2
 - fix ExcludeArch
 
