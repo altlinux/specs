@@ -4,7 +4,7 @@
 %def_enable tarball
 
 Name:    gitea
-Version: 28.1.0
+Version: 28.4.0
 Release: alt1
 
 Summary: Git with a cup of tea, painless self-hosted git service
@@ -27,7 +27,7 @@ Patch2: ALT_config.patch
 Patch3: disable-strip.patch
 
 BuildRequires(pre): rpm-macros-golang
-BuildRequires: rpm-build-golang golang >= 1.27.1
+BuildRequires: rpm-build-golang golang >= 1.27.4
 %if_disabled tarball
 BuildRequires: npm >= 6.13.6-alt2 node >= 18.0.0 esbuild node-gyp go-bindata
 %endif
@@ -128,6 +128,19 @@ useradd -r -g %name -c 'Gitea daemon' \
 %_datadir/zsh/site-functions/_gitea
 
 %changelog
+* Fri Dec 11 2026 Alexey Shabalin <shaba@altlinux.org> 28.4.0-alt1
+- 28.4.0 (Fixes: CVE-2026-107686, CVE-2026-107618, CVE-2026-110311,
+  CVE-2026-97204, CVE-2026-110494, CVE-2026-105964, CVE-2026-105661,
+  CVE-2026-109553, CVE-2026-104627, CVE-2026-118389, CVE-2026-113429,
+  CVE-2026-116296, CVE-2026-112887, CVE-2026-119533, CVE-2026-118394,
+  CVE-2026-119627, CVE-2026-118504, CVE-2026-114199, CVE-2026-117649,
+  CVE-2026-117677, CVE-2026-118395, CVE-2026-117646, CVE-2026-119441,
+  CVE-2026-117635, CVE-2026-116289, CVE-2026-120263, CVE-2026-117685,
+  CVE-2026-119625, CVE-2026-123006, CVE-2026-125423, CVE-2026-120725,
+  CVE-2026-128365, CVE-2026-120991, CVE-2026-129337, CVE-2026-125617,
+  CVE-2026-126338, CVE-2026-128359, CVE-2026-123065, CVE-2026-123638,
+  CVE-2026-118535, CVE-2026-123009, CVE-2026-123002, CVE-2026-129525).
+
 * Mon Oct 12 2026 Alexey Shabalin <shaba@altlinux.org> 28.1.0-alt1
 - 28.1.0 (Fixes: CVE-2026-105268, CVE-2026-105267, CVE-2026-104633,
   CVE-2026-104632, CVE-2026-104626, CVE-2026-103670, CVE-2026-103667,
