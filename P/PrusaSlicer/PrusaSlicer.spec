@@ -4,7 +4,7 @@
 
 Name: PrusaSlicer
 Summary: G-code generator for 3D printers (RepRap, Makerbot, Ultimaker etc.)
-Version: 2.9.7
+Version: 2.9.8
 Release: alt1
 License: AGPL-3.0-only
 Group: Engineering
@@ -26,6 +26,7 @@ Patch30: PrusaSlicer-2.9.2-boost-1.88.patch
 Patch31: PrusaSlicer-2.9.3-boost-1.89.0-asio.patch
 Patch32: PrusaSlicer-2.9.3-boost-1.89.patch
 
+# can't build due to OOM errors
 ExcludeArch: %ix86
 
 Provides: prusa-slicer
@@ -170,6 +171,9 @@ popd
 %doc README.md doc/
 
 %changelog
+* Fri Dec 11 2026 Valery Zabrovsky <brow@altlinux.org> 2.9.8-alt1
+- New version 2.9.8.
+
 * Tue Nov 03 2026 Valery Zabrovsky <brow@altlinux.org> 2.9.7-alt1
 - New version 2.9.7.
 
