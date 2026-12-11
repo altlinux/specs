@@ -6,7 +6,7 @@
 
 Name: kf6-%rname
 Version: 6.32.0
-Release: alt2
+Release: alt3
 %K6init no_altplace
 
 Group: System/Libraries
@@ -181,6 +181,9 @@ mkdir -p %buildroot/%_K6data/kio/servicemenus/
 
 
 %changelog
+* Thu Dec 10 2026 Dmitrii Fomchenkov <sirius@altlinux.org> 6.32.0-alt3
+- update
+
 * Wed Nov 18 2026 Dmitrii Fomchenkov <sirius@altlinux.org> 6.32.0-alt2
 - update
 
