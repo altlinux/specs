@@ -5,7 +5,7 @@
 
 Name:    gitea
 Version: 28.4.0
-Release: alt1
+Release: alt2
 
 Summary: Git with a cup of tea, painless self-hosted git service
 
@@ -74,7 +74,7 @@ export LDFLAGS="-X %import_path/modules/setting.CustomConf=%_sysconfdir/%name/ap
 # msteinert/pam builds with -std=c99, so cgo fails to resolve C.RTLD_NEXT.
 # Passing CGO_CFLAGS on the make command line overrides the "?=" default
 # in Gitea's Makefile; keep "go env CGO_CFLAGS" so -O2 -g are not lost.
-TAGS="bindata timetzdata sqlite sqlite_unlock_notify pam" GITEA_VERSION=%version \
+TAGS="bindata timetzdata sqlite_mattn sqlite_unlock_notify pam" GITEA_VERSION=%version \
 %make CGO_CFLAGS="$(go env CGO_CFLAGS) -D_GNU_SOURCE" all
 
 %install
@@ -128,6 +128,10 @@ useradd -r -g %name -c 'Gitea daemon' \
 %_datadir/zsh/site-functions/_gitea
 
 %changelog
+* Fri Dec 11 2026 Alexey Shabalin <shaba@altlinux.org> 28.4.0-alt2
+- Rebuild: alt1 mislabeled 28.1.0 as 28.4.0; this build has the real 28.4.0.
+- Build with the mattn sqlite driver.
+
 * Fri Dec 11 2026 Alexey Shabalin <shaba@altlinux.org> 28.4.0-alt1
 - 28.4.0 (Fixes: CVE-2026-107686, CVE-2026-107618, CVE-2026-110311,
   CVE-2026-97204, CVE-2026-110494, CVE-2026-105964, CVE-2026-105661,
