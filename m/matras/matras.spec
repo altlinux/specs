@@ -1,6 +1,6 @@
 Name: matras
 Version: 1.0.1
-Release: alt1
+Release: alt2
 Summary: Native Mattermost client for GNOME
 License: GPL-3.0-only
 Group: Networking/Instant messaging
@@ -10,6 +10,8 @@ ExcludeArch: %ix86
 
 Source: %name-%version.tar
 Source1: vendor.tar
+
+Patch: matras-1.0.1-alt-crate-nix-loongarch64.patch
 
 BuildRequires(pre): rpm-macros-rust
 BuildRequires: rpm-build-rust
@@ -34,6 +36,9 @@ and calls.
 %rust_prep
 %autopatch -p 1
 
+sed -i -e 's/"files":{[^}]*}/"files":{}/' \
+     ./vendor/nix/.cargo-checksum.json
+
 %build
 # libopus workaround
 export CMAKE_POLICY_VERSION_MINIMUM=3.5
@@ -56,5 +61,8 @@ install -Dpm644 data/icons/hicolor/scalable/apps/ru.toxblh.Matras.svg \
 %doc README.md LICENSE
 
 %changelog
+* Fri Dec 12 2026 Ilya Sorochan <k0tran@altlinux.org> 1.0.1-alt2
+- NMU: add patch for fixing nix crate FTBFS on loongarch64.
+
 * Fri Oct 23 2026 Vasiliy Doylov <neko@altlinux.org> 1.0.1-alt1
 - Initial build for ALT.
