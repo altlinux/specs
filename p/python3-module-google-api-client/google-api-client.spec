@@ -3,7 +3,7 @@
 %def_with python3
 
 Name: python3-module-%oname
-Version: 2.204.0
+Version: 2.204.1
 Release: alt1
 Summary: Google API Client Library for Python
 License: Apache-2.0
@@ -58,6 +58,9 @@ rm -f docs/build
 %doc docs/*
 
 %changelog
+* Fri Dec 11 2026 Andrey Cherepanov <cas@altlinux.org> 2.204.1-alt1
+- New version.
+
 * Thu Dec 10 2026 Andrey Cherepanov <cas@altlinux.org> 2.204.0-alt1
 - New version.
 
