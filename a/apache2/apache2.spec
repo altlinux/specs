@@ -13,7 +13,7 @@
 
 Name:    apache2
 Version: 2.4.72
-Release: alt1
+Release: alt2
 Epoch: 1
 
 License: %asl
@@ -1434,6 +1434,9 @@ exit 0
 %_mandir/man8/suexec*
 
 %changelog
+* Fri Dec 11 2026 Anton Farygin <rider@altlinux.org> 1:2.4.72-alt2
+- restored the ALT apachectl patch lost during the 2.4.72 merge
+
 * Fri Dec 11 2026 Anton Farygin <rider@altlinux.org> 1:2.4.72-alt1
 - 2.4.71 -> 2.4.72
 - Fixes:
