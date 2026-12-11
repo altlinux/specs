@@ -4,7 +4,7 @@
 %set_verify_elf_method strict,lint=relaxed
 
 Name: rclone
-Version: 1.76.0
+Version: 1.76.1
 Release: alt1
 Summary: "rsync" for cloud storage
 License: MIT
@@ -81,6 +81,9 @@ diff COPYING /tmp/COPYING
 %_datadir/zsh/site-functions/_%name
 
 %changelog
+* Fri Dec 11 2026 Mikhail Gordeev <obirvalger@altlinux.org> 1.76.1-alt1
+- new version 1.76.1
+
 * Mon Nov 09 2026 Mikhail Gordeev <obirvalger@altlinux.org> 1.76.0-alt1
 - new version 1.76.0
 
