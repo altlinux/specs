@@ -1,7 +1,7 @@
 %define  modulename python-markdown-math
 
 Name:    python3-module-markdown-math
-Version: 0.9
+Version: 0.10
 Release: alt1
 
 Summary: Math extension for Python-Markdown
@@ -39,6 +39,9 @@ subst 's/^license.*/license={text="BSD-3-Clause"}/' pyproject.toml
 %python3_sitelibdir/python_markdown_math-%version.dist-info
 
 %changelog
+* Fri Dec 11 2026 Andrey Cherepanov <cas@altlinux.org> 0.10-alt1
+- New version.
+
 * Fri Apr 11 2025 Andrey Cherepanov <cas@altlinux.org> 0.9-alt1
 - New version.
 - Use %%pyproject_build.
