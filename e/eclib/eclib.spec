@@ -3,7 +3,7 @@
 %define soname 16
 
 Name: eclib
-Version: 20261021
+Version: 20261210
 Release: alt1
 
 Summary: Tools for create the elliptic curve database
@@ -13,7 +13,8 @@ Group: Sciences/Mathematics
 Url: https://homepages.warwick.ac.uk/~masgaj/mwrank/
 VCS: https://github.com/JohnCremona/eclib
 
-Source: https://github.com/JohnCremona/eclib/releases/download/%version/%name-%version.tar.bz2
+# Source-url: https://github.com/JohnCremona/eclib/releases/download/%version/%name-%version.tar.bz2
+Source: %name-%version.tar
 Patch0: %name-%version-%release.patch
 Patch1: ax_boost_base-loongarch64.patch
 
@@ -112,6 +113,9 @@ make check LD_LIBRARY_PATH=%buildroot%_libdir
 %_man1dir/mwrank.1*
 
 %changelog
+* Fri Dec 11 2026 Leontiy Volodin <lvol@altlinux.org> 20261210-alt1
+- New version 20261210.
+
 * Wed Dec 02 2026 Leontiy Volodin <lvol@altlinux.org> 20261021-alt1
 - New version 20261021.
 
