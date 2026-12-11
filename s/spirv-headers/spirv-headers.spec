@@ -1,8 +1,8 @@
-%define git 29981f6
+%define git fb13794
 
 Name: spirv-headers
 Version: 1.5.5
-Release: alt26.g%{git}
+Release: alt27.g%{git}
 Epoch: 2
 
 Summary: machine-readable files for the SPIR-V Registry
@@ -46,6 +46,9 @@ includes:
 %_datadir/pkgconfig/*.pc
 
 %changelog
+* Thu Dec 10 2026 L.A. Kostis <lakostis@altlinux.ru> 2:1.5.5-alt27.gfb13794
+- Updated to GIT fb13794 (for spirv-tools v2026.5).
+
 * Thu Sep 10 2026 L.A. Kostis <lakostis@altlinux.ru> 2:1.5.5-alt26.g29981f6
 - Updated to GIT 29981f6 (for sdk 1.4.357.0).
 

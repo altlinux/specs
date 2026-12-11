@@ -1,5 +1,5 @@
 Name: vulkan
-Version: 1.4.357.0
+Version: 1.4.369
 Release: alt1
 Summary: Khronos group Vulkan API SDK
 
@@ -22,9 +22,9 @@ BuildRequires: wayland-devel libwayland-server-devel libwayland-client-devel lib
 # strict requires due internal dependency
 BuildRequires: vulkan-headers = %version
 BuildRequires: vulkan-registry = %version
-BuildRequires: glslang-devel = 16.4.0
-BuildRequires: libspirv-tools-devel >= 2026.3-alt0.1
-BuildRequires: spirv-headers >= 1.5.5-alt26
+BuildRequires: glslang-devel = 16.7.0
+BuildRequires: libspirv-tools-devel >= 2026.5-alt0.1
+BuildRequires: spirv-headers >= 1.5.5-alt27
 # -layers need it
 BuildRequires: vulkan-utility-libraries-devel = %version librobin-hood-hashing-devel
 # -tools need it
@@ -173,6 +173,19 @@ rm -rf %buildroot%_libdir/*.a ||:
 %dir %_datadir/vulkan/implicit_layer.d
 
 %changelog
+* Thu Dec 10 2026 L.A. Kostis <lakostis@altlinux.ru> 1.4.369-alt1
+- Updated to v1.4.369:
+  + vulkan-loader: Updated to bdeb6dc40f
+  + vulkan-tools: Updated to 8162e26e3e
+  + vulkan-layers: Updated to 6ca326f85c
+
+* Thu Dec 10 2026 L.A. Kostis <lakostis@altlinux.ru> 1.4.363.0-alt1
+- BR: bump version requires
+- Updated to vulkan-sdk-1.4.363:
+  + vulkan-loader: Updated to fa218055ff
+  + vulkan-tools: Updated to 6fe2055cf2
+  + vulkan-layers: Updated to 317cff0608 (vulkan-sdk-1.4.363.1 actually).
+
 * Thu Sep 10 2026 L.A. Kostis <lakostis@altlinux.ru> 1.4.357.0-alt1
 - BR:
   + Bump version requires

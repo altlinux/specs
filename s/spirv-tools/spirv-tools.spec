@@ -5,7 +5,7 @@
 %define optflags_lto %nil
 
 Name: spirv-tools
-Version: 2026.3
+Version: 2026.5
 Release: alt0.1
 Epoch: 1
 
@@ -96,6 +96,9 @@ ninja \
 %_datadir/cmake/SPIRV-Tools*
 
 %changelog
+* Thu Dec 10 2026 L.A. Kostis <lakostis@altlinux.ru> 1:2026.5-alt0.1
+- Updated to 2026.5.
+
 * Thu Sep 10 2026 L.A. Kostis <lakostis@altlinux.ru> 1:2026.3-alt0.1
 - Updated to 2026.3 (for sdk 1.4.357.0).
 
