@@ -10,7 +10,7 @@
 %endif
 
 Name: python3-module-%pypi_name
-Version: 0.0.113
+Version: 0.0.118
 Release: alt1
 
 Summary: An analysis tool for Python that blurs the line between testing and type systems
@@ -64,6 +64,9 @@ export PYTHONHASHSEED=0
 %python3_sitelibdir/_crosshair_tracers.*.so
 
 %changelog
+* Sat Dec 12 2026 Anton Zhukharev <ancieg@altlinux.org> 0.0.118-alt1
+- Updated to 0.0.118.
+
 * Sat Nov 14 2026 Anton Zhukharev <ancieg@altlinux.org> 0.0.113-alt1
 - Updated to 0.0.113.
 
