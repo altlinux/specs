@@ -6,7 +6,7 @@
 %define _libexecdir %_prefix/libexec
 
 Name: deepin-daemon
-Version: 6.2.2
+Version: 6.3.0
 Release: alt1
 Epoch: 2
 
@@ -144,7 +144,28 @@ rm -rf %buildroot%_sysconfdir/pulse/daemon.conf.d/10-deepin.conf
 mkdir -p %buildroot%_sysconfdir/deepin/daemon/
 touch %buildroot%_sysconfdir/deepin/daemon/resource-control.json
 
+mkdir -p %buildroot%_localstatedir/%repo/
+mkdir -p %buildroot%_cachedir/image-blur/
+mkdir -p %buildroot%_cachedir/deepin/%repo/
+mkdir -p %buildroot%_cachedir/wallpapers/custom-wallpapers/
+mkdir -p %buildroot%_cachedir/wallpapers/custom-solidwallpapers/
+install -Dm644 rpm/deepin-daemon.sysusers %buildroot%_sysusersdir/deepin-daemon.sysusers
+
 %find_lang %repo
+
+%pre
+getent group deepin-daemon >/dev/null || groupadd -r deepin-daemon
+getent passwd deepin-daemon >/dev/null || \
+    useradd -r -g deepin-daemon \
+    -d %_localstatedir/%repo \
+    -d %_cachedir/image-blur \
+    -d %_cachedir/deepin/%repo \
+    -d %_cachedir/wallpapers \
+    -d %_cachedir/wallpapers/custom-wallpapers \
+    -d %_cachedir/wallpapers/custom-solidwallpapers \
+    -s /sbin/nologin \
+    -c "Deepin Daemon" deepin-daemon
+exit 0
 
 %files -f %repo.lang
 %doc README.md LICENSE debian/changelog
@@ -154,6 +175,13 @@ touch %buildroot%_sysconfdir/deepin/daemon/resource-control.json
 %dir %_sysconfdir/deepin/daemon/
 %config(noreplace) %_sysconfdir/deepin/daemon/resource-control.json
 %config %_sysconfdir/pam.d/deepin-auth-keyboard
+%_sysusersdir/deepin-daemon.sysusers
+%attr(755,%name,%name) %_localstatedir/%repo/
+%attr(755,%name,%name) %_cachedir/image-blur/
+%attr(755,%name,%name) %_cachedir/deepin/%repo/
+%attr(755,%name,%name) %dir %_cachedir/wallpapers/
+%attr(755,%name,%name) %_cachedir/wallpapers/custom-wallpapers
+%attr(755,%name,%name) %_cachedir/wallpapers/custom-solidwallpapers
 %prefix/lib/%name/
 %dir %_libexecdir/deepin/
 %_libexecdir/deepin/dde-session-daemon
@@ -199,6 +227,10 @@ touch %buildroot%_sysconfdir/deepin/daemon/resource-control.json
 %_datadir/lightdm/lightdm.conf.d/60-deepin.conf
 
 %changelog
+* Fri Dec 11 2026 Leontiy Volodin <lvol@altlinux.org> 2:6.3.0-alt1
+- New version 6.3.0.
+- Fixed permissions.
+
 * Fri Dec 04 2026 Leontiy Volodin <lvol@altlinux.org> 2:6.2.2-alt1
 - New version 6.2.2.
 
