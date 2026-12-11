@@ -2,7 +2,7 @@
 %define _stripped_files_terminate_build 1
 
 Name: luks-nuker
-Version: 0.1.3
+Version: 0.2.0
 Release: alt1
 
 Summary: Add support to a password that nukes your cryptsetup.
@@ -12,6 +12,7 @@ URL: http://git.altlinux.org/people/ved/public/luks-nuker.git
 VCS: git://git.altlinux.org/people/ved/public/luks-nuker.git
 
 Source: %name-%version.tar
+Patch0: transition-luks-nuker.patch
 
 Requires: cryptsetup
 
@@ -23,6 +24,7 @@ Add support to a password that nukes your cryptsetup everywhere you want.
 
 %prep
 %setup
+%patch0 -p1
 
 %build
 %make_build
@@ -36,6 +38,10 @@ Add support to a password that nukes your cryptsetup everywhere you want.
 %doc README
 
 %changelog
+* Wed Dec 09 2026 Egor Shestakov <ved@altlinux.org> 0.2.0-alt1
+- Deprecate luks-nuker modes (keep only redirect mode).
+- Add a loaded directive support (does nothing here, yet).
+
 * Mon Dec 07 2026 Egor Shestakov <ved@altlinux.org> 0.1.3-alt1
 - Don't confirm nuking.
 
