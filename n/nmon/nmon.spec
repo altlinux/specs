@@ -1,5 +1,5 @@
 Name: nmon
-Version: 16s
+Version: 16t
 Release: alt1
 
 Summary: IBM nmon - system monitor
@@ -38,6 +38,9 @@ install -pm755 nmon %buildroot%_bindir
 %_bindir/*
 
 %changelog
+* Thu Dec 10 2026 Andrey Bergman <vkni@altlinux.org> 16t-alt1
+- Version update.
+
 * Tue Nov 25 2025 Andrey Bergman <vkni@altlinux.org> 16s-alt1
 - Version update.
 
