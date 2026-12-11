@@ -12,7 +12,7 @@
 %def_enable check
 
 Name: %_name
-Version: %ver_major.8
+Version: %ver_major.9
 Release: alt1
 
 Summary: Warpinator - send and receive files across a local network
@@ -83,6 +83,9 @@ Warpinator is a GTK+3 app to send and receive files across a local network.
 %doc README* debian/changelog
 
 %changelog
+* Fri Dec 11 2026 Yuri N. Sedunov <aris@altlinux.org> 2.0.9-alt1
+- 2.0.9
+
 * Wed Nov 25 2026 Yuri N. Sedunov <aris@altlinux.org> 2.0.8-alt1
 - 2.0.8
 
