@@ -1,5 +1,5 @@
 Name: librevenge
-Version: 0.0.6
+Version: 0.0.7
 Release: alt1
 
 Summary: A base library for writing document import filters
@@ -73,6 +73,9 @@ export LD_LIBRARY_PATH=%buildroot%_libdir${LD_LIBRARY_PATH:+:${LD_LIBRARY_PATH}}
 %doc docs/doxygen/html
 
 %changelog
+* Thu Dec 10 2026 Yuri N. Sedunov <aris@altlinux.org> 0.0.7-alt1
+- 0.0.7
+
 * Mon Jul 06 2026 Yuri N. Sedunov <aris@altlinux.org> 0.0.6-alt1
 - 0.0.6
 

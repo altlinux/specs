@@ -1,6 +1,6 @@
 
 Name: libcdr
-Version: 0.1.9
+Version: 0.1.11
 Release: alt1
 
 Summary: A library providing ability to interpret and import Corel Draw drawings
@@ -13,7 +13,9 @@ Source: %name-%version.tar
 Vcs: https://github.com/LibreOffice/libcdr.git
 
 BuildRequires: gcc-c++
-BuildRequires: pkgconfig(librevenge-0.0) >= 0.0.1 pkgconfig(librevenge-generators-0.0) pkgconfig(librevenge-stream-0.0)
+BuildRequires: pkgconfig(librevenge-0.0) >= 0.0.1
+BuildRequires: pkgconfig(librevenge-generators-0.0)
+BuildRequires: pkgconfig(librevenge-stream-0.0)
 BuildRequires: pkgconfig(lcms2)
 BuildRequires: pkgconfig(zlib)
 BuildRequires: pkgconfig(icu-i18n)
@@ -85,6 +87,9 @@ mkdir -p m4
 %_bindir/*
 
 %changelog
+* Thu Dec 10 2026 Yuri N. Sedunov <aris@altlinux.org> 0.1.11-alt1
+- 0.1.11
+
 * Mon Jul 06 2026 Yuri N. Sedunov <aris@altlinux.org> 0.1.9-alt1
 - 0.1.9
 
