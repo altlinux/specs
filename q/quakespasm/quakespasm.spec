@@ -1,5 +1,5 @@
 Name: quakespasm
-Version: 0.96.3
+Version: 0.97.0
 Release: alt1
 
 Summary: Quake engine
@@ -52,6 +52,9 @@ install -pm644 %SOURCE1 %buildroot%docdir/
 %docdir/README.maintainer
 
 %changelog
+* Thu Dec 10 2026 Andrey Bergman <vkni@altlinux.org> 0.97.0-alt1
+- Version update.
+
 * Sat Aug 24 2024 Andrey Bergman <vkni@altlinux.org> 0.96.3-alt1
 - Version update.
 
