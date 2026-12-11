@@ -5,7 +5,7 @@
 %def_with check
 
 Name: python3-module-%pypi_name
-Version: 0.23.0
+Version: 0.24.0
 Release: alt1
 
 Summary: Ultra fast asyncio event loop
@@ -15,17 +15,12 @@ Url: https://pypi.org/project/uvloop/
 Vcs: https://github.com/MagicStack/uvloop
 
 Source0: %name-%version.tar
-Source1: %pyproject_deps_config_name
 Patch0: %name-%version-alt.patch
 
-# manually manage runtime dependencies with metadata
-AutoReq: yes, nopython3
-%pyproject_runtimedeps_metadata
-BuildRequires(pre): rpm-build-pyproject
-%pyproject_builddeps_build
+%pyproject_configure_pypi_package
+BuildRequires(pre): rpm-build-pyproject >= 0.3.0
 BuildRequires: libuv-devel
 %if_with check
-%pyproject_builddeps_metadata_extra test
 BuildRequires: /proc
 BuildRequires: /dev/pts
 %endif
@@ -37,8 +32,7 @@ uvloop is implemented in Cython and uses libuv under the hood.
 %prep
 %setup
 %autopatch -p1
-%pyproject_deps_resync_build
-%pyproject_deps_resync_metadata
+%pyproject_setup_deps
 
 %build
 %global build_option "build_ext", "--cython-always","--use-system-libuv"
@@ -48,7 +42,7 @@ uvloop is implemented in Cython and uses libuv under the hood.
 %install
 %pyproject_install
 # Do not package a module for testing.
-%__rm %buildroot%python3_sitelibdir/%mod_name/_testbase.py
+rm -v %buildroot%python3_sitelibdir/%mod_name/_testbase.py
 
 %check
 rm -rf %mod_name
@@ -59,6 +53,9 @@ rm -rf %mod_name
 %python3_sitelibdir/%{pyproject_distinfo %pypi_name}/
 
 %changelog
+* Fri Dec 11 2026 Anton Zhukharev <ancieg@altlinux.org> 0.24.0-alt1
+- Updated to 0.24.0.
+
 * Thu Oct 01 2026 Anton Zhukharev <ancieg@altlinux.org> 0.23.0-alt1
 - Updated to 0.23.0.
 
@@ -90,7 +87,7 @@ rm -rf %mod_name
 * Tue Nov 07 2023 Anton Zhukharev <ancieg@altlinux.org> 0.19.0-alt1
 - Updated to 0.19.0.
 
-* Sun Nov 07 2023 Anton Zhukharev <ancieg@altlinux.org> 0.18.0-alt1
+* Tue Nov 07 2023 Anton Zhukharev <ancieg@altlinux.org> 0.18.0-alt1
 - Updated to 0.18.0.
 
 * Sun Oct 15 2023 Anton Zhukharev <ancieg@altlinux.org> 0.17.0-alt2
