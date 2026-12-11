@@ -14,7 +14,7 @@
 
 Name: firefox
 Version: 162.0
-Release: alt1
+Release: alt2
 
 Summary: Fast, private and secure web browser
 Summary(ru_RU.UTF-8): Быстрый, приватный и безопасный браузер
@@ -128,6 +128,7 @@ BuildRequires: python3(hamcrest)
 BuildRequires: python3(pip)
 BuildRequires: python3(setuptools)
 BuildRequires: python3(sqlite3)
+BuildRequires: python3(typing_extensions)
 # Rust requires
 BuildRequires: /proc
 
@@ -388,6 +389,9 @@ rm -rf -- \
 %config(noreplace) %_sysconfdir/firefox/defaults/pref/all-privacy.js
 
 %changelog
+* Fri Dec 11 2026 Ajrat Makhmutov <rauty@altlinux.org> 162.0-alt2
+- Fix FTBFS on p11: require typing_extensions for mach.
+
 * Tue Dec 08 2026 Ajrat Makhmutov <rauty@altlinux.org> 162.0-alt1
 - New version.
 - Fixes:
