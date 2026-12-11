@@ -1,6 +1,6 @@
 %global import_path github.com/cli/cli
 Name:     github-cli
-Version:  2.106.1
+Version:  2.107.0
 Release:  alt1
 
 Summary:  GitHub's official command line tool
@@ -47,6 +47,9 @@ cp -a share/man -T %buildroot/%_mandir
 %doc *.md
 
 %changelog
+* Fri Dec 11 2026 Mikhail Gordeev <obirvalger@altlinux.org> 2.107.0-alt1
+- new version 2.107.0
+
 * Fri Dec 04 2026 Mikhail Gordeev <obirvalger@altlinux.org> 2.106.1-alt1
 - new version 2.106.1
 
