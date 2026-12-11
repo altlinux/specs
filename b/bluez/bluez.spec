@@ -7,7 +7,7 @@
 %def_enable obex
 %def_enable btpclient
 # since 5.44 the following tools marked as deprecated:
-# hciattach hciconfig hcitool rfcomm sdptool ciptool gatttool
+# hciattach hciconfig hcitool rfcomm sdptool ciptool
 %def_enable deprecated
 %def_enable experimental
 %ifarch %e2k %ix86 %arm mipsel
@@ -17,7 +17,7 @@
 %endif
 
 Name: bluez
-Version: 5.87
+Version: 5.88
 Release: alt1
 
 Summary: Bluetooth utilities
@@ -85,8 +85,9 @@ BTP specification can be found in auto-pts project repository:
 https://github.com/intel/auto-pts The auto-pts is an automation framework for
 PTS Bluetooth testing tool provided by Bluetooth SIG.
 
-See https://docs.zephyrproject.org/latest/guides/bluetooth/index.html for full
-documentation about how to use this test.
+See
+https://github.com/auto-pts/auto-pts/blob/master/autopts/ptsprojects/bluez/README.md
+for full documentation about how to use this test.
 
 %package mpris-proxy
 Summary: Bluetooth mpris proxy
@@ -155,7 +156,6 @@ export MISC_CFLAGS="%optflags %(getconf LFS_CFLAGS)"
 
 %install
 %makeinstall_std
-%{?_enable_deprecated:install -m755 attrib/gatttool %buildroot%_bindir/}
 %{?_enable_btpclient:install -m755 client/btpclient/{btpclient,btpclientctl} %buildroot%_bindir/}
 %{?_enable_obex:install -m755 tools/obexctl %buildroot%_bindir/}
 install -m755 tools/bneptest %buildroot%_bindir/
@@ -219,7 +219,6 @@ fi
 %{?_enable_obex:%_bindir/obexctl}
 %if_enabled deprecated
 %_bindir/ciptool
-%_bindir/gatttool
 %_bindir/hciattach
 %_bindir/hciconfig
 %_bindir/hcitool
@@ -282,6 +281,11 @@ fi
 %endif
 
 %changelog
+* Fri Dec 11 2026 L.A. Kostis <lakostis@altlinux.ru> 5.88-alt1
+- 5.88.
+- btpclient: update links in description (closes #60154).
+- Remove legacy gatttool (no users left, upstream decision).
+
 * Mon Aug 03 2026 L.A. Kostis <lakostis@altlinux.ru> 5.87-alt1
 - 5.87.
 - Fix btpclient install.
