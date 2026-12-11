@@ -1,5 +1,5 @@
 Name: alt-tasks
-Version: 0.12.1
+Version: 0.12.2
 Release: alt1
 
 Summary: Utility for observing ALT Linux tasks
@@ -38,6 +38,9 @@ cp COPYING readme.txt %{buildroot}%{_defaultdocdir}/%{name}
 # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
 %changelog
+* Fri Dec 11 2026 Alexey Appolonov <alexey@altlinux.org> 0.12.2-alt1
+- Fixed incorrect time display when using custom format.
+
 * Fri Jan 23 2026 Alexey Appolonov <alexey@altlinux.org> 0.12.1-alt1
 - A correct handling of a couple of special situations in which a task ID has
   been specified.
