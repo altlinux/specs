@@ -23,7 +23,7 @@
 %def_disable check
 
 Name: %_name-good%api_ver
-Version: %ver_major.9
+Version: %ver_major.10
 Release: alt1
 
 Summary: A set of GStreamer plugins considered good
@@ -144,6 +144,10 @@ sed -i -E 's/^static const GstV4l2.* ([^[ ]*) = \{$/#define \1 {/;T;:a;s/$/\\/;n
 %endif
 
 %changelog
+* Fri Dec 11 2026 Yuri N. Sedunov <aris@altlinux.org> 1.28.10-alt1
+- 1.28.10 (fixed CVE-2026-145199, CVE-2026-145195, CVE-2026-135214,
+  CVE-2026-135216)
+
 * Sat Nov 07 2026 Yuri N. Sedunov <aris@altlinux.org> 1.28.9-alt1
 - 1.28.9 (fixed CVE-2026-119610)
 

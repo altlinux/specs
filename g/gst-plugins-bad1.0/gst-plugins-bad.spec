@@ -46,7 +46,7 @@
 %def_disable doc
 
 Name: %_name-bad%api_ver
-Version: %ver_major.9
+Version: %ver_major.10
 Release: alt1
 
 Summary: A set of GStreamer plugins that need more quality
@@ -245,6 +245,10 @@ This package contains documentation for GStreamer Bad Plug-ins.
 %endif
 
 %changelog
+* Fri Dec 11 2026 Yuri N. Sedunov <aris@altlinux.org> 1.28.10-alt1
+- 1.28.10 (fixed CVE-2026-145196, CVE-2026-135217, CVE-2026-135215,
+  CVE-2026-125674)
+
 * Sat Nov 07 2026 Yuri N. Sedunov <aris@altlinux.org> 1.28.9-alt1
 - 1.28.9 (fixed CVE-2026-116611, CVE-2026-121601, CVE-2026-121611)
 

@@ -17,7 +17,7 @@
 %def_disable check
 
 Name: %_name-ugly%api_ver
-Version: %ver_major.9
+Version: %ver_major.10
 Release: alt1
 
 Summary: A set of encumbered GStreamer plugins
@@ -101,6 +101,9 @@ collection.
 %endif
 
 %changelog
+* Fri Dec 11 2026 Yuri N. Sedunov <aris@altlinux.org> 1.28.10-alt1
+- 1.28.10
+
 * Sat Nov 07 2026 Yuri N. Sedunov <aris@altlinux.org> 1.28.9-alt1
 - 1.28.9
 
