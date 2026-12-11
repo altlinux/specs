@@ -81,7 +81,7 @@
 
 
 Name: gpupdate
-Version: 0.16.5
+Version: 0.16.6
 Release: alt1
 
 Summary: GPT applier
@@ -312,6 +312,11 @@ fi
 %doc doc
 
 %changelog
+* Fri Dec 11 2026 Valery Sinelnikov <greh@altlinux.org> 0.16.6-alt1
+- Preserve unrelated Machine KDE settings and restore withdrawn assignments.
+- Retain localized registry keys across dconf compilation and profile reads.
+- Fix first-login user directory ownership and expand DesktopDir only on demand.
+
 * Mon Dec 07 2026 Valery Sinelnikov <greh@altlinux.org> 0.16.5-alt1
 - Use effective dconf profiles by default and add policy-only registry inputs.
 - Restore original Control, GSettings and browser settings on policy withdrawal.
