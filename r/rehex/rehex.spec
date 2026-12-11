@@ -1,5 +1,7 @@
+%define xdg_name vnd.solemnwarning.rehex
+
 Name: rehex
-Version: 0.64.0
+Version: 0.65.0
 Release: alt1
 
 Summary: Reverse Engineers' Hex Editor
@@ -84,7 +86,12 @@ sed -i "s|/usr/lib/rehex/</code></li>|%_libdir/rehex/</code>)</li>|" help/pages/
 %_datadir/%name
 %_desktopdir/%name.desktop
 %_iconsdir/hicolor/*/apps/%name.png
+%_iconsdir/hicolor/*/mimetypes/application-%xdg_name-workspace.png
+%_datadir/mime/packages/%name-workspace.xml
 
 %changelog
+* Fri Dec 11 2026 Alexander Kovalev <alexvk@altlinux.org> 0.65.0-alt1
+- New version 0.65.0.
+
 * Sun Jul 12 2026 Alexander Kovalev <alexvk@altlinux.org> 0.64.0-alt1
 - Initial build for ALT.
