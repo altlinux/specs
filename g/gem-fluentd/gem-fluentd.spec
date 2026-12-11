@@ -1,12 +1,9 @@
 %define        _unpackaged_files_terminate_build 1
-%def_enable    check
-%def_enable    doc
-%def_enable    devel
 %define        gemname fluentd
 
 Name:          gem-fluentd
-Version:       1.19.2
-Release:       alt1.1
+Version:       1.20.1
+Release:       alt1
 Summary:       Fluentd: Unified Logging Layer (project under CNCF)
 License:       Apache-2.0
 Group:         Development/Ruby
@@ -16,9 +13,10 @@ Packager:      Ruby Maintainers Team <ruby@packages.altlinux.org>
 BuildArch:     noarch
 
 Source:        %name-%version.tar
-Autoprov:      yes,noruby
-Autoreq:       yes,noruby
-BuildRequires(pre): rpm-build-ruby
+
+BuildRequires(pre): rpm-build-baltix
+%baltix_with_parts doc,devel,exec,check
+%{?_enable_doc:BuildRequires: gem(rdoc)}
 %if_enabled check
 BuildRequires: gem(async-http) >= 0.86
 BuildRequires: gem(aws-sdk-core) >= 3.191
@@ -32,12 +30,13 @@ BuildRequires: gem(csv) >= 3.2
 BuildRequires: gem(drb) >= 2.2
 BuildRequires: gem(flexmock) >= 2.0
 BuildRequires: gem(http_parser.rb) >= 0.5.1
+BuildRequires: gem(json) >= 2.21
 BuildRequires: gem(logger) >= 1.6
 BuildRequires: gem(msgpack) >= 1.3.1
 BuildRequires: gem(net-http) >= 0.8
 BuildRequires: gem(oj) >= 2.14
 BuildRequires: gem(ostruct) >= 0.6
-BuildRequires: gem(parallel_tests) >= 0.15.3
+BuildRequires: gem(parallel_tests) >= 3.7.0
 BuildRequires: gem(rake) >= 13.0
 BuildRequires: gem(rexml) >= 3.2
 BuildRequires: gem(rr) >= 3.0
@@ -47,60 +46,59 @@ BuildRequires: gem(simplecov) >= 0.7
 BuildRequires: gem(strptime) >= 0.2.4
 BuildRequires: gem(test-unit) >= 3.3
 BuildRequires: gem(test-unit-rr) >= 1.0
+BuildRequires: gem(timecop) >= 0.9.10
 BuildRequires: gem(tzinfo) >= 1.0
 BuildRequires: gem(tzinfo-data) >= 1.0
 BuildRequires: gem(uri) >= 1.0
 BuildRequires: gem(webrick) >= 1.4
-BuildRequires: gem(yajl-ruby) >= 1.0
-BuildRequires: gem(zstd-ruby) >= 1.5
-BuildConflicts: gem(async-http) >= 1
-BuildConflicts: gem(aws-sdk-core) >= 4
-BuildConflicts: gem(aws-sigv4) >= 2
-BuildConflicts: gem(base64) >= 1
-BuildConflicts: gem(console) >= 2
-BuildConflicts: gem(cool.io) >= 2.0.0
-BuildConflicts: gem(csv) >= 4
-BuildConflicts: gem(drb) >= 3
-BuildConflicts: gem(flexmock) >= 3
-BuildConflicts: gem(http_parser.rb) >= 0.9.0
-BuildConflicts: gem(logger) >= 2
-BuildConflicts: gem(msgpack) >= 2.0.0
-BuildConflicts: gem(net-http) >= 1
-BuildConflicts: gem(oj) >= 4
-BuildConflicts: gem(ostruct) >= 1
+BuildRequires: gem(zstd-ruby) >= 2.0.6
 BuildConflicts: gem(parallel_tests) >= 4
-BuildConflicts: gem(rake) >= 14
-BuildConflicts: gem(rexml) >= 4
-BuildConflicts: gem(rr) >= 4
-BuildConflicts: gem(serverengine) >= 3.0.0
-BuildConflicts: gem(sigdump) >= 0.3
-BuildConflicts: gem(simplecov) >= 1
-BuildConflicts: gem(strptime) >= 1.0.0
-BuildConflicts: gem(test-unit) >= 4
-BuildConflicts: gem(test-unit-rr) >= 2
 BuildConflicts: gem(timecop) >= 1
-BuildConflicts: gem(tzinfo) >= 3.0
-BuildConflicts: gem(tzinfo-data) >= 2
-BuildConflicts: gem(uri) >= 2
-BuildConflicts: gem(webrick) >= 2
-BuildConflicts: gem(yajl-ruby) >= 2
 BuildConflicts: gem(zstd-ruby) >= 3
 %endif
 
 %add_findreq_skiplist %ruby_gemslibdir/**/*
 %add_findprov_skiplist %ruby_gemslibdir/**/*
-%ruby_use_gem_dependency zstd-ruby >= 2.0.6,zstd-ruby < 3
-%ruby_use_gem_dependency parallel_tests >= 3.7.0,parallel_tests < 4
-%ruby_use_gem_dependency timecop >= 0.9.10,timecop < 1
-Requires:      ruby >= 3.2
+%baltix_gem_use_dependency http_parser.rb >= 0.5.1
+%baltix_gem_use_dependency parallel_tests >= 3.7.0,parallel_tests < 4
+%baltix_gem_use_dependency sigdump >= 0.2.5
+%baltix_gem_use_dependency timecop >= 0.9.10,timecop < 1
+%baltix_gem_use_dependency zstd-ruby >= 2.0.6,zstd-ruby < 3
+%baltix_gem_use_dependency rake >= 13.0
+%baltix_gem_use_dependency flexmock >= 2.0
+%baltix_gem_use_dependency simplecov >= 0.7
+%baltix_gem_use_dependency rr >= 3.0
+%baltix_gem_use_dependency test-unit >= 3.3
+%baltix_gem_use_dependency test-unit-rr >= 1.0
+%baltix_gem_use_dependency oj >= 2.14
+%baltix_gem_use_dependency console >= 1.30
+%baltix_gem_use_dependency aws-sigv4 >= 1.8
+%baltix_gem_use_dependency aws-sdk-core >= 3.191
+%baltix_gem_use_dependency rexml >= 3.2
+%baltix_gem_use_dependency msgpack >= 1.3.1
+%baltix_gem_use_dependency cool.io >= 1.4.5
+%baltix_gem_use_dependency serverengine >= 2.3.2
+%baltix_gem_use_dependency tzinfo >= 1.0
+%baltix_gem_use_dependency tzinfo-data >= 1.0
+%baltix_gem_use_dependency strptime >= 0.2.4
+%baltix_gem_use_dependency webrick >= 1.4
+%baltix_gem_use_dependency uri >= 1.0
+%baltix_gem_use_dependency net-http >= 0.8
+%baltix_gem_use_dependency async-http >= 0.86
+%baltix_gem_use_dependency base64 >= 0.2
+%baltix_gem_use_dependency csv >= 3.2
+%baltix_gem_use_dependency drb >= 2.2
+%baltix_gem_use_dependency logger >= 1.6
+%baltix_gem_use_dependency ostruct >= 0.6
+Requires:      ruby >= 3.3
 Requires:      gem(async-http) >= 0.86
 Requires:      gem(base64) >= 0.2
-Requires:      gem(benchmark) >= 0
 Requires:      gem(bundler) >= 0
 Requires:      gem(cool.io) >= 1.4.5
 Requires:      gem(csv) >= 3.2
 Requires:      gem(drb) >= 2.2
 Requires:      gem(http_parser.rb) >= 0.5.1
+Requires:      gem(json) >= 2.21
 Requires:      gem(logger) >= 1.6
 Requires:      gem(msgpack) >= 1.3.1
 Requires:      gem(net-http) >= 0.8
@@ -112,30 +110,11 @@ Requires:      gem(tzinfo) >= 1.0
 Requires:      gem(tzinfo-data) >= 1.0
 Requires:      gem(uri) >= 1.0
 Requires:      gem(webrick) >= 1.4
-Requires:      gem(yajl-ruby) >= 1.0
-Requires:      gem(zstd-ruby) >= 1.5
-Conflicts:     gem(async-http) >= 1
-Conflicts:     gem(base64) >= 1
-Conflicts:     gem(cool.io) >= 2.0.0
-Conflicts:     gem(csv) >= 4
-Conflicts:     gem(drb) >= 3
-Conflicts:     gem(http_parser.rb) >= 0.9.0
-Conflicts:     gem(logger) >= 2
-Conflicts:     gem(msgpack) >= 2.0.0
-Conflicts:     gem(net-http) >= 1
-Conflicts:     gem(ostruct) >= 1
-Conflicts:     gem(serverengine) >= 3.0.0
-Conflicts:     gem(sigdump) >= 0.3
-Conflicts:     gem(strptime) >= 1.0.0
-Conflicts:     gem(tzinfo) >= 3.0
-Conflicts:     gem(tzinfo-data) >= 2
-Conflicts:     gem(uri) >= 2
-Conflicts:     gem(webrick) >= 2
-Conflicts:     gem(yajl-ruby) >= 2
+Requires:      gem(zstd-ruby) >= 2.0.6
 Conflicts:     gem(zstd-ruby) >= 3
 Obsoletes:     ruby-fluentd < %EVR
 Provides:      ruby-fluentd = %EVR
-Provides:      gem(fluentd) = 1.19.0
+Provides:      gem(fluentd) = 1.20.1
 
 %description
 Fluentd collects events from various data sources and writes them to files,
@@ -143,18 +122,17 @@ RDBMS, NoSQL, IaaS, SaaS, Hadoop and so on. Fluentd helps you unify your logging
 infrastructure (Learn more about the Unified Logging Layer).
 
 
+%if_enabled    exec
 %package       -n fluent
-Version:       1.19.2
-Release:       alt1.1
+Version:       1.20.1
+Release:       alt1
 Summary:       Fluentd: Unified Logging Layer (project under CNCF) executable(s)
 Summary(ru_RU.UTF-8): Исполнямка для самоцвета fluentd
 Group:         Other
 BuildArch:     noarch
 
-Autoprov:      yes,noruby
-Autoreq:       yes,noruby
-Requires:      gem(fluentd) = 1.19.0
-Requires:      gem(benchmark) >= 0
+Requires:      gem(fluentd) = 1.20.1
+Requires:      gem(console) >= 1.30
 
 %description   -n fluent
 Fluentd: Unified Logging Layer (project under CNCF) executable(s).
@@ -165,24 +143,22 @@ infrastructure (Learn more about the Unified Logging Layer).
 
 %description   -n fluent -l ru_RU.UTF-8
 Исполнямка для самоцвета fluentd.
+%endif
 
 
 %if_enabled    doc
 %package       -n gem-fluentd-doc
-Version:       1.19.2
-Release:       alt1.1
+Version:       1.20.1
+Release:       alt1
 Summary:       Fluentd: Unified Logging Layer (project under CNCF) documentation files
 Summary(ru_RU.UTF-8): Файлы сведений для самоцвета fluentd
 Group:         Development/Documentation
 BuildArch:     noarch
 
-Autoprov:      yes,noruby
-Autoreq:       yes,noruby
-Requires:      gem(fluentd) = 1.19.0
+Requires:      gem(fluentd) = 1.20.1
 
 %description   -n gem-fluentd-doc
-Fluentd: Unified Logging Layer (project under CNCF) documentation
-files.
+Fluentd: Unified Logging Layer (project under CNCF) documentation files.
 
 Fluentd collects events from various data sources and writes them to files,
 RDBMS, NoSQL, IaaS, SaaS, Hadoop and so on. Fluentd helps you unify your logging
@@ -195,45 +171,54 @@ infrastructure (Learn more about the Unified Logging Layer).
 
 %if_enabled    devel
 %package       -n gem-fluentd-devel
-Version:       1.19.2
-Release:       alt1.1
+Version:       1.20.1
+Release:       alt1
 Summary:       Fluentd: Unified Logging Layer (project under CNCF) development package
 Summary(ru_RU.UTF-8): Файлы для разработки самоцвета fluentd
 Group:         Development/Ruby
 BuildArch:     noarch
 
-Autoprov:      yes,noruby
-Autoreq:       yes,noruby
-Requires:      gem(fluentd) = 1.19.0
+Requires:      gem(fluentd) = 1.20.1
+Requires:      gem(async-http) >= 0.86
 Requires:      gem(aws-sdk-core) >= 3.191
 Requires:      gem(aws-sigv4) >= 1.8
+Requires:      gem(base64) >= 0.2
+Requires:      gem(benchmark) >= 0
+Requires:      gem(bundler) >= 0
 Requires:      gem(console) >= 1.30
+Requires:      gem(cool.io) >= 1.4.5
+Requires:      gem(csv) >= 3.2
+Requires:      gem(drb) >= 2.2
 Requires:      gem(flexmock) >= 2.0
+Requires:      gem(http_parser.rb) >= 0.5.1
+Requires:      gem(json) >= 2.21
+Requires:      gem(logger) >= 1.6
+Requires:      gem(msgpack) >= 1.3.1
+Requires:      gem(net-http) >= 0.8
 Requires:      gem(oj) >= 2.14
-Requires:      gem(parallel_tests) >= 0.15.3
+Requires:      gem(ostruct) >= 0.6
+Requires:      gem(parallel_tests) >= 3.7.0
 Requires:      gem(rake) >= 13.0
 Requires:      gem(rexml) >= 3.2
 Requires:      gem(rr) >= 3.0
+Requires:      gem(serverengine) >= 2.3.2
+Requires:      gem(sigdump) >= 0.2.5
 Requires:      gem(simplecov) >= 0.7
+Requires:      gem(strptime) >= 0.2.4
 Requires:      gem(test-unit) >= 3.3
 Requires:      gem(test-unit-rr) >= 1.0
-Conflicts:     gem(aws-sdk-core) >= 4
-Conflicts:     gem(aws-sigv4) >= 2
-Conflicts:     gem(console) >= 2
-Conflicts:     gem(flexmock) >= 3
-Conflicts:     gem(oj) >= 4
+Requires:      gem(timecop) >= 0.9.10
+Requires:      gem(tzinfo) >= 1.0
+Requires:      gem(tzinfo-data) >= 1.0
+Requires:      gem(uri) >= 1.0
+Requires:      gem(webrick) >= 1.4
+Requires:      gem(zstd-ruby) >= 2.0.6
 Conflicts:     gem(parallel_tests) >= 4
-Conflicts:     gem(rake) >= 14
-Conflicts:     gem(rexml) >= 4
-Conflicts:     gem(rr) >= 4
-Conflicts:     gem(simplecov) >= 1
-Conflicts:     gem(test-unit) >= 4
-Conflicts:     gem(test-unit-rr) >= 2
 Conflicts:     gem(timecop) >= 1
+Conflicts:     gem(zstd-ruby) >= 3
 
 %description   -n gem-fluentd-devel
-Fluentd: Unified Logging Layer (project under CNCF) development
-package.
+Fluentd: Unified Logging Layer (project under CNCF) development package.
 
 Fluentd collects events from various data sources and writes them to files,
 RDBMS, NoSQL, IaaS, SaaS, Hadoop and so on. Fluentd helps you unify your logging
@@ -248,19 +233,20 @@ infrastructure (Learn more about the Unified Logging Layer).
 %setup
 
 %build
-%ruby_build
+%baltix_build
 
 %install
-%ruby_install
+%baltix_install
 
 %check
-%ruby_test
+%baltix_test
 
 %files
 %doc CHANGELOG.md CONTRIBUTING.md LICENSE README.md
 %ruby_gemspec
 %ruby_gemlibdir
 
+%if_enabled    exec
 %files         -n fluent
 %doc CHANGELOG.md CONTRIBUTING.md LICENSE README.md
 %_bindir/fluent-binlog-reader
@@ -273,6 +259,7 @@ infrastructure (Learn more about the Unified Logging Layer).
 %_bindir/fluent-plugin-config-format
 %_bindir/fluent-plugin-generate
 %_bindir/fluentd
+%endif
 
 %if_enabled    doc
 %files         -n gem-fluentd-doc
@@ -287,6 +274,18 @@ infrastructure (Learn more about the Unified Logging Layer).
 
 
 %changelog
+* Thu Dec 10 2026 Pavel Skrylev <majioa@altlinux.org> 1.20.1-alt1
+- ^ 1.19.2 -> 1.20.1
+- ! fixed of:
+ + CVE-2026-44024
+ + CVE-2026-44025
+ + CVE-2026-44160
+ + CVE-2026-44161
+ + GHSA-5hq3-r276-rfr5
+ + GHSA-g69w-f42r-xp35
+ + GHSA-h3xv-5jpx-r4j2
+ + GHSA-x455-r5cg-h9p9
+
 * Wed Apr 15 2026 Pavel Skrylev <majioa@altlinux.org> 1.19.2-alt1.1
 - ! fixed dep to gem timecop
 
