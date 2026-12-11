@@ -2,7 +2,7 @@
 %define _stripped_files_terminate_build 1
 
 Name: disktree
-Version: 0.11.0
+Version: 1.5.0
 Release: alt1
 
 Summary: GPUI treemap explorer for disk usage, in Omarchy's visual language
@@ -40,9 +40,6 @@ export CARGO_PROFILE_RELEASE_OPT_LEVEL=3
 export CARGO_PROFILE_RELEASE_DEBUG=true
 export CARGO_PROFILE_RELEASE_STRIP=none
 export CARGO_PROFILE_RELEASE_LTO=thin
-export CARGO_PROFILE_RELEASE_DEBUG_ASSERTIONS=false
-export CARGO_PROFILE_RELEASE_INCREMENTAL=false
-export CARGO_PROFILE_RELEASE_OVERFLOW_CHECKS=false
 cargo build %_smp_mflags --release --offline
 
 %install
@@ -59,6 +56,9 @@ sed -e "s|@BINDIR@|%_bindir|" -e "s|@VERSION@|%version|" \
 %_desktopdir/disktree.desktop
 
 %changelog
+* Fri Dec 11 2026 Anton Zhukharev <ancieg@altlinux.org> 1.5.0-alt1
+- Updated to 1.5.0.
+
 * Thu Nov 05 2026 Anton Zhukharev <ancieg@altlinux.org> 0.11.0-alt1
 - Updated to 0.11.0.
 
