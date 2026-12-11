@@ -1,6 +1,6 @@
 Name: sympa
 Version: 6.2.80
-Release: alt1.1
+Release: alt1.2
 
 %def_without authorcheck
 %define ngxconfdir %_sysconfdir/nginx/sites-available.d
@@ -572,7 +572,7 @@ mkdir -p %buildroot%_var_prefix/X509-user-certs
 touch %buildroot%_var_prefix/{sympa_aliases,sympa_aliases.db}
 
 %check
-make check
+LC_ALL=en_US.UTF8 make check
 %if %{with authorcheck}
 make authorcheck || true
 %endif
@@ -761,6 +761,9 @@ fi
 %static_content
 
 %changelog
+* Fri Dec 11 2026 L.A. Kostis <lakostis@altlinux.ru> 6.2.80-alt1.2
+- Fix failed tests (set utf8 locale).
+
 * Mon Aug 17 2026 L.A. Kostis <lakostis@altlinux.ru> 6.2.80-alt1.1
 - Stick with jquery 3.7.x, application is not ready yet for jquery 4.x.
 
