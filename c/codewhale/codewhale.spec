@@ -6,7 +6,7 @@
 %define zsh_completionsdir %_datadir/zsh/site-functions
 
 Name: codewhale
-Version: 0.10.4
+Version: 0.10.5
 Release: alt1
 
 Summary: Open-source coding agent for your terminal
@@ -38,7 +38,7 @@ agents with different models and roles.
 %setup -a1
 %autopatch -p1
 [ -d .cargo ] || mkdir .cargo
-cat %SOURCE2 >> .cargo/config.toml
+cat %_sourcedir/cargo-config.toml >> .cargo/config.toml
 
 %build
 export CARGO_PROFILE_RELEASE_LTO=thin
@@ -69,6 +69,9 @@ mkdir -p %buildroot%zsh_completionsdir
 %zsh_completionsdir/_codewhale
 
 %changelog
+* Fri Dec 11 2026 Anton Zhukharev <ancieg@altlinux.org> 0.10.5-alt1
+- Updated to 0.10.5.
+
 * Mon Dec 07 2026 Anton Zhukharev <ancieg@altlinux.org> 0.10.4-alt1
 - Updated to 0.10.4.
 
