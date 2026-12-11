@@ -1,5 +1,5 @@
 %define _unpackaged_files_terminate_build 1
-%define abiversion 22
+%define abiversion 23
 
 %def_with evlib_plugins
 %if_with evlib_plugins
@@ -9,8 +9,8 @@
 %endif
 
 Name: libwebsockets
-Version: 5.0.0
-Release: alt2
+Version: 5.1.0
+Release: alt1
 
 Summary: A lightweight C library for Websockets
 
@@ -43,15 +43,36 @@ Group: System/Libraries
 Provides: bundled(sha1-hollerbach)
 Provides: bundled(base64-decode)
 Provides: bundled(ssl-http2)
+%if_with evlib_plugins
+# the event loop plugins are loaded with dlopen, not found by autodeps
+Requires: %name-evlib = %EVR
+%endif
 
 %description -n %name%abiversion
 This package contains the shared libraries of libwebsockets,
 a lightweight websocket library for C clients and servers.
 
+%if_with evlib_plugins
+%package evlib
+Summary: Event loop plugins for %name
+Group: System/Libraries
+# 5.0.0-alt2 shipped these plugins in libwebsockets22; the legacy
+# libwebsockets22 release does not, so it must be updated together
+Conflicts: libwebsockets22 < 5.0.0-alt3
+
+%description evlib
+This package contains the libuv, libev and GLib event loop plugins
+loaded at runtime by %name.
+%endif
+
 %package devel
 Group: Development/C
 Summary: Headers for developing programs that will use %name
 Requires: %name%abiversion = %EVR
+%if_with evlib_plugins
+# LibwebsocketsTargets.cmake imports the evlib plugins: CMake fails when they are missing (mosquitto)
+Requires: %name-evlib = %EVR
+%endif
 
 %description devel
 This package contains the header files needed for developing
@@ -98,7 +119,9 @@ find %buildroot -name '*_static.pc' -exec rm -f {} ';'
 %doc README.md changelog
 %doc LICENSE
 %_libdir/%name.so.%abiversion
+
 %if_with evlib_plugins
+%files evlib
 %_libdir/%name-evlib_ev.so
 %_libdir/%name-evlib_glib.so
 %_libdir/%name-evlib_uv.so
@@ -119,8 +142,17 @@ find %buildroot -name '*_static.pc' -exec rm -f {} ';'
 %doc LICENSE
 %_bindir/%name-test-*
 %_datadir/%name-test-server/
+%_datadir/%name/fonts/
 
 %changelog
+* Thu Nov 05 2026 Vitaly Lipatov <lav@altlinux.ru> 5.1.0-alt1
+- new version 5.1.0
+- build according to Shared Libs Policy: rename binary subpackage to
+  libwebsockets23 (soname libwebsockets.so.23)
+- move the event loop plugins to the libwebsockets-evlib subpackage
+- require libwebsockets-evlib from -devel (imported by the CMake targets)
+- pack the upstream MCUFont fonts in -tests
+
 * Mon Nov 02 2026 Vitaly Lipatov <lav@altlinux.ru> 5.0.0-alt2
 - pack CMake config files in -devel and expose cmake(libwebsockets).
 - added BuildRequires: rpm-build-cmake, replacing cmake and rpm-macros-cmake.
