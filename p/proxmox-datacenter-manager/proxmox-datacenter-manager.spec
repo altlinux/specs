@@ -2,7 +2,7 @@
 %define _libexecdir /usr/libexec
 
 Name: proxmox-datacenter-manager
-Version: 1.1.10
+Version: 1.2.1
 Release: alt1
 License: AGPL-3.0
 Summary: Manage multiple Proxmox VE cluster and other Proxmox projects
@@ -129,16 +129,17 @@ fi
 %_man1dir/proxmox-datacenter-api.1.*
 %_man1dir/proxmox-datacenter-manager-admin.1.*
 %_man1dir/proxmox-datacenter-privileged-api.1.*
+%_man5dir/folders.cfg.5.*
 %_man5dir/remotes.cfg.5.*
 %_man5dir/views.cfg.5.*
 %_unitdir/proxmox-datacenter-api.service
 %_unitdir/proxmox-datacenter-privileged-api.service
+%dir %_systemd_dir/network/99-default.link.d
+%_systemd_dir/network/99-default.link.d/pdm-mac-address-policy.conf
 %_sbindir/%name-admin
 %_sbindir/pdmAtoB
 %_datadir/bash-completion/completions/%name-admin.bash
 %_datadir/zsh/vendor-completions/_%name-admin
-%_datadir/bash-completion/completions/pdmAtoB.bash
-%_datadir/zsh/vendor-completions/_pdmAtoB
 %_libexecdir/proxmox/*
 %config(noreplace) %_sysconfdir/pam.d/proxmox-datacenter-auth
 
@@ -154,6 +155,9 @@ fi
 %_datadir/javascript/%name/
 
 %changelog
+* Thu Dec 10 2026 Alexander Burmatov <thatman@altlinux.org> 1.2.1-alt1
+- new version
+
 * Mon Nov 30 2026 Alexander Burmatov <thatman@altlinux.org> 1.1.10-alt1
 - new version
 
