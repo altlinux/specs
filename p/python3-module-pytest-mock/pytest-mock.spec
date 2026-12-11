@@ -5,7 +5,7 @@
 %def_with check
 
 Name: python3-module-%pypi_name
-Version: 3.16.0
+Version: 3.17.0
 Release: alt1
 Summary: Thin-wrapper around the mock package for easier use with py.test
 License: MIT
@@ -14,18 +14,10 @@ Url: https://pypi.org/project/pytest-mock/
 Vcs: https://github.com/pytest-dev/pytest-mock/
 BuildArch: noarch
 Source: %name-%version.tar
-Source1: %pyproject_deps_config_name
 Patch: %name-%version-alt.patch
-# manually manage runtime dependencies with metadata
-AutoReq: yes, nopython3
-%pyproject_runtimedeps_metadata
+%pyproject_configure_pypi_package
 %py3_provides %pypi_name
-BuildRequires(pre): rpm-build-pyproject
-%pyproject_builddeps_build
-%if_with check
-%pyproject_builddeps_metadata
-%pyproject_builddeps_check
-%endif
+BuildRequires(pre): rpm-build-pyproject >= 0.3.0
 
 %description
 Thin-wrapper around the mock package for easier use with py.test
@@ -38,11 +30,7 @@ to worry about undoing patches at the end of a test
 %setup
 %patch -p1
 %pyproject_scm_init
-%pyproject_deps_resync_build
-%pyproject_deps_resync_metadata
-%if_with check
-%pyproject_deps_resync_check_tox tox.ini testenv
-%endif
+%pyproject_setup_deps
 
 %build
 %pyproject_build
@@ -51,13 +39,17 @@ to worry about undoing patches at the end of a test
 %pyproject_install
 
 %check
-%pyproject_run_pytest -ra -Wignore tests
+# see .github/workflows/test.yml
+%pyproject_run_pytest -ra -Wignore --assert=plain tests
 
 %files
 %python3_sitelibdir/%mod_name/
 %python3_sitelibdir/%{pyproject_distinfo %pypi_name}/
 
 %changelog
+* Thu Dec 10 2026 Stanislav Levin <slev@altlinux.org> 3.17.0-alt1
+- 3.16.0 -> 3.17.0
+
 * Tue Oct 06 2026 Stanislav Levin <slev@altlinux.org> 3.16.0-alt1
 - 3.15.1 -> 3.16.0
 
