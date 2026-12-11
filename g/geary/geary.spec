@@ -1,6 +1,6 @@
 %def_disable snapshot
 %define _libexecdir %_prefix/libexec
-%define ver_major 46
+%define ver_major 51
 %define beta %nil
 %define xdg_name org.gnome.Geary
 # see meson_options.txt
@@ -10,15 +10,16 @@
 %def_disable contractor
 %def_enable valadoc
 %def_enable libunwind
+%def_disable check
 
 Name: geary
 Version: %ver_major.0
-Release: alt1.1%beta
+Release: alt1%beta
 
 Summary: Email client
 License: LGPL-2.1-or-later
 Group: Networking/Mail
-Url: https://wiki.gnome.org/Apps/Geary
+Url: https://gitlab.gnome.org/GNOME/geary
 
 Vcs: https://gitlab.gnome.org/GNOME/geary.git
 
@@ -28,28 +29,28 @@ Source: ftp://ftp.gnome.org/pub/gnome/sources/%name/%ver_major/%name-%version%be
 Source: %name-%version.tar
 %endif
 
-%define glib_ver 2.66
-%define vala_ver 0.48.11
+%define glib_ver 2.74
+%define vala_ver 0.56
 %define gtk_ver 3.24.24
 %define sqlite_ver 3.24
 %define gcr_ver 3.10.1
 %define webkit_ver 2.30
 %define gmime_ver 3.2.4
-%define peas_ver 1.24
+%define peas_ver 2.2
 %define icu_ver 60
 %define gee_ver 0.8.5
-%define handy_ver 1.2.1
+%define handy_ver 1.8.3
 %define webkit_api_ver 4.1
 
-Requires: dconf gnome-keyring gcr
+Requires: dconf gnome-keyring gcr4
 
 BuildRequires(pre): rpm-macros-meson
 BuildRequires: meson vala-tools >= %vala_ver
-BuildRequires: desktop-file-utils yelp-tools libappstream-glib-devel
+BuildRequires: desktop-file-utils yelp-tools /usr/bin/appstreamcli
 BuildRequires: libgio-devel >= %glib_ver libgtk+3-devel >= %gtk_ver
 BuildRequires: pkgconfig(libhandy-1) >= %handy_ver
 BuildRequires: libsqlite3-devel >= %sqlite_ver
-BuildRequires: libpeas-devel >= %peas_ver
+BuildRequires: libpeas2-devel >= %peas_ver
 BuildRequires: iso-codes-devel libgmime3.0-devel >= %gmime_ver
 BuildRequires: libnotify-devel libcanberra-devel libgee0.8-devel >= %gee_ver
 BuildRequires: pkgconfig(libsoup-3.0) libwebkit2gtk%webkit_api_ver-devel >= %webkit_ver
@@ -57,13 +58,14 @@ BuildRequires: libgnome-online-accounts-devel libjson-glib-devel
 BuildRequires: libenchant-devel libsecret-devel libxml2-devel
 BuildRequires: gobject-introspection-devel libgtk+3-gir-devel
 BuildRequires: gir(Soup) = 3.0 libwebkit2gtk%webkit_api_ver-gir-devel libcanberra-vala
-BuildRequires: gcr-libs-devel >= %gcr_ver gcr-libs-vala
+BuildRequires: gcr4-libs-devel >= %gcr_ver gcr4-libs-vala
 BuildRequires: libfolks-devel libfolks-vala libenchant2-devel
 BuildRequires: libytnef-devel libdbus-devel libgspell-devel
 BuildRequires: pkgconfig(icu-uc) >= %icu_ver
 BuildRequires: libgsound-devel libstemmer-devel
 %{?_enable_libunwind:BuildRequires: libunwind-devel}
 %{?_enable_valadoc:BuildRequires: valadoc}
+%{?_enable_check:BuildRequires: xvfb-run /usr/bin/certtool}
 
 %description
 Geary is an email client built for the GNOME desktop environment.  It
@@ -87,6 +89,9 @@ Geary's development.
 %meson_install
 %find_lang --with-gnome %name
 
+%check
+xvfb-run %__meson_test
+
 %files -f %name.lang
 %_bindir/%name
 %{?_enable_contractor:%_bindir/%name-attach}
@@ -98,11 +103,14 @@ Geary's development.
 %_datadir/dbus-1/services/%xdg_name.service
 %_iconsdir/*/*/apps/*
 %_iconsdir/hicolor/scalable/actions/*.svg
-%_datadir/metainfo/%xdg_name.appdata.xml
+%_datadir/metainfo/%xdg_name.metainfo.xml
 %{?_enable_contractor:%_datadir/contractor/geary-attach.contract}
 %doc AUTHORS NEWS README* THANKS
 
 %changelog
+* Fri Dec 11 2026 Yuri N. Sedunov <aris@altlinux.org> 51.0-alt1
+- 51.0
+
 * Fri Feb 28 2025 Yuri N. Sedunov <aris@altlinux.org> 46.0-alt1.1
 - spec: fixed build options substitution
 - added Vcs tag
