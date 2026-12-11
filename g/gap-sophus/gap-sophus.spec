@@ -1,7 +1,7 @@
 %define repo sophus
 
 Name: gap-sophus
-Version: 1.27
+Version: 1.28
 Release: alt1
 Summary: Computing in nilpotent Lie algebras
 
@@ -9,13 +9,14 @@ License: GPL-2.0+
 Group: Sciences/Mathematics
 Url: https://gap-packages.github.io/sophus/
 
-Source: https://github.com/gap-packages/sophus/releases/download/v%version/%repo-%version.tar.gz
+# Source-url: https://github.com/gap-packages/sophus/releases/download/v%version/%repo-%version.tar.gz
+Source: %repo-%version.tar
 BuildArch: noarch
 
 BuildRequires: rpm-macros-gap
 
-Requires: gap
-Requires: gap-autpgrp
+Requires: gap >= 4.12
+Requires: gap-autpgrp >= 1.2
 
 %description
 The Sophus package is written to compute with nilpotent Lie algebras
@@ -42,6 +43,9 @@ http://www.sztaki.hu/~schneider/Research/SmallLie.
 %gap_sitelib/%repo-%version/*
 
 %changelog
+* Fri Dec 11 2026 Leontiy Volodin <lvol@altlinux.org> 1.28-alt1
+- New version 1.28.
+
 * Mon Feb 27 2023 Leontiy Volodin <lvol@altlinux.org> 1.27-alt1
 - New version.
 
