@@ -1,6 +1,6 @@
 Name:    lan-mouse
 Version: 0.11.0
-Release: alt1
+Release: alt2
 
 Summary: mouse & keyboard sharing via LAN
 License: GPL-3.0-only
@@ -9,6 +9,8 @@ URL:     https://github.com/feschber/lan-mouse
 
 Source: %name-%version.tar
 Source1: %name-development-%version.tar
+
+Patch: lan-mouse-0.11.0-alt-crate-nix-loongarch64.patch
 
 BuildRequires(pre): rpm-macros-rust
 BuildRequires: rpm-build-rust
@@ -26,6 +28,10 @@ single set of mouse and keyboard. This is also known as a Software KVM switch.
 %prep
 %setup -a1
 %rust_prep
+
+%patch -p1
+sed -i -e 's/"files":{[^}]*}/"files":{}/' \
+     ./vendor/nix/.cargo-checksum.json
 
 %build
 %rust_build
@@ -46,5 +52,8 @@ install -Dm0644 lan-mouse-gtk/resources/de.feschber.LanMouse.svg \
 %_iconsdir/hicolor/scalable/apps/de.feschber.LanMouse.svg
 
 %changelog
+* Fri Dec 11 2026 Ilya Sorochan <k0tran@altlinux.org> 0.11.0-alt2
+- NMU: add patch fixing crate nix FTBFS on loongarch64.
+
 * Sun Aug 02 2026 Sergey Palcheh <minergenon@altlinux.org> 0.11.0-alt1
 - Initial build for Sisyphus
