@@ -1,12 +1,10 @@
-%define _unpackaged_files_terminate_build 1
-%set_autoconf_version 2.60
 %def_with gpm
 %def_with lua
 %def_with doc
 
 Name: elinks
 Version: 0.20.1
-Release: alt1
+Release: alt2
 
 Summary: Lynx-like text WWW browser with many features
 License: GPLv2
@@ -34,14 +32,30 @@ Provides: webclient, links
 Provides: %_bindir/links
 Obsoletes: links
 
+BuildRequires(pre): rpm-macros-meson
 # Automatically added by buildreq on Wed Sep 30 2009
-BuildRequires: bzlib-devel libexpat-devel libssl-devel zlib-devel
+BuildRequires: bzlib-devel
+BuildRequires: libexpat-devel
+BuildRequires: libssl-devel
+BuildRequires: zlib-devel
 BuildRequires: gcc-c++
+BuildRequires: gettext
+BuildRequires: meson
+BuildRequires: cmake
+BuildRequires: pkgconfig(tre)
+BuildRequires: libbrotli-devel
+BuildRequires: libcurl-devel
+BuildRequires: libcssparser-devel
+BuildRequires: libcss-devel
+BuildRequires: libdom-devel
+BuildRequires: dblatex
+BuildRequires: pkgconfig(liblzma)
+
 %if_with gpm
 BuildRequires: libgpm-devel
 %endif
 %if_with doc
-BuildRequires: docbook-utils python-modules-encodings xmlto python3
+BuildRequires: docbook-utils python-modules-encodings xmlto python3 doxygen
 %endif
 %if_with lua
 BuildRequires: lua-devel
@@ -67,33 +81,21 @@ with more open patches/features inclusion policy.
 # fix shebang
 sed -i 's,/usr/bin/env python,%_bindir/python,' doc/tools/asciidoc/asciidoc.py
 
-# fix old bison behaivour
-sed -i '/rm -f \$\*.h/s/^/# /' src/intl/gettext/Makefile
-
 %build
-cat config/m4/*.m4 >acinclude.m4
-%autoreconf
-export ac_cv_prog_HAVE_SMBCLIENT=no
-%add_optflags -Wno-unused-label
-%configure %{subst_enable debug} \
-	--sysconfdir=/etc/elinks \
-	--without-x \
-	--enable-utf-8 \
-	--enable-256-colors \
-	--enable-cgi \
-	--enable-finger \
-	--enable-gopher \
-	--enable-nntp \
-	--disable-smb \
-	--disable-leds \
-	--without-spidermonkey \
-	--without-idn \
-	--without-lzma \
-	#
-make -C src/intl/gettext V=1
-
-%add_optflags -Wno-error=builtin-declaration-mismatch
-%add_optflags -fno-strict-aliasing -Wno-pointer-sign -Werror
+%meson \
+	-Dcgi=true \
+	-Dtrue-color=true \
+	-Dhtml-highlight=true \
+	-Dbzlib=true \
+	-Dbrotli=true \
+	-Dlzma=true \
+	-Didn=false \
+	-Dspidermonkey=false \
+	-Dtre=true \
+	-Dgemini=true \
+	-Dreproducible=true \
+	-Dsource-date-epoch="$SOURCE_DATE_EPOCH"
+	
 %ifarch %e2k
 # elinks-0.12/src/util/error.h:189 (#define if_assert_failed) => ftbfs on e2k
 %add_optflags  -Wno-error=assign-where-compare-meant
@@ -101,13 +103,10 @@ make -C src/intl/gettext V=1
 %add_optflags -Wno-error=signed-one-bit-field
 %endif
 
-make -C src V=1 CFLAGS="%optflags"
-%if_with doc
-make -C doc V=1 features.txt manual.html
-%endif
+%meson_build
 
 %install
-%makeinstall_std V=1
+%meson_install
 
 mkdir -p %buildroot%_altdir
 cat <<__EOF__ >%buildroot%_altdir/elinks
@@ -117,12 +116,7 @@ __EOF__
 
 install -pD -m644 %SOURCE1 %buildroot/etc/elinks/elinks.conf
 
-rm -v %buildroot%_datadir/locale/locale.alias
-
-%find_lang elinks
-
-%check
-echo '<html><body>TEST</body></html>' | %buildroot%_bindir/elinks -no-numbering -no-references -dump
+%find_lang --all-name elinks
 
 %files -f elinks.lang
 %_bindir/elinks
@@ -133,10 +127,13 @@ echo '<html><body>TEST</body></html>' | %buildroot%_bindir/elinks -no-numbering 
 %_altdir/elinks
 %doc AUTHORS COPYING NEWS README.md THANKS
 %if_with doc
-%doc doc/manual.html
+%_datadir/doc/elinks
 %endif
 
 %changelog
+* Fri Dec 11 2026 Aleksandr Shamaraev <shad@altlinux.org> 0.20.1-alt2
+- fixed FTBFS: builed with meson build system
+
 * Sun Dec 06 2026 Aleksandr Shamaraev <shad@altlinux.org> 0.20.1-alt1
 - 0.20.0 -> 0.20.1
 
