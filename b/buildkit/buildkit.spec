@@ -1,6 +1,6 @@
 %global import_path github.com/moby/buildkit
 Name:     buildkit
-Version:  0.35.1
+Version:  0.35.2
 Release:  alt1
 
 Summary:  BuildKit is a toolkit for converting source code to build artifacts
@@ -69,6 +69,9 @@ install -Dm 0644 examples/systemd/user/* -t %buildroot%_user_unitdir
 %doc docs
 
 %changelog
+* Fri Dec 11 2026 Mikhail Gordeev <obirvalger@altlinux.org> 0.35.2-alt1
+- new version 0.35.2
+
 * Mon Dec 07 2026 Ivan Khanas <xeno@altlinux.org> 0.35.1-alt1
 - New version.
 
