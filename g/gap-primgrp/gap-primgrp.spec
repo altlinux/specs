@@ -1,7 +1,7 @@
 %define repo primgrp
 
 Name: gap-primgrp
-Version: 4.0.3
+Version: 5.0.0
 Release: alt1
 Summary: GAP: Primitive Permutation Groups Library
 License: GPL-2.0-or-later
@@ -16,7 +16,7 @@ Patch: primgrp-%version-%release.patch
 BuildArch: noarch
 
 BuildRequires: rpm-macros-gap
-Requires: gap >= 4.10
+Requires: gap >= 4.16.1
 
 %description
 The PrimGrp package provides the library of primitive permutation
@@ -38,6 +38,9 @@ perl -i -pe 's{#!%_bindir/env }{#!/bin/}' scripts/*
 %gap_sitelib/%repo/
 
 %changelog
+* Fri Dec 11 2026 Leontiy Volodin <lvol@altlinux.org> 5.0.0-alt1
+- New version 5.0.0.
+
 * Thu Jul 30 2026 Leontiy Volodin <lvol@altlinux.org> 4.0.3-alt1
 - New version 4.0.3.
 
