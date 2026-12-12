@@ -1,6 +1,6 @@
 Name: greetd-regreet
 Version: 0.5.0
-Release: alt1
+Release: alt2
 License: GPL-3.0
 
 Summary: Clean and customizable greeter for greetd
@@ -41,6 +41,7 @@ BuildRequires: pkgconfig(cairo-gobject)
 Requires: greetd %name-config
 Requires: accountsservice
 Requires: dbus
+Requires: glycin-2-loaders
 
 Provides: greetd-greeter
 
@@ -75,6 +76,7 @@ Summary: Configuration for launching regreet with Hyprland
 Group: Graphical desktop/Other
 ExcludeArch: %ix86
 Requires: %name hyprland
+Requires: /usr/bin/systemd-cat
 Provides: %name-config
 
 %description config-hyprland
@@ -156,6 +158,11 @@ echo "%_sysconfdir/greetd/config.toml %_sysconfdir/greetd/greeters/regreet-niri.
 %config(noreplace) %_sysconfdir/greetd/regreet-conf-niri
 
 %changelog
+* Sat Dec 12 2026 Kirill Unitsaev <fiersik@altlinux.org> 0.5.0-alt2
+- require glycin-2-loaders
+- disable greeter animations, niri startup hotkey overlay and hot corners
+- send Hyprland greeter startup output to the journal
+
 * Sat Jul 18 2026 Kirill Unitsaev <fiersik@altlinux.org> 0.5.0-alt1
 - new version 0.5.0
 
