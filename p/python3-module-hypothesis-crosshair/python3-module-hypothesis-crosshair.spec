@@ -5,8 +5,8 @@
 %def_with check
 
 Name: python3-module-%pypi_name
-Version: 0.0.32
-Release: alt1.1.gdb16513
+Version: 0.0.33
+Release: alt1.1.g1b97cff
 
 Summary: Level-up your Hypothesis tests with CrossHair
 License: MIT
@@ -48,6 +48,9 @@ sed -i '/_realize_objects=_realize_objects,/a\        check_findability=False,' 
 %python3_sitelibdir/%{pyproject_distinfo %pypi_name}/
 
 %changelog
+* Sat Dec 12 2026 Anton Zhukharev <ancieg@altlinux.org> 0.0.33-alt1.1.g1b97cff
+- Updated to 0.0.33.
+
 * Sun Nov 15 2026 Anton Zhukharev <ancieg@altlinux.org> 0.0.32-alt1.1.gdb16513
 - Updated to 0.0.32.
 
