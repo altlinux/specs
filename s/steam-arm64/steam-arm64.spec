@@ -1,5 +1,5 @@
 Name: steam-arm64
-Version: 1.0
+Version: 1.0.1
 Release: alt1
 
 Summary: Launcher for the native ARM64 Steam client
@@ -12,7 +12,7 @@ Packager: Nazarov Denis <nenderus@altlinux.org>
 ExclusiveArch: aarch64
 
 # Upstream sources (launcher script, desktop file, man page, license),
-# published at https://altlinux.space/nenderus/steam-arm64 (tag v1.0).
+# published at https://altlinux.space/nenderus/steam-arm64 (tag v1.0.1).
 Source0: %name-%version.tar
 # Valve files, taken verbatim from steam-launcher 1.0.0.87
 # (repo.steampowered.com/steam/archive/stable/steam_1.0.0.87.tar.gz):
@@ -88,11 +88,15 @@ done
 %_defaultdocdir/steam/*
 
 %changelog
+* Sat Dec 12 2026 Nazarov Denis <nenderus@altlinux.org> 1.0.1-alt1
+- Update launcher to upstream v1.0.1: restore client restart handling
+  lost in the initial packaging (relaunch by exit code 42 after an update)
+
 * Sat Dec 12 2026 Nazarov Denis <nenderus@altlinux.org> 1.0-alt1
 - Initial build: launcher for the native ARM64 Steam client (binary
   package steam-arm64 installs the executable as /usr/bin/steam)
 - Launcher sources live upstream at
-  https://altlinux.space/nenderus/steam-arm64 (tag v1.0)
+  https://altlinux.space/nenderus/steam-arm64 (tag v1.0.1)
 - The package ships no Valve binaries: the client is downloaded from Valve
   CDN on the first run (stable linuxarm64 manifest by default,
   STEAM_CLIENT_BRANCH=publicbeta switches to the public beta)
