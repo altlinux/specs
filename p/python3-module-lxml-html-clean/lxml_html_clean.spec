@@ -4,7 +4,7 @@
 %def_with check
 
 Name:    python3-module-%oname
-Version: 0.4.4
+Version: 0.4.7
 Release: alt1
 
 Summary: Separate project for HTML cleaning functionalities copied from lxml.html.clean.
@@ -13,8 +13,6 @@ License: BSD-3-Clause
 Group:   Development/Python3
 URL:     https://pypi.org/project/lxml-html-clean
 VCS:     https://github.com/fedora-python/lxml_html_clean
-
-Packager: Grigory Ustinov <grenka@altlinux.org>
 
 BuildRequires(pre): rpm-build-python3
 BuildRequires: python3-module-setuptools
@@ -36,10 +34,6 @@ Therefore we decided to extract the problematic part to a separate project.
 
 %prep
 %setup
-# This test requires newer version of libxml2
-# https://src.fedoraproject.org/rpms/libxml2/pull-request/16
-rm tests/test_clean.txt
-sed -i "s@tests/test_clean.txt@@" tox.ini
 
 %build
 %pyproject_build
@@ -48,7 +42,7 @@ sed -i "s@tests/test_clean.txt@@" tox.ini
 %pyproject_install
 
 %check
-%tox_check_pyproject
+%pyproject_run_unittest
 
 %files
 %doc LICENSE.txt *.md
@@ -56,6 +50,9 @@ sed -i "s@tests/test_clean.txt@@" tox.ini
 %python3_sitelibdir/%{pyproject_distinfo %pypi_name}
 
 %changelog
+* Sat Dec 12 2026 Anton Vyatkin <toni@altlinux.org> 0.4.7-alt1
+- New version 0.4.7 (Fixes: CVE-2026-141555, CVE-2026-141556, CVE-2026-49825).
+
 * Fri Feb 27 2026 Grigory Ustinov <grenka@altlinux.org> 0.4.4-alt1
 - Automatically updated to 0.4.4.
 
