@@ -1,11 +1,10 @@
 %define _unpackaged_files_terminate_build 1
 
-# disabled, needs access to /run for dbus-socket
-%def_without check
+%def_with check
 
 Name: symbolical
-Version: 0.9.0.1
-Release: alt2
+Version: 1.0.0.2
+Release: alt1
 
 Summary: Math document application
 License: GPL-3.0-or-later
@@ -14,35 +13,52 @@ Url: https://gitlab.com/symbolical/symbolical
 
 Source: %name-%version.tar
 
+ExclusiveArch: x86_64
+
 BuildRequires(pre): rpm-macros-meson
 BuildRequires(pre): rpm-build-python3
 
 BuildRequires: meson
 
 %if_with check
-BuildRequires: python3(PyQt6)
+BuildRequires: /usr/bin/pytest3
+BuildRequires: fonts-ttf-google-noto-serif
+BuildRequires: python3(codac)
 BuildRequires: python3(dateutil)
 BuildRequires: python3(dbus)
+BuildRequires: python3(fontTools)
+BuildRequires: python3(numpy)
+BuildRequires: python3(openpyxl)
+BuildRequires: python3(pandas)
+BuildRequires: python3(pint)
+BuildRequires: python3(PyQt6)
+BuildRequires: python3(scipy)
+BuildRequires: python3(sympy)
+BuildRequires: qt6-imageformats
 %endif
 
 Requires: fonts-ttf-google-noto-serif
+Requires: python3(codac)
 Requires: python3(dateutil)
 Requires: python3(dbus)
-Requires: python3(numpy)
-Requires: python3(scipy)
 Requires: python3(fontTools)
+Requires: python3(numpy)
+Requires: python3(openpyxl)
+Requires: python3(pandas)
 Requires: python3(pint)
+Requires: python3(scipy)
 Requires: python3(sympy)
+Requires: qt6-imageformats
 
-%filter_from_requires /python3(gui)/d
-%filter_from_requires /python3(gui.MainWindow)/d
-%filter_from_requires /python3(model.Document)/d
-%filter_from_requires /python3(controller)/d
-%filter_from_requires /python3(controller.DBusService)/d
-%filter_from_requires /python3(model)/d
-%filter_from_requires /python3(shared)/d
+%filter_from_requires /python3(symbolical.__main__)/d
+%filter_from_requires /python3(symbolical.controller)/d
+%filter_from_requires /python3(symbolical.engine)/d
 
+# see https://bugzilla.altlinux.org/show_bug.cgi?id=45638
+%def_disable girar_repacks_srpm
+%if_enabled  girar_repacks_srpm
 BuildArch: noarch
+%endif
 
 %description
 This is a document application that provides features for mathematics.
@@ -68,8 +84,14 @@ feature that grants the user the ability to make their own units.
 %meson_install
 %__subst "s| share/symbolical/src/main.py| /usr/share/symbolical/src/main.py|" %buildroot%_bindir/symbolical
 
+%if_disabled  girar_repacks_srpm
+# something fake arch-like to bypass girar checks
+mkdir -p %buildroot%perl_vendor_autolib/%name
+%endif
+
 %check
-%__python3 src/testing.py
+export PYTHONPATH=%buildroot%_datadir/symbolical/src
+pytest3 -v -k "not test_a_text_of_a_drawing_is_drawn_and_measured_in_the_font_of_the_text and not test_a_click_in_the_edited_formula_moves_the_cursor_to_the_nearest_character[nodespecs] and not test_page_rendering[fields] and not test_page_rendering[evaluation] and not test_page_rendering[semantics]"
 
 %files
 %doc LICENSE README.md
@@ -83,8 +105,14 @@ feature that grants the user the ability to make their own units.
 %_datadir/symbolical/*
 %exclude %_iconsdir/hicolor/index.theme
 %exclude %_datadir/licenses/symbolical
+%if_disabled  girar_repacks_srpm
+%perl_vendor_autolib/%name
+%endif
 
 %changelog
+* Sat Dec 12 2026 Nikolay Strelkov <snk@altlinux.org> 1.0.0.2-alt1
+- New version 1.0.0.2.
+
 * Sun Nov 01 2026 Nikolay Strelkov <snk@altlinux.org> 0.9.0.1-alt2
 - Spec refined.
 
