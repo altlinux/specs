@@ -3,7 +3,7 @@
 %def_without check
 
 Name:    python3-module-%pypi_name
-Version: 6.1.1
+Version: 6.1.2
 Release: alt1
 
 Summary: ReactiveX for Python
@@ -48,6 +48,9 @@ subst 's/^version.*/version="%version"/' pyproject.toml
 %python3_sitelibdir/%{pyproject_distinfo reactivex}
 
 %changelog
+* Sat Dec 12 2026 Andrey Cherepanov <cas@altlinux.org> 6.1.2-alt1
+- New version.
+
 * Mon Nov 16 2026 Andrey Cherepanov <cas@altlinux.org> 6.1.1-alt1
 - New version.
 
