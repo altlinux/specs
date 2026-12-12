@@ -2,7 +2,7 @@
 %global import_path github.com/getsops/sops/v3
 
 Name: sops
-Version: 3.13.1
+Version: 3.13.3
 Release: alt1
 
 Group: Security/Networking
@@ -16,7 +16,7 @@ Source1: vendor-%version.tar
 ExclusiveArch: %go_arches
 
 BuildRequires(pre): rpm-macros-golang
-BuildRequires: rpm-build-golang golang >= 1.25.0
+BuildRequires: rpm-build-golang golang >= 1.25.8
 
 %description
 SOPS is an editor of encrypted files that supports YAML, JSON, ENV, INI and
@@ -55,6 +55,9 @@ mkdir -p %buildroot%_datadir/zsh/site-functions
 %_datadir/zsh/site-functions/_%name
 
 %changelog
+* Sat Dec 12 2026 Artyom Sinyugin <writers@altlinux.org> 3.13.3-alt1
+- updated from 3.13.1 to 3.13.3
+
 * Fri May 22 2026 Artyom Sinyugin <writers@altlinux.org> 3.13.1-alt1
 - New version 3.13.1.
 
