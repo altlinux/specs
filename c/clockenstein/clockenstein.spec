@@ -3,7 +3,7 @@
 %def_with check
 
 Name: clockenstein
-Version: 2.0.7
+Version: 2.0.8
 Release: alt1
 
 Summary: Calendar application for Linux Desktops
@@ -147,6 +147,9 @@ export LC_ALL=C
 %_datadir/metainfo/org.x.clockenstein.Clocks.metainfo.xml
 
 %changelog
+* Sat Dec 12 2026 Nikolay Strelkov <snk@altlinux.org> 2.0.8-alt1
+- New version 2.0.8.
+
 * Sat Dec 05 2026 Nikolay Strelkov <snk@altlinux.org> 2.0.7-alt1
 - New version 2.0.7.
 

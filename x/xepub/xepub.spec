@@ -3,7 +3,7 @@
 %def_with check
 
 Name: xepub
-Version: 1.0.6
+Version: 1.0.8
 Release: alt1
 
 Summary: EPUB reader for the Linux desktop
@@ -50,7 +50,7 @@ Xepub is a secure, comfortable, paginated EPUB reader.
 %files -f %{name}.lang
 %doc README.md SECURITY.md
 %_bindir/xepub
-%_desktopdir/xepub.desktop
+%_desktopdir/org.x.Xepub.desktop
 %_datadir/glib-2.0/schemas/org.x.xepub.gschema.xml
 %_iconsdir/hicolor/scalable/apps/xepub.svg
 %dir %_datadir/xepub
@@ -63,6 +63,9 @@ Xepub is a secure, comfortable, paginated EPUB reader.
 %_datadir/xepub/window.ui
 
 %changelog
+* Sat Dec 12 2026 Nikolay Strelkov <snk@altlinux.org> 1.0.8-alt1
+- New version 1.0.8.
+
 * Wed Nov 25 2026 Nikolay Strelkov <snk@altlinux.org> 1.0.6-alt1
 - New version 1.0.6.
 
