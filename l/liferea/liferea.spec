@@ -2,41 +2,48 @@
 %define namespace Liferea
 %define api_ver 3.0
 
+%ifarch aarch64
+#[aarch64] 27/27 liferea:subscription             TIMEOUT        60.13s
+%def_disable check
+%else
+%def_enable check
+%endif
+%define __meson_test_timeout_multiplier 2
+
 Name: liferea
-Version: 1.16.16
-Release: alt1
+Version: 2.0.4
+Release: alt1.1
 
 Summary: A RSS News Reader for GNOME
 License: GPL-2.0-or-later
 Group: Networking/News
 Url: https://lzone.de/liferea
 
-Obsoletes: %name-gtkhtml < %version-%release %name-xulrunner < %version-%release
-Provides: %name-backend = %version-%release %name-gtkhtml = %version-%release %name-xulrunner = %version-%release
-
 Vcs: https://github.com/lwindolf/liferea.git
 
 Source: %name-%version.tar
 Patch: %name-%version-%release.patch
 
+ExcludeArch: %ix86
+
 Requires: dconf gnome-icon-theme xdg-utils
-Requires: typelib(Gtk) = 3.0 libpeas2-python3-loader
+Requires: typelib(Gtk) = 4.0 libpeas2-python3-loader
 
 %add_python3_path %_libdir/%name/plugins
-%add_typelib_req_skiplist typelib(AppIndicator3)
 
-BuildRequires(pre): gobject-introspection-devel rpm-build-gir >= 0.7.3-alt3
-BuildRequires(pre): rpm-build-python3
+BuildRequires(pre): rpm-macros-meson rpm-build-gir >= 0.7.3-alt3 rpm-build-python3
 BuildRequires: python3-module-pygobject3-devel
-BuildRequires: xvfb-run gcc-c++ intltool
-BuildRequires: pkgconfig(gtk+-3.0) >= 3.24.0
+BuildRequires: meson gcc-c++ intltool /usr/bin/appstreamcli
+BuildRequires: pkgconfig(gtk4)
+BuildRequires: pkgconfig(libadwaita-1)
 BuildRequires: pkgconfig(gio-2.0) >= 2.86.0
+BuildRequires: pkgconfig(dbus-1)
 BuildRequires: pkgconfig(fribidi)
 BuildRequires: pkgconfig(pango) >= 1.4.0
 BuildRequires: pkgconfig(libxml-2.0) >= 2.6.27 pkgconfig(libxslt) >= 1.1.19
 BuildRequires: pkgconfig(sqlite3) >= 3.7.0
-BuildRequires: pkgconfig(libsoup-3.0) >= 3.2 pkgconfig(webkit2gtk-4.1) pkgconfig(json-glib-1.0) pkgconfig(webkit2gtk-web-extension-4.1)
-BuildRequires: pkgconfig(gobject-introspection-1.0) gir(Gtk) = 3.0 gir(Json) = 1.0
+BuildRequires: pkgconfig(libsoup-3.0) >= 3.2 pkgconfig(webkitgtk-6.0) pkgconfig(json-glib-1.0)
+BuildRequires: pkgconfig(gobject-introspection-1.0) gir(Gtk) = 4.0 gir(Json) = 1.0
 BuildRequires: pkgconfig(gsettings-desktop-schemas)
 BuildRequires: pkgconfig(libpeas-2)
 
@@ -44,9 +51,10 @@ BuildRequires: pkgconfig(libpeas-2)
 
 %description
 Liferea is a desktop feed reader/news aggregator that brings together
-all of the content from your favorite subscriptions into a simple interface
-that makes it easy to organize and browse feeds.
-Its GUI is similar to a desktop mail/newsclient, with an embedded graphical browser.
+all of the content from your favorite subscriptions into a simple
+interface that makes it easy to organize and browse feeds. Its GUI is
+similar to a desktop mail/newsclient, with an embedded graphical
+browser.
 
 %package plugins-gnome-keyring
 Summary: GNOME Keyring Support for the %name
@@ -61,16 +69,16 @@ Allow Liferea to use GNOME keyring as password store
 %patch -p1
 
 %build
-%autoreconf
-%configure \
-    --enable-introspection \
-    --disable-static
-xvfb-run %make_build
+%meson
+%meson_build
 
 %install
-%makeinstall_std
+%meson_install
 
 %find_lang --with-gnome --with-man %name
+
+%check
+%__meson_test
 
 %files -f %name.lang
 %doc AUTHORS COPYING ChangeLog
@@ -78,39 +86,49 @@ xvfb-run %make_build
 %_libdir/%name/girepository-1.0/%namespace-%api_ver.typelib
 %_datadir/%name/
 %_datadir/glib-2.0/schemas/*.xml
-%_datadir/GConf/gsettings/%name.convert
 %_datadir/metainfo/%rdn_name.appdata.xml
 %_desktopdir/%rdn_name.desktop
 %_datadir/dbus-1/services/%rdn_name.service
 %_datadir/icons/hicolor/*/apps/*
 %_man1dir/%name.*
-%_libdir/%name/web-extension/*.so
-%exclude  %_libdir/%name/web-extension/*.la
 
 %dir %_libdir/%name/plugins
 %dir %_libdir/%name/plugins/__pycache__
 
-# plugins. may be separated packages?
-%_libdir/%name/plugins/bold-unread.*
-%_libdir/%name/plugins/__pycache__/bold-unread.*
+# plugins
+%_libdir/%name/plugins/README.md
+%_libdir/%name/plugins/pc.py
 %_libdir/%name/plugins/getfocus.*
 %_libdir/%name/plugins/__pycache__/getfocus.*
-%_libdir/%name/plugins/headerbar.*
-%_libdir/%name/plugins/__pycache__/headerbar.*
 %_libdir/%name/plugins/libnotify.*
 %_libdir/%name/plugins/__pycache__/libnotify.*
-%_libdir/%name/plugins/trayicon.*
-%_libdir/%name/plugins/__pycache__/trayicon.*
 %_libdir/%name/plugins/add-bookmark-site*
 %_libdir/%name/plugins/__pycache__/add-bookmark-site.*
 %_libdir/%name/plugins/download-manager.*
 %_libdir/%name/plugins/__pycache__/download-manager.*
+%_libdir/%name/plugins/python-console.*
+%_libdir/%name/plugins/__pycache__/python-console.*
+%_libdir/%name/plugins/__pycache__/pc.*
+%_libdir/%name/plugins/open-website.*
+%_libdir/%name/plugins/__pycache__/open-website.*
 
 %files plugins-gnome-keyring
 %_libdir/%name/plugins/gnome-keyring.*
 %_libdir/%name/plugins/__pycache__/gnome-keyring.*
 
 %changelog
+* Sat Dec 12 2026 Yuri N. Sedunov <aris@altlinux.org> 2.0.4-alt1.1
+- disabled %%check by default on aarch64
+  (subscription test hangs on D-Bus/dconf activation in girar)
+
+* Sat Dec 12 2026 Yuri N. Sedunov <aris@altlinux.org> 2.0.4-alt1
+- 2.0.4 (ported to GTK4/libadwaita, build switched to meson)
+- removed trayicon, headerbar and bold-unread plugins (not GTK4-compatible)
+- webkit2gtk-4.1 replaced by webkitgtk-6.0, web-extension dropped
+- removed ancient Obsoletes/Provides
+- disabled build on %%ix86 (gint64/time_t incompatibility in upstream code)
+- co-authored with Alice AI :)
+
 * Fri Nov 13 2026 Yuri N. Sedunov <aris@altlinux.org> 1.16.16-alt1
 - 1.16.16
 

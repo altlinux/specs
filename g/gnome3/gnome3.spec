@@ -2,7 +2,7 @@
 
 Name: gnome3
 Version: %ver_major.0
-Release: alt1
+Release: alt2
 
 Summary: GNOME 3 Desktop installers
 License: GPL-3.0-or-later
@@ -433,7 +433,7 @@ Requires: transmission-gtk
 # Disks management
 Requires: gparted
 ## Default RSS-reader
-Requires: liferea
+#Requires: liferea
 ## Video editor
 #Requires: pitivi
 # Other
@@ -486,6 +486,9 @@ useful GNOME and GTK applications for mobile devices.
 %files regular
 
 %changelog
+* Sat Dec 12 2026 Yuri N. Sedunov <aris@altlinux.org> 50.0-alt2
+- regular: removed liferea no more available for i586
+
 * Tue Sep 22 2026 Yuri N. Sedunov <aris@altlinux.org> 50.0-alt1
 - default: removed sushi no more available for i586
 
