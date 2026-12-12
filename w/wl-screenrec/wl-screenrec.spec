@@ -6,7 +6,7 @@
 %def_disable check
 
 Name: wl-screenrec
-Version: %ver_major.2
+Version: %ver_major.3
 Release: alt1
 
 Summary: High performance screen recorder for wlroots Wayland
@@ -63,6 +63,9 @@ tar -cf %_sourcedir/%name-%version-cargo.tar .cargo/ vendor/}
 %doc README*
 
 %changelog
+* Sat Dec 12 2026 Yuri N. Sedunov <aris@altlinux.org> 0.3.3-alt1
+- 0.3.3
+
 * Sat Sep 12 2026 Yuri N. Sedunov <aris@altlinux.org> 0.3.2-alt1
 - 0.3.2
 

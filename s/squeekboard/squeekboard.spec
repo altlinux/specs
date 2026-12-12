@@ -5,7 +5,7 @@
 
 Name: squeekboard
 Version: 1.43.1
-Release: alt1
+Release: alt1.1
 
 Summary: A Wayland on-screen keyboard
 License: GPL-3.0-or-later
@@ -16,7 +16,9 @@ Vcs: https://gitlab.gnome.org/World/Phosh/squeekboard.git
 
 Source0: %name-%version.tar
 Source1: %name-%version-crates.tar
-Patch3500: squeekboard-1.23-alt-nix-loongarch64.patch
+#https://gitlab.gnome.org/World/Phosh/squeekboard/-/merge_requests/714.patch
+Patch1: %name-1.43.1-up-rust-1.89.patch
+Patch3500: %name-1.23-alt-nix-loongarch64.patch
 
 Provides: osk-wayland
 Requires: dconf
@@ -53,6 +55,8 @@ tar xf %SOURCE1
 diffstat -l -p1 %PATCH3500 | sed -re 's@vendor/@@' | xargs -r cargo-vendor-checksum -f
 %endif
 
+%patch1 -p1
+
 %build
 %meson
 %meson_build
@@ -79,6 +83,9 @@ EOF
 %_datadir/glib-2.0/schemas/%rdn_name.gschema.xml
 
 %changelog
+* Sat Dec 12 2026 Yuri N. Sedunov <aris@altlinux.org> 1.43.1-alt1.1
+- fixed build with rust >= 1.98
+
 * Mon Nov 25 2024 Yuri N. Sedunov <aris@altlinux.org> 1.43.1-alt1
 - 1.43.1
 

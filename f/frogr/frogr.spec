@@ -1,16 +1,18 @@
 %def_disable snapshot
-%define ver_major 1.8
+%define ver_major 1.9
 %def_enable video
 %define xdg_name org.gnome.frogr
 
 Name: frogr
-Version: %ver_major.1
+Version: %ver_major
 Release: alt1
 
 Summary: A Flickr Remote Organizer for GNOME
 License: GPL-3.0
 Group: Graphical desktop/GNOME
 Url: https://wiki.gnome.org/Apps/Frogr
+
+Vcs: https://gitlab.gnome.org/GNOME/frogr.git
 
 %if_disabled snapshot
 Source: ftp://ftp.gnome.org/pub/gnome/sources/%name/%ver_major/%name-%version.tar.xz
@@ -20,12 +22,12 @@ Source: %name-%version.tar
 
 %{?_enable_video:Requires: gst-plugins-base1.0 gst-plugins-good1.0 gst-plugins-bad1.0 gst-libav}
 
-%define gtk_ver 3.16.0
+%define gtk_ver 4.18.0
 %define json_glib_ver 1.2
 
 BuildRequires(pre): rpm-macros-meson
-BuildRequires: meson yelp-tools libappstream-glib-devel
-BuildRequires: libgtk+3-devel >= %gtk_ver
+BuildRequires: meson yelp-tools /usr/bin/appstreamcli
+BuildRequires: libgtk4-devel >= %gtk_ver
 BuildRequires: libjson-glib-devel >= %json_glib_ver
 BuildRequires: pkgconfig(libsoup-3.0) libexif-devel libxml2-devel libgcrypt-devel
 %{?_enable_video:BuildRequires: gstreamer1.0-devel}
@@ -45,6 +47,9 @@ a flickr account from the desktop.
 %meson_install
 %find_lang --with-gnome %name
 
+%check
+%__meson_test
+
 %files -f %name.lang
 %_bindir/%name
 %_desktopdir/%xdg_name.desktop
@@ -52,12 +57,15 @@ a flickr account from the desktop.
 %_iconsdir/hicolor/*x*/apps/%xdg_name.png
 %_iconsdir/hicolor/scalable/apps/%xdg_name.svg
 %_iconsdir/hicolor/scalable/apps/%xdg_name-symbolic.svg
-%_datadir/metainfo/%xdg_name.appdata.xml
+%_datadir/metainfo/%xdg_name.metainfo.xml
 %_man1dir/%name.1.*
 %doc AUTHORS NEWS README
 
 
 %changelog
+* Sat Dec 12 2026 Yuri N. Sedunov <aris@altlinux.org> 1.9-alt1
+- 1.9 (Ported to GTK 4)
+
 * Wed Jan 03 2024 Yuri N. Sedunov <aris@altlinux.org> 1.8.1-alt1
 - 1.8.1
 
