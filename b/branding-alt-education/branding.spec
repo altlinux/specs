@@ -36,8 +36,8 @@
 %endif
 
 Name: branding-%flavour
-Version: 11.2
-Release: alt6
+Version: 11.3
+Release: alt1
 
 BuildRequires(pre): rpm-macros-branding
 BuildRequires: libalternatives-devel
@@ -466,6 +466,9 @@ fi
 %_datadir/branding-%flavour/xdg-data/
 
 %changelog
+* Sat Dec 12 2026 Ajrat Makhmutov <rauty@altlinux.org> 11.3-alt1
+- Version bump.
+
 * Mon Oct 26 2026 Ajrat Makhmutov <rauty@altlinux.org> 11.2-alt6
 - Open files and folders in KDE with a double click; single
   click is still available in the system settings.
