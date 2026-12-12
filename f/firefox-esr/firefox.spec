@@ -13,13 +13,13 @@
 %define gst_version   1.0
 %define nspr_version  4.35
 %define nss_version   3.98
-%define rust_version  1.65.0
-%define cargo_version 1.65.0
-%define llvm_version  20.1
+%define rust_version  1.90.0
+%define cargo_version 1.90.0
+%define llvm_version  21.1
 
 Name: firefox-esr
-Version: 140.17.0
-Release: alt3
+Version: 153.9.0
+Release: alt1
 
 Summary: The Mozilla Firefox project is a redesign of Mozilla's browser
 Summary(ru_RU.UTF-8): Интернет-браузер Mozilla Firefox
@@ -41,15 +41,6 @@ Source8: firefox-l10n.txt
 Source9: l10n.tar
 ### Start Patches
 Patch001: 0001-FEDORA-build-arm-libopus.patch
-Patch002: 0002-Revert-Bug-1712947-Don-t-pass-neon-flags-to-rustc-wh.patch
-Patch003: 0003-ALT-fix-double_t-redefinition.patch
-Patch004: 0004-build-Disable-Werror.patch
-Patch005: 0005-firefox-140-glslopt-once-flag-libc.patch
-Patch006: 0006-firefox-140-fix-sys-seccomp-glibc.patch
-Patch007: 0007-firefox-esr-140.17.0-kde-system-proxy.patch
-Patch100: 0100-firefox-140.13.0-python3.14-mach-ast.patch
-Patch101: 0101-firefox-140-python3.14-mozbuild-reader.patch
-Patch102: 0102-firefox-140-python3.14-jsonschema.patch
 ### End Patches
 
 Provides: webclient
@@ -287,6 +278,12 @@ MOZ_OPT_FLAGS+=( -Wno-error=return-type )
 export CFLAGS="${MOZ_OPT_FLAGS[*]}"
 export CXXFLAGS="${MOZ_OPT_FLAGS[*]}"
 
+# Disable mandatory tail calls in skcms on 32-bit x86.
+# GCC fails with "cannot tail-call: tail call production failed".
+%ifarch %ix86
+export CXXFLAGS="$CXXFLAGS -DSKCMS_HAS_MUSTTAIL=0"
+%endif
+
 export MOZ_PARALLEL_BUILD=%build_parallel_jobs
 %ifarch armh %{ix86}
 export CC="gcc"
@@ -483,6 +480,113 @@ install -D -m 644 .gear/policies.json \
 %config(noreplace) %_sysconfdir/firefox/defaults/pref/all-privacy.js
 
 %changelog
+* Thu Dec 10 2026 Pavel Vasenkov <pav@altlinux.org> 153.9.0-alt1
+- New ESR version.
+- Security fixes:
+  + CVE-2026-147139 Privilege escalation in the Machine Learning: General component
+  + CVE-2026-135501 Sandbox escape due to use-after-free in the Audio/Video: cubeb component
+  + CVE-2026-135502 Site isolation issue in the Graphics: WebRender component
+  + CVE-2026-147062 Site isolation issue in the Graphics: CanvasWebGL component
+  + CVE-2026-135513 Sandbox escape due to use-after-free in the Networking: HTTP component
+  + CVE-2026-147025 Incorrect boundary conditions in the Networking: Cache component
+  + CVE-2026-147063 Same-origin policy bypass in the DOM: Navigation component
+  + CVE-2026-147026 Uninitialized memory in the Graphics: CanvasWebGL component
+  + CVE-2026-147064 Sandbox escape due to incorrect boundary conditions in the XPCOM component
+  + CVE-2026-135522 Incorrect boundary conditions in the Audio/Video: Web Codecs component
+  + CVE-2026-147065 Sandbox escape due to use-after-free in the Places component
+  + CVE-2026-147027 Use-after-free in the SVG component
+  + CVE-2026-147028 Sandbox escape due to invalid pointer in the Storage: IndexedDB component
+  + CVE-2026-147029 Use-after-free in the Layout component
+  + CVE-2026-147030 Sandbox escape due to use-after-free in the Networking: Cache component
+  + CVE-2026-147066 Use-after-free in the DOM: Core & HTML component
+  + CVE-2026-147031 Incorrect boundary conditions in the Web Audio component
+  + CVE-2026-147032 Use-after-free in the SVG component
+  + CVE-2026-147067 Use-after-free in the JavaScript: GC component
+  + CVE-2026-147033 Use-after-free in the JavaScript Engine component
+  + CVE-2026-147034 Incorrect boundary conditions in the SVG component
+  + CVE-2026-147035 Use-after-free in the Layout: Block and Inline component
+  + CVE-2026-147068 Sandbox escape due to use-after-free in the IPC component
+  + CVE-2026-147036 Use-after-free in the CSS Parsing and Computation component
+  + CVE-2026-147037 Incorrect boundary conditions in the Audio/Video component
+  + CVE-2026-147069 Use-after-free in the Layout component
+  + CVE-2026-147038 Use-after-free in the Layout component
+  + CVE-2026-147039 Use-after-free in the DOM: Service Workers component
+  + CVE-2026-147040 Use-after-free in the CSS Parsing and Computation component
+  + CVE-2026-147041 Sandbox escape due to incorrect boundary conditions in the Console component
+  + CVE-2026-147042 Frame poisoning in the Layout component
+  + CVE-2026-147043 Invalid pointer in the XPConnect component
+  + CVE-2026-147044 Invalid pointer in the Layout component
+  + CVE-2026-147070 Privilege escalation in the Safe Browsing component
+  + CVE-2026-147140 Use-after-free in the Audio/Video: cubeb component
+  + CVE-2026-147071 Privilege escalation in the DOM: Navigation component
+  + CVE-2026-147045 Sandbox escape in the Graphics: WebRender component
+  + CVE-2026-147072 Use-after-free in the JavaScript: GC component
+  + CVE-2026-147073 Sandbox escape in the Safe Browsing component
+  + CVE-2026-147046 Use-after-free in the Layout component
+  + CVE-2026-147047 Sandbox escape due to incorrect boundary conditions in the Graphics: WebRender component
+  + CVE-2026-147074 Use-after-free in the DOM: Core & HTML component
+  + CVE-2026-147048 Use-after-free in the Layout: Grid component
+  + CVE-2026-147049 Incorrect boundary conditions in the DOM: Editor component
+  + CVE-2026-147076 Use-after-free in the Layout component
+  + CVE-2026-147050 Privilege escalation due to incorrect boundary conditions in the Networking: HTTP component
+  + CVE-2026-147051 Use-after-free in the DOM: Navigation component
+  + CVE-2026-147052 Incorrect boundary conditions in the Layout component
+  + CVE-2026-147077 Invalid pointer in the JavaScript Engine component
+  + CVE-2026-147053 Use-after-free in the XSLT component
+  + CVE-2026-147054 Privilege escalation in the Networking component
+  + CVE-2026-147078 Use-after-free in the Layout component
+  + CVE-2026-147055 Sandbox escape due to invalid pointer in the Storage: IndexedDB component
+  + CVE-2026-147079 Use-after-free in the Layout: Text and Fonts component
+  + CVE-2026-147080 Use-after-free in the Graphics: ImageLib component
+  + CVE-2026-147056 Use-after-free in the Layout: Images, Video, and HTML Frames component
+  + CVE-2026-147057 Incorrect boundary conditions in the JavaScript Engine: JIT component
+  + CVE-2026-147058 Undefined behavior in the JavaScript Engine: JIT component
+  + CVE-2026-147081 Invalid pointer in the SVG component
+  + CVE-2026-147082 Incorrect boundary conditions in the JavaScript Engine component
+  + CVE-2026-147083 Use-after-free in the CSS Parsing and Computation component
+  + CVE-2026-147084 Incorrect boundary conditions in the Memory Allocator component
+  + CVE-2026-147059 Incorrect boundary conditions in the CSS Parsing and Computation component
+  + CVE-2026-147141 Information disclosure in the Toolkit component
+  + CVE-2026-147085 Use-after-free in the JavaScript: GC component
+  + CVE-2026-147086 Use-after-free in the Networking: HTTP component
+  + CVE-2026-147087 Privilege escalation in the Graphics: CanvasWebGL component
+  + CVE-2026-147088 Mitigation bypass in the Networking: HTTP component
+  + CVE-2026-147090 Privilege escalation in the New Tab Page component
+  + CVE-2026-147091 Sandbox escape due to incorrect boundary conditions in the DLL Services component
+  + CVE-2026-147092 Privilege escalation in the WebExtensions component
+  + CVE-2026-147093 Site isolation issue in the Networking: HTTP component
+  + CVE-2026-147094 Privilege escalation due to incorrect boundary conditions in the Audio/Video component
+  + CVE-2026-147096 Information disclosure, site isolation issue in the Networking: Cookies component
+  + CVE-2026-124925 Information disclosure in the Layout component
+  + CVE-2026-147097 Incorrect boundary conditions in the Audio/Video: Playback component
+  + CVE-2026-147099 Sandbox escape due to incorrect boundary conditions in the Graphics: CanvasWebGL component
+  + CVE-2026-135575 Use-after-free in the Cycle Collector component
+  + CVE-2026-147100 Incorrect boundary conditions in the DOM: Editor component
+  + CVE-2026-147101 Information disclosure in the Machine Learning: Frontend component
+  + CVE-2026-147103 Information disclosure in the Session Restore component
+  + CVE-2026-147107 Incorrect boundary conditions in the Networking: Cache component
+  + CVE-2026-147108 Incorrect boundary conditions in the JavaScript Engine: JIT component
+  + CVE-2026-147109 Use-after-free in the Audio/Video component
+  + CVE-2026-147112 Same-origin policy bypass in the Networking: HTTP component
+  + CVE-2026-147113 Site isolation issue in the WebExtensions component
+  + CVE-2026-147114 Information disclosure in the Networking: HTTP component
+  + CVE-2026-147116 Use-after-free in the JavaScript Engine component
+  + CVE-2026-147060 Use-after-free in the Graphics: WebRender component
+  + CVE-2026-147117 Site isolation issue in the Graphics: WebRender component
+  + CVE-2026-147118 Use-after-free in the CSS Parsing and Computation component
+  + CVE-2026-147120 Frame poisoning in the Layout: Ruby component
+  + CVE-2026-147122 Information disclosure in the Networking: Cookies component
+  + CVE-2026-135599 Sandbox escape due to use-after-free in the Widget: Gtk component
+  + CVE-2026-147128 Information disclosure in the DOM: Push Subscriptions component
+  + CVE-2026-147129 Other issue in the DOM: Credential Management component
+  + CVE-2026-135602 Other issue in the Audio/Video: GMP component
+  + CVE-2026-147132 Mitigation bypass in the DOM: Networking component
+  + CVE-2026-147133 Mitigation bypass in the DOM: Security component
+  + CVE-2026-147134 Other issue in the CSS Parsing and Computation component
+  + CVE-2026-147135 Frame poisoning in the Layout: Flexbox component
+  + CVE-2026-147136 Frame poisoning due to invalid pointer in the Layout component
+  + CVE-2026-147137 Privilege escalation in the Request Handling component
+
 * Mon Nov 16 2026 Pavel Vasenkov <pav@altlinux.org> 140.17.0-alt3
 - Fix FTBFS with LLVM and python typing_extensions
 - Provide build_parallel_jobs directive for x86-64
