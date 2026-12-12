@@ -7,7 +7,7 @@
 %define php_user _php_fpm
 
 Name: observium-ce
-Version: 24.12
+Version: 26.1
 Release: alt0.1
 Summary: Low-maintenance auto-discovering network monitoring platform
 License: QPL
@@ -22,9 +22,10 @@ Source2: observium.cron.in
 Patch0: %name-23.1-alt-python3-migration.patch
 Patch1: %name-20.9-alt-config.patch
 Patch2: %name-24.12-scripts-ifAlias_persist.patch
-Patch3: %name-24.12-scripts-distro.patch
+Patch3: %name-26.1-scripts-distro.patch
 
-BuildRequires: rpm-build-python3 perl-RRD perl-DBI perl-Pod-Usage perl-SNMP-Extension-PassPersist perl-Digest-SHA
+BuildRequires(pre): rpm-build-python3
+BuildRequires: perl-RRD perl-DBI perl-Pod-Usage perl-SNMP-Extension-PassPersist perl-Digest-SHA
 
 %package core
 Summary: Observium core files and web content
@@ -78,9 +79,7 @@ Observium configuration files for nginx
 %prep
 %setup -n observium
 %autopatch -p2
-find . -type f -name \*.py -exec subst 's,env\ python,env python3,' '{}' \;
-find . -type f -name \*.py -exec subst 's,\/bin\/python,/bin/python3,' '{}' \;
-subst 's,env\ python,env python3,' scripts/{logparser,split-mib-definitions}
+find . -type f -name \*.py -exec subst 's,\/usr\/bin\/python,%__python3,' '{}' \;
 find . -type f -exec subst 's,\/opt\/observium,%obs_dir,' '{}' \;
 # Explicitly use python3 in hashbangs.
 subst '/^#!.*python$/s|python$|python3|' $(grep -Rl '#!.*python$' *)
@@ -125,7 +124,7 @@ rm -rf %buildroot%obs_dir/scripts/systemd
 %files agent
 %_bindir/observium_agent
 %config (noreplace) %attr(0640,root,root) %_sysconfdir/xinetd.d/observium_agent
-%dir %prefix/lib/observium_agent/local
+%prefix/lib/observium_agent
 %_unitdir/observium_agent.*
 
 %files scripts
@@ -139,6 +138,9 @@ rm -rf %buildroot%obs_dir/scripts/systemd
 %ngxconfdir/%name.conf
 
 %changelog
+* Thu Aug 13 2026 L.A. Kostis <lakostis@altlinux.ru> 26.1-alt0.1
+- Updated to v26.1 CE.
+
 * Wed Feb 19 2025 L.A. Kostis <lakostis@altlinux.ru> 24.12-alt0.1
 - Updated to v24.12 CE.
 - php8.1->php8.3.
