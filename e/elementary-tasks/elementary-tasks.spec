@@ -4,7 +4,7 @@
 %define appname io.elementary.tasks
 
 Name: elementary-tasks
-Version: 6.3.3
+Version: 8.0.0
 Release: alt1
 
 Summary: Synced tasks and reminders on elementary OS
@@ -22,16 +22,14 @@ BuildRequires: meson
 BuildRequires: cmake
 BuildRequires: vala-tools
 BuildRequires: pkgconfig(libecal-2.0)
-BuildRequires: pkgconfig(champlain-0.12)
-BuildRequires: pkgconfig(champlain-gtk-0.12)
-BuildRequires: pkgconfig(granite)
+BuildRequires: pkgconfig(granite-7)
+BuildRequires: pkgconfig(libadwaita-1)
 BuildRequires: pkgconfig(libgeoclue-2.0)
-BuildRequires: pkgconfig(libhandy-1)
+BuildRequires: pkgconfig(shumate-1.0)
 BuildRequires: pkgconfig(libportal)
-BuildRequires: pkgconfig(libportal-gtk3)
+BuildRequires: pkgconfig(libportal-gtk4)
 BuildRequires: pkgconfig(geocode-glib-2.0)
 BuildRequires: vapi(libedataserver-1.2)
-BuildRequires: vapi(granite)
 
 %description
 %summary
@@ -60,5 +58,8 @@ BuildRequires: vapi(granite)
 %_datadir/metainfo/%{appname}.metainfo.xml
 
 %changelog
+* Sat Dec 12 2026 Nikolay Strelkov <snk@altlinux.org> 8.0.0-alt1
+- New version 8.0.0.
+
 * Sat Sep 20 2025 Nikolay Strelkov <snk@altlinux.org> 6.3.3-alt1
 - Initial build for Sisyphus

@@ -7,7 +7,7 @@
 
 Name: elementary-calendar
 Version: 8.0.2
-Release: alt1
+Release: alt2
 
 Summary: Desktop calendar app designed for elementary OS
 License: GPL-3.0-or-later
@@ -15,6 +15,8 @@ Group: Graphical desktop/Other
 Url: https://github.com/elementary/calendar
 
 Source: %name-%version.tar
+
+Patch: %name-%version-%release.patch
 
 BuildRequires(pre): rpm-macros-meson
 BuildRequires(pre): rpm-macros-cmake
@@ -70,6 +72,7 @@ This package contains the development files used for %name.
 
 %prep
 %setup
+%patch -p1
 
 %build
 %meson
@@ -110,6 +113,9 @@ This package contains the development files used for %name.
 %exclude %_vapidir/elementary-calendar.vapi
 
 %changelog
+* Sat Dec 12 2026 Nikolay Strelkov <snk@altlinux.org> 8.0.2-alt2
+- Fixed FTBFS.
+
 * Sun Aug 16 2026 Nikolay Strelkov <snk@altlinux.org> 8.0.2-alt1
 - New version 8.0.2.
 
