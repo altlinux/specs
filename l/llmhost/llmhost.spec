@@ -4,7 +4,7 @@
 %def_with check
 
 Name: llmhost
-Version: 0.7.0beta3
+Version: 0.7.0beta4
 Release: alt1
 
 Summary: run LLMs and image generation locally
@@ -57,8 +57,6 @@ export XDG_CONFIG_HOME=%buildroot/usr/lib
 bash ./scripts/install-systemd.sh --no-start %buildroot%_bindir/llmhostd
 sed -i "s|^ExecStart=.*|ExecStart=%_bindir/llmhostd|" %buildroot%_userunitdir/llmhostd.service
 
-
-
 %check
 %ctest -E "config"
 
@@ -70,6 +68,9 @@ sed -i "s|^ExecStart=.*|ExecStart=%_bindir/llmhostd|" %buildroot%_userunitdir/ll
 %_datadir/bash-completion/completions/lhctl
 
 %changelog
+* Sat Dec 12 2026 Nikolay Strelkov <snk@altlinux.org> 0.7.0beta4-alt1
+- New version 0.7.0beta4.
+
 * Fri Dec 04 2026 Nikolay Strelkov <snk@altlinux.org> 0.7.0beta3-alt1
 - New version 0.7.0beta3.
 
