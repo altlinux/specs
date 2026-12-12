@@ -9,7 +9,7 @@
 
 Name: sundials
 Version: 7.9.0
-Release: alt1
+Release: alt2
 
 Summary: Suite of nonlinear and differential-algebraic equation solvers
 License: BSD-3-Clause
@@ -295,6 +295,7 @@ by Scilab are included under sundials/internal.
     -DBUILD_SHARED_LIBS=ON \
     -DSUNDIALS_INDEX_SIZE=64 \
     -DSUNDIALS_PRECISION=DOUBLE \
+    -DSUNDIALS_LOGGING_LEVEL=3 \
     -DSUNDIALS_ENABLE_LAPACK=ON \
     -DBLA_SIZEOF_INTEGER=4 \
     -DSUNDIALS_ENABLE_KLU=ON \
@@ -479,6 +480,9 @@ export OMP_NUM_THREADS=2
 %_pkgconfigdir/sundials.pc
 
 %changelog
+* Fri Dec 04 2026 Ajrat Makhmutov <rauty@altlinux.org> 7.9.0-alt2
+- Enable INFO logging so Scilab callbacks can stop KINSOL during iteration.
+
 * Thu Dec 03 2026 Ajrat Makhmutov <rauty@altlinux.org> 7.9.0-alt1
 - New version.
 - Fix root finding and interpolation in Scilab
