@@ -1,5 +1,5 @@
 Name: gtk-themes-mint-l
-Version: 2.0.11
+Version: 2.0.13
 Release: alt1
 
 Summary: Mint-L Theme
@@ -50,6 +50,9 @@ cp -a usr/* %buildroot%prefix
 %_datadir/cinnamon/styles.d/00_mint-l.styles
 
 %changelog
+* Sat Dec 12 2026 Alexander Kovalev <alexvk@altlinux.org> 2.0.13-alt1
+- New version 2.0.13.
+
 * Mon Nov 23 2026 Alexander Kovalev <alexvk@altlinux.org> 2.0.11-alt1
 - New version 2.0.11.
 - Fixed spec.

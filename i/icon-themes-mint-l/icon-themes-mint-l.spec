@@ -1,6 +1,6 @@
 Name: icon-themes-mint-l
-Version: 1.8.6
-Release: alt2
+Version: 1.8.7
+Release: alt1
 
 Summary: Mint-L Icon Theme
 
@@ -48,6 +48,9 @@ cp -a usr/* %buildroot%prefix
 %_datadir/folder-color-switcher/colors.d/Mint-L.json
 
 %changelog
+* Sat Dec 12 2026 Alexander Kovalev <alexvk@altlinux.org> 1.8.7-alt1
+- New version 1.8.7.
+
 * Mon Nov 23 2026 Alexander Kovalev <alexvk@altlinux.org> 1.8.6-alt2
 - Fixed spec.
 
