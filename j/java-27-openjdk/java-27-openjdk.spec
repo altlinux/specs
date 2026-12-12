@@ -365,7 +365,7 @@
 
 Name: java-27-openjdk
 Version: %featurever.%interimver.%updatever.%patchver.%buildver
-Release: alt2
+Release: alt3
 # java-1.5.0-ibm from jpackage.org set Epoch to 1 for unknown reasons
 # and this change was brought into RHEL-4. java-1.5.0-ibm packages
 # also included the epoch in their virtual provides. This created a
@@ -1234,7 +1234,11 @@ EOF
   buildjdk build/newboot ${systemjdk} %hotspot_target "release" "bundled"
   mv build/newboot/jdk/lib/server/libjvm.so newboot/lib/server
 %else
-  systemjdk=%bootjdk
+  if test ! -d "%_jvmdir/%name-27.0.1.3.1-alt2.%_arch"; then
+    systemjdk=%bootjdk
+  else
+    systemjdk="%_jvmdir/%name-27.0.1.3.1-alt2.%_arch"
+  fi
 %endif
 
 for suffix in %build_loop ; do
@@ -1535,9 +1539,9 @@ install -m644 j2se-headless-buildreq-substitute \
 install -m644 j2se-devel-buildreq-substitute \
 %buildroot%_sysconfdir/buildreqs/packages/substitute.d/%name-devel
 
-%if %is_lts_jdk
 install -d %buildroot%_altdir
 
+%if %is_lts_jdk
 # J2SE alternative
 cat <<EOF >%buildroot%_altdir/%name-java-headless
 %_bindir/java	%_jvmdir/%sdkdir/bin/java	%priority
@@ -1565,12 +1569,16 @@ EOF
 cat <<EOF >>%buildroot%_altdir/%name-java-headless
 %_jvmdir/jre	%_jvmdir/%sdkdir	%_jvmdir/%sdkdir/bin/java
 %_jvmdir/jre-%origin	%_jvmdir/%sdkdir	%_jvmdir/%sdkdir/bin/java
+EOF
+%endif
+cat <<EOF >>%buildroot%_altdir/%name-java-headless
 %_jvmdir/jre-%javaver	%_jvmdir/%sdkdir	%_jvmdir/%sdkdir/bin/java
 %_jvmdir/jre-%javaver-%origin	%_jvmdir/%sdkdir	%_jvmdir/%sdkdir/bin/java
 EOF
 # ----- end: JPackage compatibility alternatives ------
 
 # Javac alternative
+%if %is_lts_jdk
 cat <<EOF >%buildroot%_altdir/%name-javac
 %_bindir/javac	%_jvmdir/%sdkdir/bin/javac	%priority
 EOF
@@ -1600,13 +1608,14 @@ cat <<EOF >>%buildroot%_altdir/%name-javac
 %_jvmdir/java	%_jvmdir/%sdkdir	%_jvmdir/%sdkdir/bin/javac
 %_jvmdir/java-%origin	%_jvmdir/%sdkdir	%_jvmdir/%sdkdir/bin/javac
 EOF
+%endif
 cat <<EOF >>%buildroot%_altdir/%name-javac-versioned
 %_jvmdir/java-%javaver	%_jvmdir/%sdkdir	%priority
 %_jvmdir/java-%javaver-%origin	%_jvmdir/%sdkdir	%priority
 EOF
 
 # ----- end: JPackage compatibility alternatives ------
-%endif
+
 
 # hack (see #11383) to enshure that all man pages will be compressed
 #for i in %buildroot%_man1dir/*.1; do
@@ -1726,9 +1735,7 @@ rm -f %buildroot%_datadir/javadoc/java-zip
 
 %if %include_normal_build
 %files headless
-%if %is_lts_jdk
 %_altdir/%name-java-headless
-%endif
 %_sysconfdir/buildreqs/packages/substitute.d/%name-headless
 # important note, see https://bugzilla.redhat.com/show_bug.cgi?id=1038092 for whole issue
 # all config/noreplace files (and more) have to be declared in pretrans. See pretrans
@@ -1864,8 +1871,8 @@ rm -f %buildroot%_datadir/javadoc/java-zip
 %files devel
 %if %is_lts_jdk
 %_altdir/%name-javac
-%_altdir/%name-javac-versioned
 %endif
+%_altdir/%name-javac-versioned
 %_sysconfdir/buildreqs/packages/substitute.d/%name-devel
 %dir %_jvmdir/%sdkdir/bin
 %_jvmdir/%sdkdir/bin/jar
@@ -2010,6 +2017,10 @@ rm -f %buildroot%_datadir/javadoc/java-zip
 %endif
 
 %changelog
+* Sat Dec 12 2026 Artem Semenov <savoptik@altlinux.org> 27.0.1.3.1-alt3
+- Added workaround for fix FTBFS.
+- Fixed alternatives.
+
 * Tue Dec 08 2026 Artem Semenov <savoptik@altlinux.org> 27.0.1.3.1-alt2
 - Uzing javazi fore timezone.
 - Changed req to fonts-ttf-core (Closes: 61195).
