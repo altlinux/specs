@@ -6,8 +6,8 @@ serialized data without parsing/unpacking it first, while still having great \
 forwards/backwards compatibility.
 
 Name: flatbuffers
-Version: 25.12.19
-Release: alt2
+Version: 26.12.11
+Release: alt1
 
 Summary: Memory Efficient Serialization Library
 License: Apache-2.0
@@ -152,6 +152,9 @@ make test
 %files -n flatbuffers-java-javadoc -f java/.mfiles-javadoc
 
 %changelog
+* Sat Dec 12 2026 Nazarov Denis <nenderus@altlinux.org> 26.12.11-alt1
+- New version 26.12.11.
+
 * Tue Nov 03 2026 Ivan Khanas <xeno@altlinux.org> 25.12.19-alt2
 - Build the upstream Java runtime and run its tests.
 

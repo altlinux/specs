@@ -2,7 +2,7 @@
 
 Name: litert
 Version: 2.3.2
-Release: alt1
+Release: alt2
 
 Summary: LiteRT model support libraries
 License: Apache-2.0
@@ -50,7 +50,7 @@ API documentation for the LiteRT host metadata Java library.
 %autopatch -p1
 cp %SOURCE1 pom.xml
 %pom_change_dep com.google.flatbuffers:flatbuffers-java \
-    com.google.flatbuffers:flatbuffers-java:25.12.19
+    com.google.flatbuffers:flatbuffers-java:26.12.11
 %mvn_package :litert-metadata litert-metadata
 
 # Upstream Bazel targets set these two custom Java packages.
@@ -77,5 +77,8 @@ flatc --java -o litert/support_lib/metadata/java \
 %files -n litert-metadata-javadoc -f .mfiles-javadoc
 
 %changelog
+* Sat Dec 12 2026 Nazarov Denis <nenderus@altlinux.org> 2.3.2-alt2
+- Updated flatbuffers-java version pin for flatbuffers 26.12.11.
+
 * Tue Nov 03 2026 Ivan Khanas <xeno@altlinux.org> 2.3.2-alt1
 - Initial build for ALT.
