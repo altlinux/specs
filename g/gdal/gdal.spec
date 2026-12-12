@@ -16,7 +16,7 @@
 %global soversion 39
 
 Name: gdal
-Version: 3.13.3
+Version: 3.13.4
 Release: alt1
 
 Summary: The Geospatial Data Abstraction Library (GDAL)
@@ -310,6 +310,9 @@ popd
 %python3_sitelibdir/osgeo_utils
 
 %changelog
+* Sat Dec 12 2026 Andrey Cherepanov <cas@altlinux.org> 3.13.4-alt1
+- New version.
+
 * Wed Aug 19 2026 Andrey Cherepanov <cas@altlinux.org> 3.13.3-alt1
 - New version.
 
