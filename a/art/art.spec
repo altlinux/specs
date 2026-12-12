@@ -5,7 +5,7 @@ Name: art
 # NOTE: run
 #       ./tools/generateReleaseInfo
 #       on each update
-Version: 1.26.11
+Version: 1.26.12
 Release: alt1
 
 Summary: Advanced raw photo development program
@@ -84,6 +84,9 @@ sed -i "s/sisyphus/master/" ReleaseInfo.cmake
 %_iconsdir/hicolor/*/apps/ART.png
 %_man1dir/ART.1.*
 %_datadir/metainfo/us.pixls.art.ART.metainfo.xml
+%exclude %_includedir/ART.h
+%exclude /usr/lib/libART.so
+%exclude /usr/lib/pkgconfig/ART.pc
 
 %files data
 %dir %_datadir/ART
@@ -92,8 +95,13 @@ sed -i "s/sisyphus/master/" ReleaseInfo.cmake
 %_datadir/doc/ART/AboutThisBuild.txt
 %_datadir/doc/ART/LICENSE.txt
 %_datadir/doc/ART/RELEASE_NOTES.txt
+%exclude %_datadir/doc/ART/libart.md
+%_datadir/doc/ART/server_mode.md
 
 %changelog
+* Sat Dec 12 2026 Nikolay Strelkov <snk@altlinux.org> 1.26.12-alt1
+- New version 1.26.12.
+
 * Sat Nov 14 2026 Nikolay Strelkov <snk@altlinux.org> 1.26.11-alt1
 - New version 1.26.11.
 
