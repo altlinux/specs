@@ -4,7 +4,7 @@
 %define _unpackaged_files_terminate_build 1
 
 Name: hub-tools
-Version: 0.5
+Version: 0.6
 Release: alt1
 
 Summary: Tools for building Flatpak applications, runtimes, etc
@@ -60,6 +60,9 @@ ALT Linux repositories. Uses YAML specifications and hasher to create rootfs.
 %_bindir/develizer
 
 %changelog
+* Sun Dec 13 2026 Vladimir Romanov <rirusha@altlinux.org> 0.6-alt1
+- New version: 0.6.
+
 * Tue Dec 08 2026 Vladimir Romanov <rirusha@altlinux.org> 0.5-alt1
 - New version: 0.5.
 
