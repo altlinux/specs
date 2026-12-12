@@ -5,8 +5,8 @@
 %def_with check
 
 Name: python3-module-%{pypi_name}
-Version: 13.615.71
-Release: alt1.1
+Version: 13.620.70
+Release: alt1
 Summary: Python bindings for the NVIDIA Management Library
 License: BSD-3-Clause
 Group: Development/Python3
@@ -49,5 +49,8 @@ sed -i "s/, 'example'//" setup.py
 %python3_sitelibdir/pynvml.py
 
 %changelog
+* Sat Dec 12 2026 Nikolay Strelkov <snk@altlinux.org> 13.620.70-alt1
+- New version 13.620.70 (tar.gz import from PyPi).
+
 * Tue Dec 01 2026 Nikolay Strelkov <snk@altlinux.org> 13.615.71-alt1.1
 - Initial build for Sisyphus (tag.gz import from PyPi).
