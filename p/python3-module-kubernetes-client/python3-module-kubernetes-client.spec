@@ -2,7 +2,7 @@
 %filter_from_requires /python3(kubernetes.aio/d
 
 Name:     python3-module-%modulename
-Version:  37.0.1
+Version:  37.0.3
 Release:  alt1
 
 Summary:  Kubernetes Python Client
@@ -37,6 +37,9 @@ cp -pr kubernetes/e2e_test %buildroot%python3_sitelibdir/kubernetes/
 %python3_sitelibdir/*
 
 %changelog
+* Sun Dec 13 2026 Andrew A. Vasilyev <andy@altlinux.org> 37.0.3-alt1
+- 37.0.3
+
 * Mon Nov 02 2026 Andrew A. Vasilyev <andy@altlinux.org> 37.0.1-alt1
 - 37.0.1
 
