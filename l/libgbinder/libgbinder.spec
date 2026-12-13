@@ -3,7 +3,7 @@
 
 Name: libgbinder
 
-Version: 1.1.52
+Version: 1.1.56
 Release: alt0.1
 Summary: Binder client library
 License: BSD
@@ -11,7 +11,7 @@ Group: System/Libraries
 Url: https://github.com/mer-hybris/libgbinder
 Source: %name-%version.tar
 
-%define libglibutil_version 1.0.52
+%define libglibutil_version 1.0.83
 
 BuildRequires: pkgconfig(glib-2.0) >= 2.32
 BuildRequires: pkgconfig(libglibutil) >= %libglibutil_version
@@ -86,6 +86,9 @@ make -C unit test
 %_bindir/binder-call
 
 %changelog
+* Sun Dec 13 2026 L.A. Kostis <lakostis@altlinux.ru> 1.1.56-alt0.1
+- 1.1.56.
+
 * Fri Jul 31 2026 L.A. Kostis <lakostis@altlinux.ru> 1.1.52-alt0.1
 - 1.1.52.
 

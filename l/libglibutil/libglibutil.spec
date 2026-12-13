@@ -2,7 +2,7 @@
 
 Name: libglibutil
 
-Version: 1.0.79
+Version: 1.0.83
 Release: alt0.1
 Summary: Library of glib utilities
 License: BSD
@@ -53,6 +53,9 @@ make -C test test
 %_includedir/gutil/*.h
 
 %changelog
+* Sun Dec 13 2026 L.A. Kostis <lakostis@altlinux.ru> 1.0.83-alt0.1
+- 1.0.79->1.0.83.
+
 * Thu Aug 15 2024 L.A. Kostis <lakostis@altlinux.ru> 1.0.79-alt0.1
 - 1.0.75->1.0.79.
 
@@ -70,5 +73,3 @@ make -C test test
 
 * Thu Mar 30 2023 L.A. Kostis <lakostis@altlinux.ru> 1.0.68-alt0.1
 - Initial build for ALTLinux.
-
-
