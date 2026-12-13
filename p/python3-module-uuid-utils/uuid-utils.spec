@@ -5,7 +5,7 @@
 %def_with check
 
 Name: python3-module-%pypi_name
-Version: 1.2.0
+Version: 1.3.0
 Release: alt1
 
 Summary: Fast, drop-in replacement for Python's uuid module, powered by Rust
@@ -20,16 +20,19 @@ Source2: cargo-vendor-config.py
 Source3: cargo-config.toml.in
 Patch: %name-%version-alt.patch
 
-BuildRequires(pre): rpm-macros-python3
-BuildRequires: rpm-build-python3
+BuildRequires(pre): rpm-macros-pyproject >= 0.3.0
+BuildRequires: rpm-build-pyproject
 BuildRequires: python3-module-maturin
 BuildRequires: python3-dev
 BuildRequires: rust-cargo
 BuildRequires: /proc
 %if_with check
 BuildRequires: python3-module-pytest-timeout
-BuildRequires: python3-module-pytest
 %endif
+# Upstream declares no dependency sources at all: the tests compare
+# against the stdlib uuid module and need only pytest.
+%pyproject_configure_without_autodiscovery
+%pyproject_configure_pypi_package
 
 %description
 %summary.
@@ -67,9 +70,12 @@ Available UUID versions:
 %files
 %doc README.md LICENSE.md
 %python3_sitelibdir/%module_name/
-%python3_sitelibdir/%{pyproject_distinfo %pypi_name}
+%python3_sitelibdir/%{pyproject_distinfo %pypi_name}/
 
 %changelog
+* Sat Dec 12 2026 Alexandr Shashkin <dutyrok@altlinux.org> 1.3.0-alt1
+- Updated to 1.3.0.
+
 * Wed Oct 28 2026 Alexandr Shashkin <dutyrok@altlinux.org> 1.2.0-alt1
 - Updated to 1.2.0.
 

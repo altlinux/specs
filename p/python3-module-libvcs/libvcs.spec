@@ -4,32 +4,29 @@
 %def_with check
 
 Name: python3-module-%pypi_name
-Version: 0.46.0
+Version: 0.48.0
 Release: alt1
 
 Summary: Lite, typed, pythonic utilities for git, svn, mercurial, etc
 License: MIT
 Group: Development/Python3
-Url: https://libvcs.git-pull.com/
+Url: https://pypi.org/project/libvcs/
 Vcs: https://github.com/vcs-python/libvcs
 BuildArch: noarch
 
 Source0: %name-%version.tar
-Source1: %pyproject_deps_config_name
 Patch: %name-%version-alt.patch
 
-%pyproject_runtimedeps_metadata
-BuildRequires(pre): rpm-macros-pyproject
+BuildRequires(pre): rpm-macros-pyproject >= 0.3.0
 BuildRequires: rpm-build-pyproject
-%pyproject_builddeps_build
 %if_with check
 BuildRequires: git
 BuildRequires: subversion
 BuildRequires: subversion-server-common
 BuildRequires: mercurial
-%pyproject_builddeps_metadata
-%pyproject_builddeps_check
+BuildRequires: python3-module-pytest-timeout
 %endif
+%pyproject_configure_pypi_package
 
 # don't add requires found in the pytest plugin to the requirement list
 %add_findreq_skiplist %python3_sitelibdir/%module_name/pytest_plugin.py
@@ -50,11 +47,7 @@ Key Features:
 %prep
 %setup
 %autopatch -p1
-%pyproject_deps_resync_build
-%pyproject_deps_resync_metadata
-%if_with check
-%pyproject_deps_resync_check_depgroup testing
-%endif
+%pyproject_setup_deps
 
 %build
 %pyproject_build
@@ -66,7 +59,12 @@ Key Features:
 %pyproject_run -- bash -s <<-'ENDTESTS'
 # Tests are hardcoded to load source files of this module from the src/. You
 # can see that in the pyproject.toml file in the pytest settings section.
-PYTHONPATH=src python3 -m pytest src/ tests/
+# test_process_death_during_native_checkout[git] races the supervisor: it
+# reads /proc/<pid>/comm of the native checkout process right after the
+# barrier, and in hasher the process is already gone before the read.
+PYTHONPATH=src python3 -m pytest src/ tests/ \
+	--session-timeout=600 \
+	--deselect 'tests/sync/test_preservation_crash.py::test_process_death_during_native_checkout[git]'
 ENDTESTS
 
 %files
@@ -75,6 +73,9 @@ ENDTESTS
 %python3_sitelibdir/%{pyproject_distinfo %pypi_name}
 
 %changelog
+* Sat Dec 12 2026 Alexandr Shashkin <dutyrok@altlinux.org> 0.48.0-alt1
+- Updated to 0.48.0.
+
 * Fri Sep 18 2026 Alexandr Shashkin <dutyrok@altlinux.org> 0.46.0-alt1
 - Updated to 0.46.0.
 
