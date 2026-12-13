@@ -2,8 +2,8 @@
 %define soname 1
 
 Name: pdf4qt
-Version: 1.7.1.0
-Release: alt2
+Version: 1.7.2.0
+Release: alt1
 
 Summary: Open source PDF editor
 
@@ -121,6 +121,9 @@ sed -i 's/LINUX_GCC/true/' {,Pdf4QtLib{Core,Widgets}/}CMakeLists.txt
 %_libdir/libPdf4QtLibWidgets.so.%{soname}.*
 
 %changelog
+* Mon Dec 14 2026 Aleksandr Shamaraev <shad@altlinux.org> 1.7.2.0-alt1
+- 1.7.1.0 -> 1.7.2.0
+
 * Wed Nov 25 2026 Ilya Kurdyukov <ilyakurdyukov@altlinux.org> 1.7.1.0-alt2
 - e2k build fix
 
