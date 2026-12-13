@@ -1,8 +1,7 @@
-%def_without scglib
 %def_enable gcdmaster
 
 Name: cdrdao
-Version: 1.2.6
+Version: 1.3.0
 Release: alt1
 
 Summary: Cdrdao - Write audio CD-Rs in disk-at-once mode
@@ -12,7 +11,7 @@ Url: http://cdrdao.sourceforge.net
 
 Vcs: https://github.com/cdrdao/cdrdao.git
 
-Source: http://prdownloads.sourceforge.net/%name/%name-%version.tar.bz2
+Source: https://github.com/cdrdao/cdrdao/releases/download/rel_%(echo %version|sed 's/\./_/g')/%name-%version.tar.bz2
 Source1: %name.control
 Patch2000: %name-e2k.patch
 
@@ -23,7 +22,8 @@ Requires: dconf
 
 BuildRequires: gcc-c++ libacl-devel libao-devel liblame-devel >= %lame_ver
 BuildRequires: libmad-devel libvorbis-devel
-%{?_enable_gcdmaster:BuildRequires: libgtkmm3-devel}
+BuildRequires: pkgconfig(flac++) pkgconfig(samplerate)
+%{?_enable_gcdmaster:BuildRequires: libgtkmm4-devel}
 
 %description
 Writes audio CD-Rs in disc-at-once (DAO) mode allowing
@@ -57,8 +57,7 @@ ISRC codes/CD-TEXT and non destructive cut of the audio data.
 %configure \
     --with-mp3-support \
     --with-ogg-support \
-    %{?_disable_gcdmaster:--without-gcdmaster} \
-    %{subst_with scglib}
+    %{?_disable_gcdmaster:--without-gcdmaster}
 %nil
 %make_build
 
@@ -84,27 +83,26 @@ chmod 700 %buildroot%_bindir/%name
 %_bindir/toc2cddb
 %_bindir/toc2cue
 %_bindir/toc2mp3
+%_bindir/toc2cdt
 %_datadir/%name
 %_man1dir/*
 %{?_enable_gcdmaster:%exclude %_man1dir/gcdmaster*}
 %config /etc/control.d/facilities/%name
-%doc README CREDITS ChangeLog
+%doc README* CREDITS ChangeLog
 
 %if_enabled gcdmaster
 %files -n gcdmaster
 %_bindir/gcdmaster
 %_desktopdir/gcdmaster.desktop
-%_datadir/glib-2.0/schemas/org.gnome.gcdmaster.gschema.xml
 %_datadir/pixmaps/gcdmaster*.png
 %_man1dir/gcdmaster*
-%_datadir/application-registry/gcdmaster.applications
-%_datadir/mime-info/gcdmaster.*
 %_datadir/mime/packages/gcdmaster.xml
-%_datadir/gcdmaster/glade/Preferences.glade
-%_datadir/gcdmaster/glade/ProjectChooser.glade
 %endif
 
 %changelog
+* Sat Dec 12 2026 Yuri N. Sedunov <aris@altlinux.org> 1.3.0-alt1
+- 1.3.0
+
 * Fri Dec 05 2025 Yuri N. Sedunov <aris@altlinux.org> 1.2.6-alt1
 - 1.2.6
 - dropped upstreamed patches
