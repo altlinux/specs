@@ -1,5 +1,5 @@
 Name:    python3-module-ansible-collections
-Version: 14.0.0
+Version: 14.1.0
 Release: alt1
 
 Summary: This repository contains the community.general and some other Ansible Collection
@@ -73,6 +73,9 @@ rm -rv %buildroot%python3_sitelibdir/ansible_collections/community/postgresql/.a
 %files -n ansible
 
 %changelog
+* Sun Dec 13 2026 Andrey Cherepanov <cas@altlinux.org> 14.1.0-alt1
+- New version.
+
 * Tue Nov 03 2026 Andrey Cherepanov <cas@altlinux.org> 14.0.0-alt1
 - New version.
 
