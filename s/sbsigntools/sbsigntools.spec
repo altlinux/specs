@@ -5,7 +5,7 @@
 
 Name: sbsigntools
 Version: 0.9.5
-Release: alt4
+Release: alt5
 Summary: Signing utility for UEFI secure boot
 License: GPL-3.0-or-later
 Url: https://git.kernel.org/pub/scm/linux/kernel/git/jejb/sbsigntools.git
@@ -14,7 +14,7 @@ Url: https://git.kernel.org/pub/scm/linux/kernel/git/jejb/sbsigntools.git
 Group: Development/Other
 
 Source: %name-%version.tar
-Patch3500: alt-loongarch64.patch
+Patch0: %name-%version-alt.patch
 
 ExcludeArch: ppc64le
 BuildRequires: binutils-devel
@@ -29,7 +29,7 @@ Tools to add signatures to EFI binaries and drivers.
 
 %prep
 %setup
-%patch3500 -p1
+%patch0 -p1
 
 %build
 %define optflags_lto %nil
@@ -58,6 +58,9 @@ Tools to add signatures to EFI binaries and drivers.
 %_man1dir/*.1*
 
 %changelog
+* Fri Nov 27 2026 Egor Ignatov <egori@altlinux.org> 0.9.5-alt5
+- Fix FTBFS with gcc-16.
+
 * Sat Apr 25 2026 Vitaly Chikunov <vt@altlinux.org> 0.9.5-alt4
 - Fix FTBFS with binutils 2.46 and gnu-efi 4.0.4.
 
