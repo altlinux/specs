@@ -1,5 +1,5 @@
 Name:    ortp
-Version: 5.4.126
+Version: 5.4.130
 Release: alt1
 
 Summary: oRTP is a C library implementing the RTP protocol (rfc3550)
@@ -59,6 +59,9 @@ rm -rf %buildroot%_defaultdocdir/ortp-5.3.0
 %_datadir/ortp-tester
 
 %changelog
+* Sun Dec 13 2026 Andrey Cherepanov <cas@altlinux.org> 5.4.130-alt1
+- New version.
+
 * Tue Sep 29 2026 Andrey Cherepanov <cas@altlinux.org> 5.4.126-alt1
 - New version.
 
