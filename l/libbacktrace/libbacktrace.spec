@@ -1,14 +1,17 @@
 %def_disable static
-%define git cdb64b6
+%define optflags_lto %nil
+%define git 0b9b49c
 
 Name: libbacktrace
 Version: 1.0
-Release: alt0.3.g%{git}
-Summary: Library of Direct Hardware Access
+Release: alt0.6.g%{git}
+Summary: C++ embedded library to produce symbolic backtraces
 License: BSD
 Group: Development/C
 URL: https://github.com/ianlancetaylor/libbacktrace
 Source: %name.tar
+
+Patch: libbacktrace-alt-debuginfo.patch
 
 BuildRequires: gcc zlib-devel liblzma-devel libzstd-devel
 
@@ -45,6 +48,7 @@ Static library of %name.
 
 %prep
 %setup -n %name
+%patch -p1
 
 %build
 %autoreconf
@@ -59,12 +63,8 @@ cp -a .libs/*.so* %buildroot%_libdir/
 install -p -m644 .libs/*.a %buildroot%_libdir/
 %endif
 
-# tests rely on DWARF5 which we don't support yet
-# FAIL: b2test_buildid
-# objcopy --only-keep-debug btest btest_gnudebuglink.debug
-# objcopy: btest: file format not recognized
-#%%check
-#make check
+%check
+make check
 
 %files
 %_libdir/*.so.*
@@ -80,6 +80,17 @@ install -p -m644 .libs/*.a %buildroot%_libdir/
 %endif
 
 %changelog
+* Sun Dec 13 2026 L.A. Kostis <lakostis@altlinux.ru> 1.0-alt0.6.g0b9b49c
+- Updated to GIT 0b9b49c.
+- tests: fix debuginfo tests.
+
+* Wed Mar 26 2025 L.A. Kostis <lakostis@altlinux.ru> 1.0-alt0.5.gfa7f019
+- Updated to GIT fa7f019.
+
+* Wed Dec 18 2024 L.A. Kostis <lakostis@altlinux.ru> 1.0-alt0.4.g943f958
+- Updated to GIT 943f958.
+- Enable tests.
+
 * Fri Jul 07 2023 L.A. Kostis <lakostis@altlinux.ru> 1.0-alt0.3.gcdb64b6
 - Updated to GIT cdb64b6.
 - Include backtrace-supported.h (closes #46699).
