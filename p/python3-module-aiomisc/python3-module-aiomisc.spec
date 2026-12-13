@@ -6,8 +6,8 @@
 %def_without check
 
 Name: python3-module-%pypi_name
-Version: 18.0.40
-Release: alt2
+Version: 18.0.44
+Release: alt1
 
 Summary: Miscellaneous utils for asyncio
 License: MIT
@@ -54,6 +54,7 @@ robust and easier to maintain.
 %pyproject_configure_pypi_subpackage carbon
 %pyproject_configure_pypi_subpackage cron
 %pyproject_configure_pypi_subpackage dns
+# Skip the grpc extra: python3-module-grpcio-reflection is not in Sisyphus.
 %pyproject_configure_pypi_subpackage raven
 %pyproject_configure_pypi_subpackage rich
 %pyproject_configure_pypi_subpackage uvicorn
@@ -83,10 +84,15 @@ export SETUPTOOLS_SCM_PRETEND_VERSION="%version"
 
 %files
 %doc COPYING README.rst CHANGELOG.md
-%python3_sitelibdir/%{mod_name}*/
+%python3_sitelibdir/aiomisc/
+%python3_sitelibdir/aiomisc_log/
+%python3_sitelibdir/aiomisc_worker/
 %python3_sitelibdir/%{pyproject_distinfo %pypi_name}/
 
 %changelog
+* Sun Dec 13 2026 Alexandr Shashkin <dutyrok@altlinux.org> 18.0.44-alt1
+- Updated to 18.0.44.
+
 * Mon Nov 23 2026 Stanislav Levin <slev@altlinux.org> 18.0.40-alt2
 - Resynced deps to get Python requirement.
 

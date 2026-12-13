@@ -7,8 +7,8 @@
 %def_with relaxed_check
 
 Name: python3-module-%pypi_name
-Version: 6.170.15
-Release: alt2
+Version: 6.170.27
+Release: alt1
 
 Summary: A library for property based testing
 License: MPL-2.0-no-copyleft-exception
@@ -16,7 +16,7 @@ Group: Development/Python3
 Url: https://pypi.org/project/hypothesis/
 VCS: https://github.com/HypothesisWorks/hypothesis
 
-Source: %name-%version.tar
+Source0: %name-%version.tar
 Source1: test.in
 Source2: cargo-vendor-config.py
 Source3: cargo-config.toml.in
@@ -55,11 +55,14 @@ BuildRequires: git-core
 %pyproject_configure_pypi_package
 
 %description
-Hypothesis is an advanced testing library for Python. It lets you write tests
-which are parametrized by a source of examples, and then generates simple and
-comprehensible examples that make your tests fail. This lets you find more bugs
-in your code with less work.
+Hypothesis is an advanced testing library for Python. It lets you write
+tests which are parametrized by a source of examples, and then generates
+simple and comprehensible examples that make your tests fail. This lets
+you find more bugs in your code with less work.
 
+# No dpcontracts extra: python3-module-dpcontracts is not in Sisyphus.
+# No crosshair extra: python3-module-crosshair-tool is not in Sisyphus.
+# No all extra: it is an aggregate of the other extras.
 %pyproject_configure_pypi_subpackage cli
 %pyproject_configure_pypi_subpackage codemods
 %pyproject_configure_pypi_subpackage ghostwriter
@@ -104,7 +107,7 @@ export CARGO_HOME=${PWD}/cargo
 	%nil
 
 %files
-%doc README.md
+%doc README.md LICENSE.txt
 %_bindir/hypothesis
 %python3_sitelibdir/%module_name/
 %python3_sitelibdir/%{pyproject_distinfo %pypi_name}/
@@ -116,6 +119,9 @@ export CARGO_HOME=${PWD}/cargo
 %python3_sitelibdir/_hypothesis_globals.py
 
 %changelog
+* Sun Dec 13 2026 Alexandr Shashkin <dutyrok@altlinux.org> 6.170.27-alt1
+- Updated to 6.170.27.
+
 * Mon Nov 23 2026 Stanislav Levin <slev@altlinux.org> 6.170.15-alt2
 - Resynced deps to get Python requirement.
 

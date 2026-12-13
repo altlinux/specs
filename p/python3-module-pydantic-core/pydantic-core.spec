@@ -5,7 +5,7 @@
 %def_with check
 
 Name: python3-module-%pypi_name
-Version: 2.50.4
+Version: 2.50.5
 Release: alt1
 
 Summary: Core validation logic for pydantic written in rust
@@ -15,15 +15,18 @@ Url: https://pypi.org/project/pydantic-core
 Vcs: https://github.com/pydantic/pydantic
 
 Source0: %name-%version.tar
-Source1: %pyproject_deps_config_name
-Source2: cargo-vendor-config.py
-Source3: crates.tar
+Source1: cargo-vendor-config.py
+Source2: crates.tar
 Patch: %name-%version-alt.patch
 
-%pyproject_runtimedeps_metadata
-
-BuildRequires(pre): rpm-build-pyproject
-%pyproject_builddeps_build
+%pyproject_configure_without_autodiscovery
+%pyproject_configure_with_check_filter pydantic
+%pyproject_configure_with_check_filter pytest-examples
+%pyproject_configure_with_check_filter pytest-speed
+%pyproject_configure_with_check_filter pytest-codspeed
+%pyproject_configure_with_check_deps pep735 testing-extra
+BuildRequires(pre): rpm-macros-pyproject >= 0.3.0
+BuildRequires: rpm-build-pyproject
 BuildRequires: rust-cargo
 BuildRequires: /proc
 BuildRequires: libmimalloc-devel
@@ -32,13 +35,8 @@ BuildRequires: python3-dev
 %if_with check
 BuildRequires: python3-module-pytest-timeout
 BuildRequires: python3-module-pytest-benchmark
-%add_pyproject_deps_check_filter pydantic
-%add_pyproject_deps_check_filter pytest-examples
-%add_pyproject_deps_check_filter pytest-speed
-%add_pyproject_deps_check_filter pytest-codspeed
-%pyproject_builddeps_check
-%pyproject_builddeps_metadata
 %endif
+%pyproject_configure_pypi_package
 
 %description
 This package provides the core functionality for pydantic validation
@@ -47,15 +45,11 @@ Pydantic-core is currently around 17x faster than pydantic V1. See
 tests/benchmarks/ for details.
 
 %prep
-%setup -a3
+%setup -a2
 %autopatch -p1
-%SOURCE2 --root "%buildroot%prefix"
+%SOURCE1 --root "%buildroot%prefix"
 
-%pyproject_deps_resync_build
-%pyproject_deps_resync_metadata
-%if_with check
-%pyproject_deps_resync_check_depgroup testing-extra
-%endif
+%pyproject_setup_deps
 
 %build
 export CARGO_HOME=${PWD}/cargo
@@ -81,9 +75,12 @@ export CFLAGS="$CFLAGS -mno-outline-atomics"
 %files
 %doc README.md
 %python3_sitelibdir/%mod_name/
-%python3_sitelibdir/%{pyproject_distinfo %mod_name}
+%python3_sitelibdir/%{pyproject_distinfo %pypi_name}
 
 %changelog
+* Sun Dec 13 2026 Alexandr Shashkin <dutyrok@altlinux.org> 2.50.5-alt1
+- Updated to 2.50.5.
+
 * Fri Nov 06 2026 Alexandr Shashkin <dutyrok@altlinux.org> 2.50.4-alt1
 - Updated to 2.50.4.
 

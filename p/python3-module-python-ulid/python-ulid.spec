@@ -5,7 +5,7 @@
 %define pypi_name python-ulid
 
 Name: python3-module-%pypi_name
-Version: 4.1.0
+Version: 4.2.0
 Release: alt1
 
 Summary: ULID implementation for Python
@@ -17,19 +17,17 @@ Vcs: https://github.com/mdomke/python-ulid
 BuildArch: noarch
 
 Source0: %name-%version.tar
-Source1: %pyproject_deps_config_name
+Patch: %name-%version-alt.patch
 
-%pyproject_runtimedeps_metadata
-BuildRequires(pre): rpm-build-pyproject
-%pyproject_builddeps_build
-
+%pyproject_configure_with_check_filter '^(pyrefly|prek)$'
+%pyproject_configure_with_check_deps metadata_extra pydantic
+BuildRequires(pre): rpm-macros-pyproject >= 0.3.0
+BuildRequires: rpm-build-pyproject
 %if_with check
 BuildRequires: python3-module-pytest-timeout
 BuildRequires: python3-module-pytest
-%add_pyproject_deps_check_filter '^(pyrefly|prek)$'
-%pyproject_builddeps_metadata -- --extra pydantic
-%pyproject_builddeps_check
 %endif
+%pyproject_configure_pypi_package
 
 %description
 A ULID is a universally unique lexicographically sortable identifier.
@@ -44,14 +42,14 @@ It is:
 - Case insensitive.
 - No special characters (URL safe).
 
+%pyproject_configure_pypi_subpackage pydantic
+%pyproject_configure_pypi_subpackage sqlalchemy
+
 %prep
 %setup
+%autopatch -p1
 %pyproject_scm_init
-%pyproject_deps_resync_build
-%pyproject_deps_resync_metadata
-%if_with check
-%pyproject_deps_resync_check_depgroup dev
-%endif
+%pyproject_setup_deps
 
 %build
 %pyproject_build
@@ -69,6 +67,9 @@ It is:
 %python3_sitelibdir/%{pyproject_distinfo %pypi_name}
 
 %changelog
+* Sun Dec 13 2026 Alexandr Shashkin <dutyrok@altlinux.org> 4.2.0-alt1
+- Updated to 4.2.0.
+
 * Fri Nov 06 2026 Alexandr Shashkin <dutyrok@altlinux.org> 4.1.0-alt1
 - Updated to 4.1.0.
 

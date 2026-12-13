@@ -1,21 +1,10 @@
 %define _unpackaged_files_terminate_build 1
 %def_with check
 %define pypi_name pydantic
-%define pydantic_core_ver %(%SOURCE2 pydantic-core %SOURCE1)
-
-%define _add_python_extra() \
-%{expand:%%package -n %%name+%1 \
-Summary: %%summary \
-Group: Development/Python3 \
-Requires: %%name \
-%%pyproject_runtimedeps_metadata_extra %1 \
-%%description -n %%name+%1 \
-Extra "%1" for %%pypi_name. \
-%%files -n %%name+%1 \
-}
+%define pydantic_core_ver %(%SOURCE1 pydantic-core %pyproject_deps_config)
 
 Name: python3-module-%pypi_name
-Version: 2.14.3
+Version: 2.14.4
 Release: alt1
 
 Summary: Data parsing and validation using Python type hints
@@ -26,33 +15,26 @@ Vcs: https://github.com/pydantic/pydantic
 BuildArch: noarch
 
 Source0: %name-%version.tar
-Source1: %pyproject_deps_config_name
-Source2: pyproject_deps_pin.py
+Source1: pyproject_deps_pin.py
 Patch: %name-%version-alt.patch
 
-%pyproject_runtimedeps_metadata
+%pyproject_configure_with_check_filter eval-type-backport
+%pyproject_configure_with_check_filter pytest-codspeed
+%pyproject_configure_with_check_filter pytest-memray
+%pyproject_configure_with_check_deps metadata_extra email
+BuildRequires(pre): rpm-macros-pyproject >= 0.3.0
+BuildRequires: rpm-build-pyproject
+%pyproject_configure_pypi_package
 # pydantic verifies the exact pydantic-core version at import time; the
 # pin is taken from pyproject_deps.json and verified by the resync step.
 Requires: python3-module-pydantic-core = %pydantic_core_ver
-BuildRequires(pre): rpm-macros-pyproject
-BuildRequires: rpm-build-pyproject
-%pyproject_builddeps_build
 %if_with check
 BuildRequires: python3-module-pytest-timeout
-%add_pyproject_deps_check_filter eval-type-backport
-%add_pyproject_deps_check_filter pytest-codspeed
-%add_pyproject_deps_check_filter pytest-memray
-%pyproject_builddeps_metadata
-%pyproject_builddeps_metadata_extra email
-%pyproject_builddeps_check
 # cloudpickle: test dependency from the upstream `testing-extra` dependency
 # group, not covered by the `dev` group used above. Without it the whole
 # tests/test_pickle.py module is skipped.
 BuildRequires: python3-module-cloudpickle
 %endif
-
-# Manually manage extras dependencies with metadata.
-AutoReq: yes, nopython3
 
 %description
 Data validation and settings management using Python type hints.
@@ -61,16 +43,12 @@ Fast and extensible, pydantic plays nicely with your linters/IDE/brain.
 Define how data should be in pure, canonical Python 3.7+; validate it
 with pydantic.
 
-%_add_python_extra email
+%pyproject_configure_pypi_subpackage email
 
 %prep
 %setup
 %autopatch -p1
-%pyproject_deps_resync_build
-%pyproject_deps_resync_metadata
-%if_with check
-%pyproject_deps_resync_check_depgroup dev
-%endif
+%pyproject_setup_deps
 
 %build
 %pyproject_build
@@ -105,6 +83,9 @@ with pydantic.
 %python3_sitelibdir/%{pyproject_distinfo %pypi_name}
 
 %changelog
+* Sun Dec 13 2026 Alexandr Shashkin <dutyrok@altlinux.org> 2.14.4-alt1
+- Updated to 2.14.4.
+
 * Fri Nov 06 2026 Alexandr Shashkin <dutyrok@altlinux.org> 2.14.3-alt1
 - Updated to 2.14.3.
 
