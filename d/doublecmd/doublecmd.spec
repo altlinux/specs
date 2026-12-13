@@ -1,7 +1,7 @@
 %def_with gtk
 
 Name: doublecmd
-Version: 1.2.11
+Version: 1.2.12
 Release: alt1
 Epoch: 1
 
@@ -146,6 +146,9 @@ convert -resize 16x16 pixmaps/mainicon/alt/256px-dcfinal.png %buildroot%_miconsd
 %_pixmapsdir/%name.png
 
 %changelog
+* Sun Dec 13 2026 Andrey Cherepanov <cas@altlinux.org> 1:1.2.12-alt1
+- New version.
+
 * Thu Nov 12 2026 Andrey Cherepanov <cas@altlinux.org> 1:1.2.11-alt1
 - New version.
 
