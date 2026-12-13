@@ -6,7 +6,7 @@
 %define _libexecdir %_prefix/libexec
 
 Name: elementary-portals
-Version: 8.2.0
+Version: 8.3.0
 Release: alt1
 
 Summary: Flatpak portals for Pantheon
@@ -60,6 +60,9 @@ Pantheon
 %exclude %_datadir/locale/zh_HANT/LC_MESSAGES/xdg-desktop-portal-pantheon.mo
 
 %changelog
+* Sun Dec 13 2026 Nikolay Strelkov <snk@altlinux.org> 8.3.0-alt1
+- New version 8.3.0.
+
 * Thu May 07 2026 Nikolay Strelkov <snk@altlinux.org> 8.2.0-alt1
 - New version 8.2.0.
 

@@ -6,7 +6,7 @@
 %define appname io.elementary.settings-daemon
 
 Name: elementary-settings-daemon
-Version: 8.5.0
+Version: 9.0.0
 Release: alt1
 
 Summary: Keep session settings in sync
@@ -25,14 +25,13 @@ BuildRequires: meson
 BuildRequires: cmake
 BuildRequires: vala-tools
 BuildRequires: pkgconfig(fwupd)
-BuildRequires: pkgconfig(granite)
+BuildRequires: pkgconfig(granite-7)
 BuildRequires: pkgconfig(gexiv2)
 BuildRequires: pkgconfig(packagekit-glib2)
 BuildRequires: pkgconfig(libgeoclue-2.0)
 BuildRequires: pkgconfig(dbus-1)
 BuildRequires: pkgconfig(accountsservice)
 BuildRequires: pkgconfig(systemd)
-BuildRequires: vapi(granite)
 
 %description
 elementary Settings Daemon keeps settings in sync between session
@@ -73,6 +72,9 @@ components
 %exclude %_datadir/locale/zh_HANT/LC_MESSAGES/io.elementary.settings-daemon.mo
 
 %changelog
+* Sun Dec 13 2026 Nikolay Strelkov <snk@altlinux.org> 9.0.0-alt1
+- New version 9.0.0.
+
 * Fri Jan 30 2026 Nikolay Strelkov <snk@altlinux.org> 8.5.0-alt1
 - New version 8.5.0.
 

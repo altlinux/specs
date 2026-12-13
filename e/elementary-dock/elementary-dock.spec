@@ -4,7 +4,7 @@
 %define appname io.elementary.dock
 
 Name: elementary-dock
-Version: 8.3.3
+Version: 9.0.0
 Release: alt1
 
 Summary: A quick app launcher and window switcher for Pantheon and elementary OS
@@ -24,6 +24,7 @@ BuildRequires: vala-tools
 BuildRequires: pkgconfig(gtk4)
 BuildRequires: pkgconfig(granite-7)
 BuildRequires: pkgconfig(libadwaita-1)
+BuildRequires: pkgconfig(gnome-desktop-4)
 
 %description
 %summary
@@ -53,6 +54,9 @@ CFLAGS="%{optflags} -Wno-error=int-conversion"
 %exclude %_datadir/locale/zh_HANS/LC_MESSAGES/io.elementary.dock.mo
 
 %changelog
+* Sun Dec 13 2026 Nikolay Strelkov <snk@altlinux.org> 9.0.0-alt1
+- New version 9.0.0.
+
 * Sat May 02 2026 Nikolay Strelkov <snk@altlinux.org> 8.3.3-alt1
 - New version 8.3.3.
 

@@ -5,7 +5,7 @@
 %def_with check
 
 Name: elementary-appcenter
-Version: 8.4.0
+Version: 8.5.0
 Release: alt1
 
 Summary: Application store for elementary OS
@@ -80,5 +80,8 @@ Helps independent developers.
 %exclude %_datadir/locale/zh_Hant/LC_MESSAGES/io.elementary.appcenter.mo
 
 %changelog
+* Sun Dec 13 2026 Nikolay Strelkov <snk@altlinux.org> 8.5.0-alt1
+- New version 8.5.0.
+
 * Sun Oct 18 2026 Nikolay Strelkov <snk@altlinux.org> 8.4.0-alt1
 - Initial build for Sisyphus

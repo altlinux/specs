@@ -4,7 +4,7 @@
 %define appname io.elementary.bluetooth
 
 Name: elementary-bluetooth-daemon
-Version: 1.1.0
+Version: 8.0.0
 Release: alt1
 
 Summary: Bluetooth daemon for Pantheon
@@ -21,11 +21,11 @@ BuildRequires(pre): rpm-build-vala
 BuildRequires: meson
 BuildRequires: cmake
 BuildRequires: vala-tools
-BuildRequires: pkgconfig(granite)
-BuildRequires: vapi(granite)
+BuildRequires: pkgconfig(granite-7)
+BuildRequires: pkgconfig(systemd)
 
 %description
-Provides bluetooth transfer services
+Provides bluetooth transfer services for Pantheon
 
 %prep
 %setup
@@ -43,13 +43,18 @@ Provides bluetooth transfer services
 %meson_test
 
 %files -f %{appname}.lang
-%_sysconfdir/xdg/autostart/%{appname}.desktop
+%_userunitdir/%{appname}.service
 %_bindir/%appname
 %_desktopdir/%{appname}.desktop
 %_iconsdir/hicolor/*/apps/%{appname}.svg
 %_datadir/glib-2.0/schemas/%{appname}.gschema.xml
 %_datadir/metainfo/%{appname}.metainfo.xml
+%exclude %_datadir/locale/zh_HANS/LC_MESSAGES/io.elementary.bluetooth.mo
+%exclude %_datadir/locale/zh_HANT/LC_MESSAGES/io.elementary.bluetooth.mo
 
 %changelog
+* Sun Dec 13 2026 Nikolay Strelkov <snk@altlinux.org> 8.0.0-alt1
+- New version 8.0.0.
+
 * Sat Sep 20 2025 Nikolay Strelkov <snk@altlinux.org> 1.1.0-alt1
 - Initial build for Sisyphus
