@@ -365,7 +365,7 @@
 
 Name: java-27-openjdk
 Version: %featurever.%interimver.%updatever.%patchver.%buildver
-Release: alt3
+Release: alt4
 # java-1.5.0-ibm from jpackage.org set Epoch to 1 for unknown reasons
 # and this change was brought into RHEL-4. java-1.5.0-ibm packages
 # also included the epoch in their virtual provides. This created a
@@ -1234,11 +1234,7 @@ EOF
   buildjdk build/newboot ${systemjdk} %hotspot_target "release" "bundled"
   mv build/newboot/jdk/lib/server/libjvm.so newboot/lib/server
 %else
-  if test ! -d "%_jvmdir/%name-27.0.1.3.1-alt2.%_arch"; then
-    systemjdk=%bootjdk
-  else
-    systemjdk="%_jvmdir/%name-27.0.1.3.1-alt2.%_arch"
-  fi
+  systemjdk=%bootjdk
 %endif
 
 for suffix in %build_loop ; do
@@ -2017,6 +2013,9 @@ rm -f %buildroot%_datadir/javadoc/java-zip
 %endif
 
 %changelog
+* Sun Dec 13 2026 Artem Semenov <savoptik@altlinux.org> 27.0.1.3.1-alt4
+- Revert workaround for fix FTBFS.
+
 * Sat Dec 12 2026 Artem Semenov <savoptik@altlinux.org> 27.0.1.3.1-alt3
 - Added workaround for fix FTBFS.
 - Fixed alternatives.
