@@ -2,7 +2,7 @@
 
 Name: newelle
 Version: 1.6.2
-Release: alt1
+Release: alt2
 
 Summary: Ultimate Virtual Assistant
 License: GPL-3.0-or-later AND MIT
@@ -22,7 +22,7 @@ BuildRequires: pkgconfig(gio-2.0)
 Requires: libadwaita-gir
 Requires: libgtksourceview5-gir
 Requires: libpango-gir
-Requires: libvte3-gir
+Requires: libvte3-gtk4-gir
 Requires: libwebkitgtk6.0-gir
 
 Requires: python3(cairo)
@@ -137,6 +137,9 @@ echo "         Please note that application can't work without these files."
 %_datadir/newelle/*
 
 %changelog
+* Sun Dec 13 2026 Nikolay Strelkov <snk@altlinux.org> 1.6.2-alt2
+- Adjusted Vte requirement.
+
 * Sun Nov 29 2026 Nikolay Strelkov <snk@altlinux.org> 1.6.2-alt1
 - New version 1.6.2.
 
