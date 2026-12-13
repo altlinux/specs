@@ -4,7 +4,7 @@
 %def_with check
 
 Name: codac
-Version: 2.1.2
+Version: 2.2.0
 Release: alt1
 
 Summary: Catalog Of Domains And Contractors (CODAC) C++/Python/Matlab library
@@ -109,9 +109,8 @@ export PYTHONPATH=%buildroot%python3_sitelibdir
 %_includedir/codac-sympy/codac2_sympy.h
 %_datadir/codac/cmake/codac-config.cmake
 %_datadir/pkgconfig/codac.pc
-%exclude %_includedir/Eigen
-%exclude %_includedir/unsupported
-%exclude %_includedir/signature_of_eigen3_matrix_library
+%exclude %_includedir/codac-eigen/Eigen
+%exclude %_includedir/codac-eigen/unsupported
 %exclude /usr/lib/libcodac-core.a
 %exclude /usr/lib/libcodac-graphics.a
 %exclude /usr/lib/libcodac-sympy.a
@@ -122,5 +121,8 @@ export PYTHONPATH=%buildroot%python3_sitelibdir
 %python3_sitelibdir/%{pyproject_distinfo %name}
 
 %changelog
+* Sun Dec 13 2026 Nikolay Strelkov <snk@altlinux.org> 2.2.0-alt1
+- New version 2.2.0.
+
 * Sun Nov 29 2026 Nikolay Strelkov <snk@altlinux.org> 2.1.2-alt1
 - Initial build for Sisyphus
