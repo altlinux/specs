@@ -3,7 +3,7 @@
 %def_without check
 
 Name: mxr
-Version: 0.6.235
+Version: 0.6.305
 Release: alt1
 Summary: Local-first, keyboard-native terminal email client
 License: MIT or Apache-2.0
@@ -36,7 +36,7 @@ Write mxr, say 'Mixer'.
 %rust_prep
 
 %build
-%rust_build
+%rust_build -p %name -p %name-chime-player
 %release_bin completions bash > %name.bash
 %release_bin completions zsh > %name.zsh
 %release_bin completions fish > %name.fish
@@ -59,6 +59,9 @@ install -Dm 0644 %name.fish %buildroot%_datadir/fish/vendor_completions.d/%name.
 %_datadir/fish/vendor_completions.d/%name.fish
 
 %changelog
+* Sun Dec 13 2026 Alexander Makeenkov <amakeenk@altlinux.org> 0.6.305-alt1
+- Updated to version 0.6.305.
+
 * Sat Nov 07 2026 Alexander Makeenkov <amakeenk@altlinux.org> 0.6.235-alt1
 - Updated to version 0.6.235.
 
