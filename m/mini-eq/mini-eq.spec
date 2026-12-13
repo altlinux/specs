@@ -12,7 +12,7 @@
 %def_enable check
 
 Name: %_name
-Version: %ver_major.11
+Version: %ver_major.12
 Release: alt1%beta
 
 Summary: Mini EQ is a small parametric equalizer for PipeWire desktops
@@ -31,7 +31,7 @@ Source: %_name-%version%beta.tar
 BuildArch: noarch
 
 %define shell_ver 51
-%define pwg_ver 0.3.10
+%define pwg_ver 0.3.11
 
 Requires: pipewire wireplumber libebur128
 Requires: python3-module-pygobject3 python3(numpy)
@@ -94,6 +94,9 @@ cp -a extensions/gnome-shell/%uuid/* \
 %doc extensions/gnome-shell/README*
 
 %changelog
+* Sun Dec 13 2026 Yuri N. Sedunov <aris@altlinux.org> 0.8.12-alt1
+- 0.8.12
+
 * Tue Nov 17 2026 Yuri N. Sedunov <aris@altlinux.org> 0.8.11-alt1
 - 0.8.11
 

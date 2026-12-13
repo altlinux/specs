@@ -5,14 +5,14 @@
 
 %define _name granite
 %define rdn_name io.elementary.%_name-%api_ver_major
-%define ver_major 7.8
+%define ver_major 7.9
 %define namespace Granite
 %define api_ver_major 7
 %define api_ver 7.0
 %define sover 7
 
 Name: lib%_name%api_ver_major
-Version: %ver_major.1
+Version: %ver_major.0
 Release: alt1
 
 Summary: Extension of GTK4 libraries
@@ -136,6 +136,9 @@ GObject introspection devel data for the Granite library.
 
 
 %changelog
+* Sun Dec 13 2026 Yuri N. Sedunov <aris@altlinux.org> 7.9.0-alt1
+- 7.9.0
+
 * Wed Mar 18 2026 Yuri N. Sedunov <aris@altlinux.org> 7.8.1-alt1
 - 7.8.1
 
