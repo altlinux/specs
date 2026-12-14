@@ -9,7 +9,7 @@
 %endif
 
 Name: python3-module-%pypi_name
-Version: 0.7.3
+Version: 0.7.4
 Release: alt1
 
 Summary: Ctypes-based simple MagickWand API binding for Python
@@ -63,6 +63,9 @@ sed -i -e 's/^\(VERSION_INFO[ \t]*=\).*/\1%version_tuple/' wand/version.py
 %doc README*
 
 %changelog
+* Mon Dec 14 2026 Yuri N. Sedunov <aris@altlinux.org> 0.7.4-alt1
+- 0.7.4
+
 * Tue Nov 24 2026 Yuri N. Sedunov <aris@altlinux.org> 0.7.3-alt1
 - 0.7.3
 
