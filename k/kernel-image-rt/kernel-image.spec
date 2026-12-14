@@ -2,7 +2,7 @@ Name: kernel-image-rt
 Release: alt1
 %define kernel_src_version	6.12
 %define kernel_base_version	6.12
-%define kernel_sublevel	.121
+%define kernel_sublevel	.122
 %define kernel_extra_version	%nil
 %define kversion	%kernel_base_version%kernel_sublevel%kernel_extra_version
 %define kernel_latest	latest
@@ -613,6 +613,9 @@ check-pesign-helper
 %files checkinstall
 
 %changelog
+* Mon Dec 14 2026 Kernel Bot <kernelbot@altlinux.org> 6.12.122-alt1
+- v6.12.122 (2026-12-14).
+
 * Sun Dec 06 2026 Kernel Bot <kernelbot@altlinux.org> 6.12.121-alt1
 - v6.12.121 (2026-12-06).
 - config: Build HW_RANDOM_TPM, HW_RANDOM_VIRTIO and VIRTIO_CONSOLE into the kernel.
