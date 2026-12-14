@@ -4,7 +4,7 @@
 %def_with check
 
 Name: python3-module-%pypi_name
-Version: 2.14.0
+Version: 2.15.0
 Release: alt1
 
 Summary: A collection of compression algorithms
@@ -61,6 +61,9 @@ export PYTHONPATH=%buildroot%python3_sitelibdir
 %python3_sitelibdir/%pypi_name-%version.dist-info
 
 %changelog
+* Mon Dec 14 2026 Sergey Gvozdetskiy <serjigva@altlinux.org> 2.15.0-alt1
+- 2.14.0 -> 2.15.0.
+
 * Tue Nov 03 2026 Sergey Gvozdetskiy <serjigva@altlinux.org> 2.14.0-alt1
 - 2.13.0 -> 2.14.0.
 

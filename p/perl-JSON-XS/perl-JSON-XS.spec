@@ -2,7 +2,7 @@
 %define dist JSON-XS
 
 Name: perl-%dist
-Version: 4.04
+Version: 4.06
 Release: alt1
 Epoch: 20200311
 
@@ -37,6 +37,9 @@ primary goal is to be *correct* and its secondary goal is to be
 %perl_vendor_autolib/JSON
 
 %changelog
+* Mon Dec 14 2026 Sergey Gvozdetskiy <serjigva@altlinux.org> 20200311:4.06-alt1
+- new version: fixes CVE-2026-124540, CVE-2026-124541
+
 * Wed Sep 17 2025 Igor Vlasenko <viy@altlinux.org> 20200311:4.04-alt1
 - automated CPAN update
 
