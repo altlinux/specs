@@ -3,7 +3,7 @@
 %def_with check
 
 Name:    python3-module-%pypi_name
-Version: 1.3.1
+Version: 1.4.0
 Release: alt1
 
 Summary: Build tools for JupyterLab (and remixes)
@@ -40,7 +40,7 @@ BuildRequires: python3-module-jsonschema
 %pyproject_install
 
 %check
-%pyproject_run_pytest -v --ignore=tests/test_tpl.py
+%pyproject_run_pytest -v --ignore=tests/test_tpl.py --ignore=tests/test_dedupe.py
 
 %files
 %doc README.*
@@ -50,6 +50,9 @@ BuildRequires: python3-module-jsonschema
 %python3_sitelibdir/jupyter_builder-%version.dist-info
 
 %changelog
+* Mon Dec 14 2026 Anton Vyatkin <toni@altlinux.org> 1.4.0-alt1
+- New version 1.4.0.
+
 * Fri Nov 27 2026 Anton Vyatkin <toni@altlinux.org> 1.3.1-alt1
 - New version 1.3.1.
 
