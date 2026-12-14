@@ -1,7 +1,7 @@
 %define _unpackaged_files_terminate_build 1
 
 Name: qdl
-Version: 2.8
+Version: 2.9.1
 Release: alt1
 
 Summary: Tool to communicate with Qualcomm System On a Chip bootroms to install or execute code
@@ -11,6 +11,7 @@ Group: Development/Tools
 Url: https://github.com/linux-msm/qdl
 
 Source: %name-%version.tar
+Patch: %name-%version-upstream-28dadd4667f3-missing-stdint-include.patch
 
 BuildRequires: gcc-c++ meson
 BuildRequires: libxml2-devel libusb-devel libzip-devel help2man
@@ -22,6 +23,7 @@ to upload a flash loader and use it to flash images.
 
 %prep
 %setup
+%autopatch -p1
 
 %build
 %meson -DVERSION="%version"
@@ -35,12 +37,16 @@ to upload a flash loader and use it to flash images.
 
 
 %files
-%doc README.md
+%doc README.md docs/*
 %_bindir/*
 %_man1dir/*
+%_udevrulesdir/*.rules
 
 
 %changelog
+* Wed Dec 2 2026 Andrey Alekseev <parovoz@altlinux.org> 2.9.1-alt1
+- New version
+
 * Mon Aug 3 2026 Andrey Alekseev <parovoz@altlinux.org> 2.8-alt1
 - New version
 
