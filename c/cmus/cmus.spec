@@ -2,7 +2,7 @@
 %define _unpackaged_files_terminate_build 1
 
 Name: cmus
-Version: 2.13.0
+Version: 2.13.1
 Release: alt1
 Summary: CMus - C* Music Player
 License: GPL-2.0-only
@@ -521,6 +521,9 @@ mv cmus-status-display examples
 %_libexecdir/%name/op/jack.so
 
 %changelog
+* Tue Dec 15 2026 Aleksandr Shamaraev <shad@altlinux.org> 2.13.1-alt1
+- 2.13.0 -> 2.13.1
+
 * Thu Oct 29 2026 Aleksandr Shamaraev <shad@altlinux.org> 2.13.0-alt1
 - 2.12.0 -> 2.13.0
 
