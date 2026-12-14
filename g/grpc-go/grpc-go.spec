@@ -1,7 +1,7 @@
 %global import_path google.golang.org/grpc
 
 Name: grpc-go
-Version: 1.73.0
+Version: 1.86.0
 Release: alt1
 
 Summary: The Go implementation of gRPC
@@ -15,7 +15,7 @@ Patch: %name-%version.patch
 
 ExclusiveArch: %go_arches
 BuildRequires(pre): rpm-macros-golang
-BuildRequires: rpm-build-golang golang >= 1.21
+BuildRequires: rpm-build-golang golang >= 1.26.0
 
 %description
 The Go implementation of gRPC: A high performance, open source, general
@@ -53,6 +53,9 @@ export IGNORE_SOURCES=1
 %_bindir/*
 
 %changelog
+* Mon Dec 14 2026 Alexey Shabalin <shaba@altlinux.org> 1.86.0-alt1
+- New version 1.86.0 (Fixes: CVE-2026-84303, CVE-2026-84304, CVE-2026-84445).
+
 * Tue Jun 17 2025 Alexey Shabalin <shaba@altlinux.org> 1.73.0-alt1
 - New version 1.73.0.
 
