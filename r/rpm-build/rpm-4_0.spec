@@ -1,7 +1,7 @@
 %define oname rpm
 
 Name: rpm-build
-Version: 4.0.4.218
+Version: 4.0.4.219
 Release: alt1
 
 %define ifdef() %if %{expand:%%{?%{1}:1}%%{!?%{1}:0}}
@@ -83,7 +83,7 @@ Source: rpm-%version-%release.tar
 %{?_with_profile:BuildPreReq: coreutils >= 6.0}
 
 BuildPreReq: automake >= 1.7.1, autoconf >= 2.53, libbeecrypt-devel >= 4.2.1
-BuildPreReq: rpm >= 3.0.6-ipl24mdk, %_bindir/subst
+BuildPreReq: rpm >= 4.13.0.1-alt49, %_bindir/subst
 
 BuildRequires: libcap-devel
 BuildRequires: debugedit
@@ -454,6 +454,15 @@ fi
 %files checkinstall
 
 %changelog
+* Mon Dec 14 2026 Gleb F-Malinovskiy <glebfm@altlinux.org> 4.0.4.219-alt1
+- rpm-build: add RPMTAG_PAYLOADDIGEST (aka PAYLOADSHA256) and
+  RPMTAG_PAYLOADDIGESTALGO tags to built packages.
+- rpm-build: store the uncompressed payload size of built packages in the
+  signature header (RPMSIGTAG_PAYLOADSIZE) instead of RPMTAG_ARCHIVESIZE
+  in the main header.
+- Prevent shell injection via rpmbuild -t tarball filename (fixes
+  CVE-2026-78367, CVE-2026-84837).
+
 * Fri Nov 27 2026 Daniel Zagaynov <kotopesutility@altlinux.org> 4.0.4.218-alt1
 - Guard qsort call with NULL-check to prevent undefined behavior.
 - Set the minimum size of memory (16 bytes) allocated by xmalloc to prevent
