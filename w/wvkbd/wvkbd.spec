@@ -1,5 +1,5 @@
 Name: wvkbd
-Version: 0.21
+Version: 0.21.1
 Release: alt1
 
 Summary: On-screen keyboard for wlroots
@@ -35,6 +35,9 @@ install -pm0644 -D wvkbd.1 %buildroot%_man1dir/wvkbd.1
 %_man1dir/wvkbd.1*
 
 %changelog
+* Mon Dec 14 2026 Sergey Bolshakov <sbolshakov@altlinux.org> 0.21.1-alt1
+- 0.21.1 released
+
 * Thu Oct 29 2026 Sergey Bolshakov <sbolshakov@altlinux.org> 0.21-alt1
 - 0.21 released
 
