@@ -1,5 +1,5 @@
 Name: mbuffer
-Version: 20260511
+Version: 20261024
 Release: alt1
 Summary: Measuring Buffer is an enhanced version of buffer
 
@@ -34,6 +34,9 @@ make install DESTDIR=%buildroot INSTALL="install -p"
 %_bindir/%name
 
 %changelog
+* Mon Dec 14 2026 L.A. Kostis <lakostis@altlinux.ru> 20261024-alt1
+- Updated to 20261024.
+
 * Thu Jul 30 2026 L.A. Kostis <lakostis@altlinux.ru> 20260511-alt1
 - Updated to 20260511.
 
