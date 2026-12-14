@@ -9,7 +9,7 @@
 %endif
 
 Name: python3-module-%oname
-Version: 7.17.2
+Version: 7.18.0
 Release: alt1
 
 Summary: Converting Jupyter Notebooks
@@ -22,10 +22,10 @@ VCS: https://github.com/jupyter/nbconvert.git
 BuildArch: noarch
 
 Source: %name-%version.tar
-Source1: classic-5.4.0-style.css
-Source2: lab-3.1.11-index.css
-Source3: lab-3.1.11-theme-light.css
-Source4: lab-3.1.11-theme-dark.css
+Source1: classic-style.css
+Source2: index.css
+Source3: theme-light.css
+Source4: theme-dark.css
 
 Requires: python3(bs4)
 Requires: python3(mistune)
@@ -35,7 +35,6 @@ Requires: python3(jupyterlab_pygments)
 Requires: python3(traitlets)
 Requires: python3(jupyter_core)
 Requires: python3(nbformat)
-Requires: python3(bleach)
 Requires: python3(pandocfilters)
 Requires: python3(defusedxml)
 Requires: python3(nbclient)
@@ -46,11 +45,6 @@ BuildRequires(pre): rpm-build-python3
 BuildRequires: python3-module-hatchling
 
 %if_with check
-BuildRequires: python3-module-PyQt5
-BuildRequires: python3-module-pytest-qt
-BuildRequires: /usr/bin/xvfb-run
-BuildRequires: python3-module-PyQtWebEngine
-BuildRequires: /usr/bin/inkscape
 BuildRequires: python3(pandocfilters)
 BuildRequires: python3(defusedxml)
 BuildRequires: python3(jupyterlab_pygments)
@@ -60,11 +54,11 @@ BuildRequires: python3-module-traitlets-tests
 BuildRequires: python3-module-nbformat
 BuildRequires: python3-module-nbclient
 BuildRequires: python3-module-jinja2
-BuildRequires: python3-module-bleach
 BuildRequires: python3-module-beautifulsoup4
 BuildRequires: python3-module-mistune
 BuildRequires: python3-module-flaky
 BuildRequires: /usr/bin/pandoc
+BuildRequires: python3-module-turbohtml
 %endif
 
 %py3_provides %oname
@@ -90,12 +84,8 @@ cp %SOURCE4 share/templates/lab/static/theme-dark.css
 %pyproject_install
 
 %check
-export JUPYTER_PATH=%buildroot%_datadir/jupyter
-
-%pyproject_run -- xvfb-run pytest -v -m 'not network' --color=no \
---deselect=tests/exporters/test_qtpdf.py::TestQtPDFExporter::test_export \
---deselect=tests/exporters/test_qtpng.py::TestQtPNGExporter::test_export \
---deselect=tests/test_nbconvertapp.py::TestNbConvertApp::test_convert_full_qualified_name \
+%pyproject_run_pytest -v -m 'not network' --color=no \
+  --deselect=tests/test_nbconvertapp.py::TestNbConvertApp::test_convert_full_qualified_name
 
 %files
 %doc *.md
@@ -108,6 +98,9 @@ export JUPYTER_PATH=%buildroot%_datadir/jupyter
 %endif
 
 %changelog
+* Mon Dec 14 2026 Anton Vyatkin <toni@altlinux.org> 7.18.0-alt1
+- New version 7.18.0.
+
 * Tue Oct 13 2026 Anton Vyatkin <toni@altlinux.org> 7.17.2-alt1
 - New version 7.17.2.
 
