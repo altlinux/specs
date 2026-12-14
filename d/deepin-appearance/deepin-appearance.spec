@@ -3,19 +3,19 @@
 %def_disable clang
 
 Name: deepin-appearance
-Version: 1.1.87
+Version: 6.3.0
 Release: alt1
 
 Summary: Set the theme and appearance of DDE
 
 License: GPL-3.0+
 Group: Graphical desktop/Other
-Url: https://github.com/linuxdeepin/dde-appearance
-Vcs: https://github.com/linuxdeepin/dde-appearance
+URL: https://github.com/linuxdeepin/dde-appearance
+VCS: https://github.com/linuxdeepin/dde-appearance
 
 Provides: %repo = %EVR
 
-# Source-url: %url/archive/%version/%repo-%version.tar.gz
+# Source-url: https://github.com/linuxdeepin/dde-appearance/archive/%version/%repo-%version.tar.gz
 Source: %repo-%version.tar
 Patch: %name-%version-%release.patch
 
@@ -76,6 +76,9 @@ export LDFLAGS="-fuse-ld=lld $LDFLAGS"
 %_datadir/dsg/configs/org.deepin.dde.appearance/org.deepin.dde.appearance.json
 
 %changelog
+* Mon Dec 14 2026 Leontiy Volodin <lvol@altlinux.org> 6.3.0-alt1
+- New version 6.3.0.
+
 * Wed Oct 28 2026 Leontiy Volodin <lvol@altlinux.org> 1.1.87-alt1
 - New version 1.1.87.
 
