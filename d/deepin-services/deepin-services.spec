@@ -5,7 +5,7 @@
 %define _libexecdir %_prefix/libexec
 
 Name: deepin-services
-Version: 6.2.2
+Version: 6.3.0
 Release: alt1
 
 Summary: Manage DBus service on DDE
@@ -37,6 +37,9 @@ BuildRequires: gcc-c++
 %prep
 %setup -n %repo-%version
 %autopatch -p1
+sed \
+  -e 's|/usr/bin/false|/bin/false|' \
+  -i $(find . -name '*.service')
 # find special polkitqt6
 sed \
   -e '/POLKIT_QT_LIBRARIES/i \
@@ -64,12 +67,13 @@ export AR="llvm-ar"
 
 %install
 %DQ6install
-%find_lang --with-qt --output=dservices.lang org.deepin.dde.keybinding org.deepin.dde.shortcut.dde-app plugin-power-session
+%find_lang --with-qt --output=dservices.lang org.deepin.dde.keybinding org.deepin.dde.shortcut.dde-app plugin-power-session dde-global-shortcuts-provider
 
 %files -f dservices.lang
 %doc LICENSE README.md debian/changelog
 %_bindir/dde-shortcut-tool
 %_bindir/extract_shortcuts_i18n
+%_libexecdir/dde-global-shortcuts-provider
 %dir %_libexecdir/dde-services/
 %dir %_libexecdir/dde-services/keybinding/
 %_libexecdir/dde-services/keybinding/toggle-grand-search
@@ -108,6 +112,7 @@ export AR="llvm-ar"
 %_datadir/deepin-service-manager/user/plugin-ambient-brightness.json
 %_datadir/dbus-1/services/org.deepin.dde.XSettings1.service
 %_datadir/dbus-1/services/org.deepin.dde.Power1.service
+%_datadir/dbus-1/services/org.deepin.dde.GlobalShortcutsProvider1.service
 %_datadir/dbus-1/system-services/org.deepin.dde.ImageBlur1.service
 %_datadir/dbus-1/system-services/org.deepin.dde.ImageEffect1.service
 %_datadir/dbus-1/system-services/org.deepin.dde.WallpaperCache.service
@@ -121,6 +126,7 @@ export AR="llvm-ar"
 %dir %_userunitdir/dde-session-pre.target.wants/
 %_userunitdir/dde-session-pre.target.wants/org.deepin.dde.XSettings1.service
 %_userunitdir/org.deepin.dde.XSettings1.service
+%_userunitdir/dde-global-shortcuts-provider.service
 %dir %_datadir/deepin/
 %dir %_datadir/deepin/org.deepin.dde.keybinding/
 %_datadir/deepin/org.deepin.dde.keybinding/org.deepin.dde.keybinding.ini
@@ -129,6 +135,9 @@ export AR="llvm-ar"
 %dir %_datadir/deepin/org.deepin.dde.keybinding/translations/org.deepin.dde.keybinding/
 %_datadir/deepin/org.deepin.dde.keybinding/translations/org.deepin.dde.keybinding/org.deepin.dde.keybinding.qm
 %dir %_datadir/deepin/org.deepin.dde.keybinding/translations/org.deepin.dde.shortcut.dde-app/
+%dir %_datadir/dde-global-shortcuts-provider/
+%dir %_datadir/dde-global-shortcuts-provider/translations/
+%_datadir/dde-global-shortcuts-provider/translations/dde-global-shortcuts-provider.qm
 %dir %_datadir/dsg/
 %dir %_datadir/dsg/configs/
 %dir %_datadir/dsg/configs/org.deepin.dde.daemon/
@@ -138,10 +147,14 @@ export AR="llvm-ar"
 %dir %_datadir/dsg/configs/org.deepin.dde.keybinding/
 %_datadir/dsg/configs/org.deepin.dde.keybinding/org.deepin.shortcut.json
 %_datadir/dsg/configs/org.deepin.dde.keybinding/org.deepin.dde.keybinding*/
+%_datadir/dsg/configs/org.deepin.dde.keybinding/org.deepin.shortcut.portal.json
 %dir %_libdir/cmake/DdeShortcutI18n/
 %_libdir/cmake/DdeShortcutI18n/DdeShortcutI18nConfig.cmake
 
 %changelog
+* Mon Dec 14 2026 Leontiy Volodin <lvol@altlinux.org> 6.3.0-alt1
+- New version 6.3.0.
+
 * Tue Dec 08 2026 Leontiy Volodin <lvol@altlinux.org> 6.2.2-alt1
 - New version 6.2.2.
 
