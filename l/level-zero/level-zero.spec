@@ -1,6 +1,6 @@
 %define soversion 1
 Name: level-zero
-Version: 1.34.0
+Version: 1.37.0
 Release: alt1
 
 Summary: OneAPI Level Zero Specification Headers and Loader
@@ -74,6 +74,9 @@ developing applications that use libze.
 %_pkgconfigdir/level-zero.pc
 
 %changelog
+* Mon Dec 14 2026 Anton Farygin <rider@altlinux.org> 1.37.0-alt1
+- 1.34.0 -> 1.37.0
+
 * Tue Sep 29 2026 Artem Krasovskiy <aibure@altlinux.org> 1.34.0-alt1
 - 1.32.0 -> 1.34.0
 
