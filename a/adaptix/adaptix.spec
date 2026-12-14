@@ -1,6 +1,6 @@
 Name:  adaptix
 Version: 3.0.0
-Release: alt5
+Release: alt6
 
 Summary: An extremely flexible and configurable data model conversion library.
 License: Apache-2.0
@@ -77,7 +77,7 @@ rm  -r %buildroot%python3_sitelibdir/%name/tests/tests_helpers
 %exclude %python3_sitelibdir/%name/tests
 %exclude %python3_sitelibdir/%name/examples
 %python3_sitelibdir/%name/
-%python3_sitelibdir/adaptix-3.0.0b12.dist-info/
+%python3_sitelibdir/adaptix-3.0.0b13.dist-info/
 
 %files -n python3-module-%name-examples
 %python3_sitelibdir/%name/examples
@@ -89,6 +89,9 @@ rm  -r %buildroot%python3_sitelibdir/%name/tests/tests_helpers
 %python3_sitelibdir/tests_helpers
 
 %changelog
+* Tue Dec 15 2026 Aleksandr Shamaraev <shad@altlinux.org> 3.0.0-alt6
+- update git.37fd1a50e0 (version 3.0.0b13)
+
 * Sun Apr 05 2026 Aleksandr Shamaraev <shad@altlinux.org> 3.0.0-alt5
 - update git.03ef02f823 (version 3.0.0b12)
 
