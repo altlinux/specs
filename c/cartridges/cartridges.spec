@@ -1,4 +1,4 @@
-%def_disable snapshot
+%def_enable snapshot
 %define _libexecdir %_prefix/libexec
 
 %define _name cartridges
@@ -9,7 +9,7 @@
 
 Name: %_name
 Version: %ver_major.1
-Release: alt1
+Release: alt2
 
 Summary: Cartridges
 License: GPL-3.0-or-later
@@ -78,6 +78,9 @@ SteamGridDB.
 
 
 %changelog
+* Mon Dec 14 2026 Yuri N. Sedunov <aris@altlinux.org> 2.13.1-alt2
+- updated to v2.13.1-50-gd56323e
+
 * Fri Jan 16 2026 Yuri N. Sedunov <aris@altlinux.org> 2.13.1-alt1
 - 2.13.1
 
