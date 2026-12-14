@@ -1,6 +1,6 @@
 Name: cherrytree
 Version: 1.7.3
-Release: alt1
+Release: alt2
 
 Summary: Hierarchical note taking application
 Summary(ru_RU.UTF-8): Записная книжка иерархической структуры для заметок
@@ -29,6 +29,9 @@ BuildRequires: libuchardet-devel
 BuildRequires: libvte3-devel
 BuildRequires: libxml++2-devel
 BuildRequires: libxml2-devel
+%ifarch %e2k
+BuildRequires: clang
+%endif
 
 %description
 CherryTree is a hierarchical note taking application, featuring rich text and
@@ -42,14 +45,6 @@ file with extension ".ctd".
 %prep
 %setup
 %autopatch -p0
-%ifarch %e2k
-# workaround for EDG frontend
-sed -i "s|g_autofree gchar\*|g_autofree_edg_ex(gchar,Glib::ustring) |" src/ct/ct_{misc_utils,storage_xml}.cc
-sed -i "s|g_autofree gchar\*|g_autofree_edg_ex(gchar,std::string) |" src/ct/ct_*.cc
-sed -i -E "s/p(Converted|Text)\+3/(gchar*)&/" src/ct/ct_misc_utils.cc
-sed -i "s|save_to_buffer(|&(gchar*\&)|" src/ct/ct_{imports,image,parser_html}.cc
-sed -i "s|filename(pOutStr|filename((gchar*)pOutStr|" src/ct/ct_filesystem.cc
-%endif
 
 # remove unused code
 rm -r .old.pygtk2 .vscode .devcontainer
@@ -58,7 +53,11 @@ rm -r src/spdlog
 #rm -r src/7za
 
 %build
-%cmake  -DBUILD_TESTING=OFF -DCT_VERSION=%version
+%cmake \
+%ifarch %e2k
+	-DCMAKE_C{_COMPILER=clang,XX_COMPILER=clang++} \
+%endif
+	-DBUILD_TESTING=OFF -DCT_VERSION=%version
 %cmake_build
 
 %install
@@ -80,6 +79,9 @@ rm -r src/spdlog
 
 
 %changelog
+* Mon Dec 14 2026 Ilya Kurdyukov <ilyakurdyukov@altlinux.org> 1.7.3-alt2
+- e2k build fix
+
 * Tue Nov 24 2026 Danila Skachedubov <skachedubov@altlinux.org> 1.7.3-alt1
 - Add Russian Open menu translation patch (Closes: #61357)
 - new version 1.7.3
