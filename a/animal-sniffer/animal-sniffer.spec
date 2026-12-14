@@ -1,5 +1,5 @@
 Name:    animal-sniffer
-Version: 1.29.2
+Version: 1.29.3
 Release: alt1
 Summary: The Animal Sniffer Plugin is used to build signatures of APIs and to check your classes against previously generated signatures
 
@@ -19,6 +19,7 @@ BuildRequires:  maven-project
 BuildRequires:  maven-toolchain
 BuildRequires:  maven-shade-plugin
 BuildRequires:  mvn(org.apache.ant:ant)
+BuildRequires:  mvn(org.eclipse.sisu:sisu-maven-plugin)
 
 BuildArch: noarch
 Requires: java >= 1.6.0
@@ -60,6 +61,9 @@ install -Dpm 644 pom.xml %buildroot%_mavenpomdir/JPP-%name.pom
 %files javadoc -f .mfiles-javadoc
 
 %changelog
+* Mon Dec 14 2026 Andrey Cherepanov <cas@altlinux.org> 1.29.3-alt1
+- New version.
+
 * Tue Nov 24 2026 Andrey Cherepanov <cas@altlinux.org> 1.29.2-alt1
 - New version.
 
