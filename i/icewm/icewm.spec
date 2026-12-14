@@ -2,9 +2,11 @@
 %define realname icewm
 # Choose markdown or asciidoc to generate manual html
 %def_with markdown
+# Choose build tools between cmake or autotools
+%def_with cmake_build
 
 Name: icewm
-Version: 4.1.0
+Version: 4.2.0
 Release: alt1
 Epoch:3
 
@@ -35,14 +37,18 @@ Source12: icewm-old-changelog.bz2
 
 Patch0: %realname-%version-%release.patch
 
+%if_with cmake_build
 BuildRequires(pre): rpm-macros-cmake
+BuildRequires: cmake
+%endif
 
 # Automatically added by buildreq on Thu Sep 04 2025
-BuildRequires: cmake gcc-c++ imlib2-devel libSM-devel libXcomposite-devel
+BuildRequires: gcc-c++ imlib2-devel libSM-devel libXcomposite-devel
 BuildRequires: libXcursor-devel libXdamage-devel libXft-devel libXinerama-devel
 BuildRequires: libXrandr-devel libXres-devel libalsa-devel libao-devel
 BuildRequires: libfribidi-devel librsvg-devel libsndfile-devel
 BuildRequires: perl-Pod-Usage /usr/bin/pod2html
+
 %if_with markdown
 BuildRequires: discount
 %else
@@ -85,6 +91,7 @@ This package contains extra themes that included to IceWM distribution
 %patch0 -p1
 
 %build
+%if_with cmake_build
 %cmake	-DPREFIX=%_prefix \
 	-DCFGDIR=%_x11sysconfdir/%realname \
 	-DLIBDIR=%_x11x11dir/%realname \
@@ -101,12 +108,38 @@ This package contains extra themes that included to IceWM distribution
 	-DTRANSLANG=ru
 %cmake_build
 
+%else
+%autoreconf
+%configure \
+	--disable-rpath \
+	--sysconfdir=%_x11sysconfdir \
+	--with-libdir=%_x11x11dir/%realname \
+	--docdir=%_icewmdocdir \
+	--with-xterm=%_bindir/xvt \
+	--with-icesound="ALSA,AO,OSS" \
+	--with-theme="AltClearlooks/default.theme" \
+	--with-background="/usr/share/design/current/backgrounds/default.png"
+%make_build
+%endif
+
 %install
+%if_with cmake_build
 # This step seems to be necessary for some reason. Executables have to be
 # relinked before installation into buildroot; cmake --install alone does not
 # invoke the re-link step.
 DESTDIR=%buildroot %cmake_build -t install
 %cmake_install
+
+%else
+DESTDIR=%buildroot %make_install \
+        BINDIR=%buildroot%_bindir \
+	LIBDIR=%buildroot%_x11x11dir/%realname \
+        ETCDIR=%buildroot%_x11sysconfdir/%realname \
+        DOCDIR=%buildroot%_icewmdocdir \
+	install
+mkdir -p %buildroot/%_x11x11dir
+mv -f %buildroot%_datadir/%realname %buildroot/%_x11x11dir/
+%endif
 
 mkdir -p %buildroot%_x11sysconfdir/%realname
 for i in menu menu.lock; do touch %buildroot%_x11sysconfdir/%realname/$i; done
@@ -116,7 +149,7 @@ install -pD -m644 %SOURCE4 %buildroot%_niconsdir/%realname.png
 install -pD -m644 %SOURCE5 %buildroot%_liconsdir/%realname.png
 install -pD -m644 %SOURCE7 %buildroot%_pixmapsdir/IceWM.xpm
 install -pD -m644 %SOURCE8 %buildroot%_x11sysconfdir/wmsession.d/04IceWM
-install -m644 %SOURCE9 README.ALT
+install -m644 %SOURCE9 %buildroot%_icewmdocdir/README.ALT
 install -m644 %SOURCE12 %buildroot%_icewmdocdir/icewm-old-changelog.bz2
 install -m644 AUTHORS %buildroot%_icewmdocdir/AUTHORS
 install -m644 NEWS %buildroot%_icewmdocdir/NEWS
@@ -169,7 +202,10 @@ fi
 %_pixmapsdir/*
 %_man1dir/*
 %_man5dir/*
+# when build with autotools, translations support is not ready
+%if_with cmake_build
 %_mandir/ru/*
+%endif
 %_datadir/xsessions/*.desktop
 %dir %_icewmdocdir
 %_icewmdocdir/*
@@ -181,6 +217,9 @@ fi
 %_x11x11dir/%realname/themes/*
 
 %changelog
+* Mon Dec 14 2026 Dmitriy Khanzhin <jinn@altlinux.org> 3:4.2.0-alt1
+- 4.2.0
+
 * Sun Aug 23 2026 Dmitriy Khanzhin <jinn@altlinux.org> 3:4.1.0-alt1
 - 4.1.0
 

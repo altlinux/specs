@@ -1,6 +1,6 @@
 Name: design-icewm
 Version: 1.0
-Release: alt12
+Release: alt13
 Summary: Default theme for IceWM
 Group: Graphical desktop/Icewm
 License: GPL-2.0
@@ -38,6 +38,9 @@ tar xf %SOURCE2 -C %buildroot%_x11x11dir/icewm/
 %_x11x11dir/icewm/sounds/*
 
 %changelog
+* Mon Dec 14 2026 Dmitriy Khanzhin <jinn@altlinux.org> 1.0-alt13
+- replaced Start button and tooltip's colors
+
 * Thu Apr 07 2022 Dmitriy Khanzhin <jinn@altlinux.org> 1.0-alt12
 - removed symlink "default"
 - default background added to theme AltClearlooks
