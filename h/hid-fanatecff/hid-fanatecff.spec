@@ -1,5 +1,5 @@
 Name:    hid-fanatecff
-Version: 0.3.0
+Version: 0.3.2
 Release: alt1
 
 Summary: Linux kernel module for FANATEC wheels
@@ -25,7 +25,7 @@ Group:   System/Configuration/Hardware
 Requires: dkms
 
 %description -n dkms-%name
-%summary
+DKMS packaging of the FANATEC hid driver.
 
 %prep
 %setup
@@ -42,16 +42,19 @@ install -m644 dkms.conf Kbuild Makefile \
 	hid-ftecff-wheel.c \
 	%buildroot%_usrsrc/hid-fanatec-%version/
 
-install -Dm644 fanatec.rules %buildroot%_udevrulesdir/99-fanatec.rules
+install -Dm644 71-fanatec.rules %buildroot%_udevrulesdir/71-fanatec.rules
 
 %files
 %doc LICENSE README.md
-%_udevrulesdir/99-fanatec.rules
+%_udevrulesdir/71-fanatec.rules
 
 %files -n dkms-%name
 %_usrsrc/hid-fanatec-%version/
 
 %changelog
+* Mon Dec 14 2026 Sergey Palcheh <minergenon@altlinux.org> 0.3.2-alt1
+- new version 0.3.2
+
 * Mon Nov 30 2026 Sergey Palcheh <minergenon@altlinux.org> 0.3.0-alt1
 - new version 0.3.0
 
