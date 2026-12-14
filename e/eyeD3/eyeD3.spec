@@ -5,7 +5,7 @@
 %def_with check
 
 Name: eyeD3
-Version: 0.9.10
+Version: 0.9.11
 Release: alt1
 
 Summary: Console tool that displays and manipulates id3-tags on mp3 files
@@ -74,6 +74,9 @@ mv tests/eyeD3-test-data tests/data
 %python3_sitelibdir/%{pyproject_distinfo %pypi_name}
 
 %changelog
+* Mon Dec 14 2026 Anton Vyatkin <toni@altlinux.org> 0.9.11-alt1
+- New version 0.9.11.
+
 * Fri Dec 04 2026 Anton Vyatkin <toni@altlinux.org> 0.9.10-alt1
 - New version 0.9.10.
 
