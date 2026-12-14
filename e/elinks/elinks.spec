@@ -3,8 +3,8 @@
 %def_with doc
 
 Name: elinks
-Version: 0.20.1
-Release: alt2
+Version: 0.20.1.1
+Release: alt1
 
 Summary: Lynx-like text WWW browser with many features
 License: GPLv2
@@ -131,6 +131,9 @@ install -pD -m644 %SOURCE1 %buildroot/etc/elinks/elinks.conf
 %endif
 
 %changelog
+* Mon Dec 14 2026 Aleksandr Shamaraev <shad@altlinux.org> 0.20.1.1-alt1
+- 0.20.1 -> 0.20.1.1
+
 * Fri Dec 11 2026 Aleksandr Shamaraev <shad@altlinux.org> 0.20.1-alt2
 - fixed FTBFS: builed with meson build system
 
