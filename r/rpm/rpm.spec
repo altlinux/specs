@@ -24,7 +24,7 @@
 Summary: The RPM package management system
 Name: rpm
 Version: 4.13.0.1
-Release: alt48
+Release: alt49
 Group: System/Configuration/Packaging
 Url: http://www.rpm.org/
 # http://git.altlinux.org/gears/r/rpm.git
@@ -581,6 +581,11 @@ touch /var/lib/rpm/delay-posttrans-filetriggers
 %_includedir/rpm
 
 %changelog
+* Mon Dec 14 2026 Gleb F-Malinovskiy <glebfm@altlinux.org> 4.13.0.1-alt49
+- Added support of RPMTAG_PAYLOADSHA256 and RPMTAG_PAYLOADSHA256ALGO tags.
+- Backported upstream security fixes (fixes CVE-2026-95519, CVE-2026-95520,
+  CVE-2026-95521, CVE-2026-103242).
+
 * Wed Oct 21 2026 Arseny Maslennikov <arseny@altlinux.org> 4.13.0.1-alt48
 - ancieg@:
   + Backported %%dnl and %%{shrink:...} special forms (ALT#60006).
@@ -594,7 +599,7 @@ touch /var/lib/rpm/delay-posttrans-filetriggers
 - Taught RPM to install sysusers entries present in packages.
 - Added more minor fixes.
 
-* Wed Aug 26 2026 Arseny Maslennikov <glebfm@altlinux.org> 4.13.0.1-alt46
+* Wed Aug 26 2026 Arseny Maslennikov <arseny@altlinux.org> 4.13.0.1-alt46
 - glebfm@:
   + Moved the macros and rpmrc files, the plugins directory and the selinux
     plugin from librpm7 to rpm.
