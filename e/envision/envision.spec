@@ -1,6 +1,8 @@
+%define _unpackaged_files_terminate_build 1
+
 Name:    envision
 Version: 3.2.0
-Release: alt1
+Release: alt2
 
 Summary: Envision is a GUI to setup and run either Monado or WiVRn
 License: AGPL-3.0
@@ -12,8 +14,8 @@ Source: %name-%version.tar
 Source1: %name-development-%version.tar
 
 BuildRequires: rpm-build-rust
-BuildRequires: meson cmake git-core
-BuildRequires: glib2-devel libgio-devel libgtk4-devel libvte3-devel libappstream-glib
+BuildRequires: meson git-core
+BuildRequires: glib2-devel libgio-devel libgtk4-devel libvte3-gtk4-devel
 BuildRequires: libssl-devel libadwaita-devel openxr-devel
 Requires: monado-vulkan-layers
 
@@ -35,12 +37,15 @@ Be very careful while in VR using this app!
 %rust_prep
 
 %build
-meson setup build -Dprefix="%buildroot/build/localprefix" -Dprofile=development
-ninja -C build
+%meson -Dprofile=development
+# vendored C libraries (libgit2, libssh2, libusb) are compiled by cargo build
+# scripts using CFLAGS; rustc cannot index slim LTO objects inside rlibs, so
+# build them without LTO
+export CFLAGS="$CFLAGS -fno-lto"
+%meson_build
 
 %install
-ninja -C build install
-mv %buildroot/build/localprefix/ %buildroot%_prefix/
+%__meson_install
 rm -rf %buildroot%_desktopdir/mimeinfo.cache
 rm -rf %buildroot%_iconsdir/hicolor/icon-theme.cache
 
@@ -54,6 +59,12 @@ rm -rf %buildroot%_iconsdir/hicolor/icon-theme.cache
 %_iconsdir/hicolor/symbolic/apps/org.gabmus.envision.Devel-symbolic.svg
 
 %changelog
+* Mon Dec 14 2026 Sergey Palcheh <minergenon@altlinux.org> 3.2.0-alt2
+- fix build: build against libvte3-gtk4-devel (pkgconfig vte-2.91-gtk4)
+- use meson macros with DESTDIR install instead of buildroot prefix
+- drop unused build dependencies
+- build vendored C libraries without LTO to fix linking
+
 * Wed May 27 2026 Sergey Palcheh <minergenon@altlinux.org> 3.2.0-alt1
 - new version 3.2.0
 - switched to predownloaded-development (cargo vendor) packaging
