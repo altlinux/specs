@@ -3,14 +3,14 @@
 %define __find_requires_filter grep -vF -e 'debug64(libGlassSDK.so)' -e '/usr/lib/debug/usr/lib64/xr-driver/viture/libglasses.so.debug' -e '/usr/lib/debug/usr/lib64/xr-driver/viture/libusb-1.0.so.0.debug'
 
 Name:    breezy-desktop
-Version: 2.12.4
+Version: 2.13.1
 Release: alt1
 
 Summary: XR virtual desktop for KWin 6 and GNOME (XR glasses mirror)
 License: GPL-3.0-only AND MIT AND BSD-3-Clause AND CC0-1.0 AND Zlib AND Apache-2.0 AND LGPL-2.1-or-later
 Group:   Graphical desktop/Other
-URL:     https://github.com/wheaney/breezy-desktop
-VCS:     https://github.com/wheaney/breezy-desktop
+URL:     https://github.com/wheaney/breezy-desktop/
+VCS:     https://github.com/wheaney/breezy-desktop.git
 
 Source:  %name-%version.tar
 Source1: %name-postsubmodules-%version.tar
@@ -364,6 +364,9 @@ modprobe uinput 2>/dev/null || :
 %_bindir/breezy_vulkan_logs
 
 %changelog
+* Mon Dec 14 2026 Sergey Palcheh <minergenon@altlinux.org> 2.13.1-alt1
+- new version 2.13.1
+
 * Fri Nov 06 2026 Sergey Palcheh <minergenon@altlinux.org> 2.12.4-alt1
 - new version 2.12.4
 
