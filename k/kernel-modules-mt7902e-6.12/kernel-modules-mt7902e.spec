@@ -1,5 +1,5 @@
 %define module_name	mt7902e
-%define module_version	0.0.1
+%define module_version	0.0.2
 %define module_release	alt1
 
 %define flavour		6.12
@@ -54,6 +54,10 @@ install src/*.ko %buildroot%module_dir
 %changelog
 * %(date "+%%a %%b %%d %%Y") %{?package_signer:%package_signer}%{!?package_signer:%packager} %version-%release
 - Build for kernel-image-%flavour-%kversion-%krelease.
+
+* Sun Dec 13 2026 Vitaly Lipatov <lav@altlinux.ru> 0.0.2-alt1
+- build kernel-source-mt7902e 0.0.2 (fixes for IRQ routing, MCU polling,
+  STA connection state and firmware path)
 
 * Mon Mar 16 2026 Vitaly Lipatov <lav@altlinux.ru> 0.0.1-alt1
 - initial build for ALT Sisyphus
