@@ -2,8 +2,8 @@
 
 Name: kbd
 Epoch: 0
-Version: 2.6.4
-Release: alt2
+Version: 2.10.1
+Release: alt1
 
 Group: Terminals
 Summary: Tools for managing the Linux console
@@ -335,7 +335,7 @@ done
 %exclude %_man8dir/kbdrate.*
 
 %files -n libkeymap
-/%_lib/*.so.*
+/%_lib/*.so.1*
 
 %files -n libkeymap-devel
 %_includedir/*
@@ -348,7 +348,7 @@ done
 
 %if_with doc
 %files -n %name-docs
-%doc ChangeLog CREDITS README docs/doc/*.txt docs/doc/kbd.FAQ*.html docs/doc/font-formats/*.html docs/doc/utf
+%doc ChangeLog CREDITS README docs/doc/*.txt docs/doc/font-formats/*.html
 %doc %_docdir/%name-%version
 %endif
 
@@ -390,6 +390,9 @@ done
 %_man1dir/vlock.*
 
 %changelog
+* Mon Dec 14 2026 Gleb F-Malinovskiy <glebfm@altlinux.org> 0:2.10.1-alt1
+- v2.6.4 -> v2.10.1 (fixes CVE-2026-72693).
+
 * Thu May 15 2025 Anton Midyukov <antohami@altlinux.org> 0:2.6.4-alt2
 - NMU: Remove kbdrate-usermode subpackage (closes: 54141).
 
