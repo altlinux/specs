@@ -1,6 +1,6 @@
 Name: synaptic-usermode
 Version: 1.4
-Release: alt1
+Release: alt2
 
 Summary: Usermode bindings for synaptic
 Group: System/Configuration/Packaging
@@ -33,6 +33,9 @@ install -pD -m644 synaptic.desktop %buildroot%_datadir/applications/synaptic.des
 %_iconsdir/hicolor/scalable/apps/synaptic.svg
 
 %changelog
+* Mon Dec 14 2026 Anton Midyukov <antohami@altlinux.org> 1.4-alt2
+- Prefer run0 over pkexec in wrapper script and preserve X11 environment.
+
 * Sun May 04 2025 Anton Midyukov <antohami@altlinux.org> 1.4-alt1
 - use pkexec instead consolehelper
 
