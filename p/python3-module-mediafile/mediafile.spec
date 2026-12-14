@@ -3,7 +3,7 @@
 %def_with check
 
 Name: python3-module-%pypi_name
-Version: 0.17.0
+Version: 0.18.0
 Release: alt1
 Summary: elegant audio file tagging
 License: MIT
@@ -47,6 +47,9 @@ BuildRequires: python3-module-filetype
 %python3_sitelibdir/%{pyproject_distinfo %pypi_name}/
 
 %changelog
+* Mon Dec 14 2026 Anton Vyatkin <toni@altlinux.org> 0.18.0-alt1
+- New version 0.18.0.
+
 * Sun Jul 12 2026 Anton Vyatkin <toni@altlinux.org> 0.17.0-alt1
 - New version 0.17.0.
 
