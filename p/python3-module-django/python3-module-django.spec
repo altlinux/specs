@@ -9,7 +9,7 @@
 
 Summary: A high-level Python 3 Web framework that encourages rapid development and clean, pragmatic design.
 Name: python3-module-%oname
-Version: %branch.3
+Version: %branch.4
 Release: alt1
 Source0: %origname-%version.tar
 Patch0: fix-flaky-double-squash-test.patch
@@ -186,6 +186,18 @@ LANG="en_US.UTF-8" python3 runtests.py --settings=test_sqlite --verbosity=2 --pa
 %python3_sitelibdir/%oname/db/backends/sqlite3
 
 %changelog
+* Wed Dec 09 2026 Alexander Burmatov <thatman@altlinux.org> 6.1.4-alt1
+- New version 6.1.4.
+- Fixes for the following security vulnerabilities:
+  + CVE-2026-124827: Server-side file-write via RasterField assignment
+  + CVE-2026-132092: Potential SQL injection in range and in lookups
+  + CVE-2026-115868: Potential cross-site scripting vulnerability in truncatechars_html
+  + CVE-2026-125673: Potential cache poisoning via dot segments in request paths
+  + CVE-2026-119642: Information leakage in admin changelist via "pk" alias for OneToOneField
+  + CVE-2026-127929: Information leakage in admin changelist via reverse relations
+  + CVE-2026-132809: Heap buffer overflow in OGRGeometry.wkb
+- Some bugfixes.
+
 * Fri Nov 13 2026 Alexander Burmatov <thatman@altlinux.org> 6.1.3-alt1
 - New version 6.1.3.
 - Fixes for the following security vulnerabilities:

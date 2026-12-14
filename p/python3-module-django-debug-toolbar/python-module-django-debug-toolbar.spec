@@ -1,7 +1,7 @@
 %define oname django-debug-toolbar
 
 Name: python3-module-%oname
-Version: 8.0.0
+Version: 9.0.0
 Release: alt1
 
 Summary: A configurable set of panels that display various debug information about the current request/response.
@@ -63,6 +63,9 @@ sed -i 's|#!/usr/bin/env python|#!/usr/bin/env python3|' \
 #%%doc docs/_build/* example
 
 %changelog
+* Wed Dec 09 2026 Alexander Burmatov <thatman@altlinux.org> 9.0.0-alt1
+- new version 9.0.0.
+
 * Mon Sep 21 2026 Alexander Burmatov <thatman@altlinux.org> 8.0.0-alt1
 - new version 8.0.0.
 
