@@ -2,7 +2,7 @@
 
 
 Name: sqlite3
-Version: 3.54.1
+Version: 3.55.0
 Release: alt1
 Summary: An Embeddable SQL Database Engine
 License: ALT-Public-Domain
@@ -119,6 +119,7 @@ export CFLAGS="%optflags \
 	-DSQLITE_ENABLE_RTREE \
 	-DSQLITE_ENABLE_UNLOCK_NOTIFY \
 	-DSQLITE_SECURE_DELETE \
+	-DSQLITE_ENABLE_SNAPSHOT \
 	-fno-strict-aliasing "
 %ifarch %e2k
 # FIXME: lcc-1.23 lacks some gcc5 builtins
@@ -214,6 +215,9 @@ cp -ar doc/* %buildroot%pkgdocdir/
 %_datadir/lemon
 
 %changelog
+* Sat Dec 12 2026 Denis Medvedev <nbr@altlinux.org> 3.55.0-alt1
+- 3.55.0
+
 * Sun Nov 01 2026 Denis Medvedev <nbr@altlinux.org> 3.54.1-alt1
 - 3.54.1
 
