@@ -1,7 +1,7 @@
 %define repo primgrp
 
 Name: gap-primgrp
-Version: 5.0.0
+Version: 5.0.1
 Release: alt1
 Summary: GAP: Primitive Permutation Groups Library
 License: GPL-2.0-or-later
@@ -38,6 +38,9 @@ perl -i -pe 's{#!%_bindir/env }{#!/bin/}' scripts/*
 %gap_sitelib/%repo/
 
 %changelog
+* Mon Dec 14 2026 Leontiy Volodin <lvol@altlinux.org> 5.0.1-alt1
+- New version 5.0.1.
+
 * Fri Dec 11 2026 Leontiy Volodin <lvol@altlinux.org> 5.0.0-alt1
 - New version 5.0.0.
 
