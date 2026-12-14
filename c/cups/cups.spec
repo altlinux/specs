@@ -1,6 +1,6 @@
 Name: cups
 Version: 2.4.21
-Release: alt1
+Release: alt2
 
 Summary: Common Unix Printing System - server package
 License: Apache-2.0
@@ -65,6 +65,7 @@ Patch512: ALT-2.1.0-lpd-sanitizer.patch
 Patch513: ALT-fc-lspp.patch
 Patch514: ALT-checkpo.patch
 Patch515: ALT-2.4.12-chromatic-colormodel-names.patch
+Patch516: ALT-2.4.21-raster-read-pixels.patch
 
 # ALT SE related patches
 Patch552: ALT-ipp-alt-extension-copy-document.patch
@@ -182,6 +183,7 @@ services using the main CUPS library "libcups".
 %patch513 -p1
 %patch514 -p1
 %patch515 -p1
+%patch516 -p1
 
 # ALT SE related patches
 %patch552 -p1
@@ -290,6 +292,9 @@ alternate 10 \
 install -D %name.alternative %buildroot%_altdir/%name
 # #36909 close
 chmod 755 %buildroot/usr/lib/cups/backend/ipp
+
+%check
+%make -C cups testraster
 
 %post
 %post_service cups
@@ -403,6 +408,9 @@ fi
 %config(noreplace) %_sysconfdir/xinetd.d/%name-lpd
 
 %changelog
+* Mon Dec 14 2026 Anton Farygin <rider@altlinux.org> 2.4.21-alt2
+- Restored partial and multi-line raster reads (Closes: #61904)
+
 * Tue Dec 08 2026 Anton Farygin <rider@altlinux.org> 2.4.21-alt1
 - 2.4.20 -> 2.4.21 (Fixes: CVE-2026-118978, CVE-2026-107885,
   CVE-2026-107655)
