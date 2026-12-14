@@ -16,7 +16,7 @@
 %define nv_version 620
 %define nv_release 85
 %define nv_minor 02
-%define pkg_rel alt328
+%define pkg_rel alt329
 
 %define tbver %{nv_version}.%{nv_release}
 %if "%nv_minor" != "%nil"
@@ -363,6 +363,9 @@ fi
 %_udevrulesdir/*nvidia*.rules
 
 %changelog
+* Mon Dec 14 2026 Sergey V Turchin <zerg@altlinux.org> 620.85.02-alt329
+- always write /etc/ld.so.conf.d/nvidia.conf (closes: 61898)
+
 * Wed Dec 09 2026 Sergey V Turchin <zerg@altlinux.org> 620.85.02-alt328
 - new version
 
