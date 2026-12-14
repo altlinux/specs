@@ -7,7 +7,7 @@
 
 Name: openssl1.1
 Version: 1.1.1w
-Release: alt4
+Release: alt5
 
 Summary: OpenSSL - Secure Sockets Layer and cryptography shared libraries and tools
 License: OpenSSL
@@ -21,6 +21,10 @@ Source1: openssl-config
 Source2: Makefile.certificate
 Source3: make-dummy-cert
 Source4: cc.sh
+# Binary test data for the CVE patches (from Debian)
+Source5: openssl-CVE-2026-28389-testdata.tar
+Source6: openssl-CVE-2026-9076-testdata.tar
+Source7: openssl-CVE-2026-42766-testdata.tar
 
 # Backported fixes including security fixes
 Patch500: openssl-CVE-2023-5678.patch
@@ -37,6 +41,24 @@ Patch510: openssl-CVE-2025-69419.patch
 Patch511: openssl-CVE-2025-69420.patch
 Patch512: openssl-CVE-2025-69421.patch
 Patch513: openssl-CVE-2026-22795-CVE-2026-22796.patch
+Patch514: openssl-CVE-2026-28387.patch
+Patch515: openssl-CVE-2026-28388.patch
+Patch516: openssl-CVE-2026-28389-CVE-2026-28390.patch
+Patch517: openssl-CVE-2026-7383.patch
+Patch518: openssl-CVE-2026-9076.patch
+Patch519: openssl-CVE-2026-34180.patch
+Patch520: openssl-CVE-2026-42766.patch
+Patch521: openssl-CVE-2026-45447.patch
+Patch522: openssl-CVE-2026-63072.patch
+Patch523: openssl-CVE-2026-54874.patch
+Patch524: openssl-CVE-2026-35189.patch
+Patch525: openssl-CVE-2026-75806.patch
+Patch526: openssl-CVE-2026-54872.patch
+Patch527: openssl-CVE-2026-77696.patch
+Patch528: openssl-CVE-2026-84782.patch
+Patch529: openssl-CVE-2026-107496.patch
+Patch530: openssl-CVE-2026-107493.patch
+Patch531: openssl-CVE-2026-84786.patch
 
 Patch01: openssl-upstream-branch-updates.patch
 Patch03: openssl-alt-config.patch
@@ -70,6 +92,8 @@ Patch145: openssl-rh-weak-ciphers.patch
 # Patch148: openssl-rh-fips-post-rand.patch (not needed)
 # Patch149: openssl-rh-evp-kdf.patch (new functionality; not sure)
 # Patch150: openssl-rh-ssh-kdf.patch (new functionality; not sure)
+# Fix for CVE-2023-50782
+Patch151: openssl-1.1.1-pkcs1-implicit-rejection.patch
 
 %define shlib_soversion 1.1
 %define openssldir /var/lib/ssl
@@ -285,6 +309,30 @@ on the command line.
 #%%patch148 -p1 (not needed)
 #%%patch149 -p1 (new functionality; not sure)
 #%%patch150 -p1 (new functionality; not sure)
+%patch151 -p2
+
+# Backports applied on top of ALT patches
+%patch514 -p1
+%patch515 -p1
+%patch516 -p1
+%patch517 -p1
+%patch518 -p1
+%patch519 -p1
+%patch520 -p1
+%patch521 -p1
+%patch522 -p1
+%patch523 -p1
+%patch524 -p1
+%patch525 -p1
+%patch526 -p1
+%patch527 -p1
+%patch528 -p1
+%patch529 -p1
+%patch530 -p1
+%patch531 -p1
+tar -xf %SOURCE5
+tar -xf %SOURCE6
+tar -xf %SOURCE7
 
 find -type f -name \*.orig -delete
 # Skip afalg test.
@@ -514,6 +562,17 @@ LD_LIBRARY_PATH=%buildroot/%_lib \
 %endif
 
 %changelog
+* Mon Dec 14 2026 Gleb F-Malinovskiy <glebfm@altlinux.org> 1.1.1w-alt5
+- Implemented implicit rejection of PKCS#1 v1.5 padding (fixes CVE-2023-50782)
+  (cas@).
+- Backported security fixes from Debian bullseye (1.1.1w-0+deb11u9)
+  (fixes CVE-2026-28387, CVE-2026-28388, CVE-2026-28389, CVE-2026-28390,
+  CVE-2026-7383, CVE-2026-9076, CVE-2026-34180, CVE-2026-42766,
+  CVE-2026-45447, CVE-2026-63072, CVE-2026-54874, CVE-2026-35189,
+  CVE-2026-75806, CVE-2026-54872, CVE-2026-77696, CVE-2026-84782).
+- Backported upstream security fixes (fixes CVE-2026-107496, CVE-2026-107493,
+  CVE-2026-84786).
+
 * Wed May 20 2026 Gleb F-Malinovskiy <glebfm@altlinux.org> 1.1.1w-alt4
 - Backported upstream security fixes (fixes CVE-2024-13176, CVE-2025-68160,
   CVE-2025-69418, CVE-2025-69419, CVE-2025-69420, CVE-2025-69421, CVE-2025-9230,
