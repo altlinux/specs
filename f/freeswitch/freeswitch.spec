@@ -1,7 +1,7 @@
 %{?optflags_lto:%global optflags_lto %nil}
 Name: freeswitch
-Version: 1.11.3
-Release: alt3
+Version: 1.11.5
+Release: alt1
 Epoch: 1
 ExcludeArch: %arm %ix86
 
@@ -39,6 +39,9 @@ BuildRequires: java-common java-1.8.0-openjdk-devel /proc libavformat-devel liba
 BuildRequires: libmemcached-devel libopus-devel libbroadvoice-devel libcodec2-devel libImageMagick-devel
 BuildRequires: flite-devel libyuv-devel libfreetype-devel libvpx-devel libg7221-devel libvlc-devel libavcodec-devel libx264-devel
 BuildRequires: libks-devel >= 1.8.2
+BuildRequires: libminiupnpc-devel
+BuildRequires: libnatpmp-devel
+BuildRequires: libsrtp2-devel
 
 %ifarch %ix86 x86_64
 BuildRequires: yasm
@@ -577,6 +580,9 @@ fi
 %dir %attr(0770, root, _pbx) %_localstatedir/%name/portal/users
 
 %changelog
+* Mon Dec 14 2026 Anton Farygin <rider@altlinux.org> 1:1.11.5-alt1
+- 1.11.3 -> 1.11.5
+
 * Wed Nov 25 2026 Anton Farygin <rider@altlinux.org> 1:1.11.3-alt3
 - restored opt-in user creation in the web portal without write access to /etc/freeswitch (Closes: 61645, 61646)
 - removed the non-working Add Gateway form from the web portal
