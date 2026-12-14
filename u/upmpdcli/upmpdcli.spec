@@ -1,5 +1,5 @@
 Name: upmpdcli
-Version: 1.10.1
+Version: 1.10.2
 Release: alt1
 
 Summary: UPnP front-end to the Music Player Daemon
@@ -52,7 +52,6 @@ popular streaming services like Google Music
 
 %install
 %meson_install
-rm %buildroot%_sysconfdir/upmpdcli.conf-dist
 install -pm0755 -D upmpdcli.init %buildroot%_initdir/upmpdcli
 install -pm0644 -D upmpdcli.sysconfig %buildroot%_sysconfdir/sysconfig/upmpdcli
 install -pm0644 -D upmpdcli.service %buildroot%_unitdir/upmpdcli.service
@@ -122,6 +121,9 @@ rm -rf %buildroot%_datadir/%name/web
 %_datadir/%name/src_scripts
 
 %changelog
+* Mon Dec 14 2026 Sergey Bolshakov <sbolshakov@altlinux.org> 1.10.2-alt1
+- 1.10.2 released
+
 * Fri Dec 04 2026 Sergey Bolshakov <sbolshakov@altlinux.org> 1.10.1-alt1
 - 1.10.1 released
 
