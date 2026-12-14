@@ -1,12 +1,13 @@
 %def_disable snapshot
 
 %define api_ver 2.0
+%define sover 12
 
 %def_disable python
 %def_enable check
 
 Name: libplist
-Version: 2.7.0
+Version: 2.8.1
 Release: alt1
 
 Summary: Library for manipulating Apple Binary and XML Property Lists
@@ -87,7 +88,8 @@ Python3 libraries and bindings for %name
 
 %files
 %_bindir/plistutil
-%_libdir/libplist-%api_ver.so.*
+%_bindir/plist2json
+%_libdir/libplist-%api_ver.so.%{sover}*
 %_man1dir/plistutil.1*
 %doc AUTHORS README* NEWS
 
@@ -98,7 +100,7 @@ Python3 libraries and bindings for %name
 %exclude %_includedir/plist/plist++.h
 
 %files -n %{name}mm
-%_libdir/libplist++-%api_ver.so.*
+%_libdir/libplist++-%api_ver.so.%{sover}*
 
 %files -n %{name}mm-devel
 %_includedir/plist/plist++.h
@@ -112,6 +114,9 @@ Python3 libraries and bindings for %name
 %endif
 
 %changelog
+* Sat Nov 07 2026 Yuri N. Sedunov <aris@altlinux.org> 2.8.1-alt1
+- 2.8.1
+
 * Mon Jun 16 2025 Yuri N. Sedunov <aris@altlinux.org> 2.7.0-alt1
 - 2.7.0
 
