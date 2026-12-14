@@ -1,5 +1,5 @@
 Name: python3-module-transmission-rpc
-Version: 7.0.12
+Version: 7.0.13
 Release: alt1
 
 Summary: Transmission JSON RPC wrapper
@@ -43,6 +43,9 @@ BuildRequires(pre): rpm-build-pyproject
 %python3_sitelibdir/transmission_rpc-%version.dist-info
 
 %changelog
+* Mon Dec 14 2026 Sergey Bolshakov <sbolshakov@altlinux.org> 7.0.13-alt1
+- 7.0.13 released
+
 * Tue Sep 01 2026 Sergey Bolshakov <sbolshakov@altlinux.org> 7.0.12-alt1
 - 0.7.12 released
 
