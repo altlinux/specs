@@ -42,7 +42,7 @@
 %def_enable xshape
 
 Name: conky
-Version: 1.26.3
+Version: 1.27.2
 Release: alt1
 
 Summary: Lightweight graphical system monitor
@@ -172,7 +172,7 @@ mv %buildroot%vim_runtime_dir/syntax/%{name}rc.vim{.j2,}
 rm -v %buildroot%_libdir/libtcp-portmon.a
 
 %files
-%doc AUTHORS COPYING LICENSE.md LICENSE.BSD README.md
+%doc AUTHORS README.md
 %doc %name-dotfiles.tar
 
 %_bindir/%name
@@ -194,6 +194,9 @@ rm -v %buildroot%_libdir/libtcp-portmon.a
 %vim_runtime_dir/syntax/%{name}rc.vim
 
 %changelog
+* Mon Dec 14 2026 Ulysses Apokin <ulysses@altlinux.org> 1.27.2-alt1
+- Updated to 1.27.2.
+
 * Tue Dec 01 2026 Ulysses Apokin <ulysses@altlinux.org> 1.26.3-alt1
 - Updated to 1.26.3.
 
