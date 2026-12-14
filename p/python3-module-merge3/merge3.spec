@@ -2,7 +2,7 @@
 %define pypi_name merge3
 
 Name: python3-module-%pypi_name
-Version: 0.0.15
+Version: 1.0.0
 Release: alt1
 License: GPLv2
 Source: %pypi_name-%version.tar
@@ -44,6 +44,9 @@ sequences of lines.
 %python3_sitelibdir/%{pyproject_distinfo %pypi_name}/
 
 %changelog
+* Mon Dec 14 2026 L.A. Kostis <lakostis@altlinux.ru> 1.0.0-alt1
+- 1.0.0.
+
 * Thu May 09 2024 L.A. Kostis <lakostis@altlinux.ru> 0.0.15-alt1
 - Initial build for ALTLinux.
 
