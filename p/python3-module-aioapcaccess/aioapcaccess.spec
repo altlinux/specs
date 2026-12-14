@@ -1,6 +1,6 @@
 Name: python3-module-aioapcaccess
-Version: 1.0.0
-Release: alt2
+Version: 1.1.0
+Release: alt1
 
 Summary: Python reimplementation of apcaccess tool
 License: MIT
@@ -16,6 +16,7 @@ Autoreq: yes, nopython3
 
 BuildArch: noarch
 BuildRequires(pre): rpm-build-pyproject
+%add_pyproject_deps_build_filter 'prek$'
 %pyproject_builddeps_build
 %pyproject_builddeps_metadata
 %pyproject_builddeps_metadata_extra dev
@@ -44,6 +45,9 @@ export SETUPTOOLS_SCM_PRETEND_VERSION=%version
 %python3_sitelibdir/aioapcaccess-%version.dist-info
 
 %changelog
+* Mon Dec 14 2026 Sergey Bolshakov <sbolshakov@altlinux.org> 1.1.0-alt1
+- 1.1.0 released
+
 * Mon Mar 30 2026 Sergey Bolshakov <sbolshakov@altlinux.org> 1.0.0-alt2
 - revert unsolicited packaging changes
 
