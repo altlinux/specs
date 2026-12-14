@@ -3,7 +3,7 @@
 %def_with check
 
 Name: llmfit
-Version: 1.1.22
+Version: 1.1.25
 Release: alt1
 
 Summary: Hundreds of models & providers
@@ -57,6 +57,9 @@ NPROCS=2
 %_bindir/%name
 
 %changelog
+* Mon Dec 14 2026 Dmitrii Fomchenkov <sirius@altlinux.org> 1.1.25-alt1
+- new version
+
 * Thu Dec 03 2026 Dmitrii Fomchenkov <sirius@altlinux.org> 1.1.22-alt1
 - new version
 
