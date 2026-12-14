@@ -2,7 +2,7 @@
 %define oname com.github.DiegoMMR.CosmicExtAppletNowPlaying
 
 Name: cosmic-ext-applet-now-playing
-Version: 0.2.2
+Version: 0.2.3
 Release: alt1
 
 Summary: A small COSMIC panel applet that shows what is currently playing
@@ -109,6 +109,9 @@ install -Dm 0644 res/%oname.desktop %buildroot%_desktopdir/%oname.desktop
 %_desktopdir/%oname.desktop
 
 %changelog
+* Mon Dec 14 2026 Aleksandr Shamaraev <shad@altlinux.org> 0.2.3-alt1
+- 0.2.2 -> 0.2.3
+
 * Wed Nov 25 2026 Aleksandr Shamaraev <shad@altlinux.org> 0.2.2-alt1
 - 0.2.1 -> 0.2.2
 
