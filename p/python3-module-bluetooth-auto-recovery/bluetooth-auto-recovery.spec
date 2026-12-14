@@ -1,8 +1,8 @@
 Name: python3-module-bluetooth-auto-recovery
-Version: 1.6.4
+Version: 1.7.2
 Release: alt1
 
-Summary: Recover bluetooth adapters that are in an stuck state
+Summary: Recover bluetooth adapters that are in a stuck state
 License: MIT
 Group: Development/Python
 URL: https://pypi.org/project/bluetooth-auto-recovery
@@ -43,6 +43,9 @@ BuildRequires(pre): rpm-build-pyproject
 %python3_sitelibdir/bluetooth_auto_recovery-%version.dist-info
 
 %changelog
+* Mon Dec 14 2026 Sergey Bolshakov <sbolshakov@altlinux.org> 1.7.2-alt1
+- 1.7.2 released
+
 * Wed May 27 2026 Sergey Bolshakov <sbolshakov@altlinux.org> 1.6.4-alt1
 - 1.6.4 released
 
