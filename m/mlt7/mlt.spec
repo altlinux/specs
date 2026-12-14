@@ -18,7 +18,7 @@
 %define libmltxx libmlt++%mltxx_sover
 
 Name: %nam%mlt_major
-Version: 7.40.0
+Version: 7.42.0
 Release: alt1
 %K6init no_altplace
 
@@ -34,8 +34,7 @@ Source10: glaxnimate.tar
 Patch101: alt-find-ffmpeg.patch
 Patch102: alt-no-version-script.patch
 Patch103: alt-ix86.patch
-Patch104: mlt-ffmpeg9.patch
-Patch105: alt-glaxnimate-legacy-module.patch
+Patch104: alt-glaxnimate-legacy-module.patch
 
 BuildRequires(pre): rpm-build-kf6 rpm-build-python3 libavformat-devel
 BuildRequires: qt6-svg-devel qt6-5compat-devel
@@ -111,7 +110,6 @@ This module allows to work with %Name using python..
 %patch102 -p1
 %patch103 -p1
 %patch104 -p1
-%patch105 -p1
 %ifarch %e2k
 # see glaxnimate 0.5.4-alt2 package
 sed -i 's/ch\.unicode()/(ushort)&/' \
@@ -179,6 +177,9 @@ export CC=gcc CXX=g++ CFLAGS="%optflags" QTDIR=%_qt6_prefix
 %_pkgconfigdir/mlt++-%mlt_major.pc
 
 %changelog
+* Fri Dec 11 2026 Sergey V Turchin <zerg@altlinux.org> 7.42.0-alt1
+- new version
+
 * Fri Jul 03 2026 Sergey V Turchin <zerg@altlinux.org> 7.40.0-alt1
 - new version
 
