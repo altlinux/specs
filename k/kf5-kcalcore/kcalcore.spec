@@ -2,16 +2,18 @@
 
 Name: kf5-kcalcore
 Version: 5.116.0
-Release: alt1
+Release: alt2
 Epoch: 1
 %K5init altplace
 
 Group: Graphical desktop/KDE
 Summary: KDE calendar access library
-Url: http://www.kde.org
-License: GPLv2+ / LGPLv2+
+URL: http://www.kde.org
+License: BSD-3-Clause AND LGPL-2.0-or-later AND LGPL-3.0-or-later
+VCS: https://invent.kde.org/frameworks/kcalendarcore.git
 
 Source: %rname-%version.tar
+Patch1: alt-libical-4.patch
 
 # Automatically added by buildreq on Tue Aug 11 2015 (-bi)
 # optimized out: cmake cmake-modules elfutils kf5-kdoctools-devel libEGL-devel libGL-devel libdbusmenu-qt52 libgpg-error libjson-c libqt5-core libqt5-dbus libqt5-gui libqt5-network libqt5-printsupport libqt5-svg libqt5-widgets libqt5-x11extras libqt5-xml libstdc++-devel libxcbutil-keysyms python-base python3 python3-base ruby ruby-stdlibs
@@ -62,6 +64,7 @@ KF5 library
 
 %prep
 %setup -n %rname-%version
+%patch1 -p1
 
 %build
 %K5build
@@ -89,6 +92,9 @@ KF5 library
 %_K5lib/libKF5CalendarCore.so.*
 
 %changelog
+* Mon Dec 14 2026 Sergey V Turchin <zerg@altlinux.org> 1:5.116.0-alt2
+- fix to build with libical-4
+
 * Thu May 23 2024 Sergey V Turchin <zerg@altlinux.org> 1:5.116.0-alt1
 - new version
 
