@@ -5,7 +5,7 @@
 %def_with bzr
 
 Name: breezy
-Version: 3.3.22
+Version: 3.3.26
 Release: alt1
 
 Summary: Breezy is a fork of the Bazaar version control system
@@ -174,6 +174,9 @@ install -m0644 man1/brz.1 %buildroot%_man1dir/
 %endif
 
 %changelog
+* Mon Dec 14 2026 L.A. Kostis <lakostis@altlinux.ru> 3.3.26-alt1
+- 3.3.26.
+
 * Thu May 21 2026 L.A. Kostis <lakostis@altlinux.ru> 3.3.22-alt1
 - 3.3.22.
 - BR: added vcsgraph and catalogus.

@@ -1,7 +1,7 @@
 %define oname vcsgraph
 
 Name:    python3-module-%oname
-Version: 0.1.2
+Version: 0.3.3
 Release: alt1
 
 Summary: Graph algorithms for version control systems
@@ -53,6 +53,9 @@ EOF
 %python3_sitelibdir/%oname-%version.dist-info
 
 %changelog
+* Mon Dec 14 2026 L.A. Kostis <lakostis@altlinux.ru> 0.3.3-alt1
+- 0.3.3.
+
 * Thu May 21 2026 L.A. Kostis <lakostis@altlinux.ru> 0.1.2-alt1
 - Initial build for ALTLinux.
 
