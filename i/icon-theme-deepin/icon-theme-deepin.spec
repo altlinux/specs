@@ -1,5 +1,5 @@
 Name: icon-theme-deepin
-Version: 2026.02.28
+Version: 2026.12.10
 Release: alt1
 
 Summary: Icons for the Deepin Desktop Environment
@@ -52,6 +52,9 @@ cp -a bloom/status/16/arrow-*.svg %buildroot%_iconsdir/bloom/status/20/
 %_iconsdir/vintage/
 
 %changelog
+* Mon Dec 14 2026 Leontiy Volodin <lvol@altlinux.org> 2026.12.10-alt1
+- New version 2026.12.10.
+
 * Thu Nov 19 2026 Leontiy Volodin <lvol@altlinux.org> 2026.02.28-alt1
 - New version 2026.02.28.
 
