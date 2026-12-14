@@ -11,7 +11,7 @@
 
 Name: 	  fpc
 Version:  3.2.3
-Release:  alt4
+Release:  alt5
 Epoch:    3
 
 Summary:  Free Pascal Compiler -- Meta Package
@@ -101,7 +101,7 @@ Patch104: 0004-Add-TTT_HoriHeader.patch
 Patch105: fpc-3.2.3-upstream-screen-width-more-than-255-chars.patch
 Patch106: fpc-3.2.3-upstream-raise-FVMaxWidth.patch
 Patch107: fpc-3.2.3-alt-quit-when-terminal-closed.patch
-Patch108: fpc-3.2.3-alt-message-language-from-locale.patch
+Patch108: fpc-3.2.3-upstream-message-language-from-locale.patch
 
 Requires: fpc-units-rtl
 Requires: fpc-compiler
@@ -295,6 +295,9 @@ cp -av utils/pas2js/units/%ppctarget/dirwatch.* %buildroot%fpc_dir/units/%ppctar
 install -Dpm 644 %SOURCE3 %buildroot%_sysconfdir/fp.cfg
 chmod 755 compiler/utils/samplecfg
 compiler/utils/samplecfg "%fpc_dir" %buildroot%_sysconfdir
+if ! grep -Eq -- '^[[:blank:]]*-Fr' %buildroot%_sysconfdir/%name.cfg; then
+    echo "-Fr%fpc_dir/msg" >> %buildroot%_sysconfdir/%name.cfg
+fi
 
 # Fix configuration for depend
 install -p -m 644 utils/fppkg/units/%ppctarget/*.{o,ppu} %buildroot%fpc_dir/units/%ppctarget/fppkg/
@@ -1075,6 +1078,9 @@ Free Pascal runtime library units cross-compiled for win32.
 %endif
 
 %changelog
+* Mon Dec 14 2026 Ajrat Makhmutov <rauty@altlinux.org> 3:3.2.3-alt5
+- Honor explicit -Fr message files in any locale (Closes: 61812).
+
 * Thu Sep 24 2026 Ajrat Makhmutov <rauty@altlinux.org> 3:3.2.3-alt4
 - Pick the error message language from the system locale (Closes: 45589).
 - Quit the IDE when the terminal it runs in is closed (Closes: 24788).
