@@ -1,5 +1,5 @@
 Name: python3-module-pykodi
-Version: 0.7.0
+Version: 0.8.0
 Release: alt1
 
 Summary: Python interface for Kodi
@@ -47,6 +47,9 @@ BuildRequires(pre): rpm-build-pyproject
 %python3_sitelibdir/pykodi-%version.dist-info
 
 %changelog
+* Mon Dec 14 2026 Sergey Bolshakov <sbolshakov@altlinux.org> 0.8.0-alt1
+- 0.8.0 released
+
 * Mon Dec 07 2026 Sergey Bolshakov <sbolshakov@altlinux.org> 0.7.0-alt1
 - 0.7.0 released
 
