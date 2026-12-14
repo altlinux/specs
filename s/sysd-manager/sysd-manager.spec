@@ -1,13 +1,13 @@
 %def_disable snapshot
 %define _name sysd-manager
-%define ver_major 2.26
+%define ver_major 2.27
 %define rdn_name io.github.plrigaux.%name
 %define bus_name io.github.plrigaux.SysDManager
 
 %def_disable bootstrap
 
 Name: %_name
-Version: %ver_major.0
+Version: %ver_major.4
 Release: alt1
 
 Summary: A GUI to manage systemd units
@@ -101,6 +101,9 @@ sed -i  's/{BUS_NAME}/%bus_name/
 %doc CHANGELOG* README*
 
 %changelog
+* Mon Dec 14 2026 Yuri N. Sedunov <aris@altlinux.org> 2.27.4-alt1
+- 2.27.4
+
 * Tue Nov 24 2026 Yuri N. Sedunov <aris@altlinux.org> 2.26.0-alt1
 - 2.26.0
 

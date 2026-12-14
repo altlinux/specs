@@ -2,7 +2,7 @@
 
 %define __name RustConn
 %define _name rustconn
-%define ver_major 0.26
+%define ver_major 0.27
 %define rdn_name io.github.totoshko88.%__name
 
 %ifarch aarch64
@@ -14,7 +14,7 @@
 %def_disable bootstrap
 
 Name: %_name
-Version: %ver_major.3
+Version: %ver_major.8
 Release: alt1
 
 Summary: Remote connections manager
@@ -116,6 +116,9 @@ done
 %doc *.md docs/*.md
 
 %changelog
+* Mon Dec 14 2026 Yuri N. Sedunov <aris@altlinux.org> 0.27.8-alt1
+- 0.27.8
+
 * Tue Nov 24 2026 Yuri N. Sedunov <aris@altlinux.org> 0.26.3-alt1
 - 0.26.3
 
