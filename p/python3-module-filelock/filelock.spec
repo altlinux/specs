@@ -5,8 +5,8 @@
 %def_with check
 
 Name: python3-module-%pypi_name
-Version: 3.25.2
-Release: alt1.1
+Version: 4.4.2
+Release: alt1
 Summary: A platform independent file lock for Python
 License: Unlicense
 Group: Development/Python3
@@ -14,20 +14,13 @@ Url: https://pypi.org/project/filelock/
 VCS: https://github.com/tox-dev/py-filelock
 BuildArch: noarch
 Source: %name-%version.tar
-
-BuildRequires: git
-BuildRequires(pre): rpm-build-python3
-BuildRequires: python3-module-hatchling
-BuildRequires: python3-module-hatch-vcs
+Patch: %name-%version-alt.patch
+%pyproject_configure_with_check_filter diff-cover
+%pyproject_configure_pypi_package
+BuildRequires(pre): rpm-build-pyproject >= 0.3.0
 
 %if_with check
-BuildRequires: python3-module-covdefaults
-BuildRequires: python3-module-pytest
-BuildRequires: python3-module-pytest-asyncio
-BuildRequires: python3-module-pytest-cov
-BuildRequires: python3-module-pytest-mock
-BuildRequires: python3-module-pytest-timeout
-BuildRequires: python3-module-virtualenv
+BuildRequires: /proc
 %endif
 
 %description
@@ -39,14 +32,9 @@ the same lock object twice, it will not block.
 
 %prep
 %setup
-if [ ! -d .git ]; then
-    git init
-    git config user.email author@example.com
-    git config user.name author
-    git add .
-    git commit -m "release"
-    git tag "%version"
-fi
+%autopatch -p1
+%pyproject_scm_init
+%pyproject_setup_deps
 
 %build
 %pyproject_build
@@ -62,8 +50,8 @@ fi
 %python3_sitelibdir/%{pyproject_distinfo %pypi_name}/
 
 %changelog
-* Wed Mar 25 2026 Grigory Ustinov <grenka@altlinux.org> 3.25.2-alt1.1
-- Demodernized packaging.
+* Thu Dec 10 2026 Stanislav Levin <slev@altlinux.org> 4.4.2-alt1
+- 3.25.2 -> 4.4.2
 
 * Thu Mar 12 2026 Stanislav Levin <slev@altlinux.org> 3.25.2-alt1
 - 3.25.1 -> 3.25.2.
