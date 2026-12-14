@@ -5,7 +5,7 @@
 %define _cmake__builddir BUILD
 
 Name: deepin-network-core
-Version: 2.0.109
+Version: 6.3.0
 Release: alt1
 Summary: Deepin desktop-environment - network core files
 License: LGPL-3.0-or-later and GPL-3.0-or-later
@@ -165,6 +165,9 @@ patchelf %buildroot%_libdir/dde-control-center/plugins_v1.0/network/network.so -
 %_libdir/lib%repo.so
 
 %changelog
+* Mon Dec 14 2026 Leontiy Volodin <lvol@altlinux.org> 6.3.0-alt1
+- New version 6.3.0.
+
 * Fri Nov 13 2026 Leontiy Volodin <lvol@altlinux.org> 2.0.109-alt1
 - New version 2.0.109.
 
