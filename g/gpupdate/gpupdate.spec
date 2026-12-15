@@ -81,7 +81,7 @@
 
 
 Name: gpupdate
-Version: 0.16.6
+Version: 0.16.7
 Release: alt1
 
 Summary: GPT applier
@@ -136,6 +136,7 @@ Requires: python3-module-samba
 Requires: python3-module-rpm
 Requires: python3-module-jinja2
 Requires: python3-module-pygobject3
+Requires: python3-module-sss_nss_idmap
 Requires: python3-module-smbc >= 1.0.23-alt3
 Requires: python3-module-libcng_dpapi
 Requires: python3-module-defusedxml
@@ -183,23 +184,14 @@ mkdir -p \
     %buildroot%_cachedir/%{name}_file_cache/ \
     %buildroot%_cachedir/%name/creds
 
-ln -s %python3_sitelibdir/gpoa/gpoa \
-    %buildroot%_sbindir/gpoa
-ln -s %python3_sitelibdir/gpoa/gpupdate \
-    %buildroot%_bindir/gpupdate
-
-ln -s %python3_sitelibdir/gpoa/gpupdate-setup \
-    %buildroot%_sbindir/gpupdate-setup
-ln -s %python3_sitelibdir/gpoa/gpupdate-machine-run \
-    %buildroot%_sbindir/gpupdate-machine-run
-
-mkdir -p \
-    %buildroot%_prefix/libexec/%name
-
-ln -s %python3_sitelibdir/gpoa/pkcon_runner \
-    %buildroot%_prefix/libexec/%name/pkcon_runner
-ln -s %python3_sitelibdir/gpoa/scripts_runner \
-    %buildroot%_prefix/libexec/%name/scripts_runner
+mkdir -p %buildroot%_prefix/libexec/%name
+for entry in %_sbindir/gpoa %_sbindir/gpupdate-setup %_sbindir/gpupdate-machine-run \
+             %_bindir/gpupdate %_prefix/libexec/%name/pkcon_runner \
+             %_prefix/libexec/%name/scripts_runner; do
+    script=%buildroot%python3_sitelibdir/gpoa/${entry##*/}
+    chmod 0755 "$script"
+    ln -sr "$script" "%buildroot$entry"
+done
 
 mkdir -p %buildroot%_datadir/%name
 mv %buildroot%python3_sitelibdir/gpoa/templates \
@@ -246,7 +238,7 @@ done
 %post
 %post_service gpupdate
 if [ -x "/bin/systemctl" ]; then
-    gpupdate-setup update
+    PYTHONDONTWRITEBYTECODE=1 gpupdate-setup update
 fi
 
 # Remove storage in case we've lost compatibility between versions.
@@ -264,14 +256,9 @@ fi
 %_sbindir/gpupdate-machine-run
 %_sbindir/gpupdate-setup
 %_bindir/gpupdate
+%dir %_prefix/libexec/%name
 %_prefix/libexec/%name/scripts_runner
 %_prefix/libexec/%name/pkcon_runner
-%attr(755,root,root) %python3_sitelibdir/gpoa/gpoa
-%attr(755,root,root) %python3_sitelibdir/gpoa/gpupdate
-%attr(755,root,root) %python3_sitelibdir/gpoa/gpupdate-machine-run
-%attr(755,root,root) %python3_sitelibdir/gpoa/gpupdate-setup
-%attr(755,root,root) %python3_sitelibdir/gpoa/scripts_runner
-%attr(755,root,root) %python3_sitelibdir/gpoa/pkcon_runner
 %python3_sitelibdir/gpoa
 %_unitdir/%name.service
 %_unitdir/%name-scripts-run.service
@@ -312,6 +299,15 @@ fi
 %doc doc
 
 %changelog
+* Tue Dec 15 2026 Valery Sinelnikov <greh@altlinux.org> 0.16.7-alt1
+- Fix User GPO permissions and loopback order across trusted domains.
+- Fix Samba usershares and User CIFS drive mappings.
+- Fix desktop shortcuts and restore User KDE settings on policy removal.
+- Fix GSettings schema compilation and browser policy value types.
+- Fix INI quoting, Polkit rules and User plugin filtering.
+- Respect LAPS password history limits and report policy application failures.
+- Fix standalone SDK imports, wheel packaging and concurrent dconf writes.
+
 * Fri Dec 11 2026 Valery Sinelnikov <greh@altlinux.org> 0.16.6-alt1
 - Preserve unrelated Machine KDE settings and restore withdrawn assignments.
 - Retain localized registry keys across dconf compilation and profile reads.
