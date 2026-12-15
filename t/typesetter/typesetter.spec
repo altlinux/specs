@@ -2,7 +2,7 @@
 %define oname net.trowell.typesetter
 
 Name: typesetter
-Version: 0.16.8
+Version: 0.17.0
 Release: alt1
 
 Summary: A minimalist, local-first Typst editor
@@ -89,6 +89,9 @@ cp -a tools/nautilus/mount_typz.py %buildroot%_datadir/nautilus-python/extension
 %_datadir/nautilus-python/extensions/mount_typz.py
 
 %changelog
+* Wed Dec 16 2026 Aleksandr Shamaraev <shad@altlinux.org> 0.17.0-alt1
+- 0.16.8 -> 0.17.0
+
 * Mon Nov 02 2026 Aleksandr Shamaraev <shad@altlinux.org> 0.16.8-alt1
 - 0.16.7 -> 0.16.8
 
