@@ -1,5 +1,5 @@
 Name: nimble
-Version: 0.28.0
+Version: 0.28.1
 Release: alt1
 License: BSD-3-Clause AND MIT AND Apache-2.0
 Group: Development/Other
@@ -35,6 +35,9 @@ install -D nimble.zsh-completion %buildroot%_datadir/zsh/site-functions/_nimble
 %_datadir/zsh/site-functions/*
 
 %changelog
+* Tue Dec 15 2026 Vitaly Lipatov <lav@altlinux.ru> 0.28.1-alt1
+- New version 0.28.1
+
 * Wed Dec 09 2026 Vitaly Lipatov <lav@altlinux.ru> 0.28.0-alt1
 - New version (0.28.0) via gear-uupdate
 - Work around missing compiler-private nimblecmd in ALT
