@@ -4,7 +4,7 @@
 
 Name: fonts-ttf-%fontname
 Version: 1.07.6
-Release: alt1
+Release: alt2
 
 # The license of the Liberation Fonts is a EULA that contains GPLv2 and two
 # exceptions:
@@ -19,7 +19,6 @@ VCS: http://github.com/liberationfonts/liberation-sans-narrow
 
 Source0: %name-%version.tar
 Source1: liberation-fonts-narrow.conf
-Source2: import.info
 
 BuildArch: noarch
 
@@ -61,6 +60,9 @@ ln -s {%_fontconfig_templatedir,%buildroot%_fontconfig_confdir}/%fontconf
 %config(noreplace) %_fontconfig_confdir/*-%fontname.conf
 
 %changelog
+* Tue Dec 15 2026 Valery Zabrovsky <brow@altlinux.org> 1.07.6-alt2
+- Drop import.info.
+
 * Wed Nov 18 2026 Valery Zabrovsky <brow@altlinux.org> 1.07.6-alt1
 - New version 1.07.6 (closes: 37508).
 - Switch to build from Gear tags.
