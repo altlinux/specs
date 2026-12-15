@@ -11,7 +11,7 @@
 %define oname freerdp
 
 Name: freerdp%sover
-Version: 3.34.1
+Version: 3.34.2
 Release: alt1
 
 Group: Networking/Remote access
@@ -566,6 +566,9 @@ install -Dpm0644 %SOURCE5 %buildroot%_sysconfdir/pam.d/freerdp-server
 %_pkgconfigdir/freerdp*.pc
 
 %changelog
+* Tue Dec 15 2026 Andrey Cherepanov <cas@altlinux.org> 3.34.2-alt1
+- New version.
+
 * Thu Dec 03 2026 Andrey Cherepanov <cas@altlinux.org> 3.34.1-alt1
 - New version.
 
