@@ -5,8 +5,8 @@
 %def_with check
 
 Name: python3-module-%pypi_name
-Version: 3.1.2
-Release: alt2
+Version: 3.1.3
+Release: alt1
 Summary: Extended pickling support for Python objects
 License: BSD
 Group: Development/Python
@@ -14,19 +14,11 @@ Url: https://pypi.org/project/cloudpickle
 VCS: https://github.com/cloudpipe/cloudpickle
 BuildArch: noarch
 Source: %name-%version.tar
-Source1: %pyproject_deps_config_name
 Patch0: %name-%version-alt.patch
-# manually manage runtime dependencies with metadata
-AutoReq: yes, nopython3
-%pyproject_runtimedeps_metadata
-BuildRequires(pre): rpm-build-pyproject
-%pyproject_builddeps_build
-%if_with check
-%pyproject_builddeps_metadata
-%pyproject_builddeps_check
-# for psutil
-BuildRequires: /proc
-%endif
+%pyproject_configure_without_autodiscovery
+%pyproject_configure_with_check_deps pip_reqfile dev-requirements.txt
+%pyproject_configure_pypi_package
+BuildRequires(pre): rpm-build-pyproject >= 0.3.0
 
 %description
 cloudpickle makes it possible to serialize Python constructs
@@ -40,11 +32,7 @@ interactively in the __main__ module.
 %prep
 %setup
 %autopatch -p1
-%pyproject_deps_resync_build
-%pyproject_deps_resync_metadata
-%if_with check
-%pyproject_deps_resync_check_pipreqfile dev-requirements.txt
-%endif
+%pyproject_setup_deps
 
 %build
 %pyproject_build
@@ -61,11 +49,13 @@ export PYTHONPATH=tests/cloudpickle_testpkg
 %pyproject_run_pytest -vra -k "not file_handles"
 
 %files
-%doc README.md
 %python3_sitelibdir/%mod_name/
 %python3_sitelibdir/%{pyproject_distinfo %pypi_name}/
 
 %changelog
+* Tue Dec 15 2026 Stanislav Levin <slev@altlinux.org> 3.1.3-alt1
+- 3.1.2 -> 3.1.3
+
 * Mon Aug 24 2026 Stanislav Levin <slev@altlinux.org> 3.1.2-alt2
 - Fixed FTBFS (flit-core 4).
 
