@@ -6,7 +6,7 @@
 %def_without check
 
 Name: python3-module-%pypi_name
-Version: 18.0.44
+Version: 18.0.55
 Release: alt1
 
 Summary: Miscellaneous utils for asyncio
@@ -90,6 +90,9 @@ export SETUPTOOLS_SCM_PRETEND_VERSION="%version"
 %python3_sitelibdir/%{pyproject_distinfo %pypi_name}/
 
 %changelog
+* Mon Dec 14 2026 Alexandr Shashkin <dutyrok@altlinux.org> 18.0.55-alt1
+- Updated to 18.0.55.
+
 * Sun Dec 13 2026 Alexandr Shashkin <dutyrok@altlinux.org> 18.0.44-alt1
 - Updated to 18.0.44.
 

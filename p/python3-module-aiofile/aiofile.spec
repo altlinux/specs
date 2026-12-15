@@ -9,7 +9,7 @@
 %define module_name %pypi_name
 
 Name: python3-module-%pypi_name
-Version: 3.12.3
+Version: 3.14.0
 Release: alt1
 
 Summary: Real asynchronous file operations with asyncio support
@@ -64,6 +64,9 @@ sed -i '/^version/s/= .*$/= "%version"/' pyproject.toml
 %python3_sitelibdir/%{pyproject_distinfo %pypi_name}
 
 %changelog
+* Mon Dec 14 2026 Alexandr Shashkin <dutyrok@altlinux.org> 3.14.0-alt1
+- Updated to 3.14.0.
+
 * Fri Sep 18 2026 Alexandr Shashkin <dutyrok@altlinux.org> 3.12.3-alt1
 - Updated to 3.12.3.
 

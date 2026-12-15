@@ -4,7 +4,7 @@
 %def_with check
 
 Name: python3-module-%pypi_name
-Version: 1.9.2
+Version: 1.9.3
 Release: alt1
 
 Summary: QUIC and HTTP/3 implementation in Python
@@ -51,6 +51,9 @@ regularly tested for interoperability against other QUIC implementations.
 %python3_sitelibdir/%{pyproject_distinfo %pypi_name}
 
 %changelog
+* Mon Dec 14 2026 Alexandr Shashkin <dutyrok@altlinux.org> 1.9.3-alt1
+- Updated to 1.9.3.
+
 * Tue Dec 08 2026 Alexandr Shashkin <dutyrok@altlinux.org> 1.9.2-alt1
 - Updated to 1.9.2.
 

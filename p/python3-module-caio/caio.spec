@@ -4,7 +4,7 @@
 %define module_name %pypi_name
 
 Name: python3-module-%pypi_name
-Version: 0.12.10
+Version: 1.0.0
 Release: alt1
 
 Summary: Linux AIO c python bindings
@@ -15,11 +15,18 @@ Vcs: https://github.com/mosquito/caio
 
 Source0: %name-%version.tar
 Source1: %pyproject_deps_config_name
+Source2: crates.tar
+Source3: cargo-vendor-config.py
+Source4: cargo-config.toml.in
 Patch: %name-%version-alt.patch
 
 %pyproject_runtimedeps_metadata
 BuildRequires(pre): rpm-build-pyproject
 %pyproject_builddeps_build
+BuildRequires: python3-module-maturin
+BuildRequires: python3-dev
+BuildRequires: rust-cargo
+BuildRequires: /proc
 
 %if_with check
 BuildRequires: python3-module-pytest-timeout
@@ -30,9 +37,10 @@ BuildRequires: python3-module-pytest-timeout
 Python bindings for Linux AIO API and simple asyncio wrapper.
 
 %prep
-%setup
+%setup -a2
 %autopatch -p1
 sed -i '/^version /s/= .*$/= "%version"/' pyproject.toml
+%SOURCE3 --in %SOURCE4 --out .cargo/config.toml --root "%buildroot%prefix"
 
 %pyproject_deps_resync_build
 %pyproject_deps_resync_metadata
@@ -52,6 +60,9 @@ sed -i '/^version /s/= .*$/= "%version"/' pyproject.toml
 %python3_sitelibdir/%{pyproject_distinfo %pypi_name}
 
 %changelog
+* Mon Dec 14 2026 Alexandr Shashkin <dutyrok@altlinux.org> 1.0.0-alt1
+- Updated to 1.0.0.
+
 * Wed Oct 28 2026 Alexandr Shashkin <dutyrok@altlinux.org> 0.12.10-alt1
 - Updated to 0.12.10.
 
