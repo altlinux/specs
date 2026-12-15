@@ -2,7 +2,7 @@
 %def_disable clang
 
 Name: deepin-clipboard
-Version: 6.1.39
+Version: 6.2.0
 Release: alt1
 
 Summary: Clipboard for DDE
@@ -81,6 +81,9 @@ export ECM_DIR=%_datadir/DDE-ECM
 %_datadir/%repo/translations/dde-clipboard_ky@Arab.qm
 
 %changelog
+* Tue Dec 15 2026 Leontiy Volodin <lvol@altlinux.org> 6.2.0-alt1
+- New version 6.2.0.
+
 * Wed Dec 09 2026 Leontiy Volodin <lvol@altlinux.org> 6.1.39-alt1
 - New version 6.1.39.
 - Built on separate extra-cmake-modules.
