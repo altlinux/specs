@@ -2,7 +2,7 @@
 %def_with check
 
 Name: guest-account
-Version: 1.2
+Version: 1.3
 Release: alt1
 
 Summary: Guest session support in LightDM
@@ -48,7 +48,9 @@ mv %buildroot%_bindir/guest-account %buildroot%_sbindir/
 %pyproject_run_pytest -q tests --ignore=tests/vm
 
 %post
-%_sbindir/guest-account enable
+if [ "$1" -eq 1 ]; then
+    %_sbindir/guest-account enable
+fi
 
 %preun
 if [ "$1" -eq 0 ]; then
@@ -61,6 +63,9 @@ fi
 %python3_sitelibdir/%{pyproject_distinfo guest_account}
 
 %changelog
+* Tue Dec 15 2026 Ajrat Makhmutov <rauty@altlinux.org> 1.3-alt1
+- Preserve guest login settings during package upgrades.
+
 * Mon Dec 14 2026 Ajrat Makhmutov <rauty@altlinux.org> 1.2-alt1
 - Port the LightDM guest account helper to Python.
 - Use the configured system UID range to remove guest accounts and
