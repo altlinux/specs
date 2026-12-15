@@ -10,21 +10,8 @@
 # See also: https://github.com/briansmith/ring/discussions/2753
 %{?optflags_lto:%global optflags_lto %optflags_lto -ffat-lto-objects}
 
-%python3_set_limited_api
-
-%define add_python_extra() \
-%{expand:%%package -n %%name+%1 \
-Summary: %%summary \
-Group: Development/Python3 \
-Requires: %%name \
-%%pyproject_runtimedeps_metadata_extra %1 \
-%%description -n %%name+%1' \
-Extra "%1" for %%pypi_name. \
-%%files -n %%name+%1 \
-}
-
 Name: python3-module-%pypi_name
-Version: 0.4.1
+Version: 0.4.2
 Release: alt1
 
 Summary: Observable Rust-powered HTTP client for Python services
@@ -35,17 +22,14 @@ Vcs: https://github.com/AmberFog/foghttp
 
 Source0: %name-%version.tar
 Source1: %name-%version-vendor.tar
-Source2: %pyproject_deps_config_name
-Source3: config.toml
+Source3: cargo-config.toml
 Patch0: %name-%version-alt.patch
 
-AutoReq: yes, nopython3
-%pyproject_runtimedeps_metadata
-BuildRequires(pre): rpm-build-pyproject
-%pyproject_builddeps_build
-%if_with check
-%pyproject_builddeps_metadata_extra dev
-%endif
+%pyproject_configure_with_limited_api
+%pyproject_configure_pypi_package
+BuildRequires(pre): rpm-build-pyproject >= 0.3.0
+%pyproject_configure_pypi_subpackage opentelemetry
+%pyproject_configure_pypi_subpackage prometheus
 
 %description
 Rust-powered HTTP client for Python with sync and asyncio APIs.
@@ -59,14 +43,12 @@ service-to-service HTTP workloads where explicit lifecycle, predictable
 resource usage, cancellation, redirect history, and request
 backpressure visibility matter more than browser-like feature parity.
 
-%add_python_extra prometheus
-
 %prep
 %setup -a1
 %autopatch -p1
-install -vD %SOURCE3 .cargo/config.toml
-%pyproject_deps_resync_build
-%pyproject_deps_resync_metadata
+[ -d .cargo ] || mkdir .cargo
+cat %_sourcedir/cargo-config.toml >> .cargo/config.toml
+%pyproject_setup_deps
 
 %build
 export CARGO_PROFILE_RELEASE_CODEGEN_UNITS=1
@@ -74,9 +56,6 @@ export CARGO_PROFILE_RELEASE_OPT_LEVEL=3
 export CARGO_PROFILE_RELEASE_DEBUG=true
 export CARGO_PROFILE_RELEASE_STRIP=none
 export CARGO_PROFILE_RELEASE_LTO=fat
-export CARGO_PROFILE_RELEASE_DEBUG_ASSERTIONS=false
-export CARGO_PROFILE_RELEASE_INCREMENTAL=false
-export CARGO_PROFILE_RELEASE_OVERFLOW_CHECKS=false
 %pyproject_build
 
 %install
@@ -91,6 +70,10 @@ export CARGO_PROFILE_RELEASE_OVERFLOW_CHECKS=false
 %python3_sitelibdir/%{pyproject_distinfo %pypi_name}/
 
 %changelog
+* Fri Dec 11 2026 Anton Zhukharev <ancieg@altlinux.org> 0.4.2-alt1
+- Updated to 0.4.2.
+- Added foghttp+opentelemetry extra subpackage.
+
 * Wed Sep 23 2026 Anton Zhukharev <ancieg@altlinux.org> 0.4.1-alt1
 - Updated to 0.4.1.
 
