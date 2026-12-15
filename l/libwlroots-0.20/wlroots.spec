@@ -2,7 +2,7 @@
 %define soversion 0.20
 
 Name: lib%_name-%soversion
-Version: 0.20.2
+Version: 0.20.3
 Release: alt1
 
 Summary: Modular Wayland compositor library
@@ -16,6 +16,8 @@ Vcs: https://gitlab.freedesktop.org/wlroots/wlroots.git
 %define _stripped_files_terminate_build 1
 
 Source: https://gitlab.freedesktop.org/wlroots/wlroots/-/releases/%version/downloads/%_name-%version.tar.gz
+Patch: wlroots-0.20.3-alt-libinput-1.33.0.patch
+
 #Source: %name-%version.tar
 
 BuildRequires(pre): rpm-macros-meson
@@ -79,6 +81,7 @@ This package provides development files for libwlroots library.
 
 %prep
 %setup -n %_name-%version
+%patch -p1
 
 %build
 %meson \
@@ -104,6 +107,10 @@ This package provides development files for libwlroots library.
 %_pkgconfigdir/wlroots-%soversion.pc
 
 %changelog
+* Tue Dec 15 2026 Yuri N. Sedunov <aris@altlinux.org> 0.20.3-alt1
+- 0.20.3
+- fixed build with libinput-1.33.0
+
 * Wed Jul 08 2026 Yuri N. Sedunov <aris@altlinux.org> 0.20.2-alt1
 - 0.20.2
 
