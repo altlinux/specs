@@ -3,7 +3,7 @@
 %def_enable static
 
 Name:    modsecurity
-Version: 3.0.17
+Version: 3.0.18
 Release: alt1
 
 Summary: web application firewall (WAF) engine
@@ -147,6 +147,9 @@ install -m 640 %SOURCE3 %buildroot%_logrotatedir/%name
 %endif
 
 %changelog
+* Tue Dec 15 2026 Ulysses Apokin <ulysses@altlinux.org> 3.0.18-alt1
+- New version.
+
 * Tue Dec 01 2026 Ulysses Apokin <ulysses@altlinux.org> 3.0.17-alt1
 - New version
 - Fix FTBFS
