@@ -9,7 +9,7 @@
 
 Name: altcenter
 Version: 1.0
-Release: alt0.53
+Release: alt0.54
 Epoch: 1
 Summary: Application for show information and configure system
 
@@ -61,6 +61,14 @@ Available plugins:
 %_sysconfdir/xdg/autostart/%name.desktop
 
 %changelog
+* Tue Dec 15 2026 Andrey Cherepanov <cas@altlinux.org> 1:1.0-alt0.54
+- Hardware: reused inxi results across mode switches.
+- Components: checked installed packages asynchronously.
+- System logs settings: shown event timestamps.
+- System logs settings: allowed clearing the last limit.
+- FSTEC: recognized disabled kernel options.
+- Password policy: locked globally enforced root check.
+
 * Thu Dec 03 2026 Andrey Cherepanov <cas@altlinux.org> 1:1.0-alt0.53
 - Report: added system log ownership information.
 - Password policy: fixed N0-N4 threshold validation (ALT #61667).
