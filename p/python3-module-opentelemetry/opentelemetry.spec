@@ -1,11 +1,11 @@
 %define pypi_name opentelemetry
-%define contribver 0.65b0
+%define contribver 0.67b1
 
 %def_with check
 %def_with tests
 
 Name:    python3-module-%pypi_name
-Version: 1.44.0
+Version: 1.46.1
 Release: alt1
 
 Summary: OpenTelemetry Python API and SDK
@@ -31,6 +31,7 @@ BuildRequires: python3-module-requests
 BuildRequires: python3-module-responses
 BuildRequires: python3-module-typing_extensions
 BuildRequires: python3-module-jsonschema
+BuildRequires: python3-module-mocket
 %endif
 
 BuildArch: noarch
@@ -77,6 +78,14 @@ Group: Development/Python3
 This library contains generated code for the semantic conventions defined by
 the OpenTelemetry specification.
 
+%package -n python3-module-%pypi_name-exporter-http-transport
+Summary: OpenTelemetry Exporters HTTP transport
+Group: Development/Python3
+
+%description -n python3-module-%pypi_name-exporter-http-transport
+This package provides shared HTTP transport abstractions used by OpenTelemetry
+exporters.
+
 %package -n python3-module-%pypi_name-exporter-otlp-proto-common
 Summary: OpenTelemetry Python Protobuf Encoding
 Group: Development/Python3
@@ -117,6 +126,16 @@ Group: Development/Python3
 
 %description -n python3-module-%pypi_name-exporter-otlp
 This library allows to export tracing data to an OTLP collector.
+
+%package -n python3-module-%pypi_name-exporter-otlp-common
+Summary: OpenTelemetry OTLP HTTP export utilities
+Group: Development/Python3
+
+%description -n python3-module-%pypi_name-exporter-otlp-common
+This package is intended to be used by OpenTelemetry signal exporters (traces,
+metrics, logs) that send telemetry with OTLP. Currently, all functionality in
+this package is marked as internal and is not intended for use directly by
+application developers.
 
 %package -n python3-module-%pypi_name-exporter-prometheus
 Summary: Prometheus Metric Exporter for OpenTelemetry
@@ -203,7 +222,7 @@ for dir in ./%pypi_name-{api,proto,sdk,semantic-conventions}; do
 done
 
 # Exporters pkg sources
-for edir in ./exporter/%pypi_name-exporter-{opencensus,otlp,prometheus,zipkin}; do
+for edir in ./exporter/%pypi_name-exporter-{opencensus,http-transport,otlp,otlp-common,prometheus,zipkin}; do
     pushd $edir
         %pyproject_build
     popd
@@ -257,7 +276,7 @@ for epdir in ./exporter/%pypi_name-exporter-otlp-proto-{common,grpc,http}; do
 done
 
 # Exporters pkg sources
-for edir in ./exporter/%pypi_name-exporter-{opencensus,otlp,prometheus,zipkin}; do
+for edir in ./exporter/%pypi_name-exporter-{opencensus,http-transport,otlp,otlp-common,prometheus,zipkin}; do
     pushd $edir
         %pyproject_install
     popd
@@ -311,6 +330,7 @@ done
 %files -n python3-module-%pypi_name-api
 %doc %pypi_name-api/{LICENSE,README.rst}
 %python3_sitelibdir/%pypi_name/_logs/
+%python3_sitelibdir/%pypi_name/logs/
 %python3_sitelibdir/%pypi_name/attributes/
 %python3_sitelibdir/%pypi_name/baggage/
 %python3_sitelibdir/%pypi_name/context/
@@ -339,11 +359,21 @@ done
 %python3_sitelibdir/%pypi_name/semconv
 %python3_sitelibdir/%{pypi_name}_semantic_conventions-*.dist-info
 
+%files -n python3-module-%pypi_name-exporter-http-transport
+%doc exporter/%pypi_name-exporter-http-transport/{LICENSE,README.rst}
+%python3_sitelibdir/%pypi_name/exporter/http/transport
+%python3_sitelibdir/%{pypi_name}_exporter_http_transport-%contribver.dist-info
+
 %files -n python3-module-%pypi_name-exporter-otlp
 %doc exporter/%pypi_name-exporter-otlp/{LICENSE,README.rst}
 %python3_sitelibdir/%pypi_name/exporter/otlp/py.typed
 %python3_sitelibdir/%pypi_name/exporter/otlp/version
 %python3_sitelibdir/%{pypi_name}_exporter_otlp-%version.dist-info
+
+%files -n python3-module-%pypi_name-exporter-otlp-common
+%doc exporter/%pypi_name-exporter-otlp/{LICENSE,README.rst}
+%python3_sitelibdir/%pypi_name/exporter/otlp/common
+%python3_sitelibdir/%{pypi_name}_exporter_otlp_common-%contribver.dist-info
 
 %files -n python3-module-%pypi_name-exporter-otlp-proto-common
 %doc exporter/%pypi_name-exporter-otlp-proto-common/{LICENSE,README.rst}
@@ -411,6 +441,11 @@ done
 %doc *.md LICENSE docs/examples
 
 %changelog
+* Mon Dec 14 2026 Anton Zhukharev <ancieg@altlinux.org> 1.46.1-alt1
+- NMU: Updated to 1.46.1 (ALT#61658).
+- Added opentelemetry-exporter-otlp-common and
+  opentelemetry-export-http-transport subpackages.
+
 * Fri Jul 31 2026 Sergey Gvozdetskiy <serjigva@altlinux.org> 1.44.0-alt1
 - New version.
 - Added huge amount of subpackages:
