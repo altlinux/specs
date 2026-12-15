@@ -1,5 +1,5 @@
 Name: autologin-sh-functions
-Version: 0.3.4
+Version: 0.3.5
 Release: alt1
 
 Summary: helper functions for autologin setup
@@ -27,6 +27,9 @@ install -pDm644 %name %buildroot%_bindir/%name
 # TODO: multiseat support (see autologin-sh-functions/TODO)?
 
 %changelog
+* Tue Dec 15 2026 Kirill Unitsaev <fiersik@altlinux.org> 0.3.5-alt1
+- Add greetd support (ALT #61913).
+
 * Tue Aug 25 2026 Anton Midyukov <antohami@altlinux.org> 0.3.4-alt1
 - Add /etc/sysconfig/disable_autologin.flag support.
 
