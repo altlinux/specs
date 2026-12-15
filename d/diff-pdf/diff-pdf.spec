@@ -1,5 +1,5 @@
 Name: diff-pdf
-Version: 0.5.3
+Version: 0.6.0
 Release: alt1
 
 Summary: A simple tool for visually comparing two PDF files
@@ -33,11 +33,13 @@ automake --add-missing --copy --foreign
 %makeinstall_std
 
 %files
-%doc COPYING COPYING.icons
-%doc AUTHORS README.md
+%doc COPYING README.md
 %_bindir/%name
 
 %changelog
+* Tue Dec 15 2026 Vitaly Lipatov <lav@altlinux.ru> 0.6.0-alt1
+- new version 0.6.0
+
 * Fri Jul 17 2026 Vitaly Lipatov <lav@altlinux.ru> 0.5.3-alt1
 - new version 0.5.3
 
