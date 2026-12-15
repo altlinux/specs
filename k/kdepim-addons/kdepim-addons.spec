@@ -22,7 +22,7 @@
 
 Name: %rname
 Version: 26.08.3
-Release: alt1
+Release: alt2
 %K6init
 
 %add_findreq_skiplist %_K6bin/kmail_*.sh
@@ -277,8 +277,6 @@ Requires: %name-common >= %EVR
 %setup -n %rname-%version -a1
 %patch1 -p1
 
-sed -i '/add_subdirectory.*kaichat-plugins/d' CMakeLists.txt
-
 %build
 %K6build \
     -DKDEPIMADDONS_BUILD_EXAMPLES=OFF \
@@ -323,7 +321,7 @@ sed -i '/add_subdirectory.*kaichat-plugins/d' CMakeLists.txt
 %_K6plug/pim6/templateparser/
 %_K6plug/pim6/webengineviewer/
 %_K6plug/pim6/ldapactivities/
-#%_K6plug/autogeneratetext/
+%_K6plug/autogeneratetext/
 
 %files devel
 #%_datadir/qtcreator/templates/*
@@ -372,6 +370,9 @@ sed -i '/add_subdirectory.*kaichat-plugins/d' CMakeLists.txt
 %_K6lib/libadblockplugin.so.*
 
 %changelog
+* Tue Dec 15 2026 Sergey V Turchin <zerg@altlinux.org> 26.08.3-alt2
+- build kaichat plugins
+
 * Fri Nov 06 2026 Sergey V Turchin <zerg@altlinux.org> 26.08.3-alt1
 - new version
 
