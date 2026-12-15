@@ -5,7 +5,7 @@
 %def_enable check
 
 Name: pcre2
-Version: 10.49
+Version: 10.50
 Release: alt1
 
 Summary: Perl-compatible regular expression library
@@ -116,7 +116,7 @@ mv %buildroot%_libdir/lib%name-{8,16,32,posix}.so.* %buildroot/%_lib/
 /%_lib/lib%name-32.so.*
 /%_lib/lib%name-8.so.*
 /%_lib/lib%name-posix.so.*
-%doc LICENCE* AUTHORS* ChangeLog NEWS README
+%doc LICENCE* AUTHORS* ChangeLog NEWS README* SECURITY*
 
 %files -n lib%name-devel
 %_bindir/%name-config
@@ -142,6 +142,13 @@ mv %buildroot%_libdir/lib%name-{8,16,32,posix}.so.* %buildroot/%_lib/
 %exclude %_docdir/%name
 
 %changelog
+* Tue Dec 15 2026 Yuri N. Sedunov <aris@altlinux.org> 10.50-alt1
+- 10.50 (fixed:
+  GHSA-xp6h-2mfg-88g9, GHSA-vr8p-cpfq-gccg, GHSA-pf7j-2p4h-chjw,
+  GHSA-9j6p-q2hq-x8g6, GHSA-mpcf-fc95-ww6h, GHSA-33wj-pvmj-x8j8,
+  GHSA-q9x7-hgmq-fm6m, GHSA-v3wh-xwxv-7vgr, GHSA-q7wc-m69v-h7mm,
+  GHSA-x6g7-56qr-5xwv, GHSA-46fg-xrp3-pq67, GHSA-x6q9-rrjj-fq64)
+
 * Mon Sep 28 2026 Yuri N. Sedunov <aris@altlinux.org> 10.49-alt1
 - 10.49
 
@@ -149,7 +156,7 @@ mv %buildroot%_libdir/lib%name-{8,16,32,posix}.so.* %buildroot/%_lib/
 - 10.48
 
 * Tue Oct 21 2025 Yuri N. Sedunov <aris@altlinux.org> 10.47-alt1
-- 10.47 (fixed GHSA-r9hj-j2rw-4q3m)
+- 10.47
 
 * Thu Aug 28 2025 Yuri N. Sedunov <aris@altlinux.org> 10.46-alt1
 - 10.46 (fixed CVE-2025-58050)

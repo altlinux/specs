@@ -3,7 +3,7 @@
 %def_enable check
 
 Name: libgit2
-Version: 1.9.7
+Version: 1.9.8
 Release: alt1
 
 Summary: linkable library for Git
@@ -72,7 +72,7 @@ sed -i '/-sonline/s/^/#/' tests/libgit2/CMakeLists.txt
 %files
 %{?_enable_cli:%_bindir/git2}
 %_libdir/%name.so.*
-%doc README.md AUTHORS COPYING
+%doc README.md AUTHORS COPYING SECURITY*
 %doc docs/changelog.md
 
 %files devel
@@ -85,6 +85,17 @@ sed -i '/-sonline/s/^/#/' tests/libgit2/CMakeLists.txt
 %_pkgconfigdir/%name.pc
 
 %changelog
+* Tue Dec 15 2026 Yuri N. Sedunov <aris@altlinux.org> 1.9.8-alt1
+- 1.9.8 (fixed GHSA-9346-3g96-rxw8, GHSA-7jgv-6j49-7xhr,
+  GHSA-mg45-xxh9-48x3, GHSA-v33w-7x44-624p, GHSA-9v9r-jc77-4qjm,
+  GHSA-7pgc-27cg-m868, GHSA-45q8-xj86-49x5, GHSA-3cr3-9gx4-948m,
+  GHSA-cfj8-gwwr-ghw4, GHSA-fhx3-hc36-hr6m, GHSA-vvqg-227f-7j3w,
+  GHSA-983m-x2hp-5mfj, GHSA-j8hq-x7pm-v8fm, GHSA-2g7x-qmw2-g6cg,
+  GHSA-crh9-r6x9-3h4c, GHSA-7h23-68g7-c2v6, GHSA-6vm9-x3m6-rcc4,
+  GHSA-gm46-mpxf-7mwp, GHSA-w8x5-64wh-978m, GHSA-wx5v-vg48-m2x3,
+  GHSA-5qqv-mgjh-3qc7, GHSA-938v-4265-7754, GHSA-cf8m-p6xf-7c8v,
+  GHSA-cwpg-43gc-2778)
+
 * Sun Sep 13 2026 Yuri N. Sedunov <aris@altlinux.org> 1.9.7-alt1
 - 1.9.7
 
