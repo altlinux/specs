@@ -1,7 +1,7 @@
 %def_disable clang
 
 Name: deepin-calculator
-Version: 6.5.41
+Version: 6.6.1
 Release: alt1
 
 Summary: An easy to use calculator for ordinary users
@@ -23,7 +23,7 @@ BuildRequires(pre): clang-devel
 BuildRequires(pre): gcc-c++
 %endif
 BuildRequires(pre): desktop-file-utils
-BuildRequires: dqt6-svg-devel dqt6-tools-devel dtk6-common-devel libcups-devel libdtk6widget-devel libwayland-client-devel
+BuildRequires: dqt6-svg-devel dqt6-tools-devel dtk6-common-devel libcups-devel libdtk6widget-devel libwayland-client-devel libmpfr-devel libgmp-devel
 BuildRequires: vulkan-headers libdqt6-test libdqt6-qml
 Requires: icon-theme-hicolor
 
@@ -71,8 +71,15 @@ desktop-file-validate %buildroot%_desktopdir/%name.desktop ||:
 %dir %_datadir/deepin-manual/manual-assets/
 %dir %_datadir/deepin-manual/manual-assets/application/
 %_datadir/deepin-manual/manual-assets/application/%name/
+%dir %_datadir/dsg/
+%dir %_datadir/dsg/configs/
+%dir %_datadir/dsg/configs/org.deepin.calculator/
+%_datadir/dsg/configs/org.deepin.calculator/org.deepin.calculator.json
 
 %changelog
+* Tue Dec 15 2026 Leontiy Volodin <lvol@altlinux.org> 6.6.1-alt1
+- New version 6.6.1.
+
 * Thu Nov 12 2026 Leontiy Volodin <lvol@altlinux.org> 6.5.41-alt1
 - New version 6.5.41.
 
