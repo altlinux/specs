@@ -6,7 +6,7 @@
 %def_with check
 
 Name: python3-module-%pypi_name
-Version: 2.17.0
+Version: 2.18.1
 Release: alt1
 
 Summary: A minimal low-level HTTP client
@@ -74,6 +74,8 @@ Some things HTTP Core does do:
 %setup
 %autopatch -p1
 cd %src_dir
+# Upstream ships fallback-version = "0.0.0" in pyproject.toml,
+# so the build stamps it here to match the packaged version.
 sed -i '/^fallback-version/s/= ".*"/= "%version"/' pyproject.toml
 %pyproject_setup_deps
 cd -
@@ -100,6 +102,9 @@ cd -
 %python3_sitelibdir/%{pyproject_distinfo %pypi_name}/
 
 %changelog
+* Mon Dec 14 2026 Alexandr Shashkin <dutyrok@altlinux.org> 2.18.1-alt1
+- Updated to 2.18.1.
+
 * Tue Dec 08 2026 Alexandr Shashkin <dutyrok@altlinux.org> 2.17.0-alt1
 - Updated to 2.17.0.
 
