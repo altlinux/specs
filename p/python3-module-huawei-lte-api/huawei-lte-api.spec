@@ -1,5 +1,5 @@
 Name: python3-module-huawei-lte-api
-Version: 3.0.0
+Version: 3.2.0
 Release: alt1
 
 Summary: Python API For huawei LAN/WAN LTE Modems
@@ -43,6 +43,9 @@ BuildRequires(pre): rpm-build-pyproject
 %python3_sitelibdir/huawei_lte_api-%version.dist-info
 
 %changelog
+* Tue Dec 15 2026 Sergey Bolshakov <sbolshakov@altlinux.org> 3.2.0-alt1
+- 3.2.0 released
+
 * Wed Nov 25 2026 Sergey Bolshakov <sbolshakov@altlinux.org> 3.0.0-alt1
 - 3.0.0 released
 
