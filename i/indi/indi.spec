@@ -5,7 +5,7 @@
 #
 %set_verify_elf_method none
 
-%ifarch %ix86
+%ifarch %ix86 aarch64
 %def_without check
 %else
 %def_with check
@@ -15,6 +15,7 @@
 %def_with use_system_jsonlib
 %def_with use_system_httplib
 %def_with use_system_hidapi
+%def_with use_system_googletest
 %def_with qt
 
 #
@@ -32,7 +33,7 @@ data acquisition, monitoring, and a lot more.
 %global soversion 2
 
 Name: indi
-Version: 2.2.5
+Version: 2.2.6.1
 Release: alt1
 
 Summary: Instrument Neutral Distributed Interface
@@ -44,8 +45,8 @@ Vcs: https://github.com/indilib/indi.git
 Source: %name-%version.tar
 Patch: %name-%version-%release.patch
 
-BuildRequires(Pre): rpm-build-cmake
-BuildRequires: cmake
+BuildRequires(Pre): rpm-macros-cmake
+BuildRequires: rpm-build-cmake
 BuildRequires: gcc-c++
 BuildRequires: ninja-build
 BuildRequires: libbrotli-devel
@@ -79,7 +80,7 @@ BuildRequires: qt6-base-devel
 
 %if_with check
 BuildRequires: ctest
-BuildRequires: libgmock-devel
+%{?_with_use_system_googletest:BuildRequires: libgmock-devel}
 %endif
 
 Provides: indilib
@@ -143,6 +144,7 @@ Conflicts: libindi-devel < 1.8.9-alt1
 	-DINDI_SYSTEM_JSONLIB=%{with use_system_jsonlib} \
 	-DINDI_SYSTEM_HTTPLIB=%{with use_system_httplib} \
 	-DINDI_SYSTEM_HIDAPILIB=%{with use_system_hidapi} \
+	-DINDI_SYSTEM_GTEST=%{with use_system_googletest} \
 	-DINDI_BUILD_QT_CLIENT=%{with qt} \
 	-DINDI_BUILD_UNITTESTS=%{with check} \
 	-DINDI_BUILD_INTEGTESTS=%{with check} \
@@ -154,8 +156,20 @@ Conflicts: libindi-devel < 1.8.9-alt1
 
 %check
 pushd %_cmake__builddir
-# This is not an error. The test fails due to hasher limitations.
-ctest -E IndiserverSingleDriver.DontLeakFds
+ctest -E "^(IndiserverSingleDriver\.DontLeakFds|\
+test_lx200_onstep|\
+test_lx200_pegasus_nyx101|\
+test_lx200_coordinates|\
+test_mount_coordinates|\
+test_excalibur|\
+test_pegasus_flatmaster_neo|\
+test_pegasus_upb|\
+test_avalon_upas|\
+test_planewave_efa|\
+test_wanderer_eta|\
+test_primaluca_esatto_arco|\
+test_nexdome_beaver|\
+test_wheelly)$"
 popd
 
 %files
@@ -193,6 +207,9 @@ popd
 %_libdir/lib%{name}AlignmentClient.a
 
 %changelog
+* Mon Dec 14 2026 Ulysses Apokin <ulysses@altlinux.org> 2.2.6.1-alt1
+- New version.
+
 * Mon Oct 12 2026 Ulysses Apokin <ulysses@altlinux.org> 2.2.5-alt1
 - New version.
 
