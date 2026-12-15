@@ -15,7 +15,7 @@
 %def_enable installed_tests
 
 Name: upower
-Version: 1.91.5
+Version: 1.91.6
 Release: alt1
 
 Summary: Power Management Service
@@ -168,6 +168,9 @@ This package provides UPower integration tests.
 %endif
 
 %changelog
+* Tue Dec 15 2026 Yuri N. Sedunov <aris@altlinux.org> 1.91.6-alt1
+- 1.91.6
+
 * Tue Oct 06 2026 Yuri N. Sedunov <aris@altlinux.org> 1.91.5-alt1
 - 1.91.5
 

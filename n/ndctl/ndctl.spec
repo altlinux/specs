@@ -3,7 +3,7 @@
 %def_disable check
 
 Name: ndctl
-Version: 85
+Version: 86
 Release: alt1
 
 Summary: Manage NVDIMM subsystem devices (Non-volatile Memory)
@@ -199,6 +199,9 @@ sed -i 's|/usr\(/bin/systemd-escape\)|\1|' daxctl/90-daxctl-device.rules
 %_man3dir/*cxl*
 
 %changelog
+* Tue Dec 15 2026 Yuri N. Sedunov <aris@altlinux.org> 86-alt1
+- 86
+
 * Tue Jun 30 2026 Yuri N. Sedunov <aris@altlinux.org> 85-alt1
 - 85
 
