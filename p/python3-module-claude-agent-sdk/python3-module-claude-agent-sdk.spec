@@ -2,7 +2,7 @@
 %define mod_name claude_agent_sdk
 
 Name: python3-module-%pypi_name
-Version: 0.2.176
+Version: 0.2.194
 Release: alt1
 
 Summary: Python SDK for Claude Code
@@ -38,6 +38,9 @@ through async functions and bidirectional conversations.
 %python3_sitelibdir/%{pyproject_distinfo %pypi_name}/
 
 %changelog
+* Tue Dec 15 2026 Vitaly Lipatov <lav@altlinux.ru> 0.2.194-alt1
+- new version 0.2.194
+
 * Sat Oct 31 2026 Vitaly Lipatov <lav@altlinux.ru> 0.2.176-alt1
 - new version 0.2.176
 
