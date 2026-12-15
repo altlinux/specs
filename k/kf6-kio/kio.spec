@@ -5,8 +5,8 @@
 %define libkuriikwsfiltereng_private libkuriikwsfiltereng_private%sover
 
 Name: kf6-%rname
-Version: 6.32.0
-Release: alt3
+Version: 6.33.0
+Release: alt1
 %K6init no_altplace
 
 Group: System/Libraries
@@ -117,7 +117,7 @@ KF6 library
 %patch3 -p1
 %patch4 -p1
 #%patch5 -p1
-%patch6 -p1
+#%patch6 -p1
 #
 %if_enabled streebog
 %patch10 -p2 -b .streebog
@@ -181,6 +181,9 @@ mkdir -p %buildroot/%_K6data/kio/servicemenus/
 
 
 %changelog
+* Mon Dec 14 2026 Sergey V Turchin <zerg@altlinux.org> 6.33.0-alt1
+- new version
+
 * Thu Dec 10 2026 Dmitrii Fomchenkov <sirius@altlinux.org> 6.32.0-alt3
 - update
 

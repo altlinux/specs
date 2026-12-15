@@ -1,7 +1,7 @@
 %define rname kcolorscheme
 
 Name: kf6-%rname
-Version: 6.32.0
+Version: 6.33.0
 Release: alt1
 %K6init no_altplace
 
@@ -73,6 +73,9 @@ rm -rf %buildroot%_libdir/*/*/*/__*
 %_K6lib/libKF6ColorScheme.so.*
 
 %changelog
+* Mon Dec 14 2026 Sergey V Turchin <zerg@altlinux.org> 6.33.0-alt1
+- new version
+
 * Mon Nov 16 2026 Sergey V Turchin <zerg@altlinux.org> 6.32.0-alt1
 - new version
 
