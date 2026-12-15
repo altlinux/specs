@@ -6,7 +6,7 @@
 %define libname libbase64
 
 Name: base64
-Version: 0.5.3
+Version: 0.6.0
 Release: alt1
 
 Summary: Fast Base64 stream encoder/decoder with SIMD acceleration
@@ -90,6 +90,9 @@ ctest --test-dir %_target_platform --output-on-failure
 %_libdir/cmake/base64/
 
 %changelog
+* Tue Dec 15 2026 Timofei Fedotov <sovtouch@altlinux.org> 0.6.0-alt1
+- Updated to 0.6.0.
+
 * Tue Nov 10 2026 Timofei Fedotov <sovtouch@altlinux.org> 0.5.3-alt1
 - Updated to 0.5.3.
 

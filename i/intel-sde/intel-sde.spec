@@ -3,7 +3,7 @@
 
 Name: intel-sde
 Version: 10.13.1
-Release: alt1
+Release: alt2
 
 Summary: Intel Software Development Emulator
 License: Intel-Simplified-Software-License
@@ -86,11 +86,18 @@ test "$(readlink %buildroot%_bindir/xed64)" = intel-xed
 %files
 %dir %_libdir/intel-sde
 %kitdir
+# sde64 checks this Pin tool for both read and execute access.
+%attr(0755,root,root) %kitdir/intel64/sde-mix-mt.so
+%attr(0755,root,root) %kitdir/ia32/sde-mix-mt.so
 %_bindir/intel-sde
 %_bindir/intel-xed
 %_bindir/sde64
 %_bindir/xed64
 
 %changelog
+* Tue Dec 15 2026 Timofei Fedotov <sovtouch@altlinux.org> 10.13.1-alt2
+- Fixed sde64 startup by preserving executable permissions on sde-mix-mt.so
+  (Closes: #61914).
+
 * Tue Oct 13 2026 Timofei Fedotov <sovtouch@altlinux.org> 10.13.1-alt1
 - Initial build for ALT Sisyphus.
