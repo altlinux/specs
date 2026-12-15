@@ -1,6 +1,6 @@
 %define oname huey
 Name: python3-module-%oname
-Version: 3.5.4
+Version: 3.5.5
 Release: alt1
 
 Summary: a little task queue for python
@@ -54,6 +54,9 @@ rm -rfv %buildroot%python3_sitelibdir/huey/contrib/
 %python3_sitelibdir/*
 
 %changelog
+* Tue Dec 15 2026 Vitaly Lipatov <lav@altlinux.ru> 3.5.5-alt1
+- new version 3.5.5
+
 * Tue Nov 03 2026 Vitaly Lipatov <lav@altlinux.ru> 3.5.4-alt1
 - new version 3.5.4
 
