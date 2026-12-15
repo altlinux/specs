@@ -2,7 +2,7 @@
 
 Name: %rname
 Version: 26.08.3
-Release: alt1
+Release: alt2
 %K6init
 
 Group: System/Libraries
@@ -59,6 +59,8 @@ Requires: %name-common
 %setup -n %rname-%version
 #%patch1 -p1
 
+sed -i '/^UA/d' src/akonadi-contacts-widgets/editor/data/zone.tab
+
 %build
 %K6build
 
@@ -92,6 +94,9 @@ Requires: %name-common
 
 
 %changelog
+* Tue Dec 15 2026 Sergey V Turchin <zerg@altlinux.org> 26.08.3-alt2
+- clean zone.tab
+
 * Fri Nov 06 2026 Sergey V Turchin <zerg@altlinux.org> 26.08.3-alt1
 - new version
 
