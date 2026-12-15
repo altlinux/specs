@@ -3,7 +3,7 @@
 %define mod_name %pypi_name
 
 Name: python3-module-%pypi_name
-Version: 2.40.0
+Version: 2.41.0
 Release: alt1
 Summary: Fake implementation of redis API for testing purposes
 License: BSD
@@ -12,13 +12,10 @@ Url: https://pypi.org/project/fakeredis/
 Vcs: https://github.com/cunla/fakeredis-py
 BuildArch: noarch
 Source: %name-%version.tar
-Source1: %pyproject_deps_config_name
 Patch0: %name-%version-alt.patch
-# manually manage runtime dependencies with metadata
-AutoReq: yes, nopython3
-%pyproject_runtimedeps_metadata
-BuildRequires(pre): rpm-build-pyproject
-%pyproject_builddeps_build
+%pyproject_configure_without_autodiscovery
+%pyproject_configure_pypi_package
+BuildRequires(pre): rpm-build-pyproject >= 0.3.0
 
 %description
 fakeredis is a pure-Python implementation of the redis-py python client that
@@ -31,8 +28,7 @@ redis.
 %prep
 %setup
 %autopatch -p1
-%pyproject_deps_resync_build
-%pyproject_deps_resync_metadata
+%pyproject_setup_deps
 
 %build
 %pyproject_build
@@ -50,6 +46,9 @@ rm %buildroot%python3_sitelibdir/%mod_name/LICENSE
 %python3_sitelibdir/%{pyproject_distinfo %pypi_name}/
 
 %changelog
+* Tue Dec 15 2026 Stanislav Levin <slev@altlinux.org> 2.41.0-alt1
+- 2.40.0 -> 2.41.0
+
 * Thu Oct 15 2026 Stanislav Levin <slev@altlinux.org> 2.40.0-alt1
 - 2.38.0 -> 2.40.0
 
