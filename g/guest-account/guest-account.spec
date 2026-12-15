@@ -1,43 +1,76 @@
-Name:     guest-account
-Version:  1.1
-Release:  alt1
+%define _unpackaged_files_terminate_build 1
+%def_with check
 
-Summary:  Guest session support in LightDM
-License:  GPLv2+
-Group:    System/Configuration/Other
-URL: 	  http://altlinux.org/Guest_session
-Packager: Andrey Cherepanov <cas@altlinux.org> 
+Name: guest-account
+Version: 1.2
+Release: alt1
+
+Summary: Guest session support in LightDM
+License: GPL-2.0-or-later
+Group: System/Configuration/Other
+Url: https://www.altlinux.org/Guest_session
 BuildArch: noarch
 
-Source:   %name
+Source: %name-%version.tar
+Source1: %pyproject_deps_config_name
 
-Requires: lightdm 
+%add_pyproject_deps_runtime_filter '^pygobject$'
+%pyproject_runtimedeps_metadata
+Requires: lightdm
 
-%post
-%_sbindir/%name enable
+BuildRequires(pre): rpm-build-pyproject
+%pyproject_builddeps_build
 
-%preun
-%_sbindir/%name disable
+%if_with check
+%add_pyproject_deps_check_filter '^pygobject$'
+%pyproject_builddeps_metadata_extra test
+BuildRequires: python3(gi.repository)
+%endif
 
 %description
-Script for enable and disable guest session support in LightDM
-(supports both login in greeter and autologin). For each guest
-session it creates temporary user and cleanup this user and its
-home directory at logout.
+Manage temporary accounts and home directories for guest sessions in LightDM.
+The guest session can be started from the greeter or by automatic login.
 
-This script initially wrote for Debian and borrowed from
-https://gist.github.com/pixline/6981710 and adapt for ALT Linux.
+%prep
+%setup
+%pyproject_deps_resync_build
+%pyproject_deps_resync_metadata
+
+%build
+%pyproject_build
 
 %install
-install -Dm755 %SOURCE0 %buildroot%_sbindir/%name
+%pyproject_install
+install -d %buildroot%_sbindir
+mv %buildroot%_bindir/guest-account %buildroot%_sbindir/
+
+%check
+%pyproject_run_pytest -q tests --ignore=tests/vm
+
+%post
+%_sbindir/guest-account enable
+
+%preun
+if [ "$1" -eq 0 ]; then
+    %_sbindir/guest-account disable
+fi
 
 %files
-%_sbindir/%name
+%_sbindir/guest-account
+%python3_sitelibdir/guest_account/
+%python3_sitelibdir/%{pyproject_distinfo guest_account}
 
 %changelog
+* Mon Dec 14 2026 Ajrat Makhmutov <rauty@altlinux.org> 1.2-alt1
+- Port the LightDM guest account helper to Python.
+- Use the configured system UID range to remove guest accounts and
+  unmount their home directories at logout (Closes: 57596, 56780).
+- Protect unrelated accounts and nonempty directories during guest cleanup.
+- Select an installed desktop session for guest autologin (Closes: 57617).
+- Keep guest login enabled during package upgrades.
+
 * Tue Aug 23 2022 Andrey Cherepanov <cas@altlinux.org> 1.1-alt1
 - Set empty password to avoid locking guest out of itself (ALT #43570).
 
 * Thu Oct 13 2016 Andrey Cherepanov <cas@altlinux.org> 1.0-alt1
 - Initial build in Sisyphus
-
