@@ -2,7 +2,7 @@
 
 Name: sox
 Summary: A general purpose sound file conversion tool
-Version: 14.8.1
+Version: 14.9.0.1
 Release: alt1
 License: GPLv2+ and LGPLv2+ and MIT
 Group: Sound
@@ -304,6 +304,9 @@ rm -f %buildroot%_libdir/sox_ng/*.a %buildroot%_libdir/sox_ng/*.la
 
 %files play
 %changelog
+* Tue Dec 15 2026 Anton Farygin <rider@altlinux.org> 14.9.0.1-alt1
+- 14.8.1 -> 14.9.0.1
+
 * Thu Oct 29 2026 Anton Farygin <rider@altlinux.org> 14.8.1-alt1
 - 14.4.2 -> 14.8.1
 - Dropped patches included upstream and refreshed sample test cleanup.
