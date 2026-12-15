@@ -2,7 +2,7 @@ Name: kernel-image-for-vm
 Release: alt1
 %define kernel_src_version	6.18
 %define kernel_base_version	6.18
-%define kernel_sublevel 	.67
+%define kernel_sublevel 	.68
 %define kernel_extra_version	%nil
 %define kversion	%kernel_base_version%kernel_sublevel%kernel_extra_version
 %define kernel_latest	latest
@@ -137,7 +137,7 @@ BuildRequires: ccache
 BuildRequires: iproute2
 BuildRequires: ltp >= 20210524-alt2
 BuildRequires: kirk
-BuildRequires: rpm-build-vm-run >= 1.30
+BuildRequires: rpm-build-vm-run >= 1.64
 BuildRequires: rtcheck
 }}
 
@@ -556,7 +556,8 @@ fi
 # (no udev in the VM), so load them up front.  Tests without .needs_tmpdir
 # create files in the testcases dir, which is not writable over 9p: overlay it.
 rm -f ltp.json
-timeout 3600 vm-run --kvm=cond --klog --append='altha=1 oops=panic panic_on_warn=1' \
+# setsockopt11 fills nearly all free guest RAM on each pass and can time out on large VMs.
+timeout 3600 vm-run --kvm=cond --maxmem=4096 --klog --append='altha=1 oops=panic panic_on_warn=1' \
 	--modules='tun uinput evdev mousedev' --overlay=tmpfs:/usr/lib/ltp/testcases/bin \
 	"mount --bind %buildroot/lib/modules /lib/modules;
 	 kirk -f $PWD/kernel-alt-vm -S $PWD/skiplist-alt-vm -o ltp.json"
@@ -669,6 +670,9 @@ check-pesign-helper
 %files checkinstall
 
 %changelog
+* Mon Dec 14 2026 Anton Farygin <rider@altlinux.org> 6.18.68-alt1
+- 6.18.67 -> 6.18.68
+
 * Sun Dec 06 2026 Anton Farygin <rider@altlinux.org> 6.18.67-alt1
 - 6.18.66 -> 6.18.67
 - enabled automatic kernel lockdown under UEFI Secure Boot
