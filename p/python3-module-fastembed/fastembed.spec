@@ -1,5 +1,5 @@
 Name: python3-module-fastembed
-Version: 0.9.1
+Version: 0.10.0
 Release: alt1
 
 Summary: Python library built for embedding generation
@@ -57,5 +57,8 @@ BuildRequires(pre): rpm-build-pyproject
 %python3_sitelibdir/fastembed-%version.dist-info
 
 %changelog
+* Tue Dec 15 2026 Sergey Bolshakov <sbolshakov@altlinux.org> 0.10.0-alt1
+- 0.10.0 released
+
 * Sat Nov 07 2026 Sergey Bolshakov <sbolshakov@altlinux.org> 0.9.1-alt1
 - 0.9.1 released
