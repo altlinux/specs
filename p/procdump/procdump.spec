@@ -3,8 +3,8 @@
 %define cargo_install %rust_install
 
 Name:     procdump
-Version:  3.5.3
-Release:  alt2
+Version:  3.6.0
+Release:  alt1
 
 Summary:  A Linux version of the ProcDump Sysinternals tool
 
@@ -71,6 +71,9 @@ export CARGO_PROFILE_RELEASE_STRIP=false
 %doc CONTRIBUTING.md README.md
 
 %changelog
+* Tue Dec 15 2026 Vitaly Lipatov <lav@altlinux.ru> 3.6.0-alt1
+- new version 3.6.0
+
 * Wed Nov 04 2026 Vitaly Lipatov <lav@altlinux.ru> 3.5.3-alt2
 - fix package build by avoiding duplicate offline test flag.
 - added BuildRequires: pkgconfig(libbpf), pkgconfig(libelf), pkgconfig(zlib),
