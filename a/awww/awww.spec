@@ -9,7 +9,7 @@
 
 Name: awww
 Version: 0.12.1
-Release: alt1
+Release: alt2
 
 Summary: An Answer to your Wayland Wallpaper Woes
 License: GPL-3.0-only
@@ -39,7 +39,7 @@ Efficient animated wallpaper daemon for wayland, controlled at runtime.
 install -vDt .cargo %SOURCE2
 
 %build
-cargo build %_smp_mflags --offline --release
+cargo build %_smp_mflags --offline --release --features=jxl
 ./doc/gen.sh
 
 %install
@@ -65,6 +65,10 @@ find -type f -exec install -m644 -Dpvt %buildroot%_man1dir/ {} \;
 %doc README.md LICENSE example_scripts
 
 %changelog
+* Mon Dec 14 2026 Alexandr Shashkin <dutyrok@altlinux.org> 0.12.1-alt2
+- Enabled JPEG XL image format support (Closes: #61902).
+- Raised the JXL decoder memory limit to 2 GiB for large wallpapers.
+
 * Wed Jun 10 2026 Alexandr Shashkin <dutyrok@altlinux.org> 0.12.1-alt1
 - Updated to 0.12.1.
 
