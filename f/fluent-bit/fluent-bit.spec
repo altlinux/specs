@@ -11,8 +11,8 @@
 %def_with jemalloc
 
 Name: fluent-bit
-Version: 5.2.1
-Release: alt2
+Version: 5.2.2
+Release: alt1
 
 Summary: Fast data collector for Linux
 
@@ -148,6 +148,9 @@ ctest
 %_unitdir/%name.service
 
 %changelog
+* Tue Dec 15 2026 Leontiy Volodin <lvol@altlinux.org> 5.2.2-alt1
+- New version 5.2.2.
+
 * Fri Nov 27 2026 Leontiy Volodin <lvol@altlinux.org> 5.2.1-alt2
 - Enabled SASL/OAUTHBEARER support with any librdkafka.
 
