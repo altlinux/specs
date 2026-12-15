@@ -3,7 +3,7 @@
 %def_with check
 
 Name: python3-module-%pypi_name
-Version: 5.6.0
+Version: 6.2.0
 Release: alt1
 
 Summary: Observability and telemetry tooling for Python built on OpenTelemetry
@@ -46,6 +46,9 @@ BuildRequires: python3-module-openai-agents
 %pyproject_configure_with_check_filter '^openinference-instrumentation-litellm$'
 %pyproject_configure_with_check_filter '^openinference-instrumentation-dspy$'
 %pyproject_configure_with_check_filter '^dspy$'
+# Sisyphus ships litellm 1.90 while the upstream test environment pins
+# >=1.98; the integration tests that need it are already ignored below.
+%pyproject_configure_with_check_filter '^litellm$'
 %pyproject_configure_with_check_filter '^testcontainers$'
 %pyproject_configure_with_check_filter '^pydantic-ai-slim$'
 %pyproject_configure_with_check_filter '^pydantic-evals$'
@@ -61,17 +64,30 @@ BuildRequires: python3-module-openai-agents
 %pyproject_configure_with_check_filter '^pyarrow-stubs$'
 # Backport for Python < 3.10, a no-op on the packaged interpreter.
 %pyproject_configure_with_check_filter '^eval-type-backport$'
-# Not packaged for ALT yet: the Monty sandboxed interpreter, the
-# Snowflake driver and the Logfire Fleet client.
+# Sisyphus ships pydantic-monty 1.5.0 while the dev group pins >=1.6.0.
+# Not packaged for ALT at all: the Snowflake driver and the Logfire
+# Fleet client.
 %pyproject_configure_with_check_filter '^pydantic-monty$'
 %pyproject_configure_with_check_filter '^snowflake-connector-python$'
 %pyproject_configure_with_check_filter '^logfire-fleet-otel$'
+# Type stubs for the mypy type checking only; the test suite never
+# imports them.
+%pyproject_configure_with_check_filter '^botocore-stubs$'
+%pyproject_configure_with_check_filter '^mypy-boto3-bedrock-runtime$'
+%pyproject_configure_with_check_filter '^mypy-boto3-s3$'
+# Not packaged for ALT yet: the 0.66b0 instrumentations of asyncio,
+# threading and urllib3; their integration tests are ignored below.
+%pyproject_configure_with_check_filter '^opentelemetry-instrumentation-asyncio$'
+%pyproject_configure_with_check_filter '^opentelemetry-instrumentation-threading$'
+%pyproject_configure_with_check_filter '^opentelemetry-instrumentation-urllib3$'
 %endif
 %pyproject_configure_pypi_package
 # The extras whose deps are all in ALT are packaged as the subpackages
-# below. Not packaged, their deps are missing: agent-sandboxes
-# (pydantic-monty-client), datasets (pydantic-evals), dspy and litellm
-# (openinference instrumentations), fleet (logfire-fleet-otel).
+# below. Not packaged, their deps are missing from ALT: agent-sandboxes
+# (pydantic-monty-client 1.5.0 is older than the >=1.6.0 pin), asyncio
+# and urllib3 (their instrumentations are absent), datasets
+# (pydantic-evals), dspy and litellm (openinference instrumentations),
+# fleet (logfire-fleet-otel).
 
 %description
 Logfire is an observability tool built on OpenTelemetry: structured
@@ -79,13 +95,13 @@ logging, tracing and metrics with a developer-friendly Python API and
 console output. This package carries the SDK implementation that the
 logfire distribution has delegated to logfire-sdk since 5.4.0.
 
-%pyproject_configure_pypi_subpackage gateway
 %pyproject_configure_pypi_subpackage system-metrics
 %pyproject_configure_pypi_subpackage asgi
 %pyproject_configure_pypi_subpackage wsgi
 %pyproject_configure_pypi_subpackage aiohttp
 %pyproject_configure_pypi_subpackage aiohttp-client
 %pyproject_configure_pypi_subpackage aiohttp-server
+%pyproject_configure_pypi_subpackage botocore
 %pyproject_configure_pypi_subpackage celery
 %pyproject_configure_pypi_subpackage django
 %pyproject_configure_pypi_subpackage fastapi
@@ -106,6 +122,7 @@ logfire distribution has delegated to logfire-sdk since 5.4.0.
 %pyproject_configure_pypi_subpackage aws-lambda
 %pyproject_configure_pypi_subpackage google-genai
 %pyproject_configure_pypi_subpackage variables
+%pyproject_configure_pypi_subpackage rich
 
 %prep
 %setup
@@ -144,6 +161,16 @@ cd -
 # New in 5.4.0 and likewise unpackaged: pydantic-monty (test_monty.py,
 # and test_agent_sandboxes.py through pydantic-monty-client) and the
 # Snowflake driver.
+# New in 6.2.0 and likewise unpackaged: the 0.66b0 instrumentations of
+# asyncio, threading and urllib3; test_asyncio.py and test_urllib3.py
+# import them at collection.
+# test_botocore.py (also new in 6.2.0) asserts the gen_ai cache usage
+# attributes, which instrumentation-botocore emits from 0.67b0;
+# Sisyphus ships 0.65b0, the rest of the file runs against it.
+# cryptography (newer than what upstream pins) lazily warns about the
+# deprecated DSA support at import; pymongo's import chain triggers it
+# and the upstream config turns warnings into errors, failing the
+# test_pymongo.py collection.
 # test_docs.py: doc-example output drifts against the packaged doc
 # toolchain versions.
 # test_editable_sdk_uses_the_source_tree asserts the upstream editable
@@ -152,6 +179,9 @@ cd -
 # and sqlalchemy files compare against snapshots recorded with other
 # library versions than Sisyphus ships, and test_openai_agents_mcp.py
 # reaches into FastMCP internals renamed in mcp 2.x.
+# test_llm_request_errors.py asserts exact span snapshots for openai and
+# anthropic request failures, which drift with the packaged library
+# versions just like the integration files above.
 # Deselected: test_cli.py::test_inspect, whose summary lists every
 # instrumentable package installed (tornado is in the check set);
 # snapshots that depend on the exact library versions in the check set
@@ -160,6 +190,7 @@ cd -
 # int64 dtype, which is int32 on i586.
 ln -s logfire-sdk/dist dist
 %pyproject_run_pytest --session-timeout=600 \
+	-W 'ignore::cryptography.utils.CryptographyDeprecationWarning' \
 	tests \
 	--ignore tests/otel_integrations/test_celery.py \
 	--ignore tests/otel_integrations/test_dspy.py \
@@ -169,6 +200,8 @@ ln -s logfire-sdk/dist dist
 	--ignore tests/otel_integrations/test_pydantic_ai_mcp.py \
 	--ignore tests/otel_integrations/test_redis.py \
 	--ignore tests/otel_integrations/test_surrealdb.py \
+	--ignore tests/otel_integrations/test_asyncio.py \
+	--ignore tests/otel_integrations/test_urllib3.py \
 	--ignore tests/test_docs.py \
 	--ignore tests/otel_integrations/test_anthropic.py \
 	--ignore tests/otel_integrations/test_anthropic_bedrock.py \
@@ -179,6 +212,7 @@ ln -s logfire-sdk/dist dist
 	--ignore tests/otel_integrations/test_openai_agents.py \
 	--ignore tests/otel_integrations/test_openai_agents_mcp.py \
 	--ignore tests/otel_integrations/test_sqlalchemy.py \
+	--ignore tests/otel_integrations/test_llm_request_errors.py \
 	--ignore tests/otel_integrations/test_monty.py \
 	--ignore tests/otel_integrations/test_snowflake.py \
 	--ignore tests/test_agent_sandboxes.py \
@@ -195,6 +229,7 @@ ln -s logfire-sdk/dist dist
 	--deselect tests/otel_integrations/test_asgi.py::test_asgi_middleware \
 	--deselect tests/otel_integrations/test_fastapi.py::test_first_lvl_subapp_fastapi_arguments \
 	--deselect tests/otel_integrations/test_fastapi.py::test_second_lvl_subapp_fastapi_arguments \
+	--deselect tests/otel_integrations/test_botocore.py::test_instrument_botocore_uses_local_bedrock_providers \
 	--deselect 'tests/test_json_args.py::test_log_non_scalar_args[numpy_array]' \
 	--deselect 'tests/test_json_args.py::test_log_non_scalar_args[numpy_array_2d]' \
 	--deselect 'tests/test_json_args.py::test_log_non_scalar_args[numpy_array_3d]' \
@@ -213,6 +248,12 @@ ln -s logfire-sdk/dist dist
 %python3_sitelibdir/%{pyproject_distinfo %pypi_name}/
 
 %changelog
+* Tue Dec 15 2026 Alexandr Shashkin <dutyrok@altlinux.org> 6.2.0-alt1
+- Updated to 6.2.0.
+
+* Tue Dec 01 2026 Alexandr Shashkin <dutyrok@altlinux.org> 6.1.0-alt1
+- Updated to 6.1.0.
+
 * Thu Nov 12 2026 Alexandr Shashkin <dutyrok@altlinux.org> 5.6.0-alt1
 - Updated to 5.6.0.
 

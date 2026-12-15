@@ -7,7 +7,7 @@
 %def_with relaxed_check
 
 Name: python3-module-%pypi_name
-Version: 6.170.27
+Version: 6.173.3
 Release: alt1
 
 Summary: A library for property based testing
@@ -119,6 +119,9 @@ export CARGO_HOME=${PWD}/cargo
 %python3_sitelibdir/_hypothesis_globals.py
 
 %changelog
+* Mon Dec 14 2026 Alexandr Shashkin <dutyrok@altlinux.org> 6.173.3-alt1
+- Updated to 6.173.3.
+
 * Sun Dec 13 2026 Alexandr Shashkin <dutyrok@altlinux.org> 6.170.27-alt1
 - Updated to 6.170.27.
 

@@ -5,8 +5,8 @@
 %def_without check
 
 Name: python3-module-%pypi_name
-Version: 5.6.0
-Release: alt2
+Version: 6.2.0
+Release: alt1
 
 Summary: Pydantic Logfire Python SDK and command-line interface
 License: MIT
@@ -26,6 +26,11 @@ BuildRequires(pre): rpm-macros-pyproject >= 0.3.0
 BuildRequires: rpm-build-pyproject
 # No test source to discover: the wrapper has no tests of its own.
 %pyproject_configure_without_autodiscovery
+# logfire-cli is a standalone Rust CLI distributed as binary wheels only;
+# upstream publishes no source for it (pydantic/logfire#2874), so it
+# cannot be packaged for ALT. The SDK stays fully functional; the
+# `logfire` command entry point is provided by logfire-cli.
+%pyproject_configure_with_runtime_filter '^logfire-cli$'
 %pyproject_configure_pypi_package
 
 %description
@@ -37,7 +42,6 @@ and pulls in the SDK from the python3-module-logfire-sdk package.
 # Not packaged, their deps are missing from ALT: agent-sandboxes
 # (pydantic-monty-client), datasets (pydantic-evals), dspy and litellm
 # (openinference instrumentations), fleet (logfire-fleet-otel).
-%pyproject_configure_pypi_subpackage gateway
 %pyproject_configure_pypi_subpackage system-metrics
 %pyproject_configure_pypi_subpackage asgi
 %pyproject_configure_pypi_subpackage wsgi
@@ -88,6 +92,9 @@ cd -
 %python3_sitelibdir/%{pyproject_distinfo %pypi_name}/
 
 %changelog
+* Tue Dec 15 2026 Alexandr Shashkin <dutyrok@altlinux.org> 6.2.0-alt1
+- Updated to 6.2.0.
+
 * Mon Nov 23 2026 Stanislav Levin <slev@altlinux.org> 5.6.0-alt2
 - Resynced deps to get Python requirement.
 

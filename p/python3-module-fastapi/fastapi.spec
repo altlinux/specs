@@ -4,8 +4,8 @@
 %def_with check
 
 Name: python3-module-%pypi_name
-Version: 0.164.0
-Release: alt2
+Version: 0.168.1
+Release: alt1
 
 Summary: FastAPI framework, high performance, easy to learn, fast to code, ready for production
 License: MIT
@@ -106,6 +106,12 @@ ENDTESTS
 %python3_sitelibdir/%{pyproject_distinfo %pypi_name}
 
 %changelog
+* Tue Dec 15 2026 Alexandr Shashkin <dutyrok@altlinux.org> 0.168.1-alt1
+- Updated to 0.168.1.
+
+* Tue Dec 08 2026 Alexandr Shashkin <dutyrok@altlinux.org> 0.165.2-alt1
+- Updated to 0.165.2.
+
 * Mon Nov 23 2026 Stanislav Levin <slev@altlinux.org> 0.164.0-alt2
 - Resynced deps to get Python requirement.
 

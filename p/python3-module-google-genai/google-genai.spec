@@ -5,7 +5,7 @@
 %def_with check
 
 Name: python3-module-google-genai
-Version: 3.6.1
+Version: 3.9.0
 Release: alt1
 
 Summary: GenAI Python SDK
@@ -73,6 +73,9 @@ services.
 %python3_sitelibdir/%{pyproject_distinfo %pypi_name}/
 
 %changelog
+* Tue Dec 15 2026 Alexandr Shashkin <dutyrok@altlinux.org> 3.9.0-alt1
+- Updated to 3.9.0.
+
 * Sat Dec 12 2026 Alexandr Shashkin <dutyrok@altlinux.org> 3.6.1-alt1
 - Updated to 3.6.1.
 
