@@ -1,4 +1,10 @@
+%ifarch x86_64
+%def_with check
+%else
+# on most of the architectures, the support is
+# not complete enough to pass the test suite.
 %def_without check
+%endif
 
 %global commit0 f858c30bcb16f8effd5ff46996f0514539e17abc
 %global shortcommit0 %(c=%commit0; echo ${c:0:7})
@@ -7,7 +13,7 @@
 
 Name: cpuinfo
 Version: 25.11.14
-Release: alt1
+Release: alt2
 
 Summary: A library to detect information about host CPU
 
@@ -20,11 +26,25 @@ Source0: cpuinfo-%version.tar
 # so version YY.M.D
 Patch0: 0001-cpuinfo-fedora-cmake-changes.patch
 
+# Loongarch64 support (https://github.com/pytorch/cpuinfo/pull/273)
+Patch101: 0001-Add-limited-support-for-LoongArch.patch
+Patch102: 0002-Make-case-insensitive-on-proc-cpuinfo-for-LoongArch.patch
+Patch103: 0003-Add-PTW-and-LSPW-isa-feature-support.patch
+Patch104: 0004-LoongArch-Merge-hwcap.c-to-loongarch64-isa.c-for-sim.patch
+Patch105: 0005-Rename-cpucfg-to-prid.patch
+Patch106: 0006-Add-try_set_prid_by_cpucfg-to-set-prid-for-processor.patch
+Patch107: 0007-Add-core-parse-and-set-smt_id.patch
+Patch108: 0008-Fix-cache-stage-1.patch
+Patch109: 0009-Refactor-detect-LoongArch-cores-clusters-packages.patch
+
+
 BuildRequires(pre): rpm-macros-cmake
 BuildRequires: cmake
 BuildRequires: gcc-c++
 %if_with check
-BuildRequires: gtest-devel
+BuildRequires: /proc
+BuildRequires: ctest
+BuildRequires: libgtest-devel
 %endif
 
 Requires: libcpuinfo%soversion = %EVR
@@ -104,16 +124,23 @@ for cpuinfo.
 
 %prep
 %setup -q -n cpuinfo-%version
-%patch0 -p1
+%autopatch -p1
 
 # Patch the version patch
 %__subst 's@cpuinfo_VERSION 23.11.04@cpuinfo_VERSION %version@' CMakeLists.txt
 # FIXME
 %__subst 's@Version: @Version: %version@' libcpuinfo.pc.in
 
+# Our version of gtest requires c++17
+%__subst 's@CXX_STANDARD\s\+14@CXX_STANDARD 17@' CMakeLists.txt
+
+# The following test may fail, depending on the build machine CPU. Let's skip it.
+%__subst 's@known_uarch@DISABLED_known_uarch@g' test/init.cc
+
 %build
 %cmake \
     -DCMAKE_BUILD_TYPE=RelWithDebInfo \
+    -DUSE_SYSTEM_GOOGLETEST=ON \
     -DCPUINFO_LIBRARY_TYPE=shared \
     -DCPUINFO_RUNTIME_TYPE=shared \
 %if_with check
@@ -128,16 +155,6 @@ for cpuinfo.
 
 %install
 %cmake_install
-
-%if_with check
-rm -rv %buildroot/%_includedir/gmock
-rm -rv %buildroot/%_includedir/gtest
-rm -rv %buildroot/%_libdir/cmake/GTest
-rm -rv %buildroot/%_libdir/libgmock*
-rm -rv %buildroot/%_libdir/libgtest*
-rm -rv %buildroot/%_pkgconfigdir/gmock*
-rm -rv %buildroot/%_pkgconfigdir/gtest*
-%endif
 
 %check
 %if_with check
@@ -165,6 +182,11 @@ rm -rv %buildroot/%_pkgconfigdir/gtest*
 %_pkgconfigdir/libcpuinfo.pc
 
 %changelog
+* Tue Dec 15 2026 Ivan A. Melnikov <iv@altlinux.org> 25.11.14-alt2
+- import loongarch64 support from upstream PR
+  (https://github.com/pytorch/cpuinfo/pull/273)
+- fix and enable %%check on x86_64
+
 * Mon Jun 22 2026 Nikita Shmatko <nash@altlinux.org> 25.11.14-alt1
 - new version (25.11.14)
 - added ABI versioning
