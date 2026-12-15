@@ -4,7 +4,7 @@
 %def_enable check
 
 Name: python3-module-%modname
-Version: 1.24.5
+Version: 1.24.6
 Release: alt1
 
 Summary: CLI arguments renderer for Sphinx
@@ -31,7 +31,9 @@ Provides: python3-module-%pypi_name = %EVR
 
 BuildRequires(pre): rpm-build-python3 >= 0.1.19
 BuildRequires: python3(wheel) python3(hatchling) python3-module-hatch-vcs
-BuildRequires: python3(hatch-fancy-pypi-readme) python3-module-python-sbom+hatch
+BuildRequires: python3(hatch-fancy-pypi-readme)
+BuildRequires: python3(python_sbom_backend)
+# python3-module-python-sbom+hatch
 %{?_enable_check:BuildRequires: python3-module-sphinx-tests >= %sphinx_ver python3-module-pytest-cov
 BuildRequires: python3-module-covdefaults}
 
@@ -43,6 +45,8 @@ Render CLI arguments (sub-commands friendly) defined by the argparse module.
 
 %build
 export VCS_VERSIONING_PRETEND_VERSION=%version
+# to build without installing python-sbom
+export PYTHON_SBOM_DISABLE=1
 %pyproject_build
 
 %install
@@ -59,6 +63,9 @@ py.test3
 
 
 %changelog
+* Tue Dec 15 2026 Yuri N. Sedunov <aris@altlinux.org> 1.24.6-alt1
+- 1.24.6
+
 * Wed Dec 09 2026 Yuri N. Sedunov <aris@altlinux.org> 1.24.5-alt1
 - 1.24.5
 
