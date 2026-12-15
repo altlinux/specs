@@ -2,7 +2,7 @@
 %define modulename edge_tts
 
 Name: python3-module-%oname
-Version: 7.3.1
+Version: 7.4.2
 Release: alt1
 
 Summary: Microsoft Edge online text-to-speech (TTS) Python module and CLI
@@ -64,6 +64,9 @@ speech directly to the speakers.
 %python3_sitelibdir/edge_playback/
 
 %changelog
+* Tue Dec 15 2026 Vitaly Lipatov <lav@altlinux.ru> 7.4.2-alt1
+- new version 7.4.2
+
 * Tue Nov 03 2026 Vitaly Lipatov <lav@altlinux.ru> 7.3.1-alt1
 - new version 7.3.1
 
