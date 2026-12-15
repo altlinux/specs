@@ -3,7 +3,7 @@
 %define module_name cyclonedx_py
 
 Name: python3-module-%pypi_name
-Version: 7.3.0
+Version: 9.0.0
 Release: alt1
 
 Summary: CycloneDX Python SBOM Generation Tool
@@ -44,5 +44,11 @@ complete SBOM generator for any python-related projects.
 %python3_sitelibdir_noarch/%{pyproject_distinfo %pypi_name}/
 
 %changelog
+* Thu Nov 26 2026 Denis Rastyogin <gerben@altlinux.org> 9.0.0-alt1
+- Updated to 9.0.0.
+
+* Tue Oct 06 2026 Denis Rastyogin <gerben@altlinux.org> 7.5.0-alt1
+- Updated to 7.5.0.
+
 * Tue Mar 31 2026 Denis Rastyogin <gerben@altlinux.org> 7.3.0-alt1
 - Initial build for ALT Sisyphus.
