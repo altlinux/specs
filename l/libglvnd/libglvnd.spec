@@ -1,6 +1,6 @@
 Name: libglvnd
 Version: 1.7.0
-Release: alt1
+Release: alt2
 Epoch: 7
 Group: System/Libraries
 Summary: The GL Vendor-Neutral Dispatch library
@@ -33,6 +33,7 @@ developing applications that use %name
 %package -n libOpenGL
 Summary: OpenGL support for libglvnd
 Group: System/Libraries
+Provides: %name-opengl = %version-%release
 
 %description -n libOpenGL
 libOpenGL is the common dispatch interface for the workstation OpenGL API
@@ -40,6 +41,7 @@ libOpenGL is the common dispatch interface for the workstation OpenGL API
 %package -n libGLES
 Summary: GLES support for libglvnd
 Group: System/Libraries
+Provides: %name-gles = %version-%release
 
 %description -n libGLES
 libGLESv2 are the common dispatch interface for the GLES API
@@ -48,6 +50,7 @@ libGLESv2 are the common dispatch interface for the GLES API
 Summary: EGL support for libglvnd
 Group: System/Libraries
 Requires: libEGL-mesa
+Provides: %name-egl = %version-%release
 
 %description -n libEGL
 libEGL are the common dispatch interface for the EGL API
@@ -56,6 +59,7 @@ libEGL are the common dispatch interface for the EGL API
 Summary: GLX support for libglvnd
 Group: System/Libraries
 Requires: libGLX-mesa
+Provides: %name-glx = %version-%release
 
 %description -n libGLX
 libGLX are the common dispatch interface for the GLX API
@@ -75,7 +79,7 @@ libGL are the common dispatch interface for the GLX API
 
 %build
 %meson \
-	-Dgles1=false
+	-Dbuildtype=release
 %meson_build
 
 %install
@@ -83,9 +87,6 @@ libGL are the common dispatch interface for the GLX API
 
 mkdir -p %buildroot{%_sysconfdir,%_datadir}/glvnd/egl_vendor.d
 mkdir -p %buildroot{%_sysconfdir,%_datadir}/egl/egl_external_platform.d
-
-rm -f %buildroot%_libdir/libGLESv1*
-rm -f %buildroot%_pkgconfigdir/glesv1*.pc
 
 %files
 %doc README.md
@@ -120,6 +121,10 @@ rm -f %buildroot%_pkgconfigdir/glesv1*.pc
 %_pkgconfigdir/*.pc
 
 %changelog
+* Tue Dec 15 2026 Valery Inozemtsev <shrek@altlinux.ru> 7:1.7.0-alt2
+- enabled GLES1
+- added provides for compatibility with fedora
+
 * Wed Oct 04 2023 Valery Inozemtsev <shrek@altlinux.ru> 7:1.7.0-alt1
 - 1.7.0
 

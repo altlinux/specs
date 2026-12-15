@@ -2,9 +2,6 @@
 
 %define llvmver 21.1
 
-%def_enable egl
-%def_enable gles2
-
 %define gallium_drivers_add() %{expand:%%global gallium_drivers %{?gallium_drivers:%gallium_drivers,}%{1}}
 %define vulkan_drivers_add() %{expand:%%global vulkan_drivers %{?vulkan_drivers:%vulkan_drivers,}%{1}}
 
@@ -91,7 +88,7 @@
 
 Name: Mesa
 Version: %ver_major.%ver_minor
-Release: alt1
+Release: alt2
 Epoch: 4
 License: MIT
 Summary: OpenGL compatible 3D graphics library
@@ -309,20 +306,6 @@ export ALTWRAP_LLVM_VERSION=%llvmver
 %ifarch x86_64
 	-Dintel-rt=enabled \
 %endif
-%ifarch %radeon_arches
-	-Dllvm=enabled \
-	-Dshared-llvm=enabled \
-%endif
-%if_enabled egl
-	-Degl=enabled \
-%else
-	-Degl=disabled \
-%endif
-%if_enabled gles2
-	-Dgles2=enabled \
-%else
-	-Dgles2=disabled \
-%endif
 %ifarch armh
 	-Dlibunwind=false \
 %endif
@@ -332,7 +315,11 @@ export ALTWRAP_LLVM_VERSION=%llvmver
 %ifarch aarch64
 	-Dteflon=true \
 %endif
-	-Dgles1=disabled \
+	-Dllvm=enabled \
+	-Dshared-llvm=enabled \
+	-Degl=enabled \
+	-Dgles1=enabled \
+	-Dgles2=enabled \
 	-Dopengl=true \
 	-Dglvnd=enabled \
 	-Ddri-drivers-path=%_libdir/X11/modules/dri
@@ -381,7 +368,6 @@ ln -s libGLX_mesa.so.0.0.0 %buildroot%_libdir/libGLX_indirect.so.0
 %_libdir/libGLX_mesa.so
 %_pkgconfigdir/dri.pc
 
-%if_enabled egl
 %files -n libEGL-mesa
 %_libdir/libEGL_mesa.so.*
 %_datadir/glvnd/egl_vendor.d/50_mesa.json
@@ -390,7 +376,6 @@ ln -s libGLX_mesa.so.0.0.0 %buildroot%_libdir/libGLX_indirect.so.0
 %_includedir/EGL/eglext_angle.h
 %_includedir/EGL/eglmesaext.h
 %_libdir/libEGL_mesa.so
-%endif
 
 %files -n libgbm
 %_libdir/libgbm.so.*
@@ -530,6 +515,9 @@ ln -s libGLX_mesa.so.0.0.0 %buildroot%_libdir/libGLX_indirect.so.0
 %files -n mesa-dri-drivers
 
 %changelog
+* Tue Dec 15 2026 Valery Inozemtsev <shrek@altlinux.ru> 4:26.3.2-alt2
+- enabled GLES1
+
 * Wed Dec 09 2026 Valery Inozemtsev <shrek@altlinux.ru> 4:26.3.2-alt1
 - 26.3.2
 
