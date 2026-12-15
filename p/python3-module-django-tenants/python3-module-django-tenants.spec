@@ -1,7 +1,7 @@
 %define pypi_name django_tenants
 
 Name: python3-module-django-tenants
-Version: 4.0.1
+Version: 4.1.3
 Release: alt1
 
 Summary: Tenant support for Django using PostgreSQL schemas
@@ -65,6 +65,9 @@ import django_tenants.postgresql_backend.base, django_tenants.postgresql_backend
 %python3_sitelibdir/%{pyproject_distinfo %pypi_name}/
 
 %changelog
+* Tue Dec 15 2026 Vitaly Lipatov <lav@altlinux.ru> 4.1.3-alt1
+- new version 4.1.3
+
 * Wed Oct 28 2026 Vitaly Lipatov <lav@altlinux.ru> 4.0.1-alt1
 - new version 4.0.1
 
