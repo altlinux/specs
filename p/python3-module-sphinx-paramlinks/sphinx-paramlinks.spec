@@ -2,8 +2,10 @@
 %define pypi_name sphinx-paramlinks
 %define mod_name sphinx_paramlinks
 
+%def_with check
+
 Name: python3-module-%pypi_name
-Version: 0.6.0
+Version: 0.6.1
 Release: alt1
 
 Summary: Allows param links in Sphinx function/method descriptions to be linkable
@@ -18,6 +20,11 @@ Source: %name-%version.tar
 BuildRequires(pre): rpm-build-python3
 BuildRequires: python3-module-setuptools
 BuildRequires: python3-module-wheel
+%if_with check
+BuildRequires: python3-module-docutils
+BuildRequires: python3-module-sphinx
+BuildRequires: python3-module-sphinx-autodoc-typehints
+%endif
 
 # PEP503 name
 %py3_provides %pypi_name
@@ -38,7 +45,8 @@ and related projects.
 %install
 %pyproject_install
 
-# tests not exist in upstream
+%check
+%pyproject_run_unittest discover tests/
 
 %files
 %doc README.*
@@ -47,6 +55,9 @@ and related projects.
 
 
 %changelog
+* Wed Dec 16 2026 Anton Vyatkin <toni@altlinux.org> 0.6.1-alt1
+- New version 0.6.1.
+
 * Mon Oct 16 2023 Anton Vyatkin <toni@altlinux.org> 0.6.0-alt1
 - New version 0.6.0.
 
