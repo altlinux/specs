@@ -1,5 +1,5 @@
 Name: hasher-unshare
-Version: 0.0.2
+Version: 0.0.3
 Release: alt1
 
 Summary: Rootless drop-in replacement for hasher-priv using user namespaces
@@ -79,6 +79,10 @@ done
 %endif
 
 %changelog
+* Tue Dec 15 2026 Egor Ignatov <egori@altlinux.org> 0.0.3-alt1
+- Drop the supplementary root group in hasher-chroot.
+- Mount /dev/tty for non-interactive commands too.
+
 * Sat Dec 05 2026 Egor Ignatov <egori@altlinux.org> 0.0.2-alt1
 - Create namespaces and write UID/GID maps in hasher-chroot before starting
   chroot setup, without newuidmap or newgidmap.
