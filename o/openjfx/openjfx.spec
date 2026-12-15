@@ -1,6 +1,6 @@
 Name: openjfx
 Version: 26.0.2
-Release: alt1
+Release: alt2
 Epoch: 3
 Summary: OpenJFX graphical user interface toolkit for Java
 
@@ -24,8 +24,8 @@ ExcludeArch: %ix86
 
 BuildRequires(pre): rpm-build-java
 BuildRequires: java-25-openjdk-devel gradle antlr4 javapackages-local
-BuildRequires: cmake ninja-build gperf python3 perl
-BuildRequires: perl-JSON-PP perl-bignum ruby-devel
+BuildRequires: rpm-build-cmake ninja-build gperf python3 perl
+BuildRequires: perl-JSON-PP perl-bignum perl-Term-ANSIColor ruby-devel
 BuildRequires: mvn(org.junit.jupiter:junit-jupiter-api)
 BuildRequires: mvn(org.junit.platform:junit-platform-launcher)
 BuildRequires: mvn(org.apiguardian:apiguardian-api)
@@ -69,7 +69,7 @@ export PATH="$JAVA_HOME/bin:$PATH"
 export GRADLE_USER_HOME="$PWD/.gradle-home"
 gradle --offline --no-daemon --max-workers=8 \
     -PGRADLE_VERSION_CHECK=false -PCOMPILE_MEDIA=true -PCOMPILE_WEBKIT=true \
-    -PJFX_DEPS_URL=file://%_sourcedir -PMAX_COMPILE_THREADS=2 \
+    -PJFX_DEPS_URL=file://%_sourcedir -PMAX_COMPILE_THREADS=4 \
     -PCONF=Release -PPROMOTED_BUILD_NUMBER=3 sdk
 
 # Publish the production JavaFX modules.
@@ -118,7 +118,7 @@ export PATH="$JAVA_HOME/bin:$PATH"
 export GRADLE_USER_HOME="$PWD/.gradle-home"
 gradle --offline --no-daemon --max-workers=8 \
     -PGRADLE_VERSION_CHECK=false -PCOMPILE_MEDIA=true -PCOMPILE_WEBKIT=true \
-    -PJFX_DEPS_URL=file://%_sourcedir -PMAX_COMPILE_THREADS=2 \
+    -PJFX_DEPS_URL=file://%_sourcedir -PMAX_COMPILE_THREADS=4 \
     -PCONF=Release -PPROMOTED_BUILD_NUMBER=3 -PHEADLESS_TEST=true \
     :base:test :web:test --tests test.javafx.scene.web.CSSTest
 
@@ -128,6 +128,11 @@ gradle --offline --no-daemon --max-workers=8 \
 %_jvmdir/%name/
 
 %changelog
+* Thu Dec 10 2026 Vitaly Lipatov <lav@altlinux.ru> 3:26.0.2-alt2
+- Add BuildRequires: perl-Term-ANSIColor for WebKit scripts.
+- Raise WebKit build parallelism to avoid hasher timeout.
+- Use rpm-build-cmake for WebKit CMake macros.
+
 * Fri Dec 04 2026 Ivan Khanas <xeno@altlinux.org> 3:26.0.2-alt1
 - New version.
 - Build the WebKit module.
