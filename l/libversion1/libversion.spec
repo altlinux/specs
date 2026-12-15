@@ -7,10 +7,11 @@
 %define pkgname libversion
 
 Name:%pkgname%soname
-Version: 3.0.2
+Version: 3.0.5
 Release: alt1
 
 Summary: Advanced version string comparison library
+
 License: MIT
 Group: Development/C
 URL: https://github.com/repology/libversion
@@ -18,7 +19,7 @@ VCS: https://github.com/repology/libversion.git
 
 Source: %name-%version.tar
 
-BuildRequires: cmake
+BuildRequires: rpm-build-cmake
 BuildRequires: gcc-c++
 %if_with check
 BuildRequires: ctest
@@ -81,6 +82,9 @@ popd
 %dir %_libdir/cmake/%pkgname/*.cmake
 
 %changelog
+* Tue Dec 15 2026 Vitaly Lipatov <lav@altlinux.ru> 3.0.5-alt1
+- NMU: new version 3.0.5; use rpm-build-cmake
+
 * Thu Dec 08 2022 Elizaveta Morozova <morozovaes@altlinux.org> 3.0.2-alt1
 - Initial build fot ALT
 
