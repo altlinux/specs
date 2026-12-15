@@ -3,7 +3,7 @@
 
 Name: ru_emacspeak
 Version: 53.0
-Release: alt2
+Release: alt3
 
 Summary: speech output interface to Emacs
 License: GPLv2+ and BSD
@@ -16,8 +16,10 @@ Source1: 80keybindings.el
 Source2: 80site-defaults.el
 Source3: emacspeak.conf
 Source4: enable-emacspeak
+Source5: emacspeakconfig
 
 Patch0: tips-xsl-docbook-path.patch
+Patch1: espeak-server-load-path.patch
 
 Requires: multispeech
 Requires: tclx
@@ -226,7 +228,7 @@ install -m 644 sounds/pan-chimes/README %buildroot%_docdir/emacspeak/pan-chimes/
 install -m 755 sounds/pan-chimes/apply-pan.sh %buildroot%_docdir/emacspeak/pan-chimes/apply-pan.sh
 
 # emacspeak
-install -D -m 755 debian/emacspeakconfig %buildroot%_sbindir/emacspeakconfig
+install -D -m 755 %SOURCE5 %buildroot%_sbindir/emacspeakconfig
 install -D -m 644 debian/emacspeak.conf %buildroot%_sysconfdir/emacspeak
 install -m 755 debian/dtk-exp.blurb %buildroot%_emacspeakdir/blurbs/dtk-exp.blurb
 install -m 755 debian/ssh-dtk-exp.blurb %buildroot%_emacspeakdir/blurbs/ssh-dtk-exp.blurb
@@ -446,6 +448,10 @@ chmod -R go+rX %_emacspeakdir/media
 %_docdir/emacspeak/pan-chimes/apply-pan.sh
 
 %changelog
+* Tue Dec 15 2026 Artem Semenov <savoptik@altlinux.org> 53.0-alt3
+- Fixed silent espeak speech server (Closes: 61769).
+- PAckaged patched emacspeakconfig.
+
 * Tue Nov 24 2026 Artem Semenov <savoptik@altlinux.org> 53.0-alt2
 - Updated keymap.
 
