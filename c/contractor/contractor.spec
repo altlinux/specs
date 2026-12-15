@@ -1,19 +1,26 @@
-%define ver_major 0.3
+%define _libexecdir %_prefix/libexec
+%define _name contractor
+%define ver_major 9.0
+%define rdn_name io.elementary.%_name
 
-Name: contractor
-Version: %ver_major.5
+Name: %_name
+Version: %ver_major.0
 Release: alt1
 
-Summary: service for sharing data between apps
-License: GPLv3+
+Summary: D-BUS service for sharing data between apps
+License: GPL-3.0-or-later
 Group: Graphical desktop/Other
 Url: https://github.com/elementary/contractor
 
 Vcs: https://github.com/elementary/contractor.git
+
 Source: %name-%version.tar
 
-BuildRequires(pre): meson
-BuildRequires: vala-tools libdbus-devel libgee0.8-devel libgio-devel
+BuildRequires(pre): rpm-macros-meson
+BuildRequires: meson vala-tools
+BuildRequires: pkgconfig(gio-2.0)
+BuildRequires: pkgconfig(dbus-1)
+BuildRequires: pkgconfig(gee-0.8)
 
 %description
 A sharing service that allows source apps to send their data to
@@ -31,11 +38,14 @@ have the destination apps hard coded into them.
 %meson_install
 
 %files
-%_bindir/*
-%_datadir/dbus-1/services/org.elementary.contractor.service
+%_libexecdir/%_name
+%_datadir/dbus-1/services/%rdn_name.service
 %doc README*
 
 %changelog
+* Tue Dec 15 2026 Yuri N. Sedunov <aris@altlinux.org> 9.0.0-alt1
+- 9.0.0
+
 * Mon Jul 19 2021 Yuri N. Sedunov <aris@altlinux.org> 0.3.5-alt1
 - 0.3.5
 
