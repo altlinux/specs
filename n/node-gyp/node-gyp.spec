@@ -1,6 +1,6 @@
 Name: node-gyp
-Version: 13.1.0
-Release: alt2
+Version: 13.2.0
+Release: alt1
 
 Summary: Node.js native addon build tool
 License: MIT
@@ -26,10 +26,6 @@ AutoProv: yes,nonodejs,noruby,notex
 AutoReq: yes,nonodejs,noruby,notex
 
 Provides: npm(node-gyp) = %version
-
-# use RPM installed headers by default instead of downloading a source tree
-# for the currently running node version
-Patch1: node-gyp-addon-gypi.patch
 
 # use the system gyp
 Patch2: node-gyp-system-gyp.patch
@@ -110,6 +106,9 @@ ln -sf ../lib/node_modules/node-gyp/bin/node-gyp.js %buildroot%_bindir/node-gyp
 %doc README.md LICENSE
 
 %changelog
+* Tue Dec 15 2026 Vitaly Lipatov <lav@altlinux.ru> 13.2.0-alt1
+- new version 13.2.0
+
 * Sun Oct 11 2026 Vitaly Lipatov <lav@altlinux.ru> 13.1.0-alt2
 - fix node-gyp rebuild: await build dir creation in system nodedir patch (closes: #51743)
 - drop no-op gyp_script substitution
