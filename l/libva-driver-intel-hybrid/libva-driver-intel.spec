@@ -1,6 +1,6 @@
 Name: libva-driver-intel-hybrid
-Version: 2.4.5
-Release: alt2
+Version: 2.4.6
+Release: alt1
 
 Summary: VA-API (Video Acceleration API) user mode driver for Intel GEN Graphics family
 License: MIT
@@ -10,7 +10,6 @@ Url: https://github.com/irql-notlessorequal/intel-vaapi-driver
 Conflicts: libva < 1.1.0, libva-driver-intel
 
 Source: %name-%version.tar
-Patch: 0001-Revert-for-Gen6-H264-Use-macroblock-pair-to-calculat.patch
 
 BuildRequires(pre): meson
 BuildRequires: libdrm-devel libX11-devel libGL-devel libEGL-devel python3 rpm-build-python3
@@ -25,7 +24,6 @@ VA-API driver for Intel GEN Graphics family (plus fixes, works with Chromium).
 
 %prep
 %setup
-%patch -p1
 
 %build
 find -type f -name '*.py' -exec sed -i 's|%_bindir/env python|%_bindir/python3|' -- '{}' +
@@ -40,6 +38,9 @@ find -type f -name '*.py' -exec sed -i 's|%_bindir/env python|%_bindir/python3|'
 %_libdir/dri/*.so
 
 %changelog
+* Mon Dec 14 2026 L.A. Kostis <lakostis@altlinux.ru> 2.4.6-alt1
+- 2.4.6.
+
 * Sat Feb 28 2026 L.A. Kostis <lakostis@altlinux.ru> 2.4.5-alt2
 - Apply fix from master:
   + Revert for Gen6: H264: Use macroblock pair to calculate H264
