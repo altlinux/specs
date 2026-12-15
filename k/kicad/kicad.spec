@@ -4,7 +4,7 @@
 %define majver 9.0
 
 Name: kicad
-Version: 10.0.8
+Version: 10.0.9
 Release: alt1
 Epoch: 1
 
@@ -201,6 +201,9 @@ done
 %dir %_datadir/kicad/template
 
 %changelog
+* Tue Dec 15 2026 Anton Midyukov <antohami@altlinux.org> 1:10.0.9-alt1
+- New version 10.0.9.
+
 * Wed Nov 04 2026 Anton Midyukov <antohami@altlinux.org> 1:10.0.8-alt1
 - New version 10.0.8.
 
