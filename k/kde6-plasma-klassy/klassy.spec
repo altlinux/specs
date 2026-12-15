@@ -3,7 +3,7 @@
 %define soname 6
 
 Name: kde6-plasma-klassy
-Version: 6.7.3
+Version: 6.7.4
 Release: alt1
 Epoch: 1
 
@@ -90,6 +90,9 @@ Klassy library.
 %_K6lib/libklassycommon?.so.%{soname}.*
 
 %changelog
+* Wed Dec 16 2026 Aleksandr Shamaraev <shad@altlinux.org> 1:6.7.4-alt1
+- 6.7.3 -> 6.7.4
+
 * Sat Sep 19 2026 Aleksandr Shamaraev <shad@altlinux.org> 1:6.7.3-alt1
 - 6.7.2 -> 6.7.3
 
