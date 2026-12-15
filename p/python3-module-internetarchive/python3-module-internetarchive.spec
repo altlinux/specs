@@ -2,7 +2,7 @@
 %def_with check
 
 Name: python3-module-%pypi_name
-Version: 5.12.1
+Version: 5.13.0
 Release: alt1
 
 Summary: A Python and command-line interface to archive.org
@@ -52,6 +52,9 @@ export SETUPTOOLS_SCM_PRETEND_VERSION=%version
 %python3_sitelibdir/%{pyproject_distinfo %pypi_name}/
 
 %changelog
+* Tue Dec 15 2026 Vitaly Lipatov <lav@altlinux.ru> 5.13.0-alt1
+- new version 5.13.0
+
 * Mon Oct 26 2026 Vitaly Lipatov <lav@altlinux.ru> 5.12.1-alt1
 - initial build for ALT Sisyphus
 
