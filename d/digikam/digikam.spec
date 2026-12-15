@@ -7,17 +7,17 @@
 %def_disable jasper
 %def_enable baloo
 %def_enable mysql
-%ifver_lt %opencv_ver 3
-%def_disable opencv3
+%ifver_gt %opencv_ver 5
+%def_enable opencv5
 %else
-%def_enable opencv3
+%def_disable opencv5
 %endif
 
 %define rname digikam
 %define label digiKam
 Name: %rname
 %define ver_major 9
-%define ver_minor 1
+%define ver_minor 2
 %define ver_bugfix 0
 Version: %{ver_major}.%{ver_minor}.%{ver_bugfix}
 Release: alt1
@@ -62,9 +62,11 @@ Patch101: alt-own-mysql-install-db.patch
 Patch102: fix-segfault-on-action-search.patch
 Patch103: alt-kf-deps.patch
 Patch104: alt-xdg-current-desktop.patch
+Patch105: alt-opencv5.patch
 
 BuildRequires(pre): rpm-build-kf6 rpm-macros-ifver rpm-macros-qt6-webengine libopencv-devel
 BuildRequires: doxygen eigen3 extra-cmake-modules flex graphviz
+BuildRequires: libcups-devel
 BuildRequires: qt6-multimedia-devel qt6-networkauth-devel qt6-scxml-devel
 BuildRequires: qt6-webengine-devel
 BuildRequires: libx265-devel libheif-devel
@@ -78,8 +80,8 @@ BuildRequires: libraw-devel
 BuildRequires: libImageMagick-devel
 BuildRequires: sqlite3 zlib-devel
 #BuildRequires: marble-devel
-BuildRequires: akonadi-devel akonadi-mime-devel kf6-kcalendarcore-devel kf6-kcontacts-devel kmime-devel kcalcore-devel
-BuildRequires: kde6-libksane-devel akonadi-contacts-devel
+BuildRequires: akonadi-devel akonadi-mime-devel kf6-kcalendarcore-devel kf6-kcontacts-devel kf6-kmime-devel kf6-kwallet-devel kf6-kcalendarcore-devel
+BuildRequires: kcalcore-devel kde6-libksane-devel akonadi-contacts-devel
 BuildRequires: kf6-kdoctools-devel kf6-ki18n-devel
 BuildRequires: kf6-kiconthemes-devel kf6-knotifications-devel
 BuildRequires: kf6-kio-devel kf6-kitemmodels-devel kf6-knotifyconfig-devel kf6-sonnet-devel kf6-threadweaver-devel
@@ -89,9 +91,8 @@ BuildRequires: libmysqlclient-devel
 %if_enabled baloo
 BuildRequires: kf6-kfilemetadata-devel kf6-baloo-devel
 %endif
-%if_enabled opencv3
 BuildRequires: libopencv-devel-static
-%endif
+BuildRequires: libllama-devel
 
 %description
 DigiKam is an advanced digital photo management application for KDE.
@@ -185,6 +186,9 @@ pushd core
 %patch102 -p2
 %patch103 -p1
 %patch104 -p1
+%if_enabled opencv5
+%patch105 -p1
+%endif
 popd
 #sed -i '/DIGIKAM_MAJOR_VERSION/s|@VERMAJOR@|%ver_major|' CMakeLists.txt
 #sed -i '/DIGIKAM_MINOR_VERSION/s|@VERMINOR@|%ver_minor|' CMakeLists.txt
@@ -233,7 +237,7 @@ sed -i '/set(HAVE_OPENGL TRUE)/ s,TRUE,FALSE,' core/CMakeLists.txt
     -DENABLE_APPSTYLES=ON \
     -DENABLE_GEOLOCATION=ON \
     -DBUILD_TESTING=OFF \
-    -DENABLE_OPENCV3=%{?_enable_opencv3:ON}%{!?_enable_opencv3:OFF} \
+    -DENABLE_NLSEARCH_LLAMACPP=ON \
     #
 
 %install
@@ -295,6 +299,9 @@ cp -ar  %buildroot/%_K6data/kxmlgui{5,6}
 
 
 %changelog
+* Mon Dec 14 2026 Sergey V Turchin <zerg@altlinux.org> 9.2.0-alt1
+- new version
+
 * Wed Jun 10 2026 Sergey V Turchin <zerg@altlinux.org> 9.1.0-alt1
 - new version
 
