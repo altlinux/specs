@@ -2,8 +2,8 @@
 %define mod_name pillow_heif
 
 Name: python3-module-%pypi_name
-Version: 1.8.1
-Release: alt2
+Version: 1.9.0
+Release: alt1
 
 Summary: Python interface for libheif library and Pillow plugin
 
@@ -68,6 +68,9 @@ python3 -m pytest -v tests -k "not leak" \
 %python3_sitelibdir/%mod_name-%version.dist-info/
 
 %changelog
+* Tue Dec 15 2026 Vitaly Lipatov <lav@altlinux.ru> 1.9.0-alt1
+- new version 1.9.0
+
 * Sat Oct 31 2026 Vitaly Lipatov <lav@altlinux.ru> 1.8.1-alt2
 - skip null metadata blocks returned by libheif.
 
