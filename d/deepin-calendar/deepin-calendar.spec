@@ -1,8 +1,8 @@
 %define repo dde-calendar
 
 Name: deepin-calendar
-Version: 6.6.10
-Release: alt2
+Version: 6.6.13
+Release: alt1
 
 Summary: Calendar for Deepin Desktop Environment
 
@@ -84,6 +84,9 @@ Calendar for Deepin Desktop Environment.
 %_datadir/deepin-debug-config/deepin-debug-config.d/org.deepin.dde.calendar.json
 
 %changelog
+* Tue Dec 15 2026 Leontiy Volodin <lvol@altlinux.org> 6.6.13-alt1
+- New version 6.6.13.
+
 * Mon Nov 30 2026 Leontiy Volodin <lvol@altlinux.org> 6.6.10-alt2
 - Fixed build on libical4 (thanks archlinux for the patch).
 
