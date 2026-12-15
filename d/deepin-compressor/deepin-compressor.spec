@@ -1,7 +1,7 @@
 %def_disable clang
 
 Name: deepin-compressor
-Version: 6.5.41
+Version: 6.5.43
 Release: alt1
 Epoch: 1
 
@@ -40,8 +40,7 @@ BuildRequires: vulkan-headers libdqt6-concurrent libwayland-client-devel
 %setup
 %autopatch -p1
 sed -i 's|/usr/lib|%_libdir|' \
-    src/source/common/pluginmanager.cpp \
-    tests/UnitTest/CMakeLists.txt
+    src/source/common/pluginmanager.cpp
 sed -i 's|include <zip.h>|include <libzip/zip.h>|' \
     3rdparty/libzipplugin/libzipplugin.h
 
@@ -101,6 +100,9 @@ desktop-file-validate %buildroot%_desktopdir/%name.desktop
 %_datadir/dsg/configs/org.deepin.compressor/org.deepin.compressor*.json
 
 %changelog
+* Tue Dec 15 2026 Leontiy Volodin <lvol@altlinux.org> 1:6.5.43-alt1
+- New version 6.5.43.
+
 * Wed Dec 09 2026 Leontiy Volodin <lvol@altlinux.org> 1:6.5.41-alt1
 - New version 6.5.41.
 
