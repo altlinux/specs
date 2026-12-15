@@ -1,7 +1,10 @@
 %global _unpackaged_files_terminate_build 1
+# Because of possible security issues with this code, this should only be done by developers working in non-production environments (#3759)
+%def_without smartcard
+
 Name: 	 xrdp
-Version: 0.10.6.1
-Release: alt2
+Version: 0.10.7
+Release: alt1
 
 Summary: An open source remote desktop protocol (RDP) server
 
@@ -181,6 +184,9 @@ done
 	   --enable-strict-locations \
 	   --enable-x264 \
 	   --enable-openh264 \
+%if_with smartcard
+       --enable-smartcard \
+%endif
 	   --with-systemdsystemunitdir=%_unitdir
 pushd xorgxrdp
 PKG_CONFIG_PATH=../pkgconfig ./configure --enable-glamor
@@ -226,6 +232,7 @@ install -Dp -m 644 %SOURCE2 %buildroot%_logrotatedir/%name
 
 # install log file /var/log/xrdp-sesman.log
 mkdir -p %buildroot%_logdir
+touch %buildroot%_logdir/xrdp.log
 touch %buildroot%_logdir/xrdp-sesman.log
 
 # rsakeys.ini
@@ -248,9 +255,14 @@ rm -rf %buildroot{/usr/local,%_includedir,%_pkgconfigdir}
 # install xrdp-ssh-agent
 install -Dpm0755 xrdpapi/xrdp-ssh-agent %buildroot%_bindir/xrdp-ssh-agent
 
+mkdir -p %buildroot%_sharedstatedir/%name
+
 %pre
 groupadd -r -f tsusers 2>/dev/null ||:
 groupadd -r -f tsadmins 2>/dev/null ||:
+getent group xrdp >/dev/null || /usr/sbin/groupadd -r xrdp
+getent passwd xrdp >/dev/null || /usr/sbin/useradd -r \
+  -g xrdp -d %_sharedstatedir/%name -s /bin/bash -c "XRDP" xrdp
 
 %post
 # Generate keys if they are missing
@@ -268,6 +280,9 @@ if [ ! -s %_sysconfdir/xrdp/cert.pem ]; then
   chmod 400 %_sysconfdir/xrdp/cert.pem
   chmod 400 %_sysconfdir/xrdp/key.pem
 fi
+chown xrdp:xrdp %_sysconfdir/xrdp/{*.pem,rsakeys.ini}
+# Uncomment runtime_user and runtime_group
+subst 's|^#runtime_|runtime_|' %_sysconfdir/%name/%name.ini && echo "Uncomment runtime_user and runtime_group for xrdp.service"
 %post_service %{name}-sesman
 %post_service %name
 
@@ -277,19 +292,20 @@ fi
 
 %files
 %config(noreplace) %_sysconfdir/pam.d/xrdp-sesman
-%dir %_sysconfdir/xrdp
+%attr(0751,xrdp,xrdp) %dir %_sysconfdir/xrdp
 %_sysconfdir/xrdp/km*.ini
 %_sysconfdir/xrdp/*.sh
-%dir %_sysconfdir/xrdp/pulse
+%attr(0751,xrdp,xrdp) %dir %_sysconfdir/xrdp/pulse
 %_sysconfdir/xrdp/pulse/default.pa
 %_sysconfdir/xrdp/xrdp_keyboard.ini
 %_sysconfdir/xrdp/openssl.conf
 %_initdir/%name
 %config(noreplace) %_sysconfdir/sysconfig/xrdp
 %_unitdir/*.service
+%ghost %_logdir/xrdp.log
 %ghost %_logdir/xrdp-sesman.log
-%ghost %config(noreplace) %attr(0400,root,root) %verify(not size md5 mtime) %_sysconfdir/xrdp/rsakeys.ini
-%ghost %config(noreplace) %attr(0400,root,root) %verify(not size md5 mtime) %_sysconfdir/xrdp/*.pem
+%ghost %config(noreplace) %attr(0400,xrdp,xrdp) %verify(not size md5 mtime) %_sysconfdir/xrdp/rsakeys.ini
+%ghost %config(noreplace) %attr(0400,xrdp,xrdp) %verify(not size md5 mtime) %_sysconfdir/xrdp/*.pem
 %config(noreplace) %_sysconfdir/xrdp/sesman.ini
 %config(noreplace) %_sysconfdir/xrdp/xrdp.ini
 %config(noreplace) %_sysconfdir/xrdp/gfx.toml
@@ -304,6 +320,7 @@ fi
 %_man1dir/*
 %_man5dir/*
 %_man8dir/*
+%attr(0750,xrdp,xrdp) %dir %_sharedstatedir/%name
 
 %files -n xorg-drv-xrdp
 %_sysconfdir/X11/%name/xorg.conf
@@ -312,6 +329,23 @@ fi
 %_x11modulesdir/input/*.so
 
 %changelog
+* Sat Dec 12 2026 Andrey Cherepanov <cas@altlinux.org> 0.10.7-alt1
+- New version (fixes: CVE-2026-54667, CVE-2026-54669, CVE-2026-69161,
+  CVE-2026-69162, CVE-2026-69163, CVE-2026-69164, CVE-2026-69165,
+  CVE-2026-69166, CVE-2026-69167, CVE-2026-69168, CVE-2026-69169,
+  CVE-2026-69170, CVE-2026-69171, CVE-2026-69172, CVE-2026-69173,
+  CVE-2026-69174, CVE-2026-69175, CVE-2026-69176, CVE-2026-76814,
+  CVE-2026-77589, CVE-2026-77590, CVE-2026-77591, CVE-2026-77592,
+  CVE-2026-77593, CVE-2026-77598, CVE-2026-79922, CVE-2026-79923,
+  CVE-2026-79924, CVE-2026-79925, CVE-2026-79926, CVE-2026-79927,
+  CVE-2026-79928, CVE-2026-79929, CVE-2026-79931, CVE-2026-79932,
+  CVE-2026-79933, CVE-2026-79934, CVE-2026-79935, CVE-2026-79936,
+  CVE-2026-79937, CVE-2026-81169, CVE-2026-81170, CVE-2026-81171,
+  GHSA-3rww-h298-82rx, GHSA-4f65-7399-xj6j, GHSA-6w94-9fjm-2x39,
+  GHSA-8cr2-vv4g-h23f).
+- xrdp.service ran session subprocesses as non-privileged user xrdp.
+- Disabled smartcard support (https://github.com/neutrinolabs/xrdp/pull/3759).
+
 * Fri Aug 21 2026 Andrey Cherepanov <cas@altlinux.org> 0.10.6.1-alt2
 - Built and packaged xrdp-ssh-agent (ALT #60232).
 
