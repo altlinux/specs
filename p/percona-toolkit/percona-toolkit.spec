@@ -2,7 +2,7 @@
 %define import_path github.com/golang/dep
 
 Name: percona-toolkit
-Version: 3.7.1
+Version: 3.7.2
 Release: alt1
 
 Summary: Advanced MySQL and system command-line tools
@@ -57,6 +57,7 @@ Requires: perl-DBI, perl-DBD-mysql
 %setup -n %name-%version -a1
 %patch -p1
 %patch1 -p1
+find . -type f -name *.orig -exec rm -f {} \;
 
 %build
 %perl_vendor_build
@@ -114,6 +115,9 @@ popd
 %endif
 
 %changelog
+* Tue Dec 15 2026 L.A. Kostis <lakostis@altlinux.ru> 3.7.2-alt1
+- 3.7.2.
+
 * Mon Jan 26 2026 L.A. Kostis <lakostis@altlinux.ru> 3.7.1-alt1
 - 3.7.1.
 
