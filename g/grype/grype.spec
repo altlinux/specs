@@ -5,7 +5,7 @@
 
 Name: grype
 Version: 0.122.1
-Release: alt1
+Release: alt2
 
 Summary: A vulnerability scanner for container images and filesystems
 License: Apache-2.0
@@ -27,6 +27,7 @@ BuildRequires: /proc
 %if_with check
 BuildRequires: git-core
 BuildRequires: openssl
+BuildRequires: zstd
 %endif
 
 %description
@@ -38,6 +39,7 @@ Syft.
 
 %prep
 %setup -a1
+%patch -p1
 
 %build
 export BUILDDIR="$PWD/.build"
@@ -87,6 +89,12 @@ go test $(go list ./... | grep -vxFf %SOURCE2)
 %_bindir/%name
 
 %changelog
+* Thu Dec 10 2026 Andrey Kuzma <kuzmaav@altlinux.org> 0.122.1-alt2
+- Fixed the i586 rebuild by limiting Zstandard compression to one worker
+  on 32-bit.
+- Propagated archive finalization errors and declared the test
+  dependency on zstd.
+
 * Tue Nov 24 2026 Andrey Kuzma <kuzmaav@altlinux.org> 0.122.1-alt1
 - Updated to 0.122.1.
 
