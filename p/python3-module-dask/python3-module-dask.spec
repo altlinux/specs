@@ -1,7 +1,7 @@
 %define modulename dask
 
 Name: python3-module-dask
-Version: 2026.8.0
+Version: 2026.11.0
 Release: alt1
 
 Summary: Parallel PyData with Task Scheduling
@@ -10,12 +10,11 @@ Url: https://github.com/dask/dask/
 License: MIT
 Group: Development/Python3
 
-# Source-url: https://pypi.io/packages/source/d/%modulename/%modulename-%version.tar.gz
 Packager: Vitaly Lipatov <lav@altlinux.ru>
 
 Source: %name-%version.tar
 
-BuildRequires(pre): rpm-build-python3
+BuildRequires: rpm-build-python3
 BuildRequires: python3-module-setuptools python3-module-wheel
 BuildRequires: python3-module-setuptools-scm
 
@@ -43,6 +42,11 @@ Dask is a flexible parallel computing library for analytics.
 %python3_sitelibdir/%{pyproject_distinfo %modulename}/
 
 %changelog
+* Tue Dec 15 2026 Vitaly Lipatov <lav@altlinux.ru> 2026.11.0-alt1
+- new version 2026.11.0
+- fixes:
+  + CVE-2026-95897: fix Dask Loader deserialization in from_npy_stack.
+
 * Tue Oct 06 2026 Vitaly Lipatov <lav@altlinux.ru> 2026.8.0-alt1
 - new version 2026.8.0
 
