@@ -10,7 +10,7 @@
 
 Name: scilab
 Version: 2027.0.0
-Release: alt1
+Release: alt2
 Epoch: 1
 
 Summary: Open source, cross-platform numerical computational package
@@ -50,6 +50,7 @@ Requires: jeuclid
 
 BuildRequires(pre): rpm-build-java
 BuildRequires(pre): rpm-build-xdg
+BuildRequires: binutils
 BuildRequires: gcc-c++
 BuildRequires: gcc-fortran
 BuildRequires: libgomp-devel
@@ -156,6 +157,18 @@ mv scilab-%version-web-vendor .web-vendor
 sh %SOURCE6
 export JAVA_HOME=%_jvmdir/java-25-openjdk
 export PATH="$JAVA_HOME/bin:$PATH"
+# Link: https://sourceware.org/git/?p=binutils-gdb.git;a=commit;h=20bf7711bce2188c1af985a87df23c4653c2cc7a
+binutils_version=$(rpm -q --qf '%%{VERSION}' binutils)
+case "$binutils_version" in
+    2.41|2.41.*)
+        export AR="ar --plugin /dev/null"
+        export RANLIB="ranlib --plugin /dev/null"
+        export CFLAGS="${CFLAGS:-%optflags} -ffat-lto-objects"
+        export CXXFLAGS="${CXXFLAGS:-%optflags} -ffat-lto-objects"
+        export FFLAGS="${FFLAGS:-%optflags} -ffat-lto-objects"
+        export FCFLAGS="${FCFLAGS:-%optflags} -ffat-lto-objects"
+        ;;
+esac
 %configure --without-emf --disable-static-system-lib \
     --with-system-cppserver \
     --with-system-sundials \
@@ -224,6 +237,18 @@ xvfb-run -a -s '-screen 0 1280x1024x24' dbus-run-session -- \
 %_xdgmimedir/packages/scilab.xml
 
 %changelog
+* Tue Dec 15 2026 Ajrat Makhmutov <rauty@altlinux.org> 1:2027.0.0-alt2
+- Prefer the versioned Jakarta Activation 1.x JAR at build time.
+- Preserve user-supplied initial derivative sensitivities in the IDA solver.
+- Drop the SUNDIALS 7.4.0 version check to allow builds with SUNDIALS 7.9.0.
+- Fix FTBFS with SUNDIALS 7.9.0 by updating the KINSOL logger callback
+  and casting the ARKODE DIRK table ID to its enum type.
+- Find OpenJFX JARs and native libraries in the p11 package layout.
+- Use the Parquet reader builder API for compatibility with Arrow 12.
+- Link the completion and renderer libraries after their consumers.
+- Keep LTO enabled on p11 by indexing native symbols in fat LTO objects
+  to avoid the binutils 2.41 archive indexing crash.
+
 * Thu Nov 12 2026 Ajrat Makhmutov <rauty@altlinux.org> 1:2027.0.0-alt1
 - New version.
 - Fix aarch64 FTBFS caused by va_list arguments and unsigned plain char.
