@@ -6,7 +6,7 @@
 %def_with check
 
 Name: rpm-build-pyproject
-Version: 0.3.2
+Version: 0.3.3
 Release: alt1
 Summary: Extra RPM macros for packaging Python projects
 License: GPL-2.0-or-later
@@ -19,6 +19,7 @@ Source: %name-%version.tar
 %if_with check
 BuildRequires: rpm-build-python3
 BuildRequires: python3-module-pyproject-installer >= %pyproject_installer_ver
+BuildRequires: git-core
 # build and check real Python extensions
 BuildRequires: gcc
 BuildRequires: python3-dev
@@ -42,6 +43,21 @@ Requires: python3-module-pyproject-installer >= %pyproject_installer_ver
 %description -n rpm-macros-pyproject
 %summary.
 
+%package -n pyproject-tools
+Summary: Extra pyproject tools
+Group: Development/Other
+AutoReq: yes, nopython3
+BuildArch: noarch
+# required for syncing deps
+Requires: gear
+Requires: git-core
+Requires: hasher
+# pyproject-deps tool was a part of rpm-build-pyproject
+Conflicts: rpm-build-pyproject <= 0.3.2-alt1
+
+%description -n pyproject-tools
+%summary.
+
 %prep
 %setup
 
@@ -52,9 +68,11 @@ install -pD -m0644 macros/pyproject-legacy -t %buildroot%_rpmmacrosdir/
 install -pD -m0755 scripts/pyproject.req -t %buildroot%_rpmlibdir/
 install -pD -m0755 scripts/pyproject.req.files -t %buildroot%_rpmlibdir/
 install -pD -m0755 user_scripts/pyproject_deps.py %buildroot%_bindir/pyproject-deps
+install -pd -m0755 %buildroot%_datadir/pyproject-tools
+cp -a user_scripts/python %buildroot%_datadir/pyproject-tools/
 
 %check
-PYPROJECT_USE_SYSTEM_DEPS=1 tools/run_tests.sh
+PYPROJECT_USE_SYSTEM_DEPS=1 PYPROJECT_SKIP_NETWORK_TESTS=1 tools/run_tests.sh
 
 %files -n rpm-macros-pyproject
 %_rpmmacrosdir/pyproject
@@ -63,11 +81,17 @@ PYPROJECT_USE_SYSTEM_DEPS=1 tools/run_tests.sh
 
 %files
 %doc README.md docs/user_guides/deps.md
-%_bindir/pyproject-deps
 %_rpmlibdir/pyproject.req
 %_rpmlibdir/pyproject.req.files
 
+%files -n pyproject-tools
+%_bindir/pyproject-deps
+%_datadir/pyproject-tools
+
 %changelog
+* Tue Dec 15 2026 Stanislav Levin <slev@altlinux.org> 0.3.3-alt1
+- 0.3.2 -> 0.3.3
+
 * Mon Nov 23 2026 Stanislav Levin <slev@altlinux.org> 0.3.2-alt1
 - 0.3.1 -> 0.3.2
 
