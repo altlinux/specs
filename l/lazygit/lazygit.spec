@@ -2,7 +2,7 @@
 %global _unpackaged_files_terminate_build 1
 
 Name: lazygit
-Version: 0.67.0
+Version: 0.68.0
 Release: alt1
 
 Summary: Simple terminal UI for git commands
@@ -51,6 +51,9 @@ export IGNORE_SOURCES=1
 %_bindir/%name
 
 %changelog
+* Tue Dec 15 2026 Ilya Demyanov <turbid@altlinux.org> 0.68.0-alt1
+- new version
+
 * Fri Dec 04 2026 Ilya Demyanov <turbid@altlinux.org> 0.67.0-alt1
 - new version
 
