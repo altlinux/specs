@@ -1,6 +1,8 @@
+%define _unpackaged_files_terminate_build 1
+
 Name: matras
-Version: 1.0.1
-Release: alt2
+Version: 1.2.1
+Release: alt1
 Summary: Native Mattermost client for GNOME
 License: GPL-3.0-only
 Group: Networking/Instant messaging
@@ -40,8 +42,6 @@ sed -i -e 's/"files":{[^}]*}/"files":{}/' \
      ./vendor/nix/.cargo-checksum.json
 
 %build
-# libopus workaround
-export CMAKE_POLICY_VERSION_MINIMUM=3.5
 %rust_build -p matras
 
 %install
@@ -61,6 +61,9 @@ install -Dpm644 data/icons/hicolor/scalable/apps/ru.toxblh.Matras.svg \
 %doc README.md LICENSE
 
 %changelog
+* Tue Dec 15 2026 Vasiliy Doylov <neko@altlinux.org> 1.2.1-alt1
+- Update to 1.2.1.
+
 * Fri Dec 12 2026 Ilya Sorochan <k0tran@altlinux.org> 1.0.1-alt2
 - NMU: add patch for fixing nix crate FTBFS on loongarch64.
 
