@@ -2,7 +2,7 @@
 %define shortname images
 
 Name: alterator-backend-%{shortname}
-Version: 0.1.0
+Version: 0.1.1
 Release: alt1
 
 Summary: Alterator backends for managing container images
@@ -21,7 +21,7 @@ BuildRequires: gettext-tools
 
 Requires: alterator-interface-%{shortname} = %EVR
 Requires: python3-module-alterator-backend-images = %EVR
-Requires: alterator-module-executor >= 0.1.29
+Requires: alterator-module-executor >= 0.1.36
 Requires: alterator-entry >= 0.2.0
 Requires: podman
 Requires: shadow-submap
@@ -104,6 +104,10 @@ fi
 
 
 %changelog
+* Mon Dec 14 2026 Pavel Khromov <hromovpi@altlinux.org> 0.1.1-alt1
+- Added:
+  + Include socket path in ListImages method output (tnx Maria Alexeeva).
+
 * Fri Nov 13 2026 Maria Alexeeva <alxvmr@altlinux.org> 0.1.0-alt1
 - Init build.
 

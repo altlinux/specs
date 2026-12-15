@@ -2,7 +2,7 @@
 %define short_name actl
 
 Name: alteratorctl
-Version: 0.4.3
+Version: 0.5.0
 Release: alt1
 
 Summary: CLI for alterator-explorer
@@ -14,18 +14,21 @@ BuildRequires(Pre): rpm-macros-cmake
 BuildRequires: cmake cmake-modules gcc glib2-devel libdbus-glib-devel libgio-devel libpcre2-devel
 BuildRequires: libffi-devel zlib-devel libmount-devel libblkid-devel libselinux-devel libtomlc99-devel libgumbo-devel
 BuildRequires: libpolkit-devel libjson-glib-devel
+BuildRequires: ctest dbus bash
 
 Requires: alterator-manager >= 0.1.32
-Requires: alterator-module-executor >= 0.1.29
-Requires: alterator-backend-packages >= 0.2.21
-Requires: alterator-backend-component >= 0.3.6
+Requires: alterator-module-executor >= 0.1.36-alt1
+Requires: alterator-backend-packages >= 0.2.24-alt1
+Requires: alterator-backend-component >= 0.3.7
+Requires: alterator-backend-images >= 0.1.0
 Requires: alterator-backend-browsing >= 0.1.0
 Requires: alterator-interface-edition >= 0.4.2
 Requires: alterator-interface-diag >= 0.1.5
 Requires: alterator-backend-systeminfo >= 0.4.3
 Requires: alterator-interface-service >= 0.2.1-alt2
 Requires: alterator-backend-source >= 0.1.6-alt1
-Requires: alt-components-base >= 0.10.9
+Requires: alt-components-base >= 0.10.16
+Requires: alterator-backend-images >= 0.1.1-alt1
 Requires: libtomlc99 polkit libjson-glib
 
 Source0: %name-%version.tar
@@ -40,8 +43,11 @@ A command line tool for using alterator DBus objects.
 %setup
 
 %build
-%cmake -DCMAKE_BUILD_TYPE=Release
+%cmake -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=ON
 %cmake_build
+
+%check
+ctest --test-dir "%_cmake__builddir" --output-on-failure
 
 %install
 %cmakeinstall_std
@@ -60,6 +66,21 @@ ln -s %_bindir/%name %buildroot%_bindir/%short_name
 %_datadir/fish/vendor_completions.d/%short_name.fish
 
 %changelog
+* Mon Dec 14 2026 Pavel Khromov <hromovpi@altlinux.org> 0.5.0-alt1
+- Added the images module for listing container images by owner and displaying
+  associated container details, with JSON output.
+- Added support for container images in component status, installation and
+  removal.
+- Speed up service parameter completion (thx Evgenii Sozonov).
+- Fix component status and installed package markers for RPM providers.
+- Keep the service list available when individual services are broken
+  (thx Andrey Alekseev).
+- Fix `services list command` and reading services parameters
+  (tnx Andrey Alekseev)
+- Fix handling of empty arrays and merging of enum parameter values in
+  services (thx Andrey Alekseev).
+- Require alterator-backend-packages >= 0.2.24 (thx Maria Alexeeva).
+
 * Wed Nov 11 2026 Maria Alexeeva <alxvmr@altlinux.org> 0.4.3-alt1
 - Fixed HTML output formatting (thx Pavel Khromov).
 
