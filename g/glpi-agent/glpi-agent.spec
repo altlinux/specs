@@ -1,6 +1,6 @@
 Name:    glpi-agent
-Version: 1.21
-Release: alt2
+Version: 1.22
+Release: alt1
 
 Summary: GLPI Agent
 License: GPL-2.0
@@ -146,6 +146,9 @@ find %buildroot -name .packlist -delete
 %dir %_logdir/glpi-agent
 
 %changelog
+* Tue Dec 15 2026 Andrey Cherepanov <cas@altlinux.org> 1.22-alt1
+- New version.
+
 * Thu Oct 29 2026 Andrey Cherepanov <cas@altlinux.org> 1.21-alt2
 - Create directory for logs (ALT #61255).
 
