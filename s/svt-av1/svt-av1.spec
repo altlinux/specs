@@ -1,6 +1,6 @@
 %define abiversion 4
 Name: svt-av1
-Version: 4.3.0
+Version: 4.3.1
 Release: alt1
 
 Summary: Scalable Video Technology for AV1 Encoder
@@ -14,9 +14,9 @@ Summary: Scalable Video Technology for AV1 Encoder
 # Source/App/DecApp/EbMD5Utility.*: PublicDomain
 License: BSD-3-Clause and MIT and ISC and ALT-Public-Domain
 Group: Video
-Url: https://gitlab.com/AOMediaCodec/SVT-AV1
+Url: https://github.com/AOMediaCodec/SVT-AV1
 
-# Source-url:        %url/-/archive/v%version/%name-%version.tar.bz2
+# Source-url: https://github.com/AOMediaCodec/SVT-AV1/archive/refs/tags/v%version.tar.gz
 Source: %name-%version.tar
 
 
@@ -128,6 +128,9 @@ help2man -N --help-option=-help --no-discard-stderr --version-string=%version %b
 %doc Docs
 
 %changelog
+* Tue Dec 15 2026 Vitaly Lipatov <lav@altlinux.ru> 4.3.1-alt1
+- New version 4.3.1
+
 * Mon Nov 02 2026 Vitaly Lipatov <lav@altlinux.ru> 4.3.0-alt1
 - New version 4.3.0
 - Replace BuildRequires: cmake with rpm-build-cmake.
