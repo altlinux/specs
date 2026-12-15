@@ -1,5 +1,5 @@
 Name: lanmessenger
-Version: 1.3.19
+Version: 1.3.39
 Release: alt1
 
 Summary: LAN Messenger for Windows, Mac, Linux
@@ -8,26 +8,28 @@ Group: Other
 
 Url: https://github.com/lanmessenger/lanmessenger
 Source: %name-%version.tar
-Patch0: %name-%version.patch
-Patch1: %name-alt-openssl1.1.patch
-Patch2: %name-alt-use-LIBDIR.patch
-Patch3: %name-alt-install-program.patch
-Packager: Andrey Cherepanov <cas@altlinux.org>
+Patch0: lanmessenger-alt-use-system-l10n.patch
+Patch1: lanmessenger-alt-dirs.patch
 
+BuildRequires: cmake
+BuildRequires: rpm-build-ninja
 BuildRequires: gcc-c++
-BuildRequires: qt5-base-devel
-BuildRequires: qt5-multimedia-devel
+BuildRequires: qt6-base-devel
+BuildRequires: qt6-multimedia-devel
+BuildRequires: qt6-tools
+BuildRequires: qt6-tools-devel
+BuildRequires: qt6-sql
+BuildRequires: qt6-translations
 BuildRequires: libssl-devel
+
+Provides: lmc = %EVR
 
 %description
 %summary
 
 %prep
 %setup
-%patch0 -p1
-%patch1 -p1
-%patch2 -p1
-%patch3 -p1
+%autopatch -p1
 %ifarch %e2k
 # strip UTF-8 BOM for lcc < 1.24
 find -type f -print0 -name '*.cpp' -o -name '*.hpp' -o -name '*.cc' -o -name '*.h' |
@@ -35,26 +37,34 @@ find -type f -print0 -name '*.cpp' -o -name '*.hpp' -o -name '*.cc' -o -name '*.
 %endif
 
 %build
-pushd lmcapp/src
-%qmake_qt5 LIBDIR=%_libdir
-%make_build
-popd
-pushd lmc/src
-%qmake_qt5
-%make_build
-popd
+%cmake -GNinja \
+       -DLMC_VERSION=%version \
+       -DLMC_RUNTIME_DIR=%_datadir/lmc \
+       -DLMC_QT_TRANSLATIONS_DIR=%_qt6_translationdir
+%ninja_build -C "%_cmake__builddir"
 
 %install
-%install_qt5 -C lmcapp/src
-%install_qt5 -C lmc/src
-rm -f %buildroot%_libdir/liblmcapp.so %buildroot%_qt5_libdatadir/liblmcapp.so
+%ninja_install -C "%_cmake__builddir"
+cp -a setup/linux/package/usr/* %buildroot%_prefix/
+rm -rf %buildroot%_libexecdir/debug
 
 %files
 %doc README.md
-%_bindir/lan-messenger
-%_libdir/liblmcapp.so.*
+%_bindir/*
+%_datadir/lmc
+%_desktopdir/*.desktop
+%_iconsdir/hicolor/*/*/*.png
+%_pixmapsdir/*.xpm
+%_datadir/metainfo/*.xml
 
 %changelog
+* Tue Dec 15 2026 Andrey Cherepanov <cas@altlinux.org> 1.3.39-alt1
+- New version.
+- Packaged menu item and icons.
+- Packaged localization (ALT #60331).
+- Packaged sound files (ALT #60332).
+- Built with Qt6.
+
 * Wed Nov 04 2026 Andrey Cherepanov <cas@altlinux.org> 1.3.19-alt1
 - New version.
 
