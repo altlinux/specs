@@ -9,7 +9,7 @@
 %endif
 
 Name: suricata
-Version: 8.0.8
+Version: 8.0.9
 Release: alt1
 
 Summary: Intrusion Detection System
@@ -148,6 +148,10 @@ useradd -r -g _suricata -c 'Suricata User' \
 %_datadir/%name
 
 %changelog
+* Tue Dec 15 2026 Andrey Cherepanov <cas@altlinux.org> 8.0.9-alt1
+- New version.
+- Security fixes (see ChangeLog).
+
 * Fri Oct 30 2026 Andrey Cherepanov <cas@altlinux.org> 8.0.8-alt1
 - New version.
 - Security fixes:
