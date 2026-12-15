@@ -1,7 +1,7 @@
 %define oname changefinder
 
 Name: python3-module-changefinder
-Version: 0.4
+Version: 0.5
 Release: alt1
 
 Summary: Online Change-Point Detection Library based on ChangeFinder Algorithm
@@ -45,6 +45,9 @@ Online Change-Point Detection Library based on ChangeFinder Algorithm.
 %python3_sitelibdir/%{pyproject_distinfo %oname}/
 
 %changelog
+* Tue Dec 15 2026 Vitaly Lipatov <lav@altlinux.ru> 0.5-alt1
+- new version 0.5
+
 * Tue Nov 03 2026 Vitaly Lipatov <lav@altlinux.ru> 0.4-alt1
 - new version 0.4
 - switch to pyproject build and run upstream tests
