@@ -1,5 +1,5 @@
 Name: bcachefs-tools
-Version: 1.39.7
+Version: 1.40.1
 Release: alt1
 
 Summary: Userspace tools and docs for bcachefs
@@ -13,6 +13,7 @@ ExclusiveArch: aarch64 x86_64
 Source0: %name-%version.tar
 Source1: crates.tar
 
+BuildRequires: jq
 BuildRequires: clang-devel
 BuildRequires: rust-bindgen rust-cargo /proc
 BuildRequires: pkgconfig(blkid)
@@ -29,11 +30,22 @@ BuildRequires: pkgconfig(systemd)
 BuildRequires: pkgconfig(dracut)
 BuildRequires: libaio-devel
 
+%package -n kernel-source-bcachefs
+Summary: bcachefs kernel source
+Group: Development/Kernel
+BuildArch: noarch
+
 %description
-Userspace tools and docs for bcachefs.
 Bcachefs is an advanced new filesystem for Linux, with an emphasis
 on reliability and robustness and the complete set of features
 one would expect from a modern filesystem.
+This package contains userspace tools and docs for bcachefs.
+
+%description -n kernel-source-bcachefs
+Bcachefs is an advanced new filesystem for Linux, with an emphasis
+on reliability and robustness and the complete set of features
+one would expect from a modern filesystem.
+This package contains kernel source for bcachefs.
 
 %prep
 %setup -a1
@@ -49,6 +61,8 @@ echo %version > .version
 %install
 %make_install PREFIX=%_prefix ROOT_SBINDIR=%_sbindir DESTDIR=%buildroot install
 rm -rf %buildroot%_datadir/initramfs-tools
+mkdir -p %buildroot%_usrsrc/kernel/sources
+tar c -C %buildroot%_usrsrc --file %buildroot%_usrsrc/kernel/sources/bcachefs-%version.tar bcachefs-%version
 rm -rf %buildroot%_usrsrc/bcachefs-%version
 
 %files
@@ -76,7 +90,13 @@ rm -rf %buildroot%_usrsrc/bcachefs-%version
 
 %_man8dir/bcachefs.8*
 
+%files -n kernel-source-bcachefs
+%_usrsrc/kernel/sources/bcachefs-%version.tar
+
 %changelog
+* Mon Dec 14 2026 Sergey Bolshakov <sbolshakov@altlinux.org> 1.40.1-alt1
+- 1.40.1 released
+
 * Mon Oct 05 2026 Sergey Bolshakov <sbolshakov@altlinux.org> 1.39.7-alt1
 - 1.39.7 released
 
