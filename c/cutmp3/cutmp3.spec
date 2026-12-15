@@ -1,8 +1,7 @@
-# Unpackaged files in buildroot should terminate build
 %define _unpackaged_files_terminate_build 1
 
 Name: cutmp3
-Version: 4.0
+Version: 4.0.1
 Release: alt1
 
 Summary: small console editor mp3 files without quality loss
@@ -42,6 +41,9 @@ segment with 'a' and 'b' and save the segment with 's'.
 %_man1dir/%name.1.*
 
 %changelog
+* Wed Dec 16 2026 Aleksandr Shamaraev <shad@altlinux.org> 4.0.1-alt1
+- 4.0 -> 4.0.1
+
 * Mon Aug 10 2026 Aleksandr Shamaraev <shad@altlinux.org> 4.0-alt1
 - 3.0.3 -> 4.0
 
