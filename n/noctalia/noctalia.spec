@@ -3,7 +3,7 @@
 %def_with check
 
 Name: noctalia
-Version: 5.6.0
+Version: 5.8.0
 Release: alt1
 
 Summary: A sleek, customizable desktop shell crafted for Wayland
@@ -21,6 +21,8 @@ Patch0: %name-%version-alt.patch
 Requires: pipewire
 Requires: wireplumber
 Requires: git-core
+# libical 4.0.8 needs zone.tab to resolve calendar TZIDs (ALT #46672).
+Requires: tzdata-zonetab-legacy
 
 BuildRequires(pre): rpm-macros-meson
 BuildRequires: meson ninja-build gcc-c++
@@ -67,9 +69,12 @@ BuildRequires: pkgconfig(wireplumber-0.5)
 BuildRequires: pkgconfig(xkbcommon)
 
 %if_with check
+# for tests: polkit_agent and url_open use dbus-run-session
+BuildRequires: dbus
 # for tests: annotation_raster needs a real "Sans" font
 BuildRequires: fonts-ttf-dejavu
 BuildRequires: pipewire
+BuildRequires: tzdata-zonetab-legacy
 %endif
 
 %add_findreq_skiplist %_datadir/noctalia/assets/templates/*/*.sh
@@ -135,6 +140,12 @@ install -Dm640 %SOURCE2 %buildroot%_sysconfdir/pam.d/noctalia
 %_userunitdir/noctalia.service
 
 %changelog
+* Mon Dec 14 2026 Egor Ignatov <egori@altlinux.org> 5.8.0-alt1
+- New version 5.8.0.
+
+* Tue Dec 08 2026 Egor Ignatov <egori@altlinux.org> 5.7.0-alt1
+- New version 5.7.0.
+
 * Mon Nov 23 2026 Egor Ignatov <egori@altlinux.org> 5.6.0-alt1
 - New version 5.6.0.
 
