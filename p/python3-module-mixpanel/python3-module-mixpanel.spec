@@ -1,7 +1,7 @@
 %define pypi_name mixpanel
 
 Name: python3-module-mixpanel
-Version: 5.4.1
+Version: 5.6.0
 Release: alt1
 
 Summary: Official Mixpanel library for Python
@@ -47,6 +47,9 @@ rm -rv %buildroot%python3_sitelibdir/%pypi_name/flags/test_*.py
 %python3_sitelibdir/%{pyproject_distinfo %pypi_name}/
 
 %changelog
+* Tue Dec 15 2026 Vitaly Lipatov <lav@altlinux.ru> 5.6.0-alt1
+- new version 5.6.0
+
 * Sat Oct 31 2026 Vitaly Lipatov <lav@altlinux.ru> 5.4.1-alt1
 - new version 5.4.1
 
