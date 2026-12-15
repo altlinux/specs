@@ -1,11 +1,10 @@
 %define _libexecdir %_prefix/libexec
 %define sover 0
-%define soverwl 0.20
 
 %def_disable clang
 
 Name: treeland
-Version: 0.12.0
+Version: 0.12.4
 Release: alt1
 
 Summary: Wayland compositor for DDE
@@ -22,7 +21,7 @@ Patch: %name-%version-%release.patch
 BuildRequires(pre): rpm-macros-dqt6 rpm-build-ninja patchelf
 # Automatically added by buildreq on Mon Jul 27 2026
 # optimized out: cmake cmake-modules dqt6-base-common dqt6-base-devel dqt6-tools dtk6core gcc-c++ glibc-kernheaders-generic glibc-kernheaders-x86 hwdata libX11-devel libcairo-gobject libcap-ng libcdio-paranoia libcrypt-devel libddm-common-devel libddm-common0 libdisplay-info libdouble-conversion3 libdqt6-core libdqt6-dbus libdqt6-gui libdqt6-network libdqt6-opengl libdqt6-qml libdqt6-qmlmeta libdqt6-qmlmodels libdqt6-qmlworkerscript libdqt6-quick libdqt6-quickcontrols2 libdqt6-quicktemplates2 libdqt6-remoteobjects libdqt6-shadertools libdqt6-test libdqt6-waylandclient libdqt6-xml libdtk6core-devel libdtk6gui-devel libdtk6log-devel libgcc15-devel libgdk-pixbuf libglvnd-devel libgpg-error libopencore-amrnb0 libopencore-amrwb0 libp11-kit librabbitmq-c4 libraw1394-11 libsasl2-3 libspirv-tools0 libstdc++-devel libudev-devel libwayland-client libwayland-client-devel libwayland-cursor libwayland-cursor-devel libwayland-egl libwayland-server libx265-216 libxcb-devel libxcb-render-util libxcbutil-icccm libxkbcommon-devel ninja-build ocl-icd pipewire-jack-libs pipewire-libs pkg-config python3 python3-base samba-common-libs sh5 vulkan-headers wayland-devel xorg-proto-devel
-BuildRequires: ddm-devel dqt6-declarative-devel dqt6-remoteobjects-devel dqt6-shadertools-devel dqt6-tools-devel dqt6-wayland-devel dqt6-httpserver-devel dqt6-websockets-devel dtk6-common-devel glslang libXau-devel libdisplay-info-devel libdqt6-concurrent libdqt6-qmlcompiler libdqt6-quicktest libdrm-devel libdtk6declarative-devel libdtk6systemsettings-devel libgbm-devel libinput-devel liblcms2-devel libmpv-devel libpam-devel libpixman-devel libseat1-devel libsystemd-devel libvulkan-devel libwayland-egl-devel libwayland-server-devel libxcb-render-util-devel libxcbutil-errors-devel libxcbutil-icccm-devel libliftoff-devel treeland-protocols wayland-protocols wlr-protocols
+BuildRequires: ddm-devel dqt6-declarative-devel dqt6-remoteobjects-devel dqt6-shadertools-devel dqt6-tools-devel dqt6-wayland-devel dqt6-httpserver-devel dqt6-websockets-devel dtk6-common-devel glslang libXau-devel libdisplay-info-devel libdqt6-concurrent libdqt6-qmlcompiler libdqt6-quicktest libdrm-devel libdtk6declarative-devel libdtk6systemsettings-devel libgbm-devel libinput-devel liblcms2-devel libmpv-devel libpam-devel libpixman-devel libseat1-devel libsystemd-devel libvulkan-devel libwayland-egl-devel libwayland-server-devel libxcb-render-util-devel libxcbutil-errors-devel libxcbutil-icccm-devel libliftoff-devel treeland-protocols wayland-protocols wlr-protocols libdde-wlroots-devel dbus
 BuildRequires: hwdata-devel xorg-xwayland-devel
 %if_enabled clang
 BuildRequires: clang-devel lld-devel
@@ -109,23 +108,6 @@ Group: Development/C++
 %description -n libdwaylibserver-devel
 This package provides development files for waylibserver.
 
-%package -n libdwaylib-wlroots%soverwl
-Summary: waylib-wlroots library for %name
-Group: System/Libraries
-
-%description -n libdwaylib-wlroots%soverwl
-This package provides waylib-wlroots library for %name.
-
-%package -n libdwaylib-wlroots-devel
-Summary: Development files for waylib-wlroots library
-Group: Development/C++
-Provides: libdwaylib-devel = %EVR
-Obsoletes: libdwaylib-devel < %EVR
-
-%description -n libdwaylib-wlroots-devel
-This package provides development files for
-waylib-wlroots library.
-
 %prep
 %setup
 %autopatch -p1
@@ -136,7 +118,6 @@ sed -i 's|${TREELAND_DATA_DIR}/qml|%_dqt6_qmldir|' \
 sed -e 's|CMAKE_INSTALL_LIBDIR|DCMAKE_INSTALL_LIBDIR|g;' \
     -e 's|CMAKE_INSTALL_INCLUDEDIR|DCMAKE_INSTALL_INCLUDEDIR|g;' \
     -i $(find ./waylib -name 'CMakeLists.txt' -o -name '*.cmake') \
-    -i $(find ./qwlroots -name 'CMakeLists.txt' -o -name '*.cmake') \
     -i $(find ./wlroots -name 'CMakeLists.txt' -o -name '*.cmake')
 
 %build
@@ -184,6 +165,12 @@ patchelf %buildroot%_libdir/libtreeland-protocol-capture-v1.so.%sover --add-need
 %_libdir/treeland/plugins/
 %dir %_datadir/treeland/
 %dir %_datadir/treeland/translations
+%_datadir/bash-completion/completions/treeland-debug
+%_datadir/zsh/site-functions/_treeland-debug
+%_datadir/fish/vendor_completions.d/treeland-debug.fish
+%_datadir/bash-completion/completions/treeland-debug-categories.txt
+%_datadir/zsh/site-functions/treeland-debug-categories.txt
+%_datadir/fish/vendor_completions.d/treeland-debug-categories.txt
 
 %files data
 %dir %_datadir/dsg/
@@ -213,6 +200,7 @@ patchelf %buildroot%_libdir/libtreeland-protocol-capture-v1.so.%sover --add-need
 %_includedir/treeland/modules/
 %_includedir/treeland/common/
 %_libdir/cmake/treeland/
+%_dqt6_libdir/cmake/Waylib/
 
 %files -n libdwaylibserver%sover
 %_dqt6_libdir/libwaylibserver.so.%{sover}*
@@ -223,17 +211,12 @@ patchelf %buildroot%_libdir/libtreeland-protocol-capture-v1.so.%sover --add-need
 %_dqt6_libdir/cmake/WaylibServer/
 %_dqt6_libdir/pkgconfig/waylibserver.pc
 
-%files -n libdwaylib-wlroots%soverwl
-%_dqt6_libdir/libwaylib-wlroots.so.%{soverwl}*
-
-%files -n libdwaylib-wlroots-devel
-%_dqt6_headerdir/wlr/
-%_dqt6_headerdir/*.h
-%_dqt6_libdir/libwaylib-wlroots.so
-%_dqt6_libdir/cmake/Waylib/
-%_dqt6_libdir/pkgconfig/waylib-wlroots.pc
-
 %changelog
+* Tue Dec 15 2026 Leontiy Volodin <lvol@altlinux.org> 0.12.4-alt1
+- New version 0.12.4.
+- Subpackages:
+  + Obsoleted libdwaylib-wlroots-devel.
+
 * Thu Nov 19 2026 Leontiy Volodin <lvol@altlinux.org> 0.12.0-alt1
 - New version 0.12.0.
 - Used the wallpaper factory executable from the build tree.
