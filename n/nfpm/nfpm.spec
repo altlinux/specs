@@ -1,5 +1,5 @@
 Name:    nfpm
-Version: 2.49.0
+Version: 2.49.2
 Release: alt1
 
 Summary: Simple deb, rpm, apk and arch linux packager written in Go
@@ -99,6 +99,9 @@ mkdir -p %buildroot%_datadir/zsh_completion.d/
 %_datadir/zsh_completion.d/_%name
 
 %changelog
+* Tue Dec 15 2026 Sergey Palcheh <minergenon@altlinux.org> 2.49.2-alt1
+- new version 2.49.2
+
 * Fri Nov 13 2026 Sergey Palcheh <minergenon@altlinux.org> 2.49.0-alt1
 - new version 2.49.0
 
