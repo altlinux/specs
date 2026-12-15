@@ -4,7 +4,7 @@
 %def_with check
 
 Name: python3-module-%oname
-Version: 1.0.5
+Version: 1.1.1
 Release: alt1
 
 Summary: Makes working with XML feel like you are working with JSON
@@ -48,6 +48,9 @@ are working with JSON.
 %python3_sitelibdir/*
 
 %changelog
+* Tue Dec 15 2026 Vitaly Lipatov <lav@altlinux.ru> 1.1.1-alt1
+- New version 1.1.1.
+
 * Tue Dec 08 2026 Vitaly Lipatov <lav@altlinux.ru> 1.0.5-alt1
 - New version 1.0.5.
 
