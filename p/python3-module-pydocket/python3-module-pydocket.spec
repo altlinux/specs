@@ -6,8 +6,8 @@
 %def_without check
 
 Name: python3-module-%pypi_name
-Version: 0.28.0
-Release: alt2
+Version: 0.36.1
+Release: alt1
 
 Summary: A distributed background task system for Python functions
 License: MIT
@@ -24,9 +24,6 @@ Patch0: %name-%version-alt.patch
 %pyproject_configure_with_check_filter codespell
 %pyproject_configure_with_check_filter loq
 %pyproject_configure_with_check_filter pytest-flakefinder
-# requires opentelemetry-api >= 1.45.1, sisyphus one (1.44.0) needs an update
-# https://bugzilla.altlinux.org/61658
-%pyproject_configure_without_low_version opentelemetry-api
 %pyproject_configure_pypi_package
 BuildRequires(pre): rpm-build-pyproject >= 0.3.0
 %if_with check
@@ -63,6 +60,9 @@ cd python
 %python3_sitelibdir/%{pyproject_distinfo %pypi_name}/
 
 %changelog
+* Tue Dec 15 2026 Anton Zhukharev <ancieg@altlinux.org> 0.36.1-alt1
+- Updated to 0.36.1.
+
 * Mon Nov 23 2026 Stanislav Levin <slev@altlinux.org> 0.28.0-alt2
 - Resynced deps to get Python requirement.
 

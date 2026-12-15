@@ -5,8 +5,8 @@
 %def_with check
 
 Name: python3-module-%pypi_name
-Version: 0.6.1
-Release: alt2
+Version: 0.7.0
+Release: alt1
 
 Summary: Async dependency injection for Python functions
 License: MIT
@@ -54,6 +54,9 @@ when the function runs. No ceremony, no container, no configuration.
 %python3_sitelibdir/%{pyproject_distinfo %pypi_name}/
 
 %changelog
+* Tue Dec 15 2026 Anton Zhukharev <ancieg@altlinux.org> 0.7.0-alt1
+- Updated to 0.7.0.
+
 * Mon Nov 23 2026 Stanislav Levin <slev@altlinux.org> 0.6.1-alt2
 - Resynced deps to get Python requirement.
 
