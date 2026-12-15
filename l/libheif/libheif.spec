@@ -1,6 +1,6 @@
 Name: libheif
 Version: 1.23.7
-Release: alt1
+Release: alt2
 
 Summary: HEIF file format decoder and encoder
 License: LGPLv3
@@ -12,12 +12,10 @@ Packager: Valery Inozemtsev <shrek@altlinux.ru>
 Source: %name-%version.tar
 Patch: %name-%version-alt.patch
 
-BuildRequires: cmake ctest gcc-c++ libde265-devel libjpeg-devel libpng-devel libtiff-devel libwebp-devel libgdk-pixbuf-devel libaom-devel
-BuildRequires: libkvazaar-devel libopenjpeg2.0-devel openjpeg-tools2.0 libavcodec-devel libopenh264-devel libsvt-av1-devel libx265-devel
-BuildRequires: libaom-tools libx264-devel zlib-devel libwebp-devel libvvdec-devel libvvenc-devel libuvg266-devel
-%ifnarch %e2k
-BuildRequires: librav1e-devel libdav1d-devel
-%endif
+BuildRequires: rpm-build-cmake ctest gcc-c++
+BuildRequires: libjpeg-devel libpng-devel libtiff-devel libwebp-devel libgdk-pixbuf-devel zlib-devel
+BuildRequires: libopenh264-devel libde265-devel libx265-devel libvvdec-devel libvvenc-devel libx264-devel
+BuildRequires: libaom-devel libaom-tools libopenjpeg2.0-devel openjpeg-tools2.0 libopenjph-devel
 
 %description
 HEIF is a new image file format employing HEVC (h.265) image coding for the
@@ -41,37 +39,41 @@ sed -i 's/-Werror/-Wno-error/g' CMakeLists.txt
 %cmake \
 	-DWITH_UNCOMPRESSED_CODEC=ON \
 	-DPLUGIN_DIRECTORY=%_libdir/libheif/plugins \
-	-DWITH_OpenH264_DECODER=ON \
-	-DWITH_X265_PLUGIN=ON \
-	-DWITH_FFMPEG_DECODER=ON \
-	-DWITH_FFMPEG_DECODER_PLUGIN=ON \
-	-DWITH_AOM_DECODER_PLUGIN=ON \
-	-DWITH_AOM_ENCODER_PLUGIN=ON \
-	-DWITH_DAV1D=ON \
-	-DWITH_DAV1D_PLUGIN=ON \
-	-DWITH_RAV1E=ON \
-	-DWITH_RAV1E_PLUGIN=ON \
-	-DWITH_JPEG_DECODER=ON \
-	-DWITH_JPEG_DECODER_PLUGIN=ON \
-	-DWITH_JPEG_ENCODER=ON \
-	-DWITH_JPEG_ENCODER_PLUGIN=ON \
-	-DWITH_KVAZAAR=ON \
-	-DWITH_KVAZAAR_PLUGIN=ON \
+	-DWITH_LIBDE265=ON \
 	-DWITH_LIBDE265_PLUGIN=ON \
-	-DWITH_LIBSHARPYUV=ON \
-	-DWITH_OpenJPEG_DECODER=ON \
-	-DWITH_OpenJPEG_DECODER_PLUGIN=ON \
-	-DWITH_OpenJPEG_ENCODER=ON \
-	-DWITH_OpenJPEG_ENCODER_PLUGIN=ON \
-	-DWITH_SvtEnc=ON \
-	-DWITH_SvtEnc_PLUGIN=ON \
-	-DWITH_LIBSHARPYUV=ON \
+	-DWITH_X265_PLUGIN=ON \
+	-DWITH_AOM_DECODER=ON \
+	-DWITH_AOM_DECODER_PLUGIN=ON \
+	-DWITH_AOM_ENCODER=ON \
+	-DWITH_AOM_ENCODER_PLUGIN=ON \
 	-DWITH_VVDEC=ON \
 	-DWITH_VVDEC_PLUGIN=ON \
 	-DWITH_VVENC=ON \
 	-DWITH_VVENC_PLUGIN=ON \
-	-DWITH_UVG266=ON \
-	-DWITH_UVG266_PLUGIN=ON
+	-DWITH_OpenH264_DECODER=ON \
+	-DWITH_OpenH264_DECODER_PLUGIN=ON \
+	-DWITH_X264=ON \
+	-DWITH_X264_PLUGIN=ON \
+	-DWITH_JPEG_DECODER=ON \
+	-DWITH_JPEG_DECODER_PLUGIN=ON \
+	-DWITH_OPENJPH_DECODER=ON \
+	-DWITH_OPENJPH_DECODER_PLUGIN=ON \
+	-DWITH_JPEG_ENCODER=ON \
+	-DWITH_JPEG_ENCODER_PLUGIN=ON \
+	-DWITH_OpenJPEG_DECODER=ON \
+	-DWITH_OpenJPEG_DECODER_PLUGIN=ON \
+	-DWITH_OpenJPEG_ENCODER=ON \
+	-DWITH_OpenJPEG_ENCODER_PLUGIN=ON \
+	-DWITH_OPENJPH_ENCODER=ON \
+	-DWITH_OPENJPH_ENCODER_PLUGIN=ON \
+	-DWITH_LIBSHARPYUV=ON \
+	-DWITH_WEBCODECS=OFF \
+	-DWITH_FFMPEG_DECODER=OFF \
+	-DWITH_KVAZAAR=OFF \
+	-DWITH_RAV1E=OFF \
+	-DWITH_DAV1D=OFF \
+	-DWITH_UVG266=OFF \
+	-DWITH_SvtEnc=OFF
 
 %cmake_build
 
@@ -96,6 +98,9 @@ sed -i 's/-Werror/-Wno-error/g' CMakeLists.txt
 %_pkgconfigdir/%name.pc
 
 %changelog
+* Mon Nov 30 2026 Valery Inozemtsev <shrek@altlinux.ru> 1.23.7-alt2
+- unnecessary libraries have been disabled
+
 * Tue Oct 27 2026 Valery Inozemtsev <shrek@altlinux.ru> 1.23.7-alt1
 - 1.23.7
 
