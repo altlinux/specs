@@ -8,7 +8,7 @@
 Name: cura
 Epoch: 1
 Version: 5.14.1
-Release: alt1
+Release: alt2
 
 Summary: 3D printer / slicing GUI
 License: LGPL-3.0-or-later
@@ -29,6 +29,7 @@ BuildArch: noarch
 BuildRequires(pre): rpm-macros-python3
 BuildRequires(pre): rpm-macros-cmake
 BuildRequires: rpm-build-python3
+BuildRequires: rpm-build-cmake
 BuildRequires: cmake
 BuildRequires: Uranium >= %version
 %if_with check
@@ -66,6 +67,7 @@ rm -r resources/themes/*/fonts
 
 %build
 %cmake \
+    -DPython_SITELIB_LOCAL=%python3_sitelibdir \
     -DLIB_SUFFIX= \
     -DCURA_NO_INSTALL_PLUGINS=3DConnexion,SentryLogger
 %cmake_build
@@ -107,6 +109,10 @@ install -pD -m644 resources/images/%name-icon-32.png \
 %_iconsdir/hicolor/*/apps/%name-icon.png
 
 %changelog
+* Tue Dec 15 2026 Valery Zabrovsky <brow@altlinux.org> 1:5.14.1-alt2
+- Set module install dir externally from Python macros.
+- Add BR: rpm-build-cmake.
+
 * Mon Dec 07 2026 Valery Zabrovsky <brow@altlinux.org> 1:5.14.1-alt1
 - New version 5.14.1.
 

@@ -7,7 +7,7 @@
 
 Name: Uranium
 Version: 5.14.1
-Release: alt1
+Release: alt2
 
 Summary: A Python framework for building 3D printing desktop applications
 License: LGPL-3.0-or-later
@@ -21,6 +21,7 @@ Patch: %name-%version-%release.patch
 BuildRequires(pre): rpm-macros-python3
 BuildRequires(pre): rpm-macros-cmake
 BuildRequires: rpm-build-python3
+BuildRequires: rpm-build-cmake
 BuildRequires: cmake
 BuildRequires: %_bindir/msgmerge
 %if_with check
@@ -50,6 +51,7 @@ sed -i 's|qsb |qsb-qt6 |g' scripts/compile-shaders
 
 %build
 %cmake \
+    -DPython_SITELIB_LOCAL=%python3_sitelibdir \
     -DLIB_SUFFIX= \
     -DUM_NO_INSTALL_PLUGINS=UpdateChecker
 %cmake_build
@@ -64,7 +66,7 @@ sed -i 's|qsb |qsb-qt6 |g' scripts/compile-shaders
 
 %files -f uranium.lang
 %doc LICENSE README.md
-%python3_sitelibdir/*
+%python3_sitelibdir/UM
 %_libexecdir/uranium
 %_datadir/uranium
 %_datadir/cmake/Modules/*
@@ -77,6 +79,10 @@ if st and st.type == "link" then
 end
 
 %changelog
+* Tue Dec 15 2026 Valery Zabrovsky <brow@altlinux.org> 5.14.1-alt2
+- Set module install dir externally from Python macros.
+- Add BR: rpm-build-cmake.
+
 * Mon Dec 07 2026 Valery Zabrovsky <brow@altlinux.org> 5.14.1-alt1
 - New version 5.14.1.
 
