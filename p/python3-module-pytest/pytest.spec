@@ -5,7 +5,7 @@
 %def_with check
 
 Name: python3-module-%pypi_name
-Version: 9.0.3
+Version: 9.1.1
 Release: alt1
 Summary: Python test framework
 License: MIT
@@ -83,6 +83,9 @@ export TERM=xterm
 %_bindir/pytest-3
 
 %changelog
+* Mon Jun 22 2026 Stanislav Levin <slev@altlinux.org> 9.1.1-alt1
+- 9.0.3 -> 9.1.1.
+
 * Wed Apr 08 2026 Stanislav Levin <slev@altlinux.org> 9.0.3-alt1
 - 9.0.2 -> 9.0.3 (fixes: CVE-2025-71176).
 
