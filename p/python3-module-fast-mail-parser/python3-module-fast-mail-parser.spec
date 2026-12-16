@@ -5,7 +5,7 @@
 %def_with check
 
 Name: python3-module-%pypi_name
-Version: 0.3.0
+Version: 0.10.0
 Release: alt1
 
 Summary: Very fast Python library for .eml files parsing
@@ -16,45 +16,46 @@ Vcs: https://github.com/namecheap/fast_mail_parser
 
 Source0: %name-%version.tar
 Source1: %name-%version-vendor.tar
-Source2: config.toml
-Source3: %pyproject_deps_config_name
+Source2: cargo-config.toml
+Patch: %name-%version-alt.patch
 
-# manually manage runtime dependencies with metadata
-AutoReq: yes, nopython3
-%pyproject_runtimedeps_metadata
-BuildRequires(pre): rpm-build-pyproject
-%pyproject_builddeps_build
-BuildRequires: /proc
+%pyproject_configure_with_limited_api
+%pyproject_configure_with_check_filter pytest-benchmark
+%pyproject_configure_pypi_package
+BuildRequires(pre): rpm-build-pyproject >= 0.3.0
 BuildRequires: rust-cargo
-BuildRequires: python3-dev
-%if_with check
-%pyproject_builddeps_metadata_extra test
-%endif
 
 %description
 %summary.
 
 %prep
 %setup -a1
-install -v %SOURCE2 .cargo/config.toml
-%pyproject_deps_resync_build
-%pyproject_deps_resync_metadata
+%autopatch -p1
+[ -d .cargo ] || mkdir .cargo
+cat %_sourcedir/cargo-config.toml >> .cargo/config.toml
+%pyproject_setup_deps
 
 %build
+export CARGO_PROFILE_RELEASE_CODEGEN_UNITS=1
+export CARGO_PROFILE_RELEASE_OPT_LEVEL=3
+export CARGO_PROFILE_RELEASE_DEBUG=true
+export CARGO_PROFILE_RELEASE_STRIP=none
+export CARGO_PROFILE_RELEASE_LTO=thin
 %pyproject_build
 
 %install
 %pyproject_install
 
 %check
-rm -rf fast_mail_parser  # remove to not use in tests (no compiled part)
-%pyproject_run_pytest -vra
+%pyproject_run -- pytest -vra --import-mode=importlib --ignore tests/benchmark
 
 %files
-%doc Readme.md
 %python3_sitelibdir/%mod_name/
 %python3_sitelibdir/%{pyproject_distinfo %pypi_name}/
 
 %changelog
+* Wed Dec 16 2026 Anton Zhukharev <ancieg@altlinux.org> 0.10.0-alt1
+- Updated to 0.10.0.
+
 * Fri Mar 06 2026 Anton Zhukharev <ancieg@altlinux.org> 0.3.0-alt1
 - Packaged for ALT Sisyphus.
