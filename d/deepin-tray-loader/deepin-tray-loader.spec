@@ -3,7 +3,7 @@
 %define _libexecdir %_prefix/libexec
 
 Name: deepin-tray-loader
-Version: 6.2.2
+Version: 6.3.0
 Release: alt1
 
 Summary: Tray plugins that integrated into task bar for DDE
@@ -18,7 +18,7 @@ Source: %repo-%version.tar
 Patch: %name-%version-%release.patch
 
 BuildRequires(pre): rpm-build-ninja rpm-macros-dqt6
-BuildRequires: gcc-c++ deepin-extra-cmake-modules dqt6-base-devel dqt6-declarative-devel dqt6-tools-devel dqt6-svg-devel dtk6-common-devel libdtk6widget-devel libxcbutil-image-devel libxcbutil-devel libXtst-devel libxcbutil-icccm-devel libXcursor-devel libudev-devel libcups-devel libgio-devel dkf6-kwindowsystem-devel wayland-protocols
+BuildRequires: gcc-c++ deepin-extra-cmake-modules dqt6-base-devel dqt6-declarative-devel dqt6-tools-devel dqt6-svg-devel dtk6-common-devel libdtk6widget-devel libxcbutil-image-devel libxcbutil-devel libXtst-devel libxcbutil-icccm-devel libXcursor-devel libudev-devel libcups-devel libgio-devel dkf6-kwindowsystem-devel wayland-protocols libgtest-devel
 BuildRequires: dqt6-wayland-devel libwayland-egl-devel libwayland-server-devel
 BuildRequires: vulkan-headers libdqt6-concurrent libdqt6-quick libdqt6-test
 
@@ -149,6 +149,9 @@ export ECM_DIR=%_datadir/DDE-ECM
 %_pkgconfigdir/dde-dock.pc
 
 %changelog
+* Wed Dec 16 2026 Leontiy Volodin <lvol@altlinux.org> 6.3.0-alt1
+- New version 6.3.0.
+
 * Tue Dec 08 2026 Leontiy Volodin <lvol@altlinux.org> 6.2.2-alt1
 - New version 6.2.2.
 

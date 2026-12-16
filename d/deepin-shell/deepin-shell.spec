@@ -4,7 +4,7 @@
 %def_without clang
 
 Name: deepin-shell
-Version: 6.2.2
+Version: 6.3.0
 Release: alt1
 
 Summary: Plugins for DDE
@@ -191,6 +191,9 @@ patchelf %buildroot%_dqt6_qmldir/org/deepin/ds/dock/libdock-plugin.so --add-need
 %_includedir/dde-shell/dock/*.h
 
 %changelog
+* Wed Dec 16 2026 Leontiy Volodin <lvol@altlinux.org> 6.3.0-alt1
+- New version 6.3.0.
+
 * Wed Dec 09 2026 Leontiy Volodin <lvol@altlinux.org> 6.2.2-alt1
 - New version 6.2.2.
 
