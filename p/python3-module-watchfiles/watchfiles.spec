@@ -1,6 +1,6 @@
 Name: python3-module-watchfiles
 Version: 1.3.0
-Release: alt1
+Release: alt2
 
 Summary: Simple, modern file watching and code reload in python.
 License: MIT
@@ -51,6 +51,9 @@ rm -rf watchfiles
 %python3_sitelibdir/watchfiles-%version.dist-info
 
 %changelog
+* Wed Dec 16 2026 Sergey Bolshakov <sbolshakov@altlinux.org> 1.3.0-alt2
+- fixed build with pytest >= 9.1: backported upstream test fix (fe87d8a)
+
 * Tue Oct 06 2026 Sergey Bolshakov <sbolshakov@altlinux.org> 1.3.0-alt1
 - 1.3.0 released
 
