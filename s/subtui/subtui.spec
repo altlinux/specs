@@ -1,13 +1,13 @@
 %global _unpackaged_files_terminate_build 1
-%global commit_hash e5702ad
+%global commit_hash a31f2dd
 
 Name: subtui
-Version: 2.14.3
+Version: 2.15.0
 Release: alt1
 Summary: A lightweight Subsonic TUI music player
 License: MIT
 Group: Sound
-Url: https://github.com/MattiaPun/SubTUI
+URL: https://github.com/MattiaPun/SubTUI
 VCS: https://github.com/MattiaPun/SubTUI
 
 Source: %name-%version.tar
@@ -39,6 +39,9 @@ install -Dm 0755 %name %buildroot%_bindir/%name
 %_bindir/%name
 
 %changelog
+* Wed Dec 16 2026 Alexander Makeenkov <amakeenk@altlinux.org> 2.15.0-alt1
+- Updated to version 2.15.0.
+
 * Sat May 23 2026 Alexander Makeenkov <amakeenk@altlinux.org> 2.14.3-alt1
 - Updated to version 2.14.3.
 
