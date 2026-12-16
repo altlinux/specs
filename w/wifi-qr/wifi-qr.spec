@@ -1,7 +1,7 @@
 %define _unpackaged_files_terminate_build 1
 
 Name: wifi-qr
-Version: 0.4
+Version: 0.5
 Release: alt1
 
 Summary: Wi-Fi password share via QR codes
@@ -55,5 +55,8 @@ install -m 644 wifi-qr.1 %buildroot%_man1dir/
 %_datadir/metainfo/wifi-qr.metainfo.xml
 
 %changelog
+* Wed Dec 16 2026 Nikolay Strelkov <snk@altlinux.org> 0.5-alt1
+- New version 0.5.
+
 * Sun Dec 07 2025 Nikolay Strelkov <snk@altlinux.org> 0.4-alt1
 - Initial build for Sisyphus

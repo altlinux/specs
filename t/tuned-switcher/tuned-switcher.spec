@@ -5,8 +5,8 @@
 %def_with check
 
 Name: tuned-switcher
-Version: 1.1.3
-Release: alt2
+Version: 1.1.4
+Release: alt1
 
 Summary: Simple utility to manipulate the Tuned service
 License: GPL-3.0-or-later
@@ -83,6 +83,9 @@ Currently supported features:
 %_datadir/metainfo/%{appname}.metainfo.xml
 
 %changelog
+* Wed Dec 16 2026 Nikolay Strelkov <snk@altlinux.org> 1.1.4-alt1
+- New version 1.1.4.
+
 * Sun Nov 01 2026 Nikolay Strelkov <snk@altlinux.org> 1.1.3-alt2
 - Spec refined.
 
