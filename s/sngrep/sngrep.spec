@@ -1,5 +1,5 @@
 Name: sngrep
-Version: 1.10.0
+Version: 1.10.1
 Release: alt1
 
 Summary: sngrep is a tool for displaying SIP calls message flows from terminal
@@ -46,6 +46,9 @@ as PCAP viewer.
 %doc LICENSE.OpenSSL
 
 %changelog
+* Wed Dec 16 2026 Ilya Demyanov <turbid@altlinux.org> 1.10.1-alt1
+- new upstream version
+
 * Thu Nov 26 2026 Ilya Demyanov <turbid@altlinux.org> 1.10.0-alt1
 - new upstream version
 
