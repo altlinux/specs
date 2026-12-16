@@ -1,5 +1,5 @@
 Name: shadow
-Version: 4.20.2
+Version: 4.20.5
 Release: alt1
 Epoch: 1
 
@@ -451,6 +451,10 @@ rm -f %save_login_defs_file
 
 
 %changelog
+* Wed Dec 16 2026 Mikhail Efremov <sem@altlinux.org> 1:4.20.5-alt1
+- useradd: warn that -n option is deprecated.
+- Updated to 4.20.5 (fixes: CVE-2026-150246).
+
 * Mon Aug 24 2026 Mikhail Efremov <sem@altlinux.org> 1:4.20.2-alt1
 - Bumped libsubid soname version.
 - Patches from upstream git (by Artem Semenov):
