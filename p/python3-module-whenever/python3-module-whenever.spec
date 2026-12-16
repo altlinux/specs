@@ -5,7 +5,7 @@
 %def_with check
 
 Name: python3-module-%pypi_name
-Version: 0.10.5
+Version: 0.11.0
 Release: alt1
 
 Summary: Modern datetime library for Python
@@ -16,18 +16,13 @@ Vcs: https://github.com/ariebovenberg/whenever
 
 Source0: %name-%version.tar
 Source1: %name-%version-vendor.tar
-Source2: %pyproject_deps_config_name
-Source3: config.toml
+Source3: cargo-config.toml
 Patch0: %name-%version-alt.patch
 
-# manually manage runtime dependencies with metadata
-AutoReq: yes, nopython3
-%pyproject_runtimedeps_metadata
-BuildRequires(pre): rpm-build-pyproject
-%pyproject_builddeps_build
+%pyproject_configure_with_check_filter pytest-benchmark
+%pyproject_configure_pypi_package
+BuildRequires(pre): rpm-build-pyproject >= 0.3.0
 %if_with check
-%pyproject_builddeps_metadata
-%pyproject_builddeps_check
 BuildRequires: python3-module-tzdata
 %endif
 
@@ -40,14 +35,16 @@ library as well.
 %prep
 %setup -a1
 %autopatch -p1
-install -vD %SOURCE3 .cargo/config.toml
-%pyproject_deps_resync_build
-%pyproject_deps_resync_metadata
-%if_with check
-%pyproject_deps_resync_check_depgroup test
-%endif
+[ -d .cargo ] || mkdir .cargo
+cat %_sourcedir/cargo-config.toml >> .cargo/config.toml
+%pyproject_setup_deps
 
 %build
+export CARGO_PROFILE_RELEASE_CODEGEN_UNITS=1
+export CARGO_PROFILE_RELEASE_OPT_LEVEL=3
+export CARGO_PROFILE_RELEASE_DEBUG=true
+export CARGO_PROFILE_RELEASE_STRIP=none
+export CARGO_PROFILE_RELEASE_LTO=thin
 %pyproject_build
 
 %install
@@ -62,5 +59,8 @@ export TZ=UTC
 %python3_sitelibdir/%{pyproject_distinfo %pypi_name}/
 
 %changelog
+* Wed Dec 16 2026 Anton Zhukharev <ancieg@altlinux.org> 0.11.0-alt1
+- Updated to 0.11.0.
+
 * Wed Aug 19 2026 Anton Zhukharev <ancieg@altlinux.org> 0.10.5-alt1
 - Packaged for ALT Sisyphus.
