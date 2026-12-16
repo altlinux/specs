@@ -8,7 +8,7 @@
 Name: cura
 Epoch: 1
 Version: 5.14.1
-Release: alt2
+Release: alt3
 
 Summary: 3D printer / slicing GUI
 License: LGPL-3.0-or-later
@@ -109,6 +109,9 @@ install -pD -m644 resources/images/%name-icon-32.png \
 %_iconsdir/hicolor/*/apps/%name-icon.png
 
 %changelog
+* Wed Dec 16 2026 Valery Zabrovsky <brow@altlinux.org> 1:5.14.1-alt3
+- Fix welcome wizard sign-in button oversize after click (ALT #40977).
+
 * Tue Dec 15 2026 Valery Zabrovsky <brow@altlinux.org> 1:5.14.1-alt2
 - Set module install dir externally from Python macros.
 - Add BR: rpm-build-cmake.
