@@ -2,7 +2,7 @@
 %define abiversion 0
 
 Name: libetebase
-Version: 0.5.8
+Version: 0.6.0
 Release: alt1
 
 Summary: C library for Etebase (EteSync end-to-end encrypted sync)
@@ -76,5 +76,8 @@ export SODIUM_USE_PKG_CONFIG=1
 %_libdir/cmake/Etebase/
 
 %changelog
+* Wed Dec 16 2026 Vitaly Lipatov <lav@altlinux.ru> 0.6.0-alt1
+- new version 0.6.0
+
 * Mon Oct 05 2026 Vitaly Lipatov <lav@altlinux.ru> 0.5.8-alt1
 - initial build for Sisyphus (closes: #39984)
