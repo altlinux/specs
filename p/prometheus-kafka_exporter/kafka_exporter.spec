@@ -2,7 +2,7 @@
 %define mod kafka_exporter
 
 Name:    prometheus-kafka_exporter
-Version: 1.11.0
+Version: 1.12.0
 Release: alt1
 
 Summary: Kafka exporter for Prometheus
@@ -65,6 +65,9 @@ mkdir -p %buildroot%_sharedstatedir/prometheus/kafka-exporter
 %config(noreplace) %_sysconfdir/sysconfig/%name
 
 %changelog
+* Wed Dec 16 2026 Andrey Cherepanov <cas@altlinux.org> 1.12.0-alt1
+- New version.
+
 * Fri Oct 30 2026 Andrey Cherepanov <cas@altlinux.org> 1.11.0-alt1
 - New version.
 
