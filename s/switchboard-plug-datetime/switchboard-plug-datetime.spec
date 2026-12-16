@@ -4,7 +4,7 @@
 %define appname io.elementary.settings.datetime
 
 Name: switchboard-plug-datetime
-Version: 8.1.0
+Version: 9.0.0
 Release: alt1
 
 Summary: Switchboard Date & Time Plug
@@ -49,5 +49,8 @@ This plug configures system time and date.
 %_datadir/metainfo/io.elementary.settings.datetime.metainfo.xml
 
 %changelog
+* Wed Dec 16 2026 Nikolay Strelkov <snk@altlinux.org> 9.0.0-alt1
+- New version 9.0.0.
+
 * Sun Sep 21 2025 Nikolay Strelkov <snk@altlinux.org> 8.1.0-alt1
 - Initial build for Sisyphus

@@ -4,7 +4,7 @@
 %define appname io.elementary.settings.security-privacy
 
 Name: switchboard-plug-security-privacy
-Version: 8.0.2
+Version: 8.0.3
 Release: alt1
 
 Summary: Switchboard Security & Privacy Plug
@@ -53,6 +53,9 @@ Settings plugin for managing the security and privacy of your system.
 %_datadir/polkit-1/actions/%{appname}.policy
 
 %changelog
+* Wed Dec 16 2026 Nikolay Strelkov <snk@altlinux.org> 8.0.3-alt1
+- New version 8.0.3.
+
 * Tue Nov 18 2025 Nikolay Strelkov <snk@altlinux.org> 8.0.2-alt1
 - New version 8.0.2.
 

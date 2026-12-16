@@ -6,7 +6,7 @@
 %define _libexecdir %_prefix/libexec
 
 Name: switchboard-plug-parental-controls
-Version: 8.0.1
+Version: 8.0.2
 Release: alt1
 
 Summary: Switchboard Screen Time & Limits Plug
@@ -48,9 +48,6 @@ Settings plugin for managing Screen Time & Limits.
 %install
 %meson_install
 
-mkdir -pv %buildroot/%_sysconfdir/xdg/autostart/
-cp -v %buildroot%_desktopdir/pantheon-parental-controls-client.desktop %buildroot/%_sysconfdir/xdg/autostart/pantheon-parental-controls-client.desktop
-
 %find_lang %appname
 
 %check
@@ -58,20 +55,22 @@ cp -v %buildroot%_desktopdir/pantheon-parental-controls-client.desktop %buildroo
 
 %files -f %{appname}.lang
 %doc COPYING README.md
-%dir %_sysconfdir/pantheon-parental-controls
-%_sysconfdir/pantheon-parental-controls/daemon.conf
-%_sysconfdir/xdg/autostart/pantheon-parental-controls-client.desktop
 %_bindir/pantheon-parental-controls-daemon
 %_unitdir/pantheon-parental-controls.service
+%_userunitdir/pantheon-parental-controls-client.service
 %_libdir/switchboard-3/system/libscreentime-limits.so
 %_libexecdir/pantheon-parental-controls-client
-%_desktopdir/pantheon-parental-controls-client.desktop
 %_datadir/dbus-1/system-services/org.pantheon.ParentalControls.service
 %_datadir/dbus-1/system.d/org.pantheon.ParentalControls.conf
 %_iconsdir/hicolor/*/apps/%{appname}.svg
 %_datadir/metainfo/%{appname}.metainfo.xml
+%dir %_datadir/pantheon-parental-controls
+%_datadir/pantheon-parental-controls/daemon.conf
 %_datadir/polkit-1/actions/%{appname}.policy
 
 %changelog
+* Wed Dec 16 2026 Nikolay Strelkov <snk@altlinux.org> 8.0.2-alt1
+- New version 8.0.2.
+
 * Sun Sep 21 2025 Nikolay Strelkov <snk@altlinux.org> 8.0.1-alt1
 - Initial build for Sisyphus

@@ -4,7 +4,7 @@
 %define appname io.elementary.settings.keyboard
 
 Name: switchboard-plug-keyboard
-Version: 8.1.1
+Version: 9.0.0
 Release: alt1
 
 Summary: Switchboard Keyboard Plug
@@ -52,6 +52,9 @@ sed -i '/var install_button = add_button (_("Install Unlisted Engines…"), Gtk.
 %_datadir/metainfo/io.elementary.settings.keyboard.metainfo.xml
 
 %changelog
+* Wed Dec 16 2026 Nikolay Strelkov <snk@altlinux.org> 9.0.0-alt1
+- New version 9.0.0.
+
 * Sun Apr 05 2026 Nikolay Strelkov <snk@altlinux.org> 8.1.1-alt1
 - New version 8.1.1.
 

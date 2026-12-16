@@ -4,7 +4,7 @@
 %define appname io.elementary.settings.applications
 
 Name: switchboard-plug-applications
-Version: 8.3.0
+Version: 8.3.1
 Release: alt1
 
 Summary: Switchboard Applications Plug
@@ -50,6 +50,9 @@ Manage default and startup apps.
 %_datadir/metainfo/%{appname}.metainfo.xml
 
 %changelog
+* Wed Dec 16 2026 Nikolay Strelkov <snk@altlinux.org> 8.3.1-alt1
+- New version 8.3.1.
+
 * Fri Feb 06 2026 Nikolay Strelkov <snk@altlinux.org> 8.3.0-alt1
 - New version 8.3.0.
 

@@ -4,7 +4,7 @@
 %define appname io.elementary.settings.desktop
 
 Name: switchboard-plug-pantheon-shell
-Version: 8.3.0
+Version: 9.0.0
 Release: alt1
 
 Summary: Switchboard Desktop Plug
@@ -51,6 +51,9 @@ Settings plugin for controlling Pantheon Shell.
 %_datadir/metainfo/io.elementary.settings.desktop.metainfo.xml
 
 %changelog
+* Wed Dec 16 2026 Nikolay Strelkov <snk@altlinux.org> 9.0.0-alt1
+- New version 9.0.0.
+
 * Sun Apr 05 2026 Nikolay Strelkov <snk@altlinux.org> 8.3.0-alt1
 - New version 8.3.0.
 
