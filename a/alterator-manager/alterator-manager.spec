@@ -2,7 +2,7 @@
 
 Name: alterator-manager
 Version: 0.2.3
-Release: alt1
+Release: alt2
 
 Summary: Modular tool for system configuration via D-Bus
 License: GPL-2
@@ -90,6 +90,12 @@ cp -r docs %buildroot%_docdir/%name-%version/
 %preun_service alterator-manager
 
 %changelog
+* Wed Dec 16 2026 Ivan Savin <svn17@altlinux.org> 0.2.3-alt2
+- Update docs/modules/remote(-ru).md.
+- Update docs/modules/backend3(-ru).md.
+- Update docs/README-ru.md.
+- Update README.md.
+
 * Thu Oct 15 2026 Ivan Savin <svn17@altlinux.org> 0.2.3-alt1
 - Fix unnecessary debug output from the system log. Debug messages were
   written to the system log when the service was started without --debug
