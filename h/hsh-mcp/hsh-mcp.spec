@@ -5,8 +5,8 @@
 %def_with check
 
 Name: %pypi_name
-Version: 0.2.0
-Release: alt2
+Version: 0.2.2
+Release: alt1
 
 Summary: A secure isolated environment for an AI assistant
 
@@ -85,6 +85,19 @@ mv %module_name %module_name.bak
 %python3_sitelibdir/%{pyproject_distinfo %pypi_name}
 
 %changelog
+* Wed Dec 16 2026 Paul Wolneykien <manowar@altlinux.org> 0.2.2-alt1
+- The instructions now warn that subspace is not persistent.
+- Swtich all tools to the plain text report result format.
+- Drop the unused `depth` parameter of `syncback`.
+- Display help/skill index if "help"/"index" or the empty string
+  is passed.
+- List the help subjects with their headings.
+- Add the `skill` tool with some skills knowledge base.
+
+* Fri Dec 11 2026 Paul Wolneykien <manowar@altlinux.org> 0.2.1-alt1
+- Fix: Text-or-binary file detection with magic turned off.
+- Fixed syncing of a shallow user-space repository into the subspace.
+
 * Wed Dec 09 2026 Paul Wolneykien <manowar@altlinux.org> 0.2.0-alt2
 - Fix: Require versioned python3-module-zeromcp package.
 
