@@ -1,6 +1,6 @@
 Name: iptables
 Version: 1.8.13
-Release: alt1
+Release: alt2
 
 Summary: Tools for managing Linux kernel packet filtering capabilities
 License: GPL-2.0-only
@@ -134,7 +134,7 @@ vm-run \
 	--sbin \
 	--append='lsm=selinux' \
 	--modules='xt_SECMARK ebt_pkttype' \
-	make check VERBOSE=1
+	make check VERBOSE=1 IPTABLES_TEST_NO_NETNS=1
 
 %install
 %makeinstall_std
@@ -269,6 +269,11 @@ fi
 %endif
 
 %changelog
+* Wed Dec 16 2026 Gleb F-Malinovskiy <glebfm@altlinux.org> 1.8.13-alt2
+- Run testsuite without its own network namespace (the vm-run VM is disposable
+  anyway) to fix the libxt_IDLETIMER.t test on kernels carrying the
+  "netfilter: xt_IDLETIMER: restrict to init_net" commit (ALT#61932).
+
 * Wed Jul 22 2026 Gleb F-Malinovskiy <glebfm@altlinux.org> 1.8.13-alt1
 - v1.8.10 -> v1.8.13.
 
