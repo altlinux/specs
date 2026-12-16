@@ -65,7 +65,7 @@
 
 
 Name: virtualbox
-Version: 7.2.22
+Version: 7.2.24
 Release: alt1
 
 Summary: VM VirtualBox OSE - Virtual Machine for x86 hardware
@@ -966,6 +966,10 @@ XDG_DATA_DIRS="%_datadir" update-desktop-database -q ||:
 %endif
 
 %changelog
+* Tue Dec 15 2026 Valery Sinelnikov <greh@altlinux.org> 7.2.24-alt1
+- Update to newest version 7.2.24
+- Fix Qt GUI crash when disconnecting a host monitor (closes: 61830)
+
 * Wed Oct 21 2026 Valery Sinelnikov <greh@altlinux.org> 7.2.22-alt1
 - Update to newest version 7.2.22
 
