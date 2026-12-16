@@ -1,7 +1,7 @@
 %define modulename eliot
 
 Name: python3-module-eliot
-Version: 1.18.0
+Version: 1.19.1
 Release: alt1
 
 Summary: Logging library that tells you why it happened
@@ -17,7 +17,7 @@ Source: %name-%version.tar
 
 BuildRequires(pre): rpm-build-intro >= 2.2.4
 BuildRequires(pre): rpm-build-python3
-BuildRequires: python3-module-setuptools
+BuildRequires: python3-module-setuptools python3-module-wheel python3-module-setuptools-scm
 
 BuildArch: noarch
 
@@ -49,23 +49,24 @@ to aggregate and store logs if you are using multiple processes across multiple 
 %prep
 %setup
 
-# hotfix for python3.12
-sed -i 's/SafeConfigParser/ConfigParser/' versioneer.py
-sed -i 's/readfp/read_file/' versioneer.py
-
 %build
-%python3_build
+%pyproject_build
 
 %install
-%python3_install
-%python3_prune
+%pyproject_install
 
 %files
 %_bindir/eliot-prettyprint
 %python3_sitelibdir/%modulename/
-%python3_sitelibdir/*.egg-info/
+%python3_sitelibdir/%{pyproject_distinfo eliot}/
 
 %changelog
+* Wed Dec 16 2026 Vitaly Lipatov <lav@altlinux.ru> 1.19.1-alt1
+- new version 1.19.1
+- migrate to pyproject build backend
+- added BuildRequires: python3-module-setuptools-scm
+- added BuildRequires: python3-module-wheel
+
 * Fri Jul 17 2026 Vitaly Lipatov <lav@altlinux.ru> 1.18.0-alt1
 - new version 1.18.0
 
