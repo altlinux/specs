@@ -1,6 +1,6 @@
 
 Name: libwpg
-Version: 0.3.4
+Version: 0.3.5
 Release: alt1
 
 Summary: Library for importing and converting Corel WordPerfect(tm) Graphics images
@@ -99,6 +99,9 @@ install -m 0644 wpg2*.1 %buildroot%_man1dir/
 %doc docs/doxygen/html
 
 %changelog
+* Wed Dec 16 2026 Vitaly Lipatov <lav@altlinux.ru> 0.3.5-alt1
+- new version 0.3.5
+
 * Sun Feb 18 2024 Vitaly Lipatov <lav@altlinux.ru> 0.3.4-alt1
 - new version 0.3.4 (with rpmrb script)
 
