@@ -2,7 +2,7 @@
 %define optflags_lto %nil
 
 Name: lean4
-Version: 4.36.0
+Version: 4.37.0
 Release: alt1
 
 Summary: Lean theorem prover and programming language with Lake
@@ -18,6 +18,7 @@ Source: %name-%version.tar
 Source1: leangz-0.1.20.tar
 Source2: %name-development-%version.tar
 Source3: config.toml
+Patch0: cadical-2.1-reserve.patch
 
 # leanc embeds linker arguments for these system development libraries.
 # They are needed when users build native Lean programs, beyond ELF deps.
@@ -40,6 +41,7 @@ C sources distributed with Lean, without downloading a binary toolchain.
 
 %prep
 %setup -a1 -a2
+%patch0 -p1
 install -D %SOURCE3 leangz-0.1.20/.cargo/config.toml
 
 %build
@@ -96,6 +98,10 @@ done
 %_prefix/src/lean
 
 %changelog
+* Wed Dec 16 2026 Vitaly Lipatov <lav@altlinux.ru> 4.37.0-alt1
+- new version 4.37.0
+- use the CaDiCaL 2.1 API.
+
 * Fri Dec 04 2026 Vitaly Lipatov <lav@altlinux.ru> 4.36.0-alt1
 - initial build for Sisyphus (ix86 excluded: x87 evaluation).
 
