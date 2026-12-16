@@ -1,5 +1,5 @@
 Name: python3-module-holidays
-Version: 0.110
+Version: 0.111
 Release: alt1
 
 Summary: Holidays calculator
@@ -42,10 +42,14 @@ scripts/l10n/generate_mo_files.py
 %pyproject_run_pytest -o addopts= tests/countries
 
 %files
+%_bindir/holidays-ics
 %python3_sitelibdir/holidays
 %python3_sitelibdir/holidays-%version.dist-info
 
 %changelog
+* Wed Dec 16 2026 Sergey Bolshakov <sbolshakov@altlinux.org> 0.111-alt1
+- 0.111 released
+
 * Wed Dec 02 2026 Sergey Bolshakov <sbolshakov@altlinux.org> 0.110-alt1
 - 0.110 released
 
