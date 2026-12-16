@@ -2,7 +2,7 @@
 %define _stripped_files_terminate_build 1
 
 Name: eqonomize
-Version: 1.5.13
+Version: 1.5.14
 Release: alt1
 
 Summary: personal accounting software for the small household economy
@@ -71,6 +71,9 @@ qmake-qt6 \
 %_datadir/doc/eqonomize/html/C/*
 
 %changelog
+* Wed Dec 16 2026 Nikolay Strelkov <snk@altlinux.org> 1.5.14-alt1
+- New version 1.5.14.
+
 * Mon Sep 07 2026 Nikolay Strelkov <snk@altlinux.org> 1.5.13-alt1
 - New version 1.5.13.
 
