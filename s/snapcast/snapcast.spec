@@ -2,7 +2,7 @@
 
 Name: snapcast
 Version: 0.35.0
-Release: alt1
+Release: alt2
 
 Summary: Snapcast is a multi-room time-synced client-server audio player
 License: GPL-3.0
@@ -17,6 +17,7 @@ Source3: snapserver.default
 Source4: snapclient.default
 
 BuildRequires(pre): rpm-macros-systemd
+BuildRequires(pre): rpm-macros-cmake
 BuildRequires(pre): rpm-build-python3
 BuildRequires: gcc-c++ cmake ctest
 BuildRequires: boost-asio-devel
@@ -32,6 +33,9 @@ BuildRequires: libvorbis-devel
 BuildRequires: libopus-devel
 BuildRequires: libexpat-devel
 BuildRequires: catch-devel
+BuildRequires: libdbus-devel
+BuildRequires: libsystemd-devel
+BuildRequires: libssl-devel
 
 %description
 Snapcast is a multi-room client-server audio player, where all clients are
@@ -138,6 +142,9 @@ bin/snapcast_test
 %doc doc
 
 %changelog
+* Tue Dec 08 2026 Bogdan Boguslavskij <bogdanb@altlinux.org> 0.35.0-alt2
+- Fixed build dependencies.
+
 * Mon Sep 07 2026 Bogdan Boguslavskij <bogdanb@altlinux.org> 0.35.0-alt1
 - Initial build for Sisyphus.
 - Built without Snapweb.
