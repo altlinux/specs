@@ -3,7 +3,7 @@
 %def_without docs
 
 Name: ocrmypdf
-Version: 17.13.0
+Version: 17.15.1
 Release: alt1
 
 Summary: Add an OCR text layer to scanned PDF files
@@ -118,6 +118,9 @@ k="${k-}${k+ and }not test_tesseract_config_invalid"
 %endif
 
 %changelog
+* Wed Dec 16 2026 Vitaly Lipatov <lav@altlinux.ru> 17.15.1-alt1
+- new version 17.15.1
+
 * Mon Oct 12 2026 Vitaly Lipatov <lav@altlinux.ru> 17.13.0-alt1
 - new version 17.13.0
 - require pikepdf >= 10.15 (pikepdf.pdfa)
