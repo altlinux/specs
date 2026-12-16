@@ -6,7 +6,7 @@
 %def_without check
 
 Name: python3-module-%pypi_name
-Version: 0.2.11
+Version: 0.3.0
 Release: alt1
 
 Summary: A fast asyncio MySQL/MariaDB driver with replication protocol support
@@ -16,18 +16,12 @@ Url: https://pypi.org/project/asyncmy/
 Vcs: https://github.com/long2ice/asyncmy
 
 Source0: %name-%version.tar
-Source1: %pyproject_deps_config_name
 Patch0: %name-%version-alt.patch
 
-%pyproject_runtimedeps_metadata
-BuildRequires(pre): rpm-build-pyproject
-%pyproject_builddeps_build
-%if_with check
-%pyproject_builddeps_metadata
-%pyproject_builddeps_check
-BuildRequires: python3-module-pytest
-BuildRequires: python3-module-pytest-asyncio
-%endif
+%pyproject_configure_without_autodiscovery
+%pyproject_configure_with_check_deps pep735 test
+%pyproject_configure_pypi_package
+BuildRequires(pre): rpm-build-pyproject >= 0.3.0
 
 %description
 asyncmy is a fast asyncio MySQL/MariaDB driver, which reuse most of pymysql
@@ -36,11 +30,7 @@ and aiomysql but rewrite core protocol with cython to speedup.
 %prep
 %setup
 %autopatch -p1
-%pyproject_deps_resync_build
-%pyproject_deps_resync_metadata
-%if_with check
-%pyproject_deps_resync_check_poetry dev
-%endif
+%pyproject_setup_deps
 
 %build
 %pyproject_build
@@ -52,11 +42,13 @@ and aiomysql but rewrite core protocol with cython to speedup.
 %pyproject_run -- pytest -vra --import-mode append tests
 
 %files
-%doc README.md LICENSE CHANGELOG.md
 %python3_sitelibdir/%mod_name/
 %python3_sitelibdir/%{pyproject_distinfo %pypi_name}/
 
 %changelog
+* Wed Dec 16 2026 Anton Zhukharev <ancieg@altlinux.org> 0.3.0-alt1
+- Updated to 0.3.0 (fixes CVE-2025-65896).
+
 * Fri Feb 20 2026 Anton Zhukharev <ancieg@altlinux.org> 0.2.11-alt1
 - Updated to 0.2.11.
 
