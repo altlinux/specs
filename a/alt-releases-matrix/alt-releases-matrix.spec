@@ -14,7 +14,7 @@
 %define oname alt_releases_matrix
 
 Name: alt-releases-matrix
-Version: 0.3.3
+Version: 0.3.4
 Release: alt1
 
 Summary: A comprehensive, cross-language set of constants and definitions related to ALT Linux repositories and distributions
@@ -157,6 +157,9 @@ popd
 %files -n ocaml-%name -f generated/ocaml/ocaml-files.runtime
 
 %changelog
+* Wed Dec 16 2026 Danil Shein <dshein@altlinux.org> 0.3.4-alt1
+- Register exact CPEs for the c10f2 certified products at version 10.2.2: spworkstation, spserver and spcontainer.
+
 * Tue Dec 08 2026 Danil Shein <dshein@altlinux.org> 0.3.3-alt1
 - Add the p11_e2k and c11f1_e2k branches and map them to alt_p11 for Repology.
 - Add e2k to the supported distribution image architectures.
