@@ -1,11 +1,11 @@
 # TODO: add netbird-management, netbird-signal and netbird-relay 
 %global import_path github.com/netbirdio/netbird
 %define _unpackaged_files_terminate_build 1
-%define commit      1cbd780bbed539a0e8bd2f62b201110f9f81ba8c
+%define commit      27ae3fa4dd0a6de7e9ace81dffa3b87d6de74c31
 %define shortcommit %(c=%commit; echo ${c:0:8})
 
 Name: netbird
-Version: 0.85.0
+Version: 0.85.1
 Release: alt1
 
 Summary: Mesh VPN based on WireGuard
@@ -85,6 +85,9 @@ install -dm750 %buildroot%_sharedstatedir/%name
 %dir %attr(0750,root,root) %_sharedstatedir/%name
 
 %changelog
+* Wed Dec 16 2026 Maxim Slipenko <maks1ms@altlinux.org> 0.85.1-alt1
+- New version 0.85.1.
+
 * Thu Dec 10 2026 Maxim Slipenko <maks1ms@altlinux.org> 0.85.0-alt1
 - New version 0.85.0.
 
