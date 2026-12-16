@@ -1,6 +1,6 @@
 %global import_path github.com/containerd/nerdctl
 Name:     nerdctl
-Version:  2.4.3
+Version:  2.4.4
 Release:  alt1
 
 Summary:  contaiNERD CTL - Docker-compatible CLI for containerd
@@ -99,6 +99,9 @@ mkdir -p %buildroot%_datadir/fish/vendor_completions.d
 %_datadir/fish/vendor_completions.d/%name.fish
 
 %changelog
+* Wed Dec 16 2026 Mikhail Gordeev <obirvalger@altlinux.org> 2.4.4-alt1
+- new version 2.4.4
+
 * Fri Dec 04 2026 Mikhail Gordeev <obirvalger@altlinux.org> 2.4.3-alt1
 - new version 2.4.3
 
