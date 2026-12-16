@@ -1,5 +1,5 @@
 Name: cc-switch
-Version: 4.0.51
+Version: 4.0.56
 Release: alt1
 
 Summary: All-in-One Assistant for Claude Code, Codex and Gemini CLI
@@ -62,7 +62,8 @@ unset CFLAGS CXXFLAGS LDFLAGS
 # which yields an empty -debuginfo subpackage. Override via env (don't mutate
 # Cargo.toml): emit debug info and let the RPM find-debuginfo stage split it off
 # and strip the main binary.
-export CARGO_PROFILE_RELEASE_DEBUG=true
+export CARGO_PROFILE_RELEASE_DEBUG=1
+export CARGO_PROFILE_RELEASE_LTO=off
 export CARGO_PROFILE_RELEASE_STRIP=none
 
 export PATH=$(pwd)/node_modules/.bin:$PATH
@@ -97,6 +98,9 @@ install -Dm644 flatpak/com.ccswitch.desktop.metainfo.xml %buildroot%_datadir/met
 %doc LICENSE
 
 %changelog
+* Wed Dec 16 2026 Vitaly Lipatov <lav@altlinux.ru> 4.0.56-alt1
+- New version 4.0.56
+
 * Wed Dec 09 2026 Vitaly Lipatov <lav@altlinux.ru> 4.0.51-alt1
 - New version 4.0.51.
 
