@@ -1,7 +1,7 @@
 %def_disable snapshot
 
 %define _name Minder
-%define ver_major 3.0
+%define ver_major 3.1
 %define rdn_name io.github.phase1geo.minder
 
 %ifarch %ix86
@@ -84,6 +84,9 @@ Quickly create visual mind-maps using the keyboard and automatic layout.
 
 
 %changelog
+* Wed Dec 16 2026 Yuri N. Sedunov <aris@altlinux.org> 3.1.0-alt1
+- 3.1.0
+
 * Fri Nov 06 2026 Yuri N. Sedunov <aris@altlinux.org> 3.0.0-alt1
 - 3.0.0
 
