@@ -1,5 +1,5 @@
 Name: bcachefs-tools
-Version: 1.40.1
+Version: 1.40.2
 Release: alt1
 
 Summary: Userspace tools and docs for bcachefs
@@ -94,6 +94,9 @@ rm -rf %buildroot%_usrsrc/bcachefs-%version
 %_usrsrc/kernel/sources/bcachefs-%version.tar
 
 %changelog
+* Wed Dec 16 2026 Sergey Bolshakov <sbolshakov@altlinux.org> 1.40.2-alt1
+- 1.40.2 released
+
 * Mon Dec 14 2026 Sergey Bolshakov <sbolshakov@altlinux.org> 1.40.1-alt1
 - 1.40.1 released
 
