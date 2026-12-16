@@ -1,7 +1,7 @@
 %define _unpackaged_files_terminate_build 1
 
 Name: redumper
-Version: 772
+Version: 776
 Release: alt1
 
 Summary: Low level CD dumper utility
@@ -49,6 +49,9 @@ is now the default dumping software used for Redump optical-disc submissions.
 %doc LICENSE README.md
 
 %changelog
+* Tue Dec 01 2026 Bogdan Boguslavskij <bogdanb@altlinux.org> 776-alt1
+- Version b776.
+
 * Tue Nov 10 2026 Bogdan Boguslavskij <bogdanb@altlinux.org> 772-alt1
 - Version b772.
 - Fix FTBFS with new version libstdc++.
