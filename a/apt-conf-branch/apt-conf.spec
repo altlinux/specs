@@ -3,8 +3,11 @@
 %define Distro p11 branch
 
 Name: %base_name-%distro
-Version: 11.0
-Release: alt2
+# bump major X.0.0 if you are building for new pX (e.g. p12);
+# bump patch 0.0.X if you change any source files in the package;
+Version: 11.0.1
+# bump release if you are rebuilding the package with newer altlinux-repos.
+Release: alt1
 
 Summary: A set of apt configuration files for %distribution %Distro
 License: GPL-2.0-or-later
@@ -48,6 +51,10 @@ fi
 %config(noreplace) %_sysconfdir/apt
 
 %changelog
+* Wed Dec 16 2026 Gleb F-Malinovskiy <glebfm@altlinux.org> 11.0.1-alt1
+- mksourcelists: added an explicit default for X-Repositories.
+- mksourcelists: added https support.
+
 * Fri Mar 13 2026 Ivan A. Melnikov <iv@altlinux.org> 11.0-alt2
 - Add keys for loongarch64 port.
 
