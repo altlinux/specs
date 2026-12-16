@@ -1,6 +1,6 @@
 Name: python3-module-aiohomekit
 Version: 4.0.1
-Release: alt1
+Release: alt2
 
 Summary: This library implements the HomeKit protocol
 License: Apache-2.0
@@ -10,6 +10,8 @@ VCS: https://github.com/Jc2k/aiohomekit
 
 Source0: %name-%version.tar
 Source1: pyproject_deps.json
+
+Patch0: fix-srp-pad-server-public-key.patch
 
 Autoreq: yes, nopython3
 %pyproject_runtimedeps_metadata
@@ -26,6 +28,7 @@ BuildRequires(pre): rpm-build-pyproject
 
 %prep
 %setup
+%patch0 -p1
 %pyproject_deps_resync_build
 %pyproject_deps_resync_metadata
 %pyproject_deps_resync_check_poetry dev
@@ -45,6 +48,9 @@ BuildRequires(pre): rpm-build-pyproject
 %python3_sitelibdir/aiohomekit-%version.dist-info
 
 %changelog
+* Wed Dec 16 2026 Sergey Bolshakov <sbolshakov@altlinux.org> 4.0.1-alt2
+- backport upstream fix for intermittent SRP pairing failure (pad accessory public key)
+
 * Fri Oct 16 2026 Sergey Bolshakov <sbolshakov@altlinux.org> 4.0.1-alt1
 - 4.0.1 released
 
