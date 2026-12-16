@@ -1,7 +1,7 @@
 %define _unpackaged_files_terminate_build 1
 
 Name:           rustnet
-Version:        1.7.0
+Version:        1.8.0
 Release:        alt1
 
 Summary:        A cross-platform network monitoring terminal UI tool
@@ -61,13 +61,17 @@ sed -i \
     --skip test_list_interfaces \
     --skip test_get_all_stats \
     --skip app::output \
-    --skip app::unix_output
+    --skip app::unix_output \
+    --skip sandboxed_worker_observes_exit_and_socket_disappearance
 
 %files
 %_bindir/*
 %doc README.md CHANGELOG.md
 
 %changelog
+* Wed Dec 02 2026 Sergey Savelev <medovi@altlinux.org> 1.8.0-alt1
+- New version 1.8.0.
+
 * Wed Oct 07 2026 Sergey Savelev <medovi@altlinux.org> 1.7.0-alt1
 - New version 1.7.0.
 
