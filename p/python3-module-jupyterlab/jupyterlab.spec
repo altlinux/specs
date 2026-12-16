@@ -8,7 +8,7 @@
 %endif
 
 Name: python3-module-%pypi_name
-Version: 4.6.7
+Version: 4.7.0
 Release: alt1
 Summary: JupyterLab computational environment
 License: BSD-3-Clause
@@ -34,7 +34,7 @@ BuildRequires: python3-module-pytest-console-scripts
 BuildRequires: python3-module-pytest-timeout
 BuildRequires: python3-module-requests-cache
 BuildRequires: node
-BuildRequires: python3-module-httpx
+BuildRequires: python3-module-httpx2
 %endif
 
 %description
@@ -107,6 +107,9 @@ mv %buildroot/usr/etc/jupyter/jupyter_server_config.d/jupyterlab.json \
 %python3_sitelibdir/%pypi_name/browser_check.py
 
 %changelog
+* Wed Dec 16 2026 Anton Vyatkin <toni@altlinux.org> 4.7.0-alt1
+- new version 4.7.0
+
 * Fri Dec 04 2026 Anton Vyatkin <toni@altlinux.org> 4.6.7-alt1
 - new version 4.6.7
 - Fixes:
