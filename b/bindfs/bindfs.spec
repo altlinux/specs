@@ -1,6 +1,6 @@
 Name: bindfs
 Version: 1.18.4
-Release: alt1
+Release: alt2
 License: GPLv2
 
 Summary: %name is a FUSE filesystem for mounting a directory to another location, similarly to mount --bind
@@ -9,8 +9,10 @@ Group: System/Base
 URL: https://github.com/mpartel/bindfs
 # Source-url: https://github.com/mpartel/bindfs/archive/refs/tags/%version.tar.gz
 Source: %name-%version.tar
+Source1: mount.fuse.bindfs
 
-BuildRequires: libfuse-devel
+BuildRequires: libfuse3-devel
+Requires: /usr/bin/fusermount3
 
 %description
 bindfs is a FUSE filesystem for mounting a directory to another
@@ -24,18 +26,24 @@ rules.
 %build
 %autoreconf
 %configure \
-	--enable-static=no
+	--enable-static=no \
+	--with-fuse3
 %make
 
 %install
 %makeinstall_std
+install -Dpm755 %SOURCE1 %buildroot%_sbindir/mount.fuse.bindfs
 
 %files
 %doc COPYING ChangeLog README.md TODO
 %_bindir/*
+%_sbindir/mount.fuse.bindfs
 %_man1dir/*
 
 %changelog
+* Wed Dec 16 2026 Vitaly Lipatov <lav@altlinux.ru> 1.18.4-alt2
+- Replace BuildRequires: libfuse-devel with libfuse3-devel; add fstab helper.
+
 * Fri Nov 27 2026 Vitaly Lipatov <lav@altlinux.ru> 1.18.4-alt1
 - New version 1.18.4
 
