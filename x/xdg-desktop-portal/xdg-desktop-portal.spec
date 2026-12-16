@@ -8,8 +8,8 @@
 %def_enable installed_tests
 
 Name: xdg-desktop-portal
-Version: 1.22.1
-Release: alt2
+Version: 1.22.2
+Release: alt1
 Epoch: 1
 
 Summary: Portal frontend service to Flatpak
@@ -24,10 +24,6 @@ Source: %url/releases/download/%version/%name-%version.tar.xz
 %else
 Source: %name-%version.tar
 %endif
-# https://github.com/flatpak/xdg-desktop-portal/issues/2002
-# part of https://github.com/flatpak/xdg-desktop-portal/pull/2046
-Patch10: xdg-desktop-portal-1.22.1-alt-Register_file_URIs_on_the_right_app_id.patch
-
 %{?_enable_installed_tests:%add_python3_path %_libexecdir/installed-tests/%name}
 
 %define meson_ver 0.56.2
@@ -101,7 +97,6 @@ the functionality of the installed %name.
 
 %prep
 %setup
-%patch10 -p1
 sed -i 's/pytest-3/py.test-3/' meson.build
 
 %build
@@ -140,7 +135,7 @@ install -d -m755 %buildroot/%_datadir/%name/portals
 %_userunitdir/xdg-permission-store.service
 %_userunitdir/%name-rewrite-launchers.service
 %{?_enable_man:%_man5dir/portals.conf.5*}
-%doc README.md NEWS*
+%doc README.md NEWS* SECURITY*
 %{?_enable_docs:%doc %__builddir/doc/html/}
 
 %files devel
@@ -153,6 +148,9 @@ install -d -m755 %buildroot/%_datadir/%name/portals
 %endif
 
 %changelog
+* Wed Dec 16 2026 Yuri N. Sedunov <aris@altlinux.org> 1:1.22.2-alt1
+- 1.22.2
+
 * Thu Dec 10 2026 Yuri N. Sedunov <aris@altlinux.org> 1:1.22.1-alt2
 - applied from main:
   "utils: Add desktop_app_info_is_sandboxed and desktop_app_info_get_app_id"
