@@ -1,17 +1,17 @@
 Name: deepin-desktop-base
-Version: 2026.10.28
+Version: 2026.12.10
 Release: alt1
 
 Summary: Base component for Deepin
 
 License: GPL-3.0
 Group: Graphical desktop/Other
-Url: https://github.com/linuxdeepin/deepin-desktop-base
-Vcs: https://github.com/linuxdeepin/deepin-desktop-base
+URL: https://github.com/linuxdeepin/deepin-desktop-base
+VCS: https://github.com/linuxdeepin/deepin-desktop-base
 
 Packager: Leontiy Volodin <lvol@altlinux.org>
 
-# Source-url: %url/archive/%version/%name-%version.tar.gz
+# Source-url: https://github.com/linuxdeepin/deepin-desktop-base/archive/%version/%name-%version.tar.gz
 Source: %name-%version.tar
 Patch: %name-%version-%release.patch
 
@@ -68,6 +68,9 @@ rm -r %buildroot%_datadir/distro-info
 %exclude %_datadir/plymouth/deepin-logo.png
 
 %changelog
+* Wed Dec 16 2026 Leontiy Volodin <lvol@altlinux.org> 2026.12.10-alt1
+- New version 2026.12.10.
+
 * Mon Nov 02 2026 Leontiy Volodin <lvol@altlinux.org> 2026.10.28-alt1
 - New version 2026.10.28.
 
