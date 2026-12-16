@@ -5,7 +5,7 @@
 %def_without check
 
 Name:    python3-module-%pypi_name
-Version: 5.7.2
+Version: 5.7.3
 Release: alt1
 
 Summary: Socket.IO integration for Flask applications.
@@ -61,6 +61,9 @@ This package contains documentation for %pypi_name.
 %doc example
 
 %changelog
+* Wed Dec 16 2026 Aleksandr Shamaraev <shad@altlinux.org> 5.7.3-alt1
+- 5.7.2 -> 5.7.3
+
 * Tue Nov 03 2026 Aleksandr Shamaraev <shad@altlinux.org> 5.7.2-alt1
 - 5.7.1 -> 5.7.2
 
