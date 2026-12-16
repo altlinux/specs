@@ -1,12 +1,14 @@
+%define _unpackaged_files_terminate_build 1
+
 Name:    bino
-Version: 2.8
+Version: 2.9
 Release: alt1
 
 Summary: 3D video player
 License: GPL-3.0-or-later
 Group:   Video
-URL:     https://bino3d.org
-VCS:     https://github.com/marlam/bino
+URL:     https://bino3d.org/
+VCS:     https://github.com/marlam/bino.git
 
 Source: %name-%version.tar
 
@@ -48,6 +50,9 @@ appstream-util validate-relax --nonet \
 %_man1dir/%name.1*
 
 %changelog
+* Wed Dec 16 2026 Sergey Palcheh <minergenon@altlinux.org> 2.9-alt1
+- new version 2.9
+
 * Mon Aug 03 2026 Sergey Palcheh <minergenon@altlinux.org> 2.8-alt1
 - new version 2.8
 
