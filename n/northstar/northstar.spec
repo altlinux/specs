@@ -1,5 +1,5 @@
 Name: northstar
-Version: 1.0.28
+Version: 1.0.30
 Release: alt1
 
 Summary: Small GTK web browser written from scratch in C
@@ -78,6 +78,9 @@ rm %buildroot%_bindir/open-internet-browser
 %_iconsdir/*/*/*/*.*
 
 %changelog
+* Wed Dec 16 2026 Sergey Bolshakov <sbolshakov@altlinux.org> 1.0.30-alt1
+- 1.0.30 released
+
 * Mon Dec 07 2026 Sergey Bolshakov <sbolshakov@altlinux.org> 1.0.28-alt1
 - 1.0.28 released
 
