@@ -2,7 +2,7 @@
 %define _stripped_files_terminate_build 1
 
 Name: bpftop
-Version: 0.9.0
+Version: 0.9.1
 Release: alt1
 
 Summary: Dynamic real-time monitor for running eBPF programs
@@ -11,7 +11,7 @@ License: Apache-2.0
 Group: Monitoring
 Url: https://bpftop.sh/
 Vcs: https://github.com/jfernandez/bpftop
-ExclusiveArch: x86_64 aarch64
+ExcludeArch: %ix86
 
 Source: %name-%version.tar
 Source1: vendor.tar
@@ -53,5 +53,10 @@ bpftop предоставляет динамическое представле�
 %doc LICENSE README.md
 
 %changelog
+* Wed Dec 16 2026 Ivan A. Melnikov <iv@altlinux.org> 0.9.1-alt1
+- 0.9.1.
+- Replace ExclusiveArch with ExcludeArch to build
+  on loongarch64 and riscv64.
+
 * Sat Oct 17 2026 Georgij Tsarin <crystarm@altlinux.org> 0.9.0-alt1
 - Initial build for Sisyphus.
