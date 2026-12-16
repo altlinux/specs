@@ -1,13 +1,13 @@
-%def_enable snapshot
+%def_disable snapshot
 
-%define ver_major 8.0
+%define ver_major 9.0
 %define gst_api_ver 1.0
 %define _name videos
 %define rdn_name io.elementary.%_name
 
 Name: audience
 %define xdg_name org.pantheon.%name
-Version: %ver_major.2
+Version: %ver_major.0
 Release: alt1
 
 Summary: A modern media player for Elementary OS
@@ -69,6 +69,9 @@ hardware acceleration than most players out there.
 %doc README.md
 
 %changelog
+* Wed Dec 16 2026 Yuri N. Sedunov <aris@altlinux.org> 9.0.0-alt1
+- 9.0.0
+
 * Sun Nov 02 2025 Yuri N. Sedunov <aris@altlinux.org> 8.0.2-alt1
 - updated to 8.0.2-17-gf6baa2d0
 

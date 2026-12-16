@@ -2,10 +2,10 @@
 
 %define _name code
 %define rdn_name io.elementary.%_name
-%define ver_major 8.3
+%define ver_major 8.4
 
 Name: scratch-text-editor
-Version: %ver_major.1
+Version: %ver_major.0
 Release: alt1
 
 Summary: The text editor that works
@@ -128,6 +128,9 @@ This package provides Vala language bindings for the scratch text editor.
 %_vapidir/%{_name}core.vapi
 
 %changelog
+* Wed Dec 16 2026 Yuri N. Sedunov <aris@altlinux.org> 8.4.0-alt1
+- 8.4.0
+
 * Sat Jun 20 2026 Yuri N. Sedunov <aris@altlinux.org> 8.3.1-alt1
 - 8.3.1
 

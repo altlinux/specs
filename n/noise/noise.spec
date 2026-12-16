@@ -1,5 +1,5 @@
-%def_enable snapshot
-%define ver_major 8.1
+%def_disable snapshot
+%define ver_major 9.0
 
 Name: noise
 %define _name music
@@ -16,7 +16,8 @@ Url: https://elementary.io
 Vcs: https://github.com/elementary/music.git
 
 %if_disabled snapshot
-Source: https://launchpad.net/%name/%{ver_major}.x/%version/+download/%name-%version.tar.xz
+#Source: https://launchpad.net/%name/%{ver_major}.x/%version/+download/%name-%version.tar.xz
+Source: https://github.com/elementary/music/archive/%version/%_name-%version.tar.gz
 %else
 Source: %_name-%version.tar
 %endif
@@ -70,6 +71,9 @@ in the system audio indicator.
 %_datadir/metainfo/%rdn_name.metainfo.xml
 
 %changelog
+* Wed Dec 16 2026 Yuri N. Sedunov <aris@altlinux.org> 9.0.0-alt1
+- 9.0.0
+
 * Sun Nov 02 2025 Yuri N. Sedunov <aris@altlinux.org> 8.1.0-alt1
 - 8.1.0-24-gdf922010
 
