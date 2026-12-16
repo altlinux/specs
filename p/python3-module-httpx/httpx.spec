@@ -16,7 +16,7 @@ Extra "%1" for %%pypi_name. \
 }
 
 Name: python3-module-%pypi_name
-Version: 0.28.1
+Version: 0.29.0
 Release: alt1
 Summary: A next generation HTTP client for Python
 License: BSD-3-Clause
@@ -79,6 +79,10 @@ provides both sync and async APIs.
 %python3_sitelibdir/%{pyproject_distinfo %pypi_name}/
 
 %changelog
+* Tue Dec 15 2026 Vitaly Lipatov <lav@altlinux.ru> 0.29.0-alt1
+- New version 0.29.0
+- Disable uvicorn access logs in tests.
+
 * Wed Jul 02 2025 Stanislav Levin <slev@altlinux.org> 0.28.1-alt1
 - 0.27.0 -> 0.28.1.
 
