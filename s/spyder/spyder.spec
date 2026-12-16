@@ -5,7 +5,7 @@
 %def_without check
 
 Name: spyder
-Version: 6.1.7
+Version: 6.1.9
 Release: alt1
 
 Summary: The Scientific Python Development Environment
@@ -102,6 +102,9 @@ Url: https://pypi.org/project/spyder/
 %python3_sitelibdir/%{pyproject_distinfo %pypi_name}/
 
 %changelog
+* Tue Dec 01 2026 Aleksandr Dovydenkov <asd@altlinux.org> 6.1.9-alt1
+- Updated to 6.1.9.
+
 * Tue Sep 22 2026 Aleksandr Dovydenkov <asd@altlinux.org> 6.1.7-alt1
 - Updated to 6.1.7.
 
