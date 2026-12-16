@@ -1,5 +1,5 @@
 Name: deepin-shortcut-viewer
-Version: 5.5.6
+Version: 5.5.7
 Release: alt1
 
 Summary: Deepin Shortcut Viewer
@@ -13,7 +13,10 @@ VCS: https://github.com/linuxdeepin/deepin-shortcut-viewer
 Source: %name-%version.tar
 Patch: %name-%version-%release.patch
 
-BuildRequires: cmake dqt6-base-devel libcups-devel dtk6-common-devel libdtk6widget-devel libwayland-client-devel
+BuildRequires(pre): rpm-macros-dqt6
+BuildRequires: cmake dqt6-base-devel libcups-devel dtk6-common-devel libdtk6widget-devel libwayland-client-devel treeland-protocols
+
+Requires: libdqt6-waylandclient = %_dqt6_version
 
 %description
 The program displays a shortcut key window when a JSON data is passed.
@@ -23,6 +26,14 @@ The program displays a shortcut key window when a JSON data is passed.
 %patch -p1
 
 %build
+export CPLUS_INCLUDE_PATH="\
+%_dqt6_headerdir/QtWaylandClient/%_dqt6_version/QtWaylandClient:\
+%_dqt6_headerdir/QtWaylandClient/%_dqt6_version:\
+%_dqt6_headerdir/QtWaylandGlobal/%_dqt6_version:\
+%_dqt6_headerdir/QtGui/%_dqt6_version/QtGui:\
+%_dqt6_headerdir/QtGui/%_dqt6_version:\
+%_dqt6_headerdir/QtCore/%_dqt6_version:\
+"$CPLUS_INCLUDE_PATH
 %DQ6build
 
 %install
@@ -35,6 +46,9 @@ The program displays a shortcut key window when a JSON data is passed.
 %_bindir/%name
 
 %changelog
+* Wed Dec 16 2026 Leontiy Volodin <lvol@altlinux.org> 5.5.7-alt1
+- New version 5.5.7.
+
 * Tue Jan 27 2026 Leontiy Volodin <lvol@altlinux.org> 5.5.6-alt1
 - New version 5.5.6.
 - Fixed build on dtk 6.7.31.
