@@ -3,7 +3,7 @@
 %def_with check
 
 Name: python3-module-tqdm
-Version: 4.70.1
+Version: 4.70.2
 Release: alt1
 
 Summary: A fast, extensible progress bar for Python and CLI
@@ -59,6 +59,9 @@ sed -ie 's/timeout = 30/timeout = 60/' pyproject.toml
 %python3_sitelibdir/%{pyproject_distinfo %oname}
 
 %changelog
+* Thu Dec 17 2026 Anton Vyatkin <toni@altlinux.org> 4.70.2-alt1
+- new version 4.70.2
+
 * Mon Sep 14 2026 Anton Vyatkin <toni@altlinux.org> 4.70.1-alt1
 - new version 4.70.1
 
