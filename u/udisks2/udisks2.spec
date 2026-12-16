@@ -19,7 +19,7 @@
 %def_enable smart
 
 Name: %{_name}2
-Version: 2.12.0
+Version: 2.12.1
 Release: alt1
 
 Summary: Disk Management Service (Second Edition)
@@ -310,6 +310,9 @@ fi
 %exclude %_libdir/%name/modules/*.la
 
 %changelog
+* Wed Dec 16 2026 Yuri N. Sedunov <aris@altlinux.org> 2.12.1-alt1
+- 2.12.1 (fixed CVE-2026-19567)
+
 * Fri Nov 13 2026 Yuri N. Sedunov <aris@altlinux.org> 2.12.0-alt1
 - 2.12.0
 
