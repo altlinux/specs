@@ -1,5 +1,5 @@
 Name:    watchexec
-Version: 2.9.0
+Version: 2.9.1
 Release: alt1
 
 Summary: Executes commands in response to file modifications
@@ -52,6 +52,9 @@ install -Dm 644 doc/%name.1 %buildroot/%_man1dir/%name.1
 %doc *.md
 
 %changelog
+* Wed Dec 16 2026 Mikhail Gordeev <obirvalger@altlinux.org> 2.9.1-alt1
+- new version 2.9.1
+
 * Wed Dec 09 2026 Mikhail Gordeev <obirvalger@altlinux.org> 2.9.0-alt1
 - new version 2.9.0
 
