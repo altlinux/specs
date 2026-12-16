@@ -1,9 +1,13 @@
 Name: altlinux-repos
-Version: 11.0
-Release: alt5
+# bump major X.0.0 version if you add pX (e.g. p12);
+# bump patch 0.0.X if you change any source files in the package;
+Version: 11.0.1
+# bump release if you don't change anything, but have to bump EVR for
+# any weird reason.
+Release: alt1
 
 Summary: A set of ALT repos desktop files
-License: GPL
+License: GPL-2.0-or-later
 Group: System/Configuration/Packaging
 BuildArch: noarch
 
@@ -27,6 +31,16 @@ cp -a mirrors repositories %buildroot%_sysconfdir/apt/
 %_sysconfdir/apt/repositories
 
 %changelog
+* Wed Dec 16 2026 Gleb F-Malinovskiy <glebfm@altlinux.org> 11.0.1-alt1
+- mirrors:
+  + updated lists of mirrored repos for msu and dcby mirrors;
+  + dropped heanet and ipsl mirrors;
+  + added mephi mirror.
+  + added https URIs for capable mirrors.
+  + remove non cert* repos from altsp mirror.
+- spec: fixed license tag.
+- repositories/{cert8,p9,p10,sisyphus}.desktop: drop ppc64le arch.
+
 * Sun Aug 09 2026 Anton Midyukov <antohami@altlinux.org> 11.0-alt5
 - Bump release.
 

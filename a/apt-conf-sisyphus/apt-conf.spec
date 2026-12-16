@@ -3,8 +3,11 @@
 %define Distro Sisyphus
 
 Name: %base_name-%distro
-Version: 10.96
-Release: alt3
+# bump major (X-1).0.0 if you are adding pX keys (e.g. p12);
+# bump patch 0.0.X if you change any source files in the package;
+Version: 10.96.1
+# bump release if you are rebuilding the package with newer altlinux-repos.
+Release: alt1
 
 Summary: A set of apt configuration files for %distribution %Distro
 License: GPL-2.0-or-later
@@ -47,6 +50,11 @@ fi
 %config(noreplace) %_sysconfdir/apt
 
 %changelog
+* Wed Dec 16 2026 Gleb F-Malinovskiy <glebfm@altlinux.org> 10.96.1-alt1
+- vendors.list.d/alt.list: dropped old AE4AE412 key from "alt" vendor.
+- mksourcelists: added an explicit default for X-Repositories.
+- mksourcelists: added https support.
+
 * Tue Apr 21 2026 Ivan A. Melnikov <iv@altlinux.org> 10.96-alt3
 - vendors.list.d/alt.list: add keys for p11 (thx glebfm@)
   and p11-loongarch64.
