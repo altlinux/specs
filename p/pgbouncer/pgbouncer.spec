@@ -1,7 +1,7 @@
 %define _unpackaged_files_terminate_build 1
 
 Name:       pgbouncer
-Version:    1.26.1
+Version:    1.26.2
 Release:    alt1
 Summary:    Lightweight connection pooler for PostgreSQL
 License:    ISC
@@ -116,6 +116,11 @@ useradd  -r -g %name -s /sbin/nologin -c "PgBouncer Server" -M -d /run/%name %na
 %attr(1770,root,%name) %dir %_logdir/%name
 
 %changelog
+* Wed Dec 16 2026 Alexei Takaseev <taf@altlinux.org> 1.26.2-alt1
+- 1.26.2 (Fixes: CVE-2026-145678, CVE-2026-145679, CVE-2026-145680, CVE-2026-145681,
+                 CVE-2026-145682, CVE-2026-145683, CVE-2026-145684, CVE-2026-145685,
+                 CVE-2026-145686, CVE-2026-145687)
+
 * Wed Oct 14 2026 Alexei Takaseev <taf@altlinux.org> 1.26.1-alt1
 - 1.26.1 (Fixes: CVE-2026-107348, CVE-2026-107349, CVE-2026-107350)
 
