@@ -2,7 +2,7 @@
 
 Name: polkit
 Version: 128
-Release: alt1
+Release: alt3
 
 Summary: PolicyKit Authorization Framework
 License: LGPLv2+
@@ -61,6 +61,16 @@ Obsoletes: lib%{name}1-gir < %version
 %description -n lib%name-gir
 GObject introspection data for the Polkit-1.0 library
 
+%package -n pkexec
+Summary: Execute a command as another user
+Group: System/Libraries
+Requires: %name = %version-%release
+
+%description -n pkexec
+pkexec allows an authorized user to execute PROGRAM as another user. If PROGRAM
+is not specified, the default shell will be run. If username is not specified,
+then the program will be executed as the administrative super user, root.
+
 %package default-rules
 Summary: Default rules for polkit
 Group: System/Libraries
@@ -92,13 +102,33 @@ touch ChangeLog
 %meson_install
 %find_lang %name-1
 
+mkdir -p %buildroot%_controldir
+cat > %buildroot%_controldir/polkit-agent-helper-1 << 'EOF'
+#!/bin/sh
+
+. /etc/control.d/functions
+
+BINARY=/usr/lib/polkit-1/polkit-agent-helper-1
+
+new_fmode public 4511 root root
+new_fmode restricted 511 root root
+
+new_help public "Enable suid bit on polkit-agent-helper-1 (default)"
+new_help restricted "Disable suid bit on polkit-agent-helper-1"
+
+control_fmode "$BINARY" "$*" || exit 1
+EOF
+chmod 755 %buildroot%_controldir/polkit-agent-helper-1
+
 %pre
 groupadd -r -f polkitd 2>/dev/null ||:
 useradd -r -n -g polkitd -d / \
 	-s /dev/null -c "User for polkitd" polkitd 2>/dev/null ||:
+%pre_control polkit-agent-helper-1
 
 %post
 %post_systemd_postponed polkit-agent-helper.socket
+%post_control -s public polkit-agent-helper-1
 
 %preun
 %systemd_preun polkit-agent-helper.socket polkit.service
@@ -109,10 +139,10 @@ useradd -r -n -g polkitd -d / \
 %files -f %name-1.lang
 %dir %_sysconfdir/%name-1
 %attr(0700,polkitd,root) %dir %_sysconfdir/%name-1/rules.d
+%_controldir/polkit-agent-helper-1
 %_datadir/dbus-1/system.d/org.freedesktop.PolicyKit1.conf
 %_sysconfdir/pam.d/polkit-1
 %_bindir/pk[act]*
-%attr(4511,root,root) %_bindir/pkexec
 %dir %_prefix/lib/%name-1
 %_prefix/lib/%name-1/polkitd
 %attr(4511,root,root) %_prefix/lib/polkit-1/polkit-agent-helper-1
@@ -131,6 +161,11 @@ useradd -r -n -g polkitd -d / \
 %_man1dir/*.1*
 %_man5dir/*.5*
 %_man8dir/*.8*
+%exclude %_man1dir/pkexec.1.*
+
+%files -n pkexec
+%attr(4511,root,root) %_bindir/pkexec
+%_man1dir/pkexec.1.*
 
 %files default-rules
 %_datadir/%name-1/rules.d/50-default.rules
@@ -151,6 +186,12 @@ useradd -r -n -g polkitd -d / \
 %_girdir/*.gir
 
 %changelog
+* Wed Dec 16 2026 Anton Midyukov <antohami@altlinux.org> 128-alt3
+- NMU: Add control to disable SUID bit from polkit-agent-helper-1.
+
+* Thu Dec 10 2026 Anton Midyukov <antohami@altlinux.org> 128-alt2
+- NMU: Separate pkexec subpackage.
+
 * Mon Nov 23 2026 Egor Ignatov <egori@altlinux.org> 128-alt1
 - New version 128.
 - Fixes:
