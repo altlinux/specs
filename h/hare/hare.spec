@@ -1,7 +1,7 @@
 %def_with check
 
 Name: hare
-Version: 0.26.0
+Version: 0.26.3
 Release: alt1
 Epoch: 1
 
@@ -54,6 +54,9 @@ cp configs/linux.mk config.mk
 %dir %_usrsrc/%name
 
 %changelog
+* Wed Dec 16 2026 Ulysses Apokin <ulysses@altlinux.org> 1:0.26.3-alt1
+- New version.
+
 * Wed Feb 18 2026 Ulysses Apokin <ulysses@altlinux.org> 1:0.26.0-alt1
 - New version.
 
