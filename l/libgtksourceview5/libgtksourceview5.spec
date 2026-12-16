@@ -21,7 +21,7 @@
 %endif
 
 Name: lib%{_name}%api_ver
-Version: %ver_major.0
+Version: %ver_major.1
 Release: alt1
 
 Summary: GtkSourceView text widget library
@@ -55,7 +55,7 @@ BuildRequires: perl-XML-Parser zlib-devel
 %{?_enable_vala:BuildRequires: vala-tools libvala-devel}
 %{?_enable_doc:BuildRequires: gi-docgen}
 %{?_enable_check:BuildRequires: dbus xvfb-run %{?_enable_valgrind:valgrind}
-BuildRequires: fonts-ttf-roboto}
+BuildRequires: fonts-ttf-adwaita}
 
 %description
 GtkSourceView is a text widget that extends the standard gtk+ 2.x text
@@ -172,6 +172,9 @@ dbus-run-session xvfb-run %__meson_test
 
 
 %changelog
+* Wed Dec 16 2026 Yuri N. Sedunov <aris@altlinux.org> 5.22.1-alt1
+- 5.22.1
+
 * Mon Sep 21 2026 Yuri N. Sedunov <aris@altlinux.org> 5.22.0-alt1
 - 5.22.0
 
