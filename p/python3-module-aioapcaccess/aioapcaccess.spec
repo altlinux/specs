@@ -1,5 +1,5 @@
 Name: python3-module-aioapcaccess
-Version: 1.1.0
+Version: 1.1.1
 Release: alt1
 
 Summary: Python reimplementation of apcaccess tool
@@ -45,6 +45,9 @@ export SETUPTOOLS_SCM_PRETEND_VERSION=%version
 %python3_sitelibdir/aioapcaccess-%version.dist-info
 
 %changelog
+* Wed Dec 16 2026 Sergey Bolshakov <sbolshakov@altlinux.org> 1.1.1-alt1
+- 1.1.1 released
+
 * Mon Dec 14 2026 Sergey Bolshakov <sbolshakov@altlinux.org> 1.1.0-alt1
 - 1.1.0 released
 
