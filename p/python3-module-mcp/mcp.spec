@@ -4,8 +4,8 @@
 %def_with check
 
 Name: python3-module-%pypi_name
-Version: 2.2.0
-Release: alt2
+Version: 2.3.0
+Release: alt1
 Summary: The official Python SDK for Model Context Protocol servers and clients.
 License: MIT
 Group:  Development/Python3
@@ -115,6 +115,9 @@ popd
 %python3_sitelibdir/%{pyproject_distinfo mcp-types}/
 
 %changelog
+* Wed Dec 16 2026 Pavel Shilov <zerospirit@altlinux.org> 2.3.0-alt1
+- updated from 2.2.0 to 2.3.0
+
 * Fri Oct 02 2026 Pavel Shilov <zerospirit@altlinux.org> 2.2.0-alt2
 - Dropped test-only and unused runtime dependencies (ALT #60782).
 
