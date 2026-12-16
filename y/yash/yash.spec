@@ -1,6 +1,6 @@
 Name: yash
-Version: 2.61
-Release: alt2
+Version: 2.62
+Release: alt1
 
 Summary: Yet another POSIX-compliant shell
 License: GPL-2.0-only
@@ -59,5 +59,8 @@ make check || :
 %_datadir/yash/
 
 %changelog
+* Wed Dec 16 2026 Vitaly Lipatov <lav@altlinux.ru> 2.62-alt1
+- new version 2.62
+
 * Wed Jul 15 2026 Vitaly Lipatov <lav@altlinux.ru> 2.61-alt2
 - initial build for ALT Linux Sisyphus
