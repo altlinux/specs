@@ -1,11 +1,11 @@
 Name: python3-module-zeep
-Version: 4.3.3
+Version: 5.0.0
 Release: alt1
 
 Summary: A fast and modern Python SOAP client
 License: MIT
 Group: Development/Python
-URL: https://pypi.org/project/python-zeep
+URL: https://pypi.org/project/zeep/
 VCS: https://github.com/mvantellingen/python-zeep
 
 Source0: %name-%version.tar
@@ -43,6 +43,9 @@ BuildRequires(pre): rpm-build-pyproject
 %python3_sitelibdir/zeep-%version.dist-info
 
 %changelog
+* Wed Dec 16 2026 Sergey Bolshakov <sbolshakov@altlinux.org> 5.0.0-alt1
+- 5.0.0 released
+
 * Wed Jun 24 2026 Sergey Bolshakov <sbolshakov@altlinux.org> 4.3.3-alt1
 - 4.3.3 released
 
