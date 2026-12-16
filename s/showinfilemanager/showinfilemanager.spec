@@ -3,8 +3,10 @@
 %define modname show-in-file-manager
 %define pypi_name show_in_file_manager
 
+%def_enable check
+
 Name: %_name
-Version: 1.1.6
+Version: 1.1.8
 Release: alt1
 
 Summary: Show in File Manager
@@ -25,6 +27,7 @@ BuildArch: noarch
 BuildRequires(pre): rpm-build-python3
 BuildRequires: python3(hatchling) python3(hatch_argparse_manpage)
 BuildRequires: pandoc
+%{?_enable_check:BuildRequires: python3(pytest) python3(xdg) python3(packaging) /proc}
 
 %description
 Show in File Manager is a Python package to open the system file manager
@@ -42,6 +45,9 @@ and allowing the user to quickly do something with them.
 %pyproject_install
 install -pD -m644 man/%name.1 %buildroot%_man1dir/%name.1
 
+%check
+%pyproject_run_pytest
+
 %files
 %_bindir/%name
 %_man1dir/%name.1*
@@ -50,6 +56,9 @@ install -pD -m644 man/%name.1 %buildroot%_man1dir/%name.1
 %doc README* CHANGELOG*
 
 %changelog
+* Wed Dec 16 2026 Yuri N. Sedunov <aris@altlinux.org> 1.1.8-alt1
+- 1.1.8
+
 * Wed Apr 29 2026 Yuri N. Sedunov <aris@altlinux.org> 1.1.6-alt1
 - 1.1.6
 
