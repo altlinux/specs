@@ -5,7 +5,7 @@
 %def_with check
 
 Name: python3-module-%pypi_name
-Version: 3.1.0
+Version: 3.2.0
 Release: alt1
 
 Summary: A pytest plugin that allows multiple failures per test
@@ -48,6 +48,9 @@ BuildRequires: python3-module-pytest
 %python3_sitelibdir/%{pyproject_distinfo %mod_name}
 
 %changelog
+* Wed Dec 16 2026 Timofei Fedotov <sovtouch@altlinux.org> 3.2.0-alt1
+- Updated to 3.2.0.
+
 * Tue Nov 24 2026 Timofei Fedotov <sovtouch@altlinux.org> 3.1.0-alt1
 - Updated to 3.1.0.
 
