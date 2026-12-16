@@ -3,7 +3,7 @@
 %define repo dde-session-ui
 
 Name: deepin-session-ui
-Version: 6.0.53
+Version: 6.1.0
 Release: alt1
 
 Summary: Deepin desktop-environment - Session UI module
@@ -23,7 +23,7 @@ Patch: %name-%version-%release.patch
 Conflicts: notify-osd
 
 BuildRequires(pre): rpm-build-ninja rpm-macros-dqt6 rpm-macros-systemd rpm-build-xdg
-BuildRequires: dqt6-sql-interbase dqt6-sql-mysql dqt6-sql-odbc dqt6-sql-postgresql dqt6-svg-devel dqt6-tools-devel dtk6-common-devel libXext-devel libdeepin-pw-check-devel libdtk6widget-devel libgio-devel libgtest-devel libsystemd-devel libxcbutil-icccm-devel libwayland-client-devel libXrandr-devel
+BuildRequires: dqt6-sql-interbase dqt6-sql-mysql dqt6-sql-odbc dqt6-sql-postgresql dqt6-svg-devel dqt6-tools-devel dtk6-common-devel libXext-devel libdeepin-pw-check-devel libdtk6widget-devel libgio-devel libgtest-devel libsystemd-devel libxcbutil-icccm-devel libwayland-client-devel libXrandr-devel wayland-protocols
 BuildRequires: libdqt6-concurrent libdqt6-test vulkan-headers libcups-devel
 %if_with clang
 BuildRequires: clang-devel
@@ -31,13 +31,18 @@ BuildRequires: clang-devel
 BuildRequires: gcc-c++
 %endif
 
+Requires: libdqt6-gui = %_dqt6_version
+
 %description
 This project include those sub-project:
+- dde-shutdown: User interface of shutdown.
+- dde-lock: User interface of lock screen.
+- dde-lockservice: The back-end service of locking screen.
+- lightdm-deepin-greeter: The user interface when you login in.
 - dde-switchtogreeter: The tools to switch the user to login in.
-- dde-license-dialog.
-- dde-pixmix.
-- dde-wm-chooser.
-- dmemory-warning-dialog.
+- dde-lowpower: The user interface of reminding low power.
+- dde-osd: User interface of on-screen display.
+- dde-hotzone: User interface of setting hot zone.
 
 %prep
 %setup -n %repo-%version
@@ -56,6 +61,11 @@ export AR="llvm-ar"
 export NM="llvm-nm"
 export READELF="llvm-readelf"
 %endif
+export CPLUS_INCLUDE_PATH="\
+%_dqt6_headerdir/QtGui/%_dqt6_version:\
+%_dqt6_headerdir/QtGui/%_dqt6_version/QtGui:\
+%_dqt6_headerdir/QtCore/%_dqt6_version:\
+"$CPLUS_INCLUDE_PATH
 %DQ6build \
 %ifarch aarch64 armh ppc64le
     -DSHUTDOWN_NO_QUIT=YES \
@@ -83,6 +93,7 @@ export READELF="llvm-readelf"
 %_bindir/dde-hints-dialog
 %_bindir/deepin-login-reminder
 %_bindir/dde-user-notice*
+%_bindir/dde_user_notice_wrapper
 %_bindir/user_notice_check.sh
 %dir %_libexecdir/deepin-daemon/
 %_libexecdir/deepin-daemon/dde-bluetooth-dialog
@@ -116,6 +127,9 @@ export READELF="llvm-readelf"
 %_datadir/dsg/configs/org.deepin.dde.session.ui/org.deepin.dde.session.ui.json
 
 %changelog
+* Wed Dec 16 2026 Leontiy Volodin <lvol@altlinux.org> 6.1.0-alt1
+- New version 6.1.0.
+
 * Tue Dec 08 2026 Leontiy Volodin <lvol@altlinux.org> 6.0.53-alt1
 - New version 6.0.53.
 
