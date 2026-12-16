@@ -6,7 +6,7 @@
 %def_with check
 
 Name: xdg-desktop-portal-umbriel
-Version: 1.0.0
+Version: 1.1.0
 Release: alt1
 
 Summary: XDG Desktop Portal for Umbriel
@@ -76,5 +76,8 @@ An xdg-desktop-portal backend for the Umbriel compositor.
 %_datadir/xdg-desktop-portal/umbriel-portals.conf
 
 %changelog
+* Wed Dec 16 2026 Nikolay Strelkov <snk@altlinux.org> 1.1.0-alt1
+- New version 1.1.0.
+
 * Sun Dec 13 2026 Nikolay Strelkov <snk@altlinux.org> 1.0.0-alt1
 - Initial build for Sisyphus

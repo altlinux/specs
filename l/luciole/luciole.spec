@@ -4,7 +4,7 @@
 %def_with check
 
 Name: luciole
-Version: 1.1.0
+Version: 1.2.0
 Release: alt1
 
 Summary: A smooth, native Wayland file manager
@@ -141,6 +141,7 @@ sed -i "s|assets/screenshots/||g" README.md
 %_datadir/luciole/assets/translations/ja.json
 %_datadir/luciole/assets/translations/ko.json
 %_datadir/luciole/assets/translations/nl.json
+%_datadir/luciole/assets/translations/pl.json
 %_datadir/luciole/assets/translations/pt-BR.json
 %_datadir/luciole/assets/translations/ro.json
 %_datadir/luciole/assets/translations/ru.json
@@ -154,5 +155,8 @@ sed -i "s|assets/screenshots/||g" README.md
 %_datadir/zsh/site-functions/_luciole
 
 %changelog
+* Wed Dec 16 2026 Nikolay Strelkov <snk@altlinux.org> 1.2.0-alt1
+- New version 1.2.0.
+
 * Sat Dec 12 2026 Nikolay Strelkov <snk@altlinux.org> 1.1.0-alt1
 - Initial build for Sisyphus

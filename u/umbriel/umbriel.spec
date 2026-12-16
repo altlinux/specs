@@ -4,7 +4,7 @@
 %def_with check
 
 Name: umbriel
-Version: 1.0.0
+Version: 1.1.0
 Release: alt1
 
 Summary: A Wayland compositor designed for daily use
@@ -146,5 +146,8 @@ install -d %buildroot%_datadir/bash-completion/completions/ %buildroot%_datadir/
 %_datadir/zsh/site-functions/_umbriel
 
 %changelog
+* Wed Dec 16 2026 Nikolay Strelkov <snk@altlinux.org> 1.1.0-alt1
+- New version 1.1.0.
+
 * Sun Dec 13 2026 Nikolay Strelkov <snk@altlinux.org> 1.0.0-alt1
 - Initial build for Sisyphus
