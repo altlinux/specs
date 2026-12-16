@@ -1,5 +1,5 @@
 Name: libnpupnp
-Version: 6.3.2
+Version: 6.3.3
 Release: alt1
 
 Summary: UPnP library derived from the pupnp
@@ -47,6 +47,9 @@ applications using libnpupnp.
 %_pkgconfigdir/*
 
 %changelog
+* Wed Dec 16 2026 Sergey Bolshakov <sbolshakov@altlinux.org> 6.3.3-alt1
+- 6.3.3 released
+
 * Fri Dec 04 2026 Sergey Bolshakov <sbolshakov@altlinux.org> 6.3.2-alt1
 - 6.3.2 released
 
