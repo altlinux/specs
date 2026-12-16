@@ -1,5 +1,5 @@
 %define module_name             ixgbe
-%define module_version          6.5.9
+%define module_version          6.5.13
 %define module_release          alt1
 
 %define flavour 7.3
@@ -80,6 +80,9 @@ fi
 %changelog
 * %(date "+%%a %%b %%d %%Y") %{?package_signer:%package_signer}%{!?package_signer:%packager} %version-%release
 - Build for kernel-image-%flavour-%kversion-%krelease.
+
+* Wed Dec 16 2026 Alexei Takaseev <taf@altlinux.org> 6.5.13-alt1
+- 6.5.13
 
 * Mon Oct 26 2026 Alexei Takaseev <taf@altlinux.org> 6.5.9-alt1
 - 6.5.9

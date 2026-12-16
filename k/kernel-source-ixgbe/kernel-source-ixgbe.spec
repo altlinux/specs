@@ -1,5 +1,5 @@
 %define module_name ixgbe
-%define module_version 6.5.9
+%define module_version 6.5.13
 
 %define module_source %module_name.tar
 
@@ -34,6 +34,9 @@ tar -cjf %kernel_srcdir/kernel-source-%module_name-%version.tar.bz2 %name-%versi
 %_usrsrc/*
 
 %changelog
+* Wed Dec 16 2026 Alexei Takaseev <taf@altlinux.org> 6.5.13-alt1
+- 6.5.13
+
 * Mon Oct 26 2026 Alexei Takaseev <taf@altlinux.org> 6.5.9-alt1
 - 6.5.9
 
