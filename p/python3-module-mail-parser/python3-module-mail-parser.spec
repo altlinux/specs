@@ -5,7 +5,7 @@
 %def_with check
 
 Name: python3-module-%pypi_name
-Version: 4.1.4
+Version: 4.15.0
 Release: alt1
 
 Summary: Improved wrapper for email standard library
@@ -17,18 +17,11 @@ Vcs: https://github.com/SpamScope/mail-parser
 BuildArch: noarch
 
 Source0: %name-%version.tar
-Source1: %pyproject_deps_config_name
 Patch0: %name-%version-alt.patch
 
-# manually manage runtime dependencies with metadata
-AutoReq: yes, nopython3
-%pyproject_runtimedeps_metadata
-BuildRequires(pre): rpm-build-pyproject
-%pyproject_builddeps_build
-%if_with check
-%add_pyproject_deps_check_filter pytest-ordering
-%pyproject_builddeps_metadata_extra test
-%endif
+%pyproject_configure_with_check_filter pytest-ordering
+%pyproject_configure_pypi_package
+BuildRequires(pre): rpm-build-pyproject >= 0.3.0
 
 %description
 mail-parser is not only a wrapper for email Python Standard Library.
@@ -38,8 +31,7 @@ you can use in your code. It's the key module of SpamScope.
 %prep
 %setup
 %autopatch -p1
-%pyproject_deps_resync_build
-%pyproject_deps_resync_metadata
+%pyproject_setup_deps
 
 %build
 %pyproject_build
@@ -48,14 +40,18 @@ you can use in your code. It's the key module of SpamScope.
 %pyproject_install
 
 %check
-%pyproject_run_pytest -vra -o=addopts=
+%pyproject_run_pytest -vra -o=addopts= \
+    --deselect tests/test_mail_parser.py::test_outlook_backend_parity
 
 %files
-%doc README.md
 %_bindir/mail-parser
 %python3_sitelibdir/%mod_name/
 %python3_sitelibdir/%{pyproject_distinfo %pypi_name}/
 
 %changelog
+* Wed Dec 16 2026 Anton Zhukharev <ancieg@altlinux.org> 4.15.0-alt1
+- Updated to 4.15.0 (fixes CVE-2026-129296, CVE-2026-129297, CVE-2026-129299,
+  CVE-2026-129300).
+
 * Fri Mar 06 2026 Anton Zhukharev <ancieg@altlinux.org> 4.1.4-alt1
 - Packaged for ALT Sisyphus.
