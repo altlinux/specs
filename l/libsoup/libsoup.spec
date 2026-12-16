@@ -17,7 +17,7 @@
 
 Name: libsoup
 Version: %ver_major.3
-Release: alt2.1
+Release: alt2.2
 
 Summary: HTTP client/server library for GNOME
 Group: System/Libraries
@@ -46,6 +46,7 @@ Patch10: libsoup-3.6-up-CVE-2025-32911.patch
 # second fixes CVE-2025-32913
 # based on f4a761fb66512fff59798765e8ac5b9e57dceef0
 Patch11: libsoup-3.6-up-CVE-2025-32913.patch
+Patch12: %name-2.74.3-up-CVE-2025-4945.patch
 
 Requires: glib-networking >= 2.63.90
 
@@ -183,6 +184,7 @@ install -p -m644 %_sourcedir/%name-{,gnome-}compat.{map,lds} %name/
 %patch1 -p1 -b .map
 %patch10 -p1
 %patch11 -p1
+%patch12 -p1
 
 %build
 %ifarch %e2k
@@ -252,6 +254,10 @@ install -p -m644 %_sourcedir/%name-{,gnome-}compat.{map,lds} %name/
 %endif
 
 %changelog
+* Wed Dec 16 2026 Yuri N. Sedunov <aris@altlinux.org> 2.74.3-alt2.2
+- backported upstream fixes for CVE-2025-4945; the CVE-2025-11021
+  regression is not triggered in libsoup 2.74
+
 * Tue Aug 19 2025 Yuri N. Sedunov <aris@altlinux.org> 2.74.3-alt2.1
 - fixed CVE-2025-32911, CVE-2025-32913 (ALT #55653)
 
