@@ -6,7 +6,7 @@
 %filter_from_requires /^.usr.lib.lsb.init-functions/d
 
 Name: drbd-utils
-Version: 9.36.0
+Version: 9.36.2
 Release: alt1
 
 Summary: DRBD user-land tools and scripts
@@ -172,6 +172,9 @@ make test
 %_man7dir/ocf_linbit_drbd-attr.*
 
 %changelog
+* Wed Dec 16 2026 Andrew A. Vasilyev <andy@altlinux.org> 9.36.2-alt1
+- 9.36.2
+
 * Thu Nov 19 2026 Andrew A. Vasilyev <andy@altlinux.org> 9.36.0-alt1
 - 9.36.0
 
