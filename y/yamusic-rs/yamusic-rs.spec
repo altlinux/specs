@@ -1,6 +1,6 @@
 Name: yamusic-rs
 Version: 1.2.1
-Release: alt1
+Release: alt2
 
 Summary: Unofficial Yandex Music desktop client written in Rust
 License: GPL-3.0-only
@@ -93,6 +93,9 @@ done
 %_iconsdir/hicolor/*/apps/%name.png
 
 %changelog
+* Thu Dec 17 2026 Sergey Bolshakov <sbolshakov@altlinux.org> 1.2.1-alt2
+- fixed audio is always on (upstream #323)
+
 * Wed Dec 09 2026 Sergey Bolshakov <sbolshakov@altlinux.org> 1.2.1-alt1
 - 1.2.1 released
 
