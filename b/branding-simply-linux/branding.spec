@@ -78,7 +78,7 @@
 
 Name: branding-simply-linux
 Version: 11.2
-Release: alt1
+Release: alt2
 
 BuildRequires: fonts-ttf-dejavu fonts-ttf-google-droid-serif fonts-ttf-google-droid-sans fonts-ttf-google-droid-sans-mono
 BuildRequires(pre): rpm-macros-branding
@@ -510,6 +510,9 @@ fi
 %_datadir/install3/*
 
 %changelog
+* Thu Dec 17 2026 Mikhail Efremov <sem@altlinux.org> 11.2-alt2
+- xfce-settings: Drop <Primary><Alt>L for xfce4-session-logout.
+
 * Fri Aug 28 2026 Mikhail Efremov <sem@altlinux.org> 11.2-alt1
 - Bump version for release.
 
