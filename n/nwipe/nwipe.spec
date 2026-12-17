@@ -2,7 +2,7 @@
 %define _stripped_files_terminate_build 1
 
 Name: nwipe
-Version: 0.43.1
+Version: 0.43.2
 Release: alt1
 
 Summary: Utility to securely erase disks
@@ -66,6 +66,9 @@ export CFLAGS="$CFLAGS -Wno-unused-function"
 %doc README.md ssd-guide.md images/
 
 %changelog
+* Thu Dec 17 2026 Nikolay Strelkov <snk@altlinux.org> 0.43.2-alt1
+- New version 0.43.2.
+
 * Sat Oct 10 2026 Nikolay Strelkov <snk@altlinux.org> 0.43.1-alt1
 - New version 0.43.1.
 
