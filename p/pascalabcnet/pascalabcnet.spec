@@ -1,5 +1,5 @@
 Name:    pascalabcnet
-Version: 4.1.0.3933
+Version: 4.2.1.4000
 Release: alt1
 
 Summary: PascalABC.NET programming language  
@@ -13,6 +13,7 @@ Source1: PascalABCNETLinux.desktop
 Source2: icons.tar
 Source3: PascalABCNETLinux.appdata.xml
 Source4: nuget_packages.tar
+Patch0: pascalabcnet-alt-use-packages-for-classic-style-projects.patch
 
 ExclusiveArch: %_dotnet_archlist
 
@@ -38,6 +39,7 @@ parallel programming tools.
 
 %prep
 %setup -a 4
+%autopatch -p0
 # Remove proprietary part
 rm -rf bin/PT4
 # Remove all binaries
@@ -64,7 +66,7 @@ cp -a bin/Lib/*.pcu %buildroot%_libexecdir/%name/Lib
 cp -a bin/Lng/* %buildroot%_libexecdir/%name/Lng
 
 # Install sources 
-cp -a bin/Lib/*.pas %buildroot%_libexecdir/%name/LibSource
+cp -a LibSource/*.pas %buildroot%_libexecdir/%name/LibSource
 
 # Install samples
 cp -a InstallerSamples/!MainFeatures %buildroot%_libexecdir/%name/Samples
@@ -131,6 +133,9 @@ install -Dpm 0644 %SOURCE3 %buildroot%_datadir/metainfo/PascalABCNETLinux.appdat
 %_datadir/metainfo/*.appdata.xml
 
 %changelog
+* Thu Dec 17 2026 Andrey Cherepanov <cas@altlinux.org> 4.2.1.4000-alt1
+- New version.
+
 * Fri Oct 30 2026 Andrey Cherepanov <cas@altlinux.org> 4.1.0.3933-alt1
 - New version.
 
