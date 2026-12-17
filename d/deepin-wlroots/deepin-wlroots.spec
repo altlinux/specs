@@ -3,7 +3,7 @@
 %def_disable clang
 
 Name: deepin-wlroots
-Version: 0.20.2.2
+Version: 0.20.2.3
 Release: alt1
 
 Summary: A statically linked wlroots for treeland and waylib
@@ -77,5 +77,8 @@ export LDFLAGS="-fuse-ld=lld $LDFLAGS"
 %_pkgconfigdir/%repo.pc
 
 %changelog
+* Thu Dec 17 2026 Leontiy Volodin <lvol@altlinux.org> 0.20.2.3-alt1
+- New version 0.20.2.3.
+
 * Tue Dec 15 2026 Leontiy Volodin <lvol@altlinux.org> 0.20.2.2-alt1
 - Initial build for ALT Sisyphus (for treeland).
