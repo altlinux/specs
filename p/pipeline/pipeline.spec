@@ -9,7 +9,7 @@
 %def_disable bootstrap
 
 Name: %_name
-Version: %ver_major.3
+Version: %ver_major.4
 Release: alt1
 
 Summary: Follow your favorite video creators
@@ -34,6 +34,7 @@ Requires: yt-dlp
 
 BuildRequires(pre): rpm-macros-meson
 BuildRequires: meson rust-cargo blueprint-compiler
+BuildRequires: clang-devel
 BuildRequires: pkgconfig(gtk4) >= %gtk_ver
 BuildRequires: pkgconfig(libadwaita-1)
 BuildRequires: pkgconfig(clapper-gtk-%clapper_api_ver) >= %clapper_ver
@@ -63,7 +64,9 @@ cargo vendor | sed 's/^directory = ".*"/directory = "vendor"/g' > .cargo/config.
 tar -cf %_sourcedir/%name-%version-cargo.tar .cargo/ vendor/}
 
 %build
-%meson
+%meson -Dbuildtype=release \
+    -Dprofile=default
+%nil
 %meson_build
 
 %install
@@ -84,6 +87,9 @@ tar -cf %_sourcedir/%name-%version-cargo.tar .cargo/ vendor/}
 %doc README.*
 
 %changelog
+* Thu Dec 17 2026 Yuri N. Sedunov <aris@altlinux.org> 4.1.4-alt1
+- 4.1.4
+
 * Thu Nov 26 2026 Yuri N. Sedunov <aris@altlinux.org> 4.1.3-alt1
 - 4.1.3
 

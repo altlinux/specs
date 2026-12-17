@@ -3,7 +3,7 @@
 %def_disable check
 
 Name: python3-module-%modname
-Version: 3.2.7
+Version: 3.2.8
 Release: alt1
 Epoch: 1
 
@@ -60,6 +60,9 @@ rendering performance: ultimate speed and context preprocessor features.
 %doc README*
 
 %changelog
+* Thu Dec 17 2026 Yuri N. Sedunov <aris@altlinux.org> 1:3.2.8-alt1
+- 3.2.8
+
 * Mon Dec 14 2026 Yuri N. Sedunov <aris@altlinux.org> 1:3.2.7-alt1
 - 3.2.7
 
