@@ -3,49 +3,42 @@
 
 Name: openbox
 Version: 3.6.1
-Release: alt7
+Release: alt8
 
 Summary: Openbox is a standards compliant, fast, light-weight, extensible window manager
 Summary(ru_RU.UTF-8): Openbox это следующий стандартам, быстрый, лёгкий, расширяемый оконный менеджер
-License: GPLv2+
+License: GPL-2.0-or-later
 Group: Graphical desktop/Other
-Url: http://openbox.org/
+URL: https://openbox.org/
 
 Source0: %name-%version.tar
+Source1: menu.xml
 Source2: %name-icons.tar.bz2
-Source3: %name.menu
-Source4: %name.menu-method
-Source5: %name.wmsession
-Source6: %name-kde.wmsession
-Source7: %name-gnome.wmsession
-
-# Debian
-Source12: gnome-panel-control.pod
-Source13: menu.xml
-
-# ALT Linux
-Patch2: openbox-alt-menu-rc.xml.in.patch
 
 # Fedora
 Patch10: openbox-python3.patch
 Patch11: openbox-calc-layer.patch
 
-Requires: lib%name = %version-%release
-# for menu "Run" item
-Requires: Xdialog
+Requires: lib%name = %EVR
 
 Requires: %_bindir/openbox-session
 Requires: %name-themes
 Requires: %_libexecdir/openbox-autostart
-Requires: menu
 
 Conflicts: openbox-extras
 
 BuildPreReq: gettext >= 0.15
 
-# Automatically added by buildreq on Fri Sep 11 2015 (-bi)
-# optimized out: elfutils fontconfig fontconfig-devel glib2-devel libICE-devel libX11-devel libXau-devel libXext-devel libXft-devel libXrender-devel libfreetype-devel libstartup-notification libxcb-devel perl-Encode perl-Pod-Escapes perl-Pod-Simple perl-Pod-Usage pkg-config python-base rpm-build-gir xorg-kbproto-devel xorg-randrproto-devel xorg-renderproto-devel xorg-xextproto-devel xorg-xproto-devel xz
-BuildRequires: imake libSM-devel libXcursor-devel libXinerama-devel libXrandr-devel libpango-devel libstartup-notification-devel libxml2-devel perl-podlators xorg-cf-files
+BuildRequires: imake
+BuildRequires: libSM-devel
+BuildRequires: libXcursor-devel
+BuildRequires: libXinerama-devel
+BuildRequires: libXrandr-devel
+BuildRequires: libpango-devel
+BuildRequires: libstartup-notification-devel
+BuildRequires: libxml2-devel
+BuildRequires: perl-podlators
+BuildRequires: xorg-cf-files
 BuildRequires: pkgconfig(librsvg-2.0)
 BuildRequires: pkgconfig(imlib2)
 
@@ -83,44 +76,14 @@ Requires: lib%name = %version-%release
 This package contains the header files and libraries for
 developing with Openbox window manager.
 
-%package -n lib%name-devel-static
-Summary: Development static library for Openbox
-Group: Development/C
-Requires: lib%name-devel = %version-%release
-
-%description -n lib%name-devel-static
-This package contains static libraries for developing with
-Openbox window manager.
-
 %package base
 Summary: Openbox pure WM
 Group: Graphical desktop/Other
 
-%add_findreq_skiplist %_sysconfdir/menu-methods/*
+#add_findreq_skiplist %_sysconfdir/menu-methods/*
 
 %description base
 Openbox pure WM.
-
-%if_with kde
-%package kde
-Summary: Run KDE with Openbox as the WM
-Group: Graphical desktop/Other
-BuildArch: noarch
-Requires: %_bindir/openbox
-
-%description kde
-Run KDE with Openbox as the WM.
-%endif
-
-%if_with gnome
-%package gnome
-Summary: Run GNOME with Openbox as the WM
-Group: Graphical desktop/Other
-Requires: %_bindir/openbox
-
-%description gnome
-Run GNOME with Openbox as the WM.
-%endif
 
 %package autostart
 Summary: XDG support for Openbox
@@ -274,7 +237,7 @@ This package contains the Openbox theme engine named Syscrash.
 This theme distributed with Openbox.
 
 %prep
-%setup -q -a2
+%setup -a2
 %autopatch -p1
 
 sed -i '/^obrender_libobrender_la_LIBADD/ a\\tobt/libobt.la \\' Makefile.am
@@ -286,18 +249,10 @@ sed -i '/^obrender_libobrender_la_LIBADD/ a\\tobt/libobt.la \\' Makefile.am
 	--disable-static
 %make_build
 
-cp %SOURCE12 .
-
-pod2man --section=1 --release=%version --center "Openbox documentation" gnome-panel-control.pod > gnome-panel-control.1
-
 %install
 %make_install DESTDIR=%buildroot install
 
-rm -rf %buildroot%_datadir/doc/
-
-# manual pages
-mkdir -p %buildroot%_man1dir/
-install -pD -m 644 gnome-panel-control.1 %buildroot%_man1dir/
+rm -r %buildroot%_datadir/doc/
 
 # icons
 install -pD -m 644 %name-64.xpm %buildroot%_iconsdir/hicolor/64x64/apps/OpenBox.xpm
@@ -305,23 +260,21 @@ install -pD -m 644 %name-48.xpm %buildroot%_liconsdir/%name.xpm
 install -pD -m 644 %name-32.xpm %buildroot%_niconsdir/%name.xpm
 install -pD -m 644 %name-16.xpm %buildroot%_miconsdir/%name.xpm
 
-# Menu isn't cooked yet, because it's hard to implement menu-method
-# for Openbox XML based menu
-install -pD -m 755 %SOURCE4 %buildroot%_sysconfdir/menu-methods/%name
-install -pD -m 644 %SOURCE5 %buildroot%_sysconfdir/X11/wmsession.d/09%name
-%if_with kde
-install -pD -m 644 %SOURCE6 %buildroot%_sysconfdir/X11/wmsession.d/10%name-kde
-%endif
-install -pD -m 644 %SOURCE7 %buildroot%_sysconfdir/X11/wmsession.d/11%name-gnome
-
-mkdir -p %buildroot%_sysconfdir/xdg/openbox/
-
-install -pD -m 644 %SOURCE13 %buildroot%_sysconfdir/xdg/openbox/
-
 %find_lang --output=%name.lang %name
 
+rm %buildroot%_datadir/gnome-session/sessions/openbox-gnome-fallback.session
+rm %buildroot%_datadir/gnome-session/sessions/openbox-gnome.session
+rm %buildroot%_datadir/gnome/wm-properties/openbox.desktop
+rm %buildroot%_datadir/xsessions/openbox-gnome.desktop
+rm %buildroot%_datadir/xsessions/openbox-kde.desktop
+rm %buildroot%_bindir/gdm-control
+rm %buildroot%_bindir/openbox-gnome-session
+rm %buildroot%_bindir/openbox-kde-session
+
+# install minimal menu
+install -pD -m 644 %SOURCE1 %buildroot%_sysconfdir/xdg/openbox/menu.xml
+
 %files
-%config %_sysconfdir/X11/wmsession.d/09openbox
 %_datadir/xsessions/openbox.desktop
 %_bindir/openbox-session
 
@@ -329,18 +282,9 @@ install -pD -m 644 %SOURCE13 %buildroot%_sysconfdir/xdg/openbox/
 %doc AUTHORS CHANGELOG COMPLIANCE README
 %doc data/menu.xsd doc/rc-mouse-focus.xml data/rc.xsd data/xbm
 %_sysconfdir/xdg/openbox/*
-%config(noreplace) %_sysconfdir/menu-methods/*
 %_bindir/*
 %exclude %_bindir/openbox-session
-%exclude %_bindir/openbox-kde-session
-%exclude %_bindir/openbox-gnome-session
-%exclude %_bindir/gdm-control
-%exclude %_bindir/gnome-panel-control
-%_man1dir/*
-%exclude %_man1dir/openbox-kde-session.*
-%exclude %_man1dir/openbox-gnome-session.*
-%exclude %_man1dir/gnome-panel-control.*
-%_datadir/gnome/wm-properties/*
+%_man1dir/*.1.*
 %_datadir/pixmaps/*
 %_liconsdir/%name.xpm
 %_niconsdir/%name.xpm
@@ -356,34 +300,9 @@ install -pD -m 644 %SOURCE13 %buildroot%_sysconfdir/xdg/openbox/
 %_libdir/*.so
 %_includedir/*
 
-%if_with kde
-%files kde
-%config %_sysconfdir/X11/wmsession.d/10openbox-kde
-%_bindir/openbox-kde-session
-%_datadir/xsessions/openbox-kde.desktop
-%_man1dir/openbox-kde-session.*
-%endif
-
-%if_with gnome
-%files gnome
-%config %_sysconfdir/X11/wmsession.d/11openbox-gnome
-%_bindir/openbox-gnome-session
-%_bindir/gdm-control
-%_bindir/gnome-panel-control
-%_datadir/gnome-session/sessions/openbox-gnome*.session
-%_datadir/xsessions/openbox-gnome.desktop
-%_man1dir/openbox-gnome-session.*
-%_man1dir/gnome-panel-control.*
-%endif
-
 %files autostart
 %_libexecdir/openbox-xdg-autostart
 %_libexecdir/openbox-autostart
-
-%if_enabled static
-%files -n lib%name-devel-static
-%_libdir/*.a
-%endif
 
 %files themes
 
@@ -421,6 +340,10 @@ install -pD -m 644 %SOURCE13 %buildroot%_sysconfdir/xdg/openbox/
 %_datadir/themes/Syscrash
 
 %changelog
+* Wed Dec 16 2026 Anton Midyukov <antohami@altlinux.org> 3.6.1-alt8
+- Remove extra dependency on menu.
+- Cleanup.
+
 * Sun Nov 10 2024 Anton Midyukov <antohami@altlinux.org> 3.6.1-alt7
 - Fix calc layer for glib2 >= 2.76.0 (fix segfault, when switch focus from
   full-screen mode)
