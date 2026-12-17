@@ -1,5 +1,5 @@
 Name:     libiec61850
-Version:  1.6.2.1
+Version:  1.6.3
 Release:  alt1
 
 Summary:  Open source libraries for IEC 61850 and IEC 60870-5-104
@@ -59,6 +59,9 @@ Development files for %name as static library.
 %_libdir/*.a
 
 %changelog
+* Thu Dec 17 2026 Andrey Cherepanov <cas@altlinux.org> 1.6.3-alt1
+- New version.
+
 * Fri Sep 25 2026 Andrey Cherepanov <cas@altlinux.org> 1.6.2.1-alt1
 - New version.
 
