@@ -1,7 +1,7 @@
 %define kiota_version v1.32.4
 
 Name:    keycloak
-Version: 26.8.2
+Version: 26.8.3
 Release: alt1
 
 Summary: Open Source Identity and Access Management For Modern Applications and Services
@@ -120,6 +120,18 @@ chown -R keycloak:keycloak %_libexecdir/%name/data
 %attr(0750,keycloak,keycloak) %dir %_sharedstatedir/%name
 
 %changelog
+* Wed Dec 16 2026 Andrey Cherepanov <cas@altlinux.org> 26.8.3-alt1
+- New version (fixes: CVE-2026-18967, CVE-2026-97176, CVE-2026-105302,
+  CVE-2026-107604, CVE-2026-109082, CVE-2026-114438, CVE-2026-116470,
+  CVE-2026-116468, CVE-2026-117627, CVE-2026-117859, CVE-2026-117688,
+  CVE-2026-118030, CVE-2026-118947, CVE-2026-118959, CVE-2026-119605,
+  CVE-2026-119210, CVE-2026-119276, CVE-2026-119281, CVE-2026-119280,
+  CVE-2026-110261, CVE-2026-110260, CVE-2026-110257, CVE-2026-110263,
+  CVE-2026-110258, CVE-2026-107314, CVE-2026-107315, CVE-2026-119277,
+  CVE-2026-110879, CVE-2026-118489, CVE-2026-135100, CVE-2026-133222,
+  CVE-2026-127227, CVE-2026-133434, CVE-2026-133431, CVE-2026-133227,
+  CVE-2026-114461, CVE-2026-112206).
+
 * Thu Nov 05 2026 Andrey Cherepanov <cas@altlinux.org> 26.8.2-alt1
 - New version (fixes: CVE-2026-92358, CVE-2026-105305, CVE-2026-107623,
   CVE-2026-107889, CVE-2026-111497, CVE-2026-112201, CVE-2026-112208,
