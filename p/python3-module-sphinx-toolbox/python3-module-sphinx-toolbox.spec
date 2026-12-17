@@ -3,7 +3,7 @@
 %def_without check
 
 Name:    python3-module-%pypi_name
-Version: 4.4.0
+Version: 4.5.0
 Release: alt1
 
 Summary: Box of handy tools for Sphinx
@@ -43,6 +43,9 @@ Source: %pypi_name-%version.tar
 %python3_sitelibdir/%{pyproject_distinfo sphinx-toolbox}
 
 %changelog
+* Thu Dec 17 2026 Andrey Cherepanov <cas@altlinux.org> 4.5.0-alt1
+- New version.
+
 * Wed Nov 25 2026 Andrey Cherepanov <cas@altlinux.org> 4.4.0-alt1
 - New version.
 
