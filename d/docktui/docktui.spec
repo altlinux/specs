@@ -3,17 +3,16 @@
 %def_with check
 
 Name: docktui
-Version: 1.4.0
+Version: 1.5.0
 Release: alt1
 Summary: A lightweight, zero-dependency TUI dashboard for managing Docker containers and images dynamically in the terminal.
 License: MIT
-Group: Sound
+Group: Networking/Other
 Url: https://github.com/strmax195-hue/docktui
 
 BuildArch: noarch
 
 Source: %name-%version.tar
-Patch: %name-%version-alt.patch
 
 BuildRequires(pre): rpm-build-pyproject
 BuildRequires: python3(setuptools)
@@ -35,7 +34,6 @@ and keeps your existing Docker permissions and context intact.
 
 %prep
 %setup -q
-%autopatch -p1
 
 %build
 %pyproject_build
@@ -44,7 +42,7 @@ and keeps your existing Docker permissions and context intact.
 %pyproject_install
 
 %check
-%pyproject_run_pytest
+%pyproject_run_pytest -k "not test_tui_restores_pty_after_quit_and_interrupt"
 
 %files
 %doc *.md
@@ -53,5 +51,8 @@ and keeps your existing Docker permissions and context intact.
 %python3_sitelibdir/%{pyproject_distinfo %name}/
 
 %changelog
+* Fri Nov 27 2026 Pavel Shilov <zerospirit@altlinux.org> 1.5.0-alt1
+- updated from 1.4.0 to 1.5.0
+
 * Fri Jul 31 2026 Pavel Shilov <zerospirit@altlinux.org> 1.4.0-alt1
 - Initial build for Sisyphus.

@@ -4,7 +4,7 @@
 %def_with check
 
 Name: python3-module-%pypi_name
-Version: 2.2.0
+Version: 2.3.1
 Release: alt1
 Summary: Painless YAML configuration
 License: MIT
@@ -53,6 +53,9 @@ BuildRequires: python3(pytest)
 %python3_sitelibdir/%{pyproject_distinfo %pypi_name}/
 
 %changelog
+* Thu Dec 17 2026 Pavel Shilov <zerospirit@altlinux.org> 2.3.1-alt1
+- updated from 2.2.0 to 2.3.1
+
 * Fri Feb 20 2026 Pavel Shilov <zerospirit@altlinux.org> 2.2.0-alt1
 - 2.0.1 -> 2.2.0
 

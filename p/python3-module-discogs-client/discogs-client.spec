@@ -6,7 +6,7 @@
 %def_with check
 
 Name: python3-module-%pypi_name
-Version: 2.8
+Version: 2.11
 Release: alt1
 Summary: Continuation of the Official Python Client for the Discogs API
 License: BSD-2-Clause
@@ -17,7 +17,6 @@ Vcs: https://pypi.org/project/python3-discogs-client/
 BuildArch: noarch
 
 Source: %name-%version.tar
-Patch: %name-%version-alt.patch
 
 BuildRequires(pre): rpm-build-pyproject
 BuildRequires: python3(setuptools)
@@ -37,7 +36,6 @@ BuildRequires: python3(pytest)
 
 %prep
 %setup
-%autopatch -p1
 
 %build
 %pyproject_build
@@ -55,5 +53,8 @@ BuildRequires: python3(pytest)
 %python3_sitelibdir/%{pyproject_distinfo %modulename}/
 
 %changelog
+* Thu Dec 17 2026 Pavel Shilov <zerospirit@altlinux.org> 2.11-alt1
+- updated from 2.8 to 2.11
+
 * Tue Aug 26 2025 Pavel Shilov <zerospirit@altlinux.org> 2.8-alt1
 - Initial build for Sisyphus.

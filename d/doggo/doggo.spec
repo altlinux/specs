@@ -3,7 +3,7 @@
 #global build_date %(date -u +%%Y-%%m-%%d)
 
 Name: doggo
-Version: 1.2.0
+Version: 1.5.0
 Release: alt1
 Summary: Command-line DNS Client for Humans.
 License: GPL-3.0-only
@@ -79,6 +79,9 @@ install -Dm644 %name.zsh %buildroot%_datadir/zsh/site-functions/_%name
 %_bindir/%name-web
 
 %changelog
+* Thu Dec 17 2026 Pavel Shilov <zerospirit@altlinux.org> 1.5.0-alt1
+- updated from 1.2.0 to 1.5.0
+
 * Tue Jul 14 2026 Pavel Shilov <zerospirit@altlinux.org> 1.2.0-alt1
 - Update to new version 1.2.0.
 
