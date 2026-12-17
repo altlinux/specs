@@ -1,7 +1,7 @@
 %define _iconsscaldir  %_iconsdir/hicolor/scalable/apps
 
 Name: byobu
-Version: 7.24
+Version: 7.25
 Release: alt1
 
 Summary: Light-weight, configurable window manager built upon GNU screen
@@ -98,7 +98,7 @@ done
 
 #use the old xterm .desktop style for while
 cp -a usr/share/%{name}/desktop/%{name}.desktop.old usr/share/%{name}/desktop/%{name}.desktop
-desktop-file-install usr/share/%{name}/desktop/%{name}.desktop --dir %{buildroot}%{_datadir}/applications
+desktop-file-install --add-category=System --add-category=TerminalEmulator usr/share/%{name}/desktop/%{name}.desktop --dir %{buildroot}%{_datadir}/applications
 
 # remove vigpg
 rm %buildroot%_bindir/vigpg
@@ -136,6 +136,14 @@ cp -p usr/share/byobu/pixmaps/byobu.svg %buildroot%_iconsscaldir
 %_datadir/bash-completion/completions/trustmux
 
 %changelog
+* Thu Dec 17 2026 Vitaly Lipatov <lav@altlinux.ru> 7.25-alt1
+- New version 7.25
+- Add missing terminal menu categories.
+- fixes:
+  + GHSA-r4j5-9xpp-3985: Limit memory use for chunked HTTP bodies.
+  + GHSA-pcg2-g6cj-q92c: Avoid quadratic HTTP header parsing.
+  + GHSA-pw9p-v7r6-gx4p: Fix open redirect in RedirectHandler.
+
 * Wed Nov 25 2026 Vitaly Lipatov <lav@altlinux.ru> 7.24-alt1
 - New version 7.24
 
