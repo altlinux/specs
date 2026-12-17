@@ -3,7 +3,7 @@
 %def_disable clang
 
 Name: dtkgui
-Version: 6.7.56
+Version: 6.7.57
 Release: alt1
 
 Summary: Deepin Toolkit, gui module for DDE look and feel
@@ -183,6 +183,9 @@ DESTDIR=%buildroot cmake --install build5 --verbose
 %_libdir/libdtk6gui.so
 
 %changelog
+* Thu Dec 17 2026 Leontiy Volodin <lvol@altlinux.org> 6.7.57-alt1
+- New version 6.7.57.
+
 * Thu Dec 10 2026 Leontiy Volodin <lvol@altlinux.org> 6.7.56-alt1
 - New version 6.7.56.
 

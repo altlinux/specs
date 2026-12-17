@@ -1,7 +1,7 @@
 %def_disable clang
 
 Name: dtkcommon
-Version: 6.7.56
+Version: 6.7.57
 Release: alt1
 
 Summary: Deepin desktop schemas
@@ -80,6 +80,9 @@ cmake --build "%_cmake__builddir" -j%__nprocs
 %_libdir/cmake/DtkBuildHelper/DtkBuildHelperConfigVersion.cmake
 
 %changelog
+* Thu Dec 17 2026 Leontiy Volodin <lvol@altlinux.org> 6.7.57-alt1
+- New version 6.7.57.
+
 * Thu Dec 10 2026 Leontiy Volodin <lvol@altlinux.org> 6.7.56-alt1
 - New version 6.7.56.
 

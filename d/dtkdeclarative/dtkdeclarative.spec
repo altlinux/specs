@@ -3,7 +3,7 @@
 %def_enable clang
 
 Name: dtkdeclarative
-Version: 6.7.56
+Version: 6.7.57
 Release: alt1
 
 Summary: Widget development toolkit for Deepin
@@ -95,7 +95,7 @@ The package provides development files for %name.
 Summary: QtCreator Data files for %name
 Summary(ru): Файлы данных QtCreator для %name
 Group: Development/Tools
-BuildArch: noarch
+# BuildArch: noarch
 
 %description -n qt-creator-data-%name
 QtCreator Data files for %name.
@@ -166,6 +166,9 @@ cmake --build %_cmake__builddir -j%__nprocs
 %_datadir/qtcreator/templates/wizards/projects/qml5-app-template/
 
 %changelog
+* Thu Dec 17 2026 Leontiy Volodin <lvol@altlinux.org> 6.7.57-alt1
+- New version 6.7.57.
+
 * Thu Dec 10 2026 Leontiy Volodin <lvol@altlinux.org> 6.7.56-alt1
 - New version 6.7.56.
 
