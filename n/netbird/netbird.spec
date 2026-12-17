@@ -6,7 +6,7 @@
 
 Name: netbird
 Version: 0.85.1
-Release: alt1
+Release: alt2
 
 Summary: Mesh VPN based on WireGuard
 License: BSD-3-Clause
@@ -19,6 +19,7 @@ Source0: %name-%version.tar
 Source1: %name-vendor.tar
 Source2: netbird.service
 Source3: config.json
+Source4: %name-client.tar
 
 Patch0: 0001-ALT-disable-service-install.patch
 
@@ -26,13 +27,23 @@ ExclusiveArch:  %go_arches
 BuildRequires(pre): rpm-macros-golang
 BuildRequires: rpm-build-golang golang
 
+BuildRequires: pkgconfig(webkitgtk-6.0)
+
 %description
 NetBird combines a configuration-free peer-to-peer private network 
 and a centralized access control system in a single platform, making 
 it easy to create secure private networks for your organization or home.
 
+%package ui
+Summary: Optional GUI (and panel indicator) for %name
+Group: System/Servers
+Requires: %name
+
+%description ui
+%summary.
+
 %prep
-%setup -a1
+%setup -a1 -a4
 %autopatch -p1
 
 %build
@@ -44,7 +55,7 @@ export LDFLAGS="-X github.com/netbirdio/netbird/version.version=%{version} \
     -X main.commit=%shortcommit \
     -X main.date=$(date -u +%%Y%%m%%d) -X main.builtBy=ALT"
 
-%golang_build client
+%golang_build client client/ui
 
 %install
 export BUILDDIR="$PWD/.gopath"
@@ -63,6 +74,13 @@ mv %buildroot%_bindir/client %buildroot%_bindir/%name
 install -Dm644 %SOURCE2 %buildroot%_unitdir/%name.service
 install -Dm600 %SOURCE3 %buildroot%_sysconfdir/%name/config.json
 install -dm750 %buildroot%_sharedstatedir/%name
+
+mv %buildroot%_bindir/ui %buildroot%_bindir/%name-ui
+
+install -Dm644 client/ui/build/linux/%name.desktop %buildroot%_datadir/applications/%name.desktop
+install -dm755 %buildroot%_datadir/icons/hicolor/256x256/apps
+install -Dm644 client/ui/assets/%{name}*.png %buildroot%_datadir/icons/hicolor/256x256/apps
+install -Dm644 client/ui/assets/%name-systemtray-connected.png %buildroot%_datadir/icons/hicolor/256x256/apps/netbird.png
 
 %post
 %post_systemd %name.service
@@ -84,7 +102,16 @@ install -dm750 %buildroot%_sharedstatedir/%name
 %config(noreplace) %_sysconfdir/%name/config.json
 %dir %attr(0750,root,root) %_sharedstatedir/%name
 
+%files ui
+%doc LICENSE
+%_bindir/%name-ui
+%_datadir/applications/%name.desktop
+%_datadir/icons/hicolor/256x256/apps/%{name}*.png
+
 %changelog
+* Thu Dec 17 2026 Maxim Slipenko <maks1ms@altlinux.org> 0.85.1-alt2
+- Added netbird-ui subpackage with GUI and system tray indicator.
+
 * Wed Dec 16 2026 Maxim Slipenko <maks1ms@altlinux.org> 0.85.1-alt1
 - New version 0.85.1.
 
