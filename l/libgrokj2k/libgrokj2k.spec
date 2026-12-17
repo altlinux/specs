@@ -2,7 +2,7 @@
 %define abiversion 3
 
 Name: libgrokj2k
-Version: 21.1.0
+Version: 21.3.2
 Release: alt1
 
 Summary: World's Leading Open Source JPEG 2000 Codec
@@ -141,6 +141,9 @@ ctest --output-on-failure -j%__nprocs -E "$exclude"
 %_pkgconfigdir/libgrokj2kcodec.pc
 
 %changelog
+* Wed Dec 16 2026 Vitaly Lipatov <lav@altlinux.ru> 21.3.2-alt1
+- new version 21.3.2
+
 * Thu Dec 03 2026 Vitaly Lipatov <lav@altlinux.ru> 21.1.0-alt1
 - new version 21.1.0.
 - skip the fragile progressive rate control assertion on i586.
