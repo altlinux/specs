@@ -1,9 +1,9 @@
 %define major 1.1
-%define abiversion 4
+%define abiversion 5
 
 Name: podofo
-Version: %major.2
-Release: alt2
+Version: %major.3
+Release: alt1
 
 Summary: PDF manipulation library and tools
 Summary(ru_RU.UTF8): Библиотека и инструменты для работы с PDF
@@ -105,6 +105,32 @@ install -m 644 -D -t %buildroot%_man1dir man/*.1
 %_libdir/libpodofo.so
 
 %changelog
+* Tue Dec 15 2026 Vitaly Lipatov <lav@altlinux.ru> 1.1.3-alt1
+- new version 1.1.3
+- update ABI SONAME to 5; dependent packages need rebuilds
+- fixes:
+  + GHSA-373f-63f7-xmvh: fix DCT image overflow on mismatched dimensions.
+  + GHSA-6936-rp4g-6qpq: cap CID font width allocations.
+  + GHSA-8r87-qgfw-x53f: cap decoded stream size.
+  + GHSA-977f-69j9-mxw2: validate malformed signing context dumps.
+  + GHSA-9cx7-pc3c-3m2f: bound malformed image decoding.
+  + GHSA-9mv6-xh2r-xp6h: bound CMap range work and allocation.
+  + GHSA-gcgw-rcj3-5r5m: validate image dimensions before DCT decoding.
+  + GHSA-h2fg-3p95-qpgr: prevent page collection use-after-free.
+  + GHSA-hqgh-2xx9-869p: bound PDF font and image parsing operations.
+  + GHSA-jhhv-w9v7-j258: prevent recursive Form XObject use-after-free.
+  + GHSA-m6vf-wm9f-8wr9: reject invalid CCITTFaxDecode columns.
+  + GHSA-mjc7-vcp5-jw6g: bounds-check CIDFont width ranges.
+  + GHSA-pp79-gj4p-q4h8: validate indexed PNG soft-mask decoding.
+  + GHSA-r33j-65rv-35vp: check DecodeParms and Filter array lengths.
+  + GHSA-r3h2-3g9p-m75q: validate FontStretch values before dereference.
+  + GHSA-rgww-8j72-wh8r: check DecodeParms and Filter array lengths.
+  + GHSA-rvfm-7v66-893j: handle images without a ColorSpace safely.
+  + GHSA-vrr3-29rc-4236: bound PDF tree arrays and recursion.
+  + GHSA-x2px-93r9-c7q7: bound TrueType compound glyph processing.
+  + GHSA-x34j-xmwm-3f29: check DCT image dimensions before pixel writes.
+  + GHSA-x9qx-2q5f-57mw: bounds-check CIDFont width ranges.
+
 * Tue Oct 20 2026 Vitaly Lipatov <lav@altlinux.ru> 1.1.2-alt2
 - podofotxt2pdf: fix text conversion (closes: #54605)
 - podofocolor: fix reading of the input file (closes: #54606)
