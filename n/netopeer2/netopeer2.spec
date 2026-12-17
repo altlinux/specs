@@ -2,7 +2,7 @@
 %define abiversion 2
 
 Name: netopeer2
-Version: 2.8.7
+Version: 2.8.31
 Release: alt1
 Summary: NETCONF server implementation in C.
 License: BSD-3-Clause
@@ -10,7 +10,6 @@ Group: Networking/Other
 Url: https://github.com/CESNET/netopeer2
 
 Source0: %name-%version.tar
-Patch: %name-%version-%release.patch
 
 BuildRequires(pre): rpm-macros-cmake rpm-macros-make
 BuildRequires(pre): rpm-macros-valgrind
@@ -75,7 +74,6 @@ Command line tool for %name
 
 %prep
 %setup -q
-%autopatch -p1
 subst "s|/usr/lib/systemd/system|%_unitdir|" CMakeLists.txt
 subst 's|"\${CMAKE_INSTALL_SYSCONFDIR}/pam.d"|"%_sysconfdir/pam.d"|g' CMakeLists.txt
 subst 's/common-auth/system-auth/g; s/common-account/system-auth/g; s/common-password/system-auth/g; s/common-session/system-auth/g' pam/netopeer2.conf
@@ -92,6 +90,7 @@ export CFLAGS="%optflags"
 %cmake_install
 
 %files -n %name-server
+%_libdir/cmake/Netopeer2/
 %doc *.md
 %config(noreplace) %_sysconfdir/pam.d/%name.conf
 %_unitdir/%name-server.*
@@ -105,6 +104,9 @@ export CFLAGS="%optflags"
 %_man1dir/%name-cli.1.*
 
 %changelog
+* Thu Dec 17 2026 Pavel Shilov <zerospirit@altlinux.org> 2.8.31-alt1
+- updated from 2.8.7 to 2.8.31
+
 * Thu Jul 23 2026 Pavel Shilov <zerospirit@altlinux.org> 2.8.7-alt1
 - New version 2.8.7.
 

@@ -2,7 +2,7 @@
 %define abiversion 5
 
 Name: libnetconf2
-Version: 4.4.10
+Version: 4.8.2
 Release: alt1
 Summary: C NETCONF library 
 License: BSD-3-Clause  
@@ -56,6 +56,7 @@ export CFLAGS="%optflags"
 
 %files -n %name-devel
 %_libdir/*.so
+%_libdir/cmake/*
 %_pkgconfigdir/*.pc
 %_includedir/*.h
 %_includedir/%name/
@@ -66,6 +67,9 @@ export CFLAGS="%optflags"
 %_libdir/*.so.%abiversion.*
 
 %changelog
+* Thu Dec 17 2026 Pavel Shilov <zerospirit@altlinux.org> 4.8.2-alt1
+- updated from 4.4.10 to 4.8.2
+
 * Thu Jul 23 2026 Pavel Shilov <zerospirit@altlinux.org> 4.4.10-alt1
 - 4.2.14 -> 4.4.10.
 

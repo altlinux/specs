@@ -2,7 +2,7 @@
 %define abiversion 8
 
 Name: sysrepo
-Version: 5.1.0
+Version: 5.5.2
 Release: alt1
 Summary: YANG-based configuration and operational data store
 License: BSD-3-Clause  
@@ -61,6 +61,7 @@ export CFLAGS="%optflags"
     -DSYSREPO_GROUP=sysrepo \
     -DNACM_SRMON_DATA_PERM=660 \
     -DNOTIFD_SETUP=OFF \
+    -DREPO_SHM_SETUP=OFF \
     -DREPO_PATH=%_sysconfdir/sysrepo \
     -DSYSTEMD_UNIT_DIR=%_unitdir
 %cmake_build
@@ -76,6 +77,7 @@ getent group sysrepo >/dev/null || groupadd -r sysrepo
 
 %files -n %name-devel
 %_libdir/*.so
+%_libdir/cmake/Sysrepo/
 %_pkgconfigdir/*.pc
 %_includedir/*.h
 %_includedir/%name/
@@ -97,6 +99,9 @@ getent group sysrepo >/dev/null || groupadd -r sysrepo
 %_datadir/%name/scripts/
 
 %changelog
+* Thu Dec 17 2026 Pavel Shilov <zerospirit@altlinux.org> 5.5.2-alt1
+- updated from 5.1.0 to 5.5.2
+
 * Thu Jul 23 2026 Pavel Shilov <zerospirit@altlinux.org> 5.1.0-alt1
 - 4.5.4 -> 5.1.0
 

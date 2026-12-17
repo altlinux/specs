@@ -35,7 +35,7 @@
 %def_disable dp_dpdk
 
 Name: frr
-Version: 10.7.0
+Version: 10.7.1
 Release: alt1
 Summary: FRRouting Routing daemon
 License: GPL-2.0-or-later AND LGPL-2.1-or-later
@@ -47,6 +47,7 @@ Source1: %name-tmpfiles.conf
 #Patch: %%name-%%version.patch
 Patch1001: 0001-update-init-script.patch
 Patch1002: 0002-libyang5-compat-from-pr-21459.patch
+Patch1003: 0003-libyang-lya-count.patch
 
 # PVE patches
 Patch0001: 0001-enable-bgp-bfd-daemons.patch
@@ -149,6 +150,7 @@ Adds GRPC support to the individual FRR daemons.
 #%%patch -p1
 %patch1001 -p1
 %patch1002 -p1
+%patch1003 -p1
 
 #%%patch0001 -p1
 %patch0002 -p1
@@ -335,6 +337,9 @@ sed -i 's/ -M rpki//' %_sysconfdir/frr/daemons
 %endif
 
 %changelog
+* Fri Nov 27 2026 Pavel Shilov <zerospirit@altlinux.org> 10.7.1-alt1
+- updated from 10.7.0 to 10.7.1
+
 * Thu Jul 23 2026 Pavel Shilov <zerospirit@altlinux.org> 10.7.0-alt1
 - NMU: update to new version 10.7.0.
 

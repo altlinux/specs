@@ -2,7 +2,7 @@
 %define soname 5
 
 Name: libyang
-Version: 5.8.6
+Version: 6.5.2
 Release: alt1
 Summary: YANG data modeling language library
 Url: https://github.com/CESNET/libyang
@@ -75,10 +75,17 @@ mkdir -p %buildroot%_datadir/yang
 
 %files devel
 %_libdir/*.so
+%_libdir/cmake/*
 %_pkgconfigdir/*.pc
 %_includedir/%name
 
 %changelog
+* Thu Dec 17 2026 Pavel Shilov <zerospirit@altlinux.org> 6.5.2-alt1
+- updated from 6.4.13 to 6.5.2
+
+* Fri Nov 27 2026 Pavel Shilov <zerospirit@altlinux.org> 6.4.13-alt1
+- updated from 5.8.6 to 6.4.13
+
 * Wed Jul 08 2026 Pavel Shilov <zerospirit@altlinux.org> 5.8.6-alt1
 - New version 5.8.6.
 
