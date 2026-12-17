@@ -1,6 +1,6 @@
-%define ver_major 26.10
+%define ver_major 26.12
 
-%def_enable kde5
+%def_disable kde5
 
 Name: mediainfo
 Version: %ver_major
@@ -26,6 +26,8 @@ BuildRequires: libzen-devel >= 0.4.41
 BuildRequires: libmediainfo-devel >= %ver_major
 BuildRequires: libwxGTK3.2-devel
 BuildRequires: sgml-common
+# Project/QMake/GUI
+#BuildRequires: qt6-base-devel qt6-svg-devel qt6-tools
 
 %description
 MediaInfo supplies technical and tag information about a video or audio file
@@ -142,6 +144,9 @@ rm -f %buildroot%_datadir/kde4/services/ServiceMenus/mediainfo-gui.desktop
 %endif
 
 %changelog
+* Thu Dec 17 2026 Yuri N. Sedunov <aris@altlinux.org> 26.12-alt1
+- 26.12
+
 * Tue Oct 06 2026 Yuri N. Sedunov <aris@altlinux.org> 26.10-alt1
 - 26.10
 

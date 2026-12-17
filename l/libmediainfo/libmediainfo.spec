@@ -1,4 +1,4 @@
-%define ver_major 26.10
+%define ver_major 26.12
 
 Name: libmediainfo
 Version: %ver_major
@@ -21,7 +21,7 @@ BuildRequires: id3lib-devel
 BuildRequires: libflac-devel
 BuildRequires: libmatroska-devel
 BuildRequires: libfaad-devel
-BuildRequires: libzen-devel >= 0.4.41
+BuildRequires: libzen-devel >= 0.4.42
 BuildRequires: libcurl-devel
 BuildRequires: libmms-devel
 BuildRequires: libtinyxml2-devel
@@ -93,6 +93,9 @@ popd
 %_libdir/%name.so
 
 %changelog
+* Thu Dec 17 2026 Yuri N. Sedunov <aris@altlinux.org> 26.12-alt1
+- 26.12
+
 * Tue Oct 06 2026 Yuri N. Sedunov <aris@altlinux.org> 26.10-alt1
 - 26.10
 

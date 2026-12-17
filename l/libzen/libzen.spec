@@ -1,11 +1,13 @@
 Name: libzen
-Version: 0.4.41
+Version: 0.4.42
 Release: alt1
 
 Group: System/Libraries
 Summary: %name - Shared library for libmediainfo and medianfo-related programs
 License: Zlib
 Url: http://mediainfo.sourceforge.net
+
+Vcs: https://github.com/MediaArea/ZenLib.git
 
 Source: https://mediaarea.net/download/source/%name/%version/%{name}_%{version}.tar.xz
 
@@ -14,7 +16,7 @@ BuildRequires: gcc-c++
 %package devel
 Group: System/Libraries
 Summary: Devel package for %name
-Requires: %name = %version-%release
+Requires: %name = %EVR
 Provides: %name.so
 
 %description
@@ -49,6 +51,9 @@ popd
 %_libdir/*.so
 
 %changelog
+* Thu Dec 17 2026 Yuri N. Sedunov <aris@altlinux.org> 0.4.42-alt1
+- 0.4.42
+
 * Fri Apr 07 2023 Yuri N. Sedunov <aris@altlinux.org> 0.4.41-alt1
 - 0.4.41
 
