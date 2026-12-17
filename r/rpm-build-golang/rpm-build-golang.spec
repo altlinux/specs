@@ -2,7 +2,7 @@
 
 Name:      rpm-build-golang
 Version:   1.1.0
-Release:   alt1
+Release:   alt1.1
 Summary:   RPM build enviroment to build GO packages
 Group:     Development/Other
 License:   GPL
@@ -67,6 +67,9 @@ cp %SOURCE8 %buildroot%_rpmmacrosdir/golang.env
 %_rpmmacrosdir/golang.env
 
 %changelog
+* Wed Aug 19 2026 Michael Shigorin <mike@altlinux.org> 1.1.0-alt1.1
+- Added %%e2k to %%go_arches.
+
 * Tue May 20 2025 Ivan Khanas <xeno@altlinux.org> 1.1.0-alt1
 - Add check to install only executable files in golang-install script.
 - Replace mv with install in golang-install script.
