@@ -12,7 +12,7 @@
 %global altbranch %(printf '%%s' '%altbranch' | cut -d_ -f1)
 
 Name: gpui
-Version: 0.2.60
+Version: 0.2.61
 Release: alt1
 
 Summary: Group policy editor
@@ -166,6 +166,21 @@ QT_QPA_PLATFORM=offscreen ctest --output-on-failure --no-tests=error
 %_mandir/ru/man1/gpui.*
 
 %changelog
+* Thu Dec 17 2026 Korney Gedert <kiper@altlinux.org> 0.2.61-alt1
+- 0.2.61-alt1
+- Features:
+  + Allow reordering preference items (Closes: #55822).
+  + Browse shared folders published in AD for Drive Maps.
+- Fixes:
+  + Save files and increment the version only for the edited GPO scope.
+  + Remove empty preference XML files.
+  + Report policy read and write errors.
+  + Preserve Registry.pol value types and load prefixed ADMX lists.
+  + Remove cleared comments and keep comments readable on registry errors.
+  + Filter KDE policies by computer or user scope (Closes: #52143).
+- Build:
+  + Support non-ASCII source paths during XSD generation.
+
 * Wed Nov 18 2026 Korney Gedert <kiper@altlinux.org> 0.2.60-alt1
 - 0.2.60-alt1
 - Features:
