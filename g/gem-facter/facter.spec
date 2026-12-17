@@ -5,8 +5,8 @@
 %define        gemname facter
 
 Name:          gem-facter
-Version:       4.10.0
-Release:       alt1
+Version:       4.10.0.43.1
+Release:       alt0.1
 Summary:       Facter, a system inventory tool
 License:       Apache-2.0
 Group:         Development/Ruby
@@ -17,9 +17,7 @@ BuildArch:     noarch
 
 Source:        %name-%version.tar
 Patch:         ronn.patch
-Autoprov:      yes,noruby
-Autoreq:       yes,noruby
-BuildRequires(pre): rpm-build-ruby
+BuildRequires(pre): rpm-macros-ruby rake setup-rb
 %if_enabled check
 BuildRequires: gem(ffi) >= 1.16.2
 BuildRequires: gem(hocon) >= 1.3
@@ -68,7 +66,9 @@ Conflicts:     gem(hocon) >= 2
 Conflicts:     gem(thor) >= 2
 Obsoletes:     ruby-facter < %EVR
 Provides:      ruby-facter = %EVR
-Provides:      gem(facter) = 4.10.0
+Provides:      gem(facter) = 4.10.0.43.1
+
+%ruby_use_gem_version facter:4.10.0.43.1
 
 %description
 A cross-platform Ruby library for retrieving facts from operating systems.
@@ -82,16 +82,14 @@ additional mechanisms for retrieving facts.
 
 
 %package       -n facter
-Version:       4.10.0
-Release:       alt1
+Version:       4.10.0.43.1
+Release:       alt0.1
 Summary:       Ruby library for retrieving facts from operating systems executable(s)
 Summary(ru_RU.UTF-8): Исполнямка для самоцвета facter
 Group:         System/Base
 BuildArch:     noarch
 
-Autoprov:      yes,noruby
-Autoreq:       yes,noruby
-Requires:      gem(facter) = 4.10.0
+Requires:      gem(facter) = 4.10.0.43.1
 
 %description   -n facter
 Ruby library for retrieving facts from operating systems executable(s).
@@ -111,16 +109,14 @@ additional mechanisms for retrieving facts.
 
 %if_enabled    doc
 %package       -n gem-facter-doc
-Version:       4.10.0
-Release:       alt1
+Version:       4.10.0.43.1
+Release:       alt0.1
 Summary:       Ruby library for retrieving facts from operating systems documentation files
 Summary(ru_RU.UTF-8): Файлы сведений для самоцвета facter
 Group:         Development/Documentation
 BuildArch:     noarch
 
-Autoprov:      yes,noruby
-Autoreq:       yes,noruby
-Requires:      gem(facter) = 4.10.0
+Requires:      gem(facter) = 4.10.0.43.1
 
 %description   -n gem-facter-doc
 Ruby library for retrieving facts from operating systems documentation files.
@@ -141,16 +137,14 @@ additional mechanisms for retrieving facts.
 
 %if_enabled    devel
 %package       -n gem-facter-devel
-Version:       4.10.0
-Release:       alt1
+Version:       4.10.0.43.1
+Release:       alt0.1
 Summary:       Ruby library for retrieving facts from operating systems development package
 Summary(ru_RU.UTF-8): Файлы для разработки самоцвета facter
 Group:         Development/Ruby
 BuildArch:     noarch
 
-Autoprov:      yes,noruby
-Autoreq:       yes,noruby
-Requires:      gem(facter) = 4.10.0
+Requires:      gem(facter) = 4.10.0.43.1
 Requires:      gem(ffi) >= 1.16.2
 Requires:      gem(rake) >= 13.0.6
 Requires:      gem(rspec) >= 3.0
@@ -225,6 +219,10 @@ additional mechanisms for retrieving facts.
 
 
 %changelog
+* Thu Dec 17 2026 Pavel Skrylev <majioa@altlinux.org> 4.10.0.43.1-alt0.1
+- ^ 4.10.0 -> 4.10.0p43.1
+- + added support for ALT family detection
+
 * Fri Mar 20 2026 Pavel Skrylev <majioa@altlinux.org> 4.10.0-alt1
 - ^ 4.5.1 -> 4.10.0
 
