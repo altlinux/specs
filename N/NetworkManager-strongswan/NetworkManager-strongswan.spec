@@ -2,7 +2,7 @@
 %def_with gtk4
 
 Name: NetworkManager-strongswan
-Version: 1.6.6
+Version: 1.7.0
 Release: alt1
 
 Summary: NetworkManager strongSwan IPSec VPN plug-in
@@ -92,6 +92,9 @@ This package contains files for GTK4 applications to use %name.
 %endif
 
 %changelog
+* Thu Dec 17 2026 Vitaly Lipatov <lav@altlinux.ru> 1.7.0-alt1
+- new version 1.7.0
+
 * Sun Oct 11 2026 Vitaly Lipatov <lav@altlinux.ru> 1.6.6-alt1
 - new version 1.6.6
 
