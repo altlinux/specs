@@ -1,5 +1,5 @@
 Name: emacs-ghostel
-Version: 0.68.0
+Version: 0.69.0
 Release: alt1
 
 Summary: Terminal emulator for Emacs
@@ -76,6 +76,9 @@ tar cf %SOURCE1 --exclude '*/rules' zig-pkg
 %_libdir/emacs/site-lisp/ghostel
 
 %changelog
+* Thu Dec 17 2026 Sergey Bolshakov <sbolshakov@altlinux.org> 0.69.0-alt1
+- 0.69.0 released
+
 * Tue Dec 01 2026 Sergey Bolshakov <sbolshakov@altlinux.org> 0.68.0-alt1
 - 0.68.0 released
 
