@@ -1,40 +1,38 @@
 # vim: set ft=spec: -*- rpm-spec -*-
 %define        _unpackaged_files_terminate_build 1
-%def_enable    check
-%def_enable    doc
-%def_enable    devel
 %define        gemname kramdown
 
 Name:          gem-kramdown
-Version:       2.5.2
+Version:       2.6.1
 Release:       alt1
 Summary:       kramdown is a fast, pure Ruby Markdown superset converter
 License:       MIT
 Group:         Development/Ruby
 Url:           http://kramdown.gettalong.org
 Vcs:           https://github.com/gettalong/kramdown.git
-Packager:      Ruby Maintainers Team <ruby@packages.altlinux.org>
+Packager:      Baltix Maintaining Team <baltix@packages.altlinux.org>
 BuildArch:     noarch
 
 Source:        %name-%version.tar
-BuildRequires(pre): rpm-macros-ruby setup-rb rake
+
+BuildRequires(pre): rpm-build-baltix >= 0.2.1-alt2
+%baltix_with_parts doc,devel,exec,check
+%{?_enable_doc:BuildRequires: gem(rdoc)}
 %if_enabled check
-BuildRequires: gem(minitest) >= 5.17.0
+BuildRequires: gem(minitest) >= 6.0
 BuildRequires: gem(rexml) >= 3.4.4
 BuildRequires: gem(rouge) >= 3.26.0
 BuildRequires: gem(stringex) >= 1.5.1
-BuildConflicts: gem(minitest) >= 7
-BuildConflicts: gem(rouge) >= 4
-BuildConflicts: gem(stringex) >= 3
 %endif
 
 %add_findreq_skiplist %ruby_gemslibdir/**/*
 %add_findprov_skiplist %ruby_gemslibdir/**/*
-%ruby_use_gem_dependency minitest >= 5.17.0,minitest < 6
-%ruby_use_gem_dependency stringex >= 2.8.0,stringex < 3
+%baltix_gem_use_dependency minitest >= 6.0
+%baltix_gem_use_dependency stringex >= 1.5.1
+%baltix_gem_use_dependency rouge >= 3.26.0
 Requires:      ruby >= 2.5
 Requires:      gem(rexml) >= 3.4.4
-Provides:      gem(kramdown) = 2.5.2
+Provides:      gem(kramdown) = 2.6.1
 
 %description
 kramdown was originally licensed under the GPL until the 1.0.0 release. However,
@@ -66,19 +64,19 @@ backwards-incompatible changes, the minor number on the introduction of new
 features and the patch number on everything else.
 
 
+%if_enabled    exec
 %package       -n kramdown
-Version:       2.5.2
+Version:       2.6.1
 Release:       alt1
 Summary:       kramdown is a fast, pure Ruby Markdown superset converter executable(s)
 Summary(ru_RU.UTF-8): Исполнямка для самоцвета kramdown
 Group:         Other
 BuildArch:     noarch
 
-Requires:      gem(kramdown) = 2.5.2
+Requires:      gem(kramdown) = 2.6.1
 
 %description   -n kramdown
-kramdown is a fast, pure Ruby Markdown superset converter
-executable(s).
+kramdown is a fast, pure Ruby Markdown superset converter executable(s).
 
 kramdown was originally licensed under the GPL until the 1.0.0 release. However,
 due to the many requests it is now released under the MIT license and therefore
@@ -110,22 +108,22 @@ features and the patch number on everything else.
 
 %description   -n kramdown -l ru_RU.UTF-8
 Исполнямка для самоцвета kramdown.
+%endif
 
 
 %if_enabled    doc
 %package       -n gem-kramdown-doc
-Version:       2.5.2
+Version:       2.6.1
 Release:       alt1
 Summary:       kramdown is a fast, pure Ruby Markdown superset converter documentation files
 Summary(ru_RU.UTF-8): Файлы сведений для самоцвета kramdown
 Group:         Development/Documentation
 BuildArch:     noarch
 
-Requires:      gem(kramdown) = 2.5.2
+Requires:      gem(kramdown) = 2.6.1
 
 %description   -n gem-kramdown-doc
-kramdown is a fast, pure Ruby Markdown superset converter documentation
-files.
+kramdown is a fast, pure Ruby Markdown superset converter documentation files.
 
 kramdown was originally licensed under the GPL until the 1.0.0 release. However,
 due to the many requests it is now released under the MIT license and therefore
@@ -162,24 +160,21 @@ features and the patch number on everything else.
 
 %if_enabled    devel
 %package       -n gem-kramdown-devel
-Version:       2.5.2
+Version:       2.6.1
 Release:       alt1
 Summary:       kramdown is a fast, pure Ruby Markdown superset converter development package
 Summary(ru_RU.UTF-8): Файлы для разработки самоцвета kramdown
 Group:         Development/Ruby
 BuildArch:     noarch
 
-Requires:      gem(kramdown) = 2.5.2
-Requires:      gem(minitest) >= 5.17.0
+Requires:      gem(kramdown) = 2.6.1
+Requires:      gem(minitest) >= 6.0
+Requires:      gem(rexml) >= 3.4.4
 Requires:      gem(rouge) >= 3.26.0
 Requires:      gem(stringex) >= 1.5.1
-Conflicts:     gem(minitest) >= 7
-Conflicts:     gem(rouge) >= 4
-Conflicts:     gem(stringex) >= 3
 
 %description   -n gem-kramdown-devel
-kramdown is a fast, pure Ruby Markdown superset converter development
-package.
+kramdown is a fast, pure Ruby Markdown superset converter development package.
 
 kramdown was originally licensed under the GPL until the 1.0.0 release. However,
 due to the many requests it is now released under the MIT license and therefore
@@ -219,22 +214,24 @@ features and the patch number on everything else.
 %autopatch
 
 %build
-%ruby_build
+%baltix_build
 
 %install
-%ruby_install
+%baltix_install
 
 %check
-%ruby_test
+%baltix_test
 
 %files
 %doc COPYING README.md
 %ruby_gemspec
 %ruby_gemlibdir
 
+%if_enabled    exec
 %files         -n kramdown
 %doc COPYING README.md
 %_bindir/kramdown
+%endif
 
 %if_enabled    doc
 %files         -n gem-kramdown-doc
@@ -249,6 +246,10 @@ features and the patch number on everything else.
 
 
 %changelog
+* Fri Dec 18 2026 Pavel Skrylev <majioa@altlinux.org> 2.6.1-alt1
+- > used Baltix Policy
+- ^ 2.5.2 -> 2.6.1
+
 * Wed Jun 10 2026 Pavel Skrylev <majioa@altlinux.org> 2.5.2-alt1
 - ^ 2.3.1 -> 2.5.2
 
