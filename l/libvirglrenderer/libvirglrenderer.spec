@@ -1,7 +1,8 @@
+%def_enable venus
 
 Name: libvirglrenderer
 Version: 1.3.0
-Release: alt1
+Release: alt1.1
 
 Summary: Virgl Rendering library
 Group: System/Libraries
@@ -18,6 +19,12 @@ BuildRequires: pkgconfig(gbm) >= 18.0.0
 BuildRequires: pkgconfig(epoxy) >= 1.5.4
 BuildRequires: pkgconfig(libva) pkgconfig(libva-drm)
 BuildRequires: python3(yaml)
+%{?_enable_venus:BuildRequires: pkgconfig(vulkan)}
+
+%if_enabled venus
+# the render server loads the Vulkan loader with dlopen()
+Requires: libvulkan1
+%endif
 
 %description
 The virgil3d rendering library is a library used by
@@ -38,6 +45,7 @@ Summary: Virgil3D renderer testing server
 Group: Emulators
 
 Requires: %name = %version-%release
+Requires: libEGL
 
 %description test-server
 Virgil3D renderer testing server is a server
@@ -48,7 +56,8 @@ driver to test virgl rendering without GL.
 %setup
 
 %build
-%meson -Dvideo=true
+%meson -Dvideo=true \
+	%{subst_enable_meson_bool venus venus}
 %meson_build
 
 %install
@@ -57,6 +66,9 @@ driver to test virgl rendering without GL.
 %files
 %doc COPYING
 %_libdir/*.so.*
+%if_enabled venus
+%_libexecdir/virgl_render_server
+%endif
 
 %files devel
 %_includedir/virgl
@@ -67,6 +79,10 @@ driver to test virgl rendering without GL.
 %_bindir/virgl_test_server
 
 %changelog
+* Tue Oct 20 2026 Vitaly Lipatov <lav@altlinux.ru> 1.3.0-alt1.1
+- NMU: enable Venus (Vulkan paravirtualization) support (closes: #58643).
+- test-server: require libEGL (dlopened via libepoxy)
+
 * Thu Jul 23 2026 Alexey Shabalin <shaba@altlinux.org> 1.3.0-alt1
 - updated from 1.1.1 to 1.3.0
 
