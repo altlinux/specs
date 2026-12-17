@@ -6,7 +6,7 @@
 
 Name:          gem-puppet
 Version:       8.11.0
-Release:       alt0.1
+Release:       alt0.2
 Summary:       A network tool for managing many disparate systems
 License:       Apache-2.0
 Group:         Development/Ruby
@@ -21,7 +21,8 @@ Source2:       puppet.service
 Source3:       puppet-nm-dispatcher
 Source4:       auth.conf
 Source5:       puppet.conf
-BuildRequires(pre): rpm-build-ruby
+Patch:         osfamily.patch
+BuildRequires(pre): rpm-macros-ruby rake setup-rb
 %if_enabled check
 BuildRequires: gem(concurrent-ruby) >= 1.0
 BuildRequires: gem(deep_merge) >= 1.0
@@ -117,7 +118,7 @@ with obviously discrete elements like packages, services, and files.
 
 %package       -n puppet
 Version:       8.11.0
-Release:       alt0.1
+Release:       alt0.2
 Summary:       A network tool for managing many disparate systems executable(s)
 Summary(ru_RU.UTF-8): Исполнямка для самоцвета puppet
 Group:         System/Servers
@@ -150,7 +151,7 @@ with obviously discrete elements like packages, services, and files.
 %if_enabled    doc
 %package       -n gem-puppet-doc
 Version:       8.11.0
-Release:       alt0.1
+Release:       alt0.2
 Summary:       A network tool for managing many disparate systems documentation files
 Summary(ru_RU.UTF-8): Файлы сведений для самоцвета puppet
 Group:         Development/Documentation
@@ -174,7 +175,7 @@ with obviously discrete elements like packages, services, and files.
 %if_enabled    devel
 %package       -n gem-puppet-devel
 Version:       8.11.0
-Release:       alt0.1
+Release:       alt0.2
 Summary:       A network tool for managing many disparate systems development package
 Summary(ru_RU.UTF-8): Файлы для разработки самоцвета puppet
 Group:         Development/Ruby
@@ -385,6 +386,9 @@ sed -e "s,sample.server.name,$(hostname)," \
 
 
 %changelog
+* Thu Dec 17 2026 Pavel Skrylev <majioa@altlinux.org> 8.11.0-alt0.2
+- + added support for ALT os family
+
 * Fri Sep 04 2026 Pavel Skrylev <majioa@altlinux.org> 8.11.0-alt0.1
 - ^ 8.10.0p39 -> 8.11.0[pre] (closes ALT #60348)
 
