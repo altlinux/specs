@@ -1,4 +1,4 @@
-%define commit_id c309069c2e70
+%define commit_id 3c0cd50d09e268004a9b83702692760da415e3e4
 
 %def_enable internal_absl
 
@@ -8,28 +8,32 @@
 %def_enable pipewire
 
 Name: libowt-tg
-Version: 4.3.0.16
+Version: 4.3.0.17
 Release: alt1
 
 Summary: Open WebRTC Toolkit with Telegram desktop patches
 
-License: Apache-2.0
+License: Apache-2.0 and BSD-2-Clause
 Group: System/Libraries
 Url: https://github.com/desktop-app/tg_owt
 
 # Source-url: https://github.com/desktop-app/tg_owt/archive/%commit_id.zip
 Source: %name-%version.tar
 
-# Source1-url: https://github.com/cisco/libsrtp/archive/refs/tags/v2.5.0.tar.gz
+# Source1-url: https://github.com/cisco/libsrtp/archive/refs/tags/v2.8.3.tar.gz
 Source1: %name-libsrtp-%version.tar
 
 # Source2-url: https://github.com/abseil/abseil-cpp/archive/refs/tags/20240722.0.tar.gz
 Source2: %name-abseil-cpp-%version.tar
 
+# Source3-url: https://github.com/cisco/sframe/archive/6a37f061f4eda0c6594c91ecf99b5ff498c8c124.zip
+Source3: %name-sframe-%version.tar
+
 Patch1: 0011-cmake-external.cmake-add-link_libyuv-function.patch
 Patch2: 0012-cmake-libwebrtcbuild.cmake-add-tg_owt-libyuv-only-if.patch
 Patch3: 0013-CMakeLists.txt-use-external-libyuv.patch
 Patch4: 0004-use-system-openssl-ca-store.patch
+Patch5: 0014-vp9-frame-buffer-span-lvalue.patch
 
 Patch2000: %name-e2k.patch
 
@@ -42,6 +46,7 @@ BuildRequires: libjpeg-devel libopus-devel libpulseaudio-devel libalsa-devel
 BuildRequires: libssl-devel
 BuildRequires: libprotobuf-devel protobuf-compiler
 BuildRequires: libgio-devel
+BuildRequires: libXdmcp-devel
 
 %if_disabled internal_absl
 BuildRequires: libabseil-cpp-devel >= 20211102.0
@@ -116,11 +121,12 @@ Requires: libyuv-devel
 develop programs which make use of %name.
 
 %prep
-%setup -a1 -a2
+%setup -a1 -a2 -a3
 %patch1 -p2
 %patch2 -p2
 %patch3 -p2
 %patch4 -p1
+%patch5 -p1
 %ifarch %e2k
 %patch2000 -p2
 sed -i 's/~Result() = default;//' src/modules/congestion_controller/goog_cc/loss_based_bwe_v2.h
@@ -131,7 +137,6 @@ sed -i 's/_thread()){this}/_thread())=rtc::WeakPtrFactory<DataChannelController>
 #rm -rv src/third_party/libyuv
 #rm -rv src/third_party/crc32c
 rm -v cmake/libyuv.cmake
-rm -v cmake/libcrc32c.cmake
 rm -rfv src/base/android/
 
 # stop using direct path lib libyuv headers (TODO: move to the libyuv patch?)
@@ -185,6 +190,15 @@ rm -rv %buildroot%_includedir/tg_owt/third_party/{pffft,rnnoise}
 %_libdir/cmake/tg_owt/
 
 %changelog
+* Fri Dec 11 2026 Vitaly Lipatov <lav@altlinux.ru> 4.3.0.17-alt1
+- new version (4.3.0.17)
+- build from git 3c0cd50d09e268004a9b83702692760da415e3e4
+- include the SFrame submodule source (BSD-2-Clause)
+- use libsrtp 2.8.3 for the Cryptex API
+- fix span argument compatibility with current Abseil
+- stop removing nonexistent libcrc32c cmake file
+- added BuildRequires: libXdmcp-devel for xdmcp.pc
+
 * Thu Nov 12 2026 Vitaly Lipatov <lav@altlinux.ru> 4.3.0.16-alt1
 - build from git c309069c2e70 with security fixes:
   + desktop capture bounds on resolution changes
