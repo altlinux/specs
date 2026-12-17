@@ -1,6 +1,6 @@
 Name: xorg-drv-nouveau
 Version: 1.0.18
-Release: alt1
+Release: alt2
 Epoch: 2
 Summary: NVIDIA video driver
 License: MIT/X11
@@ -15,7 +15,7 @@ Source: %name-%version.tar
 Patch: %name-%version-%release.patch
 
 BuildRequires(Pre): xorg-sdk
-BuildRequires: libGL-devel xorg-proto-devel libudev-devel
+BuildRequires: libdrm-devel libGL-devel xorg-proto-devel libudev-devel
 
 %description
 nouveau  is  an Xorg  driver  for  NVIDIA video cards.  The
@@ -42,6 +42,9 @@ for these depths
 %_man4dir/*
 
 %changelog
+* Thu Dec 17 2026 Valery Inozemtsev <shrek@altlinux.ru> 2:1.0.18-alt2
+- XORG_ABI_VIDEODRV = 28.0
+
 * Thu Nov 14 2024 Valery Inozemtsev <shrek@altlinux.ru> 2:1.0.18-alt1
 - 1.0.18
 

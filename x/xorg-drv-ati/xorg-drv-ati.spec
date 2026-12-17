@@ -1,6 +1,6 @@
 Name: xorg-drv-ati
 Version: 22.0.0
-Release: alt1
+Release: alt2
 Epoch: 4
 Summary: ATI video driver
 License: MIT/X11
@@ -15,7 +15,7 @@ Source0: %name-%version.tar
 Patch: %name-%version-%release.patch
 
 BuildRequires(Pre): xorg-sdk
-BuildRequires: libGL-devel libgbm-devel libXext-devel xorg-proto-devel libudev-devel
+BuildRequires: libdrm-devel libGL-devel libgbm-devel libXext-devel xorg-proto-devel libudev-devel
 
 %description
 ati  is an Xorg wrapper driver for ATI video cards.  It autodetects whether your hardware has a Radeon,
@@ -62,6 +62,9 @@ and the Xinerama extension.
 %_man4dir/radeon.4*
 
 %changelog
+* Thu Dec 17 2026 Valery Inozemtsev <shrek@altlinux.ru> 4:22.0.0-alt2
+- XORG_ABI_VIDEODRV = 28.0
+
 * Mon Sep 09 2024 Valery Inozemtsev <shrek@altlinux.ru> 4:22.0.0-alt1
 - 22.0.0 (closes: #51410)
 

@@ -10,22 +10,8 @@
 %define _fontsdir %_datadir/fonts
 %define _deffontdir catalogue:%_sysconfdir/X11/fontpath.d
 
-%def_enable glamor
-
-%def_enable xnest
-%def_enable ipv6
-
-%def_enable xephyr
-%if_enabled xephyr
-%def_enable kdrive
-%else
-%def_disable kdrive
-%endif
-
-%def_enable systemd
-
 Name: xorg-server
-Version: 21.1.26
+Version: 26.1.0
 Release: alt1
 Epoch: 2
 License: MIT X11
@@ -35,14 +21,13 @@ Url: http://xorg.freedesktop.org
 Packager: Valery Inozemtsev <shrek@altlinux.ru>
 
 # grep ABI_ hw/xfree86/common/xf86Module.h
-Provides: XORG_ABI_VIDEODRV = 25.2
-Provides: XORG_ABI_XINPUT = 24.4
-Provides: XORG_ABI_EXTENSION = 10.0
+Provides: XORG_ABI_VIDEODRV = 28.0
+Provides: XORG_ABI_XINPUT = 26.0
+Provides: XORG_ABI_EXTENSION = 11.0
 Provides: xorg-x11-server = %epoch:%version-%release xorg-extensions-glx = %epoch:%version-%release
-%if_enabled glamor
 Provides: xorg-glamor = %epoch:%version-%release
 Obsoletes: xorg-glamor < %epoch:%version-%release
-%endif
+
 Requires(pre,postun): xorg-server-control >= 1.3-alt1 %name-common = %epoch:%version-%release xorg-dri-swrast >= %mesaversion
 Requires: xset iceauth xdpyinfo xorg-drv-fbdev xorg-drv-libinput
 %ifarch %ix86 x86_64
@@ -54,13 +39,13 @@ Obsoletes: xorg-drv-modesetting < %epoch:%version-%release
 Source: %name-%version.tar
 Patch: %name-%version-%release.patch
 
-BuildRequires: doxygen flex libGL-devel libXau-devel libXaw-devel libXdmcp-devel libXext-devel libXfixes-devel libXmu-devel
+BuildRequires: meson doxygen flex libGL-devel libXau-devel libXaw-devel libXdmcp-devel libXext-devel libXfixes-devel libXmu-devel
 BuildRequires: libXi-devel libXpm-devel libXrender-devel libXres-devel libXtst-devel libXv-devel libxcvt-devel libudev-devel libSM-devel
 BuildRequires: libpciaccess-devel libpixman-devel libssl-devel libxkbfile-devel xorg-proto-devel xorg-font-utils xorg-xtrans-devel xkbcomp
 BuildRequires: xorg-util-macros libselinux-devel libaudit-devel xmlto xorg-sgml-doctools libxshmfence-devel libdrm-devel libXfont2-devel
-%{?_enable_glamor:BuildRequires: libEGL-devel libgbm-devel libepoxy-devel}
-%{?_enable_xephyr:BuildRequires: libxcbutil-devel libxcbutil-image-devel libxcbutil-icccm-devel libxcbutil-keysyms-devel libxcb-render-util-devel}
-%{?_enable_systemd:BuildRequires: libdbus-devel libudev-devel}
+BuildRequires: libEGL-devel libgbm-devel libepoxy-devel
+BuildRequires: libxcbutil-devel libxcbutil-image-devel libxcbutil-icccm-devel libxcbutil-keysyms-devel libxcb-render-util-devel
+BuildRequires: libdbus-devel libudev-devel
 
 %description
 X  is  the  generic name for the X Window System display server.  It is
@@ -136,10 +121,8 @@ It also has a visual debugging mode for observing screen updates.
 Summary: SDK for X server driver module development
 Group: Development/C
 Requires: xorg-util-macros xorg-dri3proto-devel xorg-presentproto-devel
-%if_enabled glamor
 Provides: xorg-glamor-devel = %epoch:%version-%release
 Obsoletes: xorg-glamor-devel < %epoch:%version-%release
-%endif
 
 %description -n xorg-sdk
 The SDK package provides the developmental files which are necessary for
@@ -152,42 +135,39 @@ drivers, input drivers, or other X modules should install this package.
 %patch -p1
 
 %build
-%autoreconf
-%configure \
-	--with-serverconfig-path=%_datadir/X11 \
-	--with-module-dir=%_modulesdir \
-	--with-log-dir=%_logdir \
-	--with-xkb-path=%_datadir/X11/xkb \
-	--with-xkb-output=%_localstatedir/xkb \
-	--with-default-font-path=%_deffontdir \
+%meson \
+	-Dserverconfigdir=%_datadir/X11 \
+	-Dmodule_dir=X11/modules \
+	-Dlog_dir=%_logdir \
+	-Dxkb_dir=%_datadir/X11/xkb \
+	-Dxkb_output_dir=%_localstatedir/xkb \
+	-Ddefault_font_path=%_deffontdir \
 %ifarch %ix86 x86_64
-	--with-int10=x86emu \
+	-Dint10=x86emu \
 %endif
-	--enable-xcsecurity \
-	--enable-xselinux \
-	--enable-config-udev \
-	--disable-config-hal \
-	--disable-linux-apm \
-	--disable-linux-acpi \
-	--enable-record \
-	%{subst_enable glamor} \
-	%{subst_enable xnest} \
-	%{subst_enable xephyr} \
-	%{subst_enable kdrive} \
-	%{subst_enable ipv6} \
-	--enable-docs \
-	--disable-static \
-	%{?_enable_systemd:--enable-systemd-logind}
-%make_build
+	-Dxcsecurity=true \
+	-Dxselinux=true \
+	-Dudev=true \
+	-Dhal=false \
+	-Dlinux_apm=false \
+	-Dlinux_acpi=false \
+	-Dglamor=true \
+	-Dxnest=true \
+	-Dxephyr=true \
+	-Dipv6=true \
+	-Ddocs=true \
+	-Dsystemd_logind=true
+%meson_build
 
 %install
-%make DESTDIR=%buildroot install
+%meson_install
 
 find %buildroot%_modulesdir -name \*.la -delete
 
 mkdir -p %buildroot%_modulesdir/{drivers,input}
 mkdir -p %buildroot%_datadir/X11
 mkdir -p %buildroot%_sysconfdir/X11/{app-defaults,xorg.conf.d}
+mkdir -p %buildroot%_localstatedir/xkb
 
 touch %buildroot%_sysconfdir/X11/xorg.conf
 
@@ -237,17 +217,14 @@ install -pD -m644 xorg-sdk.rpmmacros %buildroot%_rpmmacrosdir/xorg-sdk
 %_bindir/Xvfb
 %_man1dir/Xvfb.1*
 
-%if_enabled xnest
 %files -n xorg-xnest
 %_bindir/Xnest
 %_man1dir/Xnest.1*
-%endif
 
-%if_enabled xephyr
 %files -n xorg-xephyr
 %_bindir/Xephyr
 %_man1dir/Xephyr.1*
-%endif
+%_man1dir/Xkdrive.1*
 
 %files -n xorg-sdk
 %_includedir/xorg
@@ -256,6 +233,9 @@ install -pD -m644 xorg-sdk.rpmmacros %buildroot%_rpmmacrosdir/xorg-sdk
 %_rpmmacrosdir/xorg-sdk
 
 %changelog
+* Thu Dec 17 2026 Valery Inozemtsev <shrek@altlinux.ru> 2:26.1.0-alt1
+- 26.1.0
+
 * Wed Nov 11 2026 Valery Inozemtsev <shrek@altlinux.ru> 2:21.1.26-alt1
 - 21.1.26
 

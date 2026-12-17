@@ -1,6 +1,6 @@
 Name: xorg-drv-qxl
 Version: 0.1.6
-Release: alt1
+Release: alt2
 Epoch: 2
 Summary: QEMU QXL paravirt video
 License: GPL
@@ -15,7 +15,7 @@ Patch: %name-%version-%release.patch
 
 BuildRequires(Pre): xorg-sdk
 BuildRequires: spice-protocol xorg-proto-devel libXext-devel
-BuildRequires: libudev-devel pkgconfig(spice-server) libXfont2-devel
+BuildRequires: libdrm-devel libudev-devel pkgconfig(spice-server) libXfont2-devel
 
 %description
 Driver for QEMU QXL paravirt video
@@ -49,6 +49,9 @@ xorg-drv-spiceqxl is both QXL video driver and SPICE server, intended for use wi
 %_x11modulesdir/drivers/spiceqxl_drv.so
 
 %changelog
+* Thu Dec 17 2026 Valery Inozemtsev <shrek@altlinux.ru> 2:0.1.6-alt2
+- XORG_ABI_VIDEODRV = 28.0
+
 * Wed Jan 25 2023 Valery Inozemtsev <shrek@altlinux.ru> 2:0.1.6-alt1
 - 0.1.6
 

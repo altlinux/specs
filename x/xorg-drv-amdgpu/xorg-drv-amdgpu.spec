@@ -1,6 +1,6 @@
 Name: xorg-drv-amdgpu
 Version: 25.0.0
-Release: alt1
+Release: alt2
 Summary: AMD GPU video driver for the Xorg X server
 License: MIT
 Group: System/X11
@@ -14,7 +14,7 @@ Patch: %name-%version-%release.patch
 
 ExclusiveArch: %ix86 x86_64 aarch64 loongarch64 ppc64le riscv64 %e2k
 BuildRequires(Pre): meson xorg-sdk xorg-util-macros
-BuildRequires: libGL-devel libgbm-devel libudev-devel xorg-proto-devel
+BuildRequires: libdrm-devel libGL-devel libgbm-devel libudev-devel xorg-proto-devel
 
 %description
 %summary
@@ -39,6 +39,9 @@ BuildRequires: libGL-devel libgbm-devel libudev-devel xorg-proto-devel
 %_man4dir/*
 
 %changelog
+* Thu Dec 17 2026 Valery Inozemtsev <shrek@altlinux.ru> 25.0.0-alt2
+- XORG_ABI_VIDEODRV = 28.0
+
 * Wed Jul 30 2025 Valery Inozemtsev <shrek@altlinux.ru> 25.0.0-alt1
 - 25.0.0
 
