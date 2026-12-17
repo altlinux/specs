@@ -1,20 +1,15 @@
-%def_enable    check
-%def_enable    doc
-%def_enable    devel
-%if_enabled    devel
 %define        _unpackaged_files_terminate_build 1
-%endif
 %define        gemname smart_proxy
 
 Name:          gem-smart-proxy
-Version:       3.19.2
-Release:       alt2
+Version:       3.19.3
+Release:       alt1
 Summary:       RESTful proxies for DNS, DHCP, TFTP, BMC and Puppet
-License:       GPL-3.0
+License:       GPL-3.0-only
 Group:         Development/Ruby
 Url:           https://github.com/theforeman/smart-proxy
 Vcs:           https://github.com/theforeman/smart-proxy.git
-Packager:      Ruby Maintainers Team <ruby@packages.altlinux.org>
+Packager:      Baltix Maintaining Team <baltix@packages.altlinux.org>
 BuildArch:     noarch
 
 Source:        %name-%version.tar
@@ -22,12 +17,16 @@ Source1:       settings.yml
 Source2:       smart-proxy.service
 Source3:       smart-proxy.conf
 Source4:       puppetca_http_api.yml
-Patch:         %name-%version-%release.patch
+Patch:         bmc.patch
 Patch1:        config.patch
 Patch2:        config-path.patch
 Patch3:        gemfile.patch
-BuildRequires(pre): rpm-macros-ruby rake setup-rb
+
+BuildRequires(pre): rpm-build-baltix >= 0.2.1-alt2
+%baltix_with_parts doc,devel,exec,check
+%{?_enable_doc:BuildRequires: gem(rdoc)}
 %if_enabled check
+BuildRequires: gem(base64) >= 0
 BuildRequires: gem(benchmark-ips) >= 0
 BuildRequires: gem(ci_reporter) >= 1.6.3
 BuildRequires: gem(concurrent-ruby) >= 1.0
@@ -35,54 +34,57 @@ BuildRequires: gem(facter) >= 0
 BuildRequires: gem(json) >= 0
 BuildRequires: gem(logging) >= 0
 BuildRequires: gem(mocha) >= 1.10
-BuildRequires: gem(pry) >= 0
-BuildRequires: gem(rack) >= 1.3
+BuildRequires: gem(ostruct) >= 0
+BuildRequires: gem(rack) >= 2.0
 BuildRequires: gem(rack-test) >= 0
+BuildRequires: gem(rackup) >= 0
 BuildRequires: gem(rake) >= 0
-BuildRequires: gem(rdoc) >= 0
-BuildRequires: gem(rubocop) >= 1.56.0
-BuildRequires: gem(rubocop-performance) >= 1.5.2
+BuildRequires: gem(rexml) >= 3.2
+BuildRequires: gem(rubocop) >= 1.88.0
+BuildRequires: gem(rubocop-performance) >= 1.26.0
 BuildRequires: gem(rubocop-rake) >= 0
-BuildRequires: gem(ruby-prof) >= 1.7
+BuildRequires: gem(ruby-prof) >= 0
 BuildRequires: gem(sd_notify) >= 0.1
 BuildRequires: gem(sinatra) >= 2.0
 BuildRequires: gem(test-unit) >= 0
 BuildRequires: gem(webmock) >= 0
 BuildRequires: gem(webrick) >= 1.0
-BuildConflicts: gem(concurrent-ruby) >= 2
-BuildConflicts: gem(rubocop) >= 2
-BuildConflicts: gem(rubocop-performance) >= 2
 %endif
 
 %add_findreq_skiplist %ruby_gemslibdir/**/*
 %add_findprov_skiplist %ruby_gemslibdir/**/*
-%ruby_use_gem_dependency rack >= 2.0
-%ruby_use_gem_dependency rsec >= 1.0
-%ruby_use_gem_dependency rubocop-performance >= 1.11.3
-%ruby_use_gem_dependency rexml >= 3.2
-%ruby_use_gem_dependency rubocop >= 1.56
-%ruby_use_gem_dependency ci_reporter >= 2.0.0
-%ruby_use_gem_dependency mocha >= 2.7
-%ruby_use_gem_dependency sinatra >= 2.0
-%ruby_use_gem_dependency ruby-prof >= 1.7
-%ruby_use_gem_dependency webrick >= 1.0
-%ruby_use_gem_dependency sd_notify >= 0.1
-%ruby_alias_names smart_proxy,smart-proxy
+%baltix_gem_use_dependency rack >= 2.0
+%baltix_gem_use_dependency rsec >= 0
+%baltix_gem_use_dependency rubocop-performance >= 1.26.0
+%baltix_gem_use_dependency rexml >= 3.2
+%baltix_gem_use_dependency rubocop >= 1.88.0
+%baltix_gem_use_dependency ci_reporter >= 1.6.3
+%baltix_gem_use_dependency mocha >= 1.10
+%baltix_gem_use_dependency sinatra >= 2.0
+%baltix_gem_use_dependency ruby-prof >= 0
+%baltix_gem_use_dependency webrick >= 1.0
+%baltix_gem_use_dependency sd_notify >= 0.1
+%baltix_gem_use_dependency concurrent-ruby >= 1.0
+%baltix_gem_use_dependency logging-journald >= 2.0
+%baltix_gem_use_dependency xmlrpc >= 0.2
+%baltix_gem_use_dependency dhcpsapi >= 0.0.11
+%baltix_alias_names smart_proxy,smart-proxy
+%baltix_regard_path_tokens templates
 Requires:      railsctl >= 1.0.1-alt2
-Requires:      ruby >= 2.7
+Requires:      ruby >= 3.0
+Requires:      gem(base64) >= 0
 Requires:      gem(json) >= 0
 Requires:      gem(logging) >= 0
 Requires:      gem(ostruct) >= 0
 Requires:      gem(rack) >= 2.0
+Requires:      gem(rackup) >= 0
+Requires:      gem(redfish_client) >= 0.8.0
 Requires:      gem(rexml) >= 3.2
 Requires:      gem(sd_notify) >= 0.1
 Requires:      gem(sinatra) >= 2.0
 Requires:      gem(webrick) >= 1.0
 Conflicts:     gem-smart-proxy-compat
-Provides:      gem(smart_proxy) = 3.19.2
-
-%ruby_use_gem_version smart_proxy:3.19.2
-%ruby_regard_path_tokens templates
+Provides:      gem(smart_proxy) = 3.19.3
 
 %description
 Smart Proxy is a free open source project that provides restful API to
@@ -107,53 +109,32 @@ Currently Supported modules:
 
 
 %package       -n smart-proxy
-Version:       3.19.2
-Release:       alt2
+Version:       3.19.3
+Release:       alt1
 Summary:       RESTful proxies for DNS, DHCP, TFTP, BMC and Puppet executable(s)
 Summary(ru_RU.UTF-8): Исполнямка для самоцвета smart_proxy
 Group:         Other
 BuildArch:     noarch
 
-Requires:      gem(benchmark-ips) >= 0
-Requires:      gem(ci_reporter) >= 1.6.3
+Requires:      gem(smart_proxy) = 3.19.3
 Requires:      gem(concurrent-ruby) >= 1.0
+Requires:      gem(dhcpsapi) >= 0.0.11
 Requires:      gem(facter) >= 0
-Requires:      gem(redfish_client) >= 0.6.0
-Requires:      gem(rubyipmi) >= 0.10.0
-Requires:      gem(rsec) >= 0
+Requires:      gem(gssapi) >= 0
+Requires:      gem(jwt) >= 0
 Requires:      gem(rb-inotify) >= 0
 Requires:      gem(rb-kqueue) >= 0
-Requires:      gem(logging-journald) >= 2.0
-Requires:      gem(mocha) >= 1.10
+Requires:      gem(redfish_client) >= 0.8.0
 Requires:      gem(rkerberos) >= 0.1.1
-Requires:      gem(gssapi) >= 0
-Requires:      gem(rack) >= 1.3
-Requires:      gem(rack-test) >= 0
-Requires:      gem(rake) >= 0
-Requires:      gem(rubocop) >= 1.56.0
-Requires:      gem(rubocop-performance) >= 1.5.2
-Requires:      gem(rubocop-rake) >= 0
-Requires:      gem(ruby-prof) >= 1.7
-Requires:      gem(ruby-libvirt) >= 0.6.0
-Requires:      gem(jwt) >= 0
+Requires:      gem(rsec) >= 0
+Requires:      gem(rubyipmi) >= 0.12.1
 Requires:      gem(xmlrpc) >= 0.2
-Requires:      gem(rubocop-rake) >= 0
-Requires:      gem(smart_proxy) = 3.19.2
-Requires:      gem(smart_proxy_salt) >= 2.0
-Requires:      gem(smart_proxy_dynflow) >= 0.5
-Requires:      gem(smart_proxy_remote_execution_ssh) >= 0.4.1
-Requires:      gem(smart_proxy_ansible) >= 3.0.1
-Requires:      gem(smart_proxy_discovery) >= 1.0.5
-Requires:      gem(smart_proxy_pulp) >= 2.1.0
-Requires:      gem(smart_proxy_chef) >= 0.2.0
-Requires:      gem(webmock) >= 0
-Conflicts:     gem(concurrent-ruby) >= 2
 Conflicts:     smart-proxy-compat
 
 %description   -n smart-proxy
 RESTful proxies for DNS, DHCP, TFTP, BMC and Puppet executable(s).
 
-Smart Proxy is a free open source project that provides restful API te
+Smart Proxy is a free open source project that provides restful API to
 subsystems such as DNS, DHCP, etc, for higher level orchestration tools such as
 Foreman.
 
@@ -179,14 +160,14 @@ Currently Supported modules:
 
 %if_enabled    doc
 %package       -n gem-smart-proxy-doc
-Version:       3.19.2
-Release:       alt2
+Version:       3.19.3
+Release:       alt1
 Summary:       RESTful proxies for DNS, DHCP, TFTP, BMC and Puppet documentation files
 Summary(ru_RU.UTF-8): Файлы сведений для самоцвета smart_proxy
 Group:         Development/Documentation
 BuildArch:     noarch
 
-Requires:      gem(smart_proxy) = 3.19.2
+Requires:      gem(smart_proxy) = 3.19.3
 
 %description   -n gem-smart-proxy-doc
 RESTful proxies for DNS, DHCP, TFTP, BMC and Puppet documentation files.
@@ -218,39 +199,51 @@ Currently Supported modules:
 
 %if_enabled    devel
 %package       -n gem-smart-proxy-devel
-Version:       3.19.2
-Release:       alt2
+Version:       3.19.3
+Release:       alt1
 Summary:       RESTful proxies for DNS, DHCP, TFTP, BMC and Puppet development package
 Summary(ru_RU.UTF-8): Файлы для разработки самоцвета smart_proxy
 Group:         Development/Ruby
 BuildArch:     noarch
 
-Requires:      gem(smart_proxy) = 3.19.2
+Requires:      gem(smart_proxy) = 3.19.3
+Requires:      gem(base64) >= 0
 Requires:      gem(benchmark-ips) >= 0
 Requires:      gem(ci_reporter) >= 1.6.3
 Requires:      gem(concurrent-ruby) >= 1.0
+Requires:      gem(dhcpsapi) >= 0.0.11
 Requires:      gem(facter) >= 0
+Requires:      gem(gssapi) >= 0
 Requires:      gem(json) >= 0
+Requires:      gem(jwt) >= 0
 Requires:      gem(logging) >= 0
+Requires:      gem(logging-journald) >= 2.0
 Requires:      gem(mocha) >= 1.10
+Requires:      gem(ostruct) >= 0
 Requires:      gem(pry) >= 0
-Requires:      gem(rack) >= 1.3
+Requires:      gem(rack) >= 2.0
 Requires:      gem(rack-test) >= 0
+Requires:      gem(rackup) >= 0
 Requires:      gem(rake) >= 0
+Requires:      gem(rb-inotify) >= 0
+Requires:      gem(rb-kqueue) >= 0
 Requires:      gem(rdoc) >= 0
-Requires:      gem(rubocop) >= 1.56.0
-Requires:      gem(rubocop-performance) >= 1.5.2
+Requires:      gem(redfish_client) >= 0.8.0
+Requires:      gem(rexml) >= 3.2
+Requires:      gem(rkerberos) >= 0.1.1
+Requires:      gem(rsec) >= 0
+Requires:      gem(rubocop) >= 1.88.0
+Requires:      gem(rubocop-performance) >= 1.26.0
 Requires:      gem(rubocop-rake) >= 0
-Requires:      gem(ruby-prof) >= 1.7
+Requires:      gem(ruby-libvirt) >= 0.6.0
+Requires:      gem(ruby-prof) >= 0
+Requires:      gem(rubyipmi) >= 0.12.1
 Requires:      gem(sd_notify) >= 0.1
 Requires:      gem(sinatra) >= 2.0
 Requires:      gem(test-unit) >= 0
 Requires:      gem(webmock) >= 0
 Requires:      gem(webrick) >= 1.0
-Conflicts:     gem(concurrent-ruby) >= 2
-Conflicts:     gem(rubocop) >= 2
-Conflicts:     gem(rubocop-performance) >= 2
-Conflicts:     gem(webrick) >= 2
+Requires:      gem(xmlrpc) >= 0.2
 
 %description   -n gem-smart-proxy-devel
 RESTful proxies for DNS, DHCP, TFTP, BMC and Puppet development package.
@@ -285,10 +278,10 @@ Currently Supported modules:
 %autopatch -p1
 
 %build
-%ruby_build
+%baltix_build
 
 %install
-%ruby_install
+%baltix_install
 
 #TODO move to baltix
 install -dm750 %buildroot%_logdir/smart-proxy \
@@ -303,7 +296,7 @@ cp -p config/settings.d/*.yml.example %buildroot%_sysconfdir/smart-proxy/config/
 install -Dm644 %SOURCE4 %buildroot%_sysconfdir/smart-proxy/config/settings.d/puppetca_http_api.yml
 
 %check
-%ruby_test
+%baltix_test
 
 %pre           -n smart-proxy
 getent group puppet >/dev/null || %_sbindir/groupadd -r puppet
@@ -318,7 +311,6 @@ rm -rf %_localstatedir/smart-proxy/Gemfile.lock
 %preun         -n smart-proxy
 %preun_service smart-proxy
 
-
 %files
 %doc README.md CHANGELOG Contributors LICENSE
 %ruby_gemspec
@@ -327,10 +319,11 @@ rm -rf %_localstatedir/smart-proxy/Gemfile.lock
 %config(noreplace) %_sysconfdir/smart-proxy/config/settings.d/*.yml.example
 %config(noreplace) %_sysconfdir/smart-proxy/config/settings.d/puppetca_http_api.yml
 
-
 %files         -n smart-proxy
 %doc README.md CHANGELOG Contributors LICENSE
+%if_enabled    exec
 %_bindir/smart-proxy
+%endif
 %_unitdir/smart-proxy.service
 %_tmpfilesdir/smart-proxy.conf
 %attr(750,_smartforeman,foreman) %_logdir/smart-proxy
@@ -350,6 +343,10 @@ rm -rf %_localstatedir/smart-proxy/Gemfile.lock
 
 
 %changelog
+* Fri Dec 18 2026 Pavel Skrylev <majioa@altlinux.org> 3.19.3-alt1
+- > used Baltix Policy
+- ^ 3.19.2 -> 3.19.3
+
 * Thu Oct 15 2026 Pavel Skrylev <majioa@altlinux.org> 3.19.2-alt2
 - ! fixed deps for Gemfile, removed custom one
 
