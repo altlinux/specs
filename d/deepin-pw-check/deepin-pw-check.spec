@@ -5,7 +5,7 @@
 %def_without cracklib
 
 Name: deepin-pw-check
-Version: 6.0.8
+Version: 6.1.0
 Release: alt1
 
 Summary: Verify the validity of the password for DDE
@@ -129,6 +129,9 @@ export GO111MODULE=on
 %_libdir/libdeepin_pw_check.a
 
 %changelog
+* Thu Dec 17 2026 Leontiy Volodin <lvol@altlinux.org> 6.1.0-alt1
+- New version 6.1.0.
+
 * Wed Apr 22 2026 Leontiy Volodin <lvol@altlinux.org> 6.0.8-alt1
 - New version 6.0.8.
 
