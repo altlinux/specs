@@ -1,10 +1,11 @@
 %def_without clang
 
 %define repo dde-session-shell
+%define _libexecdir /usr/libexec
 
 Name: deepin-session-shell
-Version: 6.0.52
-Release: alt3
+Version: 6.3.0
+Release: alt1
 Epoch: 1
 
 Summary: Deepin desktop-environment - Session shell module
@@ -18,10 +19,8 @@ VCS: https://github.com/linuxdeepin/dde-session-shell
 Source: %repo-%version.tar
 Patch: %name-%version-%release.patch
 
-# Requires: chkpwd-pam
-
-BuildRequires(pre): deepin-gettext-tools
-BuildRequires: cmake dqt6-svg-devel dqt6-tools-devel dtk6-common-devel libXcursor-devel libXrandr-devel libXtst-devel libcups-devel libdtk6widget-devel libgtest-devel libpam-devel libxcbutil-icccm-devel dde-lightdm-devel libwayland-client-devel
+BuildRequires(pre): deepin-gettext-tools rpm-macros-dqt6
+BuildRequires: cmake dqt6-svg-devel dqt6-tools-devel dtk6-common-devel libXcursor-devel libXrandr-devel libXtst-devel libcups-devel libdtk6widget-devel libgtest-devel libpam-devel libxcbutil-icccm-devel dde-lightdm-devel libwayland-client-devel libdeepin-pw-check-devel
 BuildRequires: libdqt6-test vulkan-headers
 %if_with clang
 BuildRequires: clang-devel lld-devel
@@ -102,6 +101,9 @@ mkdir -p %buildroot%_localstatedir/lightdm/lightdm-deepin-greeter/
 %_bindir/deepin-greeter
 %_bindir/lightdm-deepin-greeter
 %_bindir/dde-lock
+%_bindir/greeter-display-setting
+%dir %_libexecdir/deepin/
+%_libexecdir/deepin/dde-lock
 %dir %_datadir/dde-session-shell/
 %_datadir/dde-session-shell/dde-session-shell.conf
 %dir %_datadir/dde-session-shell/greeters.d/
@@ -142,6 +144,9 @@ mkdir -p %buildroot%_localstatedir/lightdm/lightdm-deepin-greeter/
 %_libdir/cmake/DdeSessionShell/DdeSessionShellConfig.cmake
 
 %changelog
+* Thu Dec 17 2026 Leontiy Volodin <lvol@altlinux.org> 1:6.3.0-alt1
+- New version 6.3.0.
+
 * Wed Mar 04 2026 Leontiy Volodin <lvol@altlinux.org> 1:6.0.52-alt3
 - Fixed build on shrinked dqt6.
 - Applied fixes by upstream.
