@@ -5,18 +5,18 @@
 
 Name: deepin-fcitx5configtool-plugin
 Version: 6.0.41
-Release: alt1
+Release: alt2
 
 Summary: The input method management plug-in of DDE control center
 
 License: GPL-3.0-or-later
 Group: Graphical desktop/Other
-Url: https://github.com/linuxdeepin/deepin-fcitx5configtool-plugin
-Vcs: https://github.com/linuxdeepin/deepin-fcitx5configtool-plugin
+URL: https://github.com/linuxdeepin/deepin-fcitx5configtool-plugin
+VCS: https://github.com/linuxdeepin/deepin-fcitx5configtool-plugin
 
 Provides: %repo = %EVR
 
-# Source-url: %url/archive/%version/%repo-%version.tar.gz
+# Source-url: https://github.com/linuxdeepin/deepin-fcitx5configtool-plugin/archive/%version/%repo-%version.tar.gz
 Source: %repo-%version.tar
 Patch: %name-%version-%release.patch
 
@@ -58,8 +58,8 @@ export LDFLAGS="-fuse-ld=lld $LDFLAGS"
 %install
 %DQ6install
 # cleanup elfs
-patchelf %buildroot%_libdir/dde-control-center/plugins_v1.0/fcitx5configtool/libfcitx5configtool_qml.so --remove-rpath
-patchelf %buildroot%_libdir/dde-control-center/plugins_v1.0/fcitx5configtool/libfcitx5configtool_qml.so --add-rpath %_dqt6_libdir
+patchelf %buildroot%_libdir/dde-control-center/plugins_v1.1/fcitx5configtool/libfcitx5configtool_qml.so --remove-rpath
+patchelf %buildroot%_libdir/dde-control-center/plugins_v1.1/fcitx5configtool/libfcitx5configtool_qml.so --add-rpath %_dqt6_libdir
 # pack translations
 %find_lang --with-qt --output=%name.lang dde-control-center deepin-fcitx5-configtool
 
@@ -71,14 +71,17 @@ patchelf %buildroot%_libdir/dde-control-center/plugins_v1.0/fcitx5configtool/lib
 %_desktopdir/kbd-layout-viewer6.desktop
 %_sysconfdir/xdg/autostart/fcitx5-helper.desktop
 %dir %_libdir/dde-control-center/
-%dir %_libdir/dde-control-center/plugins_v1.0/
-%_libdir/dde-control-center/plugins_v1.0/fcitx5configtool/
+%dir %_libdir/dde-control-center/plugins_v1.1/
+%_libdir/dde-control-center/plugins_v1.1/fcitx5configtool/
 # translations
 %dir %_datadir/dde-control-center/
 %dir %_datadir/dde-control-center/translations/
 %dir %_datadir/dde-control-center/translations/v1.1/
 
 %changelog
+* Thu Dec 17 2026 Leontiy Volodin <lvol@altlinux.org> 6.0.41-alt2
+- Moved dcc plugins to v1.1 folder.
+
 * Tue Nov 17 2026 Leontiy Volodin <lvol@altlinux.org> 6.0.41-alt1
 - New version 6.0.41.
 

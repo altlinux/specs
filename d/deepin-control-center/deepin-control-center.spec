@@ -7,7 +7,7 @@
 %define repo dde-control-center
 
 Name: deepin-control-center
-Version: 6.1.113
+Version: 6.3.0
 Release: alt1
 
 Summary: New control center for Linux Deepin
@@ -21,15 +21,13 @@ Vcs: https://github.com/linuxdeepin/dde-control-center
 Source: %repo-%version.tar
 Patch0: %name-%version-%release.patch
 Patch1: deepin-control-center-6.1.4-alt-qch.patch
-Patch2: deepin-control-center-6.1.40-alt-fixes-underlinked-libs.patch
-Patch3: deepin-control-center-6.1.106-alt-fixes-qt6.10.patch
 
 #FAILED: src/plugin-mouse/CMakeFiles/mouse.dir/mouse_autogen/OYYSJO5W5K/qrc_mouse.cpp.o
 #virtual memory exhausted: Cannot allocate memory
 ExcludeArch: i586
 
 BuildRequires(pre): rpm-macros-dqt6 patchelf
-BuildRequires: cmake deepin-gettext-tools doxygen libdeepin-pw-check-devel dtk6-common-devel libdtk6widget-devel libpolkitqt6-dqt6-devel dqt6-declarative-devel dqt6-tools-devel dqt6-multimedia-devel dqt6-svg-devel dqt6-wayland-devel libdqt6-qmlcompiler libgtest-devel libsystemd-devel treeland-protocols libwayland-egl-devel libwayland-server-devel libdareader-devel libdde-shell-devel deepin-shell libicu-devel wlr-protocols libffmpegthumbnailer-devel
+BuildRequires: cmake deepin-gettext-tools doxygen libdeepin-pw-check-devel dtk6-common-devel libdtk6widget-devel libpolkitqt6-dqt6-devel dqt6-declarative-devel dqt6-tools-devel dqt6-multimedia-devel dqt6-svg-devel dqt6-wayland-devel libdqt6-qmlcompiler libgtest-devel libsystemd-devel treeland-protocols libwayland-egl-devel libwayland-server-devel libdareader-devel libdde-shell-devel deepin-shell libicu-devel wlr-protocols libffmpegthumbnailer-devel dde-dock-devel libXcursor-devel
 BuildRequires: vulkan-headers libdqt6-concurrent libdqt6-test libdqt6-wlshellintegration
 %if_enabled clang
 BuildRequires: clang-devel lld-devel
@@ -37,7 +35,11 @@ BuildRequires: clang-devel lld-devel
 BuildRequires: gcc-c++
 %endif
 
-Requires: libdqt6-gui = %_dqt6_version libdqt6-waylandclient = %_dqt6_version
+Requires: libdqt6-gui = %_dqt6_version
+Requires: libdqt6-qml = %_dqt6_version
+Requires: libdqt6-qmlmodels = %_dqt6_version
+Requires: libdqt6-quick = %_dqt6_version
+Requires: libdqt6-waylandclient = %_dqt6_version
 
 %description
 New control center for Linux Deepin.
@@ -73,16 +75,23 @@ Obsoletes: %name-devel
 %description -n lib%repo-devel
 This package provides development files for %name.
 
+%package -n dde-wirelesscasting-plugin
+Summary: dde-wirelesscasting-plugin for dde-dock
+Group: Graphical desktop/Other
+
+%description -n dde-wirelesscasting-plugin
+DDE wirelesscasting plugin for dde-dock.
+
 %prep
 %setup -n %repo-%version
 %patch0 -p1
 %patch1 -p1
-%patch2 -p1
-%patch3 -p2
 # We do not use dpkg and deepinid.
 sed -e '/add_subdirectory(src\/plugin-privacy)/d;' \
     -e '/add_subdirectory(src\/plugin-deepinid)/d;' \
     -i CMakeLists.txt
+sed -e '/LIBRARY DESTINATION/s|lib/dde-dock|%_lib/dde-dock|g' \
+    -i $(find . -name 'CMakeLists.txt')
 
 %build
 export CPLUS_INCLUDE_PATH=%_dqt6_headerdir/QtXkbCommonSupport/%{_dqt6_version}:$CPLUS_INCLUDE_PATH
@@ -93,10 +102,8 @@ export CXX="clang++"
 export LDFLAGS="-fuse-ld=lld $LDFLAGS"
 %endif
 %DQ6build \
-  -DCMAKE_INSTALL_LIBDIR=%_libdir \
-  -DDCC_PLUGINS_INSTALL_DIR=%_lib/dde-control-center/plugins_v1.0 \
+  -DCMAKE_INSTALL_LIBDIR=%_lib \
   -DDISABLE_AUTHENTICATION=ON \
-  -DDISABLE_UPDATE=ON \
   -DDISABLE_SOUND_ADVANCED=ON \
 #
 
@@ -104,46 +111,62 @@ export LDFLAGS="-fuse-ld=lld $LDFLAGS"
 %DQ6install
 
 # cleanup broken rpaths in elfs
-patchelf %buildroot%_libdir/dde-control-center/plugins_v1.0/dock/dock.so --shrink-rpath --allowed-rpath-prefixes %_dqt6_libdir
-patchelf %buildroot%_libdir/dde-control-center/plugins_v1.0/display/display.so --shrink-rpath --allowed-rpath-prefixes %_dqt6_libdir
-patchelf %buildroot%_libdir/dde-control-center/plugins_v1.0/notification/notification.so --shrink-rpath --allowed-rpath-prefixes %_dqt6_libdir
-patchelf %buildroot%_libdir/dde-control-center/plugins_v1.0/blueTooth/blueTooth.so --shrink-rpath --allowed-rpath-prefixes %_dqt6_libdir
-patchelf %buildroot%_libdir/dde-control-center/plugins_v1.0/wacom/wacom.so --shrink-rpath --allowed-rpath-prefixes %_dqt6_libdir
-patchelf %buildroot%_libdir/dde-control-center/plugins_v1.0/datetime/datetime.so --shrink-rpath --allowed-rpath-prefixes %_dqt6_libdir
-patchelf %buildroot%_libdir/dde-control-center/plugins_v1.0/touchscreen/touchscreen.so --shrink-rpath --allowed-rpath-prefixes %_dqt6_libdir
-patchelf %buildroot%_libdir/dde-control-center/plugins_v1.0/commonInfo/commonInfo.so --shrink-rpath --allowed-rpath-prefixes %_dqt6_libdir
-patchelf %buildroot%_libdir/dde-control-center/plugins_v1.0/systemInfo/systemInfo.so --shrink-rpath --allowed-rpath-prefixes %_dqt6_libdir
-patchelf %buildroot%_libdir/dde-control-center/plugins_v1.0/keyboard/keyboard.so --shrink-rpath --allowed-rpath-prefixes %_dqt6_libdir
-patchelf %buildroot%_libdir/dde-control-center/plugins_v1.0/personalization/personalization.so --shrink-rpath --allowed-rpath-prefixes %_dqt6_libdir
-patchelf %buildroot%_libdir/dde-control-center/plugins_v1.0/mouse/mouse.so --shrink-rpath --allowed-rpath-prefixes %_dqt6_libdir
-patchelf %buildroot%_libdir/dde-control-center/plugins_v1.0/power/power.so --shrink-rpath --allowed-rpath-prefixes %_dqt6_libdir
-patchelf %buildroot%_libdir/dde-control-center/plugins_v1.0/defaultapp/defaultapp.so --shrink-rpath --allowed-rpath-prefixes %_dqt6_libdir
-patchelf %buildroot%_libdir/dde-control-center/plugins_v1.0/sound/sound.so --shrink-rpath --allowed-rpath-prefixes %_dqt6_libdir
-patchelf %buildroot%_libdir/dde-control-center/plugins_v1.0/accounts/accounts.so --shrink-rpath --allowed-rpath-prefixes %_dqt6_libdir
+patchelf %buildroot%_libdir/dde-control-center/plugins_v1.1/dock/dock.so --shrink-rpath --allowed-rpath-prefixes %_dqt6_libdir
+patchelf %buildroot%_libdir/dde-control-center/plugins_v1.1/display/display.so --shrink-rpath --allowed-rpath-prefixes %_dqt6_libdir
+patchelf %buildroot%_libdir/dde-control-center/plugins_v1.1/notification/notification.so --shrink-rpath --allowed-rpath-prefixes %_dqt6_libdir
+patchelf %buildroot%_libdir/dde-control-center/plugins_v1.1/blueTooth/blueTooth.so --shrink-rpath --allowed-rpath-prefixes %_dqt6_libdir
+patchelf %buildroot%_libdir/dde-control-center/plugins_v1.1/wacom/wacom.so --shrink-rpath --allowed-rpath-prefixes %_dqt6_libdir
+patchelf %buildroot%_libdir/dde-control-center/plugins_v1.1/datetime/datetime.so --shrink-rpath --allowed-rpath-prefixes %_dqt6_libdir
+patchelf %buildroot%_libdir/dde-control-center/plugins_v1.1/touchscreen/touchscreen.so --shrink-rpath --allowed-rpath-prefixes %_dqt6_libdir
+patchelf %buildroot%_libdir/dde-control-center/plugins_v1.1/commonInfo/commonInfo.so --shrink-rpath --allowed-rpath-prefixes %_dqt6_libdir
+patchelf %buildroot%_libdir/dde-control-center/plugins_v1.1/systemInfo/systemInfo.so --shrink-rpath --allowed-rpath-prefixes %_dqt6_libdir
+patchelf %buildroot%_libdir/dde-control-center/plugins_v1.1/keyboard/keyboard.so --shrink-rpath --allowed-rpath-prefixes %_dqt6_libdir
+patchelf %buildroot%_libdir/dde-control-center/plugins_v1.1/personalization/personalization.so --shrink-rpath --allowed-rpath-prefixes %_dqt6_libdir
+patchelf %buildroot%_libdir/dde-control-center/plugins_v1.1/mouse/mouse.so --shrink-rpath --allowed-rpath-prefixes %_dqt6_libdir
+patchelf %buildroot%_libdir/dde-control-center/plugins_v1.1/power/power.so --shrink-rpath --allowed-rpath-prefixes %_dqt6_libdir
+patchelf %buildroot%_libdir/dde-control-center/plugins_v1.1/defaultapp/defaultapp.so --shrink-rpath --allowed-rpath-prefixes %_dqt6_libdir
+patchelf %buildroot%_libdir/dde-control-center/plugins_v1.1/sound/sound.so --shrink-rpath --allowed-rpath-prefixes %_dqt6_libdir
+patchelf %buildroot%_libdir/dde-control-center/plugins_v1.1/accounts/accounts.so --shrink-rpath --allowed-rpath-prefixes %_dqt6_libdir
 
 # package translations
-%find_lang --with-qt %repo
+%find_lang --with-qt --output=%name.lang %repo dock-bluetooth-plugin dock-brightness-plugin dock-eye-comfort-mode-plugin dock-sound-plugin
+%find_lang --with-qt dock-wirelesscasting-plugin
 
-%files -f %repo.lang
+%files -f %name.lang
 %doc LICENSE README.md debian/changelog
-%_bindir/%repo
+%_bindir/%{repo}*
 %dir %_libexecdir/deepin/
-%_libexecdir/deepin/%repo
+%_libexecdir/deepin/%{repo}*
 %_desktopdir/org.deepin.dde.control-center.desktop
 %_datadir/metainfo/org.deepin.dde.controlcenter.metainfo.xml
-%_datadir/dbus-1/services/org.deepin.dde.ControlCenter1.service
+%_datadir/dbus-1/services/org.deepin.dde.ControlCenter*.service
 %dir %_libdir/%repo/
-%_libdir/%repo/plugins_v1.0/
+%_libdir/%repo/plugins_v1.1/
 %dir %_libdir/dde-grand-search-daemon/
 %dir %_libdir/dde-grand-search-daemon/plugins/
 %dir %_libdir/dde-grand-search-daemon/plugins/searcher/
 %_libdir/dde-grand-search-daemon/plugins/searcher/org.deepin.dde-grand-search.dde-control-center-setting.conf
+%dir %_libdir/dde-dock/
+%dir %_libdir/dde-dock/plugins/
+%_libdir/dde-dock/plugins/libbrightness.so
+%_libdir/dde-dock/plugins/libeye-comfort-mode.so
+%dir %_libdir/dde-dock/plugins/system-trays/
+%_libdir/dde-dock/plugins/system-trays/*.so
+%dir %_datadir/dde-dock/
+%dir %_datadir/dde-dock/icons/
+%dir %_datadir/dde-dock/icons/dcc-setting/
+%_datadir/dde-dock/icons/dcc-setting/dcc-bluetooth.dci
+%_datadir/dde-dock/icons/dcc-setting/dcc-dde-brightness.dci
+%_datadir/dde-dock/icons/dcc-setting/dcc-eye-comfort-mode.dci
 %dir %_datadir/dsg/
 %dir %_datadir/dsg/configs/
-%dir %_datadir/dsg/configs/org.deepin.dde.control-center/
-%_datadir/dsg/configs/org.deepin.dde.control-center/org.deepin.dde.control-center*.json
+%_datadir/dsg/configs/org.deepin.dde.control-center/
+%dir %_datadir/dsg/configs/org.deepin.dde.dock/
+%_datadir/dsg/configs/org.deepin.dde.dock/org.deepin.dde.dock.plugin.sound.json
+%dir %_datadir/dsg/configs/org.deepin.dde.tray-loader/
+%_datadir/dsg/configs/org.deepin.dde.tray-loader/org.deepin.dde.dock.plugin*.json
 %_datadir/dsg/configs/org.deepin.region-format.json
-%_userunitdir/org.deepin.dde.control-center.service
+%_userunitdir/org.deepin.dde.control-center*.service
 %dir %_datadir/deepin-debug-config/
 %dir %_datadir/deepin-debug-config/deepin-debug-config.d/
 %_datadir/deepin-debug-config/deepin-debug-config.d/org.deepin.dde.control-center.json
@@ -153,10 +176,23 @@ patchelf %buildroot%_libdir/dde-control-center/plugins_v1.0/accounts/accounts.so
 %dir %_datadir/%repo/
 %dir %_datadir/%repo/permission-interfaces/
 %_datadir/%repo/permission-interfaces/org.deepin.dcc-inputdevice.json
+%_datadir/%repo/permission-interfaces/org.deepin.dcc-datetime.json
 # package outside find_lang
 %dir %_datadir/%repo/translations/
 %dir %_datadir/%repo/translations/v1.1/
-%_datadir/%repo/translations/v1.1/dde-control-center_ky@Arab.qm
+%_datadir/%repo/translations/v1.1/*Arab.qm
+%dir %_datadir/dock-bluetooth-plugin/
+%dir %_datadir/dock-bluetooth-plugin/translations/
+%_datadir/dock-bluetooth-plugin/translations/*Arab.qm
+%dir %_datadir/dock-brightness-plugin/
+%dir %_datadir/dock-brightness-plugin/translations/
+%_datadir/dock-brightness-plugin/translations/*Arab.qm
+%dir %_datadir/dock-eye-comfort-mode-plugin/
+%dir %_datadir/dock-eye-comfort-mode-plugin/translations/
+%_datadir/dock-eye-comfort-mode-plugin/translations/*Arab.qm
+%dir %_datadir/dock-sound-plugin/
+%dir %_datadir/dock-sound-plugin/translations/
+%_datadir/dock-sound-plugin/translations/*Arab.qm
 
 %files -n libdcc-wallpaper-thumbnailer
 %_libdir/libdcc-wallpaper-thumbnailer.so
@@ -174,7 +210,25 @@ patchelf %buildroot%_libdir/dde-control-center/plugins_v1.0/accounts/accounts.so
 %_libdir/cmake/DdeControlCenter/DdeControlCenter*.cmake
 %_includedir/%repo/
 
+%files -n dde-wirelesscasting-plugin -f dock-wirelesscasting-plugin.lang
+%dir %_libdir/dde-dock/
+%dir %_libdir/dde-dock/plugins/
+%_libdir/dde-dock/plugins/libdock-wirelesscasting-plugin.so
+%dir %_datadir/dde-dock/
+%dir %_datadir/dde-dock/icons/
+%dir %_datadir/dde-dock/icons/dcc-setting/
+%_datadir/dde-dock/icons/dcc-setting/dcc-wireless-casting.dci
+# translations outside find_lang
+%dir %_datadir/dock-wirelesscasting-plugin/
+%dir %_datadir/dock-wirelesscasting-plugin/translations/
+%_datadir/dock-wirelesscasting-plugin/translations/dock-wirelesscasting-plugin.qm
+%_datadir/dock-wirelesscasting-plugin/translations/dock-wirelesscasting-plugin_ky@Arab.qm
+
 %changelog
+* Thu Dec 17 2026 Leontiy Volodin <lvol@altlinux.org> 6.3.0-alt1
+- New version 6.3.0.
+- Moved dcc plugins to v1.1 folder.
+
 * Thu Nov 05 2026 Leontiy Volodin <lvol@altlinux.org> 6.1.113-alt1
 - New version 6.1.113.
 

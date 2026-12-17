@@ -5,7 +5,7 @@
 %define _cmake__builddir BUILD
 
 Name: deepin-network-core
-Version: 6.3.0
+Version: 6.3.1
 Release: alt1
 Summary: Deepin desktop-environment - network core files
 License: LGPL-3.0-or-later and GPL-3.0-or-later
@@ -92,8 +92,8 @@ cmake --build "%_cmake__builddir" -j%__nprocs
 %install
 %DQ6install
 # cleanup broken rpaths in elfs
-patchelf %buildroot%_libdir/dde-control-center/plugins_v1.0/network/network.so --shrink-rpath --allowed-rpath-prefixes %_dqt6_libdir
-patchelf %buildroot%_libdir/dde-control-center/plugins_v1.0/network/network.so --add-needed libQt6Qml.so.6
+patchelf %buildroot%_libdir/dde-control-center/plugins_v1.1/network/network.so --shrink-rpath --allowed-rpath-prefixes %_dqt6_libdir
+patchelf %buildroot%_libdir/dde-control-center/plugins_v1.1/network/network.so --add-needed libQt6Qml.so.6
 # package translations
 %find_lang --with-qt --output=%name.lang dde-control-center dss-network-plugin dde-network-core deepin-service-manager dock-network-plugin
 
@@ -103,8 +103,8 @@ patchelf %buildroot%_libdir/dde-control-center/plugins_v1.0/network/network.so -
 %dir %_prefix/lib/deepin-daemon/
 %_prefix/lib/deepin-daemon/dde-network-secret-dialog
 %dir %_libdir/dde-control-center/
-%dir %_libdir/dde-control-center/plugins_v1.0/
-%_libdir/dde-control-center/plugins_v1.0/network/
+%dir %_libdir/dde-control-center/plugins_v1.1/
+%_libdir/dde-control-center/plugins_v1.1/network/
 %dir %_libdir/dde-session-shell/
 %dir %_libdir/dde-session-shell/modules/
 %_libdir/dde-session-shell/modules/libdss-network-plugin.so
@@ -165,6 +165,10 @@ patchelf %buildroot%_libdir/dde-control-center/plugins_v1.0/network/network.so -
 %_libdir/lib%repo.so
 
 %changelog
+* Thu Dec 17 2026 Leontiy Volodin <lvol@altlinux.org> 6.3.1-alt1
+- New version 6.3.1.
+- Moved dcc plugins to v1.1 folder.
+
 * Mon Dec 14 2026 Leontiy Volodin <lvol@altlinux.org> 6.3.0-alt1
 - New version 6.3.0.
 

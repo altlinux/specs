@@ -2,7 +2,7 @@
 
 Name: deepin-update-ui
 Version: 1.0.58
-Release: alt1
+Release: alt2
 
 Summary: DDE UI collection for updating functions
 
@@ -66,9 +66,9 @@ sed \
 %_libexecdir/deepin-update-ui/copy-update-log.sh
 %_libexecdir/deepin-update-ui/dde-update-env.sh
 %dir %_libdir/dde-control-center/
-%dir %_libdir/dde-control-center/plugins_v1.0/
-%dir %_libdir/dde-control-center/plugins_v1.0/update/
-%_libdir/dde-control-center/plugins_v1.0/update/*
+%dir %_libdir/dde-control-center/plugins_v1.1/
+%dir %_libdir/dde-control-center/plugins_v1.1/update/
+%_libdir/dde-control-center/plugins_v1.1/update/*
 %dir %_libdir/dde-dock/
 %dir %_libdir/dde-dock/plugins/
 %_libdir/dde-dock/plugins/libdock-update-plugin.so
@@ -107,6 +107,9 @@ sed \
 %_datadir/dock-update-plugin/translations/dock-update-plugin_ky@Arab.qm
 
 %changelog
+* Thu Dec 17 2026 Leontiy Volodin <lvol@altlinux.org> 1.0.58-alt2
+- Moved dcc plugins to v1.1 folder.
+
 * Tue Jul 07 2026 Leontiy Volodin <lvol@altlinux.org> 1.0.58-alt1
 - New version 1.0.58.
 
