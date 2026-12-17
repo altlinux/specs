@@ -10,7 +10,7 @@
 
 Name: gparted
 Version: 1.8.1
-Release: alt2
+Release: alt2.1
 
 Summary: %Name Partition Editor
 Summary(ru_RU.UTF-8): Редактор разделов %Name
@@ -96,6 +96,8 @@ general approach is to keep the GUI as simple as possible.
 # get polkit version from pkaction in hasher
 subst 's/pkexec --version/pkaction --version/' configure*
 
+echo "StartupWMClass=gpartedbin" >> gparted.desktop.in.in
+
 %build
 #NOCONFIGURE=1 ./autogen.sh
 %autoreconf
@@ -142,6 +144,9 @@ xvfb-run %make -k check VERBOSE=1
 %endif
 
 %changelog
+* Thu Dec 17 2026 Yuri N. Sedunov <aris@altlinux.org> 1.8.1-alt2.1
+- fixed icon display on wayland with 'StartupWMClass' (ALT #61965)
+
 * Thu Dec 17 2026 Yuri N. Sedunov <aris@altlinux.org> 1.8.1-alt2
 - added the ability to use 'run0' or 'pkexec' as a privilege
   escalation commands (ALT #61961)
