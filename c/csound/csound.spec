@@ -3,7 +3,7 @@
 
 Name: csound
 Version: 7.0.0
-Release: alt1
+Release: alt2
 
 Summary: A sound synthesis language and library
 License: LGPL-2.1
@@ -90,6 +90,7 @@ applications that use Csound.
 
 %build
 %cmake \
+-DUSE_AVX2=OFF \
 %if "%_lib" == "lib64"
     -DUSE_LIB64=ON \
 %endif
@@ -134,6 +135,9 @@ mv %buildroot%_jnidir/csnd%sover.jar %buildroot%_javadir/csnd%sover.jar
 %_jnidir/lib_jcsound%sover.so
 
 %changelog
+* Thu Dec 17 2026 Artem Semenov <savoptik@altlinux.org> 7.0.0-alt2
+- Disable AVX2 in package build (Closes: 61767).
+
 * Mon Nov 16 2026 Artem Semenov <savoptik@altlinux.org> 7.0.0-alt1
 - NEw version 7.0.0.
 
