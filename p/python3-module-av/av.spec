@@ -1,5 +1,5 @@
 Name: python3-module-av
-Version: 19.0.2
+Version: 19.1.0
 Release: alt1
 
 Summary: Python bindings for ffmpeg libraries
@@ -10,6 +10,13 @@ VCS: https://github.com/PyAV-Org/PyAV
 
 Source0: %name-%version.tar
 Source1: pyproject_deps.json
+
+# you had one job, py3.prov
+%py3_provides av.frame
+%py3_provides av.packet
+%py3_provides av.video.codeccontext
+%py3_provides av.video.stream
+%py3_provides av.codec.context
 
 Autoreq: yes, nocpp, nopython3
 %pyproject_runtimedeps_metadata
@@ -24,6 +31,7 @@ BuildRequires: pkgconfig(libavutil)
 BuildRequires: pkgconfig(libavfilter)
 BuildRequires: pkgconfig(libswscale)
 BuildRequires: pkgconfig(libswresample)
+BuildRequires: nim nimtocy
 
 %python3_set_limited_api 3.11
 
@@ -32,6 +40,8 @@ BuildRequires: pkgconfig(libswresample)
 
 %prep
 %setup
+# setup.py needs the generated/ tree even to report PEP 517 metadata
+sh scripts/nimtocy.sh
 %pyproject_deps_resync_build
 %pyproject_deps_resync_metadata
 
@@ -47,6 +57,9 @@ BuildRequires: pkgconfig(libswresample)
 %python3_sitelibdir/av-%version.dist-info
 
 %changelog
+* Mon Dec 14 2026 Sergey Bolshakov <sbolshakov@altlinux.org> 19.1.0-alt1
+- 19.1.0 released
+
 * Wed Oct 21 2026 Sergey Bolshakov <sbolshakov@altlinux.org> 19.0.2-alt1
 - 19.0.2 released
 
