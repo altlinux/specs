@@ -4,7 +4,7 @@
 
 Name: hermes-agent
 Epoch: 1
-Version: 0.23.6
+Version: 1.0.6
 Release: alt1
 
 Summary: Locally-run AI agent with tool use, web browsing, and automation
@@ -33,6 +33,7 @@ BuildRequires: node-lightningcss node-tailwindcss-oxide
 AutoProv: yes,nopython3
 %add_python3_path %_datadir/%name
 %add_python3_self_prov_path %buildroot%_datadir/%name
+%add_findreq_skiplist %_datadir/%name/skills/* %_datadir/%name/optional-skills/*
 
 # optional mem0ai memory plugin (extra "mem0", not in Sisyphus)
 %add_python3_req_skip mem0.configs.llms.base mem0.configs.llms.openai mem0.llms.base mem0.llms.openai
@@ -103,8 +104,8 @@ python3 scripts/write_install_stamp.py \
 	--output "$stamp_path" \
 	--display-version %version --base-version %version \
 	--update-mechanism external
-# upstream wheel no longer ships these data dirs; runtime looks for them next to the packages
-cp -a locales optional-mcps %buildroot%_datadir/%name/
+# the wheel does not ship runtime data; installed code resolves these dirs next to its modules
+cp -a locales skills optional-skills plugin-catalog %buildroot%_datadir/%name/
 # the built dashboard is not package data of the wheel
 cp -a hermes_cli/web_dist %buildroot%_datadir/%name/hermes_cli/
 install -m 0644 uv.lock %buildroot%_datadir/%name/uv.lock
@@ -130,6 +131,9 @@ done
 %_datadir/%name/
 
 %changelog
+* Thu Dec 17 2026 Vitaly Lipatov <lav@altlinux.ru> 1:1.0.6-alt1
+- new version 1.0.6 (closes: #61944)
+
 * Thu Dec 03 2026 Vitaly Lipatov <lav@altlinux.ru> 1:0.23.6-alt1
 - new version 0.23.6
 - build and package the web dashboard of hermes dashboard (closes: #61761):
