@@ -1,6 +1,6 @@
 Name:           jackson-jaxrs-providers
 Version:        2.23.0
-Release:        alt1
+Release:        alt2
 
 Summary:        Jackson JAX-RS providers
 License:        Apache-2.0
@@ -26,8 +26,6 @@ BuildRequires:  mvn(com.fasterxml.jackson.core:jackson-databind)
 BuildRequires:  mvn(com.google.code.maven-replacer-plugin:replacer)
 BuildRequires:  mvn(com.fasterxml.jackson.dataformat:jackson-dataformat-cbor)
 BuildRequires:  mvn(com.fasterxml.jackson.module:jackson-module-jaxb-annotations)
-BuildRequires:  mvn(org.jboss.resteasy:resteasy-jackson2-provider)
-BuildRequires:  mvn(org.jboss.resteasy:resteasy-jaxrs)
 BuildRequires:  mvn(com.fasterxml.jackson.dataformat:jackson-dataformat-smile)
 BuildRequires:  mvn(com.fasterxml.jackson.dataformat:jackson-dataformat-xml)
 BuildRequires:  mvn(com.fasterxml.jackson.dataformat:jackson-dataformat-yaml)
@@ -138,6 +136,9 @@ Jersey and RESTeasy) using standard Jackson data binding.
 %doc LICENSE README.md
 
 %changelog
+* Wed Dec 16 2026 Ivan Khanas <xeno@altlinux.org> 2.23.0-alt2
+- Fix FTBFS: drop unused RESTEasy test build requirements.
+
 * Wed Dec 02 2026 Evgeniy Serov <scala@altlinux.org> 2.23.0-alt1
 - Automatically updated to 2.23.0.
 

@@ -20,7 +20,7 @@
 
 Name: dogtag-pki
 Version: 11.8.0
-Release: alt1
+Release: alt2
 Summary: Dogtag PKI Certificate System
 License: %gpl2only
 Group: System/Servers
@@ -29,6 +29,7 @@ Vcs: https://github.com/dogtagpki/pki
 Source: %name-%version.tar
 Source1: dogtag-pki-base.filetrigger
 Patch: %name-%version-alt.patch
+Patch1: 0001-Link-the-system-RESTEasy-7-and-Jakarta-providers.patch
 
 # - upstream doesn't support i586 (Fedora's Java 17 is not built for that arch)
 # - ALT's Java 17 is not built for armh
@@ -64,15 +65,18 @@ BuildRequires: mvn(jakarta.xml.bind:jakarta.xml.bind-api)
 BuildRequires: mvn(com.fasterxml.jackson.core:jackson-annotations)
 BuildRequires: mvn(com.fasterxml.jackson.core:jackson-core)
 BuildRequires: mvn(com.fasterxml.jackson.core:jackson-databind)
-BuildRequires: mvn(com.fasterxml.jackson.module:jackson-module-jaxb-annotations)
-BuildRequires: mvn(com.fasterxml.jackson.jaxrs:jackson-jaxrs-base)
-BuildRequires: mvn(com.fasterxml.jackson.jaxrs:jackson-jaxrs-json-provider)
-BuildRequires: mvn(org.jboss.spec.javax.ws.rs:jboss-jaxrs-api_2.0_spec)
+BuildRequires: mvn(com.fasterxml.jackson.module:jackson-module-jakarta-xmlbind-annotations)
+BuildRequires: mvn(com.fasterxml.jackson.jakarta.rs:jackson-jakarta-rs-base)
+BuildRequires: mvn(com.fasterxml.jackson.jakarta.rs:jackson-jakarta-rs-json-provider)
+BuildRequires: mvn(jakarta.ws.rs:jakarta.ws.rs-api)
 BuildRequires: mvn(org.jboss.logging:jboss-logging)
-BuildRequires: mvn(org.jboss.resteasy:resteasy-jaxrs)
+BuildRequires: mvn(org.jboss.resteasy:resteasy-core)
+BuildRequires: mvn(org.jboss.resteasy:resteasy-core-spi)
 BuildRequires: mvn(org.jboss.resteasy:resteasy-client)
 BuildRequires: mvn(org.jboss.resteasy:resteasy-jackson2-provider)
 BuildRequires: mvn(org.jboss.resteasy:resteasy-servlet-initializer)
+BuildRequires: mvn(org.reactivestreams:reactive-streams)
+BuildRequires: mvn(com.github.java-json-tools:json-patch)
 BuildRequires: mvn(org.apache.tomcat:tomcat-catalina) >= %tomcat_version
 BuildRequires: mvn(org.apache.tomcat:tomcat-jaspic-api) >= %tomcat_version
 BuildRequires: mvn(org.apache.tomcat:tomcat-util-scan) >= %tomcat_version
@@ -80,8 +84,6 @@ BuildRequires: mvn(org.apache.tomcat:tomcat-servlet-api) >= %tomcat_version
 BuildRequires: mvn(org.dogtagpki.jss:jss-base) >= %jss_version
 BuildRequires: mvn(org.dogtagpki.jss:jss-tomcat) >= %jss_version
 BuildRequires: mvn(org.dogtagpki.ldap-sdk:ldapjdk) >= %ldapjdk_version
-BuildRequires: tomcat-jakartaee-migration
-BuildRequires: /usr/bin/xmlstarlet
 
 # python deps
 BuildRequires(pre): rpm-build-python3
@@ -160,9 +162,6 @@ Requires: dogtag-pki-base
 Requires: java >= %java_version
 Provides: pki-base-java = %EVR
 Obsoletes: pki-base-java < %pki_rebranded_version
-# converted from the system one
-%add_findprov_skiplist %_datadir/pki/lib/jboss-jaxrs-api_2.0_spec-*.jar
-%add_findprov_skiplist %_datadir/pki/lib/jackson-*.jar
 
 Provides: dogtag-pki-base-java = %EVR
 Obsoletes: dogtag-pki-base-java < 11.1.0-alt1
@@ -385,54 +384,28 @@ interface for Dogtag PKI Server.
 %prep
 %setup
 %patch -p1
+%patch1 -p1
 # change port from 8080 to 8090
 # Port 8080 is used by alterator-ahttpd-server
 grep -rEl '(\W|^)8080(\W|$)' | xargs sed -i 's/\(\W\|^\|\)8080\(\W\|$\)/\18090\2/g'
 %python3_fix_shebang .
 
-mkdir -p base/common/lib
-pushd base/common/lib
-
-    # TODO: make it system deps
-    # migrate necessary files being copied around to jakarta 9.0 ee
-    JACKSON_VERSION=$(rpm -q jackson-annotations | sed -n 's/^jackson-annotations-\([^-]*\)-.*$/\1/p')
-    echo "JACKSON_VERSION: $JACKSON_VERSION"
-
-    /usr/bin/javax2jakarta -logLevel=ALL -profile=EE \
-        %_javadir/jackson-annotations.jar \
-        jackson-annotations-$JACKSON_VERSION.jar
-
-    /usr/bin/javax2jakarta -logLevel=ALL -profile=EE \
-        %_javadir/jackson-core.jar \
-        jackson-core-$JACKSON_VERSION.jar
-
-    /usr/bin/javax2jakarta -logLevel=ALL -profile=EE \
-        %_javadir/jackson-databind.jar \
-        jackson-databind-$JACKSON_VERSION.jar
-
-    /usr/bin/javax2jakarta -logLevel=ALL -profile=EE \
-        %_javadir/jackson-jaxrs-providers/jackson-jaxrs-base.jar \
-        jackson-jaxrs-base-$JACKSON_VERSION.jar
-
-    /usr/bin/javax2jakarta -logLevel=ALL -profile=EE \
-        %_javadir/jackson-jaxrs-providers/jackson-jaxrs-json-provider.jar \
-        jackson-jaxrs-json-provider-$JACKSON_VERSION.jar
-
-    /usr/bin/javax2jakarta -logLevel=ALL -profile=EE \
-        %_javadir/jackson-modules/jackson-module-jaxb-annotations.jar \
-        jackson-module-jaxb-annotations-$JACKSON_VERSION.jar
-
-    # Add local artifact so we can compile against the migrated jboss-jaxrs-api_2.0_spec-$JAXRS_VERSION.jar
-    # We could have used the maven install plugin but it's not available with standard rpms.
-    JAXRS_VERSION=$(rpm -q jboss-jaxrs-2.0-api | sed -n 's/^jboss-jaxrs-2.0-api-\([^-]*\)-.*$/\1.Final/p')
-    echo "JAXRS_VERSION: $JAXRS_VERSION"
-
-    /usr/bin/javax2jakarta -logLevel=ALL -profile=EE "%_javadir/jboss-jaxrs-2.0-api.jar" jboss-jaxrs-api_2.0_spec-$JAXRS_VERSION.jar
-
-    mkdir -p ~/.m2/repository/pki-local/jboss-jaxrs-api_2.0_spec/$JAXRS_VERSION
-    # Copy over the jaxrs api so we can compile
-    cp jboss-jaxrs-api_2.0_spec-$JAXRS_VERSION.jar ~/.m2/repository/pki-local/jboss-jaxrs-api_2.0_spec/$JAXRS_VERSION/jboss-jaxrs-api_2.0_spec-$JAXRS_VERSION.jar
-popd
+# Use the system Jakarta providers and the RESTEasy 7 artifacts.
+%pom_change_dep pki-local:jboss-jaxrs-api_2.0_spec \
+    jakarta.ws.rs:jakarta.ws.rs-api:any base/common
+%pom_change_dep org.jboss.resteasy:resteasy-jaxrs \
+    org.jboss.resteasy:resteasy-core:any base/common
+%pom_change_dep org.jboss.resteasy:resteasy-jackson2-provider \
+    org.jboss.resteasy:resteasy-jackson2-provider:any base/common
+%pom_change_dep org.jboss.resteasy:resteasy-servlet-initializer \
+    org.jboss.resteasy:resteasy-servlet-initializer:any base/server
+%pom_change_dep com.fasterxml.jackson.jaxrs:jackson-jaxrs-base \
+    com.fasterxml.jackson.jakarta.rs:jackson-jakarta-rs-base:any base/common
+%pom_change_dep com.fasterxml.jackson.jaxrs:jackson-jaxrs-json-provider \
+    com.fasterxml.jackson.jakarta.rs:jackson-jakarta-rs-json-provider:any base/common
+%pom_change_dep com.fasterxml.jackson.module:jackson-module-jaxb-annotations \
+    com.fasterxml.jackson.module:jackson-module-jakarta-xmlbind-annotations:any \
+    base/common
 
 # remove plugins not needed to build RPM
 %pom_remove_plugin org.codehaus.mojo:flatten-maven-plugin
@@ -525,14 +498,6 @@ mv %buildroot%python3_sitelibdir_noarch/* %buildroot%python3_sitelibdir/
 # install filetrigger
 mkdir -p %buildroot%_rpmlibdir
 install -D -p -m 0755 %SOURCE1 %buildroot%_rpmlibdir/dogtag-pki-base.filetrigger
-
-# remove dependency on local repo
-xmlstarlet edit --inplace \
-    -d "//_:dependency[_:groupId='com.fasterxml.jackson.core']" \
-    -d "//_:dependency[_:groupId='com.fasterxml.jackson.module']" \
-    -d "//_:dependency[_:groupId='com.fasterxml.jackson.jaxrs']" \
-    -d "//_:dependency[_:groupId='pki-local']" \
-    %buildroot%_datadir/maven-metadata/dogtag-pki-pki-java.xml
 
 %check
 
@@ -787,6 +752,9 @@ fi
 %_datadir/pki/server/webapps/pki/WEB-INF/
 
 %changelog
+* Wed Dec 16 2026 Ivan Khanas <xeno@altlinux.org> 11.8.0-alt2
+- Build with RESTEasy 7 and system Jakarta providers.
+
 * Wed Dec 24 2025 Stanislav Levin <slev@altlinux.org> 11.8.0-alt1
 - 11.6.1 -> 11.8.0.
 

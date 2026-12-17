@@ -17,7 +17,7 @@ BuildRequires: jpackage-default
 Name:           httpcomponents-core
 Summary:        Set of low level Java HTTP transport components for HTTP services
 Version:        4.4.16
-Release:        alt1
+Release:        alt2
 License:        Apache-2.0
 URL:            http://hc.apache.org/
 Source0:        https://www.apache.org/dist/httpcomponents/httpcore/source/httpcomponents-core-%{version}-src.tar.gz
@@ -81,6 +81,11 @@ rm httpcore-nio/src/test/java/org/apache/http/nio/integration/TestJSSEProviderIn
 
 # OSGify modules
 for module in httpcore httpcore-nio; do
+    exports='*'
+    if [ "$module" = httpcore-nio ]; then
+        exports='org.apache.http.nio,org.apache.http.nio.*'
+        exports="$exports,org.apache.http.impl.nio,org.apache.http.impl.nio.*"
+    fi
     %pom_xpath_remove "pom:project/pom:packaging" $module
     %pom_xpath_inject "pom:project" "<packaging>bundle</packaging>" $module
     %pom_remove_plugin :maven-jar-plugin $module
@@ -91,9 +96,9 @@ for module in httpcore httpcore-nio; do
           <extensions>true</extensions>
           <configuration>
             <instructions>
-              <Export-Package>*</Export-Package>
+              <Export-Package>$exports</Export-Package>
               <Private-Package></Private-Package>
-              <Automatic-Module-Name>org.apache.httpcomponents.$module</Automatic-Module-Name>
+              <Automatic-Module-Name>org.apache.httpcomponents.${module//-/.}</Automatic-Module-Name>
               <_nouses>true</_nouses>
             </instructions>
           </configuration>
@@ -118,6 +123,9 @@ sed -i '/testAwaitInputInBuffer\|testAwaitInputInSocket\|testNotStaleWhenHasData
 %doc README.txt RELEASE_NOTES.txt
 
 %changelog
+* Wed Dec 16 2026 Ivan Khanas <xeno@altlinux.org> 4.4.16-alt2
+- Restore the upstream HttpCore NIO module name and package boundaries.
+
 * Wed Mar 04 2026 Sergey Gvozdetskiy <serjigva@altlinux.org> 4.4.16-alt1
 - fixed FTBFS: new version
 - added patch and subst to fix tests with Mockito (thx CentOS Stream)

@@ -1,51 +1,60 @@
-%define version 3.0.26
-%global namedreltag .Final
-%global namedversion %{version}%{namedreltag}
-
 Name:           resteasy
-Version:        3.0.26
-Release:        alt4
+Version:        7.0.7
+Release:        alt1
 
 Summary:        Framework for RESTful Web services and Java applications
 License:        Apache-2.0
 Group:          Development/Java
 URL:            http://resteasy.jboss.org/
 
-Source0:        https://github.com/resteasy/Resteasy/archive/%{namedversion}/%{name}-%{namedversion}.tar.gz
+Source0:        %name-%version.tar
 
-Patch1:         0001-RESTEASY-2559-Improper-validation-of-response-header.patch
-Patch2:         0001-Remove-Log4jLogger.patch
-Patch3:		0001-Replace-javax.activation-imports-with-jakarta.activa.patch
-Patch4:		0001-Update-to-new-jakarta-xml-bind-namespace.patch
-Patch5:		rest-easy-jakarta.patch
+Patch0:         0001-Use-the-system-JBoss-Logging-annotations-module.patch
+Patch1:         0002-Resolve-Commons-Logging-for-the-system-HttpClient.patch
 
 BuildArch:      noarch
 
-BuildRequires:  /proc
-BuildRequires:  jpackage-default
+BuildRequires(pre): rpm-macros-java
+BuildRequires:  java-17-openjdk-devel
 BuildRequires:  maven-local
-
-BuildRequires:  mvn(commons-io:commons-io)
-BuildRequires:  mvn(jakarta.activation:jakarta.activation-api)
-BuildRequires:  mvn(jakarta.xml.bind:jakarta.xml.bind-api)
-BuildRequires:  mvn(org.apache.httpcomponents:httpclient)
-BuildRequires:  mvn(org.apache.maven.plugins:maven-source-plugin)
-BuildRequires:  tomcat10-servlet-6.0-api
-BuildRequires:  tomcat-jakartaee-migration
-
-# Jackson 2
-BuildRequires:  mvn(com.fasterxml.jackson.core:jackson-annotations)
-BuildRequires:  mvn(com.fasterxml.jackson.core:jackson-core)
-BuildRequires:  mvn(com.fasterxml.jackson.core:jackson-databind)
-BuildRequires:  mvn(com.fasterxml.jackson.jaxrs:jackson-jaxrs-json-provider)
-
 BuildRequires:  mvn(org.jboss:jboss-parent:pom:)
 BuildRequires:  mvn(org.jboss.logging:jboss-logging)
 BuildRequires:  mvn(org.jboss.logging:jboss-logging-annotations)
 BuildRequires:  mvn(org.jboss.logging:jboss-logging-processor)
-BuildRequires:  mvn(javax.annotation:javax.annotation-api)
-BuildRequires:  mvn(org.jboss.spec.javax.ws.rs:jboss-jaxrs-api_2.0_spec)
-BuildRequires:  mvn(org.slf4j:slf4j-api)
+BuildRequires:  mvn(jakarta.activation:jakarta.activation-api)
+BuildRequires:  mvn(jakarta.annotation:jakarta.annotation-api)
+BuildRequires:  mvn(jakarta.ws.rs:jakarta.ws.rs-api)
+BuildRequires:  mvn(jakarta.xml.bind:jakarta.xml.bind-api)
+BuildRequires:  mvn(jakarta.validation:jakarta.validation-api)
+BuildRequires:  tomcat10-servlet-6.0-api
+BuildRequires:  mvn(org.reactivestreams:reactive-streams)
+BuildRequires:  mvn(io.smallrye:jandex)
+BuildRequires:  mvn(org.eclipse.angus:angus-activation)
+BuildRequires:  mvn(org.jboss.resteasy:resteasy-tracing-api)
+BuildRequires:  mvn(org.apache.httpcomponents:httpclient)
+BuildRequires:  mvn(org.apache.httpcomponents:httpcore)
+BuildRequires:  mvn(org.apache.httpcomponents:httpasyncclient)
+BuildRequires:  mvn(org.apache.httpcomponents:httpcore-nio)
+BuildRequires:  mvn(commons-codec:commons-codec)
+BuildRequires:  mvn(commons-logging:commons-logging)
+BuildRequires:  mvn(org.eclipse.jetty:jetty-client)
+BuildRequires:  mvn(com.fasterxml.jackson:jackson-bom:pom:)
+BuildRequires:  mvn(com.fasterxml.jackson.core:jackson-core)
+BuildRequires:  mvn(com.fasterxml.jackson.core:jackson-databind)
+BuildRequires:  mvn(com.fasterxml.jackson.core:jackson-annotations)
+BuildRequires:  mvn(com.fasterxml.jackson.datatype:jackson-datatype-jsr310)
+BuildRequires:  mvn(com.fasterxml.jackson.datatype:jackson-datatype-jdk8)
+BuildRequires:  mvn(com.fasterxml.jackson.jakarta.rs:jackson-jakarta-rs-base)
+BuildRequires:  mvn(com.fasterxml.jackson.jakarta.rs:jackson-jakarta-rs-json-provider)
+BuildRequires:  mvn(com.fasterxml.jackson.module:jackson-module-jakarta-xmlbind-annotations)
+BuildRequires:  mvn(com.github.java-json-tools:json-patch)
+BuildRequires:  mvn(org.codehaus.mojo:build-helper-maven-plugin)
+BuildRequires:  mvn(org.apache.maven.plugins:maven-clean-plugin)
+BuildRequires:  mvn(org.jboss.logmanager:jboss-logmanager)
+BuildRequires:  mvn(org.junit:junit-bom:pom:)
+BuildRequires:  mvn(org.junit.jupiter:junit-jupiter)
+BuildRequires:  mvn(org.mockito:mockito-core)
+BuildRequires:  mvn(jakarta.el:jakarta.el-api)
 
 %description
 %global desc \
@@ -122,138 +131,117 @@ Summary: %name Servlet Initializer
 %description -n pki-%name-servlet-initializer
 %extdesc %summary.
 
+%package -n pki-%name-jdk-http
+Summary: JDK HTTP server adapter for RESTEasy
+Group: Development/Java
+
+%description -n pki-%name-jdk-http
+JDK HTTP server adapter for RESTEasy.
+
 %prep
-%setup -q -n Resteasy-%{namedversion}
+%setup
 %autopatch -p1
 
+# The system HttpClient POM declares Commons Logging as provided.
+%pom_add_dep commons-logging:commons-logging resteasy-client
 
-%pom_disable_module arquillian
-%pom_disable_module eagledns
-%pom_disable_module jboss-modules
-%pom_disable_module profiling-tests
-%pom_disable_module resteasy-bom
-%pom_disable_module resteasy-cache
-%pom_disable_module resteasy-cdi
-%pom_disable_module resteasy-dependencies-bom
-%pom_disable_module resteasy-guice
-%pom_disable_module resteasy-jaxrs-testsuite
-%pom_disable_module resteasy-jsapi
-%pom_disable_module resteasy-jsapi-testing
+# Keep the accepted runtime scope and the JDK HTTP adapter.
+%pom_disable_module security
 %pom_disable_module resteasy-links
-%pom_disable_module resteasy-spring
+%pom_disable_module resteasy-jsapi
+%pom_disable_module resteasy-cdi
+%pom_disable_module resteasy-stats
+%pom_disable_module resteasy-rxjava2
+%pom_disable_module resteasy-reactor
+%pom_disable_module resteasy-client-utils
 %pom_disable_module resteasy-wadl
 %pom_disable_module resteasy-wadl-undertow-connector
-%pom_disable_module security
-%pom_disable_module server-adapters
+%pom_disable_module wildfly/resteasy-feature-pack
+%pom_disable_module wildfly/resteasy-channel
+%pom_disable_module resteasy-bom
 %pom_disable_module testsuite
-%pom_disable_module tjws
+%pom_disable_module jaxb providers
+%pom_disable_module fastinfoset providers
+%pom_disable_module json-p-ee7 providers
+%pom_disable_module json-binding providers
+%pom_disable_module resteasy-atom providers
+%pom_disable_module multipart providers
+%pom_disable_module resteasy-html providers
+%pom_disable_module resteasy-validator-provider providers
+%pom_disable_module embedded-server-tests server-adapters
+%pom_disable_module server-adapter-test-base server-adapters
+%pom_disable_module resteasy-undertow server-adapters
+%pom_disable_module resteasy-undertow-cdi server-adapters
 
-pushd providers
-%pom_disable_module fastinfoset
-%pom_disable_module jackson
-%pom_disable_module jettison
-%pom_disable_module json-p-ee7
-%pom_disable_module multipart
-%pom_disable_module resteasy-atom
-%pom_disable_module resteasy-html
-%pom_disable_module resteasy-validator-provider-11
-%pom_disable_module yaml
-%pom_disable_module jaxb
-popd
+# These imported BOMs are only used by unselected integrations or tests.
+%pom_remove_dep org.jboss.arquillian:arquillian-bom server-adapters
+%pom_remove_dep io.smallrye.common:smallrye-common-bom \
+    resteasy-dependencies-bom
+%pom_remove_dep io.projectreactor:reactor-bom resteasy-dependencies-bom
 
-find -name '*.jar' -print -delete
+# No selected unit test uses these optional WildFly and Reactor utilities.
+%pom_remove_dep org.wildfly.common:wildfly-common resteasy-core
+%pom_remove_dep io.projectreactor:reactor-test resteasy-core
 
-%pom_remove_plugin :maven-clover2-plugin
-%pom_remove_plugin :maven-javadoc-plugin
+# Older system logging processors declare BasicLogger as provided.
+%pom_xpath_inject "pom:project//pom:annotationProcessorPaths" '
+<path>
+  <groupId>org.jboss.logging</groupId>
+  <artifactId>jboss-logging</artifactId>
+  <version>${version.org.jboss.logging.jboss-logging}</version>
+</path>'
 
-# depend on jakarta-activation
-%pom_change_dep javax.activation:activation jakarta.activation:jakarta.activation-api resteasy-jaxrs
-%pom_change_dep javax.activation:activation jakarta.activation:jakarta.activation-api resteasy-spring
+# Preserve generation helpers; omit contributor style and coverage tooling.
+%pom_remove_plugin com.atlassian.maven.plugins:clover-maven-plugin .
+%pom_remove_plugin com.atlassian.maven.plugins:clover-maven-plugin resteasy-core-spi
+%pom_remove_plugin com.atlassian.maven.plugins:clover-maven-plugin resteasy-core
+%pom_remove_plugin org.apache.maven.plugins:maven-checkstyle-plugin
+%pom_remove_plugin org.apache.maven.plugins:maven-enforcer-plugin
+%pom_remove_plugin net.revelc.code.formatter:formatter-maven-plugin
+%pom_remove_plugin net.revelc.code:impsort-maven-plugin
 
-# depend on jakarta-annotations
-%pom_change_dep org.jboss.spec.javax.annotation:jboss-annotations-api_1.2_spec javax.annotation:javax.annotation-api jboss-modules
-%pom_change_dep org.jboss.spec.javax.annotation:jboss-annotations-api_1.2_spec javax.annotation:javax.annotation-api providers/jaxb
-%pom_change_dep org.jboss.spec.javax.annotation:jboss-annotations-api_1.2_spec javax.annotation:javax.annotation-api resteasy-dependencies-bom
-%pom_change_dep org.jboss.spec.javax.annotation:jboss-annotations-api_1.2_spec javax.annotation:javax.annotation-api resteasy-guice
-%pom_change_dep org.jboss.spec.javax.annotation:jboss-annotations-api_1.2_spec javax.annotation:javax.annotation-api resteasy-jaxrs
-%pom_change_dep org.jboss.spec.javax.annotation:jboss-annotations-api_1.2_spec javax.annotation:javax.annotation-api resteasy-links
-%pom_change_dep org.jboss.spec.javax.annotation:jboss-annotations-api_1.2_spec javax.annotation:javax.annotation-api resteasy-spring
-%pom_change_dep org.jboss.spec.javax.annotation:jboss-annotations-api_1.2_spec javax.annotation:javax.annotation-api security/keystone/keystone-core
-%pom_change_dep org.jboss.spec.javax.annotation:jboss-annotations-api_1.2_spec javax.annotation:javax.annotation-api security/resteasy-crypto
-%pom_change_dep org.jboss.spec.javax.annotation:jboss-annotations-api_1.2_spec javax.annotation:javax.annotation-api security/skeleton-key-idm/skeleton-key-core
-%pom_change_dep org.jboss.spec.javax.annotation:jboss-annotations-api_1.2_spec javax.annotation:javax.annotation-api security/skeleton-key-idm/skeleton-key-idp
-%pom_change_dep org.jboss.spec.javax.annotation:jboss-annotations-api_1.2_spec javax.annotation:javax.annotation-api server-adapters/resteasy-jdk-http
-
-# remove resteasy-dependencies pom
-%pom_remove_dep "org.jboss.resteasy:resteasy-dependencies"
-
-# remove redundant jcip-dependencies dep from resteasy-jaxrs
-%pom_remove_dep net.jcip:jcip-annotations resteasy-jaxrs
-
-# remove junit dependency from all modules
-%pom_remove_dep junit:junit resteasy-client
-%pom_remove_dep junit:junit providers/resteasy-atom
-%pom_remove_dep junit:junit providers/jaxb
-%pom_remove_dep junit:junit resteasy-jaxrs
-%pom_remove_dep junit:junit resteasy-servlet-initializer
-
-# remove log4j dependency
-%pom_remove_dep log4j:log4j resteasy-jaxrs
-
-# depend on servlet-api from pki-servlet-4.0-api
-%pom_change_dep org.jboss.spec.javax.servlet: org.apache.tomcat:tomcat-servlet-api resteasy-jaxrs
-%pom_change_dep org.jboss.spec.javax.servlet: org.apache.tomcat:tomcat-servlet-api resteasy-servlet-initializer
-%pom_change_dep org.jboss.spec.javax.servlet: org.apache.tomcat:tomcat-servlet-api providers/abdera-atom
-%pom_change_dep org.jboss.spec.javax.servlet: org.apache.tomcat:tomcat-servlet-api providers/jaxb
-%pom_change_dep org.jboss.spec.javax.servlet: org.apache.tomcat:tomcat-servlet-api providers/jackson2
-
-%pom_add_dep jakarta.xml.bind:jakarta.xml.bind-api resteasy-jaxrs
-%pom_add_dep jakarta.xml.bind:jakarta.xml.bind-api resteasy-servlet-initializer
-
-%pom_remove_plugin :maven-clean-plugin
-
-%mvn_package ":resteasy-jaxrs" core
-%mvn_package ":providers-pom" core
-%mvn_package ":resteasy-jaxrs-all" core
-%mvn_package ":resteasy-pom" core
-%mvn_package ":resteasy-jackson2-provider" jackson2-provider
-%mvn_package ":resteasy-client" client
-%mvn_package ":resteasy-servlet-initializer" servlet-initializer
-
-# Disable useless artifacts generation, package __noinstall do not work
-%pom_add_plugin org.apache.maven.plugins:maven-source-plugin . '
-<configuration>
- <skipSource>true</skipSource>
-</configuration>'
+%mvn_package org.jboss.resteasy:resteasy-jaxrs-all main
+%mvn_package org.jboss.resteasy:resteasy-dependencies main
+%mvn_package org.jboss.resteasy:resteasy-core-spi core
+%mvn_package org.jboss.resteasy:resteasy-core core
+%mvn_package org.jboss.resteasy:resteasy-client-api client
+%mvn_package org.jboss.resteasy:resteasy-client client
+%mvn_package org.jboss.resteasy:providers-pom main
+%mvn_package org.jboss.resteasy:resteasy-jackson2-provider jackson2-provider
+%mvn_package org.jboss.resteasy:resteasy-servlet-initializer servlet-initializer
+%mvn_package org.jboss.resteasy:resteasy-http-adapter-pom main
+%mvn_package org.jboss.resteasy:resteasy-jdk-http jdk-http
 
 %build
-%mvn_build -f -j -- -Dmaven.compiler.source=1.8 -Dmaven.compiler.target=1.8 -Dmaven.javadoc.source=1.8 -Dmaven.compiler.release=8
+%mvn_build -j -s -- -Dmaven.source.skip=true
 
 %install
 %mvn_install
 
-for f in %name-client.jar %name-jackson2-provider.jar %name-jaxrs.jar %name-servlet-initializer.jar
-do
-    fname="%buildroot%_javadir/resteasy/$f"
-    /usr/bin/javax2jakarta -logLevel=ALL -profile=EE "$fname" "$fname"
-done
+%files -n pki-%name -f .mfiles-main
+%doc LICENSE
 
-%files -n pki-%{name}
-%doc README.md
-%doc --no-dereference License.html
+%files -n pki-%name-core -f .mfiles-core
 
-%files -n pki-%{name}-core -f .mfiles-core
-%doc --no-dereference License.html
+%files -n pki-%name-client -f .mfiles-client
 
-%files -n pki-%{name}-jackson2-provider -f .mfiles-jackson2-provider
-%doc --no-dereference License.html
+%files -n pki-%name-jackson2-provider -f .mfiles-jackson2-provider
 
-%files -n pki-%{name}-client -f .mfiles-client
-%doc --no-dereference License.html
+%files -n pki-%name-servlet-initializer -f .mfiles-servlet-initializer
 
-%files -n pki-%{name}-servlet-initializer -f .mfiles-servlet-initializer
+%files -n pki-%name-jdk-http -f .mfiles-jdk-http
 
 %changelog
+* Wed Dec 16 2026 Ivan Khanas <xeno@altlinux.org> 7.0.7-alt1
+- New version.
+- Fix CVE-2020-25633.
+- Fix CVE-2021-20289.
+- Fix CVE-2023-0482.
+- Fix CVE-2026-17615.
+- Fix CVE-2026-89058.
+- Fix CVE-2026-89059.
+- Fix CVE-2026-120971.
+
 * Wed Jan 28 2026 Stanislav Levin <slev@altlinux.org> 3.0.26-alt4
 - Rebuilt with support and migration for tomcat10 and jakarta ee.
 
