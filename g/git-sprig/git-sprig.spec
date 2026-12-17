@@ -8,7 +8,7 @@
 %def_with check
 
 Name: git-sprig
-Version: 0.3.0
+Version: 0.3.1
 Release: alt1
 
 Summary: Materialize git submodules as plain files, recursively, without their history
@@ -46,13 +46,10 @@ cat %_sourcedir/cargo-config.toml >> .cargo/config.toml
 
 %build
 export CARGO_PROFILE_RELEASE_CODEGEN_UNITS=1
-export CARGO_PROFILE_RELEASE_DEBUG=1
-export CARGO_PROFILE_RELEASE_DEBUG_ASSERTIONS=false
-export CARGO_PROFILE_RELEASE_INCREMENTAL=false
-export CARGO_PROFILE_RELEASE_LTO=fat
 export CARGO_PROFILE_RELEASE_OPT_LEVEL=3
-export CARGO_PROFILE_RELEASE_OVERFLOW_CHECKS=false
+export CARGO_PROFILE_RELEASE_DEBUG=true
 export CARGO_PROFILE_RELEASE_STRIP=none
+export CARGO_PROFILE_RELEASE_LTO=fat
 cargo build %_smp_mflags --release --offline
 
 %install
@@ -63,14 +60,10 @@ mkdir -p %buildroot%bash_completionsdir
 mkdir -p %buildroot%fish_completionsdir
 mkdir -p %buildroot%zsh_completionsdir
 
-%buildroot%_bindir/git-sprig --generate-man \
-    > %buildroot%_man1dir/git-sprig.1
-%buildroot%_bindir/git-sprig --generate-completions bash \
-    > %buildroot%bash_completionsdir/git-sprig
-%buildroot%_bindir/git-sprig --generate-completions fish \
-    > %buildroot%fish_completionsdir/git-sprig.fish
-%buildroot%_bindir/git-sprig --generate-completions zsh \
-    > %buildroot%zsh_completionsdir/_git-sprig
+%buildroot%_bindir/git-sprig --generate-man > %buildroot%_man1dir/git-sprig.1
+%buildroot%_bindir/git-sprig --generate-completions bash > %buildroot%bash_completionsdir/git-sprig
+%buildroot%_bindir/git-sprig --generate-completions fish > %buildroot%fish_completionsdir/git-sprig.fish
+%buildroot%_bindir/git-sprig --generate-completions zsh > %buildroot%zsh_completionsdir/_git-sprig
 
 %check
 cargo test --locked --bins --test e2e
@@ -83,6 +76,9 @@ cargo test --locked --bins --test e2e
 %zsh_completionsdir/_git-sprig
 
 %changelog
+* Thu Dec 17 2026 Anton Zhukharev <ancieg@altlinux.org> 0.3.1-alt1
+- Updated to 0.3.1.
+
 * Thu Oct 29 2026 Anton Zhukharev <ancieg@altlinux.org> 0.3.0-alt1
 - Updated to 0.3.0.
 
