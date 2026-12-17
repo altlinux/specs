@@ -1,7 +1,7 @@
 %define _unpackaged_files_terminate_build 1
 
 Name: fonts-ttf-openmono
-Version: 1.001
+Version: 1.002
 Release: alt1
 
 Summary: OpenMono, a monospace family for code and terminals
@@ -57,5 +57,8 @@ cd ../../OpenMonoNerd/ttf
 %files nerd -f fonts/OpenMonoNerd/ttf/openmono-nerd.files
 
 %changelog
+* Thu Dec 17 2026 Anton Zhukharev <ancieg@altlinux.org> 1.002-alt1
+- Updated to 1.002.
+
 * Wed Dec 02 2026 Anton Zhukharev <ancieg@altlinux.org> 1.001-alt1
 - Packaged for ALT Sisyphus.
