@@ -1,5 +1,5 @@
 Name: shelxle
-Version: 1.0.1890
+Version: 1.0.1892
 Release: alt1
 
 Summary: A Qt GUI for SHELX
@@ -41,6 +41,10 @@ cp kissfft/COPYING COPYING_kissfft
 %_iconsdir/hicolor/64x64/apps/%name.png
 
 %changelog
+* Thu Dec 17 2026 Denis G. Samsonenko <ogion@altlinux.org> 1.0.1892-alt1
+- new version
+- fixed: "Alternate to XX centered cell" some times crashed
+
 * Wed Dec 16 2026 Denis G. Samsonenko <ogion@altlinux.org> 1.0.1890-alt1
 - new version
 
