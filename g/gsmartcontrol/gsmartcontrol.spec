@@ -3,7 +3,7 @@
 
 Name: gsmartcontrol
 Version: 2.0.2
-Release: alt1
+Release: alt2
 
 Summary: GSmartControl - Hard disk drive and SSD health inspection tool
 Group: Monitoring
@@ -18,6 +18,7 @@ Source: https://github.com/ashaduri/gsmartcontrol/archive/v%version/%name-%versi
 %else
 Source: %name-%version.tar
 %endif
+Patch1: gsmartcontrol-2.0.2-alt-run0.patch
 
 Requires: smartmontools >= 7.4 polkit
 
@@ -33,6 +34,9 @@ to determine its health, as well as run various tests on it.
 
 %prep
 %setup
+%patch1 -p1
+
+echo "StartupWMClass=%name" >> data/%name.in.desktop
 
 %build
 %cmake
@@ -57,6 +61,9 @@ to determine its health, as well as run various tests on it.
 %exclude %_defaultdocdir/%name/LICENSE*
 
 %changelog
+* Thu Dec 17 2026 Yuri N. Sedunov <aris@altlinux.org> 2.0.2-alt2
+- added run0 support to gsmartcontrol-root (with X11/Wayland display forwarding).
+
 * Tue Feb 25 2025 Yuri N. Sedunov <aris@altlinux.org> 2.0.2-alt1
 - 2.0.2
 
