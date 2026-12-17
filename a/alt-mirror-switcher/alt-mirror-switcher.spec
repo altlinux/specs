@@ -2,7 +2,7 @@
 %define oname space.shad.alt-mirror-switcher
 
 Name: alt-mirror-switcher
-Version: 1.6.1
+Version: 1.7.0
 Release: alt1
 
 Summary: Simple local mirror switcher for ALT
@@ -97,6 +97,13 @@ fi
 %_bindir/ams
 
 %changelog
+* Thu Dec 17 2026 Aleksandr Shamaraev <shad@altlinux.org> 1.7.0-alt1
+- gui: fixed minor issues
+- added buttons for on|off ALT Hub (issue#44)
+- removed sftp
+- removed additional branch mirrors. added to system mirrors - task 444936
+- removed additional sisyphus mirror. added to system mirrors - task 443230
+
 * Fri Nov 27 2026 Aleksandr Shamaraev <shad@altlinux.org> 1.6.1-alt1
 - fixed: *.metainfo.xml
 - fixed: gui: timestamp button behavior
