@@ -1,7 +1,7 @@
 %define _unpackaged_files_terminate_build 1
 # WARNING: Rebuild QGIS whenever a new version of GRASS is shipped! Even though the soname might stay the same, it won't work anymore.
 # http://hub.qgis.org/issues/5274
-%define grass_version 8.5.0
+%define grass_version 8.6.0
 %def_enable grass
 %def_enable python
 %def_enable devel
@@ -15,7 +15,7 @@
 
 Name:    qgis
 Version: 4.4.0
-Release: alt1
+Release: alt2
 
 Summary: A user friendly Open Source Geographic Information System
 License: GPL-3.0+ with exceptions
@@ -434,6 +434,9 @@ rm -f %buildroot%python3_sitelibdir/pyproject.toml
 %endif
 
 %changelog
+* Thu Dec 17 2026 Andrey Cherepanov <cas@altlinux.org> 4.4.0-alt2
+- Rebuilt with grass-8.6.0.
+
 * Fri Nov 20 2026 Andrey Cherepanov <cas@altlinux.org> 4.4.0-alt1
 - New version.
 

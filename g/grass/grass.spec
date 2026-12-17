@@ -1,9 +1,9 @@
-%define shortver 85
-%define libver 8.5
+%define shortver 86
+%define libver 8.6
 
 Name:    grass
-Version: 8.5.0
-Release: alt2
+Version: 8.6.0
+Release: alt1
 
 %def_with mysql
 %def_with postgres
@@ -328,6 +328,9 @@ rm -f %_libdir/%grassdir/locks
 %_libdir/lib%{name}_*.so
 
 %changelog
+* Thu Dec 17 2026 Andrey Cherepanov <cas@altlinux.org> 8.6.0-alt1
+- New version.
+
 * Thu Aug 13 2026 Anton Meleshnikov <alton@altlinux.org> 8.5.0-alt2
 - NMU: fix build with libXfont2.
 
