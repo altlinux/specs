@@ -1,5 +1,5 @@
 Name:    patroni
-Version: 4.1.6
+Version: 5.0.0
 Release: alt1
 
 Summary: A template for PostgreSQL High Availability with Etcd, Consul, ZooKeeper, or Kubernetes
@@ -72,6 +72,9 @@ install -D /dev/null %buildroot%_sysconfdir/patroni/env.conf
 %python3_sitelibdir/%{pyproject_distinfo %name}
 
 %changelog
+* Thu Dec 17 2026 Andrey Cherepanov <cas@altlinux.org> 5.0.0-alt1
+- New version.
+
 * Tue Dec 15 2026 Andrey Cherepanov <cas@altlinux.org> 4.1.6-alt1
 - New version.
 
