@@ -10,7 +10,7 @@
 %define libname libmapserver2
 
 Name: mapserver
-Version: 8.6.6
+Version: 8.6.7
 Release: alt1
 
 Summary: Environment for building spatially-enabled internet applications
@@ -29,7 +29,7 @@ Requires: font(dejavusans)
 BuildRequires(pre): rpm-macros-cmake
 
 BuildRequires: apache2-devel
-BuildRequires: cmake
+BuildRequires: rpm-build-cmake
 
 BuildRequires: gcc-c++
 BuildRequires: libcairo-devel
@@ -227,6 +227,7 @@ export CXXFLAGS="%optflags -fno-strict-aliasing"
 # cmake tries to invoke pip and download things. we'll just use setuptools.
 #mkdir -p %buildroot%python3_sitelibdir
 pushd %_cmake__builddir/src/mapscript/python
+%python3_build
 %python3_install
 popd
 %endif
@@ -326,6 +327,17 @@ rm %buildroot%_usr/%_sysconfdir/mapserver-sample.conf
 %endif
 
 %changelog
+* Wed Dec 16 2026 Vitaly Lipatov <lav@altlinux.ru> 8.6.7-alt1
+- new version 8.6.7
+- fixes:
+  + GHSA-5w5w-2385-fggq: prevent SQL injection in MSSQL LIKE patterns.
+  + GHSA-qw8v-q578-hwx5: reject backticks in TIME filters.
+  + GHSA-7j2h-58cc-4c74: escape LIKE patterns in OGR SQL filters.
+  + GHSA-4jrx-3wx7-6pm4: escape values in native SQL translators.
+  + GHSA-rmjj-g3j8-p473: escape PostGIS item names in SELECT lists.
+  + GHSA-r94g-g65w-vjxr: escape closing brackets in MSSQL item names.
+- use rpm-build-cmake instead of cmake for CMake macros.
+
 * Tue Sep 29 2026 Vitaly Lipatov <lav@altlinux.ru> 8.6.6-alt1
 - new version 8.6.6
 
