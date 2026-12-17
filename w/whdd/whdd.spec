@@ -1,6 +1,6 @@
 Name: whdd
 Version: 3.1
-Release: alt3
+Release: alt4
 
 Summary: Diagnostic and recovery tool for block devices
 Summary(ru_RU.UTF-8): Инструмент диагностики и восстановления данных для блочных устройств
@@ -9,7 +9,6 @@ Group: System/Kernel and hardware
 URL: https://github.com/whdd/whdd
 
 Source: %name-%version.tar
-Patch1: %name-remove-nested.patch
 
 BuildRequires: gcc-c++ libdialog-devel libncursesw-devel
 
@@ -43,10 +42,6 @@ ATA-команды, что:
 
 %prep
 %setup
-%ifarch %e2k
-# EDG frontend doesn't support nested functions
-%patch1 -p1
-%endif
 
 cat >> VERSION <<EOF
 %version-%release
@@ -64,6 +59,9 @@ EOF
 %_bindir/%name
 
 %changelog
+* Thu Dec 17 2026 Ilya Kurdyukov <ilyakurdyukov@altlinux.org> 3.1-alt4
+- e2k: removed obsolete patch
+
 * Fri Dec 04 2026 Anton Midyukov <antohami@altlinux.org> 3.1-alt3
 - Removed suid bit with whdd.
 - Fixed License tag.
