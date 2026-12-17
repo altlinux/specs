@@ -2,7 +2,7 @@
 
 Name: gerbv
 Version: 2.13.0
-Release: alt1
+Release: alt2
 
 Summary: Gerber file viewer
 URL: https://github.com/gerbv/gerbv
@@ -75,21 +75,15 @@ subst 's|set -e||' utils/git-version-gen.sh
 rm %buildroot%_libdir/libgerbv.a
 rm -r %buildroot%_docdir/%name
 
-mkdir -p %buildroot%_datadir/gerbv
-cp -r example %buildroot%_datadir/gerbv
-cp -r doc %buildroot%_datadir/gerbv
-
 %find_lang %name
 
 %files -f %name.lang
 %dir %_datadir/gerbv
-%dir %_datadir/gerbv/doc
 %dir %_datadir/gerbv/scheme
+%_datadir/gerbv/scheme/*.scm
 %doc AUTHORS COPYING README.md
 %_bindir/gerbv
 %_man1dir/gerbv.*
-%_datadir/gerbv/doc/*
-%_datadir/gerbv/scheme/*.scm
 %_datadir/glib-2.0/schemas/org.geda-user.gerbv.gschema.xml
 %_datadir/gerbv/gerbv_icon.ico
 %_desktopdir/*.desktop
@@ -105,10 +99,14 @@ cp -r doc %buildroot%_datadir/gerbv
 %_libdir/libgerbv.so
 
 %files examples
-%dir %_datadir/gerbv/example
-%_datadir/gerbv/example/*
+%doc example/*
 
 %changelog
+* Thu Dec 17 2026 Anton Midyukov <antohami@altlinux.org> 2.13.0-alt2
+- Don't pack junk files in the package instead of documentation
+  (Closes: 61953).
+- Pack examples as documentation.
+
 * Sat Jun 13 2026 Anton Midyukov <antohami@altlinux.org> 2.13.0-alt1
 - New version 2.13.0.
 - switch to build with cmake.
