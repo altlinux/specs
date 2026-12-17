@@ -21,7 +21,7 @@
 %define plugins_paths %_sysconfdir/%name/plugins/ %_libdir/%name/plugins/
 
 Name: libinput
-Version: 1.33.0
+Version: 1.33.1
 Release: alt1
 
 Summary: Input devices library
@@ -225,6 +225,9 @@ for d in %plugins_paths; do
 %endif
 
 %changelog
+* Thu Dec 17 2026 Yuri N. Sedunov <aris@altlinux.org> 1.33.1-alt1
+- 1.33.1
+
 * Tue Dec 15 2026 Yuri N. Sedunov <aris@altlinux.org> 1.33.0-alt1
 - 1.33.0
 

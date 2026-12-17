@@ -1,7 +1,7 @@
-%def_disable snapshot
+%def_enable snapshot
 
 %define _name blur-my-shell
-%define ver_major 78
+%define ver_major 80
 %define beta %nil
 %define uuid %_name@aunetx
 %define xdg_name org.gnome.shell.extensions.%_name
@@ -32,7 +32,7 @@ Requires: gnome-shell >= 46
 Requires: typelib(Adw) = 1
 #Requires: typelib(Blur) = 1.0
 
-BuildRequires: /usr/bin/glib-compile-schemas
+BuildRequires: /usr/bin/glib-compile-schemas /usr/bin/gnome-extensions xmllint
 
 %description
 A GNOME Shell extension that adds a blur look to different parts of the
@@ -42,7 +42,7 @@ GNOME Shell, including the top panel, dash and overview.
 %setup -n %_name-%version%beta
 
 %build
-#%make VERSION=%version
+%make VERSION=%version
 
 %install
 # install main extension files
@@ -50,7 +50,8 @@ install -d -m 0755 %buildroot%_datadir/gnome-shell/extensions
 cp -p -r src %buildroot%_datadir/gnome-shell/extensions/%uuid
 cp -p -r resources/ui %buildroot%_datadir/gnome-shell/extensions/%uuid/ui
 cp -p -r resources/icons %buildroot%_datadir/icons
-install -D -p -m 0644 metadata.json %buildroot%_datadir/gnome-shell/extensions/%uuid/metadata.json
+cp -p build/{resources.gresource,metadata.json,stylesheet.css} \
+     %buildroot%_datadir/gnome-shell/extensions/%uuid/
 
 # install the schema file
 install -D -p -m 0644 \
@@ -74,6 +75,9 @@ popd
 %doc README.md
 
 %changelog
+* Thu Dec 17 2026 Yuri N. Sedunov <aris@altlinux.org> 80-alt1
+- 80-2-ge129c62
+
 * Thu Nov 12 2026 Yuri N. Sedunov <aris@altlinux.org> 78-alt1
 - 78
 
