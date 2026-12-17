@@ -10,7 +10,7 @@
 
 Name: gparted
 Version: 1.8.1
-Release: alt1.1
+Release: alt2
 
 Summary: %Name Partition Editor
 Summary(ru_RU.UTF-8): Редактор разделов %Name
@@ -28,6 +28,8 @@ Source: %name-%version.tar
 %endif
 Source1: %name-pam
 Source2: %name-security
+# based on master commits
+Patch: %name-1.8.1-up-privilege_escalation_programs.patch
 
 AutoReq: yes, noshell
 
@@ -89,18 +91,22 @@ general approach is to keep the GUI as simple as possible.
 
 %prep
 %setup
+%patch -p1 -b .run0
 
 # get polkit version from pkaction in hasher
 subst 's/pkexec --version/pkaction --version/' configure*
 
 %build
 #NOCONFIGURE=1 ./autogen.sh
+%autoreconf
 %add_optflags %(getconf LFS_CFLAGS)
 %configure %{subst_with pic} \
-	%{?_enable_usermode:--bindir=%_sbindir} \
-	%{?_enable_xhost_root:--enable-xhost-root} \
-	--enable-libparted-dmraid \
-	--enable-online-resize
+    %{?_enable_usermode:--bindir=%_sbindir} \
+    %{?_enable_xhost_root:--enable-xhost-root} \
+    --enable-libparted-dmraid \
+    --enable-online-resize \
+    --with-gksuprogs='run0:pkexec --disable-internal-agent'
+%nil
 %make_build
 bzip2 --best --keep --force ChangeLog
 
@@ -136,6 +142,10 @@ xvfb-run %make -k check VERBOSE=1
 %endif
 
 %changelog
+* Thu Dec 17 2026 Yuri N. Sedunov <aris@altlinux.org> 1.8.1-alt2
+- added the ability to use 'run0' or 'pkexec' as a privilege
+  escalation commands (ALT #61961)
+
 * Sun Jun 14 2026 Yuri N. Sedunov <aris@altlinux.org> 1.8.1-alt1.1
 - no more progsreiserfs and reiserfsprogs
 
