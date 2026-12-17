@@ -1,5 +1,5 @@
 Name:    puppetboard
-Version: 8.1.0
+Version: 8.2.0
 Release: alt1
 
 Summary: Web frontend for PuppetDB
@@ -99,6 +99,9 @@ getent passwd puppetboard > /dev/null || \
 %dir %wsgi_dir
 
 %changelog
+* Thu Dec 17 2026 Andrey Cherepanov <cas@altlinux.org> 8.2.0-alt1
+- New version.
+
 * Tue Oct 13 2026 Andrey Cherepanov <cas@altlinux.org> 8.1.0-alt1
 - New version.
 
