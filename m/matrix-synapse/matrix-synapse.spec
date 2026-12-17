@@ -2,7 +2,7 @@
 %define optflags_lto %nil
 
 Name: matrix-synapse
-Version: 1.166.0
+Version: 1.167.0
 Release: alt1
 
 Summary: Synapse: Matrix reference homeserver
@@ -196,6 +196,9 @@ rm -rfv %buildroot%python3_sitelibdir_noarch/synmark/
 %attr(0750,_synapse,_synapse) /var/log/synapse/
 
 %changelog
+* Thu Dec 17 2026 Vitaly Lipatov <lav@altlinux.ru> 1.167.0-alt1
+- new version 1.167.0
+
 * Fri Nov 27 2026 Vitaly Lipatov <lav@altlinux.ru> 1.166.0-alt1
 - new version 1.166.0
 

@@ -3,7 +3,7 @@
 %define cargo_install %rust_install
 
 Name: matrix-authentication-service
-Version: 1.30.0
+Version: 1.31.0
 Release: alt1
 
 Summary: OAuth 2.0 and OpenID Connect authentication server for Matrix
@@ -91,6 +91,9 @@ mkdir -p %buildroot%_sysconfdir/mas
 %_datadir/mas-cli/
 
 %changelog
+* Thu Dec 17 2026 Vitaly Lipatov <lav@altlinux.ru> 1.31.0-alt1
+- new version 1.31.0
+
 * Thu Nov 26 2026 Vitaly Lipatov <lav@altlinux.ru> 1.30.0-alt1
 - new version 1.30.0
 
