@@ -1,5 +1,5 @@
 Name: leangz
-Version: 0.1.20
+Version: 0.1.21
 Release: alt1
 
 Summary: Lean theorem prover archive utility
@@ -48,6 +48,9 @@ done
 %doc %_docdir/%name-%version
 
 %changelog
+* Thu Dec 17 2026 Vitaly Lipatov <lav@altlinux.ru> 0.1.21-alt1
+- new version 0.1.21
+
 * Tue Dec 08 2026 Vitaly Lipatov <lav@altlinux.ru> 0.1.20-alt1
 - initial build for Sisyphus.
 
