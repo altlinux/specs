@@ -1,5 +1,5 @@
 Name: pandoc
-Version: 3.14
+Version: 3.15
 Release: alt1
 Summary: Markup conversion tool for markdown
 
@@ -9,8 +9,6 @@ Url: http://hackage.haskell.org/package/pandoc
 
 Source: %name-%version.tar
 Source1: vendor.tar
-
-Patch1: vendored_cborg-github-fix_i586.patch
 
 BuildRequires: ghc-devel
 BuildRequires: rpm-build-haskell-vendored
@@ -29,7 +27,6 @@ Slidy HTML slide shows.
 %prep
 %setup -q
 %setup -a 1
-%patch1 -p1
 
 %build
 %define constraints --constraint="pandoc +embed_data_files +http" \\\
@@ -56,6 +53,9 @@ install -pm 644 -D -t %buildroot%_man1dir \
 %_man1dir/pandoc*.1.xz
 
 %changelog
+* Thu Dec 17 2026 Anton Zhukharev <ancieg@altlinux.org> 3.15-alt1
+- Updated to 3.15.
+
 * Sat Dec 12 2026 Anton Zhukharev <ancieg@altlinux.org> 3.14-alt1
 - Updated to 3.14.
 
