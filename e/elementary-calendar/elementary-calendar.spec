@@ -3,11 +3,15 @@
 
 %define appname io.elementary.calendar
 
+%ifarch %ix86
 %def_without check
+%else
+%def_with check
+%endif
 
 Name: elementary-calendar
-Version: 8.0.2
-Release: alt2
+Version: 9.0.0
+Release: alt1
 
 Summary: Desktop calendar app designed for elementary OS
 License: GPL-3.0-or-later
@@ -25,20 +29,23 @@ BuildRequires(pre): rpm-build-vala
 BuildRequires: meson
 BuildRequires: cmake
 BuildRequires: vala-tools
+BuildRequires: pkgconfig(libadwaita-1)
 BuildRequires: pkgconfig(gee-0.8)
-BuildRequires: pkgconfig(granite)
-BuildRequires: pkgconfig(libhandy-1)
+BuildRequires: pkgconfig(granite-7)
 BuildRequires: pkgconfig(libedataserver-1.2)
 BuildRequires: pkgconfig(geocode-glib-2.0)
-BuildRequires: pkgconfig(champlain-0.12)
-BuildRequires: pkgconfig(champlain-gtk-0.12)
 BuildRequires: pkgconfig(folks)
 BuildRequires: pkgconfig(libgeoclue-2.0)
 BuildRequires: pkgconfig(libportal)
-BuildRequires: pkgconfig(libportal-gtk3)
+BuildRequires: pkgconfig(libportal-gtk4)
+BuildRequires: pkgconfig(shumate-1.0)
 BuildRequires: vapi(libedataserverui-1.2)
-BuildRequires: vapi(granite)
 BuildRequires: vapi(folks)
+
+%if_with check
+BuildRequires: tzdata
+BuildRequires: tzdata-zonetab-legacy
+%endif
 
 Requires: lib%{name} = %{version}-%{release}
 
@@ -113,6 +120,9 @@ This package contains the development files used for %name.
 %exclude %_vapidir/elementary-calendar.vapi
 
 %changelog
+* Thu Dec 17 2026 Nikolay Strelkov <snk@altlinux.org> 9.0.0-alt1
+- New version 9.0.0.
+
 * Sat Dec 12 2026 Nikolay Strelkov <snk@altlinux.org> 8.0.2-alt2
 - Fixed FTBFS.
 
@@ -124,3 +134,4 @@ This package contains the development files used for %name.
 
 * Sat Sep 20 2025 Nikolay Strelkov <snk@altlinux.org> 8.0.0-alt1
 - Initial build for Sisyphus
+
