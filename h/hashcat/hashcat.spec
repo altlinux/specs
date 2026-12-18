@@ -1,8 +1,8 @@
 %define _unpackaged_files_terminate_build 1
-%define soversion 7
+%define soversion 8.1
 
 Name: hashcat
-Version: 7.1.2
+Version: 8.1.0
 Release: alt1
 
 Summary: Advanced password recovery utility
@@ -19,6 +19,7 @@ BuildRequires: zlib-devel
 BuildRequires: opencl-headers
 BuildRequires: libxxhash-devel
 BuildRequires: libminizip-ng-compat-devel
+BuildRequires: rpm-build-python3
 
 # we disable unrar, so suppress headers depending on it
 %add_findreq_skiplist %_includedir/%name/emu_inc*
@@ -94,14 +95,15 @@ sed -i 's|+= -O2|+= -O2 -g|' src/Makefile
 rm -rf deps/{OpenCL-Headers,unrar,xxHash,zlib}
 
 %build
+export LD_LIBRARY_PATH=%_builddir/%name-%version
+sed -i '1707s|.*|\t@true|' src/Makefile
+sed -i 's| install_module_cache||' src/Makefile
+sed -i 's| -Wl,-rpath,\$(LIBRARY_FOLDER)||g' src/Makefile
 %make_build %mflags
 
 %install
+export LD_LIBRARY_PATH=%_builddir/%name-%version
 %makeinstall_std %mflags
-
-# create shared lib links
-ln -s libhashcat.so.%version %buildroot%_libdir/libhashcat.so.%soversion
-ln -s libhashcat.so.%soversion %buildroot%_libdir/libhashcat.so
 
 # install bash completion
 install -D -m 0644 extra/tab_completion/hashcat.sh %buildroot%_datadir/bash-completion/completions/hashcat
@@ -117,11 +119,11 @@ rm -r %buildroot%_datadir/hashcat/extra/tab_completion
 %_libdir/hashcat
 %_datadir/hashcat
 %_datadir/bash-completion/completions/hashcat
+%_man1dir/*
 
 %files cpu
 %files -n lib%name%soversion
 %_libdir/libhashcat.so.%soversion
-%_libdir/libhashcat.so.%version
 
 %files -n lib%name-devel
 %_libdir/libhashcat.so
@@ -131,6 +133,9 @@ rm -r %buildroot%_datadir/hashcat/extra/tab_completion
 %doc docs/*
 
 %changelog
+* Wed Dec 16 2026 Denis Rastyogin <gerben@altlinux.org> 8.1.0-alt1
+- Updated to 8.1.0.
+
 * Fri Mar 27 2026 Denis Rastyogin <gerben@altlinux.org> 7.1.2-alt1
 - Updated to 7.1.2.
 
