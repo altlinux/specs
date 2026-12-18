@@ -5,7 +5,7 @@
 
 Name: python3-module-%pypi_name
 Version: 0.168.1
-Release: alt1
+Release: alt2
 
 Summary: FastAPI framework, high performance, easy to learn, fast to code, ready for production
 License: MIT
@@ -106,6 +106,9 @@ ENDTESTS
 %python3_sitelibdir/%{pyproject_distinfo %pypi_name}
 
 %changelog
+* Fri Dec 18 2026 Alexandr Shashkin <dutyrok@altlinux.org> 0.168.1-alt2
+- Fixed FTBFS: built with opentelemetry 1.46.
+
 * Tue Dec 15 2026 Alexandr Shashkin <dutyrok@altlinux.org> 0.168.1-alt1
 - Updated to 0.168.1.
 

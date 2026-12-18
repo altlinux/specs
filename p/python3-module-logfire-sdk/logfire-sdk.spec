@@ -4,7 +4,7 @@
 
 Name: python3-module-%pypi_name
 Version: 6.2.0
-Release: alt1
+Release: alt2
 
 Summary: Observability and telemetry tooling for Python built on OpenTelemetry
 License: MIT
@@ -21,6 +21,9 @@ BuildRequires(pre): rpm-macros-pyproject >= 0.3.0
 BuildRequires: rpm-build-pyproject
 %if_with check
 BuildRequires: python3-module-pytest-timeout
+# tests/test_otel_logs.py imports the LoggingHandler that otel 1.46
+# relocated from the sdk into this instrumentation.
+BuildRequires: python3-module-opentelemetry-instrumentation-logging
 # test_cli.py drives the git binary in scratch repositories and expects
 # the uv binary for its install hints.
 BuildRequires: git-core
@@ -248,6 +251,9 @@ ln -s logfire-sdk/dist dist
 %python3_sitelibdir/%{pyproject_distinfo %pypi_name}/
 
 %changelog
+* Fri Dec 18 2026 Alexandr Shashkin <dutyrok@altlinux.org> 6.2.0-alt2
+- Fixed FTBFS: built with opentelemetry 1.46.
+
 * Tue Dec 15 2026 Alexandr Shashkin <dutyrok@altlinux.org> 6.2.0-alt1
 - Updated to 6.2.0.
 

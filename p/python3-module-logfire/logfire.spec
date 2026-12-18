@@ -6,7 +6,7 @@
 
 Name: python3-module-%pypi_name
 Version: 6.2.0
-Release: alt1
+Release: alt2
 
 Summary: Pydantic Logfire Python SDK and command-line interface
 License: MIT
@@ -92,6 +92,9 @@ cd -
 %python3_sitelibdir/%{pyproject_distinfo %pypi_name}/
 
 %changelog
+* Fri Dec 18 2026 Alexandr Shashkin <dutyrok@altlinux.org> 6.2.0-alt2
+- Fixed FTBFS: built with opentelemetry 1.46.
+
 * Tue Dec 15 2026 Alexandr Shashkin <dutyrok@altlinux.org> 6.2.0-alt1
 - Updated to 6.2.0.
 
