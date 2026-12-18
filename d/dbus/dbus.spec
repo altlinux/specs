@@ -11,7 +11,7 @@
 
 Name: dbus
 Version: 1.16.6
-Release: alt1
+Release: alt2
 
 Summary: D-BUS is a simple IPC framework based on messages.
 License: AFL-2.1 GPL-2.0-or-later
@@ -138,7 +138,7 @@ cat << '__EOF__' > %buildroot%_sysconfdir/control.d/facilities/dbus-daemon-launc
 
 BINARY=/usr/lib/dbus-1/dbus-daemon-launch-helper
 
-new_fmode enabled 4710 root messagebus
+new_fmode enabled 4510 root messagebus
 new_fmode disabled 700 root messagebus
 
 new_help enabled "Allow D-Bus system bus service activation via dbus-daemon-launch-helper"
@@ -234,6 +234,9 @@ fi
 %_man1dir/dbus-test-tool.1*
 
 %changelog
+* Fri Dec 18 2026 Valery Inozemtsev <shrek@altlinux.ru> 1.16.6-alt2
+- fixed mode bits in control facility
+
 * Wed Dec 09 2026 Valery Inozemtsev <shrek@altlinux.ru> 1.16.6-alt1
 - 1.16.6
 
