@@ -5,7 +5,7 @@
 %def_with check
 
 Name: python3-module-%pypi_name
-Version: 0.11.0
+Version: 0.11.1
 Release: alt1
 
 Summary: Modern datetime library for Python
@@ -59,6 +59,9 @@ export TZ=UTC
 %python3_sitelibdir/%{pyproject_distinfo %pypi_name}/
 
 %changelog
+* Fri Dec 18 2026 Anton Zhukharev <ancieg@altlinux.org> 0.11.1-alt1
+- Updated to 0.11.1.
+
 * Wed Dec 16 2026 Anton Zhukharev <ancieg@altlinux.org> 0.11.0-alt1
 - Updated to 0.11.0.
 
