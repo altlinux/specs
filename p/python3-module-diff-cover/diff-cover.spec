@@ -4,7 +4,7 @@
 %def_with check
 
 Name: python3-module-%pypi_name
-Version: 10.5.1
+Version: 12.0.0
 Release: alt1
 
 Summary: Automatically find diff lines that need test coverage
@@ -19,8 +19,6 @@ BuildArch: noarch
 Source: %name-%version.tar
 Source1: %pyproject_deps_config_name
 
-Patch: %pypi_name-%version-alt-pygments-quotes.patch
-
 %pyproject_runtimedeps_metadata
 BuildRequires(pre): rpm-build-pyproject
 %pyproject_builddeps_build
@@ -30,6 +28,7 @@ BuildRequires(pre): rpm-build-pyproject
 %pyproject_builddeps_check
 BuildRequires: python3-module-pylint
 BuildRequires: python3-module-flake8
+BuildRequires: git-core
 %endif
 
 %description
@@ -38,11 +37,10 @@ tools such as pycodestyle, pyflakes, flake8, or pylint).
 
 %prep
 %setup
-%patch -p1
 %pyproject_deps_resync_build
 %pyproject_deps_resync_metadata
 %if_with check
-%pyproject_deps_resync_check_poetry dev
+%pyproject_deps_resync_check_depgroup dev
 %endif
 
 %build
@@ -61,6 +59,9 @@ tools such as pycodestyle, pyflakes, flake8, or pylint).
 %python3_sitelibdir/%{pyproject_distinfo %pypi_name}/
 
 %changelog
+* Wed Dec 16 2026 Denis Rastyogin <gerben@altlinux.org> 12.0.0-alt1
+- Updated to 12.0.0.
+
 * Tue Aug 25 2026 Denis Rastyogin <gerben@altlinux.org> 10.5.1-alt1
 - Updated to 10.5.1.
 
