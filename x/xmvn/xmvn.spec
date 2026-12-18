@@ -1,8 +1,8 @@
 #%%global mbi 1
 
 Name:           xmvn
-Version:        4.2.0
-Release:        alt4
+Version:        4.3.0
+Release:        alt1
 
 Summary:        Local Extensions for Apache Maven
 License:        Apache-2.0
@@ -164,7 +164,7 @@ cp -a "${maven_home}" target/dependency/apache-maven-$mver
 %build
 %mvn_build -f -- -P\\!quality
 
-version=4.2.0
+version=%version
 tar --delay-directory-restore -xvf target/xmvn-*-bin.tar.gz
 chmod -R +rwX %name-${version}*
 # These are installed as doc
@@ -177,7 +177,7 @@ rm -f %name-${version}*/bin/*
 %install
 %mvn_install
 
-version=4.2.0
+version=%version
 maven_home=$(realpath $(dirname $(realpath $(%{?jpb_env} which mvn)))/..)
 
 install -d -m 755 %buildroot%_datadir/%name
@@ -197,9 +197,9 @@ done
 %jpackage_script org.fedoraproject.xmvn.tools.resolve.ResolverCli "" "" xmvn/xmvn-resolve:xmvn/xmvn-api:xmvn/xmvn-core:beust-jcommander xmvn-resolve
 %jpackage_script org.fedoraproject.xmvn.tools.subst.SubstCli "" "" xmvn/xmvn-subst:xmvn/xmvn-api:xmvn/xmvn-core:beust-jcommander xmvn-subst
 
-# copy over maven boot and lib directories
+# Load Maven's installed libraries and keep XMvn's core extensions separate.
+find %buildroot%_datadir/%name/lib -maxdepth 1 -name '*.jar' -delete
 cp -r%{?mbi:L} ${maven_home}/boot/* %buildroot%_datadir/%name/boot/
-cp -r%{?mbi:L} ${maven_home}/lib/* %buildroot%_datadir/%name/lib/
 
 # possibly recreate symlinks that can be automated with xmvn-subst
 %if !0%{?mbi}
@@ -215,7 +215,9 @@ ln -s %name %buildroot%_bindir/mvn-local
 # make sure our conf is identical to maven so yum won't freak out
 install -d -m 755 %buildroot%_datadir/%name/conf/
 cp -P ${maven_home}/conf/settings.xml %buildroot%_datadir/%name/conf/
-cp -P ${maven_home}/bin/m2.conf %buildroot%_datadir/%name/bin/
+sed -e '\|/maven-resolver/maven-resolver-named-locks.jar|d' \
+    -e 's|${maven.home}/lib/\*\.jar|%_datadir/maven/lib/*.jar|' \
+    "${maven_home}/bin/m2.conf" > %buildroot%_datadir/%name/bin/m2.conf
 
 # Make sure javapackages config is not bundled
 rm -rf %buildroot%_datadir/%name/{configuration.xml,config.d/,conf/toolchains.xml,maven-metadata/}
@@ -227,14 +229,6 @@ done
 
 # Temporary fix for commons-io
 subst 's/commons-compress/& commons-io commons-lang3/' %buildroot%_bindir/%name-install
-
-# End of bootstrap guice-5.1.0
-rm -f %buildroot/usr/share/%name/lib/guice*.jar
-rm -f %buildroot/usr/share/%name/lib/aopalliance-1.0.jar
-rm -f %buildroot/usr/share/%name/lib/asm-9.2.jar
-ln -s %_javadir/google-guice.jar %buildroot/usr/share/%name/lib/guice-5.1.0.jar
-ln -s %_javadir/aopalliance.jar %buildroot/usr/share/%name/lib/aopalliance-1.0.jar
-ln -s %_javadir/objectweb-asm/asm.jar %buildroot/usr/share/%name/lib/asm-9.2.jar
 
 %pre minimal
 oldpath=/usr/share/xmvn/conf/logging
@@ -256,7 +250,6 @@ fi
 %dir %_datadir/%name
 %dir %_datadir/%name/bin
 %dir %_datadir/%name/lib
-%_datadir/%name/lib/*.jar
 %_datadir/%name/lib/ext
 %_datadir/%name/lib/jansi-native
 %_datadir/%name/bin/m2.conf
@@ -278,6 +271,9 @@ fi
 %_bindir/%name-subst
 
 %changelog
+* Fri Dec 04 2026 Ivan Khanas <xeno@altlinux.org> 4.3.0-alt1
+- New version.
+
 * Fri Oct 30 2026 Evgeniy Serov <scala@altlinux.org> 4.2.0-alt4
 - Added commons-lang3 to xmvn-install classpath.
 

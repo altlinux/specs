@@ -1,11 +1,11 @@
 Name:           sisu
 Epoch:          2
-Version:        0.9.0.M3
-Release:        alt3
+Version:        1.1.2
+Release:        alt1
 
 Summary:        Eclipse dependency injection framework
-# sisu is EPL-1.0, the bundled asm is BSD
-License:        EPL-1.0 and BSD
+# Sisu uses EPL-2.0 and the embedded ASM uses BSD.
+License:        EPL-2.0 and BSD
 Group:          Development/Java
 URL:            https://eclipse.org/sisu/
 VCS:            https://github.com/eclipse-sisu/sisu-project
@@ -19,11 +19,12 @@ BuildRequires:  mvn(biz.aQute.bnd:bnd-maven-plugin)
 BuildRequires:  mvn(org.apache.maven.plugins:maven-dependency-plugin)
 BuildRequires:  mvn(org.jacoco:jacoco-maven-plugin)
 BuildRequires:  mvn(com.google.inject.extensions:guice-servlet)
-Buildrequires:  mvn(org.testng:testng)
+BuildRequires:  mvn(org.testng:testng)
 BuildRequires:  mvn(com.google.inject.extensions:guice-assistedinject)
 BuildRequires:  mvn(cglib:cglib)
 BuildRequires:  mvn(org.eclipse.sisu:sisu-maven-plugin)
 BuildRequires:  mvn(org.apache.maven.plugins:maven-plugin-plugin)
+BuildRequires:  mvn(org.apache.maven.plugins:maven-invoker-plugin)
 BuildRequires:  mvn(javax.enterprise:cdi-api)
 BuildRequires:  mvn(javax.servlet:javax.servlet-api)
 
@@ -47,6 +48,8 @@ META-INF/sisu/javax.inject.Named index files for the Sisu container.
 %prep
 %setup
 
+%pom_xpath_remove "pom:build/pom:extensions/pom:extension[pom:artifactId='extension3']"
+%pom_remove_plugin :spotless-maven-plugin
 %pom_remove_plugin :maven-enforcer-plugin
 %pom_remove_plugin -r :maven-clean-plugin
 %pom_change_dep -r javax.servlet:servlet-api javax.servlet:javax.servlet-api:4.0.1
@@ -74,6 +77,9 @@ echo %_javadir/org.eclipse.sisu.plexus.jar >> .mfiles
 %files maven-plugin -f .mfiles-maven-plugin
 
 %changelog
+* Thu Dec 03 2026 Ivan Khanas <xeno@altlinux.org> 2:1.1.2-alt1
+- New version.
+
 * Thu Nov 19 2026 Ivan Khanas <xeno@altlinux.org> 2:0.9.0.M3-alt3
 - Use the maintained javax Servlet API coordinates.
 

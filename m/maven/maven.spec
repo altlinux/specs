@@ -1,11 +1,11 @@
-%global bundled_slf4j_version 1.7.36
+%global bundled_slf4j_version 2.0.20
 %global apphomedir %_datadir/maven
 %global confdir %_sysconfdir/maven
 
 Name:           maven
 Epoch:          1
-Version:        3.9.16
-Release:        alt3
+Version:        3.10.2
+Release:        alt1
 
 Summary:        Apache Maven core
 License:        Apache-2.0 and MIT
@@ -19,9 +19,10 @@ Source2:        mvn.1
 
 Patch1:         0001-Adapt-mvn-script.patch
 Patch3:         0003-Remove-dependency-on-powermock.patch
-Patch6:         0006-Load-maven-resolver-named-locks.patch
 Patch7:         0007-Use-Java-JUnit-assertions.patch
 Patch8:         0008-Load-optional-Logback-binding-at-runtime.patch
+Patch9:         0009-Use-system-SLF4J-Simple-classes.patch
+Patch10:        0010-Use-test-repository-for-supplier-smoke-tests.patch
 
 BuildRequires(pre):  rpm-macros-java
 BuildRequires:  jpackage-default
@@ -34,15 +35,22 @@ BuildRequires:  mvn(org.eclipse.sisu:sisu-maven-plugin)
 BuildRequires:  mvn(org.xmlunit:xmlunit-core)
 BuildRequires:  mvn(org.xmlunit:xmlunit-matchers)
 BuildRequires:  mvn(org.mockito:mockito-core)
+BuildRequires:  mvn(org.mockito:mockito-junit-jupiter)
+BuildRequires:  mvn(org.apiguardian:apiguardian-api)
 BuildRequires:  mvn(commons-jxpath:commons-jxpath)
 BuildRequires:  mvn(org.apache.maven.plugins:maven-dependency-plugin)
-BuildRequires:  mvn(org.codehaus.mojo:build-helper-maven-plugin)
-BuildRequires:  mvn(org.slf4j:slf4j-simple::sources:)
+BuildRequires:  mvn(org.slf4j:slf4j-api:2)
+BuildRequires:  mvn(org.slf4j:slf4j-simple:2)
+BuildRequires:  mvn(org.slf4j:jcl-over-slf4j:2)
 BuildRequires:  mvn(org.apache.maven.plugins:maven-assembly-plugin)
+BuildRequires:  mvn(org.codehaus.mojo:exec-maven-plugin)
 BuildRequires:  mvn(org.apache.maven.plugins:maven-failsafe-plugin)
-BuildRequires:  mvn(org.apache.maven.resolver:maven-resolver-named-locks)
+BuildRequires:  maven-resolver2
 
 Requires:       %name-lib = %EVR
+
+# The launcher reads this optional local configuration only when present.
+%filter_from_requires /^\/etc\/java\/maven\.conf$/d
 
 BuildArch:      noarch
 
@@ -65,8 +73,9 @@ Core part of Apache Maven that can be used as a library.
 %prep
 %setup
 
-sed -i 's/\r$//' apache-maven/src/bin/m2.conf
 %autopatch -p1
+
+%pom_xpath_set pom:properties/pom:slf4jVersion 2
 
 %pom_remove_plugin -r :maven-site-plugin
 %pom_remove_plugin :maven-enforcer-plugin
@@ -104,11 +113,14 @@ cp -a "$MAVEN_HOME"/{bin,lib,boot} %buildroot%apphomedir/
 # Replace bundled JARs with links to system Java packages
 xmvn-subst -s -R %buildroot -s %buildroot%apphomedir
 
+# Select the major-version aliases required by Maven's logging provider.
+for artifact in slf4j-api jcl-over-slf4j; do
+    jar=$(xmvn-resolve "org.slf4j:$artifact:jar:2")
+    ln -sfn "$jar" "%buildroot%apphomedir/lib/$artifact-2.jar"
+done
+
 rm -f %buildroot%apphomedir/bin/*.cmd
 rm -f %buildroot%apphomedir/bin/mvnyjp
-
-ln -s %_prefix/lib/jansi/libjansi.so \
-    %buildroot%apphomedir/lib/jansi-native/
 
 install -p -m 644 %SOURCE2 %buildroot%apphomedir/bin/
 gzip -9n %buildroot%apphomedir/bin/mvn.1
@@ -158,6 +170,9 @@ touch %buildroot%_sysconfdir/mavenrc
 %config(noreplace,missingok) /etc/mavenrc
 
 %changelog
+* Thu Dec 03 2026 Ivan Khanas <xeno@altlinux.org> 1:3.10.2-alt1
+- New version.
+
 * Thu Nov 19 2026 Ivan Khanas <xeno@altlinux.org> 1:3.9.16-alt3
 - Fix the build with newer system Logback while retaining support for legacy Logback bindings.
 
