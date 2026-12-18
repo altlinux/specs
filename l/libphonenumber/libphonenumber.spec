@@ -6,8 +6,8 @@
 %define stdxx 17
 
 Name: libphonenumber
-Version: 9.0.44
-Release: alt1.1
+Version: 9.0.46
+Release: alt1
 
 Summary: Library to handle international phone numbers
 License: Apache-2.0 and BSD-3-Clause and MIT
@@ -29,10 +29,10 @@ BuildRequires: libprotobuf-devel
 # required libabseil-cpp built with -DCMAKE_POSITION_INDEPENDENT_CODE=ON
 BuildRequires: libabseil-cpp-devel >= 20211102.0-alt3
 BuildRequires: /proc /dev/pts /usr/bin/java
-#BuildRequires: /usr/bin/mvn junit mockito
 %if_enabled java
 BuildRequires(pre): rpm-macros-java
-BuildRequires: java-21-openjdk-devel
+BuildRequires: rpm-build-java
+BuildRequires: java-devel
 BuildRequires: maven-local
 BuildRequires: mvn(junit:junit)
 BuildRequires: mvn(org.apache.felix:maven-bundle-plugin)
@@ -92,7 +92,7 @@ Looks up a geographic description for a phone number.
 %package java-javadoc
 Summary: API documentation for the libphonenumber Java libraries
 Group: Development/Documentation
-BuildArch: noarch
+#BuildArch: noarch
 
 %description java-javadoc
 API documentation for the libphonenumber Java libraries.
@@ -181,6 +181,10 @@ popd
 %endif
 
 %changelog
+* Thu Dec 17 2026 Yuri N. Sedunov <aris@altlinux.org> 9.0.46-alt1
+- 9.0.46
+- made -java-javadoc subpackage arch-dependent
+
 * Tue Nov 24 2026 Yuri N. Sedunov <aris@altlinux.org> 9.0.44-alt1.1
 - new -java* subpackages by xeno@ (ALT #61649)
 
