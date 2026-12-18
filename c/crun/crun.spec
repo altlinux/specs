@@ -5,7 +5,7 @@
 
 Summary: OCI runtime written in C
 Name: crun
-Version: 1.31
+Version: 1.32
 Release: alt1
 Group: Development/Other
 License: GPLv2+
@@ -96,6 +96,10 @@ rm -f %buildroot%python3_sitelibdir/*.{a,la}
 %_libdir/lib%name.so
 
 %changelog
+* Fri Dec 18 2026 Andrew A. Vasilyev <andy@altlinux.org> 1.32-alt1
+- 1.32
+- Fixes: CVE-2026-133553
+
 * Thu Nov 12 2026 Andrew A. Vasilyev <andy@altlinux.org> 1.31-alt1
 - 1.31
 - Fixes: CVE-2026-115520, CVE-2026-115521
