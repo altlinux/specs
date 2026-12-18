@@ -3,7 +3,7 @@
 %def_disable clang
 
 Name: deepin-appearance
-Version: 6.3.0
+Version: 6.3.1
 Release: alt1
 
 Summary: Set the theme and appearance of DDE
@@ -76,6 +76,9 @@ export LDFLAGS="-fuse-ld=lld $LDFLAGS"
 %_datadir/dsg/configs/org.deepin.dde.appearance/org.deepin.dde.appearance.json
 
 %changelog
+* Fri Dec 18 2026 Leontiy Volodin <lvol@altlinux.org> 6.3.1-alt1
+- New version 6.3.1.
+
 * Mon Dec 14 2026 Leontiy Volodin <lvol@altlinux.org> 6.3.0-alt1
 - New version 6.3.0.
 
