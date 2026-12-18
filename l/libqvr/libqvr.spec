@@ -1,7 +1,7 @@
 %global srcname qvr
 
 Name:    libqvr
-Version: 4.1.0
+Version: 4.1.1
 Release: alt1
 
 Summary: QT library for VR applications
@@ -25,6 +25,7 @@ easy. It is based on Qt and requires no other libraries.
 Summary: Development headers and libraries for %name
 Group:   Development/C++
 Requires: %name = %EVR
+Requires: qt6-base-devel
 
 %description devel
 This package provides development headers and libraries for %name
@@ -68,6 +69,9 @@ pushd libqvr
 %doc %_docdir/%name/
 
 %changelog
+* Fri Dec 18 2026 Sergey Palcheh <minergenon@altlinux.org> 4.1.1-alt1
+- new version 4.1.1
+
 * Fri Jan 17 2025 Sergey Palcheh <minergenon@altlinux.org> 4.1.0-alt1
 - initial build for ALT Sisyphus
 
