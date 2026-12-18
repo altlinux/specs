@@ -1,5 +1,5 @@
 Name: libjpeg-turbo
-Version: 3.2.1
+Version: 3.2.2
 Release: alt1
 Epoch: 2
 
@@ -177,6 +177,9 @@ find %buildroot -name 'libturbojpeg.*a' -delete
 %_libdir/libturbojpeg.so.*
 
 %changelog
+* Fri Dec 18 2026 Sergey Bolshakov <sbolshakov@altlinux.org> 2:3.2.2-alt1
+- 3.2.2 released
+
 * Wed Oct 28 2026 Sergey Bolshakov <sbolshakov@altlinux.org> 2:3.2.1-alt1
 - 3.2.1 released
 
