@@ -5,7 +5,7 @@
 %define _libexecdir %_prefix/libexec
 
 Name: deepin-application-manager
-Version: 6.3.0
+Version: 6.3.1
 Release: alt1
 
 Summary: App manager for Deepin
@@ -114,6 +114,9 @@ rm -rf %buildroot%_sysconfdir/dpkg/dpkg.cfg.d/am-update-hook
 %_libdir/cmake/DDEApplicationManager/DDEApplicationManagerConfig.cmake
 
 %changelog
+* Fri Dec 18 2026 Leontiy Volodin <lvol@altlinux.org> 6.3.1-alt1
+- New version 6.3.1.
+
 * Wed Dec 16 2026 Leontiy Volodin <lvol@altlinux.org> 6.3.0-alt1
 - New version 6.3.0.
 
