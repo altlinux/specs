@@ -1,7 +1,7 @@
 %define _localstatedir %_var
 
 Name: pdns-recursor
-Version: 5.2.11
+Version: 5.4.9
 Release: alt1
 Summary: Modern, advanced and high performance recursing/non authoritative name server
 License: GPL-2.0
@@ -40,7 +40,7 @@ package if you need a dns cache for your network.
 
 %prep
 %setup -a 2
-pushd settings/rust
+pushd rec-rust-lib/rust
 mkdir .cargo
 cat > .cargo/config.toml <<END
 [source.crates-io]
@@ -111,6 +111,9 @@ useradd -r -N -g %name -M -d %_sharedstatedir/%name -s /sbin/nologin \
 %dir %attr(0755,%name,%name) %_sharedstatedir/%name/udr
 
 %changelog
+* Fri Dec 18 2026 Andrey Cherepanov <cas@altlinux.org> 5.4.9-alt1
+- New version.
+
 * Thu Jul 02 2026 Andrey Cherepanov <cas@altlinux.org> 5.2.11-alt1
 - New version.
 
