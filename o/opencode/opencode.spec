@@ -46,7 +46,7 @@
 %endif
 
 Name: opencode
-Version: 2.6.3
+Version: 2.6.4
 Release: alt1
 
 Summary: AI coding agent for the terminal
@@ -456,6 +456,21 @@ test "$(%buildroot%_bindir/%name-desktop --version)" = "opencode-rune %version (
 %_metainfodir/%name-desktop.metainfo.xml
 
 %changelog
+* Fri Dec 18 2026 Nazarov Denis <nenderus@altlinux.org> 2.6.4-alt1
+- Update to 2.6.4
+- GitHub Copilot image models and audio chat models with image context in
+  transcription; Claude usage window survives quota errors
+- Automations are editable from the Automations screen; a setting controls
+  where clicked links open; dictation notices render above the mic
+- Desktop accessibility: landmarks, labels and focus order across panes,
+  caret browsing and screen-reader history in the timeline
+- Protocol and web UI: gzip-compressed event streams, conditional GET with
+  weak ETags, shared negative caches and connection pools; Web
+  Notifications restored in the browser build
+- Rune framework rebuilt at 0762f0724d; the web bundle compiles against
+  baseline Wasm features again (runs on Chrome 114+, Firefox 112+,
+  Safari 17.4+)
+
 * Fri Dec 18 2026 Nazarov Denis <nenderus@altlinux.org> 2.6.3-alt1
 - Update to 2.6.3
 - The desktop client is rewritten from scratch: native Rust on the Rune
