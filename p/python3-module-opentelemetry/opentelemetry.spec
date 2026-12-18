@@ -1,11 +1,11 @@
 %define pypi_name opentelemetry
-%define contribver 0.67b1
+%define contribver 0.67b2
 
 %def_with check
 %def_with tests
 
 Name:    python3-module-%pypi_name
-Version: 1.46.1
+Version: 1.46.2
 Release: alt1
 
 Summary: OpenTelemetry Python API and SDK
@@ -441,6 +441,9 @@ done
 %doc *.md LICENSE docs/examples
 
 %changelog
+* Fri Dec 18 2026 Anton Zhukharev <ancieg@altlinux.org> 1.46.2-alt1
+- NMU: Updated to 1.46.2.
+
 * Mon Dec 14 2026 Anton Zhukharev <ancieg@altlinux.org> 1.46.1-alt1
 - NMU: Updated to 1.46.1 (ALT#61658).
 - Added opentelemetry-exporter-otlp-common and
