@@ -1,7 +1,7 @@
 %define _unpackaged_files_terminate_build 1
 
 Name: squidclamav
-Version: 7.4
+Version: 7.5
 Release: alt1
 Summary: HTTP Antivirus for Squid based on ClamAv and the ICAP protocol
 License: GPL-3.0-or-later
@@ -66,6 +66,9 @@ rm -fr %buildroot%_datadir/%name
 %attr(0644,root,root) %_datadir/c_icap/templates/squidclamav/*/MALWARE_FOUND
 
 %changelog
+* Fri Dec 18 2026 Pavel Shilov <zerospirit@altlinux.org> 7.5-alt1
+- updated from 7.4 to 7.5
+
 * Tue Dec 23 2025 Pavel Shilov <zerospirit@altlinux.org> 7.4-alt1
 - New version 7.4
 

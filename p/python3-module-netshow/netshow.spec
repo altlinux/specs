@@ -5,7 +5,7 @@
 %def_with check
 
 Name: python3-module-%pypi_name
-Version: 0.2.2
+Version: 0.3.0
 Release: alt1
 Summary: Lightweight, performant interactive network connection monitor with friendly service names.
 License: MIT
@@ -16,7 +16,7 @@ Vcs: https://pypi.org/project/netshow/
 BuildArch: noarch
 
 Source: %name-%version.tar
-Patch: %name-%version-alt.patch
+Patch: netshow-rich15.patch
 
 BuildRequires(pre): rpm-build-pyproject
 BuildRequires: python3(setuptools)
@@ -25,10 +25,10 @@ BuildRequires: lsof
 BuildRequires: python3(hatchling)
 BuildRequires: python3(psutil)
 BuildRequires: python3(textual)
-BuildRequires: python3-module-mdit-plugins
 
 %if_with check
 BuildRequires: python3(pytest)
+BuildRequires: python3-module-pytest-asyncio
 %endif
 
 %py3_provides %pypi_name
@@ -38,7 +38,7 @@ BuildRequires: python3(pytest)
 
 %prep
 %setup
-%patch -p1
+%autopatch -p1
 
 %build
 %pyproject_build
@@ -58,6 +58,9 @@ BuildRequires: python3(pytest)
 %python3_sitelibdir/%{pyproject_distinfo %pypi_name}/
 
 %changelog
+* Fri Dec 18 2026 Pavel Shilov <zerospirit@altlinux.org> 0.3.0-alt1
+- updated from 0.2.2 to 0.3.0
+
 * Thu Jul 31 2025 Pavel Shilov <zerospirit@altlinux.org> 0.2.2-alt1
 - Initial build for Alt.
 

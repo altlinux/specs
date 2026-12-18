@@ -1,7 +1,7 @@
 %define _unpackaged_files_terminate_build 1
 
 Name: netscanner
-Version: 0.6.43
+Version: 0.7.4
 Release: alt1
 Summary: Terminal Network scanner & diagnostic tool with modern TUI.
 License: MIT 
@@ -42,6 +42,9 @@ EOF
 %_bindir/%name
 
 %changelog
+* Fri Dec 18 2026 Pavel Shilov <zerospirit@altlinux.org> 0.7.4-alt1
+- updated from 0.6.43 to 0.7.4
+
 * Thu Jul 16 2026 Pavel Shilov <zerospirit@altlinux.org> 0.6.43-alt1
 - 0.6.41 -> 0.6.43
 

@@ -5,7 +5,7 @@
 %def_with check
 
 Name: python3-module-%pypi_name
-Version: 0.2.5
+Version: 0.3.2
 Release: alt1
 Summary: Commandline and Python utility that alerts on command completion.
 License: MIT
@@ -56,5 +56,8 @@ BuildRequires: python3(pytest)
 %python3_sitelibdir/%{pyproject_distinfo %pypi_name}/
 
 %changelog
+* Fri Dec 18 2026 Pavel Shilov <zerospirit@altlinux.org> 0.3.2-alt1
+- updated from 0.2.5 to 0.3.2
+
 * Tue Jul 22 2025 Pavel Shilov <zerospirit@altlinux.org> 0.2.5-alt1
 - Initial build for Sisyphus.

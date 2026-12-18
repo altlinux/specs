@@ -6,13 +6,13 @@
 Name: python3-module-%pypi_name
 # Due to upstream doesn't make tags we need to pull version
 #based on safehttpx/version.txt version discovery.
-Version: 0.1.6
+Version: 0.2.3
 Release: alt1
 Summary: A small Python library created to help developers protect their applications from Server Side Request Forgery (SSRF) attacks.
 License: Apache-2.0
 Group: Development/Python3
-Url: https://github.com/gradio-app/safehttpx
-Vcs: https://pypi.org/project/safehttpx/
+Url: https://pypi.org/project/safehttpx/
+Vcs: https://github.com/gradio-app/safehttpx
 
 BuildArch: noarch
 
@@ -58,5 +58,8 @@ validation on the supplied URL using Google DNS.
 %python3_sitelibdir/%{pyproject_distinfo %pypi_name}/
 
 %changelog
+* Fri Dec 18 2026 Pavel Shilov <zerospirit@altlinux.org> 0.2.3-alt1
+- updated from 0.1.6 to 0.2.3
+
 * Fri Aug 08 2025 Pavel Shilov <zerospirit@altlinux.org> 0.1.6-alt1
 - Initial build for Sisyphus.

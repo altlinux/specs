@@ -1,7 +1,7 @@
 %define _unpackaged_files_terminate_build 1
 
 Name: pik
-Version: 1.0.0
+Version: 1.0.1
 Release: alt1
 Summary: Process Interactive Kill.
 License: MIT
@@ -43,5 +43,8 @@ EOF
 %_bindir/%name
 
 %changelog
+* Fri Dec 18 2026 Pavel Shilov <zerospirit@altlinux.org> 1.0.1-alt1
+- updated from 1.0.0 to 1.0.1
+
 * Fri Jul 31 2026 Pavel Shilov <zerospirit@altlinux.org> 1.0.0-alt1
 - Initial build for Sisyphus.

@@ -1,7 +1,7 @@
 %define _unpackaged_files_terminate_build 1
 
 Name: mendingwall
-Version: 0.3.8
+Version: 0.3.10
 Release: alt1
 Summary: Linux distributions offer a choice of desktop environment, but installing more than one can break themes and clutter menus. 
 License: GPL-3.0
@@ -58,6 +58,9 @@ sed -i 's/^Keywords=.*/Keywords=statistics;simulation;visualization;geostatistic
 %_datadir/metainfo/org.indii.mendingwall.metainfo.xml
 
 %changelog
+* Fri Dec 18 2026 Pavel Shilov <zerospirit@altlinux.org> 0.3.10-alt1
+- updated from 0.3.8 to 0.3.10
+
 * Tue Dec 23 2025 Pavel Shilov <zerospirit@altlinux.org> 0.3.8-alt1
 - 0.3.7 -> 0.3.8
 
