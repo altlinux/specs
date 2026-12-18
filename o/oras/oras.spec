@@ -1,6 +1,6 @@
 %global import_path github.com/oras-project/oras
 Name:    oras
-Version: 1.4.0
+Version: 1.5.0
 Release: alt1
 
 Summary: OCI registry client - managing content like artifacts, images, packages
@@ -43,6 +43,9 @@ export IGNORE_SOURCES=1
 %_bindir/*
 
 %changelog
+* Fri Dec 18 2026 Mikhail Gordeev <obirvalger@altlinux.org> 1.5.0-alt1
+- new version 1.5.0
+
 * Wed Nov 18 2026 Mikhail Gordeev <obirvalger@altlinux.org> 1.4.0-alt1
 - new version 1.4.0
 
