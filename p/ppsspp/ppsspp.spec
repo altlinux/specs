@@ -8,7 +8,7 @@
 %define libchdr_commit 47d794151b2b64f6aba60304e6480f4f5a2bc24b
 %define rapidjson_commit 73063f5002612c6bf64fe24f851cd5cc0d83eef9
 %define lua_commit 7648485f14e8e5ee45e8e39b1eb4d3206dbd405a
-%define aemu_postoffice_commit 5605688fa5b5c8d44934b726a01e0a4cb938bb50
+%define aemu_postoffice_commit f9ac614f2962b7096beaf6d86bd00c727ce895a0
 %define nanosvg_commit 478dbb8f7ed11c3d9b20b3986a8ee2283f483ef7
 %define libretro_common_commit 4ed412f88fedd38750c898f75178b4f7d15274fb
 
@@ -17,7 +17,7 @@
 %endif
 
 Name: ppsspp
-Version: 2.0
+Version: 2.0.1
 Release: alt1
 
 Summary: PlayStation Portable Emulator
@@ -220,6 +220,9 @@ const char *PPSSPP_GIT_VERSION = \"%{version}\";
 %_libexecdir/libretro/%{name}_libretro.so
 
 %changelog
+* Fri Dec 18 2026 Nazarov Denis <nenderus@altlinux.org> 2.0.1-alt1
+- Version 2.0.1
+
 * Wed Dec 09 2026 Nazarov Denis <nenderus@altlinux.org> 2.0-alt1
 - Version 2.0
 
