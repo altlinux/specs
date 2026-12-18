@@ -4,7 +4,7 @@
 %def_disable clang
 
 Name: treeland
-Version: 0.12.4
+Version: 0.12.5
 Release: alt1
 
 Summary: Wayland compositor for DDE
@@ -212,6 +212,9 @@ patchelf %buildroot%_libdir/libtreeland-protocol-capture-v1.so.%sover --add-need
 %_dqt6_libdir/pkgconfig/waylibserver.pc
 
 %changelog
+* Fri Dec 18 2026 Leontiy Volodin <lvol@altlinux.org> 0.12.5-alt1
+- New version 0.12.5.
+
 * Tue Dec 15 2026 Leontiy Volodin <lvol@altlinux.org> 0.12.4-alt1
 - New version 0.12.4.
 - Subpackages:
