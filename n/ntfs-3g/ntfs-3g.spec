@@ -1,5 +1,5 @@
 Name: ntfs-3g
-Version: 2026.9.28
+Version: 2026.12.17
 Release: alt1
 Epoch: 2
 Summary: third generation Linux NTFS driver
@@ -100,6 +100,12 @@ mv %buildroot%_libdir/lib*.so.* %buildroot/%_lib/
 %_pkgconfigdir/*.pc
 
 %changelog
+* Fri Dec 18 2026 Valery Inozemtsev <shrek@altlinux.ru> 2:2026.12.17-alt1
+- 2026.12.17
+
+* Wed Dec 02 2026 Valery Inozemtsev <shrek@altlinux.ru> 2:2026.11.30-alt1
+- 2026.11.30
+
 * Mon Oct 05 2026 Valery Inozemtsev <shrek@altlinux.ru> 2:2026.9.28-alt1
 - 2026.9.28
 
