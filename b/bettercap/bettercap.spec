@@ -3,7 +3,7 @@
 %global import_path github.com/bettercap/bettercap
 
 Name: bettercap
-Version: 2.41.7
+Version: 2.42.0
 Release: alt1
 
 Summary: Swiss army knife for network attacks and monitoring
@@ -13,6 +13,7 @@ Url: https://www.bettercap.org/
 Vcs: https://github.com/bettercap/bettercap
 
 ExclusiveArch: %go_arches
+ExcludeArch: i586
 
 Source0: %name-%version.tar
 Source1: vendor.tar
@@ -35,7 +36,6 @@ and Ethernet networks.
 
 sed -i 's/\/local//' caplets/env.go
 sed -i 's/\/local//' caplets/env_test.go
-sed -i 's/\/local//' bettercap.service
 sed -i 's/\/local//' Makefile
 
 %build
@@ -44,14 +44,15 @@ export GOROOT="%_libexecdir/golang"
 
 %install
 install -Dpm 755 %name %buildroot%_bindir/%name
-install -Dpm 644 %name.service %buildroot%_unitdir/%name.service
 
 %files
 %doc *.md
 %_bindir/%name
-%_unitdir/%name.service
 
 %changelog
+* Fri Dec 18 2026 Denis Rastyogin <gerben@altlinux.org> 2.42.0-alt1
+- Updated to 2.42.0.
+
 * Tue Jul 07 2026 Denis Rastyogin <gerben@altlinux.org> 2.41.7-alt1
 - Updated to 2.41.7.
 
