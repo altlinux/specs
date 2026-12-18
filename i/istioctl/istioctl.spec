@@ -1,5 +1,5 @@
 Name: istioctl
-Version: 1.32.1
+Version: 1.32.2
 Release: alt1
 
 Summary: CLI for the istio service mesh in Kubernetes
@@ -88,6 +88,10 @@ mkdir -p %buildroot%_datadir/zsh/site-functions
 %_datadir/zsh/site-functions/_%name
 
 %changelog
+* Fri Dec 18 2026 Leontiy Volodin <lvol@altlinux.org> 1.32.2-alt1
+- New version 1.32.2 (Fixes: CVE-2026-145367, GHSA-9437-hqf7-89h4,
+  GHSA-232f-jhpg-rvj4, GHSA-6v6w-3mxm-pq9g, GHSA-5fmr-m6jq-h632).
+
 * Thu Dec 03 2026 Leontiy Volodin <lvol@altlinux.org> 1.32.1-alt1
 - New version 1.32.1 (Fixes: GHSA-r567-vfff-9c27, GHSA-jjv7-h974-mjch,
   GHSA-vwc3-94w5-r373, GHSA-7vw6-2xxx-fch6, GHSA-g435-phf9-7g5m,
