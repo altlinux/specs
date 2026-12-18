@@ -1,12 +1,12 @@
 # TODO: add netbird-management, netbird-signal and netbird-relay 
 %global import_path github.com/netbirdio/netbird
 %define _unpackaged_files_terminate_build 1
-%define commit      27ae3fa4dd0a6de7e9ace81dffa3b87d6de74c31
+%define commit      4e4ed365f7691babb7a44d5d5be85a70784ea8a9
 %define shortcommit %(c=%commit; echo ${c:0:8})
 
 Name: netbird
-Version: 0.85.1
-Release: alt2
+Version: 0.85.2
+Release: alt1
 
 Summary: Mesh VPN based on WireGuard
 License: BSD-3-Clause
@@ -109,6 +109,9 @@ install -Dm644 client/ui/assets/%name-systemtray-connected.png %buildroot%_datad
 %_datadir/icons/hicolor/256x256/apps/%{name}*.png
 
 %changelog
+* Fri Dec 18 2026 Maxim Slipenko <maks1ms@altlinux.org> 0.85.2-alt1
+- New version 0.85.2.
+
 * Thu Dec 17 2026 Maxim Slipenko <maks1ms@altlinux.org> 0.85.1-alt2
 - Added netbird-ui subpackage with GUI and system tray indicator.
 
