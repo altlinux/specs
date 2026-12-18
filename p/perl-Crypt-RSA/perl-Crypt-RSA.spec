@@ -1,28 +1,37 @@
-%define dist Crypt-RSA
-Name: perl-%dist
+Name: perl-Crypt-RSA
+# Crypt::RSA module version and the separate CPAN distribution version.
 Version: 1.99
-Release: alt2
+Release: alt3
+%define bigint_version 0.06
+Summary: RSA cryptosystem using Math::BigInt
 
-Summary: RSA public-key cryptosystem
-License: GPL or Artistic
+License: GPL-1.0-or-later OR Artistic-1.0
 Group: Development/Perl
-
-URL: %CPAN %dist
-Source: %dist-%version.tar.gz
-
+# Source-url: https://cpan.metacpan.org/authors/id/D/DA/DANAJ/Alt-Crypt-RSA-BigInt-%bigint_version.tar.gz
+Source: %name-%version.tar
+Patch0: alt-crypt-rsa-bigint-load.patch
+URL: https://github.com/danaj/Alt-Crypt-RSA-BigInt
 BuildArch: noarch
-
-# Automatically added by buildreq on Fri Nov 11 2011
-BuildRequires: perl-Convert-ASCII-Armour perl-Crypt-Blowfish perl-Crypt-Primes perl-Data-Buffer perl-Digest-MD2 perl-Digest-SHA1 perl-Sort-Versions perl-Tie-EncryptedHash perl-devel
+BuildRequires: perl-devel
+BuildRequires: perl-Class-Loader
+BuildRequires: perl-Convert-ASCII-Armour
+BuildRequires: perl-Crypt-Blowfish
+BuildRequires: perl-Crypt-CBC
+BuildRequires: perl-Data-Buffer
+BuildRequires: perl-Digest-MD2
+BuildRequires: perl-Digest-SHA
+BuildRequires: perl-Math-BigInt
+BuildRequires: perl-Math-Prime-Util
+BuildRequires: perl-Sort-Versions
+BuildRequires: perl-Tie-EncryptedHash
 
 %description
-Crypt::RSA is a pure-perl, cleanroom implementation of the RSA public-key
-cryptosystem. It uses Math::Pari(3), a perl interface to the blazingly
-fast PARI library, for big integer arithmetic and number theoretic
-computations.
+An RSA public-key cryptosystem using Math::BigInt. It provides the
+Alt::Crypt::RSA::BigInt API and a compatible Crypt::RSA API.
 
 %prep
-%setup -q -n %dist-%version
+%setup
+%patch0 -p1
 
 %build
 %perl_vendor_build
@@ -31,10 +40,18 @@ computations.
 %perl_vendor_install
 
 %files
-%doc Changes README
+%doc Changes Changes.old README LICENSE
+%perl_vendor_privlib/Alt
 %perl_vendor_privlib/Crypt
 
 %changelog
+* Fri Dec 18 2026 Vitaly Lipatov <lav@altlinux.ru> 1.99-alt3
+- switch to Alt-Crypt-RSA-BigInt 0.06, retaining the Crypt::RSA API.
+- fix loading of Alt::Crypt::RSA::BigInt.
+- replace perl-Crypt-Primes and perl-Digest-SHA1 build dependencies with
+  perl-Math-BigInt, perl-Math-Prime-Util and perl-Digest-SHA.
+- add perl-Class-Loader and perl-Crypt-CBC to build dependencies.
+
 * Tue Jul 06 2021 Igor Vlasenko <viy@altlinux.org> 1.99-alt2
 - fixed build (closes: #40378)
 
