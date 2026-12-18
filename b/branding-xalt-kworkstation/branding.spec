@@ -30,7 +30,7 @@
 
 Name: branding-%fakebrand-%smalltheme
 Version: %major.%minor.%bugfix
-Release: alt1
+Release: alt2
 
 %define theme %name
 %define design_graphics_abi_epoch 0
@@ -521,6 +521,9 @@ cat '/%_datadir/themes/%XdgThemeName/panel-default-setup.entries' > \
 %_datadir/kio_desktop/DesktopLinks/indexhtml.desktop
 
 %changelog
+* Fri Dec 18 2026 Sergey V Turchin <zerg at altlinux dot org> 11.5.0-alt2
+- update slideshow
+
 * Tue Nov 10 2026 Sergey V Turchin <zerg at altlinux dot org> 11.5.0-alt1
 - clear status
 - update slideshow
