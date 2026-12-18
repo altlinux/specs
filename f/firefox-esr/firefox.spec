@@ -19,7 +19,7 @@
 
 Name: firefox-esr
 Version: 153.9.0
-Release: alt1
+Release: alt2
 
 Summary: The Mozilla Firefox project is a redesign of Mozilla's browser
 Summary(ru_RU.UTF-8): Интернет-браузер Mozilla Firefox
@@ -480,6 +480,9 @@ install -D -m 644 .gear/policies.json \
 %config(noreplace) %_sysconfdir/firefox/defaults/pref/all-privacy.js
 
 %changelog
+* Thu Dec 17 2026 Mikhail Tergoev <fidel@altlinux.org> 153.9.0-alt2
+- fixed NULL termination of argv passed to execv (ALT bug: 60878)
+
 * Thu Dec 10 2026 Pavel Vasenkov <pav@altlinux.org> 153.9.0-alt1
 - New ESR version.
 - Security fixes:
