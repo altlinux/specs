@@ -1,9 +1,10 @@
+%def_enable check
 %define _unpackaged_files_terminate_build 1
 
 Name: pve-storage
 Summary: PVE storage management library
-Version: 9.1.15
-Release: alt2
+Version: 9.1.26
+Release: alt1
 License: AGPL-3.0+
 Group: Development/Perl
 Url: https://git.proxmox.com/
@@ -15,7 +16,7 @@ ExclusiveArch: x86_64 aarch64 loongarch64
 Provides: libpve-storage-perl = %EVR
 Requires: bzip2 lzop zstd
 Requires: gdisk parted hdparm
-Requires: multipath-tools lvm2 thin-provisioning-tools
+Requires: multipath-tools nvme lvm2 thin-provisioning-tools
 Requires: ceph-common >= 12.2.1 ceph-fuse rbd-nbd
 Requires: cifs-utils samba-client
 Requires: cstream
@@ -25,19 +26,23 @@ Requires: /usr/bin/iscsi-ls open-iscsi
 Requires: proxmox-backup-client >= 2.1.10 proxmox-backup-file-restore
 Requires: smartmontools
 Requires: pve-esxi-import-tools >= 0.6.0
-Requires: pve-common >= 9.2.8
+Requires: pve-cluster >= 9.1.14 libpve-cluster-perl >= 9.1.14
+Requires: pve-common >= 9.2.14
 Requires: skopeo
 
-Conflicts: pve-container < 3.1.2
-Conflicts: pve-manager < 5.2.12
+Conflicts: pve-container < 6.1.22
+Conflicts: pve-manager < 9.2.38
 # Todo: 9.2.10
-Conflicts: pve-qemu-server < 8.3.2
+Conflicts: pve-qemu-server < 9.2.17
 
-BuildRequires: librados2-perl pve-common >= 9.2.8 pve-cluster >= 5.0.32 libpve-cluster-perl >= 8.0.6
+BuildRequires: librados2-perl pve-common >= 9.2.14 pve-cluster >= 9.1.14 libpve-cluster-perl >= 9.1.14
 BuildRequires: pve-doc-generator >= 5.3.3 pve-access-control >= 8.1.2 pve-apiclient xmlto
 BuildRequires: perl(File/chdir.pm) perl(Net/DBus.pm) perl(POSIX/strptime.pm)
 BuildRequires: perl(PVE/DataCenterConfig.pm)
 BuildRequires: perl(XML/LibXML.pm)
+%if_enabled check
+BuildRequires: /proc open-iscsi perl(Test/More.pm) perl(Test/MockModule.pm)
+%endif
 
 %define __spec_autodep_custom_pre export PERL5OPT='-I%buildroot%perl_vendor_privlib -MPVE::Storage'; export TZ=UTC
 %set_perl_req_method relaxed
@@ -58,6 +63,11 @@ cat << __EOF__ > %buildroot%_sysconfdir/modules-load.d/pve-storage.conf
 rbd
 __EOF__
 
+%check
+%if_enabled check
+%make -C src/test test_iscsi test_multipath test_san_taint test_nvmeof
+%endif
+
 %files
 %doc debian/copyright
 %config(noreplace) %_sysconfdir/modules-load.d/pve-storage.conf
@@ -70,6 +80,11 @@ __EOF__
 %_man1dir/pvesm.1*
 
 %changelog
+* Tue Dec 15 2026 Sergey Konev <darisishe@altlinux.org> 9.1.26-alt1
+- 9.1.26.
+- Use ALT utility paths and the nvme package for SAN storage.
+- Check iSCSI, multipath and NVMe support during the build.
+
 * Thu Nov 26 2026 Sergey Konev <darisishe@altlinux.org> 9.1.15-alt2
 - Reverted kernel CephFS AES client and RBD AES256K workarounds.
 

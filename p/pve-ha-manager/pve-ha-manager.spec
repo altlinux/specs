@@ -3,7 +3,7 @@
 
 Name: pve-ha-manager
 Summary: Proxmox VE HA Manager
-Version: 5.2.5
+Version: 5.2.8
 Release: alt1
 License: AGPL-3.0+
 Group: System/Servers
@@ -17,9 +17,10 @@ ExclusiveArch: x86_64 aarch64 loongarch64
 Conflicts: watchdog
 
 Requires: libpve-cluster-perl >= 9.1.5 libpve-notify-perl >= 8.1.0
-Requires: pve-container >= 5.0.1 pve-cluster >= 3.0.17 pve-qemu-server >= 8.0.2
+Requires: pve-container >= 6.1.27 pve-cluster >= 3.0.17 pve-qemu-server >= 9.2.23
+Requires: pve-common >= 9.2.11 pve-guest-common >= 6.0.15
 BuildRequires(pre): rpm-macros-systemd
-BuildRequires: pve-access-control libpve-cluster-perl pve-common pve-doc-generator
+BuildRequires: pve-access-control libpve-cluster-perl pve-common >= 9.2.11 pve-doc-generator
 BuildRequires: pve-cluster >= 3.0.17
 BuildRequires: libpve-rs-perl >= 0.14.0
 BuildRequires: libpve-notify-perl
@@ -74,6 +75,9 @@ install -m0644 debian/pve-ha-manager.default %buildroot%_sysconfdir/sysconfig/pv
 %_datadir/pve-ha-simulator
 
 %changelog
+* Tue Dec 15 2026 Sergey Konev <darisishe@altlinux.org> 5.2.8-alt1
+- 5.2.8.
+
 * Tue Nov 10 2026 Sergey Konev <darisishe@altlinux.org> 5.2.5-alt1
 - 5.2.5
 

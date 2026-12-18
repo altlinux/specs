@@ -1,6 +1,6 @@
 Name: pve-docs
 Summary: PVE Documentation
-Version: 9.2.13
+Version: 9.3.1
 Release: alt1
 License: AGPL-3.0+ and GFDL-1.3+
 Group: Documentation
@@ -10,10 +10,12 @@ Source: %name-%version.tar
 
 ExclusiveArch: x86_64 aarch64 loongarch64
 BuildArch: noarch
-BuildRequires: asciidoc-a2x asciidoc-latex asciidoc source-highlight xmlto librsvg-utils mailcap pve-common pve-doc-generator
+BuildRequires: asciidoc-a2x asciidoc source-highlight xmlto mailcap pve-common pve-doc-generator >= 9.3.1
 BuildRequires: perl(MediaWiki/API.pm) perl(JSON.pm)
-BuildRequires: pve-manager
-BuildRequires: proxmox-widget-toolkit-dev
+BuildRequires: libpve-manager-perl >= 9.3.1 pve-acme
+BuildRequires: pve-container >= 6.1.29 pve-qemu-server >= 9.2.24
+BuildRequires: pve-storage >= 9.1.26 pve-network >= 1.6.16 pve-access-control >= 9.2.4
+BuildRequires: proxmox-widget-toolkit-dev >= 5.2.24
 
 %description
 PVE Documentation files
@@ -24,10 +26,12 @@ grep 'proxmox.com' * -rl | while read f; do
 	sed -i 's|proxmox.com|basealt.ru|' $f
 done
 sed -i 's|{python}|python3|' asciidoc/*.conf
-rm -f getting-help.adoc howto-improve-pve-docs.adoc pve-package-repos.adoc pve-faq.adoc pve-installation.adoc pve-system-requirements.adoc translation.adoc pve-installation-media.adoc cpu-models.conf.adoc firmware-updates.adoc
+rm -f pvesubscription.adoc getting-help.adoc howto-improve-pve-docs.adoc pve-package-repos.adoc pve-faq.adoc pve-installation.adoc pve-system-requirements.adoc translation.adoc pve-installation-media.adoc cpu-models.conf.adoc firmware-updates.adoc
 
 %build
-%make DOCRELEASE=%version
+%make update-static DOCRELEASE=%version
+# The ALT index links to the HTML guide. The RPM does not ship a PDF.
+%make -o pve-admin-guide.pdf DOCRELEASE=%version
 
 %install
 
@@ -38,11 +42,24 @@ install -m644 api-viewer/index.html %buildroot%_datadir/%name/api-viewer/
 install -m644 images/*.svg %buildroot%_datadir/%name/images/
 install -m644 images/screenshot/*.png %buildroot%_datadir/%name/images/screenshot/
 
+%check
+test -s %buildroot%_datadir/%name/pve-admin-guide.html
+grep -Fq '/nodes/{node}/vitastor/status' %buildroot%_datadir/%name/api-viewer/apidoc.js
+grep -Fq 'cli_qm_block' %buildroot%_datadir/%name/qm.1.html
+grep -Fq 'altlinux' %buildroot%_datadir/%name/pct.1.html
+
 %files
 %doc debian/copyright
 %_datadir/%name
 
 %changelog
+* Wed Dec 16 2026 Sergey Konev <darisishe@altlinux.org> 9.3.1-alt1
+- 9.3.1.
+- Skip building the PDF, which is not distributed in the RPM.
+- Regenerate the API, CLI and configuration reference from the ALT packages.
+- Document APT-RPM history, Ceph installation and the ALT kernel backport.
+- Fix the VLAN example link and omit the unavailable subscription command.
+
 * Wed Nov 11 2026 Alexey Shabalin <shaba@altlinux.org> 9.2.13-alt1
 - 9.2.13
 

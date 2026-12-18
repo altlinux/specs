@@ -2,7 +2,7 @@
 
 Name: proxmox-widget-toolkit
 Summary: ExtJS Helper Classes for Proxmox
-Version: 5.2.12
+Version: 5.2.24
 Release: alt1
 License: AGPL-3.0+
 Group: Development/Other
@@ -37,7 +37,7 @@ for various Proxmox projects.
 %build
 %install
 export PACKAGE=%name
-%makeinstall_std -C src
+%makeinstall_std -C src BUILD_VERSION=%version-%release BUILD_TIME="$SOURCE_DATE_EPOCH"
 
 #install dev files
 install -pD -m644 src/Toolkit.js %buildroot%_datadir/javascript/%name-dev/Toolkit.js
@@ -51,6 +51,12 @@ install -pD -m644 src/api-viewer/APIViewer.js %buildroot%_datadir/javascript/%na
 %_datadir/javascript/%name-dev
 
 %changelog
+* Tue Dec 15 2026 Sergey Konev <darisishe@altlinux.org> 5.2.24-alt1
+- 5.2.24.
+- Preserve ALT repository options and HTML escaping while merging upstream.
+- Adapt changelog links and history labels to ALT.
+- Include the RPM version and source timestamp in the UI cache key.
+
 * Thu Nov 05 2026 Alexey Shabalin <shaba@altlinux.org> 5.2.12-alt1
 - 5.2.12
 

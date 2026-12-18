@@ -2,7 +2,7 @@
 
 Name: pve-network
 Summary: PVE SDN package
-Version: 1.6.15
+Version: 1.6.16
 Release: alt1
 License: AGPL-3.0+
 Group: Development/Perl
@@ -80,6 +80,10 @@ make -C src test
 %_unitdir/dnsmasq@.service.d/00-dnsmasq-after-networking.conf
 
 %changelog
+* Tue Dec 15 2026 Sergey Konev <darisishe@altlinux.org> 1.6.16-alt1
+- 1.6.16.
+- Include upstream IPv6 exit node routing fix for mixed-family EVPN zones.
+
 * Fri Nov 27 2026 Sergey Konev <darisishe@altlinux.org> 1.6.15-alt1
 - 1.6.15.
 - Required compatible common and Rust SDN libraries.

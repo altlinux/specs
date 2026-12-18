@@ -3,7 +3,7 @@
 Name: pve-yew-mobile-gui
 Summary: Mobile Web UI to for the Proxmox Virtual Environment
 Version: 0.8.0
-Release: alt1
+Release: alt2
 License: AGPL-3.0-or-later
 Group: System/Servers
 Url: https://git.proxmox.com/
@@ -43,6 +43,9 @@ export BUILD_MODE=release
 %_datadir/%name
 
 %changelog
+* Tue Dec 15 2026 Sergey Konev <darisishe@altlinux.org> 0.8.0-alt2
+- Update the Proxmox Rust crates, Yew components and widget assets.
+
 * Tue Nov 10 2026 Sergey Konev <darisishe@altlinux.org> 0.8.0-alt1
 - 0.8.0
 

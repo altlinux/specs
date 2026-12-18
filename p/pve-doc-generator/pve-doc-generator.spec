@@ -3,7 +3,7 @@
 
 Name: pve-doc-generator
 Summary: Proxmox VE Documentation helpers
-Version: 9.2.13
+Version: 9.3.1
 Release: alt1
 License: AGPL-3.0+ and GFDL-1.3+
 Group: Documentation
@@ -16,7 +16,6 @@ ExclusiveArch: x86_64 aarch64 loongarch64
 Requires: asciidoc-a2x source-highlight xmlto
 
 BuildRequires: perl(JSON.pm)
-BuildRequires: pve-common pve-manager pve-firewall pve-ha-manager pve-container pve-qemu-server pve-guest-common proxmox-widget-toolkit-dev >= 5.2.10
 BuildRequires: asciidoc-a2x source-highlight
 
 %description
@@ -51,6 +50,11 @@ install -pD -m755 asciidoc-pve %buildroot%_bindir/asciidoc-pve
 %_datadir/pve-doc-generator
 
 %changelog
+* Tue Dec 15 2026 Sergey Konev <darisishe@altlinux.org> 9.3.1-alt1
+- 9.3.1.
+- Remove unused PVE build dependencies to break documentation build cycles.
+- Update the pveceph manual for ALT repositories and the kernel AES256K backport.
+
 * Thu Nov 05 2026 Alexey Shabalin <shaba@altlinux.org> 9.2.13-alt1
 - 9.2.13
 

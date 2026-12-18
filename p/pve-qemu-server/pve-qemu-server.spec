@@ -4,7 +4,7 @@
 
 Name: pve-qemu-server
 Summary: PVE Qemu Server Tools
-Version: 9.2.14
+Version: 9.2.24
 Release: alt1
 License: AGPL-3.0+
 Group: System/Servers
@@ -19,12 +19,16 @@ ExclusiveArch: x86_64 aarch64
 Provides: qemu-server = %EVR
 Obsoletes: qemu-server < %EVR
 
+Requires: pve-cluster >= 9.1.13 libpve-cluster-perl >= 9.1.10
+Requires: pve-guest-common >= 6.0.15 pve-storage >= 9.1.17
+Requires: pve-common >= 9.2.10
 Requires: socat genisoimage pve-qemu-system >= 11.1 swtpm swtpm-tools proxmox-websocket-tunnel dbus
 Requires: conntrack-tools python3-module-virt-firmware proxmox-termproxy >= 2.1.0
 Conflicts: pve-ha-manager < 4.0.1 pve-manager < 6.0.13
+BuildRequires: pve-cluster >= 9.1.13 libpve-cluster-perl >= 9.1.10
 BuildRequires: glib2-devel libjson-c-devel
-BuildRequires: pve-common >= 9.1.6 pve-guest-common >= 5.2.2 pve-firewall libpve-rs-perl >= 0.14.0
-BuildRequires: pve-doc-generator >= 6.2.5 pve-storage >= 9.1.13 pve-qemu-system >= 11.1 pve-network >= 0.8.3
+BuildRequires: pve-common >= 9.2.10 pve-guest-common >= 6.0.15 pve-firewall libpve-rs-perl >= 0.14.0
+BuildRequires: pve-doc-generator >= 6.2.5 pve-storage >= 9.1.17 pve-qemu-system >= 11.1 pve-network >= 0.8.3
 BuildRequires: perl(Term/ReadLine.pm) perl(IO/Multiplex.pm) perl(JSON.pm) perl(Time/HiRes.pm) perl(UUID.pm)
 BuildRequires: perl(Crypt/OpenSSL/Random.pm) perl(XML/LibXML.pm) perl(Digest/SHA.pm) perl(URI/Escape.pm)
 BuildRequires: perl(Class/MethodMaker.pm)
@@ -91,6 +95,10 @@ touch /run/qemu-server/force-legacy-cleanup \
 %perl_vendor_privlib/PVE/QemuMigrate/Helpers.pm
 
 %changelog
+* Tue Dec 15 2026 Sergey Konev <darisishe@altlinux.org> 9.2.24-alt1
+- 9.2.24.
+- Preserve the ALT block lock and VGA tests.
+
 * Tue Nov 03 2026 Alexey Shabalin <shaba@altlinux.org> 9.2.14-alt1
 - 9.2.14
 - Fixed ALT package names in firmware and VirGL diagnostics.

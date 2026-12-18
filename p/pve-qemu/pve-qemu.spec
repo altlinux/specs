@@ -14,7 +14,7 @@
 
 Name: pve-%rname
 Version: 11.1.3
-Release: alt1
+Release: alt2
 Epoch: 1
 Summary: QEMU CPU Emulator
 License: BSD-2-Clause AND BSD-3-Clause AND GPL-2.0-only AND GPL-2.0-or-later AND LGPL-2.1-or-later AND MIT
@@ -346,6 +346,9 @@ ln -sf ../AAVMF/AAVMF_VARS.fd %buildroot%_datadir/pve-edk2-firmware/AAVMF_VARS.f
 %_man8dir/qemu-nbd.8*
 
 %changelog
+* Tue Dec 15 2026 Sergey Konev <darisishe@altlinux.org> 1:11.1.3-alt2
+- Update Proxmox patches to 11.1.3-4 and include the loadstate failure fix.
+
 * Thu Nov 05 2026 Alexey Shabalin <shaba@altlinux.org> 1:11.1.3-alt1
 - 11.1.3-1 (Fixes: CVE-2026-16271, CVE-2026-77913, CVE-2026-84788, CVE-2026-84788,
    CVE-2026-66900, CVE-2026-66899, CVE-2026-12080, CVE-2026-93834, CVE-2026-17588,

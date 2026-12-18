@@ -3,7 +3,7 @@
 Name: pve-http-server
 Summary: Proxmox Asynchrounous HTTP Server Implementation
 Version: 6.0.7
-Release: alt1
+Release: alt2
 License: AGPL-3.0+
 Group: Development/Perl
 Url: https://www.proxmox.com
@@ -47,6 +47,9 @@ This package is used as base to implement the REST API in all perl based
 %perl_vendor_privlib/PVE/*
 
 %changelog
+* Tue Dec 15 2026 Sergey Konev <darisishe@altlinux.org> 6.0.7-alt2
+- Merge upstream upload, streaming response and timeout fixes.
+
 * Tue Nov 10 2026 Sergey Konev <darisishe@altlinux.org> 6.0.7-alt1
 - 6.0.7
 

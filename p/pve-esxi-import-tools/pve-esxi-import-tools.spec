@@ -4,7 +4,7 @@
 Name: pve-esxi-import-tools
 Summary: Tools to allow importing VMs from ESXi hosts
 Version: 1.0.1
-Release: alt2
+Release: alt3
 License: AGPL-3.0+
 Group: System/Servers
 Url: https://git.proxmox.com/?p=pve-esxi-import-tools.git
@@ -23,7 +23,6 @@ BuildRequires: pkgconfig(openssl)
 BuildRequires: /proc
 BuildRequires: clang
 BuildRequires: clang-devel
-BuildRequires: cargo-vendor-checksum
 BuildRequires: diffstat
 BuildRequires: python3-module-pyvmomi >= 8
 
@@ -42,11 +41,6 @@ to query the list of VMs and datastores.
 sed -i 's!include /usr/share/dpkg/default.mk!#include /usr/share/dpkg/default.mk!' Makefile
 sed -i 's!CARGO_BUILD_ARGS += --release!CARGO_BUILD_ARGS += --release --offline!' Makefile
 sed -i 's!install: $(BINARY) $(SCRIPT) .lint-incremental!install: $(BINARY) $(SCRIPT)!' Makefile
-%ifarch aarch64
-sed -i 's/mut i8/mut u8/' vendor/proxmox-sys/src/fs/dir.rs
-# Checksum update for patched files
-cargo-vendor-checksum --vendor vendor -f proxmox-sys/src/fs/dir.rs
-%endif
 
 %build
 export REPOID=alt
@@ -61,6 +55,9 @@ export BUILD_MODE=release
 %_libexecdir/%name
 
 %changelog
+* Tue Dec 15 2026 Sergey Konev <darisishe@altlinux.org> 1.0.1-alt3
+- Update from upstream and use the ALT Proxmox Rust crates.
+
 * Wed Jun 10 2026 Sergey Konev <darisishe@altlinux.org> 1.0.1-alt2
 - Use proxmox-fuse 3
 

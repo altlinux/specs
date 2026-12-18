@@ -3,7 +3,7 @@
 
 Name: proxmox-firewall
 Summary: Proxmox VE nftables firewall
-Version: 1.2.4
+Version: 1.2.7
 Release: alt1
 License: AGPL-3.0+
 Group: System/Servers
@@ -73,6 +73,10 @@ install -pD -m0644 proxmox-firewall-data/data/ethertypes.json \
 %_datadir/proxmox-firewall/data/*.json
 
 %changelog
+* Tue Dec 15 2026 Sergey Konev <darisishe@altlinux.org> 1.2.7-alt1
+- 1.2.7.
+- Refresh the vendored Proxmox and SDN crates.
+
 * Tue Nov 10 2026 Sergey Konev <darisishe@altlinux.org> 1.2.4-alt1
 - 1.2.4
 - Package the firewall name databases.

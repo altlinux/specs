@@ -3,14 +3,14 @@
 
 Name: pve-cluster
 Summary: Cluster Infrastructure for PVE
-Version: 9.1.9
+Version: 9.1.18
 Release: alt1
 License: AGPL-3.0+
 Group: System/Servers
 Url: https://git.proxmox.com/
 
 ExclusiveArch: x86_64 aarch64 loongarch64
-Requires: pve-common >= 9.2.7
+Requires: pve-common >= 9.2.10
 Requires: chrony ntpdate corosync fuse rrd-cached >= 1.7.2-alt3 ksmtuned openvswitch
 Requires: sqlite3 vixie-cron faketime tzdata openssh-server openssh-clients
 
@@ -20,12 +20,12 @@ Patch: %name-%version.patch
 Source3: %name.filetrigger
 
 BuildRequires(pre): rpm-macros-systemd
-BuildRequires: pve-common >= 9.2.7 libcheck-devel xmlto
+BuildRequires: pve-common >= 9.2.10 libcheck-devel xmlto
 %if_without bootstrap
 BuildRequires: pve-doc-generator
 %endif
-BuildRequires: pve-apiclient pve-access-control
-BuildRequires: libpve-rs-perl >= 0.16.0
+BuildRequires: pve-apiclient
+BuildRequires: libpve-rs-perl >= 0.16.3
 BuildRequires: pkgconfig(libcpg) pkgconfig(libcpg) pkgconfig(libcmap) pkgconfig(libquorum) pkgconfig(libqb) pkgconfig(glib-2.0) pkgconfig(fuse) pkgconfig(sqlite3) pkgconfig(librrd)
 BuildRequires: perl(ExtUtils/Embed.pm) perl(Term/ReadLine.pm) perl(Digest/HMAC_SHA1.pm) perl(XML/Parser.pm) perl(RRDs.pm)
 BuildRequires: perl(Crypt/OpenSSL/Random.pm) perl(Crypt/OpenSSL/RSA.pm) perl(Net/SSLeay.pm)
@@ -49,7 +49,7 @@ This package contains various cluster-related perl modules.
 %package -n libpve-cluster-api-perl
 Summary: Proxmox Virtual Environment cluster Perl API modules.
 Group: Development/Perl
-Requires: openssl rsync
+Requires: openssl rsync perl(PVE/RPCEnvironment.pm)
 
 %description -n libpve-cluster-api-perl
 %summary.
@@ -58,7 +58,8 @@ This package contains the API2 endpoints and CLI binary 'pvecm'.
 %package -n libpve-notify-perl
 Summary: Proxmox Virtual Environment cluster PVE::Notify module
 Group: Development/Perl
-Requires: libpve-rs-perl >= 0.16.0
+Requires: libpve-rs-perl >= 0.16.3
+Requires: pve-notify-worker
 
 %description -n libpve-notify-perl
 %summary.
@@ -188,6 +189,12 @@ fi
 %perl_vendor_privlib/PVE/Notify.pm
 
 %changelog
+* Wed Dec 16 2026 Sergey Konev <darisishe@altlinux.org> 9.1.18-alt1
+- 9.1.18.
+- Require the worker that processes the notification queue.
+- Load PVE::RPCEnvironment at run time to break the build dependency cycle
+  with pve-access-control.
+
 * Tue Nov 10 2026 Sergey Konev <darisishe@altlinux.org> 9.1.9-alt1
 - 9.1.9
 - Combine duplicate triggerpostun scripts for RPM compatibility.

@@ -3,7 +3,7 @@
 
 Name: proxmox-perl-rs
 Version: 0.4.4
-Release: alt1
+Release: alt2
 Summary: PVE and PMG common parts which have been ported to Rust
 License: AGPL-3.0+
 Group: Development/Other
@@ -19,7 +19,6 @@ ExclusiveArch: x86_64 aarch64 loongarch64
 BuildRequires(pre): rpm-macros-rust
 BuildRequires: rpm-build-rust clang-devel perl-devel
 BuildRequires: libssl-devel libacl-devel libuuid-devel libnettle-devel
-BuildRequires: cargo-vendor-checksum
 BuildRequires: gcc-c++ libapt-devel libsystemd-devel
 BuildRequires: proxmox-frr-templates >= 0.1.3
 %if_with check
@@ -48,7 +47,7 @@ Conflicts: libpve-notify-perl < 9.1.9
 
 %package -n libpve-rs-perl
 Summary: PVE parts which have been ported to Rust
-Version: 0.16.8
+Version: 0.16.9
 Group: Development/Other
 Requires: rpm
 Provides: pve-perl-rs = %EVR
@@ -63,7 +62,7 @@ Conflicts: pve-network < 1.6.12
 
 %package -n libpmg-rs-perl
 Summary: Components of Proxmox Mail Gateway which have been ported to Rust
-Version: 0.8.5
+Version: 0.8.6
 Group: Development/Other
 Provides: pmg-perl-rs = %EVR
 Provides: pmg-rs-perl = %EVR
@@ -74,15 +73,6 @@ Provides: pmg-rs-perl = %EVR
 %prep
 %setup
 %patch -p1
-pushd pve-rs
-sed -i 's/PL_use_safe_putenv = on ? TRUE : FALSE;//' vendor/perlmod/src/glue.c
-cargo-vendor-checksum --vendor vendor -f perlmod/src/glue.c
-%ifarch aarch64
-sed -i 's/mut i8/mut u8/' vendor/proxmox-sys/src/fs/dir.rs
-# Checksum update for patched files
-cargo-vendor-checksum --vendor vendor -f proxmox-sys/src/fs/dir.rs
-%endif
-popd
 
 %build
 export BUILD_MODE=release
@@ -148,6 +138,12 @@ BUILD_MODE=release RUSTFLAGS="-L/usr/lib64/perl5/CORE -lperl" make check
 
 
 %changelog
+* Tue Dec 15 2026 Sergey Konev <darisishe@altlinux.org> 0.4.4-alt2
+- Update libpve-rs-perl to 0.16.9 and perlmod to 0.15.0.
+- Refresh the vendored Proxmox crates from Gitea.
+- Read APT-RPM transactions from apt-log, including rotated XZ logs.
+- Drop obsolete perlmod and aarch64 source substitutions.
+
 * Fri Nov 27 2026 Sergey Konev <darisishe@altlinux.org> 0.4.4-alt1
 - Update libproxmox-rs-perl to 0.4.4 and libpve-rs-perl to 0.16.8.
 - Update vendored Gitea dependencies, including proxmox-notify 3 and RPM cache fixes.

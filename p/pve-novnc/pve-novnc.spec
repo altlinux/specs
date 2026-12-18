@@ -3,7 +3,7 @@
 
 Name: pve-%sname
 Summary: HTML5 VNC client
-Version: 1.7.0.2
+Version: 1.7.0.3
 Release: alt1
 License: Apache-2.0 and BSD-3-Clause and MPL-2.0
 Group: Networking/WWW
@@ -49,6 +49,10 @@ sed -i -re 's/\[% token %\]/{{ CSRFPreventionToken }}/g' %buildroot%_datadir/%pn
 %_datadir/%pname
 
 %changelog
+* Tue Dec 15 2026 Sergey Konev <darisishe@altlinux.org> 1.7.0.3-alt1
+- Update to 1.7.0-3.
+- Validate console query parameters and keep websocket connections on the page origin.
+
 * Mon Jul 13 2026 Sergey Konev <darisishe@altlinux.org> 1.7.0.2-alt1
 - 1.7.0-2
 - Add Handlebars index template for PDM

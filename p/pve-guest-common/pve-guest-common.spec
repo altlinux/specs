@@ -3,7 +3,7 @@
 
 Name: pve-guest-common
 Summary: PVE common guest-related modules
-Version: 6.0.8
+Version: 6.0.15
 Release: alt1
 License: AGPL-3.0+
 Group: Development/Perl
@@ -24,15 +24,18 @@ Conflicts: pve-http-server < 5.0.2
 
 Requires: libpve-cluster-perl >= 8.1.0
 Requires: pve-access-control
-Requires: pve-cluster
-Requires: pve-common >= 9.2.6
+Requires: pve-cluster >= 9.1.11
+Requires: pve-common >= 9.2.12
 Requires: pve-storage >= 8.3.4
 Requires: proxmox-websocket-tunnel
 
 BuildRequires: libpve-cluster-perl >= 8.1.0
-BuildRequires: pve-cluster
-BuildRequires: pve-common >= 9.2.6
+BuildRequires: pve-cluster >= 9.1.11
+BuildRequires: pve-common >= 9.2.12
 BuildRequires: pve-storage >= 8.3.4
+%if_enabled check
+BuildRequires: perl(Test/MockModule.pm) perl(Test/More.pm)
+%endif
 
 %description
 This package contains a common code base used by pve-container and qemu-server
@@ -43,11 +46,20 @@ This package contains a common code base used by pve-container and qemu-server
 %install
 %makeinstall_std -C src
 
+%check
+%if_enabled check
+%make -C src check
+%endif
+
 %files
 %doc debian/copyright
 %perl_vendor_privlib/PVE/*
 
 %changelog
+* Tue Dec 15 2026 Sergey Konev <darisishe@altlinux.org> 6.0.15-alt1
+- 6.0.15.
+- Run guest configuration and identity tests during the build.
+
 * Tue Nov 10 2026 Sergey Konev <darisishe@altlinux.org> 6.0.8-alt1
 - 6.0.8
 

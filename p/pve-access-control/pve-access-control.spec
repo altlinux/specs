@@ -7,7 +7,7 @@
 
 Name: pve-access-control
 Summary: PVE access control library
-Version: 9.2.0
+Version: 9.2.4
 Release: alt1
 License: AGPL-3.0+
 Group: Development/Perl
@@ -22,10 +22,11 @@ Provides: perl-%name = %EVR
 Provides: libpve-access-control = %EVR
 
 Requires: perl(HTTP/Status.pm)
-Requires: pve-common >= 9.2.7-alt1
+Requires: pve-common >= 9.2.10
+Requires: libpve-cluster-perl >= 9.1.11
 
 BuildRequires: pve-doc-generator
-BuildRequires: pve-common >= 9.2.7-alt1
+BuildRequires: pve-common >= 9.2.10
 BuildRequires: perl(MIME/Base32.pm) perl(MIME/Base64.pm) perl(Digest/SHA.pm)
 BuildRequires: perl(Encode.pm)
 BuildRequires: perl(Crypt/OpenSSL/Random.pm) perl(Crypt/OpenSSL/RSA.pm)
@@ -91,6 +92,10 @@ control function used by Proxmox VE.
 %_datadir/zsh/vendor-completions/_pveum
 
 %changelog
+* Tue Dec 15 2026 Sergey Konev <darisishe@altlinux.org> 9.2.4-alt1
+- 9.2.4.
+- Preserve UTF-8 ticket handling, token normalization and audit logging on ALT.
+
 * Thu Nov 05 2026 Alexey Shabalin <shaba@altlinux.org> 9.2.0-alt1
 - 9.2.0
 - Fixed UTF-8 user configuration, nested ACLs and API token identifiers.

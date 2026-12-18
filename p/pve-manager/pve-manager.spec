@@ -5,12 +5,12 @@
 %add_findreq_skiplist %perl_vendor_privlib/PVE/Status/InfluxDB.pm
 %add_findreq_skiplist %perl_vendor_privlib/PVE/Jobs.pm
 
-%define ver_major 9.2
-%define ver_minor 26
+%define ver_major 9.3
+%define ver_minor 1
 Name: pve-manager
 Summary: The Proxmox Virtual Environment
 Version: %ver_major.%ver_minor
-Release: alt3
+Release: alt1
 License: AGPL-3.0+ and GPLv3 and MIT and OFL-1.1
 Group: System/Servers
 Url: https://git.proxmox.com/
@@ -21,22 +21,18 @@ ExclusiveArch: x86_64 aarch64
 BuildRequires(pre): rpm-macros-systemd
 BuildRequires(pre): rpm-macros-javascript
 
+Requires: apt-log >= 0.1-alt3
 Requires: cstream lzop zstd wget schedutils gdisk hdparm rsync pciutils
 Requires: perl-LWP-Protocol-https
-Requires: pve-common >= 9.2.7-alt1 pve-guest-common >= 5.1.4
-Requires: pve-storage >= 9.1.15 pve-cluster >= 9.1.6-alt2
-Requires: libpve-cluster-perl >= 9.1.6 libpve-cluster-api-perl >= 9.1.8
-Requires: pve-access-control >= 9.2.0 pve-http-server >= 6.0.3
-Requires: pve-network >= 1.6.5 libpve-notify-perl >= 8.1.0
+Requires: libpve-manager-perl = %version-%release
 Requires: pve-vncterm >= 1.9.2 pve-novnc >= 1.6.0.4 pve-spiceterm pve-xtermjs >= 4.7.1 pve-yew-mobile-gui >= 0.5.1 pve-acme
-Requires: pve-container >= 6.1.6 pve-firewall proxmox-firewall pve-ha-manager >= 5.2.5 pve-qemu-server >= 9.1.13 pve-i18n >= 3.2.0
-Requires: pve-docs
+Requires: proxmox-firewall >= 1.2.6 pve-i18n >= 3.2.0
+Requires: pve-docs >= 9.2.21
+Requires: pve-notify-worker
 Requires: pve-apiclient >= 3.4.2 proxmox-termproxy >= 2.1.0
-Requires: proxmox-widget-toolkit >= 5.2.6 proxmox-mini-journalreader >= 1.7.0
+Requires: proxmox-widget-toolkit >= 5.2.24 proxmox-mini-journalreader >= 1.7.0
 Requires: fonts-font-awesome fonts-otf-fontawesome fonts-font-logos javascript-extjs >= 7.0.0 javascript-qrcodejs
-Requires: libproxmox-rs-perl >= 0.4 libpve-rs-perl >= 0.15.3
 Requires: perl-Net-SSLeay perl-Term-ReadLine-Gnu
-Requires: librados2-perl >= 1.3.1
 Requires: sequoia-sqv
 
 Source: %name-%version.tar
@@ -47,15 +43,15 @@ Source9: basealt_logo-128.png
 
 Source10: sencha-touch.tgz
 
-BuildRequires: pve-doc-generator >= 9.2.8 xmlto perl-Pod-Parser
-BuildRequires: pve-storage >= 9.1.9 pve-cluster >= 9.1.6-alt2
-BuildRequires: pve-common >= 9.2.7-alt1 pve-guest-common >= 5.1.4
-BuildRequires: libpve-cluster-perl >= 9.1.6-alt2 libpve-cluster-api-perl >= 9.1.8
-BuildRequires: pve-container >= 5.1.1 pve-qemu-server >= 9.1.13
-BuildRequires: pve-network >= 1.5.0 libpve-notify-perl
-BuildRequires: libproxmox-rs-perl >= 0.3.4 libpve-rs-perl >= 0.14.0
-BuildRequires: pve-acme pve-http-server >= 6.0.3 pve-access-control >= 9.2.0-alt1
-BuildRequires: proxmox-widget-toolkit >= 4.3.0
+BuildRequires: pve-doc-generator >= 9.3.1-alt1 xmlto perl-Pod-Parser
+BuildRequires: pve-storage >= 9.1.24 pve-cluster >= 9.1.13
+BuildRequires: pve-common >= 9.2.15 pve-guest-common >= 6.0.13
+BuildRequires: libpve-cluster-perl >= 9.1.11 libpve-cluster-api-perl >= 9.1.8
+BuildRequires: pve-container >= 6.1.25 pve-qemu-server >= 9.2.21
+BuildRequires: pve-network >= 1.6.11 libpve-notify-perl
+BuildRequires: libproxmox-rs-perl >= 0.4.4-alt2 libpve-rs-perl >= 0.16.9
+BuildRequires: pve-acme pve-http-server >= 6.0.6 pve-access-control >= 9.2.3
+BuildRequires: proxmox-widget-toolkit >= 5.2.24
 BuildRequires: perl(AptPkg/Cache.pm) perl(File/ReadBackwards.pm) perl(Template.pm) perl(Net/DNS/Resolver.pm)
 BuildRequires: unzip gnupg
 BuildRequires: update-kernel
@@ -67,6 +63,23 @@ BuildRequires: perl(Text/Balanced.pm)
 
 %description
 This package contains the PVE management tools
+
+# The documentation generator needs the Perl API without the web UI and its help files.
+%package -n libpve-manager-perl
+Summary: Perl modules for the PVE management API and command line tools
+Group: Development/Perl
+Conflicts: pve-manager < 9.3.1-alt1
+Requires: pve-common >= 9.2.15 pve-guest-common >= 6.0.13
+Requires: pve-storage >= 9.1.24 pve-cluster >= 9.1.13
+Requires: libpve-cluster-perl >= 9.1.11 libpve-cluster-api-perl >= 9.1.8
+Requires: pve-access-control >= 9.2.3 pve-http-server >= 6.0.6
+Requires: pve-network >= 1.6.11 libpve-notify-perl >= 9.1.12
+Requires: pve-container >= 6.1.25 pve-firewall pve-ha-manager >= 5.2.7 pve-qemu-server >= 9.2.21
+Requires: libproxmox-rs-perl >= 0.4.4-alt2 libpve-rs-perl >= 0.16.9
+Requires: librados2-perl >= 1.3.1
+
+%description -n libpve-manager-perl
+Perl modules implementing the PVE management API, services and CLI.
 
 %prep
 %setup
@@ -154,7 +167,7 @@ fi
 
 %check
 %if_enabled check
-%make -C test test-pveproxy-utf8 test-tasks-utf8
+%make -C test test-pveproxy-utf8 test-tasks-utf8 test-apt-repository-schema test-report-alt
 %endif
 
 %files
@@ -178,6 +191,15 @@ fi
 %config %_sysconfdir/modprobe.d/pve-blacklist.conf
 %_tmpfilesdir/%name.conf
 %_bindir/*
+%_datadir/%name
+%_localstatedir/%name
+%_localstatedir/vz
+%attr(0770,root,www-data) %_logdir/pveproxy
+%_man1dir/*
+%_man8dir/*
+%_jsdir/sencha-touch
+
+%files -n libpve-manager-perl
 %perl_vendor_privlib/PVE/*.pm
 %perl_vendor_privlib/PVE/API2/*.pm
 %perl_vendor_privlib/PVE/API2/Hardware
@@ -190,15 +212,15 @@ fi
 %perl_vendor_privlib/PVE/Jobs
 %perl_vendor_privlib/PVE/Service
 %perl_vendor_privlib/PVE/Status
-%_datadir/%name
-%_localstatedir/%name
-%_localstatedir/vz
-%attr(0770,root,www-data) %_logdir/pveproxy
-%_man1dir/*
-%_man8dir/*
-%_jsdir/sencha-touch
 
 %changelog
+* Wed Dec 16 2026 Sergey Konev <darisishe@altlinux.org> 9.3.1-alt1
+- 9.3.1.
+- Use apt-log for the node package history and report APT-RPM hold rules.
+- Require the notification queue worker and the updated PVE stack.
+- Split the Perl modules into libpve-manager-perl for API documentation builds.
+- Use the configured ALT repositories in the Ceph installation wizard.
+
 * Fri Nov 27 2026 Sergey Konev <darisishe@altlinux.org> 9.2.26-alt3
 - Accepted RPM repositories in the APT API response schema.
 - Accepted RPM package names in the changelog API.
