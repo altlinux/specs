@@ -17,6 +17,10 @@
 %define libtextautogenerateollamacloud libtextautogenerateollamacloud%sover
 %define libtextautogenerateollamacommon libtextautogenerateollamacommon%sover
 %define libtextautogenerateollamaonline libtextautogenerateollamaonline%sover
+%define libkokoroinstalltexttospeech libkokoroinstalltexttospeech%sover
+%define libkokorotexttospeech libkokorotexttospeech%sover
+%define libspeechtotextwhisper libspeechtotextwhisper%sover
+%define libspeechtotextwhisperinstall libspeechtotextwhisperinstall%sover
 %define rccopy_sover 0
 %define libtextutils_cmark_rc_copy libtextutils-cmark-rc-copy%rccopy_sover
 %define mcp_sover 0
@@ -29,8 +33,8 @@
 %define libtextautogenerateplugincommon libtextautogenerateplugincommon%sover
 
 Name: kf6-%rname
-Version: 2.1.2
-Release: alt3
+Version: 2.3.0
+Release: alt1
 %K6init no_altplace
 
 Group: System/Libraries
@@ -41,6 +45,7 @@ License: CC0-1.0 AND LGPL-2.0-or-later AND GPL-2.0-or-later AND BSD-3-Clause
 Source: %rname-%version.tar
 
 BuildRequires(pre): rpm-build-kf6
+BuildRequires: rpm-build-python3
 BuildRequires: qt6-speech-devel qt6-tools-devel qt6-declarative-devel
 BuildRequires: extra-cmake-modules
 BuildRequires: kf6-karchive-devel kf6-kcoreaddons-devel kf6-ki18n-devel kf6-kxmlgui-devel kf6-kio-devel
@@ -233,6 +238,34 @@ Requires: %name-common >= %EVR
 %description -n %libkf6textautogeneratetextmcpprotocolcore
 %name library
 
+%package -n %libkokoroinstalltexttospeech
+Summary: %name library
+Group: System/Libraries
+Requires: %name-common >= %EVR
+%description -n %libkokoroinstalltexttospeech
+%name library
+
+%package -n %libkokorotexttospeech
+Summary: %name library
+Group: System/Libraries
+Requires: %name-common >= %EVR
+%description -n %libkokorotexttospeech
+%name library
+
+%package -n %libspeechtotextwhisper
+Summary: %name library
+Group: System/Libraries
+Requires: %name-common >= %EVR
+%description -n %libspeechtotextwhisper
+%name library
+
+%package -n %libspeechtotextwhisperinstall
+Summary: %name library
+Group: System/Libraries
+Requires: %name-common >= %EVR
+%description -n %libspeechtotextwhisperinstall
+%name library
+
 %package devel
 Summary: Development files for %name
 Group: Development/KDE and QT
@@ -267,11 +300,25 @@ done
 %_datadir/qlogging-categories6/*.*categories
 
 %files
+%_K6bin/*_helper*
 %_K6plug/kf6/translator/
 %_K6plug/kf6/speechtotext/
 %_K6plug/kf6/textautogeneratetext/
+%_K6plug/texttospeech/
 %_K6cfg/*text*
 
+%files -n %libkokoroinstalltexttospeech
+%_K6lib/libkokoroinstalltexttospeech.so.%sover
+%_K6lib/libkokoroinstalltexttospeech.so.*
+%files -n %libkokorotexttospeech
+%_K6lib/libkokorotexttospeech.so.%sover
+%_K6lib/libkokorotexttospeech.so.*
+%files -n %libspeechtotextwhisper
+%_K6lib/libspeechtotextwhisper.so.%sover
+%_K6lib/libspeechtotextwhisper.so.*
+%files -n %libspeechtotextwhisperinstall
+%_K6lib/libspeechtotextwhisperinstall.so.%sover
+%_K6lib/libspeechtotextwhisperinstall.so.*
 %files -n %libkf6textautogeneratetextmcpprotocolcore
 %_K6lib/libKF6TextAutoGenerateTextMcpProtocolCore.so.%sover
 %_K6lib/libKF6TextAutoGenerateTextMcpProtocolCore.so.*
@@ -356,6 +403,9 @@ done
 #%_K6archdata/mkspecs/modules/qt_?ext*.pri
 
 %changelog
+* Tue Dec 15 2026 Sergey V Turchin <zerg@altlinux.org> 2.3.0-alt1
+- new version
+
 * Wed Oct 07 2026 Sergey V Turchin <zerg@altlinux.org> 2.1.2-alt3
 - update requires
 
