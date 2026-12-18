@@ -2,7 +2,7 @@
 %def_enable check
 
 Name: python3-module-%pypi_name
-Version: 7.0.1
+Version: 8.0.0
 Release: alt1
 
 Summary: A Python 3 wrapper for the mediainfo library
@@ -18,7 +18,7 @@ BuildArch: noarch
 
 Requires: libmediainfo
 
-%define python3_ver 3.9
+%define python3_ver 3.11
 
 BuildRequires(pre): rpm-build-python3
 BuildRequires: python3-devel >= %python3_ver python3(wheel) python3(pdm.backend)
@@ -47,6 +47,9 @@ This Python3 module provides a wrapper around the MediaInfo library.
 
 
 %changelog
+* Fri Dec 18 2026 Yuri N. Sedunov <aris@altlinux.org> 8.0.0-alt1
+- 8.0.0
+
 * Wed Feb 12 2025 Yuri N. Sedunov <aris@altlinux.org> 7.0.1-alt1
 - 7.0.1
 
