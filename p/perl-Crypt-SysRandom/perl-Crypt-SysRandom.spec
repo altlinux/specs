@@ -1,7 +1,7 @@
 %define _unpackaged_files_terminate_build 1
 %define dist Crypt-SysRandom
 Name: perl-%dist
-Version: 0.008
+Version: 0.009
 Release: alt1
 
 Summary: Perl interface to system randomness
@@ -36,6 +36,9 @@ cryptographically random data from the system.
 %perl_vendor_privlib/Crypt/SysRandom.pm
 
 %changelog
+* Fri Dec 18 2026 Vitaly Lipatov <lav@altlinux.ru> 0.009-alt1
+- new version 0.009
+
 * Fri Dec 04 2026 Vitaly Lipatov <lav@altlinux.ru> 0.008-alt1
 - new version 0.008
 - drop obsolete -q option from %%setup.
