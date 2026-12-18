@@ -7,8 +7,8 @@
 %define libclient_name_with_vers %libclient_name-1
 
 Name: xfce4-session
-Version: 4.21.2
-Release: alt2
+Version: 4.21.3
+Release: alt1
 
 Summary: Session manager for Xfce desktop environment
 Summary (ru): Менеджер сессий для окружения рабочего стола Xfce
@@ -32,9 +32,10 @@ BuildRequires(pre): rpm-build-xfce4 xfce4-dev-tools
 BuildRequires(pre): meson rpm-macros-meson >= 1.3.1-alt1
 BuildRequires(pre): rpm-macros-systemd
 BuildRequires: libxfce4util-devel >= 4.21.0
-BuildRequires: libxfconf-devel >= 4.18.0
+BuildRequires: libxfconf-devel >= 4.20.0
 BuildRequires: libxfce4ui-gtk3-devel >= 4.21.0
-BuildRequires: libxfce4windowing-devel >= 4.19.2
+BuildRequires: libxfce4windowing-devel >= 4.20.0
+BuildRequires: libgtk+3-devel >= 3.24.52-alt2
 # For gdk-pixbuf-csource
 BuildRequires: libgdk-pixbuf-devel
 BuildRequires: libpolkit-devel
@@ -63,21 +64,6 @@ Conflicts: libxfce4windowing < 4.19.6
 %description -l ru
 Данный пакет содержит в себе менеджер сессий, используемый в окружении
 рабочего стола Xfce.
-
-%package wayland
-Summary: Wayland session for Xfce desktop environment
-Summary (ru): Сессия wayland для окружения рабочего стола Xfce
-Group: Graphical desktop/XFce
-Requires: %name = %EVR
-Requires: labwc-base
-Requires: xorg-xwayland
-
-%description wayland
-Wayland session for Xfce desktop environment.
-
-%description -l ru_RU.UTF-8 wayland
-Данный пакет содержит сессию Wayland для окружения рабочего
-стола Xfce.
 
 %package -n %libclient_name
 Summary: Xfce session management client library
@@ -149,11 +135,6 @@ Vala bindings for %libclient_name.
 %setup
 %patch -p1
 
-# Don't try to use new function from gtk-3.24.53:
-# code broken in the upstream.
-# See ALT bug #60916 for details.
-sed -r -i 's/have_xdg_toplevel_realize[[:blank:]]*=[[:blank:]]*.+$/have_xdg_toplevel_realize = false/' meson.build
-
 %build
 %meson \
 	-Dhost-os=linux \
@@ -197,10 +178,6 @@ sed 's|@LIBDIR@|%_libdir|' <%SOURCE6 > %buildroot%_sysconfdir/xdg/autostart/xfce
 %_user_unitdir/xfce4-session.target
 %_libdir/xfce4/session/xfce4-session-target-helper
 
-%files wayland
-%_datadir/wayland-sessions/xfce-wayland.desktop
-%_datadir/xfce4/labwc/
-
 %files -n %libclient_name
 %_libdir/%libclient_name_with_vers.so.%libclient_sover
 %_libdir/%libclient_name_with_vers.so.%libclient_sover.*
@@ -229,6 +206,11 @@ sed 's|@LIBDIR@|%_libdir|' <%SOURCE6 > %buildroot%_sysconfdir/xdg/autostart/xfce
 %endif
 
 %changelog
+* Thu Dec 17 2026 Mikhail Efremov <sem@altlinux.org> 4.21.3-alt1
+- Dropped workaround for libgtk+3-devel-3.24.52-alt1.
+- Dropped wayland subpackage.
+- Updated to 4.21.3.
+
 * Wed Oct 28 2026 Mikhail Efremov <sem@altlinux.org> 4.21.2-alt2
 - startxfce4: Don't try to create directory in /run/user.
 

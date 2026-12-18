@@ -1,5 +1,5 @@
 Name: xfce4-dev-tools
-Version: 4.21.3
+Version: 4.21.4
 Release: alt1
 
 Summary: Development tools for Xfce
@@ -36,7 +36,7 @@ This package is used to build Xfce packages to Sisyphus.
 
 %build
 %meson \
-	-Dcppcheck-cfg-prefix=%_datadir
+	-Dcppcheck-cfg-path="%_datadir/Cppcheck/cfg"
 
 %meson_build -v
 
@@ -56,6 +56,10 @@ This package is used to build Xfce packages to Sisyphus.
 %_man1dir/*
 
 %changelog
+* Wed Dec 16 2026 Mikhail Efremov <sem@altlinux.org> 4.21.4-alt1
+- Dropped obsoleted patch.
+- Updated to 4.21.4.
+
 * Mon Nov 23 2026 Mikhail Efremov <sem@altlinux.org> 4.21.3-alt1
 - Switched to meson build.
 - Updated to 4.21.3.

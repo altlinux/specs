@@ -1,7 +1,7 @@
 %define base thunar-volman
 Name: %base-plugin
-Version: 4.20.0
-Release: alt2
+Version: 4.21.0
+Release: alt1
 
 Summary: Thunar volume manager plugin
 Summary (ru): Дополнение Thunar для управления подключенными устройствами
@@ -15,7 +15,8 @@ Source: %base-%version.tar
 Patch: %base-%version-%release.patch
 
 BuildRequires(pre): rpm-build-xfce4 xfce4-dev-tools
-BuildRequires: libxfconf-devel libexo-gtk3-devel libxfce4ui-gtk3-devel libxfce4util-devel
+BuildRequires(pre): meson rpm-macros-meson >= 1.3.1-alt1
+BuildRequires: libxfconf-devel libxfce4ui-gtk3-devel >= 4.21.8 libxfce4util-devel
 BuildRequires: libgtk+3-devel libgudev-devel libnotify-devel
 
 Requires: gvfs
@@ -41,14 +42,13 @@ application and import the new pictures from your camera.
 %patch -p1
 
 %build
-%xfce4reconf
-%configure \
-    --enable-notifications \
-    --enable-debug=minimum
-%make_build
+%meson \
+	-Dnotifications=enabled
+
+%meson_build -v
 
 %install
-%makeinstall_std
+%meson_install
 %find_lang %base
 
 %files -f %base.lang
@@ -58,6 +58,10 @@ application and import the new pictures from your camera.
 %_desktopdir/*.desktop
 
 %changelog
+* Fri Dec 18 2026 Mikhail Efremov <sem@altlinux.org> 4.21.0-alt1
+- Switched to meson build.
+- Updated to 4.21.0.
+
 * Sun Oct 18 2026 Ajrat Makhmutov <rauty@altlinux.org> 4.20.0-alt2
 - Pass the disc to the default video disc player (Closes: 60822).
 

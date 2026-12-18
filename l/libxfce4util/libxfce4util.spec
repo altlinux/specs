@@ -3,7 +3,7 @@
 %def_enable docs
 
 Name: libxfce4util
-Version: 4.21.1
+Version: 4.21.2
 Release: alt1
 
 Summary: Utility library for the Xfce desktop environment
@@ -131,6 +131,9 @@ Vala bindings for %name.
 %endif
 
 %changelog
+* Wed Dec 16 2026 Mikhail Efremov <sem@altlinux.org> 4.21.2-alt1
+- Updated to 4.21.2.
+
 * Mon Nov 23 2026 Mikhail Efremov <sem@altlinux.org> 4.21.1-alt1
 - Updated to 4.21.1.
 

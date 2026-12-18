@@ -12,7 +12,7 @@
 %endif
 
 Name: thunar
-Version: 4.21.8
+Version: 4.21.9
 Release: alt1
 
 Summary: Thunar File Manager for the Xfce Desktop Environment
@@ -188,6 +188,9 @@ desktop-file-install --dir %buildroot%_desktopdir \
 %endif
 
 %changelog
+* Thu Dec 17 2026 Mikhail Efremov <sem@altlinux.org> 4.21.9-alt1
+- Updated to 4.21.9.
+
 * Sat Dec 12 2026 Mikhail Efremov <sem@altlinux.org> 4.21.8-alt1
 - Updated to 4.21.8.
 

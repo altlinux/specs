@@ -5,7 +5,7 @@
 %define gtk3_soname 4
 
 Name: xfce4-panel
-Version: 4.21.3
+Version: 4.21.4
 Release: alt1
 
 Summary: Panel for Xfce
@@ -19,7 +19,7 @@ Source: %name-%version.tar
 Patch: %name-%version-%release.patch
 Packager: Xfce Team <xfce@packages.altlinux.org>
 
-%define xfce_min_vers 4.18.0
+%define xfce_min_vers 4.20.0
 
 BuildRequires(pre): rpm-build-xfce4 >= 0.1.0 xfce4-dev-tools
 BuildRequires(pre): meson rpm-macros-meson >= 1.3.1-alt1
@@ -27,9 +27,9 @@ BuildRequires: libxfce4util-devel >= %xfce_min_vers
 BuildRequires: libxfce4ui-gtk3-devel >= 4.21.8
 BuildRequires: libgarcon-gtk3-devel >= %xfce_min_vers
 BuildRequires: libxfconf-devel >= %xfce_min_vers
-Buildrequires: libxfce4windowing-devel >= 4.20.1-alt1
+Buildrequires: libxfce4windowing-devel >= 4.21.0
 Buildrequires: libxfce4session-client-devel >= 4.21.2
-BuildRequires: libX11-devel libXext-devel libwnck3-devel
+BuildRequires: libX11-devel libwnck3-devel
 BuildRequires: libgtk+3-devel
 BuildRequires: libwayland-client-devel libgtk-layer-shell-devel
 BuildRequires: libdbusmenu-gtk3-devel
@@ -122,6 +122,7 @@ Vala bindings for libxfce4panel-gtk3.
 %prep
 %setup
 %patch -p1
+%xfce4_cleanup_version
 
 %build
 %meson \
@@ -177,6 +178,11 @@ Vala bindings for libxfce4panel-gtk3.
 %endif
 
 %changelog
+* Thu Dec 17 2026 Mikhail Efremov <sem@altlinux.org> 4.21.4-alt1
+- Patch from upstream:
+  + autohide: Fix possible division by zero during animation.
+- Updated to 4.21.4.
+
 * Mon Oct 12 2026 Mikhail Efremov <sem@altlinux.org> 4.21.3-alt1
 - Updated to 4.21.3.
 

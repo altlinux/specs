@@ -1,5 +1,5 @@
 Name: xfwl4
-Version: 4.21.1
+Version: 4.21.3
 Release: alt1
 
 Summary: Xfce's Wayland Compositor
@@ -33,6 +33,9 @@ BuildRequires: wayland-protocols
 BuildRequires: wlr-protocols
 
 Requires: xfce4-common
+
+Obsoletes: xfce4-session-wayland < 4.21.3-alt1
+Provides: xfce4-session-wayland = %EVR
 
 %define _unpackaged_files_terminate_build 1
 
@@ -94,9 +97,9 @@ rustflags = ["-Copt-level=2", "-Cdebuginfo=1"]
 [profile.release]
 strip = false
 
-[source."git+https://github.com/smithay/smithay?rev=0a29aecf9e07a2227712ab470b0ab0ee56752272"]
+[source."git+https://github.com/smithay/smithay?rev=c132890145517efe8a114767357afa392b7862dc"]
 git = "https://github.com/smithay/smithay"
-rev = "0a29aecf9e07a2227712ab470b0ab0ee56752272"
+rev = "c132890145517efe8a114767357afa392b7862dc"
 replace-with = "vendored-sources"
 EOF
 
@@ -104,7 +107,6 @@ EOF
 %meson \
 	--buildtype=release \
 	--debug \
-	-Degl=true \
 	-Dxwayland=true \
 	-Duse-system-gettext=true \
 	-Ddebug-rendering=false
@@ -119,11 +121,20 @@ EOF
 %files -f %name.lang
 %doc NEWS README.md CONTRIBUTING.md
 %_bindir/*
+%_iconsdir/hicolor/scalable/apps/*.svg
 %_datadir/wayland-sessions/%name.desktop
 %dir %_datadir/xfce4/%name/
 %config %_datadir/xfce4/%name/defaults
 
 %changelog
+* Fri Dec 18 2026 Mikhail Efremov <sem@altlinux.org> 4.21.3-alt1
+- Patches from upstream:
+  + Fix xdg-session toplevel pruning code
+  + Fix 32-bit x86 build
+  + Pin tabwin to all workspaces
+  + x11: honor initial workspace request
+- Updated to 4.21.3.
+
 * Tue Aug 11 2026 Mikhail Efremov <sem@altlinux.org> 4.21.1-alt1
 - Updated to 4.21.1.
 

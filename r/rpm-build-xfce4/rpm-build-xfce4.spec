@@ -1,5 +1,5 @@
 Name: rpm-build-xfce4
-Version: 0.7.0
+Version: 0.7.1
 Release: alt1
 
 Summary: comfort build environment for xfce4 and plugins
@@ -46,6 +46,9 @@ install -m644 %SOURCE0 %buildroot%_rpmmacrosdir/xfce4
 
 
 %changelog
+* Fri Dec 18 2026 Mikhail Efremov <sem@altlinux.org> 0.7.1-alt1
+- Fixed %%xfce4_cleanup_version macro.
+
 * Thu Nov 05 2026 Mikhail Efremov <sem@altlinux.org> 0.7.0-alt1
 - Don't rely on _priority_distbranch in macros
 

@@ -1,6 +1,6 @@
 Name: xfce4-power-manager
-Version: 4.21.1
-Release: alt2
+Version: 4.21.2
+Release: alt1
 Summary: Power management for the Xfce desktop environment
 Summary (ru_RU.UTF8): Утилита расширенного управления питанием для Xfce
 
@@ -15,11 +15,13 @@ Patch: %name-%version-%release.patch
 
 BuildRequires(pre): rpm-build-xfce4 >= 0.2.0-alt1 xfce4-dev-tools
 BuildRequires(pre): meson rpm-macros-meson >= 1.3.1-alt1
-BuildRequires: libxfce4util >= 4.19.4 libxfconf-devel libxfce4panel-gtk3-devel
+BuildRequires: libxfce4util >= 4.21.1 libxfconf-devel libxfce4panel-gtk3-devel
 BuildRequires: libxfce4ui-gtk3-devel >= 4.21.0
+BuildRequires: libxfce4windowing-devel >= 4.20.0
+BuildRequires: libxfce4session-client-devel >= 4.21.2
 BuildRequires: libX11-devel libXext-devel libXrandr-devel
-BuildRequires: libwayland-client-devel wayland-devel >= 1.20 wayland-protocols >= 1.25 wlr-protocols
-BuildRequires: libnotify-devel >= 0.7.8
+BuildRequires: libwayland-client-devel wayland-devel >= 1.22 wayland-protocols >= 1.45 wlr-protocols
+BuildRequires: libnotify-devel >= 0.8.3
 BuildRequires: libupower-devel
 BuildRequires: libpolkit-devel
 BuildRequires: gettext
@@ -30,6 +32,7 @@ Requires: upower
 Conflicts: xfce4-screensaver < 0.1.10-alt1
 
 %define _unpackaged_files_terminate_build 1
+%define _libexecdir %_prefix/libexec
 
 %description
 This software is a power manager for the Xfce desktop, Xfce power
@@ -64,8 +67,8 @@ applications to prevent automatic sleep actions via the power manager.
 %doc AUTHORS NEWS README.md
 %config %_sysconfdir/xdg/autostart/%name.desktop
 %_bindir/*
-%_sbindir/xfpm-power-backlight-helper
-%_sbindir/xfce4-pm-helper
+%_libexecdir/xfpm-power-backlight-helper
+%_libexecdir/xfce4-pm-helper
 %_libdir/xfce4/panel/plugins/*.so
 %_desktopdir/*.desktop
 %_iconsdir/hicolor/*/*/*.*
@@ -75,6 +78,9 @@ applications to prevent automatic sleep actions via the power manager.
 %_datadir/metainfo/*.xml
 
 %changelog
+* Fri Dec 18 2026 Mikhail Efremov <sem@altlinux.org> 4.21.2-alt1
+- Updated to 4.21.2.
+
 * Tue Sep 08 2026 Mikhail Efremov <sem@altlinux.org> 4.21.1-alt2
 - Fixed race in parallel build.
 

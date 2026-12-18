@@ -4,7 +4,7 @@
 %define soname 0
 
 Name: libxfce4windowing
-Version: 4.20.7
+Version: 4.21.0
 Release: alt1
 
 Summary: Xfce-related windowing concept abstraction library for X11 and Wayland
@@ -22,7 +22,7 @@ BuildRequires(pre): rpm-build-xfce4 xfce4-dev-tools
 BuildRequires(pre): meson rpm-macros-meson >= 1.3.1-alt1
 BuildRequires: xfce-wayland-protocols >= 0.1.0-alt3.g55dbf3e
 BuildRequires: libgtk+3-devel libgdk-pixbuf-devel
-BuildRequires: libX11-devel libwnck3-devel libdisplay-info-devel libXrandr-devel
+BuildRequires: libX11-devel libwnck3-devel libdisplay-info-devel libXrandr-devel libXext-devel
 BuildRequires: wayland-devel libwayland-client-devel wlr-protocols wayland-protocols
 %{?_enable_introspection:BuildRequires: gobject-introspection-devel libgtk+3-gir-devel}
 %{?_enable_vala:BuildRequires: vala-tools}
@@ -137,6 +137,9 @@ Vala bindings for %name.
 %endif 
 
 %changelog
+* Thu Dec 17 2026 Mikhail Efremov <sem@altlinux.org> 4.21.0-alt1
+- Updated to 4.21.0.
+
 * Tue Aug 11 2026 Mikhail Efremov <sem@altlinux.org> 4.20.7-alt1
 - Used system xfce-wayland-protocols.
 - Splitted out documentation to separate devel-doc subpackage.

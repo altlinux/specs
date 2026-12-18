@@ -1,6 +1,6 @@
 Name: xfce-wayland-protocols
 Version: 0.1.0
-Release: alt3.g55dbf3e
+Release: alt4.gc3fdcd6
 
 Summary: Wayland protocols that are private to the Xfce desktop environment
 License: MIT
@@ -42,6 +42,10 @@ protocols usually follow.
 %_datadir/xfce4/%name/
 
 %changelog
+* Thu Dec 17 2026 Mikhail Efremov <sem@altlinux.org> 0.1.0-alt4.gc3fdcd6
+- Packaged xfce-accessibility-private-v1.xml.
+- Updated to gc3fdcd6.
+
 * Mon Aug 10 2026 Mikhail Efremov <sem@altlinux.org> 0.1.0-alt3.g55dbf3e
 - Updated to g55dbf3e.
 

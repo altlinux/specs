@@ -1,5 +1,5 @@
 Name: xfce4-settings
-Version: 4.21.3
+Version: 4.21.4
 Release: alt1
 Summary: Settings Manager for Xfce
 Summary (ru_RU.UTF-8): Менеджер настроек Xfce
@@ -15,18 +15,16 @@ Source1: xfce4-fixkeyboard
 Source2: alt-ru.po
 Patch: %name-%version-%release.patch
 
-%def_enable upower
-
 BuildRequires(pre): rpm-build-xfce4 xfce4-dev-tools > 4.5
 BuildRequires(pre): meson rpm-macros-meson >= 1.3.1-alt1
-BuildRequires: libxfce4ui-gtk3-devel >= 4.21.9
-BuildRequires: libxfconf-devel >= 4.19.3 libgarcon-devel >= 4.18.0
-BuildRequires: xfce-wayland-protocols >= 0.1.0-alt3.g55dbf3e
+BuildRequires: libxfce4ui-gtk3-devel >= 4.21.10
+BuildRequires: libxfconf-devel >= 4.20.0 libgarcon-devel >= 4.20.0
+BuildRequires: xfce-wayland-protocols >= 0.1.0-alt4.gc3fdcd6
+BuildRequires: libxfce4session-client-devel >= 4.21.2
 BuildRequires: libX11-devel libXcursor-devel libXi-devel libXrandr-devel libnotify-devel libxklavier-devel
 BuildRequires: libxkbcommon-devel >= 1.6.0
 Buildrequires: libXext-devel
 BuildRequires: libwayland-client-devel wayland-devel >= 1.20 wlr-protocols libgtk-layer-shell-devel
-%{?_enable_upower:BuildRequires: libupower-devel >= 0.99.10}
 BuildRequires: libcolord-devel
 BuildRequires: xml-utils
 # For xfce4-compose-mail script
@@ -64,7 +62,6 @@ mv -f merged_ru.po po/ru.po
 	-Dx11=enabled \
 	-Dwayland=enabled \
 	-Dlibnotify=enabled \
-	%{subst_enable_meson_feature upower upower} \
 	-Dxcursor=enabled \
 	-Dxorg-libinput=enabled \
 	-Dlibxklavier=enabled \
@@ -93,6 +90,9 @@ install -pDm0755 %SOURCE1 %buildroot%_bindir/xfce4-fixkeyboard
 %_iconsdir/*/*/*/*.*
 
 %changelog
+* Thu Dec 17 2026 Mikhail Efremov <sem@altlinux.org> 4.21.4-alt1
+- Updated to 4.21.4.
+
 * Mon Aug 10 2026 Mikhail Efremov <sem@altlinux.org> 4.21.3-alt1
 - Updated to 4.21.3.
 

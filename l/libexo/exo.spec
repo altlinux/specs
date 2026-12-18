@@ -2,7 +2,7 @@
 %def_disable docs
 
 Name: lib%_name
-Version: 4.21.0
+Version: 4.21.1
 Release: alt1
 
 Summary: Extension library to Xfce
@@ -16,9 +16,9 @@ Vcs: https://gitlab.xfce.org/xfce/exo.git
 Source: %_name-%version.tar
 Patch: %_name-%version-%release.patch
 
-BuildRequires: rpm-build-xfce4  xfce4-dev-tools >= 4.15 libxfce4util-devel >= 4.17.2
-BuildRequires: libgtk+3-devel libxfce4ui-gtk3-devel
-BuildRequires: glib2-devel >= 2.66
+BuildRequires: rpm-build-xfce4  xfce4-dev-tools >= 4.15 libxfce4util-devel >= 4.20.0
+BuildRequires: libgtk+3-devel libxfce4ui-gtk3-devel >= 4.20.0
+BuildRequires: glib2-devel >= 2.80.0
 # NOTE: gtk-doc is required by build system even if docs are disabled.
 BuildRequires: gtk-doc
 
@@ -148,6 +148,9 @@ make check
 %endif
 
 %changelog
+* Thu Dec 17 2026 Mikhail Efremov <sem@altlinux.org> 4.21.1-alt1
+- Updated to 4.21.1.
+
 * Mon Jan 12 2026 Mikhail Efremov <sem@altlinux.org> 4.21.0-alt1
 - Added deprecation warning to description.
 - Updated to 4.21.0.

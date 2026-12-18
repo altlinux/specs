@@ -7,11 +7,11 @@
 # (at least for now).
 %def_disable gsettings
 
-%def_disable docs
+%def_enable docs
 
 Name: lib%_name
-Version: 4.21.2
-Release: alt2
+Version: 4.21.3
+Release: alt1
 
 Summary: Hierarchical configuration system for Xfce
 Summary (ru_RU.UTF-8): Система конфигурации Xfce
@@ -28,7 +28,7 @@ Patch: %_name-%version-%release.patch
 
 BuildRequires(pre): rpm-build-xfce4 >= 0.2.0 xfce4-dev-tools
 BuildRequires(pre): meson rpm-macros-meson >= 1.3.1-alt1
-BuildRequires: libxfce4util-devel >= 4.17.3
+BuildRequires: libxfce4util-devel >= 4.20.0
 BuildRequires: libgio-devel
 %{?_enable_introspection:BuildRequires: gobject-introspection-devel libxfce4util-gir-devel}
 %{?_enable_vala:BuildRequires: vala-tools libxfce4util-vala}
@@ -52,6 +52,17 @@ Requires: %name = %version-%release
 
 %description devel
 Header files for the %name library.
+
+%if_enabled docs
+%package devel-doc
+Summary: Development documentation for %name
+Group: Development/Documentation
+BuildArch: noarch
+Conflicts: %name-devel < %EVR
+
+%description devel-doc
+This package contains development documentation for %name.
+%endif
 
 %package -n %_name-utils
 Summary: Utils for Xfce configuration system
@@ -135,12 +146,14 @@ xvfb-run %meson_test
 %endif
 
 %files devel
-%if_enabled docs
-%doc %_datadir/gtk-doc/html/%_name
-%endif
 %_includedir/xfce4/xfconf-0
 %_pkgconfigdir/*.pc
 %_libdir/*.so
+
+%if_enabled docs
+%files devel-doc
+%doc %_datadir/gtk-doc/html/%_name
+%endif
 
 %files -n %_name-utils
 %_bindir/*
@@ -162,6 +175,10 @@ xvfb-run %meson_test
 %endif
 
 %changelog
+* Thu Dec 17 2026 Mikhail Efremov <sem@altlinux.org> 4.21.3-alt1
+- Added devel-doc subpackage.
+- Updated to 4.21.3.
+
 * Tue Sep 15 2026 Mikhail Efremov <sem@altlinux.org> 4.21.2-alt2
 - Fixed parallel build race on generated marshal and gdbus headers.
 

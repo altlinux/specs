@@ -1,7 +1,7 @@
 %def_enable videobackdrop
 
 Name: xfdesktop
-Version: 4.21.1
+Version: 4.21.2
 Release: alt1
 
 Summary: Desktop manager for the Xfce Desktop Environment
@@ -21,7 +21,7 @@ BuildRequires(pre): meson rpm-macros-meson >= 1.3.1-alt1
 BuildRequires: libthunar-devel libgarcon-devel libgarcon-gtk3-devel libxfce4panel-gtk3-devel
 BuildRequires: libxfce4ui-gtk3-devel >= 4.21.0
 BuildRequires: libxfce4util-devel
-BuildRequires: libxfconf-devel >= 4.19.3
+BuildRequires: libxfconf-devel >= 4.20.0
 BuildRequires: libxfce4windowing-devel >= 4.20.6
 Buildrequires: libxfce4session-client-devel >= 4.21.2
 BuildRequires: libX11-devel
@@ -86,6 +86,9 @@ fi
 %ghost %default_background
 
 %changelog
+* Thu Dec 17 2026 Mikhail Efremov <sem@altlinux.org> 4.21.2-alt1
+- Updated to 4.21.2.
+
 * Mon Oct 12 2026 Mikhail Efremov <sem@altlinux.org> 4.21.1-alt1
 - Updated to 4.21.1.
 

@@ -4,7 +4,7 @@
 %def_disable docs
 
 Name: tumbler
-Version: 4.21.1
+Version: 4.21.2
 Release: alt1
 
 Summary: A thumbnail D-Bus service
@@ -93,6 +93,9 @@ Development files and headers for %name
 %_pkgconfigdir/*.pc
 
 %changelog
+* Fri Dec 18 2026 Mikhail Efremov <sem@altlinux.org> 4.21.2-alt1
+- Updated to 4.21.2.
+
 * Tue Jan 13 2026 Mikhail Efremov <sem@altlinux.org> 4.21.1-alt1
 - Switched to meson build.
 - Updated to 4.21.1.

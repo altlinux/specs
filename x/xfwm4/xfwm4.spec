@@ -1,9 +1,11 @@
 Name: xfwm4
-Version: 4.20.0
-Release: alt2
+Version: 4.21.0
+Release: alt1
 
 %def_enable epoxy
 %def_enable xi2
+
+%define xfce_min_vers 4.20.0
 
 Summary: Window manager for Xfce
 Summary (ru_RU.UTF8): Менеджер окон для окружения рабочего стола Xfce
@@ -17,12 +19,20 @@ Source: %name-%version.tar
 Patch: %name-%version-%release.patch
 
 BuildRequires(pre): rpm-build-xfce4 xfce4-dev-tools
-BuildRequires: libxfce4util-devel libxfce4ui-gtk3-devel libxfconf-devel
+BuildRequires(pre): meson rpm-macros-meson >= 1.3.1-alt1
+BuildRequires: libxfce4util-devel >= %xfce_min_vers
+BuildRequires: libxfce4ui-gtk3-devel >= %xfce_min_vers
+BuildRequires: libxfconf-devel >= %xfce_min_vers
+BuildRequires: libxfce4windowing-devel >= 4.20.6
 
-BuildRequires: gnome-doc-utils xml-utils xsltproc
-BuildRequires: libXcomposite-devel libXdamage-devel libXext-devel libXrandr-devel libglade-devel
-BuildRequires: libstartup-notification-devel libwnck3-devel xorg-cf-files
-BuildRequires: libXinerama-devel libXpresent-devel libXres-devel
+BuildRequires: libX11-devel libXinerama-devel
+BuildRequires: libXres-devel libXext-devel
+BuildRequires: libstartup-notification-devel
+BuildRequires: libXrender-devel libXrandr-devel
+BuildRequires: libXpresent-devel
+BuildRequires: xorg-proto-devel
+BuildRequires: libXcomposite-devel libXdamage-devel libXfixes-devel
+
 # For svg support in the glib-compile-resources
 BuildRequires: librsvg
 %{?_enable_epoxy:BuildRequires: libepoxy-devel}
@@ -45,25 +55,21 @@ Xfce.
 %patch -p1
 
 %build
-%xfce4reconf
-%configure \
-	--disable-static \
-	--enable-maintainer-mode \
-	--enable-startup-notification \
-	--enable-randr \
-	--enable-render \
-	--enable-xsync \
-	--enable-xpresent \
-	--enable-compositor \
-	%{subst_enable epoxy} \
-	%{subst_enable xi2} \
-	--disable-silent-rules \
-	--enable-debug=minimum
+%meson \
+	-Dx11=enabled \
+	-Dstartup-notification=enabled \
+	-Drandr=enabled \
+	-Drender=enabled \
+	-Dxsync=enabled \
+	-Dxpresent=enabled \
+	-Dcompositor=enabled \
+	%{subst_enable_meson_feature epoxy epoxy} \
+	%{subst_enable_meson_feature xi2 xi2}
 
-%make_build
+%meson_build -v
 
 %install
-%makeinstall_std
+%meson_install
 %find_lang %name
 
 %files -f %name.lang
@@ -78,6 +84,10 @@ Xfce.
 %_libdir/xfce4/*
 
 %changelog
+* Thu Dec 17 2026 Mikhail Efremov <sem@altlinux.org> 4.21.0-alt1
+- Switched to meson build.
+- Updated to 4.21.0.
+
 * Thu Jan 22 2026 Mikhail Efremov <sem@altlinux.org> 4.20.0-alt2
 - Explicitly link against libxfce4utils.
 

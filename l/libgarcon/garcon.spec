@@ -2,10 +2,10 @@
 
 %def_without builtin_menu
 %def_enable introspection
-%def_disable docs
+%def_enable docs
 
 Name: lib%_name
-Version: 4.21.0
+Version: 4.21.1
 Release: alt1
 
 Summary: Implementation of the freedesktop.org menu specification
@@ -20,7 +20,7 @@ Patch: %name-%version-%release.patch
 
 BuildRequires(pre): rpm-build-xfce4 >= 0.1.0 xfce4-dev-tools
 BuildRequires(pre): meson rpm-macros-meson >= 1.3.1-alt1
-BuildRequires: libxfce4util-devel >= 4.18.0 libxfce4ui-gtk3-devel >= 4.21.0
+BuildRequires: libxfce4util-devel >= 4.20.0 libxfce4ui-gtk3-devel >= 4.21.0
 BuildRequires: glib2-devel
 BuildRequires: libgtk+3-devel
 %{?_enable_introspection:BuildRequires: gobject-introspection-devel libgtk+3-gir-devel libxfce4util-gir-devel libxfce4ui-gtk3-gir-devel}
@@ -221,6 +221,10 @@ rm -r %buildroot%_datadir/locale/uz@Latn/
 %endif
 
 %changelog
+* Thu Dec 17 2026 Mikhail Efremov <sem@altlinux.org> 4.21.1-alt1
+- Returned devel-doc subpackage.
+- Updated to 4.21.1.
+
 * Mon Jan 12 2026 Mikhail Efremov <sem@altlinux.org> 4.21.0-alt1
 - Enabled tests.
 - Replaced exo-utils with libxfce4ui-utils.

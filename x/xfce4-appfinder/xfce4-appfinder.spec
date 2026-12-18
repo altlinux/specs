@@ -1,5 +1,5 @@
 Name: xfce4-appfinder
-Version: 4.21.2
+Version: 4.21.3
 Release: alt1
 
 Summary: Application finder for the Xfce4 Desktop Environment
@@ -13,7 +13,7 @@ Vcs: https://gitlab.xfce.org/xfce/xfce4-appfinder.git
 Source: %name-%version.tar
 Patch: %name-%version-%release.patch
 
-%define xfce_min_vers 4.18.0
+%define xfce_min_vers 4.20.0
 
 BuildRequires(pre): rpm-build-xfce4 xfce4-dev-tools
 BuildRequires(pre): meson rpm-macros-meson >= 1.3.1-alt1
@@ -57,6 +57,9 @@ applications on your system.
 %_datadir/metainfo/*.xml
 
 %changelog
+* Fri Dec 18 2026 Mikhail Efremov <sem@altlinux.org> 4.21.3-alt1
+- Updated to 4.21.3.
+
 * Fri Dec 04 2026 Mikhail Efremov <sem@altlinux.org> 4.21.2-alt1
 - Updated to 4.21.2.
 
