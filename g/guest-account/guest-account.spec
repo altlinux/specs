@@ -2,7 +2,7 @@
 %def_with check
 
 Name: guest-account
-Version: 1.3
+Version: 1.3.1
 Release: alt1
 
 Summary: Guest session support in LightDM
@@ -63,6 +63,10 @@ fi
 %python3_sitelibdir/%{pyproject_distinfo guest_account}
 
 %changelog
+* Fri Dec 18 2026 Ajrat Makhmutov <rauty@altlinux.org> 1.3.1-alt1
+- Allow explicit session selection with guest-account autologin.
+- List available sessions when LightDM has no clear default.
+
 * Tue Dec 15 2026 Ajrat Makhmutov <rauty@altlinux.org> 1.3-alt1
 - Preserve guest login settings during package upgrades.
 
