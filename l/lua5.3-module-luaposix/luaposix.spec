@@ -6,7 +6,7 @@
 %define oversion %version-%rockspecrev
 
 Name: lua%luaver-module-%oname
-Version: 38
+Version: 39
 Release: alt1.%rockspecrev
 
 Summary: Lua bindings for POSIX APIs
@@ -22,6 +22,7 @@ BuildRequires: rpm-build-lua
 BuildRequires: liblua%luaver-devel
 BuildRequires: lua%luaver-luarocks
 BuildRequires: lua%luaver-module-luarocks-build-luke
+BuildRequires: lua%luaver-module-std-normalize
 
 # A computed require('posix.' .. name) yields a bogus lua(posix.).
 %filter_from_requires /lua%luaver(posix\.)/d
@@ -55,6 +56,9 @@ luarocks-%luaver install --verbose --local --deps-mode none \
 %luarocks_dbdir/%oname
 
 %changelog
+* Wed Dec 16 2026 Alexandr Shashkin <dutyrok@altlinux.org> 39-alt1.1
+- Updated to 39.
+
 * Thu Nov 12 2026 Alexandr Shashkin <dutyrok@altlinux.org> 38-alt1.1
 - Updated to 38.
 
