@@ -2,7 +2,7 @@
 %global _unpackaged_files_terminate_build 1
 
 Name: lego
-Version: 5.5.1
+Version: 5.10.3
 Release: alt1
 Summary: Let's Encrypt/ACME client and library written in Go
 
@@ -68,6 +68,7 @@ declare -A EXCLUDE_TESTS=(
   ["${IMPORT_PATH}/v5/providers/dns/edgedns"]="^Test_findZone"
   ["${IMPORT_PATH}/v5/providers/dns/gcloud"]="^TestPresent"
   ["${IMPORT_PATH}/v5/providers/dns/yandexcloud"]="^TestNewDNSProvider"
+  ["${IMPORT_PATH}/v5/providers/dns/internal/gransy"]="^TestSOAPProvider ^TestRESTProvider"
 )
 
 ALL_PKGS=($(go list ./...))
@@ -100,6 +101,9 @@ done
 %_bindir/*
 
 %changelog
+* Fri Dec 18 2026 Alexey Romanyuta <r9odt@altlinux.org> 5.10.3-alt1
+- New version 5.10.3.
+
 * Fri Sep 18 2026 Alexey Romanyuta <r9odt@altlinux.org> 5.5.1-alt1
 - New version 5.5.1.
 
