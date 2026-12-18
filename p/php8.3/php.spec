@@ -10,7 +10,7 @@
 %define _php_version  %version
 %define _php_major  8
 %define _php_minor  3
-%define _php_release_version 37
+%define _php_release_version 38
 %define _php_suffix %_php_major.%_php_minor
 %define php_release   %release
 %define rpm_build_version %_php_version
@@ -498,6 +498,12 @@ rm -f /etc/php/%_php_suffix/*/php.d/openssl.ini ||:
 %doc tests run-tests.php 
 
 %changelog
+* Fri Dec 18 2026 Anton Farygin <rider@altlinux.org> 8.3.38-alt1
+- 8.3.37 -> 8.3.38 (Fixes: CVE-2026-151113, CVE-2026-150630, CVE-2024-8928,
+  CVE-2026-150739, CVE-2026-150387, CVE-2026-151070, CVE-2026-151083,
+  CVE-2026-150691, CVE-2026-150690, CVE-2026-151112, CVE-2026-150728,
+  CVE-2026-151055, CVE-2026-151056, CVE-2026-128988, CVE-2026-150185)
+
 * Fri Nov 20 2026 Anton Farygin <rider@altlinux.org> 8.3.37-alt1
 - 8.3.36 -> 8.3.37 (Fixes: CVE-2026-129538, CVE-2026-129496,
 - CVE-2026-129289, CVE-2026-129292, CVE-2026-129291, CVE-2026-128090,
