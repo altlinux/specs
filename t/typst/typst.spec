@@ -3,7 +3,7 @@
 %def_without check
 
 Name:    typst
-Version: 0.14.2
+Version: 0.15.1
 Release: alt1
 
 Summary: New markup-based typesetting system that is powerful and easy to learn
@@ -76,7 +76,7 @@ export GEN_ARTIFACTS=artifacts
 export 'RUSTFLAGS= -g'
 # Reduce build jobs count for i586 arch to avoid OOM.
 %ifarch %ix86
-export NJOBS='-j4'
+export NJOBS='-j2'
 %else
 export NJOBS=%{?_smp_mflags}
 %endif
@@ -93,7 +93,7 @@ install -m644 -v ./crates/%name-cli/artifacts/%name.bash \
 %rust_test --workspace
 
 %files
-%doc *.md LICENSE NOTICE docs/{guides,tutorial}
+%doc *.md LICENSE NOTICE
 %_bindir/%name
 %_man1dir/*.1.*
 
@@ -101,6 +101,9 @@ install -m644 -v ./crates/%name-cli/artifacts/%name.bash \
 %_datadir/bash-completion/completions/%name.bash
 
 %changelog
+* Fri Dec 18 2026 Sergey Gvozdetskiy <serjigva@altlinux.org> 0.15.1-alt1
+- New version.
+
 * Wed Jan 28 2026 Sergey Gvozdetskiy <serjigva@altlinux.org> 0.14.2-alt1
 - New version.
 
