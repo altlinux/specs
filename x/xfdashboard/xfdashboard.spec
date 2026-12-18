@@ -1,5 +1,7 @@
+%define xfce_min_version 4.16.0
+
 Name: xfdashboard
-Version: 1.1.0
+Version: 1.89.1
 Release: alt1
 
 Summary: A Gnome shell like dashboard for Xfce
@@ -15,9 +17,12 @@ Packager: Xfce Team <xfce@packages.altlinux.org>
 BuildRequires(pre): meson rpm-macros-meson >= 1.3.1-alt1
 BuildRequires(pre): rpm-build-xdg
 BuildRequires: rpm-build-xfce4 >= 0.1.0 xfce4-dev-tools
-BuildRequires: libxfconf-devel >= 4.14.0 libgarcon-devel libxfce4util-devel libxfce4ui-gtk3-devel
-BuildRequires: libgtk+3-devel libwnck3-devel libclutter-devel
-BuildRequires: libXinerama-devel
+BuildRequires: libxfconf-devel >= %xfce_min_version
+BuildRequires: libgarcon-devel >= %xfce_min_version
+BuildRequires: libxfce4util-devel >= %xfce_min_version
+BuildRequires: libgtk4-devel
+BuildRequires: libX11-devel libXcomposite-devel libXdamage-devel
+BuildRequires: libXinerama-devel libXext-devel
 
 %define _unpackaged_files_terminate_build 1
 
@@ -60,7 +65,6 @@ This package contains development files required to build
 
 %files -f %name.lang
 %_bindir/%{name}*
-%_libdir/%name/
 %_xdgconfigdir/autostart/*.desktop
 %_datadir/metainfo/*.xml
 %_desktopdir/*.desktop
@@ -77,6 +81,9 @@ This package contains development files required to build
 %_libdir/*.so
 
 %changelog
+* Fri Dec 18 2026 Mikhail Efremov <sem@altlinux.org> 1.89.1-alt1
+- Updated to 1.89.1.
+
 * Fri Aug 22 2025 Mikhail Efremov <sem@altlinux.org> 1.1.0-alt1
 - Switched to meson build.
 - Updated to 1.1.0.
