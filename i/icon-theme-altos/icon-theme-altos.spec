@@ -1,6 +1,6 @@
 Name: icon-theme-altos
 Version: 0.2.6
-Release: alt1
+Release: alt2
 
 Group: Graphics
 Summary: ALT icons theme
@@ -10,7 +10,7 @@ License: GPL-3.0 and LGPL-2.1
 BuildArch: noarch
 
 PreReq(post,preun): alternatives >= 0.2
-Requires: icon-theme-breeze menu-icons-default
+Requires: icon-theme-breeze menu-icons
 
 Source: %name-%version.tar
 
@@ -113,6 +113,9 @@ hardlink -c -v %buildroot/%_iconsdir/
 %_iconsdir/altos-dark/
 
 %changelog
+* Fri Dec 18 2026 Sergey V Turchin <zerg at altlinux dot org> 0.2.6-alt2
+- fix requires
+
 * Thu Apr 23 2026 Sergey V Turchin <zerg at altlinux dot org> 0.2.6-alt1
 - add new basealt icon
 
