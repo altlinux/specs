@@ -1,6 +1,6 @@
 Name: gawk
-Version: 5.1.0.0.213.d04f
-Release: alt2
+Version: 5.4.2.0.11.6d2c0
+Release: alt1
 
 %define _libexecdir %prefix/libexec
 # Documentation build requirements are insane.
@@ -21,7 +21,7 @@ Obsoletes: dgawk < %version, gawk-profile < %version
 # optimized out: fontconfig fonts-type1-urw ghostscript-classic ghostscript-common glibc-kernheaders-generic glibc-kernheaders-x86 gnu-config groff-base libgpg-error libsasl2-3 perl perl-Encode perl-Text-Unidecode perl-Unicode-EastAsianWidth perl-Unicode-Normalize perl-libintl perl-parent python-base python-modules sh4 tex-common texlive texlive-collection-basic texlive-dist tzdata
 BuildRequires: libreadline-devel makeinfo
 %{?_with_doc:BuildRequires: ghostscript-utils groff-ps texi2dvi texlive-generic-recommended}
-%{?!_without_check:%{?!_disable_check:BuildRequires: /dev/pts}}
+%{?!_without_check:%{?!_disable_check:BuildRequires: /proc /dev/pts}}
 
 %description
 This packages contains the GNU version of AWK, a text processing utility.
@@ -44,7 +44,6 @@ text processing utility.
 %setup -n %name-%version-%release
 
 %build
-%add_optflags -std=gnu17
 ./bootstrap.sh
 rm awkgram.c command.c doc/*.info awklib/stamp-eg
 %configure --bindir=/bin --without-libsigsegv-prefix
@@ -60,7 +59,7 @@ cd -
 
 %install
 %makeinstall_std
-rm %buildroot/bin/gawk-5.1.0
+rm %buildroot/bin/gawk-5.4.2
 mkdir -p %buildroot%_bindir
 ln -rs %buildroot/bin/gawk %buildroot%_bindir/
 for n in awk dgawk pgawk; do
@@ -72,6 +71,8 @@ done
 mkdir -p %buildroot%docdir
 install -pm644 AUTHORS NEWS POSIX.STD README \
 	%{?_with_doc:doc/{gawk,awkcard}.pdf} %buildroot%docdir/
+rm -v %buildroot%_infodir/*.png
+rm -v %buildroot%_infodir/*.jpg
 
 rm %buildroot/etc/profile.d/gawk.*sh
 
@@ -104,6 +105,10 @@ rm %buildroot/etc/profile.d/gawk.*sh
 %endif
 
 %changelog
+* Fri Dec 18 2026 Gleb F-Malinovskiy <glebfm@altlinux.org> 5.4.2.0.11.6d2c0-alt1
+- gawk-5.1.0-213-gd04f08bb -> gawk-5.4.2-11-g6d2c00a65 (ALT#56706) (fixes
+  CVE-2023-4156, CVE-2026-40467, CVE-2026-40468, CVE-2026-40469, CVE-2026-40553).
+
 * Wed Apr 22 2026 Gleb F-Malinovskiy <glebfm@altlinux.org> 5.1.0.0.213.d04f-alt2
 - Rebuilt with -std=gnu17 to fix ftbfs with compilers defaulting to C23+
   (gcc 15+).
