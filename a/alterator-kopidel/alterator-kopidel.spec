@@ -13,7 +13,7 @@
 %filter_from_requires /^systemd$/d
 
 Name: alterator-kopidel
-Version: 1.1.10
+Version: 1.1.11
 Release: alt1
 
 Summary: Creating a bootable image that copies the file system
@@ -167,6 +167,10 @@ tests/vm/vmcheck.sh "%_specdir/%name.spec" "%_sourcedir/%name-%version.tar"
 %_localstatedir/alterator-kopidel/
 
 %changelog
+* Fri Dec 18 2026 Ajrat Makhmutov <rauty@altlinux.org> 1.1.11-alt1
+- Fix image creation when the working directory
+  path contains spaces (Closes: 61929).
+
 * Mon Dec 07 2026 Ajrat Makhmutov <rauty@altlinux.org> 1.1.10-alt1
 - Preserve ACLs and extended attributes when copying and deploying systems.
 - Generate a unique machine ID for each deployed system.
