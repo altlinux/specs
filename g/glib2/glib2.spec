@@ -42,7 +42,7 @@
 %endif
 
 Name: glib2
-Version: %ver_major.2
+Version: %ver_major.3
 Release: alt1
 
 Summary: A library of handy utility functions
@@ -501,6 +501,9 @@ install -pD -m 755 filetrigger %buildroot%_rpmlibdir/gsettings.filetrigger
 %endif
 
 %changelog
+* Fri Dec 18 2026 Yuri N. Sedunov <aris@altlinux.org> 2.90.3-alt1
+- 2.90.3 (fixed CVE-2026-86469, CVE-2026-140063)
+
 * Wed Nov 25 2026 Yuri N. Sedunov <aris@altlinux.org> 2.90.2-alt1
 - 2.90.2
 
