@@ -8,7 +8,7 @@
 
 %define pypi_name sphinx-autodoc-typehints-gp
 %define module_name sphinx_autodoc_typehints_gp
-%define version_alpha a39
+%define version_alpha a42
 
 %define src_dir packages/%pypi_name
 %define tests_dir ../../tests
@@ -78,6 +78,9 @@ cd -
 %python3_sitelibdir/%{pyproject_distinfo %pypi_name}/
 
 %changelog
+* Wed Dec 16 2026 Alexandr Shashkin <dutyrok@altlinux.org> 0.1.0-alt1.a42
+- Updated to 0.1.0a42.
+
 * Sun Oct 25 2026 Alexandr Shashkin <dutyrok@altlinux.org> 0.1.0-alt1.a39
 - Updated to 0.1.0a39.
 
