@@ -1,7 +1,7 @@
 %define _unpackaged_files_terminate_build 1
 
 Name: sigil
-Version: 2.8.6
+Version: 2.8.7
 Release: alt1
 
 %set_verify_elf_method unresolved=relaxed
@@ -14,7 +14,7 @@ Url: https://sigil-ebook.com
 VCS: https://github.com/Sigil-Ebook/Sigil.git
 
 # skip dependencies which are actually provided (but files are located at non-standard location)
-%add_python3_req_skip fr_utils functionrep sdifflibparser sigil_bs4 sigil_bs4.builder._lxml
+%add_python3_req_skip fr_utils functionrep sdifflibparser sigil_bs4 sigil_bs4.builder._lxml bcp47_utils
 %filter_from_requires /libsigilgumbo.so/d
 
 Source: %name-%version.tar
@@ -152,6 +152,9 @@ ln -sfv %buildroot%_libdir/%name/libsigilgumbo.so %buildroot%_libdir/libsigilgum
 %_iconsdir/hicolor/*/apps/*
 
 %changelog
+* Fri Dec 18 2026 Nikolay Strelkov <snk@altlinux.org> 2.8.7-alt1
+- new version 2.8.7 (with rpmrb script)
+
 * Sat Nov 14 2026 Nikolay Strelkov <snk@altlinux.org> 2.8.6-alt1
 - new version 2.8.6 (with rpmrb script)
 
