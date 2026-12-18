@@ -8,7 +8,7 @@
 %def_enable check
 
 Name: gnome-%_name
-Version: %ver_major.10
+Version: %ver_major.11
 Release: alt1
 
 Summary: GNOME Dosage
@@ -76,6 +76,9 @@ sed -i "s|no-net --explain|no-net', '--explain|" data/meson.build
 %doc README*
 
 %changelog
+* Fri Dec 18 2026 Yuri N. Sedunov <aris@altlinux.org> 2.1.11-alt1
+- 2.1.11
+
 * Mon Dec 07 2026 Yuri N. Sedunov <aris@altlinux.org> 2.1.10-alt1
 - 2.1.10
 
