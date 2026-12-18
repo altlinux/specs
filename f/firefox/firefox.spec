@@ -13,8 +13,8 @@
 %define llvm_version  21.1
 
 Name: firefox
-Version: 162.0
-Release: alt2
+Version: 162.0.1
+Release: alt1
 
 Summary: Fast, private and secure web browser
 Summary(ru_RU.UTF-8): Быстрый, приватный и безопасный браузер
@@ -389,6 +389,11 @@ rm -rf -- \
 %config(noreplace) %_sysconfdir/firefox/defaults/pref/all-privacy.js
 
 %changelog
+* Fri Dec 18 2026 Ajrat Makhmutov <rauty@altlinux.org> 162.0.1-alt1
+- New version.
+- Fixes:
+  + CVE-2026-151049: Invalid pointer in the Layout: Generated Content, Lists, and Counters component
+
 * Fri Dec 11 2026 Ajrat Makhmutov <rauty@altlinux.org> 162.0-alt2
 - Fix FTBFS on p11: require typing_extensions for mach.
 
