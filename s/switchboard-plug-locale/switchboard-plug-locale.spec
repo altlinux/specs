@@ -4,7 +4,7 @@
 %define appname io.elementary.settings.locale
 
 Name: switchboard-plug-locale
-Version: 8.0.3
+Version: 8.0.4
 Release: alt1
 
 Summary: Switchboard Locale Plug
@@ -57,6 +57,9 @@ Change your region and language settings.
 %_datadir/polkit-1/actions/io.elementary.settings.locale.policy
 
 %changelog
+* Fri Dec 18 2026 Nikolay Strelkov <snk@altlinux.org> 8.0.4-alt1
+- New version 8.0.4.
+
 * Tue Nov 18 2025 Nikolay Strelkov <snk@altlinux.org> 8.0.3-alt1
 - New version 8.0.3.
 

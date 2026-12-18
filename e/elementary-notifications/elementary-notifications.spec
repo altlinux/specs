@@ -4,7 +4,7 @@
 %define appname io.elementary.notifications
 
 Name: elementary-notifications
-Version: 8.1.2
+Version: 9.0.0
 Release: alt1
 
 Summary: Gtk Notifications Server
@@ -21,12 +21,11 @@ BuildRequires(pre): rpm-build-vala
 BuildRequires: meson
 BuildRequires: cmake
 BuildRequires: vala-tools
+BuildRequires: pkgconfig(wayland-scanner)
+BuildRequires: pkgconfig(wayland-client)
 BuildRequires: pkgconfig(libcanberra)
-BuildRequires: pkgconfig(libcanberra-gtk3)
 BuildRequires: pkgconfig(granite-7)
-BuildRequires: pkgconfig(libhandy-1)
 BuildRequires: pkgconfig(libadwaita-1)
-BuildRequires: vapi(granite)
 BuildRequires: vapi(libcanberra)
 
 %description
@@ -52,10 +51,14 @@ Gtk notification server for Pantheon
 %_bindir/%appname
 %_bindir/%{appname}.demo
 %_desktopdir/%{appname}.demo.desktop
+%_iconsdir/hicolor/*/apps/%{appname}.svg
 %_datadir/glib-2.0/schemas/%{appname}.gschema.xml
 %_datadir/metainfo/%{appname}.metainfo.xml
 
 %changelog
+* Fri Dec 18 2026 Nikolay Strelkov <snk@altlinux.org> 9.0.0-alt1
+- New version 9.0.0.
+
 * Fri Nov 28 2025 Nikolay Strelkov <snk@altlinux.org> 8.1.2-alt1
 - New version 8.1.2.
 

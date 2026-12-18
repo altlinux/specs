@@ -6,7 +6,7 @@
 %define appname io.elementary.settings-daemon
 
 Name: elementary-settings-daemon
-Version: 9.0.0
+Version: 9.1.0
 Release: alt1
 
 Summary: Keep session settings in sync
@@ -72,6 +72,9 @@ components
 %exclude %_datadir/locale/zh_HANT/LC_MESSAGES/io.elementary.settings-daemon.mo
 
 %changelog
+* Fri Dec 18 2026 Nikolay Strelkov <snk@altlinux.org> 9.1.0-alt1
+- New version 9.1.0.
+
 * Sun Dec 13 2026 Nikolay Strelkov <snk@altlinux.org> 9.0.0-alt1
 - New version 9.0.0.
 
