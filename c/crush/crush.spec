@@ -8,7 +8,7 @@
 %define go_builddir .build
 
 Name: crush
-Version: 1.0.0
+Version: 1.1.0
 Release: alt1
 Summary: The glamourous AI coding agent for your favourite terminal
 License: FSL-1.1-MIT
@@ -77,6 +77,9 @@ cd %go_builddir/src/%import_path/
 %_man1dir/%name.1*
 
 %changelog
+* Fri Dec 18 2026 Ivan A. Melnikov <iv@altlinux.org> 1.1.0-alt1
+- 1.1.0
+
 * Thu Dec 10 2026 Ivan A. Melnikov <iv@altlinux.org> 1.0.0-alt1
 - 1.0.0
 
