@@ -1,5 +1,5 @@
 Name: drumkv1
-Version: 1.5.2
+Version: 1.5.3
 Release: alt1
 
 Summary: Drumkit sampler synthesizer
@@ -58,6 +58,9 @@ This package contains LV2 plugin.
 %_datadir/drumkv1
 
 %changelog
+* Fri Dec 18 2026 Sergey Bolshakov <sbolshakov@altlinux.org> 1.5.3-alt1
+- 1.5.3 released
+
 * Mon Nov 16 2026 Sergey Bolshakov <sbolshakov@altlinux.org> 1.5.2-alt1
 - 1.5.2 released
 
