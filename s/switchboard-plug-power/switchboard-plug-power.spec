@@ -6,7 +6,7 @@
 %define _libexecdir %_prefix/libexec
 
 Name: switchboard-plug-power
-Version: 8.1.0
+Version: 9.0.0
 Release: alt1
 
 Summary: Switchboard Power Plug
@@ -27,6 +27,8 @@ BuildRequires: pkgconfig(libadwaita-1)
 BuildRequires: pkgconfig(dbus-1)
 BuildRequires: pkgconfig(polkit-gobject-1)
 BuildRequires: pkgconfig(switchboard-3)
+
+Requires: gala
 
 %description
 Power plug for Switchboard.
@@ -57,6 +59,9 @@ This plug configures system power consumption.
 %_datadir/polkit-1/actions/%{appname}.policy
 
 %changelog
+* Sat Dec 19 2026 Nikolay Strelkov <snk@altlinux.org> 9.0.0-alt1
+- New version 9.0.0.
+
 * Thu Oct 30 2025 Nikolay Strelkov <snk@altlinux.org> 8.1.0-alt1
 - New version 8.1.0.
 
