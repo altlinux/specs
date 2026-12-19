@@ -2,7 +2,7 @@
 
 Name: bandwhich
 Version: 0.23.1
-Release: alt1
+Release: alt2
 
 Summary: Terminal bandwidth utilization tool
 License: MIT
@@ -48,17 +48,16 @@ strip = false
 EOF
 
 %build
+export BANDWHICH_GEN_DIR="$PWD/gen"
+mkdir -p "$BANDWHICH_GEN_DIR"
 cargo build %_smp_mflags --offline --release
 
 %install
 install -D -m 755 target/release/%name %{buildroot}%{_bindir}/%name
-install -Dm 0644 target/release/build/bandwhich-*/out/%name.1 -t %buildroot%_man1dir
-install -Dm 0644 target/release/build/bandwhich-*/out/%name.bash \
-        -t %buildroot%_datadir/bash-completion/completions/
-install -Dm 0644 target/release/build/bandwhich-*/out/_%name \
-        -t %buildroot%_datadir/zsh/site-functions/
-install -Dm 0644 target/release/build/bandwhich-*/out/%name.fish \
-        -t %buildroot%_datadir/fish/vendor_completions.d/
+install -Dm 0644 gen/%name.1 -t %buildroot%_man1dir
+install -Dm 0644 gen/%name.bash -t %buildroot%_datadir/bash-completion/completions/
+install -Dm 0644 gen/_%name -t %buildroot%_datadir/zsh/site-functions/
+install -Dm 0644 gen/%name.fish -t %buildroot%_datadir/fish/vendor_completions.d/
 
 %check
 cargo test --release
@@ -72,5 +71,8 @@ cargo test --release
 %_datadir/fish/vendor_completions.d/%name.fish
 
 %changelog
+* Sat Dec 19 2026 Denis Rastyogin <gerben@altlinux.org> 0.23.1-alt2
+- Fixed FTBFS: use BANDWHICH_GEN_DIR for manpage and completions.
+
 * Tue Sep 02 2025 Denis Rastyogin <gerben@altlinux.org> 0.23.1-alt1
 - Initial build for ALT Sisyphus.
