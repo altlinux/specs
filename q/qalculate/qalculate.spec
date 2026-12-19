@@ -8,7 +8,7 @@
 %define libname libqalculate%sover
 
 Name: qalculate
-Version: 5.12.0
+Version: 5.13.2
 Release: alt1
 Summary: A very versatile desktop calculator
 Group: Office
@@ -112,6 +112,9 @@ rm -f %buildroot%_libdir/*.a
 %endif
 
 %changelog
+* Sat Dec 19 2026 Anton Farygin <rider@altlinux.org> 5.13.2-alt1
+- 5.12.0 -> 5.13.2
+
 * Wed Jul 22 2026 Anton Farygin <rider@altlinux.org> 5.12.0-alt1
 - 5.11.0 -> 5.12.0
 
