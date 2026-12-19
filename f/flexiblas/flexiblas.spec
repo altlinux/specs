@@ -1,8 +1,9 @@
-%global default_backend netlib
-%global default_backend64 %{default_backend}64
+%global default_backend openblas-threads
+# ALT ships OpenBLAS only for the 32-bit integer interface.
+%global default_backend64 netlib
 
 %global major_version 3
-%global minor_version 5
+%global minor_version 6
 %global patch_version 0
 
 %ifarch %ix86
@@ -28,6 +29,7 @@ BuildRequires: make, cmake, python3
 BuildRequires: gcc-fortran, gcc-c++, /usr/bin/ctest
 BuildRequires: tbb-devel /proc
 BuildRequires: libgomp-devel
+BuildRequires: libopenblas-devel
 
 %define _description FlexiBLAS is a wrapper library that enables the exchange of the BLAS and \
 LAPACK implementation used by a program without recompiling or relinking it.
@@ -54,6 +56,14 @@ Requires: lib%name.%major_version = %EVR
 %description netlib
 %_description
 This package contains the wrapper library with 32-bit integer support.
+
+%package openblas-threads
+Summary: Threaded OpenBLAS backend for FlexiBLAS
+Group: Sciences/Mathematics
+
+%description openblas-threads
+This package provides the OpenBLAS backend for FlexiBLAS with 32-bit
+BLAS integers and POSIX threads.
 
 %package hook-profile
 Summary: FlexiBLAS profile hook plugin
@@ -82,6 +92,7 @@ This package contains the development headers and libraries.
 %package -n lib%{name}64.%major_version
 Summary: FlexiBLAS wrapper library
 Group: Sciences/Mathematics
+Requires: %name-netlib64
 
 %description -n lib%{name}64.%major_version
 %_description
@@ -91,7 +102,6 @@ Summary: FlexiBLAS wrapper library (64-bit)
 Group: Sciences/Mathematics
 Requires: %name = %EVR
 Requires: lib%{name}64.%major_version = %EVR
-Requires: %name-%default_backend64 = %EVR
 
 %description netlib64
 %_description
@@ -163,9 +173,29 @@ find %buildroot%_sysconfdir/%{name}*.d/* -type f \
     -exec sed -i 's PThread -threads gI' {} \;
 
 %check
+export OPENBLAS_NUM_THREADS=1
+
+# CTest overrides the backend, so also check the installed defaults.
+check_default_backend() {
+    local rc="%buildroot%_sysconfdir/${1}rc"
+    FLEXIBLAS_CONFIG="$rc" FLEXIBLASRC_DIR="$rc.d" FLEXIBLAS64RC_DIR="$rc.d" \
+        python3 - "%buildroot%_libdir/lib$1.so.%major_version" "$2" <<'PY'
+import sys
+from ctypes import CDLL, c_size_t, create_string_buffer
+
+library, expected = sys.argv[1:]
+backend = create_string_buffer(256)
+CDLL(library).flexiblas_current_backend(backend, c_size_t(len(backend)))
+if backend.value.decode().lower() != expected:
+    sys.exit(f"{library} loaded {backend.value!r}, expected {expected}")
+PY
+}
+
+check_default_backend %name %default_backend
 export FLEXIBLAS_TEST=%buildroot%_libdir/%name/lib%{name}_%default_backend.so
 make -C build test %check_relax
 %if "%_pointer_size" == "64"
+check_default_backend %{name}64 %default_backend64
 export FLEXIBLAS64_TEST=%buildroot%_libdir/%{name}64/lib%{name}_%default_backend64.so
 make -C build64 test %check_relax
 %endif
@@ -191,6 +221,10 @@ make -C build64 test %check_relax
 %_libdir/%name/lib%{name}_fallback_lapack.so
 %_libdir/%name/lib%{name}_netlib.so
 %_mandir/man1/%name.1*
+
+%files openblas-threads
+%_sysconfdir/%{name}rc.d/openblas-threads.conf
+%_libdir/%name/lib%{name}_openblas-threads.so
 
 %files hook-profile
 %_libdir/%name/lib%{name}_hook_profile.so
@@ -240,6 +274,11 @@ make -C build64 test %check_relax
 %endif
 
 %changelog
+* Sat Dec 19 2026 Anton Farygin <rider@altlinux.org> 3.6.0-alt1
+- 3.5.0 -> 3.6.0
+- made threaded OpenBLAS the default backend for 32-bit BLAS integers
+- fixed the Netlib backend name and dependency for 64-bit BLAS integers
+
 * Thu Nov 27 2025 Anton Farygin <rider@altlinux.com> 3.5.0-alt1
 - 3.4.5 -> 3.5.0
 
