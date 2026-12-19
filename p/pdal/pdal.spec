@@ -1,8 +1,9 @@
 %define _unpackaged_files_terminate_build 1
+%define abiversion 20
 
 Name:    pdal
-Version: 2.9.3
-Release: alt2.1
+Version: 2.10.2
+Release: alt1
 
 Summary: PDAL is Point Data Abstraction Library. GDAL for point cloud data.
 License: BSD-3-Clause
@@ -10,7 +11,6 @@ Group:   Other
 Url:     https://github.com/PDAL/PDAL
 
 Source: PDAL-%version.tar
-Patch0: 0001-build-fix-with-GDAL-master-4929.patch
 
 BuildRequires(pre): cmake
 BuildRequires(pre): rpm-build-ninja
@@ -38,23 +38,23 @@ BuildRequires: libgdal-devel
 %description
 %summary
 
-%package -n lib%name
+%package -n lib%name%abiversion
 Summary: Library of %name
 Group: System/Libraries
 
-%description -n lib%name
+%description -n lib%name%abiversion
 %summary
 
 %package -n lib%{name}-devel
 Summary: Development files for %name
 Group: Development/C++
+Requires: lib%name%abiversion = %EVR
 
 %description -n lib%{name}-devel
 %summary
 
 %prep
 %setup -n PDAL-%version
-%patch0 -p1
 %ifnarch %e2k
 sed -i '/{CMAKE_DL_LIBS}/a unwind' CMakeLists.txt
 %endif
@@ -67,7 +67,8 @@ sed -i "s/EIGEN_GNUC_AT_LEAST(6,0)/0/" \
 %build
 %cmake -GNinja -Wno-dev \
        -DPDAL_LIB_INSTALL_DIR=%_libdir \
-       -DWITH_TESTS=false
+       -DWITH_TESTS=false \
+       -DWITH_ZSTD=OFF
 %ninja_build -C "%_cmake__builddir"
 
 %install
@@ -76,19 +77,27 @@ sed -i "s/EIGEN_GNUC_AT_LEAST(6,0)/0/" \
 %files
 %doc README.md LICENSE.txt
 %_bindir/%name
+%_libdir/libpdal_plugin_kernel_fauxplugin.so.%{abiversion}
+%_libdir/libpdal_plugin_kernel_fauxplugin.so.%{abiversion}.*
 
-%files -n lib%name
-%_libdir/*.so.*
+%files -n lib%name%abiversion
+%_libdir/libpdalcpp.so.%{abiversion}
+%_libdir/libpdalcpp.so.%{abiversion}.*
 
 %files -n lib%name-devel
 %_bindir/pdal-config
 %_includedir/*
 %_libdir/*.so
-%_libdir/*.so
 %_libdir/cmake/PDAL
 %_libdir/pkgconfig/%name.pc
 
 %changelog
+* Wed Dec 02 2026 Vitaly Lipatov <lav@altlinux.ru> 2.10.2-alt1
+- New version 2.10.2.
+- Build without the unused ZSTD support.
+- Split ABI .20 into libpdal20 and keep libpdal for the legacy ABI.
+- Keep the faux plugin in pdal.
+
 * Mon Oct 12 2026 Vitaly Lipatov <lav@altlinux.ru> 2.9.3-alt2.1
 - NMU: drop unused libcryptopp-devel from BuildRequires (crypto++ is not used upstream).
 
