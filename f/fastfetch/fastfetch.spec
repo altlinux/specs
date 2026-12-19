@@ -1,8 +1,8 @@
 %define _unpackaged_files_terminate_build 1
 
 Name: fastfetch
-Version: 2.72.0
-Release: alt2
+Version: 2.73.0
+Release: alt1
 
 Summary: Like neofetch, but much faster because written in c
 License: MIT
@@ -95,6 +95,9 @@ BuildArch: noarch
 %_datadir/zsh/site-functions/_fastfetch
 
 %changelog
+* Sat Dec 19 2026 Aleksandr Shamaraev <shad@altlinux.org> 2.73.0-alt1
+- 2.72.0 -> 2.73.0
+
 * Mon Nov 30 2026 Michael Shigorin <mike@altlinux.org> 2.72.0-alt2
 - NMU: build with clang on e2k (c++23)
 
