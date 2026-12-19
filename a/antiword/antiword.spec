@@ -1,17 +1,16 @@
 %define _unpackaged_files_terminate_build 1
 
 Name: antiword
-Version: 0.37
-Release: alt5
+Version: 0.38.2
+Release: alt1
 Summary: Antiword an application to display Microsoft(R) Word files
-License: GPL
+License: GPL-2.0-or-later
 Group: Text tools
 Url: https://github.com/grobian/antiword
 
 Source: %name-%version.tar
 
 # Patches from Debian
-Patch1: 10_fix_buffer_overflow_wordole_c.patch
 Patch2: 50_antiword-manpage-hyphen-to-minus.patch
 Patch3: docx.patch
 Patch4: remove-cjb.net-references.patch
@@ -21,10 +20,6 @@ Patch7: fix-write-after-end-of-font-table.patch
 Patch8: check_fonttable_bounds.patch
 Patch9: fix-divide-by-zero.patch
 Patch10: fix-oob-read-properties.patch
-
-# Patches from ALT
-Patch11: antiword-0.37-alt-plcflst-bounds.patch
-Patch12: antiword-0.37-alt-fkp-bounds.patch
 
 %description
 Antiword is a free MS Word reader for Linux and RISC OS. There are ports to
@@ -43,7 +38,6 @@ its KDE-enabled part.
 
 %prep
 %setup
-%patch1 -p1
 %patch2 -p1
 %patch3 -p1
 %patch4 -p1
@@ -53,8 +47,6 @@ its KDE-enabled part.
 %patch8 -p1
 %patch9 -p1
 %patch10 -p1
-%patch11 -p1
-%patch12 -p1
 
 %build
 %make_build
@@ -80,6 +72,10 @@ cp -a Resources/ %buildroot%_datadir/%name
 %_bindir/kantiword
 
 %changelog
+* Sat Dec 19 2026 Anton Farygin <rider@altlinux.org> 0.38.2-alt1
+- 0.37 -> 0.38.2
+- Updated the License tag to use the SPDX identifier GPL-2.0-or-later.
+
 * Sun Nov 29 2026 Anton Farygin <rider@altlinux.org> 0.37-alt5
 - Fixed inverted PlcfLst bounds check in vGet8LstInfo (Fixes: CVE-2026-111677).
 - Bound FKP run counts and grpprl offsets in vGet8PapInfo and vGet8ChrInfo
