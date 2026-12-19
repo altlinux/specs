@@ -1,7 +1,7 @@
 %define oname josepy
 
 Name: python3-module-%oname
-Version: 2.3.0
+Version: 2.4.0
 Release: alt1
 
 Summary: JOSE protocol implementation in Python using cryptography
@@ -18,8 +18,8 @@ Patch: josepy-Fix-incorrect-include-declarations-with-Poetry.patch
 BuildArch: noarch
 
 BuildRequires(pre): rpm-build-intro >= 2.1.3
-BuildRequires(pre): rpm-build-python3
 
+BuildRequires: rpm-build-python3
 BuildRequires: python3-module-setuptools
 BuildRequires: python3-module-wheel
 BuildRequires: python3-module-poetry
@@ -52,6 +52,10 @@ rm -rf %buildroot%_bindir/
 %python3_sitelibdir/%{pyproject_distinfo %oname}/
 
 %changelog
+* Fri Dec 18 2026 Vitaly Lipatov <lav@altlinux.ru> 2.4.0-alt1
+- new version 2.4.0
+- move rpm-build-python3 to BuildRequires
+
 * Sun Nov 15 2026 Vitaly Lipatov <lav@altlinux.ru> 2.3.0-alt1
 - new version 2.3.0
 
