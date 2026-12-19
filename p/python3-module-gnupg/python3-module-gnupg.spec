@@ -2,7 +2,7 @@
 
 Name: python3-module-gnupg
 Version: 0.5.7
-Release: alt1
+Release: alt2
 
 Summary: A Python wrapper for GnuPG
 
@@ -14,6 +14,10 @@ Url: https://docs.red-dove.com/python-gnupg/
 Source: %name-%version.tar
 
 BuildArch: noarch
+
+# Mapping from PyPI name.
+# Link: https://en.altlinux.org/Management_of_Python_dependencies_sources
+Provides: python3-module-%{pep503_name %oname} = %EVR
 
 BuildRequires(pre): rpm-build-python3 rpm-build-intro
 
@@ -44,6 +48,9 @@ using proven Public Key Infrastructure (PKI) encryption technology based on Open
 %python3_sitelibdir/*
 
 %changelog
+* Fri Dec 18 2026 Vitaly Lipatov <lav@altlinux.ru> 0.5.7-alt2
+- add python3-module-python-gnupg provides for the PyPI name (thanks rauty@).
+
 * Sun Oct 11 2026 Vitaly Lipatov <lav@altlinux.ru> 0.5.7-alt1
 - new version 0.5.7
 
