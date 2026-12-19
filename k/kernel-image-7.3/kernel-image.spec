@@ -2,7 +2,7 @@ Name: kernel-image-7.3
 Release: alt1
 %define kernel_src_version	7.3
 %define kernel_base_version	7.3
-%define kernel_sublevel	.9
+%define kernel_sublevel	.10
 %define kernel_extra_version	%nil
 %define kversion	%kernel_base_version%kernel_sublevel%kernel_extra_version
 %define kernel_latest	latest
@@ -626,6 +626,9 @@ check-pesign-helper
 %files checkinstall
 
 %changelog
+* Sat Dec 19 2026 Kernel Bot <kernelbot@altlinux.org> 7.3.10-alt1
+- v7.3.10 (2026-12-19).
+
 * Mon Dec 14 2026 Kernel Bot <kernelbot@altlinux.org> 7.3.9-alt1
 - v7.3.9 (2026-12-14).
 
