@@ -1,5 +1,5 @@
 Name: streamvbyte
-Version: 3.0.0
+Version: 3.2.1
 Release: alt1
 
 Summary: Fast integer compression in C using the StreamVByte codec
@@ -14,7 +14,7 @@ Source: %name-%version.tar
 Source1: CMakeLists.txt
 
 BuildRequires(pre): rpm-macros-cmake
-BuildRequires: cmake >= 3.17
+BuildRequires: rpm-build-cmake
 BuildRequires: gcc gcc-c++
 
 %description
@@ -55,6 +55,10 @@ subst 's|"lib/cmake/streamvbyte"|"%_lib/cmake/streamvbyte"|g' CMakeLists.txt
 %_cmakedir/streamvbyte/
 
 %changelog
+* Fri Dec 18 2026 Vitaly Lipatov <lav@altlinux.ru> 3.2.1-alt1
+- new version 3.2.1
+- use rpm-build-cmake for build macros
+
 * Tue May 05 2026 Vitaly Lipatov <lav@altlinux.ru> 3.0.0-alt1
 - new version 3.0.0
 
