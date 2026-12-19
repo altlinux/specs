@@ -1,6 +1,6 @@
 %undefine __cmake_in_source_build
 Name: wxMaxima
-Version: 26.12.0
+Version: 26.12.1
 Release: alt1
 
 Summary: GUI for the computer algebra system Maxima
@@ -117,6 +117,9 @@ install -pD -m644 data/wxmaxima-32.xpm %buildroot%_niconsdir/%name.xpm
 #_datadir/lintian/overrides/wxmaxima
 
 %changelog
+* Sat Dec 19 2026 Ilya Mashkin <oddity@altlinux.ru> 26.12.1-alt1
+- 26.12.1
+
 * Mon Dec 07 2026 Ilya Mashkin <oddity@altlinux.ru> 26.12.0-alt1
 - 26.12.0
 
