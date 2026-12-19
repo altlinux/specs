@@ -10,8 +10,8 @@
 %def_with python
 
 Name: apparmor
-Version: 4.1.7
-Release: alt1.1
+Version: 4.1.8
+Release: alt1
 
 Summary: Name-based Mandatory Access Control
 
@@ -296,6 +296,9 @@ make -C profiles check-parser
 %endif
 
 %changelog
+* Sat Dec 19 2026 Nikolay Strelkov <snk@altlinux.org> 4.1.8-alt1
+- New version 4.1.8.
+
 * Mon Jul 06 2026 Daniel Zagaynov <kotopesutility@altlinux.org> 4.1.7-alt1.1
 - NMU: pack *.abi3.so extension module instead of *.cpython-*.so
 
