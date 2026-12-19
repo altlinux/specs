@@ -4,7 +4,7 @@
 %def_with check
 
 Name: python3-module-%pypi_name
-Version: 0.5.12
+Version: 0.5.14
 Release: alt1
 Summary: Linear Assignment Problem solver
 License: BSD-2-Clause
@@ -56,5 +56,8 @@ BuildRequires: python3(pytest)
 %python3_sitelibdir/%{pyproject_distinfo %pypi_name}/
 
 %changelog
+* Sat Dec 19 2026 Pavel Shilov <zerospirit@altlinux.org> 0.5.14-alt1
+- updated from 0.5.12 to 0.5.14
+
 * Tue Aug 26 2025 Pavel Shilov <zerospirit@altlinux.org> 0.5.12-alt1
 - Initial build for Sisyphus.

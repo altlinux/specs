@@ -7,7 +7,7 @@
 Name: python3-module-%pypi_name
 # Due to upstream doesn't make tags we need to pull version
 #based on pyprojest.toml version discovery.
-Version: 0.0.23
+Version: 0.0.24
 Release: alt1
 Summary: Easily display PDFs in Gradio
 License: Apache-2.0
@@ -57,6 +57,9 @@ mv %buildroot%python3_sitelibdir_noarch/%mod_name \
 %python3_sitelibdir/%{pyproject_distinfo %mod_name}/
 
 %changelog
+* Sat Dec 19 2026 Pavel Shilov <zerospirit@altlinux.org> 0.0.24-alt1
+- 0.0.23 -> 0.0.24
+
 * Tue Sep 29 2026 Pavel Shilov <zerospirit@altlinux.org> 0.0.23-alt1
 - 0.0.22 -> 0.0.23
 

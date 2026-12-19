@@ -5,7 +5,7 @@
 %def_with check
 
 Name: python3-module-%pypi_name
-Version: 2.5.2
+Version: 2.7.1
 Release: alt1
 Summary: An API wrapper for Discord written in Python.
 License: MIT 
@@ -52,5 +52,8 @@ for Discord written in Python.
 %python3_sitelibdir/%{pyproject_distinfo %mod_name}/
 
 %changelog
+* Sat Dec 19 2026 Pavel Shilov <zerospirit@altlinux.org> 2.7.1-alt1
+- updated from 2.5.2 to 2.7.1
+
 * Sun Aug 10 2025 Pavel Shilov <zerospirit@altlinux.org> 2.5.2-alt1
 - Initial build for Sisyphus.

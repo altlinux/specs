@@ -1,7 +1,7 @@
 %define _unpackaged_files_terminate_build 1
 
 Name: dusage
-Version: 0.4.0
+Version: 0.4.1
 Release: alt1
 Summary: A command line disk usage information tool
 License: MIT
@@ -48,6 +48,9 @@ EOF
 %_bindir/%name
 
 %changelog
+* Sat Dec 19 2026 Pavel Shilov <zerospirit@altlinux.org> 0.4.1-alt1
+- 0.4.0 -> 0.4.1
+
 * Thu Jul 10 2025 Pavel Shilov <zerospirit@altlinux.org> 0.4.0-alt1
 - Update version to 0.4.0.
 

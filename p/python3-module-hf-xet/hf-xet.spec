@@ -5,7 +5,7 @@
 %def_with check
 
 Name: python3-module-%pypi_name
-Version: 1.8.0
+Version: 1.8.2
 Release: alt1
 Summary: hf-xet xet client tech, used in huggingface_hub
 License: Apache-2.0
@@ -16,6 +16,7 @@ ExcludeArch: i586
 
 Source: %name-%version.tar
 Source1: vendor.tar
+Source2: hfxet-vendor.tar
 Patch: %name-%version-alt.patch
 
 BuildRequires(pre): rpm-build-pyproject rpm-macros-rust rpm-build-rust
@@ -42,6 +43,7 @@ BuildRequires: python3(pytest)
 
 %prep
 %setup -a1
+tar -xf %{SOURCE2}
 %autopatch -p1
 #mkdir -p .cargo
 #cat > .cargo/config.toml <<EOF
@@ -95,6 +97,9 @@ cd %mod_name
 %python3_sitelibdir/%{pyproject_distinfo %pypi_name}/
 
 %changelog
+* Sat Dec 19 2026 Pavel Shilov <zerospirit@altlinux.org> 1.8.2-alt1
+- Update to new version 1.8.2.
+
 * Sat Dec 05 2026 Pavel Shilov <zerospirit@altlinux.org> 1.8.0-alt1
 - Update to new version 1.8.0.
 - Fix CVE-2026-111943, CVE-2026-123609, CVE-2026-123610, CVE-2026-123611,

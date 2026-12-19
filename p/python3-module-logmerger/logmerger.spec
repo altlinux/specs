@@ -4,7 +4,7 @@
 %def_with check
 
 Name: python3-module-%pypi_name
-Version: 0.13.0
+Version: 0.14.0
 Release: alt1
 Summary: TUI utility to view multiple log files with merged timeline.
 License: MIT
@@ -57,6 +57,9 @@ merged by timestamp.
 %python3_sitelibdir/%pypi_name-%version.dist-info
 
 %changelog
+* Sat Dec 19 2026 Pavel Shilov <zerospirit@altlinux.org> 0.14.0-alt1
+- updated from 0.13.0 to 0.14.0
+
 * Thu Aug 27 2026 Pavel Shilov <zerospirit@altlinux.org> 0.13.0-alt1
 - updated from 0.11.0 to 0.13.0
 
