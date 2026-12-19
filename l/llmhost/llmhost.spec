@@ -4,7 +4,7 @@
 %def_with check
 
 Name: llmhost
-Version: 0.7.0beta4
+Version: 0.8.0beta1
 Release: alt1
 
 Summary: run LLMs and image generation locally
@@ -61,13 +61,16 @@ sed -i "s|^ExecStart=.*|ExecStart=%_bindir/llmhostd|" %buildroot%_userunitdir/ll
 %ctest -E "config"
 
 %files
-%doc README.md LICENSE docs/*
+%doc README.md LICENSE docs
 %_bindir/llmhostd
 %_bindir/lhctl
 %_userunitdir/llmhostd.service
 %_datadir/bash-completion/completions/lhctl
 
 %changelog
+* Sat Dec 19 2026 Nikolay Strelkov <snk@altlinux.org> 0.8.0beta1-alt1
+- New version 0.8.0beta1.
+
 * Sat Dec 12 2026 Nikolay Strelkov <snk@altlinux.org> 0.7.0beta4-alt1
 - New version 0.7.0beta4.
 
