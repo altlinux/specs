@@ -4,7 +4,7 @@
 %define slicerver 5.12
 
 Name: slicer
-Version: 5.12.3
+Version: 5.12.4
 Release: alt1
 Summary: Medical Visualization and Processing Environment for Research
 %if_with fftw
@@ -44,6 +44,7 @@ Patch8: slicer-5.10.0-alt-python313-compat.patch
 Patch10: slicer-5.10.0-alt-rapidjson-no-link.patch
 # Fix MOC generation for Qt plugins (CTK macros require explicit MOC_SRCS)
 Patch11: slicer-5.10.0-alt-fix-qt-plugins-moc.patch
+Patch12: slicer-5.12.4-alt-segment-editor-shutdown.patch
 
 BuildRequires(pre): rpm-macros-qt5
 BuildRequires(pre): rpm-build-cmake
@@ -263,6 +264,10 @@ rm -rf %buildroot%_libdir/Slicer-%slicerver/lib/Slicer-%slicerver/cmake
 %_qt5_plugindir/designer/*.so
 
 %changelog
+* Tue Dec 15 2026 Anton Farygin <rider@altlinux.org> 5.12.4-alt1
+- 5.12.3 -> 5.12.4
+- Fix crash on exit with a Python-created segment editor (Closes: #61805).
+
 * Fri Aug 07 2026 Anton Farygin <rider@altlinux.org> 5.12.3-alt1
 - 5.10.0 -> 5.12.3
 
