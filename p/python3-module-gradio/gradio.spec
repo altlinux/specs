@@ -1,16 +1,16 @@
 %define _unpackaged_files_terminate_build 1
 %define pypi_name gradio
 %define mod_name %pypi_name
-%define pypi_version 6.26.0
+%define pypi_version 6.34.0
 %define client_name gradio_client
-%define client_version 2.6.1
+%define client_version 2.7.2
 %define hfg_name hf_gradio
 %define hfg_version 0.4.1
 %def_without check
 
 Name: python3-module-%pypi_name
-Version: 6.26.0
-Release: alt1
+Version: 6.34.0
+Release: alt2
 Summary: Build and share delightful machine learning apps, all in Python
 License: Apache-2.0
 Group: Development/Python3
@@ -159,6 +159,13 @@ mv %buildroot%python3_sitelibdir_noarch/%mod_name \
 %python3_sitelibdir_noarch/%{client_name}-%{client_version}.dist-info/
 
 %changelog
+* Sat Dec 19 2026 Pavel Shilov <zerospirit@altlinux.org> 6.34.0-alt2
+- Update pnpm offline store with arm64 and ia32 native bindings for aarch64 build.
+
+* Sat Dec 19 2026 Pavel Shilov <zerospirit@altlinux.org> 6.34.0-alt1
+- 6.26.0 -> 6.34.0.
+- Update pnpm offline store for 6.34.0.
+
 * Tue Sep 29 2026 Pavel Shilov <zerospirit@altlinux.org> 6.26.0-alt1
 - 6.9.0 -> 6.26.0.
 - Build frontend with system pnpm from Sisyphus.
