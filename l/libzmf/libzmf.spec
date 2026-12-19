@@ -1,11 +1,9 @@
 %global apiversion 0.0
 %define soname 0
 
-%set_automake_version 1.16
-
 Name: libzmf
-Version: 0.0.2
-Release: alt4
+Version: 0.0.3
+Release: alt1
 Summary: A library for import of Zoner document formats
 
 Group: System/Libraries
@@ -74,8 +72,6 @@ Currently supported: SVG, raw.
 %prep
 %setup
 
-subst 's|.png|.svg|' docs/doxygen/Makefile.am
-
 %build
 %autoreconf
 %configure \
@@ -129,6 +125,9 @@ export LD_LIBRARY_PATH=%buildroot/%_libdir${LD_LIBRARY_PATH:+:${LD_LIBRARY_PATH}
 %_mandir/man1/zmf2svg.1*
 
 %changelog
+* Sat Dec 19 2026 Aleksandr Shamaraev <shad@altlinux.org> 0.0.3-alt1
+- 0.0.2 -> 0.0.3
+
 * Fri Jan 23 2026 Aleksandr Shamaraev <shad@altlinux.org> 0.0.2-alt4
 - Builded in accordance with SharedLibsPolicy.
 
