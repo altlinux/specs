@@ -1,11 +1,11 @@
-%define soname 3
+%define soname 4
 %def_with pstoedit
 %def_disable static
 %def_disable magick
 %define pstoedit_ver 3.32
 
 Name: autotrace
-Version: 0.31.14
+Version: 0.40.1
 Release: alt1
 
 Summary: Bitmap to vector graphics converter
@@ -14,7 +14,6 @@ Group: Graphics
 License: GPLv2+ and LGPLv2+
 Url: https://github.com/autotrace/autotrace
 Source: %name-%version.tar
-Patch0: %name-%version-%release.patch
 %if_with pstoedit
 BuildPreReq: libpstoedit-devel >= %pstoedit_ver
 %endif
@@ -73,7 +72,6 @@ linked software using lib%name.
 
 %prep
 %setup
-%patch0 -p1
 
 %build
 autoreconf -fisv
@@ -112,6 +110,9 @@ autoreconf -fisv
 %endif
 
 %changelog
+* Sat Dec 19 2026 Anton Farygin <rider@altlinux.org> 0.40.1-alt1
+- 0.31.14 -> 0.40.1
+
 * Thu Dec 03 2026 Anton Farygin <rider@altlinux.org> 0.31.14-alt1
 - 0.31.13 -> 0.31.14
 
