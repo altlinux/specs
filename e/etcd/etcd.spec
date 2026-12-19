@@ -5,12 +5,12 @@
 
 %global _unpackaged_files_terminate_build 1
 
-# git rev-parse --short v3.5.32^{commit}
-%define git_commit 32c8992
+# git rev-parse --short v3.5.37^{commit}
+%define git_commit 2f2d50f
 
 Name: etcd
-Version: 3.5.32
-Release: alt2
+Version: 3.5.37
+Release: alt1
 Summary: A highly-available key value store for shared configuration
 License: Apache-2.0
 Group: System/Servers
@@ -26,7 +26,7 @@ Obsoletes: etcd3.5.16 < 3.5.16-alt3
 
 ExclusiveArch: %go_arches
 BuildRequires(pre): rpm-macros-golang
-BuildRequires: rpm-build-golang golang >= 1.25
+BuildRequires: rpm-build-golang golang >= 1.26
 
 %description
 Etcd is a distributed key value store that provides a reliable way to store data
@@ -113,6 +113,27 @@ useradd -r -g %etcd_group -d /dev/null -s /dev/null -n %etcd_user >/dev/null 2>&
 %_unitdir/%name.service
 
 %changelog
+* Thu Dec 17 2026 Alexander Stepchenko <geochip@altlinux.org> 3.5.37-alt1
+- 3.5.32 -> 3.5.37.
+- Fixes:
+  + CVE-2026-39821: Invoking failure to reject ASCII-only Punycode-encoded labels in golang.org/x/net/idna
+    The 3.5.32-alt1 changelog listed this fix, but its Go 1.26.5 build
+    left the conditional protection disabled. The protection was active
+    in 3.5.32-alt2 with Go 1.27.1. This release includes the unconditional
+    upstream fix.
+  + CVE-2026-41178: OpenTelemetry-Go's baggage parsing no longer caps raw header length
+  + CVE-2026-56852: Infinite loop on invalid input in golang.org/x/text
+  + CVE-2026-73499: etcd: Watch API authorization bypass via open-ended range requests
+  + CVE-2026-73500: etcd: `tlsListener.acceptLoop` spawns unbounded handshake goroutines with no deadline
+  + CVE-2026-78659: HTTP/2 server memory exhaustion due to Trailer headers in net/http
+  + CVE-2026-81870: OpenTelemetry-Go: Exporter config logging may leak endpoint URLs in info logs
+  + CVE-2026-84304: gRPC-Go: Heap Memory Exhaustion (OOM) via HTTP/2 DATA Frame Fragmentation
+  + CVE-2026-84445: gRPC-Go: Denial of Service (DoS) via crash due to missing `:authority` and `Host` headers in the xDS servers
+  + CVE-2026-97044: Excessive CPU consumption in IDNA processing in net/http
+  + CVE-2026-128085: opentelemetry-go: AttributeValueLengthLimit is fully bypassed by attribute values composed of valid U+FFFD runes
+  + CVE-2026-128086: OpenTelemetry-Go: Eager W3C baggage-property materialization causes bounded memory-allocation amplification
+  + GHSA-hrxh-6v49-42gf: gRPC-Go: xDS RBAC and HTTP/2 Vulnerabilities
+
 * Mon Oct 05 2026 Alexey Shabalin <shaba@altlinux.org> 3.5.32-alt2
 - Allow etcd environment overrides from sysconfig drop-ins.
 
