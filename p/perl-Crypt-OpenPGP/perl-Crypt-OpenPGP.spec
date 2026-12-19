@@ -1,8 +1,9 @@
 %define _unpackaged_files_terminate_build 1
 BuildRequires: perl-podlators perl(Digest/SHA.pm)
+BuildRequires: perl(Bytes/Random/Secure.pm) perl(Alt/Crypt/RSA/BigInt.pm)
 %define dist Crypt-OpenPGP
 Name: perl-%dist
-Version: 1.21
+Version: 1.24
 Release: alt1
 
 Summary: Pure-Perl OpenPGP-compatible PGP implementation
@@ -11,6 +12,8 @@ Group: Development/Perl
 
 URL: %CPAN %dist
 Source0: http://www.cpan.org/authors/id/T/TI/TIMLEGGE/%{dist}-%{version}.tar.gz
+
+Patch0: mandatory-prerequisites.patch
 
 BuildArch: noarch
 
@@ -33,7 +36,8 @@ scripts for %name
 
 
 %prep
-%setup -q -n %{dist}-%{version}
+%setup -n %{dist}-%{version}
+%patch0 -p1
 
 %build
 %perl_vendor_build
@@ -51,6 +55,24 @@ scripts for %name
 
 
 %changelog
+* Thu Dec 17 2026 Vitaly Lipatov <lav@altlinux.ru> 1.24-alt1
+- new version 1.24
+- fixes:
+  + CVE-2026-107442: limit decompression and packet counts.
+  + CVE-2026-125429: validate document signature types.
+  + CVE-2026-134622: reject short key IDs.
+  + CVE-2026-134725: return errors on malformed messages.
+  + CVE-2026-134727: require integrity protection by default.
+  + CVE-2026-134728: validate subkey binding signatures.
+  + CVE-2026-134729: preserve signed trailing whitespace.
+  + CVE-2026-134760: verify only the supplied signed data.
+  + CVE-2026-134869: return failure for invalid signatures in pgplet.
+  + CVE-2026-137701: validate user ID self-certifications.
+- require the mandatory random source and BigInt RSA backend.
+- added BuildRequires: perl(Bytes/Random/Secure.pm) and
+  perl(Alt/Crypt/RSA/BigInt.pm) for mandatory upstream prerequisites.
+
+
 * Mon Oct 12 2026 Vitaly Lipatov <lav@altlinux.ru> 1.21-alt1
 - NMU: new version 1.21 (uses Crypt::DSA::GMP instead of Crypt::DSA).
 
