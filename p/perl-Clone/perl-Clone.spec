@@ -1,10 +1,11 @@
 %define _unpackaged_files_terminate_build 1
 %define dist Clone
 Name: perl-%dist
-Version: 0.51
+Version: 0.53
 Release: alt1
 
 Summary: Recursively copy Perl datatypes
+
 License: GPL or Artistic
 Group: Development/Perl
 
@@ -20,7 +21,7 @@ copies of nested hash, array, scalar and reference types,
 including tied variables and objects.
 
 %prep
-%setup -q -n %{dist}-%{version}
+%setup -n %{dist}-%{version}
 
 %build
 %perl_vendor_build
@@ -34,6 +35,19 @@ including tied variables and objects.
 %perl_vendor_autolib/Clone*
 
 %changelog
+* Fri Dec 18 2026 Vitaly Lipatov <lav@altlinux.ru> 0.53-alt1
+- new version 0.53
+- fixes:
+  + CVE-2026-149919: avoid copying unsafe Perl and XS magic.
+  + CVE-2026-151076: preserve encoding of shared hash keys.
+  + CVE-2026-151077: detach clones from shared array elements.
+  + CVE-2026-151078: retain sources while cloning tied data.
+  + CVE-2026-151079: handle hash mutation during tied FETCH.
+  + CVE-2026-151080: preserve aliases past the recursion limit.
+  + CVE-2026-151081: handle cycles through shared hashes.
+  + CVE-2026-151082: release partial clones on exceptions.
+  + CVE-2026-154483: handle variables untied during cloning.
+
 * Mon Oct 12 2026 Vitaly Lipatov <lav@altlinux.ru> 0.51-alt1
 - NMU: new version 0.51.
 
