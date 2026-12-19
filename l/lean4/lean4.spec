@@ -2,7 +2,7 @@
 %define optflags_lto %nil
 
 Name: lean4
-Version: 4.37.0
+Version: 4.37.1
 Release: alt1
 
 Summary: Lean theorem prover and programming language with Lake
@@ -98,6 +98,9 @@ done
 %_prefix/src/lean
 
 %changelog
+* Fri Dec 18 2026 Vitaly Lipatov <lav@altlinux.ru> 4.37.1-alt1
+- new version 4.37.1
+
 * Wed Dec 16 2026 Vitaly Lipatov <lav@altlinux.ru> 4.37.0-alt1
 - new version 4.37.0
 - use the CaDiCaL 2.1 API.
