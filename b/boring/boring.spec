@@ -2,7 +2,7 @@
 %global import_path github.com/alebeck/boring
 
 Name: boring
-Version: 0.16.1
+Version: 0.18.3
 Release: alt1
 Summary: The boring SSH tunnel manager.
 License: MIT
@@ -23,6 +23,7 @@ BuildRequires(pre): rpm-build-golang
 %patch -p1
 
 %build
+export GOROOT=/usr/lib/golang
 export BUILDDIR="$PWD/.gopath"
 export IMPORT_PATH="%import_path"
 export GOPATH="$BUILDDIR:%go_path"
@@ -33,6 +34,7 @@ export GOFLAGS="-mod=vendor"
 %golang_build cmd/%name/
 
 %install
+export GOROOT=/usr/lib/golang
 export BUILDDIR="$PWD/.gopath"
 export IMPORT_PATH="%import_path"
 export GOPATH="$BUILDDIR:%go_path"
@@ -44,6 +46,9 @@ export IGNORE_SOURCES=1
 %_bindir/%name
 
 %changelog
+* Sat Dec 19 2026 Pavel Shilov <zerospirit@altlinux.org> 0.18.3-alt1
+- updated from 0.16.1 to 0.18.3
+
 * Tue Jul 14 2026 Pavel Shilov <zerospirit@altlinux.org> 0.16.1-alt1
 - 0.15.0 -> 0.16.1
 

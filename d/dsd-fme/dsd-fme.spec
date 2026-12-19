@@ -1,7 +1,7 @@
 %define _unpackaged_files_terminate_build 1
 
 Name: dsd-fme
-Version: 2026
+Version: 20260715
 Release: alt1
 Summary: Digital Speech Decoder - Florida Man Edition
 License: MIT
@@ -51,6 +51,9 @@ P25 Phase 2, EDACS, YSF, M17, OP25 Capture Bin compatability, etc.
 %_bindir/%name
 
 %changelog
+* Sat Dec 19 2026 Pavel Shilov <zerospirit@altlinux.org> 20260715-alt1
+- Update to 20260715.
+
 * Wed Feb 04 2026 Pavel Shilov <zerospirit@altlinux.org> 2026-alt1
 - Update for new version.
 

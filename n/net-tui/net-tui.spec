@@ -4,7 +4,7 @@
 %def_with check
 
 Name: net-tui
-Version: 0.1.2
+Version: 0.2.0
 Release: alt1
 Summary: TUI/CLI for network settings.
 License: MIT
@@ -62,5 +62,8 @@ Supports NetworkManager, systemd-networkd and DNS via systemd-resolved.
 %python3_sitelibdir/%{pyproject_distinfo %pypi_name}/
 
 %changelog
+* Sat Dec 19 2026 Pavel Shilov <zerospirit@altlinux.org> 0.2.0-alt1
+- updated from 0.1.2 to 0.2.0
+
 * Wed Nov 12 2025 Pavel Shilov <zerospirit@altlinux.org> 0.1.2-alt1
 - Initial build for Sisyphus.

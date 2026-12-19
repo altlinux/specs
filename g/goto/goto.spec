@@ -2,7 +2,7 @@
 %global import_path github.com/grafviktor/goto
 
 Name: goto
-Version: 1.6.1
+Version: 1.7.1
 Release: alt1
 Summary: %name is console SSH client application
 Group: Networking/Remote access
@@ -30,6 +30,7 @@ shared across developers or entire tech departments.
 %patch -p1
 
 %build
+export GOROOT=/usr/lib/golang
 export BUILDDIR="$PWD/.gopath"
 export IMPORT_PATH="%import_path"
 export GOPATH="$BUILDDIR:%go_path"
@@ -40,6 +41,7 @@ export GOFLAGS="-mod=vendor"
 %golang_build cmd/%name
 
 %install
+export GOROOT=/usr/lib/golang
 export BUILDDIR="$PWD/.gopath"
 export IMPORT_PATH="%import_path"
 export GOPATH="$BUILDDIR:%go_path"
@@ -54,6 +56,9 @@ ln -s %buildroot_bindir/%name %buildroot%_bindir/gg
 %_bindir/gg
 
 %changelog
+* Sat Dec 19 2026 Pavel Shilov <zerospirit@altlinux.org> 1.7.1-alt1
+- updated from 1.6.1 to 1.7.1
+
 * Tue Jul 14 2026 Pavel Shilov <zerospirit@altlinux.org> 1.6.1-alt1
 - Update to new version 1.6.1.
 

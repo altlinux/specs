@@ -2,7 +2,7 @@
 %global import_path github.com/tomwright/dasel/v2
 
 Name: dasel
-Version: 3.11.2
+Version: 3.12.1
 Release: alt1
 Summary: Select, put and delete data from JSON, TOML, YAML, XML and CSV files with a single tool.
 License: MIT
@@ -23,6 +23,7 @@ BuildRequires(pre): rpm-build-golang
 %patch -p1
 
 %build
+export GOROOT=/usr/lib/golang
 export BUILDDIR="$PWD/.gopath"
 export IMPORT_PATH="%import_path"
 export GOPATH="$BUILDDIR:%go_path"
@@ -33,6 +34,7 @@ export GOFLAGS="-mod=vendor"
 %golang_build cmd/%name/
 
 %install
+export GOROOT=/usr/lib/golang
 export BUILDDIR="$PWD/.gopath"
 export IMPORT_PATH="%import_path"
 export GOPATH="$BUILDDIR:%go_path"
@@ -44,6 +46,9 @@ export IGNORE_SOURCES=1
 %_bindir/%name
 
 %changelog
+* Sat Dec 19 2026 Pavel Shilov <zerospirit@altlinux.org> 3.12.1-alt1
+- updated from 3.11.2 to 3.12.1
+
 * Tue Jul 14 2026 Pavel Shilov <zerospirit@altlinux.org> 3.11.2-alt1
 - New version 3.11.2.
 

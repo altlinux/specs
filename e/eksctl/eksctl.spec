@@ -2,7 +2,7 @@
 %global import_path github.com/eksctl-io/eksctl
 
 Name: eksctl
-Version: 0.229.0
+Version: 0.234.0
 Release: alt1
 Summary: The official CLI for Amazon EKS.
 License: Apache-2.0
@@ -26,6 +26,7 @@ and uses CloudFormation.
 %patch -p1
 
 %build
+export GOROOT=/usr/lib/golang
 export BUILDDIR="$PWD/.gopath"
 export IMPORT_PATH="%import_path"
 export GOPATH="$BUILDDIR:%go_path"
@@ -36,6 +37,7 @@ export GOFLAGS="-mod=vendor"
 %golang_build cmd/%name/
 
 %install
+export GOROOT=/usr/lib/golang
 export BUILDDIR="$PWD/.gopath"
 export IMPORT_PATH="%import_path"
 export GOPATH="$BUILDDIR:%go_path"
@@ -62,6 +64,9 @@ mkdir -p %buildroot%_datadir/zsh/site-functions/
 %_datadir/zsh/site-functions/_%name
 
 %changelog
+* Sat Dec 19 2026 Pavel Shilov <zerospirit@altlinux.org> 0.234.0-alt1
+- updated from 0.229.0 to 0.234.0
+
 * Mon Aug 10 2026 Pavel Shilov <zerospirit@altlinux.org> 0.229.0-alt1
 - Initial build for Sisyphus.
 
