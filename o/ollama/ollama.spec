@@ -19,7 +19,7 @@
 %{!?_priority_distbranch:%global _priority_distbranch sisyphus}
 
 Name: ollama
-Version: 0.40.21
+Version: 0.40.24
 Release: alt1
 Summary: Get up and running with large language models
 License: MIT
@@ -152,6 +152,9 @@ backends="${backends:+$backends;}vulkan"
 %if_with cuda
 	%cuda_cmake_flags \
 %endif
+%if_with vulkan
+	-DGGML_VULKAN_SHADERC_SOURCE_DIR:PATH="$PWD/vendor/llama.cpp/ggml/src/ggml-vulkan/cmake/shaderc-src" \
+%endif
 	%nil
 %cmake_build
 
@@ -232,6 +235,9 @@ kill %%?ollama
 %endif
 
 %changelog
+* Fri Dec 18 2026 Alexander Makeenkov <amakeenk@altlinux.org> 0.40.24-alt1
+- Updated to version 0.40.24.
+
 * Fri Dec 04 2026 Alexander Makeenkov <amakeenk@altlinux.org> 0.40.21-alt1
 - Updated to version 0.40.21.
 
