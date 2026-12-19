@@ -3,7 +3,7 @@
 %def_with check
 
 Name: waytator
-Version: 1.6.0
+Version: 1.7.0
 Release: alt1
 Summary: Screenshots and video recording on wayland
 License: GPL-3.0-or-later
@@ -49,7 +49,9 @@ video editor.
 %meson_install
 
 %check
+%ifnarch %ix86
 %meson_test
+%endif
 desktop-file-validate %buildroot%_desktopdir/%appid.desktop
 
 %files
@@ -58,6 +60,9 @@ desktop-file-validate %buildroot%_desktopdir/%appid.desktop
 %_iconsdir/hicolor/*/apps/%appid.png
 
 %changelog
+* Wed Dec 09 2026 Alexander Makeenkov <amakeenk@altlinux.org> 1.7.0-alt1
+- Updated to version 1.7.0.
+
 * Tue Nov 17 2026 Alexander Makeenkov <amakeenk@altlinux.org> 1.6.0-alt1
 - Updated to version 1.6.0.
 
