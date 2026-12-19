@@ -12,7 +12,7 @@
 Name: timeshift
 Version: 26.11.0
 Summary: System restore tool for Linux
-Release: alt2
+Release: alt3
 License: GPL-2.0-or-later
 Group: Archiving/Backup
 URL: https://github.com/linuxmint/timeshift
@@ -27,6 +27,7 @@ Patch5: alt-fix-59353.patch
 Patch6: alt-fix-translation.patch
 Patch7: alt-fix-locale.patch
 Patch8: alt-fix-45517.patch
+Patch9: alt-use-run0.patch
 
 BuildRequires(pre): rpm-build-ubt
 BuildRequires(pre): rpm-macros-meson
@@ -38,7 +39,9 @@ BuildRequires: libjson-glib-devel
 BuildRequires: libvte3-devel
 BuildRequires: libxapps-devel
 BuildRequires: help2man
+
 Requires: rsync
+Requires: /usr/bin/run0
 Requires: xapp-symbolic-icons
 
 %description
@@ -59,6 +62,7 @@ running or from Live CD/USB.
 %patch6 -p1
 %patch7 -p1
 %patch8 -p1
+%patch9 -p1
 
 %build
 %meson
@@ -87,6 +91,9 @@ install -m755 -pD %SOURCE1 %buildroot%_sysconfdir/firsttime.d/zz-firsttime-snaps
 %doc README.md LICENSES/GPL-2.0-or-later.txt
 
 %changelog
+* Sat Dec 19 2026 Alexander Makeenkov <amakeenk@altlinux.org> 26.11.0-alt3
+- Switched privilege elevation from pkexec to run0 (closes: #61962).
+
 * Mon Nov 16 2026 Alexander Makeenkov <amakeenk@altlinux.org> 26.11.0-alt2
 - Fixed adding a file/folder to the exclude list when the file chooser
   dialog is closed via the window close button (closes: #45517).
