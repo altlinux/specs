@@ -1,6 +1,6 @@
 %define oname soupsieve
 Name: python3-module-%oname
-Version: 4.1.3
+Version: 4.1.5
 Release: alt1
 
 Summary: A modern CSS selector implementation for BeautifulSoup
@@ -49,6 +49,9 @@ though there are a number that don't make sense in a non-browser environment.
 %python3_sitelibdir/*.dist-info
 
 %changelog
+* Fri Dec 18 2026 Vitaly Lipatov <lav@altlinux.ru> 4.1.5-alt1
+- new version 4.1.5
+
 * Wed Nov 25 2026 Vitaly Lipatov <lav@altlinux.ru> 4.1.3-alt1
 - new version 4.1.3
 
