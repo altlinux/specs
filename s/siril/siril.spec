@@ -1,5 +1,5 @@
 Name:           siril
-Version:        1.4.5
+Version:        1.4.6
 Release:        alt1
 Summary:        Astronomical image processing software
 Group: 		Graphics
@@ -113,6 +113,9 @@ desktop-file-install \
 
 
 %changelog
+* Sat Dec 19 2026 Ilya Mashkin <oddity@altlinux.ru> 1.4.6-alt1
+- 1.4.6
+
 * Wed Nov 04 2026 Ilya Mashkin <oddity@altlinux.ru> 1.4.5-alt1
 - 1.4.5
 
