@@ -2,8 +2,8 @@
 %global import_path github.com/Lifailon/lazyjournal
 
 Name: lazyjournal
-Version: 0.8.6
-Release: alt3
+Version: 0.8.9
+Release: alt1
 Summary: Terminal user interface for journalctl
 License: MIT
 Group: System/Configuration/Boot and Init
@@ -54,6 +54,9 @@ install -Dm 0644 %{name}.1 %buildroot%_man1dir/
 %_man1dir/%name.1.*
 
 %changelog
+* Fri Dec 18 2026 Pavel Shilov <zerospirit@altlinux.org> 0.8.9-alt1
+- updated from 0.8.6 to 0.8.9
+
 * Tue Aug 18 2026 Pavel Shilov <zerospirit@altlinux.org> 0.8.6-alt3
 - Do not print missing config warning when using defaults (ALT #60186).
 
