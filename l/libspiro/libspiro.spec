@@ -5,12 +5,12 @@
 %define devname libspiro-devel
 
 Name:           libspiro
-Version:        20240903
-Release:        alt1_1
+Version:        20261208
+Release:        alt1
 Summary:        Library to simplify the drawing of beautiful curves
 
 Group:          System/Libraries
-License:        GPLv2+
+License:        GPL-3.0-or-later
 URL:            https://libspiro.sourceforge.net/
 # Let's use libspiro-dist tarball from upstream as it does not require autoreconf
 Source0:        https://github.com/fontforge/libspiro/releases/download/%{version}/libspiro-dist-%{version}.tar.gz
@@ -44,7 +44,7 @@ The %{name}-devel package contains libraries and header files for
 developing applications that use %{name}.
 
 %prep
-%setup -q -n libspiro-%{version}
+%setup
 
 
 %build
@@ -72,6 +72,10 @@ make check
 
 
 %changelog
+* Fri Dec 18 2026 Vitaly Lipatov <lav@altlinux.ru> 20261208-alt1
+- new version 20261208
+- correct license to GPL-3.0-or-later
+
 * Tue Apr 08 2025 Igor Vlasenko <viy@altlinux.org> 20240903-alt1_1
 - update by mgaimport
 
