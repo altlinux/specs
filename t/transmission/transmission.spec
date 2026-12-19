@@ -7,7 +7,7 @@
 %define dname transmission-daemon
 
 Name: transmission
-Version: 4.1.4
+Version: 4.1.5
 Release: alt1
 
 Group: Networking/File transfer
@@ -261,6 +261,9 @@ fi
 %attr(1770,root,_%dname) %dir %_logdir/%dname
 
 %changelog
+* Sat Dec 19 2026 Anton Farygin <rider@altlinux.org> 4.1.5-alt1
+- 4.1.4 -> 4.1.5
+
 * Tue Oct 27 2026 Anton Farygin <rider@altlinux.org> 4.1.4-alt1
 - 4.1.3 -> 4.1.4
 - removed wayland app id patch merged upstream
