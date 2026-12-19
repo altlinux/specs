@@ -1,7 +1,7 @@
 %def_without qt5
 
 Name: mpz
-Version: 2.1.9
+Version: 2.1.10
 Release: alt1
 
 Summary: Music player for the large local collections
@@ -70,6 +70,9 @@ rm -v %buildroot/usr/share/licenses/mpz/license.txt
 %_iconsdir/hicolor/scalable/apps/org.mpz_player.mpz.svg
 
 %changelog
+* Fri Dec 18 2026 Vitaly Lipatov <lav@altlinux.ru> 2.1.10-alt1
+- new version 2.1.10
+
 * Wed Nov 04 2026 Vitaly Lipatov <lav@altlinux.ru> 2.1.9-alt1
 - new version 2.1.9
 
