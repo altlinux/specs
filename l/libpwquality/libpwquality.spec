@@ -1,30 +1,31 @@
-%def_enable snapshot
-
+%def_disable snapshot
 %define _name pwquality
+%def_enable python_bindings
 
 Name: lib%_name
-Version: 1.4.5
-Release: alt2
+Version: 1.5.0
+Release: alt1
 
 Summary: A library for password generation and password quality checking
 License: BSD or GPL-2.0-or-later
 Group: System/Libraries
 Url: https://github.com/%name/%name/
+Vcs: https://github.com/libpwquality/libpwquality.git
 
 %if_disabled snapshot
 Source: %url/releases/download/%name-%version/%name-%version.tar.bz2
 %else
-Vcs: https://github.com/libpwquality/libpwquality.git
 Source: %name-%version.tar
 %endif
 
 Provides: pam_%_name = %EVR
 Requires: cracklib-words pam
 
-BuildRequires(pre): rpm-build-python3
+BuildRequires(pre): rpm-macros-pam %{?_enable_python_bindings:rpm-build-python3}
 BuildRequires: cracklib-devel pam-devel
-BuildRequires: python3-devel python3(setuptools)
 BuildRequires: /usr/bin/pod2man
+%{?_enable_python_bindings:BuildRequires: python3-devel python3(build)
+BuildRequires: python3(setuptools) python3(installer)}
 
 %description
 This is a library for password quality checks and generation of random
@@ -43,26 +44,28 @@ See the pwquality.h header file for the API.
 
 %package -n python3-module-%_name
 Group: Development/Python
-Summary: Python3 bindings for the %name library
+Summary: Python3 bindings for the %_name library
 Requires: %name = %EVR
 
 %description -n python3-module-%_name
 This is %_name Python3 module that provides Python3 bindings for the
-%name library. These bindings can be used for easy password
+%_name library. These bindings can be used for easy password
 quality checking and generation of random pronounceable passwords from
 Python3 applications.
-
 
 %prep
 %setup
 
 %build
-%define opts --with-securedir=%_pam_modules_dir --disable-static
 %autoreconf
 %configure \
-	%opts \
-	--with-python-binary=python3 \
-	--with-pythonsitedir=%python3_sitelibdir
+    --disable-static \
+    --with-securedir=%_pam_modules_dir \
+    --with-sconfigdir=%_sysconfdir/security \
+    %{?_disable_python_bindings:--disable-python-bindings} \
+    %{?_enable_python_bindings:--with-python-binary=python3 \
+    --with-pythonsitedir=%python3_sitelibdir}
+%nil
 %make_build
 
 %install
@@ -72,6 +75,9 @@ Python3 applications.
 mkdir -p %buildroot/%_lib
 mv %buildroot/%_libdir/%name.so.1* %buildroot/%_lib/
 ln -sf ../../%_lib/%name.so.1 %buildroot%_libdir/%name.so
+
+# create config directory under %_sysconfdir/security
+mkdir -p %buildroot/%_sysconfdir/security/%_name.conf.d
 
 %find_lang %name
 
@@ -84,6 +90,7 @@ ln -sf ../../%_lib/%name.so.1 %buildroot%_libdir/%name.so
 %_pam_modules_dir/pam_pwquality.so
 /%_lib/%name.so.*
 %config(noreplace) %_sysconfdir/security/%_name.conf
+%dir %_sysconfdir/security/%_name.conf.d
 %_man1dir/*
 %_man5dir/*
 %_man8dir/*
@@ -97,11 +104,16 @@ ln -sf ../../%_lib/%name.so.1 %buildroot%_libdir/%name.so
 %_pkgconfigdir/%_name.pc
 %_man3dir/pwquality.3.*
 
+%{?_enable_python_bindings:
 %files -n python3-module-%_name
 %python3_sitelibdir/%{_name}*.so
-%python3_sitelibdir/*.egg-info
+%python3_sitelibdir/%{pyproject_distinfo %_name}
+}
 
 %changelog
+* Sat Dec 19 2026 Yuri N. Sedunov <aris@altlinux.org> 1.5.0-alt1
+- 1.5.0
+
 * Tue Dec 19 2023 Yuri N. Sedunov <aris@altlinux.org> 1.4.5-alt2
 - updated to 1.4.5-9-g3061819 (ported to setuptools instead of distutils)
 
