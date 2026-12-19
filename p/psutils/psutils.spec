@@ -2,7 +2,7 @@
 %def_with check
 
 Name: psutils
-Version: 3.3.17
+Version: 3.3.18
 Release: alt1
 Epoch: 2
 
@@ -70,6 +70,9 @@ for n-up printing, and resize, flip and rotate pages.
 %_man1dir/*
 
 %changelog
+* Sat Dec 19 2026 Anton Farygin <rider@altlinux.org> 2:3.3.18-alt1
+- 3.3.17 -> 3.3.18
+
 * Mon Oct 05 2026 Anton Farygin <rider@altlinux.org> 2:3.3.17-alt1
 - 3.3.16 -> 3.3.17
 
