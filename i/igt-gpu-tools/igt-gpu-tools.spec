@@ -1,7 +1,7 @@
 %define _unpackaged_files_terminate_build 1
 
 Name: igt-gpu-tools
-Version: 2.6
+Version: 2.7
 Release: alt1
 
 Summary: IGT gpu tools and tests
@@ -49,6 +49,7 @@ BuildRequires: libjson-c-devel
 BuildRequires: glib2-devel
 BuildRequires: gtk-doc
 BuildRequires: python3-module-docutils
+BuildRequires: libzstd-devel
 
 %description
 IGT GPU Tools is a collection  of tools for development and testing of
@@ -130,6 +131,9 @@ sed -i -e 's/_FORTIFY_SOURCE=2/_FORTIFY_SOURCE=3/' meson.build
 %_pkgconfigdir/intel-gen4asm.pc
 
 %changelog
+* Sat Dec 19 2026 Anton Farygin <rider@altlinux.org> 2.7-alt1
+- 2.6 -> 2.7
+
 * Tue Oct 06 2026 Anton Farygin <rider@altlinux.org> 2.6-alt1
 - 2.5 -> 2.6
 
