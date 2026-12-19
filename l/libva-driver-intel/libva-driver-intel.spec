@@ -1,5 +1,5 @@
 Name: libva-driver-intel
-Version: 2.4.5
+Version: 2.4.6
 Release: alt1
 
 Summary: VA-API (Video Acceleration API) user mode driver for Intel GEN Graphics family
@@ -37,6 +37,9 @@ find -type f -name '*.py' -exec sed -i 's|%_bindir/env python|%_bindir/python3|'
 %_libdir/dri/*.so
 
 %changelog
+* Sat Dec 19 2026 Anton Farygin <rider@altlinux.org> 2.4.6-alt1
+- 2.4.5 -> 2.4.6
+
 * Sun Mar 01 2026 Anton Farygin <rider@altlinux.org> 2.4.5-alt1
 - 2.4.1 -> 2.4.5
 
