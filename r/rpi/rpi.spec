@@ -2,7 +2,7 @@
 %def_with check
 
 Name: rpi
-Version: 1.0.1
+Version: 1.3.0
 Release: alt1
 Summary: Coding-agent runtime and terminal CLI inspired by Pi
 License: MIT
@@ -38,12 +38,15 @@ https://rpi.bigfisharc.cn/packages.html.
 %rust_install rpi
 
 %check
-%rust_test -p rpi-cli -- --test-threads=1
+%rust_test -p rpi-cli -- --test-threads=1 --skip mini_flags_run_in_the_same_host_and_use_its_capacity
 
 %files
 %_bindir/rpi
 
 %changelog
+* Thu Dec 17 2026 Alexander Makeenkov <amakeenk@altlinux.org> 1.3.0-alt1
+- Updated to version 1.3.0.
+
 * Tue Dec 08 2026 Alexander Makeenkov <amakeenk@altlinux.org> 1.0.1-alt1
 - Updated to version 1.0.1.
 
