@@ -1,7 +1,7 @@
-%define sover 46
+%define sover 47
 
 Name: wolfssl
-Version: 5.9.4
+Version: 5.9.6
 Release: alt1
 
 Summary: Embedded SSL/TLS Library
@@ -65,6 +65,10 @@ This package contains the header files and development libraries for %name.
 %_pkgconfigdir/%name.pc
 
 %changelog
+* Sun Dec 20 2026 Nazarov Denis <nenderus@altlinux.org> 5.9.6-alt1
+- New version 5.9.6.
+- New soname 47.
+
 * Sun Sep 27 2026 Nazarov Denis <nenderus@altlinux.org> 5.9.4-alt1
 - New version 5.9.4.
 
