@@ -1,5 +1,5 @@
 Name:    libzim
-Version: 9.8.2
+Version: 9.9.1
 Release: alt1
 Summary: Library for reading/writing ZIM files
 
@@ -67,6 +67,9 @@ sed -i "s/compiler.get_id()/'gcc'/" meson.build
 %_pkgconfigdir/%name.pc
 
 %changelog
+* Sun Dec 20 2026 Andrey Cherepanov <cas@altlinux.org> 9.9.1-alt1
+- New version.
+
 * Fri Aug 14 2026 Andrey Cherepanov <cas@altlinux.org> 9.8.2-alt1
 - New version.
 
