@@ -6,8 +6,8 @@
 %def_disable mibs_internal
 
 Name: libsmi
-Version: 0.5.0
-Release: alt4
+Version: 0.6.0
+Release: alt1
 
 Summary: A library to access SMI MIB information
 License: BSD
@@ -145,6 +145,9 @@ install -p -m 644 %SOURCE1 %buildroot%_sysconfdir/smi.conf
 %_man1dir/*
 
 %changelog
+* Sun Dec 20 2026 Anton Farygin <rider@altlinux.org> 0.6.0-alt1
+- 0.5.0 -> 0.6.0
+
 * Mon Jul 06 2026 Anton Farygin <rider@altlinux.org> 0.5.0-alt4
 - Fixed build with GCC 15
 
