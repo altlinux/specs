@@ -6,7 +6,7 @@
 %define oldname re2
 %define soname 11
 Name: libre2
-Version: 20251105
+Version: 20261208
 Release: alt1
 Summary: C++ fast alternative to backtracking RE engines
 Group: System/Libraries
@@ -118,6 +118,9 @@ ctest --test-dir %_cmake__builddir --output-on-failure --force-new-ctest-process
 %python3_sitelibdir/%{pep427_name %pypi_name}-%{version python3-module-%pypi_name}.dist-info/
 
 %changelog
+* Sun Dec 20 2026 Anton Farygin <rider@altlinux.org> 20261208-alt1
+- 20251105 -> 20261208
+
 * Mon Dec 08 2025 Anton Farygin <rider@altlinux.org> 20251105-alt1
 - 20240702 -> 20251105
 
