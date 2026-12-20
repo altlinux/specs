@@ -5,7 +5,7 @@
 %define _libexecdir %_prefix/libexec
 
 Name: cinnamon-screensaver
-Version: %ver_major.1
+Version: %ver_major.2
 Release: alt1
 
 Summary: Cinnamon Screensaver
@@ -87,11 +87,14 @@ rm -r %buildroot%_datadir/gir-1.0/*.gir
 %doc AUTHORS NEWS README.md
 
 %changelog
+* Sun Dec 20 2026 Anton Midyukov <antohami@altlinux.org> 6.8.2-alt1
+- New version 6.8.2.
+
 * Mon Nov 09 2026 Anton Midyukov <antohami@altlinux.org> 6.8.1-alt1
-- new version (6.8.1)
+- New version 6.8.1.
 
 * Sun Nov 08 2026 Anton Midyukov <antohami@altlinux.org> 6.8.0-alt1
-- new version (6.8.0)
+- New version 6.8.0.
 
 * Wed Dec 17 2025 Anton Midyukov <antohami@altlinux.org> 6.6.1-alt1
 - 6.6.1

@@ -7,7 +7,7 @@
 %define _name cinnamon
 
 Name: %{_name}-session
-Version: 6.8.0
+Version: 6.8.1
 Release: alt1
 
 License: GPL-2.0-or-later
@@ -139,6 +139,9 @@ rm -v %buildroot%_userunitdir/dbus.service.d/dbus-override.service.conf
 %_datadir/wayland-sessions/%{_name}-wayland.desktop
 
 %changelog
+* Sun Dec 20 2026 Anton Midyukov <antohami@altlinux.org> 6.8.1-alt1
+- New version 6.8.1.
+
 * Sun Nov 08 2026 Anton Midyukov <antohami@altlinux.org> 6.8.0-alt1
 - New version 6.8.0.
 - Remove 2d session.

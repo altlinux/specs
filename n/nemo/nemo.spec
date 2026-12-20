@@ -8,8 +8,8 @@
 %def_enable selinux
 
 Name: nemo
-Version: 6.8.5
-Release: alt1
+Version: 6.8.7
+Release: alt2
 
 Summary: default file manager for Cinnamon
 License: GPL-2.0-or-later
@@ -48,6 +48,9 @@ Requires: gvfs >= 1.9.1
 # icons
 Requires: xapps-icons
 Requires: xapp-symbolic-icons
+
+# root mode
+Requires: /usr/bin/pkexec
 
 %add_python3_path %_datadir/nemo/actions %_datadir/nemo/layout-editor
 AutoProv: nopython3
@@ -194,6 +197,12 @@ ln -sf %_licensedir/LGPL-2 COPYING
 %endif
 
 %changelog
+* Sun Dec 20 2026 Anton Midyukov <antohami@altlinux.org> 6.8.7-alt2
+- Add dependency on /usr/bin/pkexec.
+
+* Sun Dec 20 2026 Anton Midyukov <antohami@altlinux.org> 6.8.7-alt1
+- New version 6.8.7.
+
 * Mon Nov 23 2026 Anton Midyukov <antohami@altlinux.org> 6.8.5-alt1
 - New version 6.8.5.
 

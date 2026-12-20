@@ -6,7 +6,7 @@
 %def_enable introspection
 
 Name: xreader
-Version: 4.6.9
+Version: 4.8.0
 Release: alt1
 
 Summary: A document viewer
@@ -146,47 +146,50 @@ subst '/NoDisplay/d' %buildroot%_desktopdir/%name.desktop
 %endif
 
 %changelog
+* Sun Dec 20 2026 Anton Midyukov <antohami@altlinux.org> 4.8.0-alt1
+- New version 4.8.0.
+
 * Sun Sep 27 2026 Anton Midyukov <antohami@altlinux.org> 4.6.9-alt1
-- new version 4.6.9
+- New version 4.6.9.
 
 * Sun Jan 11 2026 Anton Midyukov <antohami@altlinux.org> 4.6.3-alt1
-- new version 4.6.3
+- New version 4.6.3.
 
 * Mon Dec 15 2025 Anton Midyukov <antohami@altlinux.org> 4.6.1-alt1
-- new version 4.6.1
+- New version 4.6.1.
 
 * Mon Nov 24 2025 Anton Midyukov <antohami@altlinux.org> 4.6.0-alt1
-- new version 4.6.0
+- New version 4.6.0.
 
 * Fri Aug 29 2025 Anton Midyukov <antohami@altlinux.org> 4.4.0-alt1
-- new version 4.4.0
+- New version 4.4.0.
 
 * Wed May 07 2025 Anton Midyukov <antohami@altlinux.org> 4.2.6-alt1
-- new version (4.2.6) with rpmgs script
+- New version 4.2.6.
 
 * Fri Dec 13 2024 Anton Midyukov <antohami@altlinux.org> 4.2.3-alt1
-- New version
+- New version 4.2.3.
 
 * Fri Jun 21 2024 Anton Midyukov <antohami@altlinux.org> 4.2.1-alt1
-- New version
+- New version 4.2.1.
 
 * Sat Jun 08 2024 Anton Midyukov <antohami@altlinux.org> 4.2.0-alt1
-- New version
+- New version 4.2.1.
 
 * Fri Jan 05 2024 Anton Midyukov <antohami@altlinux.org> 4.0.2-alt1
-- New version
+- New version 4.0.2.
 
 * Fri Dec 29 2023 Anton Midyukov <antohami@altlinux.org> 4.0.1-alt1
-- New version
+- New version 4.0.1.
 
 * Tue Dec 19 2023 Anton Midyukov <antohami@altlinux.org> 4.0.0-alt1
-- New version
+- New version 4.0.0.
 
 * Mon Dec 04 2023 Anton Midyukov <antohami@altlinux.org> 3.8.4-alt1
-- New version
+- New version 3.8.4.
 
 * Fri Dec 01 2023 Anton Midyukov <antohami@altlinux.org> 3.8.3-alt1
-- New version
+- New version 3.8.3.
 
 * Mon Oct 9 2023 Vladimir Didenko <cow@altlinux.org> 3.8.2-alt2
 - New version 3.8.2-5-g31c9f12 (fixes build with meson 1.2)

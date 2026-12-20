@@ -1,11 +1,11 @@
 Name: lightdm-settings
-Version: 2.1.0
+Version: 2.1.5
 Release: alt1
 Summary: Configuration tool for the LightDM display manager
 Group: Graphical desktop/Other
 License: GPL-3.0-or-later
-Url: https://github.com/linuxmint/lightdm-settings
-Vcs: https://github.com/linuxmint/lightdm-settings
+URL: https://github.com/linuxmint/lightdm-settings
+VCS: https://github.com/linuxmint/lightdm-settings
 
 Source: %name-%version.tar
 Patch: %name-%version-%release.patch
@@ -16,6 +16,7 @@ Requires: slick-greeter
 Requires: python3(xapp)
 Requires: python3(setproctitle)
 Requires: python3-module-pygobject3
+Requires: /usr/bin/pkexec
 
 %description
 This tool currently lets users configure slick-greeter.
@@ -38,9 +39,8 @@ chmod -c 0755 %buildroot%_bindir/%name \
 
 %find_lang %name
 
-
 %files -f %name.lang
-%doc debian/changelog README.md
+%doc README.md
 %_bindir/%name
 %_prefix/lib/%name
 %_datadir/applications/%name.desktop
@@ -48,6 +48,10 @@ chmod -c 0755 %buildroot%_bindir/%name \
 %_datadir/polkit-1/actions/org.x.%name.policy
 
 %changelog
+* Sun Dec 20 2026 Anton Midyukov <antohami@altlinux.org> 2.1.5-alt1
+- 2.1.5.
+- Add dependency on /usr/bin/pkexec.
+
 * Sat Dec 13 2025 Anton Midyukov <antohami@altlinux.org> 2.1.0-alt1
 - 2.1.0
 

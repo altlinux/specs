@@ -4,7 +4,7 @@
 %define ver_major 6.6
 
 Name: cinnamon-translations
-Version: 6.8.1
+Version: 6.8.3
 Release: alt1
 
 Summary: Translations for Cinnamon
@@ -106,6 +106,9 @@ cp -Rp usr/share/locale/* %{buildroot}%{_datadir}/locale
 %files -n cinnamon-settings-daemon-translations -f cinnamon-settings-daemon.lang
 
 %changelog
+* Sun Dec 20 2026 Anton Midyukov <antohami@altlinux.org> 6.8.3-alt1
+- New version 6.8.3.
+
 * Mon Nov 16 2026 Anton Midyukov <antohami@altlinux.org> 6.8.1-alt1
 - New version 6.8.1.
 

@@ -2,14 +2,13 @@
 %define _unpackaged_files_terminate_build 1
 
 %define _libexecdir %_prefix/libexec
-%define ver_major 6.4
 %define api_ver 3.0
 %def_disable static
 %def_enable gtk_doc
 %def_enable introspection
 
 Name: cinnamon-desktop
-Version: 6.8.1
+Version: 6.8.4
 Release: alt1
 
 Summary: Library with common API for various Cinnamon modules
@@ -150,6 +149,9 @@ GObject introspection devel data for the %name library
 
 
 %changelog
+* Sun Dec 20 2026 Anton Midyukov <antohami@altlinux.org> 6.8.4-alt1
+- New version 6.8.4.
+
 * Mon Nov 16 2026 Anton Midyukov <antohami@altlinux.org> 6.8.1-alt1
 - New version 6.8.1.
 

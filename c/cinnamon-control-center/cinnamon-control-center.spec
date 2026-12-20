@@ -11,7 +11,7 @@
 
 Name: cinnamon-control-center
 Version: 6.8.1
-Release: alt1
+Release: alt2
 
 Summary: Cinnamon Control Center
 License: GPL-2.0-or-later
@@ -43,6 +43,8 @@ Obsoletes: cinnamon-control-center-data <= %EVR
 
 Requires: %name-translations
 
+# To run user module
+Requires: /usr/bin/pkexec
 # For /usr/share/gnome
 Requires: gnome-filesystem
 Requires: cinnamon-settings-daemon
@@ -138,6 +140,9 @@ you'll want to install this package.
 %_libdir/*.so
 
 %changelog
+* Sun Dec 20 2026 Anton Midyukov <antohami@altlinux.org> 6.8.1-alt2
+- Add dependency on /usr/bin/pkexec.
+
 * Mon Nov 23 2026 Anton Midyukov <antohami@altlinux.org> 6.8.1-alt1
 - New version 6.8.1.
 

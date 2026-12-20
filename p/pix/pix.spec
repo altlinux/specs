@@ -13,14 +13,14 @@
 %def_disable libopenraw
 
 Name: pix
-Version: 3.4.10
+Version: 3.4.15
 Release: alt1
 
 Summary: An image viewer and browser utility.
 License: GPL-2.0-or-later
 Group: Graphics
-Url: https://github.com/linuxmint/pix
-Vcs: https://github.com/linuxmint/pix.git
+URL: https://github.com/linuxmint/pix
+VCS: https://github.com/linuxmint/pix.git
 
 Source: %name-%version.tar
 Patch: %name-%version-%release.patch
@@ -109,14 +109,16 @@ This package contains headers needed to build extensions for pix.
 %install
 %meson_install
 
+# Remove unsupported locales
+rm -r %buildroot%_datadir/locale/sr@Latn
+
 %find_lang --with-gnome %name
 
 %files -f %name.lang
 %_bindir/*
 %dir %_libdir/pix/extensions
 %_libdir/pix/extensions/*
-%_datadir/locale/sr@Latn/LC_MESSAGES/pix.mo
-%_desktopdir/*
+%_desktopdir/pix*.desktop
 %_datadir/%name/
 %_iconsdir/hicolor/*/*/*
 %config %_datadir/glib-2.0/schemas/*.xml
@@ -129,6 +131,9 @@ This package contains headers needed to build extensions for pix.
 %_libdir/pkgconfig/%name.pc
 
 %changelog
+* Sun Dec 20 2026 Anton Midyukov <antohami@altlinux.org> 3.4.15-alt1
+- New version 3.4.15.
+
 * Sun Jan 11 2026 Anton Midyukov <antohami@altlinux.org> 3.4.10-alt1
 - New version 3.4.10.
 

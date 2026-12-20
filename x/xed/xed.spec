@@ -6,7 +6,7 @@
 %define api_ver 3.0
 
 Name: xed
-Version: 3.9.2
+Version: 3.9.5
 Release: alt1
 
 Summary: xed is a small and lightweight text editor.
@@ -149,6 +149,9 @@ rm -r %buildroot%_pkgconfigdir/*
 %doc README.md AUTHORS
 
 %changelog
+* Sun Dec 20 2026 Anton Midyukov <antohami@altlinux.org> 3.9.5-alt1
+- New version 3.9.5.
+
 * Mon Nov 23 2026 Anton Midyukov <antohami@altlinux.org> 3.9.2-alt1
 - New version 3.9.2.
 

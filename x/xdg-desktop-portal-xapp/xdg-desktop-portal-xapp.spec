@@ -5,7 +5,7 @@
 %define ver_major 1.2
 
 Name: xdg-desktop-portal-xapp
-Version: %ver_major.2
+Version: %ver_major.4
 Release: alt1
 
 Summary: Xapp Desktop Portal
@@ -55,6 +55,9 @@ and various pieces of Cinnamon/MATE/Xfce4 infrastructure.
 %doc README*
 
 %changelog
+* Sun Dec 20 2026 Anton Midyukov <antohami@altlinux.org> 1.2.4-alt1
+- New version 1.2.4.
+
 * Mon Nov 23 2026 Anton Midyukov <antohami@altlinux.org> 1.2.2-alt1
 - New version 1.2.2.
 
