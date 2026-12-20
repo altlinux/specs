@@ -2,14 +2,15 @@
 %define _unpackaged_files_terminate_build 1
 
 Name: xchm
-Version: 1.40
+Version: 1.50
 Release: alt1
 
 Summary: xCHM - the CHM viewer for UNIX
 License: GPL-2.0-or-later
 Group: Office
 
-URL: http://xchm.sourceforge.net
+URL: https://github.com/rzvncj/xCHM
+VCS: https://github.com/rzvncj/xCHM
 Source: %name-%version.tar
 Patch: %name-%version-%release.patch
 
@@ -17,6 +18,7 @@ BuildRequires: gcc-c++
 BuildRequires: libchm-devel
 BuildRequires: libwxGTK3.2-devel
 BuildRequires: libssl-devel
+BuildRequires: libmspack-devel
 
 %description
 xCHM - the CHM files viewer for UNIX.
@@ -37,12 +39,15 @@ xCHM - the CHM files viewer for UNIX.
 %files -f %name.lang
 %doc AUTHORS COPYING ChangeLog README
 %_bindir/xchm
-%_datadir/metainfo/*
+%_datadir/metainfo/xchm.appdata.xml
 %_desktopdir/xchm.desktop
 %_iconsdir/hicolor/*/apps/*
-%_man1dir/*
+%_man1dir/xchm.1.*
 
 %changelog
+* Sun Dec 20 2026 Anton Midyukov <antohami@altlinux.org> 1.50-alt1
+- New version 1.50.
+
 * Thu Oct 01 2026 Anton Midyukov <antohami@altlinux.org> 1.40-alt1
 - New version 1.40.
 
