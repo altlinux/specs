@@ -1,5 +1,5 @@
 Name: libstemmer
-Version: 2.2.0
+Version: 3.2.1
 Release: alt1
 Summary: C stemming algorithm library
 
@@ -64,6 +64,9 @@ install -p -m644 include/* %buildroot%_includedir/
 %_libdir/%{name}.so
 
 %changelog
+* Sun Dec 20 2026 Anton Farygin <rider@altlinux.org> 3.2.1-alt1
+- 2.2.0 -> 3.2.1
+
 * Thu Sep 17 2026 Anton Farygin <rider@altlinux.org> 2.2.0-alt1
 - 2.0.0 -> 2.2.0
 - switch to build from upstream git (GNUmakefile, generated C sources)
