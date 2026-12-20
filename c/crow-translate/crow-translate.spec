@@ -1,8 +1,15 @@
 %define _unpackaged_files_terminate_build 1
 
+# Disable Piper by default on p11 and older, where ONNX Runtime is unavailable.
+%ifver_gteq %__ubt_branch_id M120
+%def_with piper
+%else
+%def_without piper
+%endif
+
 Name: crow-translate
 Version: 4.1.0
-Release: alt1
+Release: alt2
 
 Summary: A Qt GUI for Google, Yandex and Bing translators
 Summary(ru_RU.UTF-8): GUI интерфейс Qt для переводчиков Google, Yandex и Bing
@@ -23,6 +30,7 @@ Requires: icon-theme-breeze
 Requires: libqt6-svg
 
 BuildRequires(pre): rpm-macros-cmake
+BuildRequires(pre): rpm-build-ubt rpm-macros-ifver
 BuildRequires: extra-cmake-modules
 BuildRequires: libleptonica-devel
 BuildRequires: qt6-multimedia-devel
@@ -35,7 +43,9 @@ BuildRequires: libqt6-dbus
 BuildRequires: qt6-scxml-devel
 BuildRequires: qt6-speech-devel
 BuildRequires: plasma6-kwayland-devel
+%if_with piper
 BuildRequires: libonnxruntime-devel
+%endif
 BuildRequires: kf6-kiconthemes-devel
 
 %description
@@ -62,15 +72,18 @@ sed -i -E "s/qOverload<([^>]*)>\(&([^:]*::)/(void(\\2*)(\\1))(\&\\2/" \
 %endif
 
 tar -xf %SOURCE1 -C data/icons/3rdparty/
-tar -xf %SOURCE2 -C src/3rdparty/
 tar -xf %SOURCE3 -C src/3rdparty/
 tar -xf %SOURCE4 -C src/3rdparty/
 
+%if_with piper
+tar -xf %SOURCE2 -C src/3rdparty/
 subst 's|lib/libespeak-ng.a|%_lib/libespeak-ng.a|' CMakeLists.txt
+%endif
 
 %build
 %cmake \
     -DCMAKE_BUILD_TYPE=Release \
+    %{?_without_piper:-DWITH_PIPER_TTS:BOOL=OFF} \
     -G Ninja
 %cmake_build
 
@@ -82,11 +95,17 @@ subst 's|lib/libespeak-ng.a|%_lib/libespeak-ng.a|' CMakeLists.txt
 %doc *.md
 %_bindir/crow
 %_desktopdir/org.kde.CrowTranslate.desktop
+%if_with piper
 %_datadir/crow-translate
+%endif
 %_datadir/metainfo/org.kde.CrowTranslate.metainfo.xml
 %_iconsdir/hicolor/*/*/org.kde.CrowTranslate*
 
 %changelog
+* Sun Dec 20 2026 Ajrat Makhmutov <rauty@altlinux.org> 4.1.0-alt2
+- Restore builds on p11 and older by disabling Piper, which requires
+  ONNX Runtime. Keep text-to-speech available through Qt and Mozhi.
+
 * Thu Aug 27 2026 Aleksandr Shamaraev <shad@altlinux.org> 4.1.0-alt1
 - 4.0.2 -> 4.1.0
 
