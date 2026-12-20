@@ -1,7 +1,7 @@
 %define _unpackaged_files_terminate_build 1
 
 Name: pantheon-wayland
-Version: 1.1.0
+Version: 9.0.0
 Release: alt1
 
 Summary: Wayland integration library to the Pantheon Desktop
@@ -14,6 +14,7 @@ Source: %name-%version.tar
 BuildRequires(pre): rpm-macros-meson
 BuildRequires(pre): rpm-macros-cmake
 BuildRequires(pre): rpm-build-vala
+BuildRequires(pre): rpm-build-gir
 
 BuildRequires: meson
 BuildRequires: cmake
@@ -60,8 +61,8 @@ This package contains the development files used for %name.
 
 %files -n lib%{name}
 %doc COPYING README.md
-%_libdir/libpantheon-wayland.so.1
-%_libdir/libpantheon-wayland.so.1.1.0
+%_libdir/libpantheon-wayland.so.9
+%_libdir/libpantheon-wayland.so.9.0.0
 %_libdir/girepository-1.0/PantheonWayland-1.typelib
 
 %files -n lib%{name}-devel
@@ -74,6 +75,9 @@ This package contains the development files used for %name.
 %_vapidir/pantheon-wayland-1.vapi
 
 %changelog
+* Sun Dec 20 2026 Nikolay Strelkov <snk@altlinux.org> 9.0.0-alt1
+- New version 9.0.0.
+
 * Sat Dec 06 2025 Nikolay Strelkov <snk@altlinux.org> 1.1.0-alt1
 - New version 1.1.0.
 
