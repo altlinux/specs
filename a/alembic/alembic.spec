@@ -5,8 +5,8 @@
 %define soname 1.8
 
 Name: alembic
-Version: 1.8.12
-Release: alt2
+Version: 1.8.13
+Release: alt1
 Summary: Open framework for storing and sharing scene data
 Group: Graphics
 License: BSD-3-Clause and BSL-1.0
@@ -117,6 +117,9 @@ LD_LIBRARY_PATH="$PWD/%_cmake__builddir/lib/Alembic" %ctest
 %_libdir/libAlembic.so
 
 %changelog
+* Sun Dec 20 2026 Anton Farygin <rider@altlinux.org> 1.8.13-alt1
+- 1.8.12 -> 1.8.13
+
 * Thu Oct 15 2026 Anton Farygin <rider@altlinux.org> 1.8.12-alt2
 - Report archive open failures without HDF5 diagnostics (ALT#61075).
 - Handle abcecho --help and -h (ALT#61076).
