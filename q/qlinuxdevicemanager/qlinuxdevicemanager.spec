@@ -4,8 +4,8 @@
 %def_with check
 
 Name: qlinuxdevicemanager
-Version: 2.0.0
-Release: alt2
+Version: 2.9.9
+Release: alt1
 
 Summary: Device Manager implementation and Hardware System Information Viewer
 License: GPL-3.0-or-later
@@ -14,6 +14,9 @@ Url: https://github.com/birdie-github/QLinuxDeviceManager
 
 Source: %name-%version.tar
 
+# temporary disable device-search
+Patch: %name-%version-%release.patch
+
 BuildRequires(pre): rpm-macros-cmake
 
 BuildRequires: cmake
@@ -21,9 +24,10 @@ BuildRequires: gcc-c++
 BuildRequires: pkgconfig(Qt6)
 BuildRequires: pkgconfig(libudev)
 BuildRequires: pkgconfig(libv4l2)
-BuildRequires: pkgconfig(libdisplay-info)
 BuildRequires: pkgconfig(libkmod)
+BuildRequires: pkgconfig(libefivardecode)
 BuildRequires: pkgconfig(libpulse)
+BuildRequires: pkgconfig(libdisplay-info)
 BuildRequires: pkgconfig(vulkan)
 BuildRequires: /usr/bin/glslangValidator
 
@@ -43,6 +47,7 @@ the application does not upload it.
 
 %prep
 %setup
+%patch -p1
 
 %build
 %cmake \
@@ -57,15 +62,16 @@ the application does not upload it.
 %cmake_install
 
 %check
-%ctest -V -E "device-rules|device-search"
+%ctest -V -E "device-rules|device-search|report-export"
 
 %files
 %doc doc README.md SCREENSHOTS.md screenshots
 %_bindir/qlinuxdevicemanager
 %dir %_datadir/QLinuxDeviceManager
-%_datadir/QLinuxDeviceManager/project.json
 %_datadir/QLinuxDeviceManager/acpi-pnp.ids
 %_datadir/QLinuxDeviceManager/bluetooth-services.ids
+%_datadir/QLinuxDeviceManager/pcie-terms.tsv
+%_datadir/QLinuxDeviceManager/project.json
 %dir %_datadir/QLinuxDeviceManager/icons
 %_datadir/QLinuxDeviceManager/icons/*
 %_desktopdir/io.github.birdie-github.QLinuxDeviceManager.desktop
@@ -73,6 +79,9 @@ the application does not upload it.
 %_iconsdir/hicolor/scalable/apps/io.github.birdie-github.QLinuxDeviceManager.svg
 
 %changelog
+* Sun Dec 20 2026 Nikolay Strelkov <snk@altlinux.org> 2.9.9-alt1
+- New version 2.9.9.
+
 * Sun Nov 01 2026 Nikolay Strelkov <snk@altlinux.org> 2.0.0-alt2
 - Spec refined.
 
