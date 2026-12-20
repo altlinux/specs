@@ -46,7 +46,7 @@
 %endif
 
 Name: opencode
-Version: 2.6.5
+Version: 2.6.6
 Release: alt1
 
 Summary: AI coding agent for the terminal
@@ -213,6 +213,24 @@ downloads its sidecar from opencode.ai on first use, like upstream.
 # %_sourcedir.
 tar -xf %_sourcedir/%name-cargo-vendor-%version.tar \
     -C packages/desktop --strip-components=1
+# Since 2.6.6 upstream vendors libmimalloc-sys in-tree as a [patch.crates-io]
+# path dependency (packages/desktop/vendor/libmimalloc-sys) - the same
+# directory the vendored closure unpacks into (the tar above). Scanning the
+# vendored-source replacement requires every subdirectory to carry a checksum
+# manifest, and the path copy ships none; generate one (sha256 per file, no
+# package digest - this crate does not come from a .crate file).
+cd packages/desktop/vendor/libmimalloc-sys
+{
+    printf '{"$comment":"Written by the package build so the vendored-source directory scan accepts this [patch] path copy.","files":{'
+    sep=
+    find . -type f ! -name .cargo-checksum.json | LC_ALL=C sort | \
+    while read -r f; do
+        printf '%s"%s":"%s"' "$sep" "${f#./}" "$(sha256sum "$f" | cut -d" " -f1)"
+        sep=,
+    done
+    printf '},"package":null}\n'
+} > .cargo-checksum.json
+cd - >/dev/null
 
 %build
 export HOME="$PWD/.home"
@@ -456,6 +474,17 @@ test "$(%buildroot%_bindir/%name-desktop --version)" = "opencode-rune %version (
 %_metainfodir/%name-desktop.metainfo.xml
 
 %changelog
+* Sun Dec 20 2026 Nazarov Denis <nenderus@altlinux.org> 2.6.6-alt1
+- Update to 2.6.6
+- Desktop: GUI plugins for web and remote servers; infinite scroll with
+  windowed thumbnails in the Media panel; native KDE Wallet support in
+  Linux cookie import; refined sidebar section headers and project
+  grouping
+- Desktop: large responsiveness pass - event-driven waits replace
+  polling loops across tunnels, MCP, previews and the CEF pump; scroll,
+  timeline and plugin render caching tightened
+- Rune framework rebuilt at be9106a4ec
+
 * Sun Dec 20 2026 Nazarov Denis <nenderus@altlinux.org> 2.6.5-alt1
 - Update to 2.6.5
 - Configurable prompt shortcuts (send, alternate-send, queue-first,
