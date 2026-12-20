@@ -5,8 +5,8 @@
 %define _docsinstalldir %_defaultdocdir/%variant
 
 Name: docs-%variant
-Version: 11.2
-Release: alt2
+Version: 11.3
+Release: alt1
 
 Summary: %Variant documentation
 License: %fdl
@@ -48,6 +48,9 @@ EOF
 %_altdir/%name
 
 %changelog
+* Sun Dec 20 2026 Elena Mishina <lepata@altlinux.org> 11.3-alt1
+- update to ALT Education 11.3BETA
+
 * Fri Aug 21 2026 Elena Mishina <lepata@altlinux.org> 11.2-alt2
 - update to ALT Education 11.2
 - fix typo (closes #59757, #59758)
