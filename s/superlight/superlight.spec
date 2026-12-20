@@ -3,7 +3,7 @@
 %def_with check
 
 Name: superlight
-Version: 1.0.7
+Version: 1.0.11
 Release: alt1
 
 Summary: System Monitor for Linux Desktops
@@ -52,6 +52,9 @@ Requires: xapp-symbolic-icons
 %_iconsdir/hicolor/scalable/apps/superlight.svg
 
 %changelog
+* Sun Dec 20 2026 Nikolay Strelkov <snk@altlinux.org> 1.0.11-alt1
+- New version 1.0.11.
+
 * Sat Dec 12 2026 Nikolay Strelkov <snk@altlinux.org> 1.0.7-alt1
 - New version 1.0.7.
 

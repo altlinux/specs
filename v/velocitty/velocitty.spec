@@ -3,7 +3,7 @@
 %def_with check
 
 Name: velocitty
-Version: 1.1.2
+Version: 1.1.3
 Release: alt1
 
 Summary: Terminal for Linux desktops
@@ -55,6 +55,9 @@ An easy-to-use terminal emulator.
 %_datadir/velocitty/palettes/*
 
 %changelog
+* Sun Dec 20 2026 Nikolay Strelkov <snk@altlinux.org> 1.1.3-alt1
+- New version 1.1.3.
+
 * Sat Dec 12 2026 Nikolay Strelkov <snk@altlinux.org> 1.1.2-alt1
 - New version 1.1.2.
 

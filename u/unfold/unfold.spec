@@ -3,7 +3,7 @@
 %def_with check
 
 Name: unfold
-Version: 1.0.7
+Version: 1.0.8
 Release: alt1
 
 Summary: Archive Manager for Linux Desktops
@@ -60,6 +60,9 @@ variants, rar and more, including password protected ones.
 %_datadir/unfold/unfold.svg
 
 %changelog
+* Sun Dec 20 2026 Nikolay Strelkov <snk@altlinux.org> 1.0.8-alt1
+- New version 1.0.8.
+
 * Sat Dec 12 2026 Nikolay Strelkov <snk@altlinux.org> 1.0.7-alt1
 - New version 1.0.7.
 
