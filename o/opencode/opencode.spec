@@ -46,7 +46,7 @@
 %endif
 
 Name: opencode
-Version: 2.6.4
+Version: 2.6.5
 Release: alt1
 
 Summary: AI coding agent for the terminal
@@ -456,6 +456,20 @@ test "$(%buildroot%_bindir/%name-desktop --version)" = "opencode-rune %version (
 %_metainfodir/%name-desktop.metainfo.xml
 
 %changelog
+* Sun Dec 20 2026 Nazarov Denis <nenderus@altlinux.org> 2.6.5-alt1
+- Update to 2.6.5
+- Configurable prompt shortcuts (send, alternate-send, queue-first,
+  send-in-place and newline actions); project sidebar session actions;
+  full-width file previews; Gemini Helium is the default Google AI plan
+  model
+- Session execution continues after empty stop responses; Code Mode llm()
+  calls are stateless and no longer create temporary session history
+- Desktop: sidebar reworked around project grouping with pinned sessions,
+  File > Quit (Ctrl+Q) on Linux, Kabyle localization, native MP4 recording
+  in rune-drive; large responsiveness improvements across timelines, file
+  search, model pickers and tab switching
+- Rune framework rebuilt at 0e644dd1010
+
 * Fri Dec 18 2026 Nazarov Denis <nenderus@altlinux.org> 2.6.4-alt1
 - Update to 2.6.4
 - GitHub Copilot image models and audio chat models with image context in
