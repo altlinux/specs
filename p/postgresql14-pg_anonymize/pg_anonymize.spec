@@ -3,7 +3,7 @@
 
 Name: postgresql%pg_ver-pg_anonymize
 Version: 0.0.1
-Release: alt1
+Release: alt2
 
 Summary: The pg_anonymize is a PostgreSQL extension that allows to perform data anonymization transparently on the database
 License: GPLv3
@@ -37,5 +37,8 @@ anonymization transparently on the database
 %endif
 
 %changelog
+* Sun Dec 20 2026 Alexei Takaseev <taf@altlinux.org> 0.0.1-alt2
+- Add support for PostgreSQL 19
+
 * Fri Dec 18 2026 Alexei Takaseev <taf@altlinux.org> 0.0.1-alt1
 - Initial build for ALT Linux
