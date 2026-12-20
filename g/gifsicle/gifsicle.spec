@@ -1,7 +1,7 @@
 %define _unpackaged_files_terminate_build 1
 
 Name: gifsicle
-Version: 1.98
+Version: 1.100
 Release: alt1
 Summary: command-line program for manipulating GIF images
 Group: Graphics
@@ -47,6 +47,9 @@ make check
 %_man1dir/gifview.1*
 
 %changelog
+* Sun Dec 20 2026 Anton Farygin <rider@altlinux.org> 1.100-alt1
+- 1.98 -> 1.100
+
 * Tue Oct 20 2026 Anton Farygin <rider@altlinux.org> 1.98-alt1
 - 1.96 -> 1.98
 
