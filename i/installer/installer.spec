@@ -1,5 +1,5 @@
 Name: installer
-Version: 1.16.41
+Version: 1.16.42
 Release: alt1
 
 Summary: Installer common parts
@@ -214,6 +214,9 @@ touch %buildroot%_datadir/installer-livecd-steps
 %ghost %_datadir/installer-livecd-steps
 
 %changelog
+* Sun Dec 20 2026 Anton Midyukov <antohami@altlinux.org> 1.16.42-alt1
+- install2-desktop.sh: Try run0 first, falling back to pkexec.
+
 * Tue Dec 15 2026 Pavel Mitrofanov <cobalt@altlinux.org> 1.16.41-alt1
 - install2.desktop: Use alterator-install icon.
 - Add alterator-install icon.
