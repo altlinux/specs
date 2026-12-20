@@ -3,13 +3,13 @@
 %def_without check
 
 Name:    python3-module-%pypi_name
-Version: 1.27.1
+Version: 1.29.0
 Release: alt1
 
 Summary: Beautiful, idiomatic protocol buffers in Python
 License: Apache-2.0
 Group:   Development/Python3
-URL:     https://github.com/googleapis/proto-plus-python
+URL:     https://github.com/googleapis/google-cloud-python/tree/main/packages/proto-plus
 
 Packager: Andrey Cherepanov <cas@altlinux.org>
 
@@ -42,6 +42,9 @@ Source: %pypi_name-%version.tar
 %python3_sitelibdir/%{pyproject_distinfo %pypi_name}
 
 %changelog
+* Sun Dec 20 2026 Andrey Cherepanov <cas@altlinux.org> 1.29.0-alt1
+- New version.
+
 * Tue Feb 03 2026 Andrey Cherepanov <cas@altlinux.org> 1.27.1-alt1
 - New version.
 
