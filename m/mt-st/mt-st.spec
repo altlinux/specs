@@ -1,5 +1,5 @@
 Name: mt-st
-Version: 1.9
+Version: 1.10
 Release: alt1
 
 Summary: Programs to control tape device operations
@@ -32,6 +32,9 @@ rewinding, ejecting, skipping files and blocks and more.
 %doc CHANGELOG.md COPYING README* stinit.def.examples
 
 %changelog
+* Sun Dec 20 2026 Alexei Takaseev <taf@altlinux.org> 1.10-alt1
+- 1.10
+
 * Tue Nov 17 2026 Alexei Takaseev <taf@altlinux.org> 1.9-alt1
 - 1.9
 
