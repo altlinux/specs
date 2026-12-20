@@ -1,7 +1,7 @@
 %define soname 0
 %{?optflags_lto:%global optflags_lto %optflags_lto -ffat-lto-objects}
 Name: libfcgi
-Version: 2.4.7
+Version: 2.4.11
 Release: alt1
 
 Summary: FastCGI library
@@ -39,7 +39,7 @@ developing applications that use %name.
 %makeinstall
 
 %files
-%doc LICENSE README.md
+%doc LICENSE.md README.md
 %_libdir/*.so.%soname
 %_libdir/*.so.%soname.*
 %exclude %_bindir/cgi-fcgi
@@ -53,6 +53,9 @@ developing applications that use %name.
 %exclude %_libdir/*.a
 
 %changelog
+* Sun Dec 20 2026 Anton Farygin <rider@altlinux.org> 2.4.11-alt1
+- 2.4.7 -> 2.4.11
+
 * Thu Nov 27 2025 Anton Farygin <rider@altlinux.com> 2.4.7-alt1
 - 2.4.7
 
