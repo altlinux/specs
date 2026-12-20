@@ -1,19 +1,22 @@
+Name: ninvaders
+Version: 0.1.2
+Release: alt1
+
+Summary: Space Invaders clone written in ncurses for cli gaming
 Group: Games/Other
-# see https://bugzilla.altlinux.org/show_bug.cgi?id=10382
-%define _localstatedir %{_var}
-Name:           ninvaders
-Version:        0.1.1
-Release:        alt3_21
-Summary:        Space Invaders clone written in ncurses for cli gaming
-License:        GPLv2+
-URL:            http://ninvaders.sourceforge.net/
-Source0:        http://downloads.sourceforge.net/%{name}/%{name}-%{version}.tar.gz
-Patch0:         ninvaders-0.1.1-fedora.patch
+License: GPLv2+
+
+Url: https://dettus.net/ninvaders
+
+# https://dettus.net/ninvaders/ninvaders-%version.tar.bz2
+Source0: %name-%version.tar.gz
+
+Patch0: ninvaders-0.1.1-fedora.patch
 Patch1: ninvaders-fix-doSleep-decl.patch
 Patch2: ninvaders-sighandler_t.patch
-BuildRequires:  gcc
-BuildRequires:  libncurses++-devel libncurses-devel libncursesw-devel libtic-devel libtinfo-devel
-Source44: import.info
+
+BuildRequires: gcc
+BuildRequires: libncurses++-devel libncurses-devel libncursesw-devel libtic-devel libtinfo-devel
 
 %description
 Ever wanted to place space invaders when you can't find a GUI? Now you can!
@@ -21,7 +24,7 @@ ninvaders is a ncurses based space invaders clone to play from the command
 line.
 
 %prep
-%setup -q
+%setup
 %patch0 -p0
 %patch1 -p1
 %patch2 -p1
@@ -33,13 +36,17 @@ sed -i 's|-lncurses|-lncurses -Wl,--allow-multiple-definition|' Makefile
 %make_build
 
 %install
-install -Dp -m0755 nInvaders %{buildroot}%{_bindir}/nInvaders
+install -Dp -m0755 nInvaders %buildroot%_bindir/nInvaders
 
 %files
 %doc ChangeLog README gpl.txt
-%{_bindir}/nInvaders
+%_bindir/nInvaders
 
 %changelog
+* Sun Dec 20 2026 Aleksandr Shamaraev <shad@altlinux.org> 0.1.2-alt1
+- 0.1.1 -> 0.1.2
+- changed URL
+
 * Thu Aug 06 2026 Aleksandr Shamaraev <shad@altlinux.org> 0.1.1-alt3_21
 - fixed FTBFS
 
