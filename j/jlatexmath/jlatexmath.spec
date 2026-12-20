@@ -2,7 +2,7 @@
 %def_with check
 
 Name: jlatexmath
-Version: 1.0.7
+Version: 1.1
 Release: alt1
 Epoch: 1
 
@@ -83,9 +83,6 @@ cp -p %SOURCE2 font-licenses.txt
 # The upstream parent supplies release tooling, not library dependencies.
 %pom_remove_parent
 %pom_remove_plugin :maven-source-plugin
-%pom_remove_plugin :cobertura-maven-plugin
-%pom_remove_plugin :coveralls-maven-plugin
-%pom_xpath_set pom:properties/pom:java.version 1.8
 
 # Ship the library modules; examples and the deployment placeholder are not RPMs.
 %pom_disable_module jlatexmath-example-giws
@@ -146,5 +143,8 @@ java -Djava.awt.headless=true -cp "target/smoke:$classpath" Smoke
 %doc LICENSE COPYING
 
 %changelog
+* Sun Dec 20 2026 Ajrat Makhmutov <rauty@altlinux.org> 1:1.1-alt1
+- New version.
+
 * Tue Nov 10 2026 Ajrat Makhmutov <rauty@altlinux.org> 1:1.0.7-alt1
 - First build for ALT.
