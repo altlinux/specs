@@ -3,7 +3,7 @@
 
 Name: %{oname}3
 Version: 5.0.1
-Release: alt2
+Release: alt3
 
 Summary: A lightweight C++ template library for vector and matrix math
 License: Apache-2.0 AND MPL-2.0 AND BSD-3-Clause AND Minpack
@@ -38,7 +38,7 @@ BuildRequires: libXcomposite-devel libXdamage-devel libXdmcp-devel
 BuildRequires: libXft-devel libxkbfile-devel libXpm-devel
 BuildRequires: libXScrnSaver-devel libXxf86misc-devel libXxf86vm-devel
 BuildRequires: boost-devel
-BuildRequires: libopenblas-devel
+BuildRequires: libflexiblas-devel
 
 %description
 Eigen is a C++ template library for linear algebra: matrices, vectors,
@@ -163,6 +163,9 @@ cd -
 %endif
 
 %changelog
+* Sun Dec 20 2026 Anton Farygin <rider@altlinux.org> 5.0.1-alt3
+- built with libflexiblas
+
 * Tue Nov 10 2026 Anton Farygin <rider@altlinux.org> 5.0.1-alt2
 - Fixed source and reported versions (ALT #61399).
 
