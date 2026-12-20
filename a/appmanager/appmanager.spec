@@ -1,8 +1,8 @@
 %define _unpackaged_files_terminate_build 1
 
 Name: appmanager
-Version: 3.8.0
-Release: alt2
+Version: 4.0.0
+Release: alt1
 
 Summary: MacOS style AppImage installer and management application
 License: GPL-3.0-or-later
@@ -22,10 +22,12 @@ BuildRequires: pkgconfig(json-glib-1.0)
 BuildRequires: pkgconfig(gee-0.8)
 BuildRequires: pkgconfig(libsecret-1)
 BuildRequires: pkgconfig(gnutls)
+BuildRequires: pkgconfig(libseccomp)
 
 Requires: /usr/bin/dwarfsextract
 Requires: /usr/bin/unsquashfs
 Requires: /usr/bin/zsync
+Requires: /usr/bin/squashfuse
 Requires: libfuse
 Requires: /usr/bin/fusermount2
 Requires: appimage-thumbnailer
@@ -46,7 +48,10 @@ integration, icon extraction, executable bits, and app updates.
 %meson \
        -Dbundle_dwarfs=false \
        -Dbundle_zsync=false \
-       -Dbundle_unsquashfs=false
+       -Dbundle_unsquashfs=false \
+       -Dbundle_squashfuse=false \
+       -Dseccomp=enabled \
+       -Dwayland_security_context=enabled
 %meson_build
 
 %install
@@ -64,6 +69,9 @@ integration, icon extraction, executable bits, and app updates.
 %_datadir/metainfo/com.github.AppManager.metainfo.xml
 
 %changelog
+* Sun Dec 20 2026 Nikolay Strelkov <snk@altlinux.org> 4.0.0-alt1
+- New version 4.0.0.
+
 * Sun Nov 01 2026 Nikolay Strelkov <snk@altlinux.org> 3.8.0-alt2
 - Spec refined.
 
