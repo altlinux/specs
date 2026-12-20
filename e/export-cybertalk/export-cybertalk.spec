@@ -1,5 +1,5 @@
 Name: export-cybertalk
-Version: 0.9.1
+Version: 0.9.2
 Release: alt1
 
 License: AGPL-3.0-or-later
@@ -36,6 +36,11 @@ install -Dm755 src/%name %buildroot%_bindir/%name
 %doc LICENSE *.md
 
 %changelog
+* Sun Dec 20 2026 Aleksandr Shamaraev <shad@altlinux.org> 0.9.2-alt1
+- changed visual display of the exporting operation in silent mode
+- changed visual display of the updating *.ectf
+- added a notification for data receipt
+
 * Fri Nov 27 2026 Aleksandr Shamaraev <shad@altlinux.org> 0.9.1-alt1
 - split the export into --toTG and --toMD
 
