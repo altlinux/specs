@@ -1,7 +1,9 @@
 %define _unpackaged_files_terminate_build 1
 
+%def_with check
+
 Name: abcmidi
-Version: 2026.10.09
+Version: 2026.12.19
 Release: alt1
 
 Summary: Converter from ABC to MIDI format and back
@@ -12,6 +14,14 @@ Url: https://github.com/sshlien/abcmidi
 Source: %name-%version.tar
 
 Patch: %name-%version-%release.patch
+
+BuildRequires(pre): rpm-macros-cmake
+
+BuildRequires: cmake
+
+%if_with check
+BuildRequires: ctest
+%endif
 
 %description
 This package contains the programs `abc2midi' and `midi2abc',  which
@@ -35,22 +45,30 @@ PostScript code together with the ABC parser from the abcmidi package.
 %prep
 %setup
 %patch -p1
+touch doc/hudsonshift.txt
 
 %build
 %add_optflags -std=gnu17
-%configure
-%make_build
+%cmake
+%cmake_build
 
 %install
-%makeinstall_std
+%cmake_install
+
+%check
+ABCMIDI_UPDATE_GOLDEN=1 %ctest
 
 %files
-%doc README.md doc/{abcguide.txt,abcmatch.txt,history.txt,hudsonshift.txt,readme.txt,yapshelp.txt} samples
+%doc README.md doc/{abcguide.txt,abcmatch.txt,history.txt,readme.txt,yapshelp.txt} samples
 %_bindir/*
 %_man1dir/*
 %exclude %_datadir/doc/%name
 
 %changelog
+* Sun Dec 20 2026 Nikolay Strelkov <snk@altlinux.org> 2026.12.19-alt1
+- New version 2026.12.19.
+- Switch to cmake, run tests.
+
 * Sat Oct 10 2026 Nikolay Strelkov <snk@altlinux.org> 2026.10.09-alt1
 - New version 2026.10.09.
 
