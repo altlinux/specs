@@ -6,7 +6,7 @@
 
 Name: docs-%variant
 Version: 11.1.1
-Release: alt4
+Release: alt5
 
 Summary: %Variant documentation
 License: %fdl
@@ -50,6 +50,11 @@ EOF
 %_altdir/%name
 
 %changelog
+* Sun Dec 20 2026 Elena Mishina <lepata@altlinux.org> 11.1.1-alt5
+- small improvements (closes #61870)
+- fix some typos (closes #61837, #61842, #61839, #61838)
+- fix punctuation (closes #61841, #61843, #61840)
+
 * Wed Dec 02 2026 Elena Mishina <lepata@altlinux.org> 11.1.1-alt4
 - small improvements
 - fix some typos (closes #61604)
