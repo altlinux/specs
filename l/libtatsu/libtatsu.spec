@@ -4,7 +4,7 @@
 %def_enable check
 
 Name: libtatsu
-Version: 1.1.1
+Version: 1.2.0
 Release: alt1
 
 Summary: Library handling the communication with Apple's Tatsu Signing Server (TSS)
@@ -64,6 +64,9 @@ This package provides files for development using %name.
 %_pkgconfigdir/*.pc
 
 %changelog
+* Sun Dec 20 2026 Yuri N. Sedunov <aris@altlinux.org> 1.2.0-alt1
+- 1.2.0
+
 * Wed Nov 11 2026 Yuri N. Sedunov <aris@altlinux.org> 1.1.1-alt1
 - 1.1.1
 
