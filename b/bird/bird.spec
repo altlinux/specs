@@ -7,7 +7,7 @@
 %endif
 
 Name: bird
-Version: 3.3.3
+Version: 3.4.1
 Release: alt1
 Summary: BIRD Internet Routing Daemon
 
@@ -19,6 +19,7 @@ VCS: https://gitlab.nic.cz/labs/bird.git/
 Source: %name-%version.tar
 Source1: bird.init
 Source2: bird.service
+Patch: %name-%version-alt.patch
 
 Obsoletes: bird2 < %EVR
 Provides: bird2 = %EVR
@@ -53,6 +54,7 @@ freely distributed under the terms of the GNU General Public License.
 
 %prep
 %setup
+%patch -p1
 
 %build
 %autoreconf
@@ -106,6 +108,10 @@ make test
 %_sbindir/birdcl
 
 %changelog
+* Sun Dec 20 2026 Anton Farygin <rider@altlinux.org> 3.4.1-alt1
+- 3.3.3 -> 3.4.1
+- hardened bird.service with systemd sandboxing and capability limits
+
 * Thu Oct 08 2026 Anton Farygin <rider@altlinux.org> 3.3.3-alt1
 - 3.3.2 -> 3.3.3
 - disabled checks on %%ix86: the platform is only supported in relaxed mode.
