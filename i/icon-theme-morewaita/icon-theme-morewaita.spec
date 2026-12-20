@@ -1,6 +1,6 @@
 Name: icon-theme-morewaita
 Version: 50.1
-Release: alt1
+Release: alt2
 
 Summary: An expanded Adwaita-styled companion icon theme with extra icons
 License: GPL-3.0-or-later AND CC-BY-SA-4.0
@@ -50,6 +50,9 @@ popd
 %exclude %_iconsdir/MoreWaita/LICENSE
 
 %changelog
+* Tue Dec 15 2026 Pavel Mitrofanov <cobalt@altlinux.org> 50.1-alt2
+- altlinux: Add alterator-install icons.
+
 * Tue Oct 13 2026 Anton Midyukov <antohami@altlinux.org> 50.1-alt1
 - New version 50.1.
 

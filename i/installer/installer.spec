@@ -1,5 +1,5 @@
 Name: installer
-Version: 1.16.40
+Version: 1.16.41
 Release: alt1
 
 Summary: Installer common parts
@@ -147,6 +147,7 @@ Summary: Installer files for run on Desktop
 Group: System/Configuration/Other
 BuildArch: noarch
 Requires: installer-common-base-stage2 = %EVR
+Requires: icon-theme-hicolor
 Requires: polkit
 Requires: installer-alterator-livecd-stage2
 Conflicts: livecd-install
@@ -208,10 +209,15 @@ touch %buildroot%_datadir/installer-livecd-steps
 %_sysconfdir/profile.d/zdg-user-dirs-install.sh
 %_bindir/install2-desktop
 %_desktopdir/install2.desktop
+%_iconsdir/hicolor/*/apps/alterator-install.*
 %dir %_datadir/install2/livecd-fininstall.d/
 %ghost %_datadir/installer-livecd-steps
 
 %changelog
+* Tue Dec 15 2026 Pavel Mitrofanov <cobalt@altlinux.org> 1.16.41-alt1
+- install2.desktop: Use alterator-install icon.
+- Add alterator-install icon.
+
 * Wed Dec 09 2026 Dmitry Terekhin <jqt4@altlinux.org> 1.16.40-alt1
 - install2.service: add systemd-udev-settle.service to Wants
 
