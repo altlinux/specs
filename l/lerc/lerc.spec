@@ -1,7 +1,7 @@
 %define sover 4
 
 Name: lerc
-Version: 4.3.0
+Version: 4.3.1
 Release: alt1
 
 Summary: Limited Error Raster Compression library
@@ -64,6 +64,9 @@ LD_LIBRARY_PATH="$libdir" ./lercTest
 %_pkgconfigdir/Lerc.pc
 
 %changelog
+* Sun Dec 20 2026 Anton Farygin <rider@altlinux.org> 4.3.1-alt1
+- 4.3.0 -> 4.3.1
+
 * Sat Oct 31 2026 Anton Farygin <rider@altlinux.org> 4.3.0-alt1
 - 4.2.0 -> 4.3.0
 
