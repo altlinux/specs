@@ -8,7 +8,7 @@
 %global cmdname lyrebird
 
 Name:		lyrebird
-Version:	0.4.0
+Version:	0.10.2
 Release:	alt1
 Summary:	The obfourscator, a pluggable transport for Tor
 
@@ -29,6 +29,10 @@ BuildRequires: golang
 Requires: tor
 
 %description
+Lyrebird is a fork of obfs4proxy with many improvements. It implements
+several pluggable transports for Tor, including obfs4, snowflake, webtunnel
+and meek.
+
 This is a look-like nothing obfuscation protocol that incorporates ideas and
 concepts from Philipp Winter's ScrambleSuit protocol.  The obfs naming was
 chosen primarily because it was shorter, in terms of protocol ancestry obfs4
@@ -41,14 +45,14 @@ The notable differences between ScrambleSuit and obfs4:
    obfuscated via the Elligator 2 mapping.
  * The link layer encryption uses NaCl secret boxes (Poly1305/XSalsa20).
 
-As an added bonus, obfs4proxy also supports acting as an obfs2/3 client and
+As an added bonus, lyrebird also supports acting as an obfs2/3 client and
 bridge to ease the transition to the new protocol.
 
 %prep
 %setup -q
 
 %build
-go build -mod=vendor -o ./cmd/%cmdname/%cmdname ./cmd/%cmdname
+go build -mod=vendor -ldflags "-X main.lyrebirdVersion=%version" -o ./cmd/%cmdname/%cmdname ./cmd/%cmdname
 
 %install
 # install main binary
@@ -59,15 +63,15 @@ install -Dpm0755 ./cmd/%cmdname/%cmdname %buildroot%_bindir/
 install -d -p %buildroot%_mandir/man1
 install -Dpm0644 doc/%cmdname.1 %buildroot%_mandir/man1/
 
-# install config file
-install -d -p %buildroot%_sysconfdir/tor
-
 %files
 %doc LICENSE LICENSE-GPL3.txt README.md
 %_bindir/%cmdname
 %_mandir/man1/%cmdname.1*
 
 %changelog
+* Sat Dec 19 2026 Nikolay Burykin <bne@altlinux.org> 0.10.2-alt1
+- 0.10.2
+
 * Wed Oct 23 2024 Nikolay Burykin <bne@altlinux.org> 0.4.0-alt1
 - Renamed to lyrebird since 0.1.0
 - New release
