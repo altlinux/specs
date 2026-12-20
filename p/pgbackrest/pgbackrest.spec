@@ -1,5 +1,5 @@
 Name:    pgbackrest
-Version: 2.58.0
+Version: 2.60.1
 Release: alt1
 
 Summary: Reliable PostgreSQL Backup & Restore
@@ -21,6 +21,7 @@ BuildRequires: bzlib-devel
 BuildRequires: liblz4-devel
 BuildRequires: libzstd-devel
 BuildRequires: libssh2-devel
+BuildRequires: python3-module-yaml
 
 %description
 pgBackRest aims to be a reliable, easy-to-use backup and restore \
@@ -65,6 +66,12 @@ cp %SOURCE1 %buildroot/%_sysconfdir/%name/
 %config(noreplace) %_sysconfdir/%name/%name.conf
 
 %changelog
+* Sun Dec 20 2026 Alexei Takaseev <taf@altlinux.org> 2.60.1-alt1
+- 2.60.1
+
+* Tue Nov 24 2026 Alexei Takaseev <taf@altlinux.org> 2.60.0-alt1
+- 2.60.0
+
 * Mon Jan 26 2026 Alexei Takaseev <taf@altlinux.org> 2.58.0-alt1
 - 2.58.0
 
