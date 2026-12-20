@@ -3,13 +3,13 @@
 
 # ALT release suffix (e.g. .release.4, .hotfix.2, .rc1).
 # Set to %nil when the upstream version has no suffix.
-%define version_suffix .violet
+%define version_suffix .obsidian
 # Upstream tag/source-tarball suffix, dash-separated (e.g. -release.4, -hotfix.2, -rc1).
 # Set to %nil when the upstream version has no suffix.
-%define upstream_suffix -violet
+%define upstream_suffix -obsidian
 
 Name: sharpemu
-Version: 0.0.9
+Version: 0.0.10
 Release: alt1%{version_suffix}
 
 Summary: PlayStation 5 emulator
@@ -110,7 +110,7 @@ zip -j $FFMPEG_RUNTIME/ffmpeg-linux-x64.zip \
 # resolves them into the lock file — but nothing from them is published: the
 # app runs on the system dotnet-runtime-10.0. The linux-x64 apphost pack ships
 # inside the SDK itself.
-dotnet restore SharpEmu.slnx --packages .packages -r linux-x64 -p:SelfContained=false -p:NuGetAudit=false
+dotnet restore SharpEmu.slnx --packages .packages -r linux-x64 -p:SelfContained=false -p:NuGetAudit=false -p:PublishReadyToRun=true
 dotnet build SharpEmu.slnx -c Release --no-restore
 
 %check
@@ -181,6 +181,15 @@ chmod +x %buildroot%_bindir/%name
 %_libexecdir/%name/
 
 %changelog
+* Sun Dec 20 2026 Nazarov Denis <nenderus@altlinux.org> 0.0.10-alt1.obsidian
+- Update to v0.0.10-obsidian
+- Refresh the NuGet cache: bump the linux-x64 runtime/crossgen2 packs and
+  Microsoft.NET.ILLink.Tasks to 10.0.16 for the sisyphus dotnet-sdk-10.0
+  (10.0.405)
+- Restore with PublishReadyToRun=true: SDK 10.0.405 refuses to publish R2R
+  images (NETSDK1094) unless the crossgen2 runtime pack is locked in at
+  restore time
+
 * Fri Dec 05 2026 Nazarov Denis <nenderus@altlinux.org> 0.0.9-alt1.violet
 - Update to v0.0.9-violet
 - Enable FFmpeg VP9 decoder, parser and vp9_superframe_split BSF (ffmpeg-core
