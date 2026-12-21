@@ -1,7 +1,7 @@
 %define _unpackaged_files_terminate_build 1
 
 Name: rainfrog
-Version: 0.3.20
+Version: 0.4.7
 Release: alt1
 Summary: %name a database tool for the terminal
 License: MIT
@@ -55,6 +55,9 @@ EOF
 %_bindir/%name
 
 %changelog
+* Mon Dec 21 2026 Pavel Shilov <zerospirit@altlinux.org> 0.4.7-alt1
+- Update to new version 0.4.7.
+
 * Wed Jul 15 2026 Pavel Shilov <zerospirit@altlinux.org> 0.3.20-alt1
 - Update to new version 0.3.20.
 
