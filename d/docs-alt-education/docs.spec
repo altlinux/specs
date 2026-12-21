@@ -6,7 +6,7 @@
 
 Name: docs-%variant
 Version: 11.3
-Release: alt1
+Release: alt2
 
 Summary: %Variant documentation
 License: %fdl
@@ -48,6 +48,9 @@ EOF
 %_altdir/%name
 
 %changelog
+* Mon Dec 21 2026 Elena Mishina <lepata@altlinux.org> 11.3-alt2
+- fix automatic partitioning and RAID setup
+
 * Sun Dec 20 2026 Elena Mishina <lepata@altlinux.org> 11.3-alt1
 - update to ALT Education 11.3BETA
 
