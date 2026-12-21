@@ -6,7 +6,7 @@
 
 Name: docs-%variant
 Version: 11.5
-Release: alt3
+Release: alt4
 
 Summary: %Variant documentation
 License: %fdl
@@ -51,6 +51,9 @@ EOF
 %_altdir/%name
 
 %changelog
+* Mon Dec 21 2026 Elena Mishina <lepata@altlinux.org> 11.5-alt4
+- autoinstall: fix automatic partitioning and RAID setup
+
 * Mon Dec 21 2026 Elena Mishina <lepata@altlinux.org> 11.5-alt3
 - punctuation fixes (ALT #61790, #61791)
 - typo fixes (ALT #61799)
