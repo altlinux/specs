@@ -3,8 +3,8 @@
 %endif
 
 Name: mpv
-Version: 0.41.0
-Release: alt2
+Version: 0.42.0
+Release: alt1
 
 Summary: mpv is a free and open-source general-purpose video player based on MPlayer and mplayer2.
 License: GPLv2+
@@ -30,11 +30,11 @@ BuildRequires: libswresample-devel libxkbcommon-devel libdrm-devel libv4l-devel 
 
 BuildRequires: libenca-devel libuchardet-devel libvulkan-devel libwayland-egl-devel libwayland-cursor-devel libwayland-client-devel wayland-protocols python3-base
 
-BuildRequires: libgbm-devel libplacebo-devel >= 6.338.2 libSDL2-devel libavdevice-devel libXpresent-devel
+BuildRequires: libgbm-devel libplacebo-devel >= 7.387.0 libSDL2-devel libavdevice-devel libXpresent-devel
 
 BuildRequires: libzimg-devel vapoursynth-devel nv-codec-headers pipewire-libs-devel libsixel-devel libmujs-devel libcaca-devel libcdio-devel libcdio-paranoia-devel
 
-BuildRequires: libdisplay-info-devel
+BuildRequires: libdisplay-info-devel libcurl-devel
 
 BuildRequires: /usr/bin/rst2man
 
@@ -168,6 +168,11 @@ rm -rfv %buildroot%_iconsdir/hicolor/symbolic/
 %_libdir/libmpv.so.*
 
 %changelog
+* Mon Dec 21 2026 L.A. Kostis <lakostis@altlinux.ru> 0.42.0-alt1
+- 0.42.0.
+- BR:
+  + added libcurl.
+
 * Thu Sep 17 2026 Sergey V Turchin <zerg@altlinux.org> 0.41.0-alt2
 - NMU: add upstream fix (closes: 60468)
 
