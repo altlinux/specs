@@ -3,7 +3,7 @@
 %define sover 0
 
 Name: cadical
-Version: 2.1.3
+Version: 3.1.1
 Release: alt1
 
 Summary: CaDiCaL SAT Solver
@@ -14,6 +14,7 @@ Vcs: https://github.com/arminbiere/cadical.git
 
 Source: %name-%version.tar
 Patch0: %name-shared.patch
+Patch1: %name-%version-assert_ClauseOrBinary_size.patch
 
 BuildRequires: gcc-c++
 
@@ -48,10 +49,10 @@ Requires: lib%name-devel = %EVR
 %prep
 %setup
 %patch0 -p0
+%patch1 -p0
 
 %build
-export CXXFLAGS="-fPIC"
-./configure -a
+./configure -a -shared
 %make_build
 
 %install
@@ -89,6 +90,9 @@ export LD_LIBRARY_PATH=%buildroot%_libdir
 %_libdir/lib%{name}.a
 
 %changelog
+* Sat Dec 19 2026 Daniel Zagaynov <kotopesutility@altlinux.org> 3.1.1-alt1
+- Update to upstream 3.1.1
+
 * Fri Feb 14 2025 Daniel Zagaynov <kotopesutility@altlinux.org> 2.1.3-alt1
 - Update to upstream 2.1.3
 
