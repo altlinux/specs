@@ -1,6 +1,6 @@
 Name:          kea-manager
 Version:       1.0
-Release:       alt2.git398f67b
+Release:       alt4.gita1f64ff
 License:       %gpl3only
 Group:         System/Configuration/Other
 Source:        %name-v%version.tar
@@ -18,12 +18,14 @@ Requires: python3-module-matplotlib
 %add_python3_path %_datadir/%name
 
 %description
-A graphical management utility for GNU/Linux, similar to Microsoft DHCP Manager.
-For managing KEA-DHCP 3.2.x and above, using API or local config file operations.
+A graphical management utility for GNU/Linux, similar to Microsoft DHCP
+Manager.  For managing KEA-DHCP 3.2.x and above, using API or local config file
+operations.
 
 %description -l ru_RU.UTF-8
-Графическая утилита для GNU/Linux — аналог Microsoft DHCP Manager.
-Для управления KEA-DHCP 3.2.x и выше, используя API или работу с локальными файлами.
+Графическая утилита для GNU/Linux — аналог Microsoft DHCP Manager.  Для
+управления KEA-DHCP 3.2.x и выше, используя API или работу с локальными
+файлами.
 
 %prep
 %setup -n %name-v%version
@@ -56,10 +58,6 @@ mkdir -p %buildroot/%_bindir/
 cp %name.py %buildroot/%_bindir/kea-manager
 chmod 755 %buildroot/%_bindir/kea-manager
 
-%post
-
-%postun
-
 %files
 %_bindir/kea-manager
 %_iconsdir/hicolor/*x*/apps/%name.png
@@ -68,14 +66,38 @@ chmod 755 %buildroot/%_bindir/kea-manager
 %_datadir/locale/en/LC_MESSAGES/*
 
 %changelog
+* Mon Dec 21 2026 Andrey Cherepanov <cas@altlinux.org> 1.0-alt4.gita1f64ff
+- New snapshot.
+
+* Mon Dec 21 2026 Anton Shevtsov <shevtsov.anton@gmail.com> 1.0-alt3.git5430a17
+- Update to upstream snapshot 5430a174d4aa19bff50149199796dde02d897b09.
+- Add live HA Online indicators, HA states and partner status age.
+- Poll in the background every 5 seconds via API/TLS or local UNIX socket.
+- Validate running HA identity; clear stale status on errors or configuration changes.
+- Stop polling on panel closure; handle missing backup status and interrupted communication.
+- Update documentation and translations; extend regression/UI coverage to 149 tests.
+
+* Fri Dec 18 2026 Anton Shevtsov <shevtsov.anton@gmail.com> 1.0-alt2.gitc162419
+- Update to upstream snapshot c16241934f2414c8988d9963e1d5aa5bc163f435.
+- Add shared-networks editing and validate subnet IDs across all networks.
+- Fix DHCPv6 reservations (DUID/MAC, ip-addresses) and preserve existing prefixes.
+- Fix mTLS endpoint settings and validate both services before applying changes.
+- Add lease search, filtering, sorting, reservation creation and CSV export.
+- Load leases in the background and handle empty API pages.
+- Preview configuration changes; fix save-as paths and API export to a directory.
+- Update documentation and translations; extend regression and UI tests (136 tests).
+
 * Wed Dec 09 2026 Andrey Cherepanov <cas@altlinux.org> 1.0-alt2.git398f67b
 - Initial build in Sisyphus (thanks Anton Shevtsov).
+
+* Thu Aug 20 2026 Anton Shevtsov <shevtsov.anton@gmail.com> 1.0-alt1.gitb6d99f9
+- fix HA hook path
 
 * Wed Aug 12 2026 Anton Shevtsov <shevtsov.anton@gmail.com> 1.0-alt1.git6f34e67
 - Add monitoring feature (python3-module-matplotlib requires)
 
 * Wed Aug 12 2026 Anton Shevtsov <shevtsov.anton@gmail.com> 1.0-alt1.git09fc927
-- 09fc927 build 
+- 09fc927 build
 
 * Wed Aug 05 2026 Anton Shevtsov <shevtsov.anton@gmail.com> 1.0-alt1
 - First version
