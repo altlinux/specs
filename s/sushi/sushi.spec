@@ -15,8 +15,8 @@
 %define lo_bin %_bindir/libreoffice
 
 Name: sushi
-Version: %ver_major.2
-Release: alt1.1%beta
+Version: %ver_major.3
+Release: alt1%beta
 
 Summary: A quick previewer for Nautilus
 License: GPL-2.0-or-later and LGPL-2.1-or-later
@@ -147,6 +147,9 @@ GObject introspection devel data for the Sushi library.
 %doc README* AUTHORS NEWS TODO
 
 %changelog
+* Mon Dec 21 2026 Yuri N. Sedunov <aris@altlinux.org> 51.3-alt1
+- 51.3
+
 * Sun Nov 01 2026 Yuri N. Sedunov <aris@altlinux.org> 51.2-alt1.1
 - required 'typelib(GlyGtk4) = 2' (ALT #61285)
 
