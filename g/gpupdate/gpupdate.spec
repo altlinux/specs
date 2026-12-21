@@ -81,7 +81,7 @@
 
 
 Name: gpupdate
-Version: 0.16.7
+Version: 0.17.0
 Release: alt1
 
 Summary: GPT applier
@@ -144,6 +144,8 @@ Requires: python3-module-cryptography >= 42
 Requires: ca-trust
 Requires: libgvdb-gir
 Requires: dconf
+Requires: dbus-tools-gui
+Requires: xdg-user-dirs
 
 %description -n gpoa-lib
 gpoa-lib is a shared library providing policy appliers, storage,
@@ -299,6 +301,18 @@ fi
 %doc doc
 
 %changelog
+* Mon Dec 21 2026 Valery Sinelnikov <greh@altlinux.org> 0.17.0-alt1
+- Speed up registry lookups, dconf reads and standalone SDK startup.
+- Batch User GSettings reads and speed up original state restoration.
+- Avoid rewriting unchanged browser policies, Polkit rules and dconf files.
+- Skip unused computer GPTs and reuse verified Samba and FreeIPA snapshots.
+- Scan GPT caches every 10 refreshes or 24 hours; prune after two scans.
+- Bound file copy memory and preserve cached files on SMB transfer errors.
+- Fix applyOnce tracking, environment cleanup and repeated INI updates.
+- Honor boolean policy switches and avoid redundant systemd reloads.
+- Enforce helper timeouts and report independent policy failures together.
+- Require dbus-tools-gui and xdg-user-dirs for User policy processing.
+
 * Tue Dec 15 2026 Valery Sinelnikov <greh@altlinux.org> 0.16.7-alt1
 - Fix User GPO permissions and loopback order across trusted domains.
 - Fix Samba usershares and User CIFS drive mappings.
