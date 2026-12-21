@@ -365,7 +365,7 @@
 
 Name: java-27-openjdk
 Version: %featurever.%interimver.%updatever.%patchver.%buildver
-Release: alt4
+Release: alt5
 # java-1.5.0-ibm from jpackage.org set Epoch to 1 for unknown reasons
 # and this change was brought into RHEL-4. java-1.5.0-ibm packages
 # also included the epoch in their virtual provides. This created a
@@ -1565,12 +1565,15 @@ EOF
 cat <<EOF >>%buildroot%_altdir/%name-java-headless
 %_jvmdir/jre	%_jvmdir/%sdkdir	%_jvmdir/%sdkdir/bin/java
 %_jvmdir/jre-%origin	%_jvmdir/%sdkdir	%_jvmdir/%sdkdir/bin/java
-EOF
-%endif
-cat <<EOF >>%buildroot%_altdir/%name-java-headless
 %_jvmdir/jre-%javaver	%_jvmdir/%sdkdir	%_jvmdir/%sdkdir/bin/java
 %_jvmdir/jre-%javaver-%origin	%_jvmdir/%sdkdir	%_jvmdir/%sdkdir/bin/java
 EOF
+%else
+cat <<EOF >>%buildroot%_altdir/%name-java-headless-versioned
+%_jvmdir/jre-%javaver	%_jvmdir/%sdkdir	%priority
+%_jvmdir/jre-%javaver-%origin	%_jvmdir/%sdkdir	%priority
+EOF
+%endif
 # ----- end: JPackage compatibility alternatives ------
 
 # Javac alternative
@@ -1731,7 +1734,11 @@ rm -f %buildroot%_datadir/javadoc/java-zip
 
 %if %include_normal_build
 %files headless
+%if %is_lts_jdk
 %_altdir/%name-java-headless
+%else
+%_altdir/%name-java-headless-versioned
+%endif
 %_sysconfdir/buildreqs/packages/substitute.d/%name-headless
 # important note, see https://bugzilla.redhat.com/show_bug.cgi?id=1038092 for whole issue
 # all config/noreplace files (and more) have to be declared in pretrans. See pretrans
@@ -2013,6 +2020,9 @@ rm -f %buildroot%_datadir/javadoc/java-zip
 %endif
 
 %changelog
+* Mon Dec 21 2026 Artem Semenov <savoptik@altlinux.org> 27.0.1.3.1-alt5
+- Fixed jre-27 alternatives (Closes: 62004).
+
 * Sun Dec 13 2026 Artem Semenov <savoptik@altlinux.org> 27.0.1.3.1-alt4
 - Revert workaround for fix FTBFS.
 
