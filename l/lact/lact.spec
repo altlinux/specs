@@ -1,9 +1,9 @@
-%define git_commit_short 30dc182
+%define git_commit_short afacfe0
 %define _unpackaged_files_terminate_build 1
 
 Name: lact
-Version: 0.10.1
-Release: alt2
+Version: 0.10.2
+Release: alt1
 
 Summary: Linux GPU Control Application
 License: MIT
@@ -86,6 +86,9 @@ DESTDIR=%buildroot PREFIX=%prefix make install
 %_unitdir/%{name}d.service
 
 %changelog
+* Tue Dec 22 2026 Nazarov Denis <nenderus@altlinux.org> 0.10.2-alt1
+- New version 0.10.2.
+
 * Sat Oct 24 2026 Nazarov Denis <nenderus@altlinux.org> 0.10.1-alt2
 - Require clinfo and vulkan-tools for OpenCL/Vulkan info
   (ALT #60485, #55618, #55622)
