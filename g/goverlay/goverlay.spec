@@ -1,5 +1,5 @@
 Name: goverlay
-Version: 1.9.4
+Version: 2.1.1
 Release: alt1
 
 Summary: Graphical UI to help manage Linux overlays
@@ -24,6 +24,11 @@ Goverlay makes everything accessible in just a few clicks.
 %setup
 
 %build
+%ifarch aarch64
+mkdir -p %_builddir/laz-pcp
+make -j1 LAZBUILDOPTS="--ws=qt6 --pcp=%_builddir/laz-pcp"
+%endif
+
 %make_build
 
 %install
@@ -67,8 +72,12 @@ Goverlay makes everything accessible in just a few clicks.
 %_datadir/%name/data/icons/*
 %_datadir/%name/data/steam_grid/*
 %_datadir/%name/languages/*
+%_datadir/%name/data/*.png
 
 %changelog
+* Mon Dec 21 2026 Ilya Mashkin <oddity@altlinux.ru> 2.1.1-alt1
+- 2.1.1
+
 * Fri Nov 06 2026 Ilya Mashkin <oddity@altlinux.ru> 1.9.4-alt1
 - 1.9.4
 
