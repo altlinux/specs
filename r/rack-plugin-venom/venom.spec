@@ -1,5 +1,5 @@
 Name: rack-plugin-venom
-Version: 2.17.6
+Version: 2.17.7
 Release: alt1
 
 Summary: Venom modules for VCV Rack
@@ -32,6 +32,9 @@ make install RACK_DIR=%_datadir/rack/sdk \
 %_libdir/rack/*
 
 %changelog
+* Mon Dec 21 2026 Sergey Bolshakov <sbolshakov@altlinux.org> 2.17.7-alt1
+- 2.17.7 released
+
 * Thu Oct 08 2026 Sergey Bolshakov <sbolshakov@altlinux.org> 2.17.6-alt1
 - 2.17.6 released
 
