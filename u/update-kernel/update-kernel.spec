@@ -2,13 +2,14 @@
 
 Name: update-kernel
 Version: 1.26
-Release: alt2
+Release: alt3
 Summary: Update kernel and modules
 License: GPL-2.0-or-later
 Group: System/Kernel and hardware
 Url: https://www.altlinux.org/update-kernel
 
 Source: %name-%version.tar
+Patch0: remove-old-kernels-gawk.patch
 BuildArch: noarch
 %{?!_without_check:%{?!_disable_check:
 BuildRequires: shellcheck
@@ -35,6 +36,7 @@ This is recommended way of upgrading kernel for ALT Linux.
 
 %prep
 %setup
+%patch0 -p1
 
 %install
 mkdir -p %buildroot%_sbindir
@@ -59,6 +61,9 @@ make check
 %_datadir/bash-completion/completions/*
 
 %changelog
+* Mon Dec 21 2026 Vitaly Lipatov <lav@altlinux.ru> 1.26-alt3
+- Fix backup kernel selection with gawk 5.4.2 (closes: #61984).
+
 * Sun Oct 25 2026 Vitaly Lipatov <lav@altlinux.ru> 1.26-alt2
 - Fix remove-old-kernels check with ShellCheck 0.10.0.
 
