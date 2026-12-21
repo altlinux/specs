@@ -6,7 +6,7 @@
 
 Name: docs-%variant
 Version: 11.1.1
-Release: alt5
+Release: alt6
 
 Summary: %Variant documentation
 License: %fdl
@@ -50,6 +50,10 @@ EOF
 %_altdir/%name
 
 %changelog
+* Mon Dec 21 2026 Elena Mishina <lepata@altlinux.org> 11.1.1-alt6
+- autoinstall: fix automatic partitioning and RAID setup
+- kea: small improvements
+
 * Sun Dec 20 2026 Elena Mishina <lepata@altlinux.org> 11.1.1-alt5
 - small improvements (closes #61870)
 - fix some typos (closes #61837, #61842, #61839, #61838)
