@@ -2,7 +2,7 @@
 %define soname 25
 
 Name: libproj
-Version: 9.8.1
+Version: 9.9.1
 Release: alt1
 
 Summary: PROJ.4 - cartographic projections library
@@ -93,6 +93,12 @@ Empty package. US and Canadian datum shift grids moved to libproj
 %files nad
 
 %changelog
+* Mon Dec 21 2026 Anton Farygin <rider@altlinux.org> 9.9.1-alt1
+- 9.9.0 -> 9.9.1
+
+* Thu Sep 17 2026 Anton Farygin <rider@altlinux.org> 9.9.0-alt1
+- 9.8.1 -> 9.9.0
+
 * Thu Jul 02 2026 Anton Farygin <rider@altlinux.org> 9.8.1-alt1
 - 9.4.0 -> 9.8.1
 
