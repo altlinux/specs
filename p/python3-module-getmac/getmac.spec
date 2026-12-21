@@ -1,6 +1,6 @@
 Name: python3-module-getmac
 Version: 0.9.6
-Release: alt1
+Release: alt2
 
 Summary: Python library to get the MAC address
 License: MIT
@@ -41,6 +41,9 @@ on the local network.
 %python3_sitelibdir/getmac-%version.dist-info
 
 %changelog
+* Mon Dec 21 2026 Stanislav Levin <slev@altlinux.org> 0.9.6-alt2
+- Fixed FTBFS (rpm-build-pyproject 0.3.4).
+
 * Tue Oct 06 2026 Sergey Bolshakov <sbolshakov@altlinux.org> 0.9.6-alt1
 - 0.9.6 released
 

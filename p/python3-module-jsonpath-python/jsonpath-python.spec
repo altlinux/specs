@@ -1,6 +1,6 @@
 Name: python3-module-jsonpath-python
 Version: 1.1.6
-Release: alt1
+Release: alt2
 
 Summary: JSONPath for Python
 License: MIT
@@ -43,5 +43,8 @@ BuildRequires(pre): rpm-build-pyproject
 %python3_sitelibdir/jsonpath_python-%version.dist-info
 
 %changelog
+* Mon Dec 21 2026 Stanislav Levin <slev@altlinux.org> 1.1.6-alt2
+- Fixed FTBFS (rpm-build-pyproject 0.3.4).
+
 * Fri Jul 31 2026 Sergey Bolshakov <sbolshakov@altlinux.org> 1.1.6-alt1
 - 1.1.6 released

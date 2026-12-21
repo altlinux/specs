@@ -6,7 +6,7 @@
 
 Name: python3-module-%pypi_name
 Version: 0.26.2
-Release: alt1
+Release: alt2
 Summary: Physical quantities module
 License: BSD
 Group: Development/Python3
@@ -48,7 +48,7 @@ rm %buildroot%python3_sitelibdir/%mod_name/testing.py
 rm -r %buildroot%python3_sitelibdir/%mod_name/testsuite/
 
 %check
-%pyproject_run_pytest -vra --benchmark-skip
+%pyproject_run_pytest -vra
 
 %files
 %_bindir/pint-convert
@@ -56,6 +56,9 @@ rm -r %buildroot%python3_sitelibdir/%mod_name/testsuite/
 %python3_sitelibdir/%{pyproject_distinfo %pypi_name}
 
 %changelog
+* Mon Dec 21 2026 Stanislav Levin <slev@altlinux.org> 0.26.2-alt2
+- Fixed FTBFS (rpm-build-pyproject 0.3.4).
+
 * Tue Oct 20 2026 Stanislav Levin <slev@altlinux.org> 0.26.2-alt1
 - 0.25.3 -> 0.26.2
 
