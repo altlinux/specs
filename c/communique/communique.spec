@@ -5,7 +5,7 @@
 
 Name: communique
 Version: 1.2.0
-Release: alt1
+Release: alt2
 
 Summary: Featureful RSS Reader for elementary OS
 License: GPL-3.0-or-later
@@ -34,9 +34,9 @@ BuildRequires: pkgconfig(libnotify)
 BuildRequires: pkgconfig(libpeas-1.0)
 BuildRequires: pkgconfig(libsecret-1)
 BuildRequires: pkgconfig(libxml-2.0)
-BuildRequires: pkgconfig(rest-0.7)
+BuildRequires: pkgconfig(rest-1.0)
 BuildRequires: pkgconfig(sqlite3)
-BuildRequires: pkgconfig(webkit2gtk-4.0)
+BuildRequires: pkgconfig(webkit2gtk-4.1)
 BuildRequires: pkgconfig(granite)
 BuildRequires: pkgconfig(libhandy-1)
 BuildRequires: vapi(granite)
@@ -52,9 +52,6 @@ logging in to anything.
 
 %prep
 %setup
-# we have no net in hasher!
-sed -i "s|plugin_test])|plugin_test], should_fail: true)|" plugins/backend/feedbin/meson.build
-sed -i "s|plugin_test)|plugin_test, should_fail: true)|" plugins/backend/feedbin/meson.build
 
 %build
 %meson
@@ -83,5 +80,8 @@ sed -i "s|plugin_test)|plugin_test, should_fail: true)|" plugins/backend/feedbin
 %_datadir/metainfo/%{appname}.appdata.xml
 
 %changelog
+* Mon Dec 21 2026 Nikolay Strelkov <snk@altlinux.org> 1.2.0-alt2
+- Build with rest-1.0 and libsoup-3.0 (closes: #62020).
+
 * Sun Oct 26 2025 Nikolay Strelkov <snk@altlinux.org> 1.2.0-alt1
 - Initial build for Sisyphus
