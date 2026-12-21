@@ -1,7 +1,7 @@
 %define oname vcpkg-tool
 
 Name: vcpkg
-Version: 2026.10.29
+Version: 2026.11.30
 Release: alt1
 
 Summary: C++ Library Manager
@@ -89,6 +89,9 @@ install -D -m 0644 -p "%SOURCE1" "%buildroot%_sysconfdir/profile.d/%name.sh"
 %config(noreplace) %_sysconfdir/profile.d/%name.sh
 
 %changelog
+* Sun Dec 20 2026 Vitaly Lipatov <lav@altlinux.ru> 2026.11.30-alt1
+- new version 2026.11.30
+
 * Sun Nov 15 2026 Vitaly Lipatov <lav@altlinux.ru> 2026.10.29-alt1
 - new version 2026.10.29
 
