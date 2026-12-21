@@ -5,8 +5,8 @@
 %def_with check
 
 Name:    python3-module-%pypi_name
-Version: 1.1.0
-Release: alt2
+Version: 1.2.1
+Release: alt1
 
 Summary: Simple WebSocket server and client for Python.
 License: MIT
@@ -20,14 +20,13 @@ BuildRequires: python3-module-sphinx
 
 %if_with check
 BuildRequires: python3-module-pytest
+BuildRequires: python3-module-pytest-asyncio
 BuildRequires: python3-module-wsproto
 %endif
 
 BuildArch: noarch
 
 Source: %pypi_name-%version.tar
-
-Patch: fix-asyncio-pytest.patch
 
 %description
 Simple WebSocket server and client for Python.
@@ -44,7 +43,6 @@ This package contains documentation for %pypi_name.
 
 %prep
 %setup -n %pypi_name-%version
-%patch -p1
 
 %build
 %pyproject_build
@@ -67,6 +65,9 @@ This package contains documentation for %pypi_name.
 %doc examples
 
 %changelog
+* Tue Dec 22 2026 Aleksandr Shamaraev <shad@altlinux.org> 1.2.1-alt1
+- 1.1.0 -> 1.2.1
+
 * Wed Jul 22 2026 Aleksandr Shamaraev <shad@altlinux.org> 1.1.0-alt2
 - fixed FTBFS
 
