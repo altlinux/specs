@@ -6,7 +6,7 @@
 
 Name: docs-%variant
 Version: 11.2
-Release: alt4
+Release: alt5
 
 Summary: %Variant documentation
 License: %fdl
@@ -48,6 +48,10 @@ EOF
 %_altdir/%name
 
 %changelog
+* Mon Dec 21 2026 Elena Mishina <lepata@altlinux.org> 11.2-alt5
+- small improvements (closes: #60746, #61806, #61777)
+- punctuation fixes (closes: #61811)
+
 * Wed Nov 25 2026 Elena Mishina <lepata@altlinux.org> 11.2-alt4
 - update to latest public distr
 
