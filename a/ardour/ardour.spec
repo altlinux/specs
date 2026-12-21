@@ -1,5 +1,5 @@
 Name: ardour
-Version: 9.11
+Version: 9.12
 Release: alt1
 
 Summary: Professional multi-track audio recording application
@@ -137,6 +137,9 @@ done
 %_man1dir/ardour.1*
 
 %changelog
+* Mon Dec 21 2026 Sergey Bolshakov <sbolshakov@altlinux.org> 9.12-alt1
+- 9.12 released
+
 * Thu Dec 03 2026 Sergey Bolshakov <sbolshakov@altlinux.org> 9.11-alt1
 - 9.11 released
 
