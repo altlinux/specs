@@ -1,5 +1,5 @@
 Name: foot
-Version: 1.28.0
+Version: 1.29.0
 Release: alt1
 
 Summary: A fast, lightweight and minimalistic Wayland terminal emulator
@@ -49,6 +49,9 @@ BuildRequires: pkgconfig(libutf8proc)
 %_mandir/*/*
 
 %changelog
+* Mon Dec 21 2026 Sergey Bolshakov <sbolshakov@altlinux.org> 1.29.0-alt1
+- 1.29.0 released
+
 * Thu Sep 03 2026 Sergey Bolshakov <sbolshakov@altlinux.org> 1.28.0-alt1
 - 1.28.0 released
 
