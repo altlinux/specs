@@ -39,13 +39,20 @@
 %def_without libquadmath
 %endif
 
-# context
+%def_with cobalt
 %def_with context
 %def_with coroutine
 
 %if_with mpi
 %define mpiimpl openmpi
 %define mpidir %_libdir/%mpiimpl
+%endif
+
+%global b2_extra_args %nil
+%if_with cobalt
+%if %__gcc_version_major < 16
+%global b2_extra_args %b2_extra_args cxxstd=20-gnu
+%endif
 %endif
 
 # legacy python2 script
@@ -69,7 +76,7 @@
 Name: boost
 Epoch: 1
 Version: %ver_maj.%ver_min.%ver_rel
-Release: alt2
+Release: alt3
 
 Summary: Boost libraries
 License: BSL-1.0
@@ -93,7 +100,7 @@ Patch88: boost-1.73.0-fedora-cmakedir.patch
 # https://github.com/boostorg/mpi/issues/179
 Patch89: boost-1.92.0-mpi-request-with-value-operator-eq.patch
 
-# Patch2000: boost-1.83-e2k-makecontext.patch
+Source2000: boost-1.92-e2k-makecontext.patch
 
 # we use %%_python3_abiflags
 # we use %%requires_python_ABI, introduced in rpm-build-python3-0.1.9.3-alt1
@@ -130,7 +137,9 @@ Requires: %name-devel = %EVR
 Requires: %name-asio-devel = %EVR
 Requires: %name-beast-devel = %EVR
 Requires: %name-chrono-devel = %EVR
+%if_with cobalt
 Requires: %name-cobalt-devel = %EVR
+%endif
 %if_with context
 Requires: %name-context-devel = %EVR
 %if_with coroutine
@@ -188,8 +197,6 @@ This is legacy package build to ease transition to new version of
 Boost.
 %endif
 
-
-%if_with devel
 
 %package devel-headers
 Summary: Boost libraries header files
@@ -336,7 +343,6 @@ using the consistent asynchronous model of Boost.Asio.
 %package cobalt-devel
 Summary: The Boost Cobalt Library development files
 Group: Development/C++
-BuildArch: noarch
 AutoReq: yes, nocpp
 
 Requires(pre,postun): %name-devel = %EVR
@@ -347,7 +353,7 @@ Boost.Cobalt provides basic algorithms and types for C++20 coroutines.
 This library is meant to provide to C++ simple single threaded
 asynchronicity akin to node.js and asyncio in python that works
 with existing libraries like Boost.Beast, Boost.Mysql or Boost.Redis.
-It based on Boost.Asio.
+It is based on Boost.Asio.
 
 %package context-devel
 Summary: The Boost Context Library development files
@@ -447,7 +453,6 @@ concepts.
 It is header-only library. This package contains the headers.
 
 
-%if_with mpi
 %package graph-parallel-devel
 Summary: Development files for Parallel Boost Graph Library
 Group: Development/C++
@@ -465,7 +470,6 @@ distributed graphs and graph algorithms to exploit coarse-grained
 parallelism along with parallel algorithms that exploit fine-grained
 parallelism, while retaining the same interfaces as the (sequential)
 BGL.
-%endif
 
 
 %package locale-devel
@@ -527,7 +531,6 @@ and allocators.
 
 It is header-only library. This package contains the headers.
 
-%if_with mpi
 %package mpi-devel
 Summary: The Boost MPI Library development files
 Group: Development/C++
@@ -542,7 +545,6 @@ Requires: %mpiimpl-devel
 %description mpi-devel
 Boost.MPI is a library for message passing in high-performance parallel
 applications.
-%endif
 
 
 %package msm-devel
@@ -724,9 +726,7 @@ proposed to the C++ Standards Committee for inclusion in future
 standards.
 
 This package contains Boost libraries documentation.
-%endif #with devel
 
-%if_with boost_build
 %package build
 License: GPL
 Summary: Cross platform build system for C++ projects
@@ -745,10 +745,8 @@ Group: Development/C++
 %description predef-tools
 This package contains sources for predef_check programs, which can be used
 from Boost.Build to configure target requirements.
-%endif
 
 
-%if_with devel_static
 %package devel-static
 Summary: Boost libraries
 Group: Development/C++
@@ -807,7 +805,6 @@ proposed to the C++ Standards Committee for inclusion in future
 standards.
 
 This package contains static libraries.
-%endif #with devel-static
 
 
 %package -n libboost_atomic%version
@@ -849,6 +846,17 @@ time API, thereby allowing the extraction of wall clock time,
 user CPU time, and system CPU time of the process.
 
 
+%package -n libboost_cobalt%version
+Summary: Boost.Cobalt Library
+Group: Development/C++
+
+%description -n libboost_cobalt%version
+Boost.Cobalt provides basic algorithms and types for C++20 coroutines.
+This library is meant to provide to C++ simple single threaded
+asynchronicity akin to node.js and asyncio in python that works
+with existing libraries like Boost.Beast, Boost.Mysql or Boost.Redis.
+It is based on Boost.Asio.
+
 %package -n libboost_container%version
 Summary: Boost.Container Library
 Group: Development/C++
@@ -869,7 +877,7 @@ All contract programming features are supported:
 Subcontracting, class invariants, postconditions (with old and return values),
 preconditions, customizable actions
 on assertion failure (e.g., terminate or throw),
-optional compilation and checking of assertions, etc, from Lorenzo Caminiti. 
+optional compilation and checking of assertions, etc, from Lorenzo Caminiti.
 
 
 %package -n libboost_context%version
@@ -941,7 +949,6 @@ Requires: libboost_regex%version = %EVR
 The Boost Graph Library provides  graph components and algorithms.
 
 
-%if_with mpi
 %package -n libboost_graph_parallel%version
 Summary: Parallel Boost Graph Library
 Group: Development/C++
@@ -960,7 +967,6 @@ parallelism, while retaining the same interfaces as the (sequential)
 BGL.
 
 This package contains shared libraries.
-%endif
 
 %package -n libboost_json%version
 Summary: Json Library
@@ -1068,7 +1074,6 @@ Boost.Math shared library.
 %endif
 
 
-%if_with mpi
 %package -n libboost_mpi%version
 Summary: Boost.MPI shared library
 Group: Development/C++
@@ -1090,7 +1095,6 @@ Group: Development/C++
 %description -n libboost_mpi_python3-%version
 Boost.MPI is a library for message passing in high-performance parallel
 applications. This package contains shared library for python3 bindings.
-%endif
 
 %package -n libboost_nowide%version
 Summary: Standard library functions with UTF-8 API on Windows
@@ -1296,8 +1300,6 @@ Provides: boost-url = %EVR
 %description -n libboost_url%version
 The Boost URL Library.
 
-%if_with mpi
-%if_with devel
 %package -n python3-module-boost-mpi
 Summary: Boost.MPI python module
 Group: Development/Python3
@@ -1311,8 +1313,6 @@ Requires: libboost_serialization%version = %EVR
 %description -n python3-module-boost-mpi
 Boost.MPI is a library for message passing in high-performance parallel
 applications. This package contains python module.
-%endif
-%endif
 
 %prep
 
@@ -1322,6 +1322,8 @@ applications. This package contains python module.
 COMPILER_FLAGS="%optflags -fno-strict-aliasing"
 
 %ifarch %e2k
+patch -p2 < %SOURCE2000
+
 COMPILER_FLAGS="$COMPILER_FLAGS -fno-error-always-inline"
 cat >> boost/config/user.hpp << EOF
 
@@ -1333,7 +1335,8 @@ sed -i 's/BOOST_GCC >= 70000/0/' boost/assert/source_location.hpp
 # "expression not folded to a constant due to excessive constexpr function call complexity"
 sed -i 's/static constexpr/static const/' libs/url/src/detail/replacement_field_rule.cpp
 sed -i '/large_power_of_5\[\] =/s/\[\]/[5]/' \
-	boost/json/detail/charconv/detail/fast_float/bigint.hpp
+	boost/json/detail/charconv/detail/fast_float/bigint.hpp \
+	boost/charconv/detail/fast_float/bigint.hpp
 sed -i '/inv_sizes32\[\] =/s/\[\]/[29]/' boost/unordered/detail/prime_fmod.hpp
 %endif
 
@@ -1369,6 +1372,7 @@ export OMPI_LDFLAGS="-Wl,--as-needed,-rpath=%mpidir/lib -L%mpidir/lib"
 # installation.  Unsure why that is, but all sub-builds need to be
 # built with pch=off to avoid this.
 ./b2 -d+2 -q \
+	%b2_extra_args \
         -j${NPROCS:=%__nprocs} \
 	--layout=system \
 	--toolset=gcc \
@@ -1427,6 +1431,7 @@ export OMPI_LDFLAGS="-Wl,--as-needed,-rpath=%mpidir/lib -L%mpidir/lib"
 %endif
 
 ./b2 -d+2 -q \
+	%b2_extra_args \
 	-j${NPROCS:=%__nprocs} \
 	--layout=system \
 	--toolset=gcc \
@@ -1590,6 +1595,9 @@ rm -rf %buildroot%_libdir/*math_tr1l*.so*
 
 %files devel
 %_libdir/*.so
+%if_with cobalt
+%exclude %_libdir/*_cobalt*.so
+%endif
 %if_with context
 %exclude %_libdir/*_context*.so
 %if_with coroutine
@@ -1638,8 +1646,11 @@ rm -rf %buildroot%_libdir/*math_tr1l*.so*
 %files beast-devel
 %_includedir/%name/beast*
 
+%if_with cobalt
 %files cobalt-devel
 %_includedir/%name/cobalt*
+%_libdir/*_cobalt*.so
+%endif
 
 %if_with context
 %files context-devel
@@ -1764,6 +1775,11 @@ rm -rf %buildroot%_libdir/*math_tr1l*.so*
 
 %files -n libboost_chrono%version
 %_libdir/*_chrono*.so.*
+
+%if_with cobalt
+%files -n libboost_cobalt%version
+%_libdir/*_cobalt*.so.*
+%endif
 
 %files -n libboost_container%version
 %_libdir/*_container*.so.*
@@ -1932,6 +1948,15 @@ done
 
 
 %changelog
+* Wed Dec 09 2026 Ivan A. Melnikov <iv@altlinux.org> 1:1.92.0-alt3
+- Fix Boost.Cobalt packaging (fixes FTBFS) (thx mike@)
+- cleanup conditions for %%package/%%description sections (mike@)
+- E2K:
+  + update makecontext patch with fcontext implementation
+    (ilyakurdyukov@; not upstream as not finished yet)
+  + apply the patch conditionally (mike@)
+  + cf. mcst#9546
+
 * Mon Aug 17 2026 Ivan A. Melnikov <iv@altlinux.org> 1:1.92.0-alt2
 - Merge boost-math-devel into boost-devel.
 
