@@ -2,7 +2,7 @@
 
 Name: bore
 Version: 0.6.0
-Release: alt2
+Release: alt3
 
 Summary: bore is a simple CLI tool for making tunnels to localhost
 License: MIT
@@ -12,6 +12,7 @@ Vcs: https://github.com/ekzhang/bore
 
 Source: %name-%version.tar
 Source1: vendor.tar
+Patch1: %name-%version-alt.patch
 
 BuildRequires(pre): rpm-build-rust
 
@@ -21,6 +22,7 @@ bypassing standard NAT connection firewalls.
 
 %prep
 %setup -a1
+%autopatch -p1
 
 mkdir -p .cargo
 cat >> .cargo/config.toml <<EOF
@@ -45,6 +47,9 @@ EOF
 %_bindir/bore
 
 %changelog
+* Tue Dec 15 2026 Pavel Petrykin <silverducks@altlinux.org> 0.6.0-alt3
+- Fix intermittent e2e test failures under heavy CPU load.
+
 * Thu Sep 03 2026 Pavel Petrykin <silverducks@altlinux.org> 0.6.0-alt2
 - Store vendored dependencies uncompressed for transparency.
 
