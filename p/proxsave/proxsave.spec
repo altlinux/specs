@@ -1,7 +1,7 @@
 %define _unpackaged_files_terminate_build 1
 
 Name: proxsave
-Version: 0.47.3
+Version: 0.47.4
 Release: alt1
 
 Summary: Backup tool for Proxmox PBS & PVE System Files
@@ -66,6 +66,9 @@ install -Dm0755 build/%name %buildroot%_bindir/%name
 %doc docs
 
 %changelog
+* Tue Dec 22 2026 Aleksandr Shamaraev <shad@altlinux.org> 0.47.4-alt1
+- 0.47.3 -> 0.47.4
+
 * Thu Dec 10 2026 Aleksandr Shamaraev <shad@altlinux.org> 0.47.3-alt1
 - 0.47.2 -> 0.47.3
 
