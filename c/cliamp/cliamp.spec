@@ -2,7 +2,7 @@
 %define import_path github.com/bjarneo/cliamp
 
 Name: cliamp
-Version: 3.0.2
+Version: 3.1.0
 Release: alt1
 
 License: MIT
@@ -93,6 +93,9 @@ export LDFLAGS="$LDFLAGS -X main.version=%version"
 %_iconsdir/hicolor/512x512/apps/%name.png
 
 %changelog
+* Mon Dec 21 2026 Sergey Savelev <medovi@altlinux.org> 3.1.0-alt1
+- New version 3.1.0.
+
 * Thu Dec 17 2026 Sergey Savelev <medovi@altlinux.org> 3.0.2-alt1
 - New version 3.0.2.
 
