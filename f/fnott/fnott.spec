@@ -1,5 +1,5 @@
 Name: fnott
-Version: 1.8.0
+Version: 1.9.0
 Release: alt1
 
 Summary: Notification daemon for wlroots-based Wayland compositor
@@ -11,7 +11,7 @@ Source: %name-%version-%release.tar
 
 BuildRequires: meson scdoc
 BuildRequires: pkgconfig(dbus-1)
-BuildRequires: pkgconfig(fcft) >= 3.0.0
+BuildRequires: pkgconfig(fcft) >= 3.2.0
 BuildRequires: pkgconfig(fontconfig)
 BuildRequires: pkgconfig(libpng)
 BuildRequires: pkgconfig(pixman-1)
@@ -43,12 +43,16 @@ wlroots-based Wayland compositors.
 %_libexecdir/systemd/user/*.service
 %_datadir/dbus-1/services/*.service
 %_datadir/zsh/site-functions/_fnott*
+%_datadir/fish/vendor_completions.d/fnott*.fish
 %_desktopdir/fnott.desktop
 %_man1dir/fnott.1*
 %_man1dir/fnottctl.1*
 %_man5dir/fnott.ini.5*
 
 %changelog
+* Mon Dec 21 2026 Sergey Bolshakov <sbolshakov@altlinux.org> 1.9.0-alt1
+- 1.9.0 released
+
 * Thu Jul 17 2025 Sergey Bolshakov <sbolshakov@altlinux.org> 1.8.0-alt1
 - 1.8.0 released
 
