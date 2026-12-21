@@ -4,7 +4,7 @@
 %define _libexecdir /usr/libexec
 
 Name: yggdrasil
-Version: 0.5.15
+Version: 0.5.16
 Release: alt1
 
 Summary: End-to-end encrypted IPv6 networking
@@ -79,6 +79,9 @@ install -pD -m0644 {,%buildroot%_unitdir/}yggdrasil-default-config.service
 /usr/sbin/groupadd -r -f yggdrasil
 
 %changelog
+* Mon Dec 21 2026 Anton Zhukharev <ancieg@altlinux.org> 0.5.16-alt1
+- Updated to 0.5.16.
+
 * Sun Oct 25 2026 Anton Zhukharev <ancieg@altlinux.org> 0.5.15-alt1
 - Updated to 0.5.15.
 
