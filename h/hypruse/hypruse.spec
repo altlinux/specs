@@ -1,7 +1,7 @@
 %define _unpackaged_files_terminate_build 1
 
 Name: hypruse
-Version: 0.16.1
+Version: 0.17.0
 Release: alt1
 
 Summary: MCP server enabling AI agents to control the Hyprland desktop natively
@@ -61,5 +61,8 @@ BuildArch: noarch
 %python3_sitelibdir_noarch/%{pyproject_distinfo %name}
 
 %changelog
+* Mon Dec 21 2026 Dmitrii Fomchenkov <sirius@altlinux.org> 0.17.0-alt1
+- new version
+
 * Wed Dec 09 2026 Dmitrii Fomchenkov <sirius@altlinux.org> 0.16.1-alt1
 - initial build for ALT Linux
