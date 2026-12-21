@@ -5,7 +5,7 @@
 
 Name:    python3-module-%pypi_name
 Version: 0.7.1
-Release: alt2
+Release: alt3
 
 Summary: A Python based Bicep parser
 License: Apache-2.0
@@ -26,6 +26,7 @@ BuildRequires: python3-module-uv-build
 BuildRequires: python3-module-assertpy
 BuildRequires: python3-module-lark
 BuildRequires: python3-module-regex
+BuildRequires: python3-module-typing_extensions
 %endif
 
 BuildArch: noarch
@@ -56,6 +57,9 @@ sed -i 's/^version = "0\.7\.1\.dev11"$/version = "%version"/' pyproject.toml
 %python3_sitelibdir/%{pyproject_distinfo %pypi_name}
 
 %changelog
+* Mon Dec 21 2026 Nikita Shmatko <nash@altlinux.org> 0.7.1-alt3
+- NMU: Added the missing typing_extensions build dependency for tests.
+
 * Thu Oct 08 2026 Evgeniy Serov <scala@altlinux.org> 0.7.1-alt2
 - Added missing runtime dependency on python3-module-regex.
 
