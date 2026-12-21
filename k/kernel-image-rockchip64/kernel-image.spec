@@ -2,7 +2,7 @@ Name: kernel-image-rockchip64
 Release: alt1
 %define kernel_src_version	6.18
 %define kernel_base_version	6.18
-%define kernel_sublevel	.69
+%define kernel_sublevel	.70
 %define kernel_extra_version	%nil
 %define kversion	%kernel_base_version%kernel_sublevel%kernel_extra_version
 %define kernel_latest	latest
@@ -593,6 +593,9 @@ truncate -s0 %buildroot%modules_dir/modules.*.bin
 %modules_dir/build
 
 %changelog
+* Mon Dec 21 2026 Alexei Takaseev <taf@altlinux.org> 6.18.70-alt1
+- v6.18.70 (2026-12-20).
+
 * Sun Dec 20 2026 Alexei Takaseev <taf@altlinux.org> 6.18.69-alt1
 - v6.18.69 (2026-12-19).
 
