@@ -3,7 +3,7 @@
 %global import_path github.com/seaweedfs/seaweedfs
 
 Name: seaweedfs
-Version: 4.58
+Version: 4.59
 Release: alt1
 
 Summary: Enterprise-Grade Distributed Storage with Self-Healing
@@ -125,6 +125,9 @@ install -d %buildroot%_logdir/%name
 %config(noreplace) %attr(640,root,_%name) %_sysconfdir/sysconfig/%rust_volume_name
 
 %changelog
+* Mon Dec 21 2026 Evgeniy Martynenko <enimalojd@altlinux.org> 4.59-alt1
+- New version (4.59).
+
 * Tue Dec 15 2026 Evgeniy Martynenko <enimalojd@altlinux.org> 4.58-alt1
 - New version (4.58).
 
