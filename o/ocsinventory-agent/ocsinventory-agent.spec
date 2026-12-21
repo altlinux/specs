@@ -1,6 +1,6 @@
 Name: ocsinventory-agent
-Version: 2.10.5
-Release: alt2
+Version: 2.10.6
+Release: alt1
 Epoch: 1
 
 Summary: Hardware and software inventory tool (Agent)
@@ -103,6 +103,9 @@ rm -f %buildroot%perl_vendorlib/Ocsinventory/postinst.pl
 %_var/lib/%name
 
 %changelog
+* Mon Dec 21 2026 Andrey Cherepanov <cas@altlinux.org> 1:2.10.6-alt1
+- New version.
+
 * Thu May 07 2026 Andrey Cherepanov <cas@altlinux.org> 1:2.10.5-alt2
 - Fixed path to locale file (ALT #59024).
 
