@@ -1,5 +1,5 @@
 Name: schismtracker
-Version: 20261102
+Version: 20261217
 Release: alt1
 
 Summary: Schism Tracker is a free and open-source reimplementation of Impulse Tracker
@@ -30,7 +30,7 @@ Schism Tracker runs on almost any platform that SDL2 supports.
 Schism Tracker это свободная реализация программы Impulse Tracker, которая используется
 для создания качественной музыки без привлечения специализированного и дорогого оборудования.
 
-В отличие от оригинального Impulse Tracker, который работало только под MS-DOS, это
+В отличие от оригинального Impulse Tracker, который работал только под MS-DOS, эта
 программа работает на всех платформах, которые поддерживаются библиотекой SDL2.
 
 
@@ -84,6 +84,9 @@ desktop-file-edit --set-icon=%name %buildroot/%_desktopdir/%name.desktop
 %_desktopdir/*
  
 %changelog
+* Mon Dec 21 2026 Alexei Mezin <alexvm@altlinux.org> 20261217-alt1
+- New version
+
 * Wed Nov 04 2026 Alexei Mezin <alexvm@altlinux.org> 20261102-alt1
 - New version
 
