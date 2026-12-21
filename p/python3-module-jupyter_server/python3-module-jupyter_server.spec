@@ -4,7 +4,7 @@
 %def_with check
 
 Name:    python3-module-%pypi_name
-Version: 2.21.2
+Version: 2.21.3
 Release: alt1
 
 Summary: The backend -core services, APIs, and REST endpoints-to Jupyter web applications
@@ -57,8 +57,6 @@ JupyterLab, and Voila.
 cp %SOURCE1 jupyter_server/static/style/
 cp %SOURCE2 jupyter_server/static/style/
 
-sed -i pyproject.toml -e 's/--color=yes//'
-
 %build
 %pyproject_build
 
@@ -70,10 +68,16 @@ sed -i pyproject.toml -e 's/--color=yes//'
 rm -rf examples/
 
 # test_connection and test_restart_kernel randomly fail
-%pyproject_run_pytest -v -W default -m 'not network' -k "\
-not test_restart_kernel \
-and not test_connection \
-and not test_created_timestamp"
+%pyproject_run_pytest -v -o addopts="\
+	-ra \
+	--durations=10 \
+	--color=no \
+	--strict-markers \
+	--strict-config" \
+	-W default -m 'not network' -k "\
+	not test_restart_kernel \
+	and not test_connection \
+	and not test_created_timestamp"
 
 %files
 %doc README.*
@@ -82,6 +86,9 @@ and not test_created_timestamp"
 %python3_sitelibdir/%{pyproject_distinfo %pypi_name}
 
 %changelog
+* Mon Dec 21 2026 Anton Vyatkin <toni@altlinux.org> 2.21.3-alt1
+- New version 2.21.3.
+
 * Thu Dec 10 2026 Anton Vyatkin <toni@altlinux.org> 2.21.2-alt1
 - New version 2.21.2.
 
