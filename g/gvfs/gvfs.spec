@@ -22,7 +22,7 @@
 %def_enable samba
 %def_enable systemd_login
 %def_enable udisks2
-%def_enable google
+%def_disable google
 %def_enable admin
 %def_enable libusb
 %def_enable dnssd
@@ -36,7 +36,7 @@
 
 Name: gvfs
 Version: %ver_major.0
-Release: alt1
+Release: alt1.1
 
 Summary: The GNOME virtual filesystem libraries
 License: LGPL-2.0-or-later
@@ -567,6 +567,10 @@ setcap -q cap_net_bind_service=ep %_libexecdir/gvfsd-nfs ||:
 
 
 %changelog
+* Mon Dec 21 2026 Yuri N. Sedunov <aris@altlinux.org> 1.62.0-alt1.1
+- disabled useless gvfs-backend-google subpackage: upstream libgdata
+  is archived and relies on unmaintained libsoup2.
+
 * Sat Sep 12 2026 Yuri N. Sedunov <aris@altlinux.org> 1.62.0-alt1
 - 1.62.0 (fixed CVE-2026-88924)
 

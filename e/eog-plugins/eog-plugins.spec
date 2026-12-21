@@ -4,14 +4,14 @@
 %define api_ver 3.0
 %def_enable map
 %def_disable postr
-%def_enable postasa
+%def_disable postasa
 
 Name: %_name-plugins
 Version: %ver_major.1
-Release: alt1%beta
+Release: alt1.1%beta
 
 Summary: EOG plugins
-License: %gpl2plus
+License: GPL-2.0-or-later
 Group: Graphics
 Url: https://wiki.gnome.org/Apps/EyeOfGnome
 Source: %gnome_ftp/%name/%ver_major/%name-%version%beta.tar.xz
@@ -42,7 +42,7 @@ This package provides plugins for the Eye of GNOME, an image viewer program.
 %package -n %_name-plugins-postr
 Summary: Flickr uploader for EOG
 Group: Graphics
-Requires: %name = %version-%release
+Requires: %name = %EVR
 Requires: postr
 
 %description -n %_name-plugins-postr
@@ -51,7 +51,7 @@ This package provides Eog plugin for upload pictures to Flickr.
 %package -n %_name-plugins-postasa
 Summary: Picasa uploader for EOG
 Group: Graphics
-Requires: %name = %version-%release
+Requires: %name = %EVR
 
 %description -n %_name-plugins-postasa
 This package provides Eog plugin for upload pictures to Picasa web albums.
@@ -60,7 +60,9 @@ This package provides Eog plugin for upload pictures to Picasa web albums.
 %setup -n %name-%version%beta
 
 %build
-%meson
+%meson \
+    %{subst_enable_meson_bool postasa plugin_postasa}
+%nil
 %meson_build
 
 %install
@@ -102,6 +104,9 @@ This package provides Eog plugin for upload pictures to Picasa web albums.
 %endif
 
 %changelog
+* Mon Dec 21 2026 Yuri N. Sedunov <aris@altlinux.org> 44.1-alt1.1
+- disabled useless postasa plugin
+
 * Sat Aug 03 2024 Yuri N. Sedunov <aris@altlinux.org> 44.1-alt1
 - 44.1
 
