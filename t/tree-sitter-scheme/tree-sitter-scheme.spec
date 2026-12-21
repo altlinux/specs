@@ -1,5 +1,5 @@
 Name: tree-sitter-scheme
-Version: 0.24.7.1
+Version: 0.25.0
 Release: alt1
 
 Summary: Scheme grammar for tree-sitter
@@ -30,6 +30,9 @@ cp -a queries %buildroot%_libdir/tree-sitter-scheme
 %_libdir/tree-sitter-scheme
 
 %changelog
+* Mon Dec 21 2026 Sergey Bolshakov <sbolshakov@altlinux.org> 0.25.0-alt1
+- 0.25.0 released
+
 * Wed May 06 2026 Sergey Bolshakov <sbolshakov@altlinux.org> 0.24.7.1-alt1
 - 0.24.7.1 released
 
