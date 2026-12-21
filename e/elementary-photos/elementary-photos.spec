@@ -7,7 +7,7 @@
 
 Name: elementary-photos
 Version: 8.0.2
-Release: alt1
+Release: alt2
 
 Summary: Photo viewer and organizer designed for elementary OS
 License: LGPL-2.1
@@ -25,7 +25,7 @@ BuildRequires: cmake
 BuildRequires: vala-tools
 BuildRequires: pkgconfig(gee-0.8)
 BuildRequires: pkgconfig(gexiv2)
-BuildRequires: pkgconfig(geocode-glib-1.0)
+BuildRequires: pkgconfig(geocode-glib-2.0)
 BuildRequires: pkgconfig(gstreamer-1.0)
 BuildRequires: pkgconfig(gstreamer-plugins-base-1.0)
 BuildRequires: pkgconfig(granite)
@@ -77,6 +77,9 @@ image formats, also including raw CR2 files.
 %_libexecdir/io.elementary.photos/video-thumbnailer
 
 %changelog
+* Mon Dec 21 2026 Nikolay Strelkov <snk@altlinux.org> 8.0.2-alt2
+- Build with libgeocode-glib-2 (closes: #62019).
+
 * Sun Aug 16 2026 Nikolay Strelkov <snk@altlinux.org> 8.0.2-alt1
 - New version 8.0.2.
 
