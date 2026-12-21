@@ -5,8 +5,8 @@
 %def_with check
 
 Name: python3-module-%pypi_name
-Version: 0.0.34
-Release: alt2
+Version: 0.0.37
+Release: alt1
 
 Summary: A streaming multipart parser for Python
 License: Apache-2.0
@@ -35,6 +35,7 @@ a form or uploads a file.
 %prep
 %setup
 %autopatch -p1
+%pyproject_scm_init
 %pyproject_setup_deps
 
 %build
@@ -54,6 +55,10 @@ rm -r %buildroot%python3_sitelibdir/multipart/
 %python3_sitelibdir/%{pyproject_distinfo %pypi_name}/
 
 %changelog
+* Mon Dec 21 2026 Anton Zhukharev <ancieg@altlinux.org> 0.0.37-alt1
+- Updated to 0.0.37 (fixes GHSA-2mhv-3mch-9wvq, GHSA-v2qr-c7qm-5hwr,
+  GHSA-qj86-fwff-p8c8).
+
 * Mon Nov 23 2026 Stanislav Levin <slev@altlinux.org> 0.0.34-alt2
 - Resynced deps to get Python requirement.
 
