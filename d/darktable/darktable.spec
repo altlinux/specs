@@ -1,6 +1,6 @@
 %define _libexecdir %_prefix/libexec
 
-%define ver_major 5.6
+%define ver_major 5.8
 %define beta %nil
 %define rdn_name org.darktable.darktable
 
@@ -16,7 +16,9 @@
 %def_enable libheif
 %def_enable jxl
 %def_enable map
-%def_disable ai
+%def_enable wayland
+%def_enable opencv
+%def_enable ai
 
 # lensfun a mandatory dependency
 #src/iop/lens.cc:
@@ -24,7 +26,7 @@
 %def_enable lensfun
 
 Name: darktable
-Version: %ver_major.2
+Version: %ver_major.0
 Release: alt1
 
 Summary: Darktable is a virtual lighttable and darkroom for photographer
@@ -40,7 +42,7 @@ Patch: darktable-3.0.0-is_supported_platform.patch
 # See https://bugzilla.altlinux.org/38215
 # based on https://bugzilla.altlinux.org/attachment.cgi?id=8682&action=edit
 # by Pavel Nakonechnyi
-Patch1: darktable-4.4.0-alt-disable-use-of-gcc-graphite.patch
+Patch1: darktable-5.8.0-alt-disable-use-of-gcc-graphite.patch
 Patch2000: darktable-e2k.patch
 Patch3500: darktable-4.6.1-loongarch64.patch
 
@@ -64,7 +66,7 @@ AutoReq: nolua
 %define lua_ver_major 5.4
 %define lua_ver 5.4.6
 %define potrace_ver 1.16
-%define onnx_ver 1.18
+%define onnx_ver 1.24.4
 
 Requires: iso-codes >= %iso_codes_ver
 Requires: icon-theme-adwaita
@@ -93,6 +95,7 @@ BuildRequires: /usr/bin/jsonschema
 BuildRequires: iso-codes-devel >= %iso_codes_ver
 BuildRequires: libgmic-devel libjasper-devel
 BuildRequires: libpotrace-devel >= %potrace_ver
+BuildRequires: pkgconfig(libarchive)
 %{?_enable_system_lua:BuildRequires(pre): rpm-build-lua
 BuildRequires: liblua%lua_ver_major-devel >= %lua_ver
 Provides: lua%lua_ver_major(darktable)}
@@ -101,6 +104,8 @@ Provides: lua%lua_ver_major(darktable)}
 %{?_enable_libheif:BuildRequires: libheif-devel}
 %{?_enable_jxl:BuildRequires: libjxl-devel}
 %{?_enable_map:BuildRequires: libosm-gps-map1.0-devel}
+%{?_enable_wayland:BuildRequires: pkgconfig(wayland-client) /usr/bin/wayland-scanner}
+%{?_enable_opencv:BuildRequires: libopencv-devel}
 %{?_enable_ai:BuildRequires: pkgconfig(libonnxruntime) >= %onnx_ver}
 # for not recommended build from git tree
 #BuildRequires: gnome-doc-utils fop saxon ...
@@ -152,6 +157,7 @@ sed -i "/#pragma unroll/d" src/common/fast_guided_filter.h src/iop/channelmixerr
 %{?_enable_system_libraw:-DDONT_USE_INTERNAL_LIBRAW=ON} \
 %{?_enable_system_lua:-DDONT_USE_INTERNAL_LUA=ON} \
 %{?_disable_map:-DOSMGpsMap=OFF -DUSE_MAP=OFF} \
+%{?_enable_wayland:-DUSE_WAYLAND=ON} \
 %{?_enable_ai:-DUSE_AI=ON}
 %nil
 %cmake_build
@@ -185,6 +191,9 @@ install -pD -m644 data/pixmaps/48x48/darktable.png %buildroot%_liconsdir/darktab
 %doc README* RELEASE_NOTES*
 
 %changelog
+* Mon Dec 21 2026 Yuri N. Sedunov <aris@altlinux.org> 5.8.0-alt1
+- 5.8.0
+
 * Sun Oct 04 2026 Yuri N. Sedunov <aris@altlinux.org> 5.6.2-alt1
 - 5.6.2
 
