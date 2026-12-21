@@ -1,6 +1,6 @@
 
 Name: rssguard
-Version: 5.3.0
+Version: 5.3.1
 Release: alt1
 
 Summary: RSS Guard is a simple RSS/ATOM feed reader
@@ -54,6 +54,7 @@ RSS Guard is a simple RSS/ATOM feed reader for Windows, Linux, BSD, OS/2 or macO
 
 * Feedly
 * Gmail
+* Google Calendar
 * Google Reader API (Bazqux, FreshRSS, Inoreader, Miniflux, Reedah, The Old Reader and more)
 * Nextcloud News
 * Tiny Tiny RSS
@@ -67,6 +68,7 @@ RSS Guard это программа для чтения новостных ле�
 
 * Feedly
 * Gmail
+* Google Calendar
 * Google Reader API (Bazqux, FreshRSS, Inoreader, Miniflux, Reedah, The Old Reader и других)
 * Nextcloud News
 * Tiny Tiny RSS
@@ -110,6 +112,10 @@ appstream-util validate-relax --nonet %{buildroot}/%{_datadir}/metainfo/*.rssgua
 %_libdir/%name/*
 
 %changelog
+* Mon Dec 21 2026 Alexei Mezin <alexvm@altlinux.org> 5.3.1-alt1
+- New version. 
+  * Now with Google Calendar support
+
 * Sat Nov 21 2026 Alexei Mezin <alexvm@altlinux.org> 5.3.0-alt1
 - New version
 
