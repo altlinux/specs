@@ -37,7 +37,7 @@
 
 Name: branding-%flavour
 Version: 11.3
-Release: alt1
+Release: alt2
 
 BuildRequires(pre): rpm-macros-branding
 BuildRequires: libalternatives-devel
@@ -466,6 +466,10 @@ fi
 %_datadir/branding-%flavour/xdg-data/
 
 %changelog
+* Mon Dec 21 2026 Ajrat Makhmutov <rauty@altlinux.org> 11.3-alt2
+- Update the Russian and English installer slides about ALT Academy and Dzen.
+- Add a QR code for the BaseALT channel on MAX in both languages.
+
 * Sat Dec 12 2026 Ajrat Makhmutov <rauty@altlinux.org> 11.3-alt1
 - Version bump.
 
