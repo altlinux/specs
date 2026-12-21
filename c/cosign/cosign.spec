@@ -1,13 +1,13 @@
 %global import_path github.com/sigstore/cosign/v3
 %global _unpackaged_files_terminate_build 1
 
-# git rev-parse v3.1.6^{commit}
-%define revision 252f10a80ba871152a12e5ee324ad1e02c85d079
+# git rev-parse v3.1.7^{commit}
+%define revision b885999ed48e497e2d8992e9bb89a3b69eedf687
 
 %def_with check
 
 Name:    cosign
-Version: 3.1.6
+Version: 3.1.7
 Release: alt1
 
 Summary: Container Signing, Verification and Storage in an OCI registry
@@ -73,8 +73,12 @@ export BUILDDIR="$PWD/.gopath"
 %_bindir/%name
 
 %changelog
+* Mon Dec 21 2026 Ivan Pepelyaev <fl0pp5@altlinux.org> 3.1.7-alt1
+- New version 3.1.7.
+
 * Fri Dec 04 2026 Ivan Pepelyaev <fl0pp5@altlinux.org> 3.1.6-alt1
-- New version 3.1.6.
+- New version 3.1.6 (Fixes: GHSA-2x42-5f92-cm4x, GHSA-vv3j-mww7-7h5p,
+  GHSA-m887-h3mp-ww97, GHSA-8984-84r5-8mvx).
 
 * Wed Oct 21 2026 Ivan Pepelyaev <fl0pp5@altlinux.org> 3.1.4-alt1
 - New version 3.1.4.
