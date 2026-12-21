@@ -1,5 +1,5 @@
 Name: bitcoin
-Version: 32.1
+Version: 32.2
 Release: alt1
 
 Summary: peer-to-peer network based anonymous digital currency
@@ -59,6 +59,9 @@ rm -f %_bindir/%name
 %doc doc/*
 
 %changelog
+* Mon Dec 21 2026 Alexei Takaseev <taf@altlinux.org> 32.2-alt1
+- 32.2 (Fixes: CVE-2026-117346, CVE-2026-117349, CVE-2026-117350)
+
 * Tue Oct 27 2026 Alexei Takaseev <taf@altlinux.org> 32.1-alt1
 - 32.1
 
