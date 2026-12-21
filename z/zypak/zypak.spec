@@ -1,6 +1,6 @@
 Name: zypak
 Version: 2025.09
-Release: alt2
+Release: alt3
 Summary: Redirect natively sandboxed applications to use a custom sandbox environment
 License: BSD
 Group: System/Base
@@ -8,6 +8,8 @@ URL: https://github.com/refi64/zypak
 Source0: zypak-%version.tar
 Source1: nickle-0.1.tar
 Source2: doctest-v2.4.12.tar
+
+Patch0: %name-%version-%release.patch
 
 BuildRequires: make
 BuildRequires: gcc-c++
@@ -21,6 +23,7 @@ to use a custom sandbox environment.
 
 %prep
 %setup -a1 -a2
+%autopatch -p1
 
 %build
 sed -i 's/-Werror //g' Makefile
@@ -49,6 +52,9 @@ find build -name "libzypak-*.so" -exec install -m 644 {} %buildroot%_libexecdir/
 %_libexecdir/zypak/*.so
 
 %changelog
+* Mon Dec 21 2026 Vladimir Romanov <rirusha@altlinux.org> 2025.09-alt3
+- Intercept stat64 when chromium checks for chrome-sandbox.
+
 * Mon Jan 26 2026 Anton Osipov <radiolamp@altlinux.org> 2025.09-alt2
 - Fixed zypak-wrapper to handle new library paths.
 
