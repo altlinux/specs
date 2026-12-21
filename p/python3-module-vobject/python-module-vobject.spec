@@ -3,7 +3,7 @@
 %def_with check
 
 Name: python3-module-%modulename
-Version: 0.9.12
+Version: 0.9.13
 Release: alt1
 
 Summary: Python module for parsing and generating vCard files
@@ -65,6 +65,9 @@ sed -i "s/version = attr: vobject.VERSION/version = %version/" setup.cfg
 %python3_sitelibdir/%modulename-%version.dist-info
 
 %changelog
+* Mon Dec 21 2026 Anton Vyatkin <toni@altlinux.org> 0.9.13-alt1
+- New version 0.9.13.
+
 * Sat Dec 12 2026 Anton Vyatkin <toni@altlinux.org> 0.9.12-alt1
 - New version 0.9.12.
 
