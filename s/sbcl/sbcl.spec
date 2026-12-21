@@ -15,7 +15,7 @@
 
 Name: sbcl
 Summary: Steel Bank Common Lisp
-Version: 2.6.9
+Version: 2.6.11
 Release: alt1
 Group: Development/Lisp
 License: BSD
@@ -255,6 +255,9 @@ popd
 %_infodir/*.info*
 
 %changelog
+* Mon Dec 21 2026 Ilya Mashkin <oddity@altlinux.ru> 2.6.11-alt1
+- 2.6.11
+
 * Sat Oct 10 2026 Ilya Mashkin <oddity@altlinux.ru> 2.6.9-alt1
 - 2.6.9
 
