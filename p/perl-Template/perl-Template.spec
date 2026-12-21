@@ -3,15 +3,16 @@
 %def_without altbugzilla
 %define dist Template-Toolkit
 Name: perl-Template
-Version: 3.106
+Version: 3.107
 Release: alt1
 
 Summary: Perl Template Toolkit
-License: GPLv2+ or Artistic-2.0
+
+License: GPL-1.0-or-later OR Artistic-1.0-Perl
 Group: Development/Perl
 
 URL: http://www.template-toolkit.org
-Source0: http://www.cpan.org/authors/id/T/TO/TODDR/%{dist}-%{version}.tar.gz
+Source0: https://cpan.metacpan.org/authors/id/A/AT/ATOOMIC/%{dist}-%{version}.tar.gz
 Patch: Template-Toolkit-2.22-alt-no-apache.patch
 Patch2: Template-Toolkit-3.008-alt-initialize-variable.patch
 Patch4: Template-Toolkit-3.007-alt-encode-utf8.patch
@@ -28,7 +29,7 @@ any other kind of text based documents: HTML, XML, POD, PostScript,
 LaTeX, and so on.
 
 %prep
-%setup -q -n %{dist}-%{version}
+%setup -n %{dist}-%{version}
 %patch -p1
 %patch2 -p1
 %if_with altbugzilla
@@ -73,6 +74,24 @@ LaTeX, and so on.
 	%perl_vendor_archlib/Template/App/ttree.pm
 
 %changelog
+* Sun Dec 20 2026 Vitaly Lipatov <lav@altlinux.ru> 3.107-alt1
+- NMU: new version 3.107
+- updated CPAN download location
+- corrected license to match upstream Perl terms
+- fixes:
+  + CVE-2026-155034: fix XS stash use-after-free.
+  + CVE-2026-155035: confine compiled template paths.
+  + CVE-2026-155036: restrict String output filters.
+  + CVE-2026-155037: harden ttree permissions and links.
+  + CVE-2026-155039: escape Image plugin attributes.
+  + CVE-2026-155040: harden variable interpolation.
+  + CVE-2026-155041: reject package-qualified methods.
+  + CVE-2026-155042: quote generated Perl strings safely.
+  + CVE-2026-155043: protect template document internals.
+  + CVE-2026-155044: enforce private hash members.
+  + CVE-2026-155045: isolate filter aliases per request.
+  + CVE-2026-155046: fix XS stash stack underflow.
+
 * Thu Oct 15 2026 Vitaly Lipatov <lav@altlinux.ru> 3.106-alt1
 - NMU: new version 3.106
 - refreshed initialize-variable patch
