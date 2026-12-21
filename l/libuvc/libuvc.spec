@@ -1,5 +1,5 @@
 Name:           libuvc
-Version:        0.0.9
+Version:        0.0.10
 Release:        alt1
 Summary:        libuvc is a cross-platform library for USB video devices.
 #Summary(ru_RU.UTF8): 
@@ -57,6 +57,9 @@ doxygen doxygen.conf
 %doc doc/*
 
 %changelog
+* Mon Dec 21 2026 Alexei Mezin <alexvm@altlinux.org> 0.0.10-alt1
+- New version
+
 * Wed Nov 04 2026 Alexei Mezin <alexvm@altlinux.org> 0.0.9-alt1
 - New version
 
