@@ -1,6 +1,6 @@
 Name: kernel-image-7.4
-Release: alt0.rc7
-%define kernel_src_version	7.3
+Release: alt1
+%define kernel_src_version	7.4
 %define kernel_base_version	7.4
 %define kernel_sublevel	.0
 %define kernel_extra_version	%nil
@@ -628,6 +628,9 @@ check-pesign-helper
 %files checkinstall
 
 %changelog
+* Mon Dec 21 2026 Ivan A. Melnikov <iv@altlinux.org> 7.4.0-alt1
+- v7.4 (2026-12-20).
+
 * Mon Dec 14 2026 Ivan A. Melnikov <iv@altlinux.org> 7.4.0-alt0.rc7
 - v7.4-rc7 (2026-12-13).
 
