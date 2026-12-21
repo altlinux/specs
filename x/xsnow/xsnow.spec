@@ -1,5 +1,5 @@
 Name: xsnow
-Version: 3.9.10
+Version: 3.9.11
 Release: alt1
 
 Summary: An dose of Christmas cheer for your desktop
@@ -79,6 +79,9 @@ desktop-file-install --dir %buildroot/%_desktopdir \
 
 
 %changelog
+* Mon Dec 21 2026 Alexei Mezin <alexvm@altlinux.org> 3.9.11-alt1
+- New version
+
 * Sat Nov 21 2026 Alexei Mezin <alexvm@altlinux.org> 3.9.10-alt1
 - New version
 
