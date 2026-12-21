@@ -6,7 +6,7 @@
 
 Name: python3-module-%pypi_name
 Version: 0.23.1
-Release: alt1
+Release: alt2
 Summary: Client-side and server-side support for the OpenAPI Specification v3
 License: BSD-3-Clause
 Group: Development/Python3
@@ -55,6 +55,9 @@ support for the OpenAPI v3.0 and OpenAPI v3.1 and OpenAPI v3.2 specifications.
 %python3_sitelibdir/%{pyproject_distinfo %mod_name}
 
 %changelog
+* Mon Dec 21 2026 Evgeniy Martynenko <enimalojd@altlinux.org> 0.23.1-alt2
+- Backported the upstream fixture fix to restore the build with pytest 9.1.
+
 * Mon Aug 17 2026 Evgeniy Martynenko <enimalojd@altlinux.org> 0.23.1-alt1
 - NMU: New version (0.23.1).
 
