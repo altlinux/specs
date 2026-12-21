@@ -6,7 +6,7 @@
 %define zsh_completionsdir %_datadir/zsh/site-functions
 
 Name: tex-fmt
-Version: 0.5.8
+Version: 0.6.0
 Release: alt1
 
 Summary: An extremely fast LaTeX formatter written in Rust
@@ -60,6 +60,9 @@ mkdir -p %buildroot%zsh_completionsdir
 %zsh_completionsdir/_tex-fmt
 
 %changelog
+* Mon Dec 21 2026 Anton Zhukharev <ancieg@altlinux.org> 0.6.0-alt1
+- Updated to 0.6.0.
+
 * Tue Dec 15 2026 Anton Zhukharev <ancieg@altlinux.org> 0.5.8-alt1
 - Updated to 0.5.8.
 
