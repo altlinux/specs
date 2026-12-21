@@ -19,7 +19,7 @@
 %def_enable check
 
 Name: gthumb
-Version: %ver_major.3
+Version: %ver_major.4
 Release: alt1
 
 Summary: An image file viewer and browser for GNOME
@@ -49,6 +49,8 @@ Source: ftp://ftp.gnome.org/pub/gnome/sources/%name/%ver_major/%name-%version.ta
 %define webp_ver 0.2.0
 
 Requires: %name-data = %EVR
+Requires: gst-plugins-base%gst_api_ver >= %gst_ver
+Requires: gst-plugin-gtk4
 
 BuildRequires(pre): rpm-macros-meson rpm-build-vala
 BuildRequires: meson vala-tools gcc-c++ yelp-tools
@@ -59,7 +61,9 @@ BuildRequires: pkgconfig(libportal-gtk4) >= %portal_ver
 BuildRequires: libexiv2-devel >= %exiv2_ver
 BuildRequires: libjpeg-devel libpng-devel libtiff-devel zlib-devel librsvg-devel
 BuildRequires: libwebp-devel >= %webp_ver libgif-devel
-BuildRequires: gstreamer%gst_api_ver-devel >= %gst_ver gst-plugins%gst_api_ver-devel >= %gst_ver}
+BuildRequires: gstreamer%gst_api_ver-devel >= %gst_ver
+BuildRequires: gst-plugins%gst_api_ver-devel >= %gst_ver
+BuildRequires: pkgconfig(gstgtk4)
 %{?_enable_libraw:BuildRequires: libraw-devel >= %libraw_ver libgomp-devel}
 %{?_enable_libheif:BuildRequires: libheif-devel >= %heif_ver}
 %{?_enable_colord:BuildRequires: libcolord-devel}
@@ -126,6 +130,9 @@ This package provides noarch data needed for gThumb to work.
 %doc NEWS README*
 
 %changelog
+* Mon Dec 21 2026 Yuri N. Sedunov <aris@altlinux.org> 4.0.4-alt1
+- 4.0.4
+
 * Mon Nov 16 2026 Yuri N. Sedunov <aris@altlinux.org> 4.0.3-alt1
 - 4.0.3
 

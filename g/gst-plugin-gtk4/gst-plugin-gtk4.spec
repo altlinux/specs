@@ -6,7 +6,7 @@
 
 Name: gst-plugin-gtk4
 Version: %ver_major.2
-Release: alt1
+Release: alt1.1
 
 Summary: GStreamer GTK4 Sink element and Paintable widget
 License: MPL-2.0
@@ -34,6 +34,14 @@ doesn't offer the possibility to use a custom `gst::Pipeline`. The
 plugin provides a `gst_video::VideoSink` along with a `gdk::Paintable`
 that's capable of rendering the sink's frames.
 
+%package devel
+Summary: gstgtk4 pc-file
+Group: Development/Other
+Requires: %name = %EVR
+
+%description devel
+This package provides gstgtk4.pc
+
 %prep
 %setup -n %name-%version %{?_disable_bootstrap:-a1}
 %{?_enable_bootstrap:
@@ -54,10 +62,15 @@ cargo cinstall %opts --destdir=%buildroot
 
 %files
 %_libdir/gstreamer-1.0/libgstgtk4.so
-%exclude %_pkgconfigdir/gstgtk4.pc
 %doc README*
 
+%files devel
+%_pkgconfigdir/gstgtk4.pc
+
 %changelog
+* Mon Dec 21 2026 Yuri N. Sedunov <aris@altlinux.org> 0.15.2-alt1.1
+- new -devel subpackage
+
 * Tue Jun 23 2026 Yuri N. Sedunov <aris@altlinux.org> 0.15.2-alt1
 - 0.15.2
 
