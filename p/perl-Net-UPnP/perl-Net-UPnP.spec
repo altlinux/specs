@@ -5,7 +5,7 @@
 %define _enable_test 1
 
 Name: perl-Net-UPnP
-Version: 1.4.6
+Version: 1.4.10
 Release: alt1
 
 Summary: Perl extension for UPnP
@@ -44,10 +44,13 @@ outputs the RSS file for Vodcasting.
 %perl_vendor_install
 
 %files
-%doc README Changes examples AUTHORS
+%doc README.md Changes examples AUTHORS
 %perl_vendor_privlib/Net/*
 
 %changelog
+* Mon Dec 21 2026 Anton Farygin <rider@altlinux.org> 1.4.10-alt1
+- 1.4.6 -> 1.4.10
+
 * Wed Dec 26 2018 Igor Vlasenko <viy@altlinux.ru> 1.4.6-alt1
 - automated CPAN update
 
