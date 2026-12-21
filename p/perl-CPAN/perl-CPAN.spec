@@ -1,10 +1,11 @@
 %define _unpackaged_files_terminate_build 1
 %define dist CPAN
 Name: perl-%dist
-Version: 2.41
+Version: 2.43
 Release: alt1
 
 Summary: Download and build Perl modules from CPAN sites
+
 License: GPLv2+ or Artistic-2.0
 Group: Development/Perl
 
@@ -31,7 +32,7 @@ It includes some searching capabilities and knows how to fetch
 the raw data from the net.
 
 %prep
-%setup -q -n %{dist}-%{version}
+%setup -n %{dist}-%{version}
 rm -rv inc/
 
 # XXX tests fail
@@ -54,6 +55,13 @@ rm t/30shell.t t/31sessions.t
 	%perl_vendor_privlib/CPAN*
 
 %changelog
+* Fri Dec 18 2026 Vitaly Lipatov <lav@altlinux.ru> 2.43-alt1
+- NMU: new version 2.43.
+- fixes:
+  + CVE-2026-144973: avoid shell injection in TIEHANDLE.
+  + CVE-2026-144974: avoid shell execution in gzip/gunzip fallback.
+  + CVE-2026-144975: use list-form exec in gtest and untar.
+
 * Mon Oct 12 2026 Vitaly Lipatov <lav@altlinux.ru> 2.41-alt1
 - NMU: new version 2.41.
 
