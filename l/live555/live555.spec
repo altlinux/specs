@@ -1,5 +1,5 @@
 Name: live555
-Version: 20261208
+Version: 20261221
 Release: alt1
 
 Summary: Live555.com Streaming Media Library Utilities
@@ -91,6 +91,9 @@ done
 %_pkgconfigdir/live555.pc
 
 %changelog
+* Mon Dec 21 2026 Sergey Bolshakov <sbolshakov@altlinux.org> 20261221-alt1
+- 2026.12.21 released
+
 * Wed Dec 09 2026 Sergey Bolshakov <sbolshakov@altlinux.org> 20261208-alt1
 - 2026.12.08 released
 
