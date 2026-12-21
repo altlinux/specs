@@ -1,5 +1,5 @@
 Name: algol68g
-Version: 3.10.10
+Version: 3.14.0
 Release: alt1
 Summary: Algol 68 interpreter
 License: GPLv3
@@ -8,6 +8,7 @@ Url: http://jmvdveer.home.xs4all.nl/algol.html
 Packager: %packager
 
 Source: %name-%version.tar
+Patch0: %name-3.14.0-alt-absence-of-mpfr-fix.patch
 
 # Automatically added by buildreq on Sun Aug 14 2011
 # optimized out: libtinfo-devel
@@ -26,6 +27,7 @@ can optionally be compiled.
 
 %prep
 %setup
+%patch0 -p1
 
 %build
 autoconf
@@ -47,6 +49,9 @@ install -pm644 ChangeLog %buildroot%_docdir/
 %_docdir/*
 
 %changelog
+* Wed Dec 09 2026 Andrey Bergman <vkni@altlinux.org> 3.14.0-alt1
+- Version update
+
 * Sat Feb 07 2026 Andrey Bergman <vkni@altlinux.org> 3.10.10-alt1
 - Version update
 
