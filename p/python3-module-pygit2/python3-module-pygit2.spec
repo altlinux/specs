@@ -5,8 +5,8 @@
 %def_with check
 
 Name: python3-module-%pypi_name
-Version: 1.21.0
-Release: alt2
+Version: 1.21.1
+Release: alt1
 
 Summary: Python bindings for libgit2
 License: GPL-2.0 with linking exception
@@ -36,7 +36,7 @@ Bindings to the libgit2 shared library, implements Git plumbing.
 %pyproject_install
 
 %check
-rm -r pygit2
+export PYTHONSAFEPATH=1
 %pyproject_run_pytest -vra test
 
 %files
@@ -44,6 +44,9 @@ rm -r pygit2
 %python3_sitelibdir/%{pyproject_distinfo %pypi_name}/
 
 %changelog
+* Mon Dec 21 2026 Anton Zhukharev <ancieg@altlinux.org> 1.21.1-alt1
+- Updated to 1.21.1.
+
 * Mon Nov 23 2026 Stanislav Levin <slev@altlinux.org> 1.21.0-alt2
 - Resynced deps to get Python requirement.
 
