@@ -4,7 +4,7 @@
 %def_enable ssl
 
 Name: spamassassin
-Version: 4.0.2
+Version: 4.0.3
 Release: alt1
 
 Summary: Spam filter for email written in perl
@@ -264,6 +264,70 @@ sed "s/^[0-9]\+ \+[0-9]\+/$RNDM1 $RNDM2/" -i %_sysconfdir/cron.d/sa-update >/dev
 #%_man3dir/*
 
 %changelog
+* Mon Dec 21 2026 L.A. Kostis <lakostis@altlinux.ru> 4.0.3-alt1
+- 4.0.3 (closes #61970).
+  Security fixes:
+  + CVE-2026-92866: Code execution from rulesets evading sa-update checks. Affects 4.0.0 to 4.0.2.
+  + CVE-2026-92875: Excessive CPU and memory use from UTF-16 text parts. Affects 3.4.2 to 4.0.2.
+  + CVE-2026-115939: Excessive scan time from crafted message content. Affects 3.0.0 to 4.0.2.
+  + CVE-2026-115944: Excessive scan time from crafted message header fields. Affects 4.0.0 to 4.0.2.
+  + CVE-2026-116373: Denial of service in spamd when SSL is enabled. Affects 3.0.0 to 4.0.2.
+  + CVE-2026-117480: SQL injection in spamd user preferences with user_scores_sql_custom_query. Affects 3.0.0 to 4.0.2.
+  + CVE-2026-117481: LDAP filter injection in spamd user preferences lookup. Affects 3.0.0 to 4.0.2.
+  + CVE-2026-117482: Path traversal in spamd --virtual-config-dir. Affects 3.0.0 to 4.0.2.
+  + CVE-2026-117483: Denial of service in OLEVBMacro plugin. Affects 3.4.3 to 4.0.2.
+  + CVE-2026-117484: Spamc protocol header injection. Affects 3.0.0 to 4.0.2.
+  + CVE-2026-118362: Excessive scan time from crafted Received header fields. Affects 3.0.0 to 4.0.2.
+  + CVE-2026-118416: Excessive scan time from a crafted Received header field. Affects 3.0.2 to 4.0.2.
+  + CVE-2026-118473: Excessive scan time from a crafted address header field. Affects 4.0.0 to 4.0.2.
+  + CVE-2026-118980: Excessive scan time from a crafted attachment with ExtractText enabled. Affects 4.0.0 to 4.0.2.
+  + CVE-2026-119454: Excessive scan time from a crafted message header field. Affects 3.1.2 to 4.0.2.
+  + CVE-2026-119455: Excessive scan time from crafted message header fields. Affects 3.1.2 to 4.0.2.
+  + CVE-2026-119456: Excessive scan time from a crafted message header. Affects 3.1.2 to 4.0.2.
+  + CVE-2026-119464: Excessive scan time from a crafted HTML attribute. Affects 4.0.0 to 4.0.2.
+  + CVE-2026-120137: Excessive scan time from a crafted HTML style. Affects 3.2.0 to 4.0.2.
+  + CVE-2026-120181: Excessive scan time from a crafted MIME part header. Affects 4.0.2.
+  + CVE-2026-120182: Spamc delivers a message unscanned when spamd's reply is too large. Affects 3.0.0 to 4.0.2.
+  + CVE-2026-120183: Excessive scan time from crafted quoted-printable content. Affects 3.0.0 to 4.0.2.
+  + CVE-2026-120193: Scan time limits bypassed by crafted message header fields. Affects 3.4.0 to 4.0.2.
+  + CVE-2026-120392: Other users' welcomelists changed through one user's spamd preferences. Affects 3.0.0 to 4.0.2.
+  + CVE-2026-120393: Other users' DNS lookups controlled through one user's spamd preferences. Affects 3.3.1 to 4.0.2.
+  + CVE-2026-120395: Spam scoring of other users' mail changed through one user's spamd preferences. Affects 3.3.0 to 4.0.2.
+  + CVE-2026-120396: Locking of shared databases changed through one user's spamd preferences. Affects 3.0.0 to 4.0.2.
+  + CVE-2026-133485: Code execution as root through one user's spamd preferences. Affects 3.4.2 to 4.0.2.
+  + CVE-2026-133506: Installed rule files replaced through tampered DNS answers to sa-update. Affects 3.4.0 to 4.0.2.
+  + CVE-2026-133529: Plugin restriction of sa-update bypassed by a rules channel. Affects 3.2.0 to 4.0.2.
+  + CVE-2026-133550: Code execution from crafted rule configuration files in sa-compile. Affects 3.4.0 to 4.0.2.
+  + CVE-2026-133962: Spamd functions called through one user's preferences. Affects 3.4.0 to 4.0.2.
+  + CVE-2026-134621: Excessive scan time from a crafted Received header field. Affects 3.0.0 to 4.0.2.
+  + CVE-2026-134653: Regular expression injection from a crafted To header field. Affects 3.0.0 to 4.0.2.
+  + CVE-2026-134723: Excessive scan time from a crafted address in a header field. Affects 3.3.0 to 4.0.2.
+  + CVE-2026-134724: Regular expression injection from a crafted X-Spam-Prev- header field. Affects 3.0.0 to 4.0.2.
+  + CVE-2026-134726: Spam scoring bypassed by a crafted MIME parameter with Perl Encode before 2.77. Affects 4.0.2.
+  + CVE-2026-134736: Scan time limits reached through DNS lookups for crafted header fields. Affects 3.3.0 to 4.0.2.
+  + CVE-2026-134737: Excessive scan time and memory use from crafted links. Affects 3.0.0 to 4.0.2.
+  + CVE-2026-134738: Rules removed from other users' scans through one user's spamd preferences. Affects 3.4.3 to 4.0.2.
+  + CVE-2026-134926: File writes with other users' groups or root's group through spamd started as root. Affects 3.4.2 to 4.0.2.
+  + CVE-2026-137282: Excessive memory use from a crafted HTML message. Affects 3.2.0 to 4.0.2.
+  + CVE-2026-137332: Excessive scan time from a crafted MIME part header. Affects 3.1.0 to 4.0.2.
+  + CVE-2026-137712: Excessive scan time from crafted From and Reply-To header fields. Affects 4.0.0 to 4.0.2.
+  + CVE-2026-137808: Excessive memory consumption from crafted messages. Affects 3.4.2 to 4.0.2.
+  + CVE-2026-138116: Excessive scan time from crafted message header fields. Affects 4.0.0 to 4.0.2.
+  + CVE-2026-138228: Excessive DNS queries from a crafted message. Affects 3.0.0 to 4.0.2.
+  + CVE-2026-138233: Excessive memory consumption from crafted address header fields. Affects 3.0.0 to 4.0.2.
+  + CVE-2026-138234: Excessive memory consumption from crafted From header fields. Affects 4.0.2.
+  + CVE-2026-138260: Excessive resource consumption from crafted nested MIME parts. Affects 3.4.3 to 4.0.2.
+  + CVE-2026-138548: Denial of service in spamd from hosts outside --allowed-ips. Affects 3.0.0 to 4.0.2.
+  + CVE-2026-138587: Excessive scan time from a crafted HTML meta refresh tag. Affects 4.0.0 to 4.0.2.
+  + CVE-2026-138601: Excessive scan time from crafted address headers. Affects 4.0.0 to 4.0.2.
+  + CVE-2026-138680: Excessive scan time from crafted Received header fields. Affects 3.0.0 to 4.0.2.
+  + CVE-2026-140344: SQL injection through the spamd user name with SQL user preferences. Affects 3.0.0 to 4.0.2.
+  + CVE-2026-140458: World-writable user preference files after a failed AWL database open. Affects 3.0.0 to 4.0.2.
+  + CVE-2026-141153: Bypass of DNS blocklist and sender authentication checks through crafted envelope addresses. Affects 3.0.2 to 4.0.2.
+  + CVE-2026-145765: Forged mail matches DKIM welcomelist entries through a crafted DKIM signature. Affects 4.0.0 to 4.0.2.
+  + CVE-2026-145774: Forged mail matches SPF welcomelist entries through crafted envelope addresses. Affects 4.0.0 to 4.0.2.
+  + CVE-2026-150048: Excessive spamd processing time from crafted Message-ID header fields. Affects 3.0.0 to 4.0.2.
+
 * Wed Sep 17 2025 L.A. Kostis <lakostis@altlinux.ru> 4.0.2-alt1
 - 4.0.2.
 

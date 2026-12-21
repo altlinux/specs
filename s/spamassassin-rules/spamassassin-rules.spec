@@ -1,7 +1,7 @@
-%define rev r1928015
+%define rev r1941940
 
 Name: spamassassin-rules
-Version: 4.0.2
+Version: 4.0.3
 Release: alt1
 
 Summary: Rules for SpamAssassin
@@ -34,6 +34,9 @@ install -pm644 *.cf %buildroot%_datadir/spamassassin
 %_datadir/spamassassin
 
 %changelog
+* Mon Dec 21 2026 L.A. Kostis <lakostis@altlinux.ru> 4.0.3-alt1
+- 4.0.3 (r1941940).
+
 * Wed Sep 17 2025 L.A. Kostis <lakostis@altlinux.ru> 4.0.2-alt1
 - 4.0.2 (r1928015).
 
