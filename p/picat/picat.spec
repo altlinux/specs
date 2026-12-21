@@ -1,5 +1,5 @@
 Name: picat
-Version: 3.9.8
+Version: 4.0.1
 Release: alt1
 
 Summary: Picat logical programming language
@@ -59,7 +59,6 @@ mkdir -p %buildroot%docdir
 mkdir -p %buildroot%docdir/tex
 
 install -pm644 doc/*.pdf %buildroot%docdir/
-install -pm644 doc/*.tex %buildroot%docdir/tex/
 
 install -pm644 INSTALL %buildroot%docdir/
 install -pm644 LICENSE %buildroot%docdir/
@@ -75,6 +74,9 @@ install -pm644 README %buildroot%docdir/
 %libdir/preloaded/*.pi
 
 %changelog
+* Sun Dec 20 2026 Andrey Bergman <vkni@altlinux.org> 4.0.1-alt1
+- Version update.
+
 * Mon May 25 2026 Andrey Bergman <vkni@altlinux.org> 3.9.8-alt1
 - Version update.
 
