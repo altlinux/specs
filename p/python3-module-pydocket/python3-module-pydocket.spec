@@ -6,7 +6,7 @@
 %def_without check
 
 Name: python3-module-%pypi_name
-Version: 0.36.1
+Version: 0.36.2
 Release: alt1
 
 Summary: A distributed background task system for Python functions
@@ -60,6 +60,9 @@ cd python
 %python3_sitelibdir/%{pyproject_distinfo %pypi_name}/
 
 %changelog
+* Mon Dec 21 2026 Anton Zhukharev <ancieg@altlinux.org> 0.36.2-alt1
+- Updated to 0.36.2.
+
 * Tue Dec 15 2026 Anton Zhukharev <ancieg@altlinux.org> 0.36.1-alt1
 - Updated to 0.36.1.
 
