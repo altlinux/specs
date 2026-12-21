@@ -2,8 +2,8 @@
 %def_with check
 
 Name:       rexi
-Version:    1.2.1
-Release:    alt3
+Version:    1.3.0
+Release:    alt1
 BuildArch:  noarch
 
 License:    MIT
@@ -12,10 +12,9 @@ Summary:    Terminal UI for Regex Testing.
 
 Url:        https://github.com/royreznik/rexi
 Source:     %name-%version.tar
-Patch:      rexi-1.2.1-fix_cli_test_typer.patch
 
 BuildRequires(pre): rpm-build-pyproject
-BuildRequires: python3-module-poetry
+BuildRequires: python3-module-poetry-core
 
 %if_with check
 BuildRequires: python3-module-pytest
@@ -50,11 +49,6 @@ Package contains python module for %name.
 
 %prep
 %setup
-%patch -p1
-# The project uses an old version of Textual.
-# In the test_ui.py test, the non-existent parameter
-# "renderable" needs to be replaced with the parameter "visual":
-sed -i 's/renderable/visual/g' tests/test_ui.py
 
 %build
 %pyproject_build
@@ -73,6 +67,9 @@ sed -i 's/renderable/visual/g' tests/test_ui.py
 %python3_sitelibdir/*
 
 %changelog
+* Mon Dec 21 2026 Sergey Savelev <medovi@altlinux.org> 1.3.0-alt1
+- New version 1.3.0.
+
 * Tue Jun 09 2026 Sergey Savelev <medovi@altlinux.org> 1.2.1-alt3
 - Fixed FTBFS: passed bytes instead of BytesIO in test_no_args.
 
