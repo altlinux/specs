@@ -1,5 +1,5 @@
 Name: mattermost-server
-Version: 12.1.1
+Version: 12.2.0
 Release: alt1
 
 Summary: Mattermost collaboration server
@@ -21,9 +21,11 @@ Patch2: webapp-build-fixes.patch
 ExcludeArch: %ix86
 
 BuildRequires(pre): rpm-macros-systemd
-BuildRequires: golang >= 1.26.10
+BuildRequires(pre): rpm-macros-nodejs
+BuildRequires: golang >= 1.27.4
 BuildRequires: node24
 BuildRequires: npm24
+BuildRequires: node-sharp
 BuildRequires: /proc
 
 %description
@@ -34,10 +36,12 @@ A PostgreSQL database is required for storing server data.
 %setup -a1 -a2
 %autopatch -p1
 
+ln -s %nodejs_sitelib/sharp webapp/node_modules/sharp
+
 %build
 export PATH="%_prefix/lib/node24/bin:$PATH"
 export npm_config_offline=true
-(cd webapp && ./node_modules/.bin/patch-package)
+(cd webapp && ./node_modules/.bin/patch-package && node -e 'require("sharp")')
 
 npm --prefix webapp run build \
     --workspace platform/types \
@@ -92,5 +96,10 @@ install -Dpm0644 %SOURCE4 %buildroot%_sysusersdir/mattermost.conf
 %dir %attr(0750, mattermost, mattermost) %_sharedstatedir/mattermost
 
 %changelog
+* Thu Dec 17 2026 Evgeniy Serov <scala@altlinux.org> 12.2.0-alt1
+- Updated to 12.2.0.
+- Removed prebuilt native binaries from vendored dependencies.
+- Used system sharp and TypeScript for the web application build.
+
 * Tue Dec 01 2026 Evgeniy Serov <scala@altlinux.org> 12.1.1-alt1
 - Initial build for Sisyphus.
