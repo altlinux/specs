@@ -2,7 +2,7 @@
 %define oname io.github.Amethyst.ModManager
 
 Name: amethyst-mod-manager
-Version: 2.6.5
+Version: 2.6.6
 Release: alt1
 
 Summary: A Linux native mod manager for a variety of games
@@ -65,6 +65,9 @@ rm -rf %buildroot/usr/lib
 %exclude %_datadir/doc/
 
 %changelog
+* Tue Dec 22 2026 Aleksandr Shamaraev <shad@altlinux.org> 2.6.6-alt1
+- 2.6.5 -> 2.6.6
+
 * Sat Dec 12 2026 Aleksandr Shamaraev <shad@altlinux.org> 2.6.5-alt1
 - 2.6.4 -> 2.6.5
 
