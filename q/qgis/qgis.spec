@@ -14,8 +14,8 @@
 %endif
 
 Name:    qgis
-Version: 4.4.0
-Release: alt2
+Version: 4.4.1
+Release: alt1
 
 Summary: A user friendly Open Source Geographic Information System
 License: GPL-3.0+ with exceptions
@@ -434,6 +434,9 @@ rm -f %buildroot%python3_sitelibdir/pyproject.toml
 %endif
 
 %changelog
+* Sun Dec 20 2026 Andrey Cherepanov <cas@altlinux.org> 4.4.1-alt1
+- New version.
+
 * Thu Dec 17 2026 Andrey Cherepanov <cas@altlinux.org> 4.4.0-alt2
 - Rebuilt with grass-8.6.0.
 
