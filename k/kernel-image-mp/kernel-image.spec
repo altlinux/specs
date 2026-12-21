@@ -1,5 +1,5 @@
-%define kernel_base_version	7.3
-%define kernel_sublevel        .8
+%define kernel_base_version	7.4
+%define kernel_sublevel        .0
 
 Name: kernel-image-mp
 Version: %kernel_base_version%kernel_sublevel
@@ -71,9 +71,7 @@ cp -vf config-%_target_cpu .config
 %install
 export ARCH=%base_arch
 make modules_install INSTALL_MOD_PATH=%buildroot%_prefix
-install -pm0644 System.map %buildroot%kerneldir/System.map
 install -pm0644 arch/%base_arch/boot/%Image %buildroot%kerneldir/vmlinuz
-install -pm0644 .config %buildroot%kerneldir/config
 %ifarch armh aarch64
 make dtbs_install INSTALL_DTBS_PATH=%buildroot%kerneldir/dtb
 %endif
@@ -94,6 +92,9 @@ rm -vf %buildroot%kerneldir/build
 %ghost %kerneldir/modules.symbols.bin
 
 %changelog
+* Mon Dec 21 2026 Sergey Bolshakov <sbolshakov@altlinux.org> 7.4.0-alt1
+- 7.4
+
 * Wed Dec 09 2026 Sergey Bolshakov <sbolshakov@altlinux.org> 7.3.8-alt1
 - 7.3.8
 
