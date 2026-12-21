@@ -1,6 +1,6 @@
-%define dbeaver_common_commit 4cf28367bd8de1ef0c25ed6b7ec475a44d4ae88a
+%define dbeaver_common_commit 27d3b83a55a1f7a0a3dc5fcfccf77ff41b4f6764
 %define equinox_commit 78c4d50c10aeb3505a4c210c30bb6d043103fdd7
-%define datadam_api_commit 8a4b5b59397385d1059ae366b23dfe46d68da835
+%define datadam_api_commit b6410603dbb8d9b83acef35a654556dedbd2bbfe
 
 %ifarch x86_64
 %define jna_arch linux-x86-64
@@ -10,7 +10,7 @@
 %endif
 
 Name: dbeaver
-Version: 26.3.0
+Version: 26.3.1
 Release: alt1
 
 Summary: Universal Database Manager
@@ -90,7 +90,7 @@ _tmp=$(mktemp -d)
 %__rm -rf $_tmp
 
 cd %_builddir/%name-%version
-mvn -o -B -T1C clean install -Pproduct-dbeaver-ce -f product/aggregate
+mvn -o -B -T1C -Dmaven.resolver.validation=MILD clean install -Pproduct-dbeaver-ce -f product/aggregate
 
 %install
 # Create  directories
@@ -142,6 +142,10 @@ done
 %_pixmapsdir/%name.xpm
 
 %changelog
+* Mon Dec 21 2026 Nazarov Denis <nenderus@altlinux.org> 26.3.1-alt1
+- Version 26.3.1
+- Relax maven resolver validation for Tycho nested-jar classifiers (maven 3.10.2)
+
 * Mon Nov 30 2026 Nazarov Denis <nenderus@altlinux.org> 26.3.0-alt1
 - Version 26.3.0
 
