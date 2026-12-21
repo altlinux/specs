@@ -12,7 +12,7 @@
 %endif
 
 Name: lsp-plugins
-Version: 1.2.37
+Version: 1.2.38
 Release: alt1
 
 Summary: Linux Studio Plugins
@@ -157,6 +157,9 @@ rm -f %buildroot%_libdir/*.a
 %_defaultdocdir/%name/
 
 %changelog
+* Mon Dec 21 2026 Yuri N. Sedunov <aris@altlinux.org> 1.2.38-alt1
+- 1.2.38
+
 * Sun Nov 01 2026 Yuri N. Sedunov <aris@altlinux.org> 1.2.37-alt1
 - 1.2.37
 
