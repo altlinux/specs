@@ -4,7 +4,7 @@
 
 Name: 	 xrdp
 Version: 0.10.7
-Release: alt1
+Release: alt2
 
 Summary: An open source remote desktop protocol (RDP) server
 
@@ -281,6 +281,9 @@ if [ ! -s %_sysconfdir/xrdp/cert.pem ]; then
   chmod 400 %_sysconfdir/xrdp/key.pem
 fi
 chown xrdp:xrdp %_sysconfdir/xrdp/{*.pem,rsakeys.ini}
+# According /usr/share/xrdp/xrdp-chkpriv
+chown root /etc/xrdp/rsakeys.ini
+chmod 0640 /etc/xrdp/rsakeys.ini
 # Uncomment runtime_user and runtime_group
 subst 's|^#runtime_|runtime_|' %_sysconfdir/%name/%name.ini && echo "Uncomment runtime_user and runtime_group for xrdp.service"
 %post_service %{name}-sesman
@@ -329,6 +332,10 @@ subst 's|^#runtime_|runtime_|' %_sysconfdir/%name/%name.ini && echo "Uncomment r
 %_x11modulesdir/input/*.so
 
 %changelog
+* Mon Dec 21 2026 Andrey Cherepanov <cas@altlinux.org> 0.10.7-alt2
+- Rebuilt with xorg-server.
+- Fixed permuission according to /usr/share/xrdp/xrdp-chkpriv.
+
 * Sat Dec 12 2026 Andrey Cherepanov <cas@altlinux.org> 0.10.7-alt1
 - New version (fixes: CVE-2026-54667, CVE-2026-54669, CVE-2026-69161,
   CVE-2026-69162, CVE-2026-69163, CVE-2026-69164, CVE-2026-69165,
