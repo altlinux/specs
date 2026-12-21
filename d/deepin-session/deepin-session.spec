@@ -4,7 +4,7 @@
 %define _libexecdir %_prefix/libexec
 
 Name: deepin-session
-Version: 6.3.0
+Version: 6.3.1
 Release: alt1
 
 Summary: Launching DDE components systemd service
@@ -94,6 +94,9 @@ chmod +x %buildroot%_sysconfdir/X11/Xsession.d/97deepin-keyring-wb
 %_datadir/dsg/configs/org.deepin.dde.session/org.deepin.dde.session.oom-score-adj.json
 
 %changelog
+* Mon Dec 21 2026 Leontiy Volodin <lvol@altlinux.org> 6.3.1-alt1
+- New version 6.3.1.
+
 * Wed Dec 16 2026 Leontiy Volodin <lvol@altlinux.org> 6.3.0-alt1
 - New version 6.3.0.
 
