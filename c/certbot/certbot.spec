@@ -5,7 +5,7 @@
 %define acme_version %version
 
 Name: certbot
-Version: 5.11.0
+Version: 5.12.0
 Release: alt1
 
 Summary: A free, automated certificate authority client
@@ -43,9 +43,9 @@ Requires: python3-module-cffi >= 1.4.2
 %py3_use acme >= %acme_version
 %py3_use configargparse >= 1.5.3
 %py3_use configobj >= 5.0.6
-%py3_use cryptography >= 43.0.0
-%py3_use distro >= 1.0.1
-%py3_use josepy >= 2.0.0
+%py3_use cryptography >= 47.0.0
+%py3_use distro >= 1.7.0
+%py3_use josepy >= 2.4.0
 %py3_use parsedatetime >= 2.6
 %py3_use pyrfc3339
 
@@ -248,6 +248,10 @@ rm -rv %buildroot%python3_sitelibdir/certbot/*/*_test*
 %endif
 
 %changelog
+* Sun Dec 20 2026 Vitaly Lipatov <lav@altlinux.ru> 5.12.0-alt1
+- new version 5.12.0
+- raise minimal versions of cryptography, distro and josepy to upstream ones
+
 * Tue Dec 15 2026 Vitaly Lipatov <lav@altlinux.ru> 5.11.0-alt1
 - new version 5.11.0
 
