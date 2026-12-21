@@ -24,7 +24,7 @@
 %define Name Parted
 Name: parted
 %define lname lib%name
-Version: 3.8
+Version: 3.8.14
 Release: alt1
 
 Summary: Flexible partitioning tool
@@ -223,6 +223,7 @@ __MENU__
 %_libdir/%lname.so.*
 %_libdir/%lname-fs-resize.so.*
 %endif
+%_libexecdir/%name/
 
 %files -n %lname-devel
 %doc doc/API.md doc/FAT ChangeLog.*
@@ -238,6 +239,11 @@ __MENU__
 
 
 %changelog
+* Mon Dec 21 2026 Anton Farygin <rider@altlinux.org> 3.8.14-alt1
+- 3.8 -> 3.8.14
+- Preserved FAT32 when shrinking small volumes in place.
+- Included a filesystem-only FAT32 shrink helper for the installer.
+
 * Thu Sep 24 2026 Anton Farygin <rider@altlinux.org> 3.8-alt1
 - 3.7 -> 3.8
 
