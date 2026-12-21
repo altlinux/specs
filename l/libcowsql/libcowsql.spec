@@ -2,7 +2,7 @@
 %define soname 0
 
 Name: libcowsql
-Version: 1.15.9
+Version: 1.15.10
 Release: alt1
 Summary: Library for distributed SQLite database
 
@@ -76,6 +76,9 @@ with no dependency on external databases.
 %_pkgconfigdir/*.pc
 
 %changelog
+* Sat Dec 19 2026 Mikhail Gordeev <obirvalger@altlinux.org> 1.15.10-alt1
+- 1.15.9 -> 1.15.10
+
 * Fri Aug 07 2026 Ajrat Makhmutov <rauty@altlinux.org> 1.15.9-alt1
 - 1.15.8 -> 1.15.9.
 - Fix FTBFS: -Wdiscarded-qualifiers with C23 memchr
