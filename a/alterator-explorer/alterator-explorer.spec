@@ -3,8 +3,8 @@
 %define alt_name acc
 
 Name: alterator-explorer
-Version: 0.1.20
-Release: alt2
+Version: 0.1.21
+Release: alt1
 
 Summary: Explorer of Alterator applications operating via D-Bus
 License: GPLv2+
@@ -56,7 +56,7 @@ Conflicts: alterator-standalone >= 7.4.3
 %endif
 
 Requires: alterator-manager >= 0.1.25
-Requires: alterator-module-executor >= 0.1.29
+Requires: alterator-module-executor >= 0.1.36
 
 %description
 %summary.
@@ -98,6 +98,17 @@ touch %buildroot/%_bindir/%alt_name
 %endif
 
 %changelog
+* Mon Dec 21 2026 Maria Alexeeva <alxvmr@altlinux.org> 0.1.21-alt1
+- Fixed:
+  + all modules being displayed in the default category
+    (closes: 61974).
+- Updated (thx Andrey Alekseev):
+  + redesigned the additional applications dialog
+  + fixed localization of object descriptions
+  + added rounded frames for the Fusion style on GNOME.
+- Bumped the minimum required version of alterator-module-executor
+  to 0.1.36
+
 * Wed Sep 23 2026 Maria Alexeeva <alxvmr@altlinux.org> 0.1.20-alt2
 - Bump the alt-components version (to use the handled_interface flag).
 
