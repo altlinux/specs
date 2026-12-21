@@ -1,7 +1,7 @@
 %define assembly public/selfhosted/assemblies/nexus-repository-core/target/assembly
 
 Name:    nexus
-Version: 3.96.4
+Version: 3.98.1
 Release: alt1
 
 Summary: Cloud-Native Binary Artifact Management
@@ -17,6 +17,7 @@ Source3: nexus.service
 Source4: nexus.sysconfig
 
 Patch0: nexus-yarn1.patch
+Patch1: nexus-ldap.patch
 
 ExclusiveArch: x86_64 aarch64
 
@@ -96,6 +97,13 @@ mkdir -p %buildroot%_sharedstatedir/%name %buildroot%_logdir/%name
 %dir %_logdir/%name
 
 %changelog
+* Sat Dec 19 2026 Evgeniy Serov <scala@altlinux.org> 3.98.1-alt1
+- Updated to 3.98.1.
+- Hide LDAP settings when the LDAP plugin is unavailable (closes: #61923).
+- Security fixes (fixes: CVE-2026-97666, CVE-2026-97712,
+  CVE-2026-113367, CVE-2026-113368, CVE-2026-113370,
+  CVE-2026-113371, CVE-2026-136955).
+
 * Thu Oct 01 2026 Evgeniy Serov <scala@altlinux.org> 3.96.4-alt1
 - Updated to 3.96.4 (closes: #57393).
 - Enabled aarch64 build.
