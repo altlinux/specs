@@ -18,7 +18,7 @@
 %add_optflags -fno-lto
 
 Name: python3-module-%pypi_name
-Version: 1.5.0
+Version: 1.7.0
 Release: alt1
 
 Summary: Monty, the Python sandbox: bindings plus the worker binary
@@ -82,7 +82,10 @@ Extra "opentelemetry" for %client_pypi_name.
 
 %package -n python3-module-%runtime_pypi_name
 Summary: The monty CLI binary, a worker for pydantic-monty
+License: MIT AND Python-2.0.1 AND Apache-2.0
 Group: Development/Python3
+Provides: monty = %EVR
+Obsoletes: monty < %EVR
 
 %description -n python3-module-%runtime_pypi_name
 The monty command line binary, a secure and snapshotable Python sandbox
@@ -187,10 +190,15 @@ cd -
 %files -n python3-module-%client_pypi_name+opentelemetry
 
 %files -n python3-module-%runtime_pypi_name
-%doc %runtime_dir/README.md LICENSE
+%doc %runtime_dir/README.md %runtime_dir/LICENSE
 %_bindir/monty
 %python3_sitelibdir/%{pyproject_distinfo %runtime_pypi_name}/
 
 %changelog
+* Tue Dec 15 2026 Andrey Kuzma <kuzmaav@altlinux.org> 1.7.0-alt1
+- Updated to 1.7.0.
+- Replaced the standalone monty package with
+  python3-module-pydantic-monty-runtime.
+
 * Tue Nov 10 2026 Andrey Kovalev <ded@altlinux.org> 1.5.0-alt1
 - Initial build for ALT Sisyphus.
