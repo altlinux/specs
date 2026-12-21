@@ -1,5 +1,5 @@
 Name: simdutf
-Version: 9.5.1
+Version: 9.6.0
 Release: alt1
 
 Summary: SIMD assisted Unicode validation and transcoding
@@ -14,7 +14,7 @@ BuildRequires(pre): rpm-build-cmake
 BuildRequires: gcc-c++
 BuildRequires: ctest
 
-%package -n libsimdutf39
+%package -n libsimdutf40
 Summary: SIMD assisted Unicode validation and transcoding
 Group: Development/C++
 
@@ -29,7 +29,7 @@ Part of Node.js, WebKit/Safari and Bun.
 
 %description %desc
 
-%description -n libsimdutf39 %desc
+%description -n libsimdutf40 %desc
 This package provides simdutf shared library.
 
 %description -n libsimdutf-devel %desc
@@ -51,7 +51,7 @@ This package contains simdutf development part.
 %check
 %ctest
 
-%files -n libsimdutf39
+%files -n libsimdutf40
 %doc AUTHORS CONTRIBUTORS LICENSE*
 %_libdir/libsimdutf.so.*
 
@@ -65,6 +65,9 @@ This package contains simdutf development part.
 %_libdir/libsimdutf.so
 
 %changelog
+* Mon Dec 21 2026 Sergey Bolshakov <sbolshakov@altlinux.org> 9.6.0-alt1
+- 9.6.0 released
+
 * Tue Dec 01 2026 Sergey Bolshakov <sbolshakov@altlinux.org> 9.5.1-alt1
 - 9.5.1 released
 
