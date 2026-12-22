@@ -4,7 +4,7 @@
 
 Name: lua5.4-module-lualanes
 Version: 4.0.0
-Release: alt1_lr%luarocks_revision
+Release: alt2_lr%luarocks_revision
 
 Summary: Lanes is a lightweight, native, lazy evaluating multithreading library for Lua 5.1 to 5.4
 License: MIT
@@ -16,6 +16,8 @@ Vcs: https://github.com/LuaLanes/lanes
 %filter_from_requires /lua5.4(lanes_core)/d
 
 Source: %name-%version.tar
+Patch: lualanes-4.0.0-alt-missing_includes.patch
+
 
 BuildRequires(pre): rpm-macros-lua
 BuildRequires: gcc-c++
@@ -54,6 +56,7 @@ Documentation for lualanes.
 
 %prep
 %setup
+%autopatch -p1
 
 %build
 export CFLAGS="-std=c++20"
@@ -83,6 +86,9 @@ EOF
 %doc docs/*
 
 %changelog
+* Tue Dec 22 2026 Sergey Zhidkih <rx1513@altlinux.org> 4.0.0-alt2_lr0
+- Fix FTBFS.
+
 * Tue Mar 03 2026 Sergey Zhidkih <rx1513@altlinux.org> 4.0.0-alt1_lr0
 - New version (4.0.0):
   + Switch to C++ implementation.
