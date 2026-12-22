@@ -1,7 +1,7 @@
 %define _unpackaged_files_terminate_build 1
 
 Name: gitu
-Version: 0.43.0
+Version: 0.44.0
 Release: alt1
 
 Summary: A terminal user interface for Git
@@ -36,6 +36,9 @@ install -D %SOURCE2 .cargo/config.toml
 %_bindir/%name
 
 %changelog
+* Tue Dec 22 2026 Vladislav Glinkin <smasher@altlinux.org> 0.44.0-alt1
+- New version 0.44.0.
+
 * Wed Sep 23 2026 Vladislav Glinkin <smasher@altlinux.org> 0.43.0-alt1
 - New version 0.43.0.
 
