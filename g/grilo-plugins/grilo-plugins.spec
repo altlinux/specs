@@ -21,7 +21,7 @@
 
 Name: grilo-plugins
 Version: %ver_major.18
-Release: alt1
+Release: alt1.1
 
 Summary: Plugins for the Grilo framework
 Group: Sound
@@ -51,7 +51,6 @@ BuildRequires: libgrilo-devel >= %ver_major.15
 BuildRequires: libxml2-devel
 BuildRequires: libgupnp-av-devel >= 0.5
 BuildRequires: libsqlite3-devel
-BuildRequires: libgdata-devel >= 0.17
 BuildRequires: libgom-devel >= 0.3.2
 %if_disabled soup3
 BuildRequires: libsoup-devel >= 2.41.3
@@ -69,7 +68,6 @@ BuildRequires: libtotem-pl-parser-devel >= 3.4.1
 BuildRequires: libjson-glib-devel
 BuildRequires: libavahi-gobject-devel libavahi-glib-devel libavahi-devel
 BuildRequires: libmediaart2.0-devel
-BuildRequires: librest-devel
 BuildRequires: libarchive-devel
 BuildRequires: gst-plugins-bad1.0-devel
 %{?_enable_lua_factory:BuildRequires: liblua%lua_api_ver-devel >= 5.3.0 pkgconfig(rest-1.0)}
@@ -159,6 +157,9 @@ xvfb-run %__meson_test -t 2
 
 
 %changelog
+* Tue Dec 22 2026 Yuri N. Sedunov <aris@altlinux.org> 0.3.18-alt1.1
+- fixed BR
+
 * Wed Jun 25 2025 Yuri N. Sedunov <aris@altlinux.org> 0.3.18-alt1
 - 0.3.18
 

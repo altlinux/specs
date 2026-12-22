@@ -9,7 +9,7 @@
 
 Name: gnome-initial-setup
 Version: %ver_major.1
-Release: alt1%beta
+Release: alt1.1%beta
 
 Summary: GNOME Initial Setup
 Group: Graphical desktop/GNOME
@@ -62,7 +62,7 @@ BuildRequires: pkgconfig(libadwaita-1) >= %adwaita_ver
 BuildRequires: gsettings-desktop-schemas-devel >= %gsds_ver
 BuildRequires: libnm-devel >= %nm_ver pkgconfig(libnma-gtk4) >= %nma_ver
 BuildRequires: libkrb5-devel libpwquality-devel
-BuildRequires: libxkbfile-devel libibus-devel >= %ibus_ver librest-devel
+BuildRequires: libxkbfile-devel libibus-devel >= %ibus_ver
 BuildRequires: libaccountsservice-devel >= %accountsservice_ver
 BuildRequires: pkgconfig(rest-1.0) pkgconfig(gnome-desktop-4)
 BuildRequires: pkgconfig(gweather4) libgnome-online-accounts-devel
@@ -121,6 +121,9 @@ useradd -rM -d %_localstatedir/lib/%name -s /sbin/nologin %name &>/dev/null || :
 %doc README* NEWS
 
 %changelog
+* Tue Dec 22 2026 Yuri N. Sedunov <aris@altlinux.org> 51.1-alt1.1
+- fixed BR
+
 * Mon Oct 12 2026 Yuri N. Sedunov <aris@altlinux.org> 51.1-alt1
 - 51.1
 
