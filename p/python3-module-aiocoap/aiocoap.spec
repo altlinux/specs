@@ -1,5 +1,5 @@
 Name: python3-module-aiocoap
-Version: 0.4.17
+Version: 0.4.18
 Release: alt1
 
 Summary: The Python CoAP library
@@ -59,6 +59,9 @@ BuildRequires: /usr/bin/openssl
 %python3_sitelibdir/aiocoap-%version.dist-info
 
 %changelog
+* Tue Dec 22 2026 Sergey Bolshakov <sbolshakov@altlinux.org> 0.4.18-alt1
+- 0.4.18 released
+
 * Fri Oct 16 2026 Sergey Bolshakov <sbolshakov@altlinux.org> 0.4.17-alt1
 - 0.4.17 released
 
