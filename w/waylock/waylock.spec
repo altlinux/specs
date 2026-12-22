@@ -4,7 +4,7 @@
 
 Name: waylock
 Summary: A small, secure Wayland screenlocker
-Version: 1.6.0
+Version: 1.7.0
 Release: alt1
 License: GPL-3.0
 Group: Graphical desktop/Other
@@ -31,6 +31,14 @@ unlocked.
 %setup -a1
 mv ./vendor %_zig_vendor_dir
 
+# Force correct version
+sed -i 's/version = "1.4.0-dev"/version = "1.7.0"/' build.zig
+
+# Force pam file path into etc instead of libdir
+sed -i \
+    's|installLibFile("pam.d/waylock", "pam.d/waylock")|installFile("pam.d/waylock", "../%_sysconfdir/pam.d/waylock")|' \
+    build.zig
+
 %build
 %zig_build \
     -Dllvm \
@@ -44,10 +52,13 @@ mv ./vendor %_zig_vendor_dir
 %files
 %doc README.md LICENSE
 %_bindir/waylock
-/etc/pam.d/waylock
-/usr/share/man/man1/waylock.1.xz
+%attr(640,root,chkpwd) %config(noreplace) %_sysconfdir/pam.d/waylock
+%_man1dir/waylock.1.*
 
 %changelog
+* Tue Dec 22 2026 Ilya Sorochan <k0tran@altlinux.org> 1.7.0-alt1
+- Update version.
+
 * Sun Oct 18 2026 Vitaly Lipatov <lav@altlinux.ru> 1.6.0-alt1
 - New version 1.6.0 (FTBFS fix: Zig 0.16)
 - Use zig-pkg as Zig package directory for Zig 0.16.
