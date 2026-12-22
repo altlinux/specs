@@ -1,6 +1,6 @@
 Name:    gnucash-docs
 Version: 5.17
-Release: alt1
+Release: alt2
 
 Summary: Documentation for the Gnucash
 
@@ -37,16 +37,40 @@ This is the documentation module for GnuCash.
 export NPROCS=1
 %cmake
 %cmake_build
+%cmake_build --target html
 
 %install
 %cmake_install
 rm -f %buildroot%_datadir/gnucash-docs/COPYING*
 
+# KDE help: protocol (khelpcenter) looks only in doc/HTML/LANG/NAME/index.html
+for doc in %_cmake__builddir/share/doc/%name/*/gnucash-*; do
+    name=$(basename $doc)
+    lang=$(basename $(dirname $doc))
+    case $lang in
+        C)  kdelang=en ;;
+        zh) kdelang=zh_CN ;;
+        *)  kdelang=$lang ;;
+    esac
+    dest=%buildroot%_datadir/doc/HTML/$kdelang/$name
+    mkdir -p $dest
+    cp -r $doc/*.html $doc/stylesheet $dest/
+    ln -s ../../../../help/$lang/$name/figures $dest/figures
+    # GnuCash opens context help as help:NAME/ID
+    for page in $dest/*.html; do
+        ln -s $(basename $page) ${page%%.html}
+    done
+done
+
 %files
 %doc AUTHORS COPYING-DOCS ChangeLog NEWS README
 %_datadir/help/*
+%_datadir/doc/HTML/*/gnucash-*
 
 %changelog
+* Tue Dec 22 2026 Vitaly Lipatov <lav@altlinux.ru> 5.17-alt2
+- Install HTML documentation for KDE Help Center (closes: #49976).
+
 * Sun Sep 27 2026 Andrey Cherepanov <cas@altlinux.org> 5.17-alt1
 - New version.
 
