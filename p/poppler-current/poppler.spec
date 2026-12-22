@@ -45,7 +45,7 @@
 %endif
 Name: %pkgname
 Version: %major.%minor.%bugfix
-Release: alt1
+Release: alt2
 
 %if_disabled compat
 %define poppler_devel lib%rname-devel
@@ -420,6 +420,9 @@ make install DESTDIR=%buildroot -C BUILD
 %endif
 
 %changelog
+* Tue Dec 22 2026 Dmitrii Fomchenkov <sirius@altlinux.org> 26.08.0-alt2
+- restored NSS fallback for GOST signature validation (closes: 62011)
+
 * Mon Nov 23 2026 Sergey V Turchin <zerg@altlinux.org> 26.08.0-alt1
 - new version
 
