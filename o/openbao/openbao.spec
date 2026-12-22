@@ -2,10 +2,10 @@
 %define import_path github.com/openbao/openbao
 # Upstream go module carries the /v2 suffix since 2.7.0.
 %define internal_version_path github.com/openbao/openbao/v2/internal/version
-%global commit 0439ef5812538733afb277b4445a54706edc1db7
+%global commit d4c90227aed1b223f313500d5aaccef7c39fdc3f
 
 Name: openbao
-Version: 2.7.3
+Version: 2.7.4
 Release: alt1
 
 Summary: Secure secrets and encryption management system
@@ -92,6 +92,38 @@ install -p -D -m 644 .release/linux/package/etc/%name/%name.env \
 %config(noreplace) %attr(0640, root, %name) %_sysconfdir/%name/%name.env
 
 %changelog
+* Tue Dec 22 2026 Alexandr Shashkin <dutyrok@altlinux.org> 2.7.4-alt1
+- Updated to 2.7.4.
+- Fixes:
+  + GHSA-6746-jjxj-w8mv: canonicalize parameters, policy paths
+    and request paths (all, core/policies, core)
+  + GHSA-vpjc-grhc-rqh6: limit sizes of cached authorization
+    requests (core/identity)
+  + GHSA-w9fh-5cq3-gq56: err when merging policies with
+    different or removed Control Groups (core/policies)
+  + GHSA-xjrm-7q3h-qvj3: prevent root-namespace Shamir KEK
+    overwrite during namespace root key rotation (core/seal)
+  + GHSA-g232-fw5f-824v: prevent allowAllFiles in mysql
+    connection string (database/mysql)
+  + GHSA-cqgp-rm3g-rc9g: forbid debug=2 in sys/pprof/goroutine
+    (sys/pprof)
+  + GHSA-p9wc-mwjq-cj66: validate OIDC provider redirect to
+    external domains on error scenarios (ui)
+- Fixed the console panel being unusable while the sidebar is expanded:
+  the sidebar now collapses automatically when the web console opens
+  (Closes: #57548).
+- Added tooltips for the namespace picker trigger and the value
+  download button (Closes: #57550).
+- Fixed a misleading access error for unmounted secrets engine paths:
+  mount-enumerating callers now receive a clean 404 response instead of
+  the policy-denial message (Closes: #57551).
+- Fixed misleading permission messages when reading secrets outside own
+  policy: the false write claim is gone and denied lists carry a warning
+  (Closes: #57563).
+- Fixed secrets path autocomplete selection in Firefox: picking a
+  suggestion now navigates correctly to the chosen secret
+  (Closes: #58881).
+
 * Sat Nov 28 2026 Alexandr Shashkin <dutyrok@altlinux.org> 2.7.3-alt1
 - Updated to 2.7.3.
 - Fixed missing web UI in the built package.
@@ -197,9 +229,9 @@ install -p -D -m 644 .release/linux/package/etc/%name/%name.env \
     lease identifiers (core/leases)
   + CVE-2026-55775: fix namespace path canonicalization of "root" enabling
     unauthorized operations on the parent namespace (core/namespaces)
+  + CVE-2026-32952: bump vendored go-ntlmssp to 0.1.1
+  + CVE-2026-41889: bump vendored jackc/pgx/v5 to 5.9.2
 - Require golang >= 1.26.4 to close Go stdlib CVEs found in the build toolchain.
-- Bumped vendored go-ntlmssp to 0.1.1 to fix CVE-2026-32952.
-- Bumped vendored jackc/pgx/v5 to 5.9.2 to fix CVE-2026-41889.
 
 * Tue Jun 09 2026 Maxim Tulskiy <tulskijms@altlinux.org> 2.5.4-alt1
 - Updated to new version 2.5.4.
