@@ -4,7 +4,7 @@
 
 Name:    python3-module-%pypi_name
 Version: 0.9.1
-Release: alt1
+Release: alt2
 
 Summary: Take a modern Python codebase to the next level of performance
 License: MIT
@@ -59,5 +59,8 @@ rm -r %buildroot%python3_sitelibdir/%pypi_name/tests
 %python3_sitelibdir/%{pyproject_distinfo %pypi_name}
 
 %changelog
+* Mon Dec 21 2026 Nikita Shmatko <nash@altlinux.org> 0.9.1-alt2
+- NMU: fixed the spawn test compatibility across Python versions.
+
 * Sat Oct 03 2026 Evgeniy Serov <scala@altlinux.org> 0.9.1-alt1
 - Initial build for Sisyphus.
