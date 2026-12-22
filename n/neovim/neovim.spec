@@ -1,5 +1,7 @@
+%define _unpackaged_files_terminate_build 1
+
 Name: neovim
-Version: 0.12.6
+Version: 0.13.0
 Release: alt1
 
 Summary: heavily refactored vim fork
@@ -90,7 +92,7 @@ languagename.vim syntax files.
 %cmake_install
 %find_lang nvim
 
-install -pm0644 runtime/nvim.desktop -Dt %buildroot%_desktopdir
+install -pm0644 runtime/org.neovim.nvim.desktop -Dt %buildroot%_desktopdir
 install -pm0644 runtime/nvim.png -Dt %buildroot%_pixmapsdir
 
 install -pm0644 %SOURCE2 %buildroot%_datadir/nvim
@@ -112,7 +114,7 @@ ln -s %_libdir/libtree-sitter-markdown_inline.so %buildroot/%neovim_ts_parsers_d
 %_bindir/nvim
 %_man1dir/nvim*
 
-%_desktopdir/nvim.desktop
+%_desktopdir/org.neovim.nvim.desktop
 %_pixmapsdir/nvim.png
 %_iconsdir/hicolor/*/apps/nvim.png
 
@@ -127,6 +129,9 @@ ln -s %_libdir/libtree-sitter-markdown_inline.so %buildroot/%neovim_ts_parsers_d
 %neovim_ts_parsers_dir/*
 
 %changelog
+* Tue Dec 22 2026 Aleksandr Dovydenkov <asd@altlinux.org> 0.13.0-alt1
+- new version
+
 * Tue Oct 27 2026 Aleksandr Dovydenkov <asd@altlinux.org> 0.12.6-alt1
 - new version
 
