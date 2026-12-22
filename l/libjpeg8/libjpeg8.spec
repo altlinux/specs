@@ -1,6 +1,6 @@
 Name: libjpeg8
-Version: 3.2.1
-Release: alt1.1
+Version: 3.2.2
+Release: alt1
 Summary: The MMX/SSE accelerated JPEG compression/decompression library
 License: IJG and BSD-3-Clause and Zlib
 Group: System/Libraries
@@ -52,6 +52,9 @@ rm -rf %buildroot%_libdir/cmake/libjpeg-turbo/*.cmake
 %_libdir/libjpeg.so.8*
 
 %changelog
+* Tue Dec 22 2026 Leontiy Volodin <lvol@altlinux.org> 3.2.2-alt1
+- New version 3.2.2.
+
 * Wed Oct 28 2026 Leontiy Volodin <lvol@altlinux.org> 3.2.1-alt1.1
 - Simplified backport to older branches.
 
