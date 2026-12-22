@@ -1,5 +1,5 @@
 Name: python3-module-securetar
-Version: 2026.10.0
+Version: 2026.12.0
 Release: alt1
 
 Summary: Secure Tarfile library
@@ -44,6 +44,9 @@ BuildRequires(pre): rpm-build-pyproject
 %python3_sitelibdir/securetar-%version.dist-info
 
 %changelog
+* Tue Dec 22 2026 Sergey Bolshakov <sbolshakov@altlinux.org> 2026.12.0-alt1
+- 2026.12.0 released
+
 * Mon Oct 19 2026 Sergey Bolshakov <sbolshakov@altlinux.org> 2026.10.0-alt1
 - 2026.10.0 released
 
