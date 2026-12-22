@@ -6,8 +6,8 @@
 %def_without check
 
 Name: python3-module-%pypi_name
-Version: 1.18.13
-Release: alt2
+Version: 1.22.0
+Release: alt1
 
 Summary: Install and Run Python Applications in Isolated Environments
 License: MIT
@@ -19,8 +19,7 @@ BuildArch: noarch
 
 Source0: %name-%version.tar
 Patch0: %name-%version-alt.patch
-# requires filelock >= 4.2, sisyphus one (3.25.2) needs an update
-%pyproject_configure_without_low_version filelock
+
 %pyproject_configure_pypi_package
 BuildRequires(pre): rpm-build-pyproject >= 0.3.0
 
@@ -49,6 +48,9 @@ BuildRequires(pre): rpm-build-pyproject >= 0.3.0
 %python3_sitelibdir/%{pyproject_distinfo %pypi_name}/
 
 %changelog
+* Tue Dec 22 2026 Anton Zhukharev <ancieg@altlinux.org> 1.22.0-alt1
+- Updated to 1.22.0.
+
 * Mon Nov 23 2026 Stanislav Levin <slev@altlinux.org> 1.18.13-alt2
 - Resynced deps to get Python requirement.
 
