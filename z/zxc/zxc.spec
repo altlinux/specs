@@ -1,12 +1,12 @@
 %define _unpackaged_files_terminate_build 1
-%define abiversion 4
+%define abiversion 6
 
 Name: zxc
-Version: 0.14.0
+Version: 1.1.0
 Release: alt1
 
 Summary: High-performance asymmetric lossless compression
-License: BSD-3-Clause
+License: BSD-3-Clause AND MIT
 Group: Archiving/Compression
 Vcs: https://github.com/hellobertrand/zxc
 Url: https://github.com/hellobertrand/zxc
@@ -51,10 +51,16 @@ ZXC header, pkg-config and cmake files
 %doc LICENSE README.md
 %{_bindir}/%{name}
 %{_bindir}/un%{name}
+%{_bindir}/%{name}cat
+%{_bindir}/%{name}grep
+%{_bindir}/%{name}less
+%{_man1dir}/%{name}*.1*
+%{_man1dir}/un%{name}.1*
 
 %files -n lib%{name}%{abiversion}
+%doc LICENSE THIRD_PARTY_NOTICES
 %{_libdir}/lib%{name}.so.%{abiversion}
-%{_libdir}/lib%{name}.so.%{version}
+%{_libdir}/lib%{name}.so.%{abiversion}.*
 
 %files -n lib%{name}-devel
 %{_libdir}/lib%{name}.so
@@ -63,6 +69,11 @@ ZXC header, pkg-config and cmake files
 %{_pkgconfigdir}/*
 
 %changelog
+* Tue Dec 22 2026 Vladislav Glinkin <smasher@altlinux.org> 1.1.0-alt1
+- New version 1.1.0.
+- Bump shared library ABI to 6.
+- Package zxccat, zxcgrep, zxcless and manual pages.
+
 * Thu Sep 17 2026 Vladislav Glinkin <smasher@altlinux.org> 0.14.0-alt1
 - New version 0.14.0.
 - Moved the unversioned shared library symlink to the devel package.
