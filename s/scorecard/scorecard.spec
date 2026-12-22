@@ -1,7 +1,7 @@
 %define _unpackaged_files_terminate_build 1
 
 Name: scorecard
-Version: 5.6.0
+Version: 5.7.0
 Release: alt1
 
 Summary: OpenSSF Scorecard - Security health metrics for Open Source
@@ -33,7 +33,7 @@ the maintainers to make improvements.
 %setup -a1
 
 # Correction of the executable file name in the help message and autocompletion scripts.
-sed -i cmd/root.go -e 's|scorecardUse  = `./scorecard|scorecardUse  = `scorecard|'
+sed -i cmd/root.go -e 's|scorecardUse = `./scorecard|scorecardUse  = `scorecard|'
 
 export BUILDDIR="$PWD/%build_dir"
 export IMPORT_PATH="%import_path"
@@ -75,6 +75,9 @@ tests_list=`go list ./... \
 %_bindir/scorecard
 
 %changelog
+* Tue Dec 01 2026 Aleksandr Dovydenkov <asd@altlinux.org> 5.7.0-alt1
+- New version 5.7.0.
+
 * Tue Nov 17 2026 Aleksandr Dovydenkov <asd@altlinux.org> 5.6.0-alt1
 - New version 5.6.0.
 
