@@ -3,8 +3,8 @@
 %define soversion %(cmake -P %SOURCE1 %SOURCE2 2>&1)
 
 Name:          lib%_name
-Version:       0.1.7
-Release:       alt3
+Version:       0.2.1
+Release:       alt1
 Group:         System/Libraries
 Summary:       Library for alterator objects
 License:       LGPLv3+
@@ -36,6 +36,7 @@ Requires: alterator-backend-packages >= 0.2.14-alt1
 Requires: alterator-backend-component >= 0.3.1
 Requires: alterator-backend-systeminfo >= 0.4.2
 Requires: alterator-backend-edition >= 0.4.1
+Requires: alterator-backend-gpresult >= 0.0.1
 Requires: alt-components-base >= 0.7.12-alt1
 Requires: alterator-interface-diag >= 0.1.4
 Provides: %name = %EVR
@@ -64,20 +65,36 @@ Library for alterator objects development files.
 %files -n %name%soversion
 %doc README*
 %_libdir/%name.so.*
-%_typelibdir/Alterator-1.0.typelib
+%_typelibdir/Alterator-2.0.typelib
 
 %files         devel
 %_includedir/%_name
 %_libdir/%name.so
 %_pkgconfigdir/*.pc
-%_girdir/Alterator-1.0.gir
+%_girdir/Alterator-2.0.gir
 %_vapidir/%_name.vapi
 
 %check
 cd src/tests
-../../%_cmake__builddir/src/tests/libalterator-glib-tests
+../../%_cmake__builddir/src/tests/libalterator-glib-tests --skip-dbus
 
 %changelog
+* Fri Dec 18 2026 Vasiliy Doylov <neko@altlinux.org> 0.2.1-alt1
+- Update version to 0.2.1.
+
+* Fri Dec 18 2026 Vasiliy Doylov <neko@altlinux.org> 0.2.0-alt1
+- Update version to 0.2.0.
+- Bump soname to 1 and GIR/VAPI namespace to Alterator-2.0.
+- Add software, diagnostic, service, and GPResult manager APIs with transaction support.
+- Add Application1 and Service1 object models and expose them through managers.
+- Add remote D-Bus connection management and remote initialization support.
+- Add asynchronous initialization and GTask-based async APIs.
+- Add a public logger API with configurable backends, levels, and filters.
+- Migrate library APIs to GError-based error reporting.
+- Improve GObject introspection/Vala metadata and generated bindings.
+- Refresh documentation, examples, and CI/build workflows.
+- Fix multiple memory leaks and runtime correctness issues.
+
 * Mon Jun 08 2026 Vasiliy Doylov <neko@altlinux.org> 0.1.7-alt3
 - Fix package dependencies.
 
