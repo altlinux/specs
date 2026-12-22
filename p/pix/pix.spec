@@ -14,7 +14,7 @@
 
 Name: pix
 Version: 3.4.15
-Release: alt1
+Release: alt2
 
 Summary: An image viewer and browser utility.
 License: GPL-2.0-or-later
@@ -39,7 +39,7 @@ Provides: pix-data = %EVR
 %define soup_ver 2.36
 %define gnome_common_ver 2.8.0
 %define webp_ver 0.2.0
-%define webkit_ver 1.10.0
+%define webkit_ver 4.1
 %define champlain_ver 0.12.0
 %define desktop_file_utils_ver 0.8
 
@@ -57,7 +57,7 @@ BuildRequires: libjpeg-devel libpng-devel libtiff-devel zlib-devel
 BuildRequires: libsoup-gnome-devel >= %soup_ver libsecret-devel
 BuildRequires: librsvg-devel intltool perl-XML-Parser gnome-common yelp-tools
 BuildRequires: gsettings-desktop-schemas-devel libwebp-devel >= %webp_ver libjson-glib-devel
-BuildRequires: libwebkit2gtk-devel >= %webkit_ver
+BuildRequires: pkgconfig(webkit2gtk-%webkit_ver)
 %{?_enable_libopenraw:BuildPreReq: libopenraw-gnome-devel >= %openraw_ver}
 %{?_enable_libbrasero:BuildRequires: libbrasero-devel >= %brasero_ver}
 %{?_enable_web_albums:BuildRequires: bison flex}
@@ -131,6 +131,9 @@ rm -r %buildroot%_datadir/locale/sr@Latn
 %_libdir/pkgconfig/%name.pc
 
 %changelog
+* Tue Dec 22 2026 Anton Midyukov <antohami@altlinux.org> 3.4.15-alt2
+- Rebuild with pkgconfig(webkit2gtk-4.1) (Closes: 62027).
+
 * Sun Dec 20 2026 Anton Midyukov <antohami@altlinux.org> 3.4.15-alt1
 - New version 3.4.15.
 
