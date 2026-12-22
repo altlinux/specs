@@ -3,7 +3,7 @@
 %def_with check
 
 Name: python3-module-%modulename
-Version: 4.0.5
+Version: 4.0.6
 Release: alt1
 
 Summary: This is Textile. A Humane Web Text Generator
@@ -51,6 +51,10 @@ MathML translation, Python code coloring and much more.
 
 
 %changelog
+* Tue Dec 22 2026 Anton Vyatkin <toni@altlinux.org> 4.0.6-alt1
+- New version 4.0.6.
+- Fixes: GHSA-w37v-x74v-wfx8, GHSA-6wqr-ccxj-mm2p, GHSA-c3jg-qr47-pp4g.
+
 * Thu Nov 12 2026 Anton Vyatkin <toni@altlinux.org> 4.0.5-alt1
 - New version 4.0.5 (Fixes: GHSA-892m-5p8f-3g3g).
 
