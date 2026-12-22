@@ -2,7 +2,7 @@
 %define dist Archive-Tar
 Name: perl-%dist
 Version: 3.14
-Release: alt1
+Release: alt2
 
 Summary: Module for creation and manipulation of tar archives
 License: GPL or Artistic
@@ -10,6 +10,8 @@ Group: Development/Perl
 
 URL: %CPAN %dist
 Source0: http://www.cpan.org/authors/id/B/BI/BINGOS/%{dist}-%{version}.tar.gz
+# https://bugzilla.altlinux.org/61294
+Patch0: Archive-Tar-3.14-ptardiff-extra-arguments.patch
 
 BuildArch: noarch
 
@@ -22,7 +24,8 @@ It provides class methods for quick and easy files handling while also
 allowing for the creation of tar file objects for custom manipulation.
 
 %prep
-%setup -q -n %{dist}-%{version}
+%setup -n %{dist}-%{version}
+%patch0 -p1
 
 %build
 %perl_vendor_build
@@ -37,6 +40,10 @@ allowing for the creation of tar file objects for custom manipulation.
 %perl_vendor_privlib/Archive
 
 %changelog
+* Tue Dec 22 2026 Vitaly Lipatov <lav@altlinux.ru> 3.14-alt2
+- ptardiff: show usage on extra arguments instead of ignoring them
+  (closes: #61294)
+
 * Mon Oct 12 2026 Vitaly Lipatov <lav@altlinux.ru> 3.14-alt1
 - NMU: new version 3.14.
 - security fixes:
