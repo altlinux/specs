@@ -2,7 +2,7 @@
 
 Name:           xmvn
 Version:        4.3.0
-Release:        alt1
+Release:        alt2
 
 Summary:        Local Extensions for Apache Maven
 License:        Apache-2.0
@@ -230,6 +230,10 @@ done
 # Temporary fix for commons-io
 subst 's/commons-compress/& commons-io commons-lang3/' %buildroot%_bindir/%name-install
 
+if [ -d %buildroot%_datadir/%name/lib/jansi-native ]; then
+    echo %_datadir/%name/lib/jansi-native >> .mfiles-xmvn
+fi
+
 %pre minimal
 oldpath=/usr/share/xmvn/conf/logging
 if [ -d "$oldpath" ]; then
@@ -251,7 +255,6 @@ fi
 %dir %_datadir/%name/bin
 %dir %_datadir/%name/lib
 %_datadir/%name/lib/ext
-%_datadir/%name/lib/jansi-native
 %_datadir/%name/bin/m2.conf
 %_datadir/%name/bin/mvn
 %_datadir/%name/bin/mvnDebug
@@ -271,6 +274,9 @@ fi
 %_bindir/%name-subst
 
 %changelog
+* Mon Dec 21 2026 Ivan Khanas <xeno@altlinux.org> 4.3.0-alt2
+- Fix FTBFS: handle OSGi bundle metadata with Sisu 1.1 and Maven 3.10.
+
 * Fri Dec 04 2026 Ivan Khanas <xeno@altlinux.org> 4.3.0-alt1
 - New version.
 
