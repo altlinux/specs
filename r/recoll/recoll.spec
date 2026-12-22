@@ -6,7 +6,7 @@
 %define pre %nil
 
 Name: recoll
-Version: 1.46.1
+Version: 1.46.3
 Release: alt1
 
 Summary: A personal full text search package
@@ -226,6 +226,9 @@ chrpath -d %buildroot%_bindir/recollindex
 %python3_sitelibdir/*.so
 
 %changelog
+* Tue Dec 22 2026 Ilya Mashkin <oddity@altlinux.ru> 1.46.3-alt1
+- 1.46.3
+
 * Sat Nov 28 2026 Ilya Mashkin <oddity@altlinux.ru> 1.46.1-alt1
 - 1.46.1
 
