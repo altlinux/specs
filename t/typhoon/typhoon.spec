@@ -2,7 +2,7 @@
 
 Name: typhoon
 Version: 1.9.3
-Release: alt1
+Release: alt2
 
 Summary: Stylish weather app based on Stormcloud
 License: GPL-3.0-or-later
@@ -14,14 +14,15 @@ Source: %name-%version.tar
 
 BuildRequires(pre): rpm-macros-meson
 BuildRequires(pre): rpm-macros-qt6-webengine
+BuildRequires(pre): rpm-build-gir
+BuildRequires(pre): rpm-build-python3
 
 BuildRequires: meson
 BuildRequires: /usr/bin/appstreamcli
 BuildRequires: /usr/bin/gtk-update-icon-cache
-BuildRequires: rpm-build-python3
 
-Requires: libportal-gir
-Requires: libwebkit2gtk-gir
+%filter_from_requires /^typelib(Unity)/d
+
 Requires: /usr/bin/convert
 Requires: /usr/bin/gsettings
 Requires: python3(dbus)
@@ -96,6 +97,10 @@ mkdir -p %buildroot%perl_vendor_autolib/%name
 %endif
 
 %changelog
+* Tue Dec 22 2026 Nikolay Strelkov <snk@altlinux.org> 1.9.3-alt2
+- Refine BuildRequires.
+- Remove libwebkit2gtk-gir from requires (closes: #62026).
+
 * Thu Sep 17 2026 Nikolay Strelkov <snk@altlinux.org> 1.9.3-alt1
 - New version 1.9.3.
 
@@ -146,3 +151,4 @@ mkdir -p %buildroot%perl_vendor_autolib/%name
 
 * Sat Jan 17 2026 Nikolay Strelkov <snk@altlinux.org> 1.3.3-alt1
 - Initial build for Sisyphus
+
