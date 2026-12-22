@@ -4,7 +4,7 @@
 
 Name: python3-module-%oname
 Version: 1.5.2
-Release: alt1
+Release: alt2
 
 License: BSD-3-Clause
 Group: Development/Python3
@@ -12,13 +12,13 @@ Url: https://pypi.python.org/pypi/rasterio/
 
 Summary: Fast and direct raster I/O for use with Numpy and SciPy
 
-# Source-url: %__pypi_url %oname
 Packager: Vitaly Lipatov <lav@altlinux.ru>
 
+# Source-url: %__pypi_url %oname
 Source: %name-%version.tar
 Source1: tests_data.tar
 
-BuildRequires(pre): rpm-build-python3
+BuildRequires: rpm-build-python3
 BuildRequires: python3-module-setuptools
 BuildRequires: python3-module-wheel
 BuildRequires: python3-module-Cython
@@ -70,8 +70,7 @@ rm -rf %oname # Don't try unbuilt copy.
 # Ignore some tests using network access
 %pyproject_run_pytest -ra \
     -m 'not network and not wheel' \
-    -k 'not test_rio_env_no_credentials and not test_datasetreader_ctor_url and not test_read_boundless and not test_resampling_rms and not test_merge_precision[precision0] and not test_merge_precision[precision1] and not test_create_sidecar_mask and not test_update_tags' \
-    -W ignore::pytest.PytestRemovedIn9Warning
+    -k 'not test_rio_env_no_credentials and not test_datasetreader_ctor_url and not test_read_boundless and not test_resampling_rms and not test_merge_precision[precision0] and not test_merge_precision[precision1] and not test_create_sidecar_mask and not test_update_tags'
 %endif
 
 %files
@@ -81,6 +80,9 @@ rm -rf %oname # Don't try unbuilt copy.
 %python3_sitelibdir/%{pyproject_distinfo %oname}
 
 %changelog
+* Tue Dec 22 2026 Vitaly Lipatov <lav@altlinux.ru> 1.5.2-alt2
+- fix FTBFS with pytest 9: drop obsolete warning filter
+
 * Tue Oct 06 2026 Vitaly Lipatov <lav@altlinux.ru> 1.5.2-alt1
 - new version 1.5.2 (fixes compatibility with affine 3)
 - enable %%check (tests pass with current GDAL)
