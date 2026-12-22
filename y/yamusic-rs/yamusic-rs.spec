@@ -1,6 +1,6 @@
 Name: yamusic-rs
-Version: 1.2.1
-Release: alt2
+Version: 1.2.2
+Release: alt1
 
 Summary: Unofficial Yandex Music desktop client written in Rust
 License: GPL-3.0-only
@@ -52,8 +52,10 @@ cargo vendor
 # Patched slint crates live under vendor/ as [patch.crates-io] path
 # deps without .cargo-checksum.json; the directory source cargo builds
 # for vendored-sources requires a checksum file in every member dir.
-for d in vendor/i-slint-core vendor/i-slint-compiler; do
-	test -d "$d" && echo '{"files":{}}' > "$d/.cargo-checksum.json"
+for d in vendor/i-slint-core vendor/i-slint-compiler vendor/i-slint-renderer-skia; do
+	if test -d "$d" && test ! -f "$d/.cargo-checksum.json"; then
+		echo '{"files":{}}' > "$d/.cargo-checksum.json"
+	fi
 done
 tar cf %SOURCE1 .cargo vendor
 # find out required skia version
@@ -93,6 +95,9 @@ done
 %_iconsdir/hicolor/*/apps/%name.png
 
 %changelog
+* Tue Dec 22 2026 Sergey Bolshakov <sbolshakov@altlinux.org> 1.2.2-alt1
+- 1.2.2 released
+
 * Thu Dec 17 2026 Sergey Bolshakov <sbolshakov@altlinux.org> 1.2.1-alt2
 - fixed audio is always on (upstream #323)
 
