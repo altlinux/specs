@@ -1,6 +1,6 @@
 Name: xfburn
-Version: 0.8.0
-Release: alt2
+Version: 0.8.1
+Release: alt1
 
 Summary: CD-R/CD-RW disc writing application
 Url: https://docs.xfce.org/apps/xfburn/start
@@ -18,7 +18,6 @@ BuildRequires: libxfce4util-devel >= 4.18.0 libxfce4ui-gtk3-devel
 %if_xfce4_need_exo
 BuildRequires: libexo-gtk3-devel
 %endif
-BuildRequires: xsltproc docbook-style-xsl
 BuildRequires: gstreamer1.0-devel gst-plugins1.0-devel libburn-devel libisofs-devel libgio-devel libgudev-devel
 
 %define _unpackaged_files_terminate_build 1
@@ -52,9 +51,11 @@ compositions.
 %_desktopdir/*
 %_datadir/metainfo/*.xml
 %_datadir/Thunar/sendto/*.desktop
-%_man1dir/*
 
 %changelog
+* Tue Dec 22 2026 Mikhail Efremov <sem@altlinux.org> 0.8.1-alt1
+- Updated to 0.8.1.
+
 * Tue Jan 20 2026 Mikhail Efremov <sem@altlinux.org> 0.8.0-alt2
 - Rebuilt with libxfce4ui-4.21.
 
