@@ -1,5 +1,5 @@
 Name: python3-module-habluetooth
-Version: 9.0.0
+Version: 10.0.1
 Release: alt1
 
 Summary: High availability Bluetooth
@@ -44,6 +44,9 @@ BuildRequires(pre): rpm-build-pyproject
 %python3_sitelibdir/habluetooth-%version.dist-info
 
 %changelog
+* Mon Dec 21 2026 Sergey Bolshakov <sbolshakov@altlinux.org> 10.0.1-alt1
+- 10.0.1 released
+
 * Mon Dec 14 2026 Sergey Bolshakov <sbolshakov@altlinux.org> 9.0.0-alt1
 - 9.0.0 released
 
