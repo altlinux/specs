@@ -1,5 +1,5 @@
 Name:           gigolo
-Version:        0.6.0
+Version:        0.6.1
 Release:        alt1
 Summary:        frontend to manage connections to remote filesystems using GIO/GVfs
 Group:          File tools
@@ -44,9 +44,12 @@ filesystem and manage bookmarks of such.
 %_man1dir/%name.*
 
 %changelog
+* Tue Dec 22 2026 Mikhail Efremov <sem@altlinux.org> 0.6.1-alt1
+- Updated to 0.6.1.
+
 * Thu May 22 2025 Mikhail Efremov <sem@altlinux.org> 0.6.0-alt1
 - Switched to meson build.
-- Updated to 0.5.4.
+- Updated to 0.6.0.
 
 * Thu Dec 26 2024 Mikhail Efremov <sem@altlinux.org> 0.5.4-alt1
 - Require gvfs (closes: #51956).
