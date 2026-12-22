@@ -3,7 +3,7 @@
 %global import_path github.com/juanfont/headscale
 
 Name: headscale
-Version: 0.29.8
+Version: 0.29.9
 Release: alt1
 
 Summary: An open source, self-hosted implementation of the Tailscale control server
@@ -93,6 +93,9 @@ useradd --system \
 %attr(750, headscale, headscale) %dir %_localstatedir/headscale
 
 %changelog
+* Tue Dec 22 2026 Egor Ignatov <egori@altlinux.org> 0.29.9-alt1
+- New version 0.29.9.
+
 * Fri Nov 27 2026 Egor Ignatov <egori@altlinux.org> 0.29.8-alt1
 - New version 0.29.8.
 
