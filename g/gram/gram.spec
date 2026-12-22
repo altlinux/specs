@@ -1,5 +1,5 @@
 Name: gram
-Version: 3.7.0
+Version: 3.8.1
 Release: alt1
 
 Summary: A high-performance, multiplayer code editor
@@ -13,7 +13,7 @@ ExclusiveArch: aarch64 x86_64
 Source0: %name-%version.tar
 Source1: crates.tar
 
-BuildRequires: gcc-c++ clang cmake
+BuildRequires: gcc-c++ clang cmake git
 BuildRequires: rust-cargo /proc
 BuildRequires: pkgconfig(alsa)
 BuildRequires: pkgconfig(fontconfig)
@@ -61,6 +61,9 @@ install -pm0644 -D gram.desktop %buildroot%_desktopdir/gram.desktop
 %_iconsdir/*/*/*/*.png
 
 %changelog
+* Tue Dec 22 2026 Sergey Bolshakov <sbolshakov@altlinux.org> 3.8.1-alt1
+- 3.8.1 released
+
 * Wed Dec 02 2026 Sergey Bolshakov <sbolshakov@altlinux.org> 3.7.0-alt1
 - 3.7.0 released
 
