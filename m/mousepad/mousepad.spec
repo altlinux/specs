@@ -1,6 +1,6 @@
 Name: mousepad
-Version: 0.7.0
-Release: alt2
+Version: 0.7.1
+Release: alt1
 
 Summary: Mousepad - A simple text editor for Xfce
 Summary (ru_RU.UTF-8): Простой текстовый редактор для Xfce
@@ -12,7 +12,6 @@ Packager: Xfce Team <xfce@packages.altlinux.org>
 Vcs: https://gitlab.xfce.org/apps/mousepad.git
 Source: %name-%version.tar
 Patch: %name-%version-%release.patch
-Source1: alt_ru.po
 
 BuildRequires(pre): rpm-build-xfce4 xfce4-dev-tools >= 4.18.0
 BuildRequires(pre): meson rpm-macros-meson >= 1.3.1-alt1
@@ -22,7 +21,7 @@ BuildRequires: libpolkit-devel
 # For gspell plugin
 BuildRequires: libgspell-devel
 # For shortcuts plugin
-BuildRequires: libxfce4ui-gtk3-devel
+BuildRequires: libxfce4ui-gtk3-devel >= 4.18.0
 
 Obsoletes: xfce-mousepad < %version
 Provides: xfce-mousepad = %version-%release
@@ -43,19 +42,12 @@ Mousepad - простой текстовый редактор для Xfce осн
 %prep
 %setup
 %patch -p1
-# Merge our own and upstream Russian translations
-msgcat --use-first -o merged_ru.po %SOURCE1 po/ru.po
-mv -f merged_ru.po po/ru.po
 
 %build
-%xfce4reconf
-# Don't explicitly enable/disable shortcuts plugin:
-# we are relly on libxfce4ui version check, so
-# it will be automatically enabled with libxfce4ui-gtk3 >= 4.17.5
-# (Sisyphus) and disabled otherwise (p10).
 %meson \
 	-Dgtksourceview4=enabled \
 	-Dgspell-plugin=enabled \
+	-Dshortcuts-plugin=enabled \
 	-Dtest-plugin=disabled \
 	-Dshortcuts-plugin=auto
 
@@ -76,6 +68,11 @@ mv -f merged_ru.po po/ru.po
 %_desktopdir/*
 
 %changelog
+* Tue Dec 22 2026 Mikhail Efremov <sem@altlinux.org> 0.7.1-alt1
+- Explicitly enabled shortcuts plugin.
+- Used Russian translation from upstream.
+- Updated to 0.7.1.
+
 * Thu Nov 26 2026 Mikhail Efremov <sem@altlinux.org> 0.7.0-alt2
 - Updated Russian translation.
 
