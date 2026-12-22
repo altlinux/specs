@@ -2,7 +2,7 @@
 %def_disable check
 
 Name:     binaryen
-Version:  123
+Version:  134
 Release:  alt1
 Summary:  Compiler infrastructure and toolchain library for WebAssembly
 Group:    Development/C++
@@ -10,7 +10,7 @@ License:  Apache-2.0
 Vcs:      https://github.com/WebAssembly/binaryen
 
 Source:   %name-%version.tar
-Patch100: binaryen-use-system-gtest.patch
+Patch100: 0001-binaryen-use-system-gtest.patch
 
 BuildRequires(pre): rpm-macros-cmake rpm-macros-python3
 BuildRequires: cmake
@@ -18,6 +18,7 @@ BuildRequires: gcc-c++
 
 %if_enabled check
 BuildRequires: libgtest-devel
+BuildRequires: libgmock-devel
 BuildRequires: rpm-build-nodejs
 BuildRequires: python3(filecheck)
 BuildRequires: python3(lit)
@@ -70,8 +71,7 @@ Headers and development files for Binaryen.
 %cmake \
     -DCMAKE_BUILD_TYPE=RelWithDebInfo \
     -DCMAKE_INSTALL_LIBDIR=%_libdir \
-    -DBUILD_SHARED_LIB=ON \
-    -DBUILD_STATIC_LIB=OFF \
+    -DBUILD_SHARED_LIBS=ON \
     -DCMAKE_SKIP_RPATH=ON \
     -DCMAKE_SKIP_INSTALL_RPATH=ON \
     -DCMAKE_INSTALL_RPATH= \
@@ -105,5 +105,8 @@ LD_LIBRARY_PATH=%_cmake_builddir/lib \
 %_bindir/wasm*
 
 %changelog
+ * Thu Dec 10 2026 Ivan Khanas <xeno@altlinux.org> 134-alt1
+ - New version.
+
  * Tue Apr 01 2025 Konstantin Kozoriz <kozorizki@altlinux.org> 123-alt1
  - Initial buid

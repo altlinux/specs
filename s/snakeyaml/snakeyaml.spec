@@ -1,22 +1,28 @@
 Name:           snakeyaml
-Version:        2.5
-Release:        alt2
+Version:        2.7
+Release:        alt1
 
 Summary:        YAML parser and emitter for Java
 License:        Apache-2.0
 Group:          Development/Java
-URL:            https://bitbucket.org/snakeyaml/snakeyaml
-VCS:            https://bitbucket.org/snakeyaml/snakeyaml
+URL:            https://codeberg.org/snakeyaml/snakeyaml
+VCS:            https://codeberg.org/snakeyaml/snakeyaml.git
 
 Source:         %name-%version.tar
 
-BuildRequires(pre):  maven-local
-BuildRequires:  jpackage-default
+BuildRequires(pre):  rpm-macros-java
+BuildRequires:  maven-local
+BuildRequires:  java-21-openjdk-devel
 
 BuildRequires:  mvn(org.apache.felix:maven-bundle-plugin)
 BuildRequires:  mvn(org.openjdk.jmh:jmh-core)
 BuildRequires:  mvn(org.openjdk.jmh:jmh-generator-annprocess)
 BuildRequires:  mvn(org.apache.maven.plugins:maven-enforcer-plugin)
+BuildRequires:  mvn(junit:junit)
+BuildRequires:  mvn(org.apache.velocity:velocity-engine-core)
+BuildRequires:  mvn(joda-time:joda-time)
+BuildRequires:  mvn(org.projectlombok:lombok)
+BuildRequires:  mvn(com.fasterxml.jackson.dataformat:jackson-dataformat-yaml)
 
 BuildArch:      noarch
 
@@ -43,56 +49,25 @@ SnakeYAML features:
 %pom_remove_plugin :formatter-maven-plugin
 %pom_remove_plugin :maven-source-plugin
 
-%pom_remove_dep :velocity-engine-core
-%pom_remove_dep :joda-time
-%pom_remove_dep :lombok
-%pom_remove_dep :jackson-dataformat-yaml
-
-rm -rf src/test/java/examples/jodatime
-rm src/test/java/org/yaml/snakeyaml/reader/ReaderBomTest.java
-
-# Tests using dependencies we don't have/have removed
-rm src/test/java/org/yaml/snakeyaml/emitter/template/VelocityTest.java
-rm src/test/java/org/yaml/snakeyaml/issues/issue387/YamlExecuteProcessContextTest.java
-rm src/test/java/org/yaml/snakeyaml/env/ApplicationProperties.java
-rm src/test/java/org/yaml/snakeyaml/env/EnvLombokTest.java
-rm src/test/java/org/yaml/snakeyaml/issues/issue527/Fuzzy47047Test.java
-rm src/test/java/org/yaml/snakeyaml/issues/issue530/Fuzzy47039Test.java
-rm src/test/java/org/yaml/snakeyaml/issues/issue543/Fuzzer50355Test.java
-rm src/test/java/org/yaml/snakeyaml/issues/issue525/FuzzyStackOverflowTest.java
-rm src/test/java/org/yaml/snakeyaml/issues/issue526/Fuzzy47027Test.java
-rm src/test/java/org/yaml/snakeyaml/issues/issue1100/JacksonTest.java
-
-# Problematic test resources for maven-resources-plugin 3.2
-rm src/test/resources/issues/issue99.jpeg
-rm src/test/resources/reader/unicode-16be.txt
-rm src/test/resources/reader/unicode-16le.txt
-rm src/test/resources/pyyaml/spec-05-01-utf16be.data
-rm src/test/resources/pyyaml/spec-05-01-utf16le.data
-rm src/test/resources/pyyaml/spec-05-02-utf16le.data
-rm src/test/resources/pyyaml/odd-utf16.stream-error
-rm src/test/resources/pyyaml/invalid-character.loader-error
-rm src/test/resources/pyyaml/invalid-character.stream-error
-rm src/test/resources/pyyaml/invalid-utf8-byte.loader-error
-rm src/test/resources/pyyaml/invalid-utf8-byte.stream-error
-rm src/test/resources/pyyaml/empty-document-bug.data
-rm src/test/resources/pyyaml/spec-05-02-utf16be.data
-rm -rf src/test/resources/fuzzer/
-
-# Test using the jpeg data removed above
-rm src/test/java/org/yaml/snakeyaml/issues/issue99/YamlBase64Test.java
-
-# This tests uses jackson-dataformats-text. jackson-dataformats-text has been updated
-# from version 2.9.8 to 2.20.1 in Sisyphus. jackson-dataformats-text-2.9.8
-# has been removed from older repositories due to incompatibility with newer
-# versions of jackson, and the new jackson-dataformats-text cannot be built
-# without updating snakeyaml, which cannot be updated without updating
-# jackson-dataformats-text. This causes problems during backporting.
-rm -f src/test/java/org/yaml/snakeyaml/issues/issue1100/JacksonTest.java
-rm -f src/test/java/org/yaml/snakeyaml/issues/issue1100/YamlRoot.java
-
+%pom_xpath_set pom:build/pom:testResources/pom:testResource/pom:filtering false
+%pom_xpath_inject pom:build/pom:testResources/pom:testResource '
+    <excludes>
+        <exclude>org/yaml/snakeyaml/issues/issue318/classpath.properties</exclude>
+    </excludes>'
+%pom_xpath_inject pom:build/pom:testResources '
+    <testResource>
+        <directory>src/test/resources</directory>
+        <filtering>true</filtering>
+        <includes>
+            <include>org/yaml/snakeyaml/issues/issue318/classpath.properties</include>
+        </includes>
+    </testResource>'
 
 %build
+# Deep-nesting tests need more stack on the 32-bit JVM.
+if [ "$(getconf LONG_BIT)" = 32 ]; then
+    export JDK_JAVA_OPTIONS="${JDK_JAVA_OPTIONS:+$JDK_JAVA_OPTIONS }-Xss2m"
+fi
 %mvn_build
 
 %install
@@ -102,6 +77,9 @@ rm -f src/test/java/org/yaml/snakeyaml/issues/issue1100/YamlRoot.java
 %doc LICENSE.txt
 
 %changelog
+* Tue Nov 17 2026 Ivan Khanas <xeno@altlinux.org> 2.7-alt1
+- New version.
+
 * Mon May 11 2026 Arseniy Kostevich <faux@altlinux.org> 2.5-alt2
 - Build without jackson-dataformats-text.
 

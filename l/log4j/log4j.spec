@@ -1,6 +1,6 @@
 Name:           log4j
-Version:        2.25.4
-Release:        alt4
+Version:        2.26.1
+Release:        alt1
 
 Summary:        Java logging package
 License:        Apache-2.0
@@ -214,6 +214,9 @@ rm log4j-core/src/main/java/org/apache/logging/log4j/core/filter/MutableThreadCo
 %files bom -f .mfiles-bom
 
 %changelog
+* Tue Dec 08 2026 Ivan Khanas <xeno@altlinux.org> 2.26.1-alt1
+- New version.
+
 * Mon Nov 23 2026 Ivan Khanas <xeno@altlinux.org> 2.25.4-alt4
 - Restore JSON and YAML configuration support.
 
@@ -332,4 +335,3 @@ rm log4j-core/src/main/java/org/apache/logging/log4j/core/filter/MutableThreadCo
 
 * Mon Nov 17 2008 Igor Vlasenko <viy@altlinux.ru> 0:1.2.14-alt6_4jpp5
 - removed obsolete update_menus
-

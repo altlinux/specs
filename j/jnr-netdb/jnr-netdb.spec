@@ -4,18 +4,19 @@ BuildRequires: jpackage-11-compat
 # see https://bugzilla.altlinux.org/show_bug.cgi?id=10382
 %define _localstatedir %{_var}
 Name:    jnr-netdb
-Version: 1.1.6
-Release: alt1_12jpp11
+Version: 1.2.0
+Release: alt1
 Summary: Network services database access for java
 License: ASL 2.0
 URL:     https://github.com/jnr/%{name}/
+VCS:     https://github.com/jnr/jnr-netdb.git
 Source0: https://github.com/jnr/%{name}/archive/%{name}-%{version}.tar.gz
 BuildArch: noarch
 
 BuildRequires:  maven-local
 BuildRequires:  mvn(com.github.jnr:jnr-ffi)
 BuildRequires:  mvn(junit:junit)
-Source44: import.info
+BuildRequires:  mvn(org.apache.maven.plugins:maven-javadoc-plugin)
 
 %description
 jnr-netdb is a java interface to getservbyname(3), getservbyport(3)
@@ -31,24 +32,26 @@ Javadoc for %{name}.
 %prep
 %setup -q -n %{name}-%{name}-%{version}
 
-find ./ -name '*.jar' -exec rm -f '{}' \; 
-find ./ -name '*.class' -exec rm -f '{}' \; 
+# These bundled NetBeans and JUnit binaries are unused by the Maven build.
+rm -r lib/CopyLibs lib/junit lib/junit_4
 
 # remove unnecessary dependency on parent POM
 %pom_remove_parent
+%pom_xpath_set 'pom:dependencies/pom:dependency[pom:artifactId="jnr-ffi"]/pom:version' 2.3.1
+%pom_xpath_set 'pom:dependencies/pom:dependency[pom:artifactId="junit"]/pom:version' 4.13.2
 
 # Fix javadoc generation on java 11
-%pom_xpath_inject pom:project "<build><plugins><plugin>
+%pom_xpath_inject pom:build/pom:plugins "<plugin>
 <artifactId>maven-javadoc-plugin</artifactId>
 <configuration>
-<source>1.6</source>
+<source>8</source>
 <detectJavaApiLink>false</detectJavaApiLink>
 </configuration>
-</plugin></plugins></build>"
+</plugin>"
 
 
 %build
-%mvn_build -- -Dmaven.compiler.source=1.8 -Dmaven.compiler.target=1.8 -Dmaven.javadoc.source=1.8 -Dmaven.compiler.release=8 -Dmaven.compiler.source=1.6 -Dmaven.compiler.target=1.6
+%mvn_build -- -Dmaven.compiler.source=8 -Dmaven.compiler.target=8 -Dmaven.compiler.release=8
 
 %install
 %mvn_install
@@ -60,6 +63,9 @@ find ./ -name '*.class' -exec rm -f '{}' \;
 %doc --no-dereference LICENSE
 
 %changelog
+* Tue Dec 08 2026 Ivan Khanas <xeno@altlinux.org> 1.2.0-alt1
+- New version.
+
 * Fri Jun 11 2021 Igor Vlasenko <viy@altlinux.org> 1.1.6-alt1_12jpp11
 - new version
 

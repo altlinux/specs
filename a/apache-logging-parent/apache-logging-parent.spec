@@ -1,6 +1,6 @@
 Name:           apache-logging-parent
 Version:        12.1.1
-Release:        alt1
+Release:        alt2
 
 Summary:        Parent project internally used in Maven-based projects of the Apache Logging Services
 License:        Apache-2.0
@@ -27,6 +27,7 @@ BuildArch:      noarch
 %setup
 
 %pom_remove_plugin :flatten-maven-plugin
+%pom_xpath_set '/pom:project/pom:version' %version
 %pom_remove_plugin :xml-maven-plugin
 %pom_remove_plugin :maven-clean-plugin
 %pom_remove_plugin :cyclonedx-maven-plugin
@@ -46,6 +47,9 @@ BuildArch:      noarch
 %doc README.adoc LICENSE.txt NOTICE.txt
 
 %changelog
+* Fri Dec 18 2026 Ivan Khanas <xeno@altlinux.org> 12.1.1-alt2
+- Fix FTBFS: resolve the parent POM version for Maven 3.10.
+
 * Mon Sep 21 2026 Evgeniy Serov <scala@altlinux.org> 12.1.1-alt1
 - Updated to 12.1.1.
 - Returned to Sisyphus.

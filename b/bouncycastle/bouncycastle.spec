@@ -7,7 +7,7 @@ BuildRequires: /proc rpm-build-java
 BuildRequires: jpackage-default
 # see https://bugzilla.altlinux.org/show_bug.cgi?id=10382
 %define _localstatedir %{_var}
-%global gittag r1rv84
+%global gittag r1rv87
 %global classname org.bouncycastle.jce.provider.BouncyCastleProvider
 %global profilen 1.8
 %global profile %(echo %{profilen} | sed "s/\\.//g" )
@@ -15,10 +15,11 @@ BuildRequires: jpackage-default
 
 Summary:          Bouncy Castle Cryptography APIs for Java
 Name:             bouncycastle
-Version:          1.84
+Version:          1.87
 Release:          alt1
 License:          MIT
 URL:              https://www.bouncycastle.org
+VCS:              https://github.com/bcgit/bc-java.git
 
 Source0:          https://github.com/bcgit/bc-java/archive/%{gittag}.tar.gz
 
@@ -32,16 +33,18 @@ Source6:          https://repo1.maven.org/maven2/org/bouncycastle/bcutil-%{jdkon
 Source7:          https://repo1.maven.org/maven2/org/bouncycastle/bcjmail-%{jdkon}/%{version}/bcjmail-%{jdkon}-%{version}.pom
 
 # Script to fetch POMs from Maven Central
-Source8:          get-poms.sh
 
-Patch0:           jmail.packages.patch
-Patch1:           bouncycastle-1.84-alt-fix-compilation.patch
+Patch0:           bouncycastle-ant-mail-classpath.patch
+Patch1:           bouncycastle-alt-fix-compilation.patch
+Patch2:           bouncycastle-optional-core-resources.patch
+Patch3:           bouncycastle-javadoc-utf8.patch
 
 BuildArch:        noarch
 
 BuildRequires:    aqute-bnd
 BuildRequires:    ant
 BuildRequires:    ant-junit
+BuildRequires:    junit
 #                 For bcmail
 BuildRequires:    jakarta-activation1
 BuildRequires:    jakarta-mail1
@@ -54,7 +57,6 @@ Requires(post):   javapackages-tools
 Requires(postun): javapackages-tools
 
 Provides:         bcprov = %{version}-%{release}
-Source44: import.info
 
 %description
 The Bouncy Castle Crypto package is a Java implementation of cryptographic
@@ -83,6 +85,7 @@ Bouncy Castle Cryptography APIs.
 %package mail
 Group: System/Libraries
 Summary: Bouncy Castle S/MIME API
+Requires: jakarta-mail1
 
 %description mail
 The Bouncy Castle Java S/MIME APIs for handling S/MIME protocols. The APIs can
@@ -93,6 +96,7 @@ framework will also be needed.
 %package jmail
 Group: System/Libraries
 Summary: Bouncy Castle Jakarta S/MIME API
+Requires: jakarta-mail
 
 %description jmail
 The Bouncy Castle Java S/MIME APIs for handling S/MIME protocols. The APIs can
@@ -127,12 +131,9 @@ API documentation for the Bouncy Castle Cryptography APIs.
 %prep
 %setup -q -n bc-java-%{gittag}
 %patch0 -p1
-%patch1 -p2
-
-for x in `find | grep  -e  x_pkcs7_signature.java  -e PKCS7ContentHandler.java -e multipart_signed.java` ; do
-  sed "s/getTransferData.ActivationDataFlavor/getTransferData(DataFlavor/g" -i $x
-  sed "s/            ActivationDataFlavor df,/            DataFlavor df,/g"  -i $x
-done
+%patch1 -p1
+%patch2 -p1
+%patch3 -p1
 
 # Remove bundled binary libs
 find . -type f -name "*.class" -exec rm -f {} \;
@@ -165,16 +166,24 @@ ant -f ant/jdk%{profile}+.xml \
   -Djmail.jar.home=$(build-classpath jakarta-mail/jakarta.mail) \
   -Djactivation.jar.home=$(build-classpath jakarta-activation) \
   -Drelease.debug=true -Dbc.javac.source=1.8 -Dbc.javac.target=1.8 \
-  clean build-provider build #test
+  clean build-provider build
 
+modules="bcprov bcutil bcpkix bcpg bcmail bcjmail bctls"
+jar_dir=build/artifacts/jdk%{profilen}/jars
+classpath=
+for bc in $modules; do
+  jar="$jar_dir/$bc-%{jdkon}-%{version}.jar"
+  test -s "$jar"
+  classpath="${classpath:+$classpath,}$jar"
+done
 cat > bnd.bnd <<EOF
--classpath=bcprov.jar,bcutil.jar,bcpkix.jar,bcpg.jar,bcmail.jar,bcjmail.jar,bctls.jar
+-classpath=$classpath
 Export-Package: *;version=%{version}
 EOF
 
-for bc in bcprov bcutil bcpkix bcpg bcmail bcjmail bctls ; do
+for bc in $modules; do
   # Make into OSGi bundle
-  bnd wrap -b $bc -v %{version} -p bnd.bnd -o $bc.jar build/artifacts/jdk%{profilen}/jars/$bc-%{jdkon}-*.jar
+  bnd wrap -b "$bc" -v %{version} -p bnd.bnd -o "$bc.jar" "$jar_dir/$bc-%{jdkon}-%{version}.jar"
 
   # Request Maven installation
   %mvn_file ":$bc-%{jdkon}" $bc
@@ -190,6 +199,31 @@ install -dm 755 $RPM_BUILD_ROOT%{_sysconfdir}/java/security/security.d
 touch $RPM_BUILD_ROOT%{_sysconfdir}/java/security/security.d/2000-%{classname}
 
 %mvn_install -J build/artifacts/jdk%{profilen}/javadoc
+
+
+%check
+# Use the packaged JARs and suites that carry their own fixtures.
+test_classes=build/artifacts/jdk%{profilen}/jars/bctest-%{jdkon}-%{version}.jar
+classpath="$(build-classpath junit):$test_classes:bcprov.jar:bcutil.jar:bcpkix.jar:bctls.jar"
+for suite in \
+  org.bouncycastle.util.encoders.test.AllTests \
+  org.bouncycastle.util.utiltest.AllTests \
+  org.bouncycastle.math.test.AllTests \
+  org.bouncycastle.math.raw.test.AllTests \
+  org.bouncycastle.cert.test.BcPKCS10Test
+do
+  echo "Running $suite"
+  java -cp "$classpath" junit.textui.TestRunner "$suite"
+done
+
+# TLS signature tests also need external bc-test-data credentials.
+for suite in BcTlsCryptoTest JcaTlsCryptoTest; do
+  for method in testDHDomain testDHExplicit testECDomain testHKDF testHKDFExpandLimit testKemDomain; do
+    testcase="org.bouncycastle.tls.crypto.test.$suite.$method"
+    echo "Running $testcase"
+    java -cp "$classpath" junit.textui.TestRunner -m "$testcase"
+  done
+done
 
 %post
 {
@@ -266,6 +300,9 @@ fi
 %doc --no-dereference LICENSE.html
 
 %changelog
+* Tue Dec 08 2026 Ivan Khanas <xeno@altlinux.org> 0:1.87-alt1
+- New version.
+
 * Thu Sep 10 2026 Anton Meleshnikov <alton@altlinux.org> 0:1.84-alt1
 - new version
 
@@ -334,4 +371,3 @@ fi
 
 * Wed Nov 28 2007 Igor Vlasenko <viy@altlinux.ru> 0:1.37-alt1_5jpp1.7
 - converted from JPackage by jppimport script
-

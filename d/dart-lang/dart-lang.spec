@@ -2,7 +2,7 @@
 
 Name: dart-lang
 Version: 3.13.7
-Release: alt1
+Release: alt2
 
 Summary: Dart language
 License: BSD-3-Clause
@@ -72,6 +72,7 @@ Group: Development/Tools
 Obsoletes: dart-lang-bootstrap < %EVR
 
 Requires: dart-lang dartaotruntime
+Requires: %_bindir/wasm-opt
 
 %description sdk
 %summary.
@@ -164,6 +165,8 @@ test "$("$_dart" "$_check_dir/hello.dart")" = 'Hello from Dart!'
 %install
 mkdir -p %buildroot%_bindir %buildroot%_libexecdir %buildroot%_includedir
 cp -r out/%dart_out/dart-sdk %buildroot%_libexecdir/dart
+ln -srf %buildroot%_bindir/wasm-opt \
+  %buildroot%_libexecdir/dart/bin/utils/wasm-opt
 
 install -Dm755 %SOURCE2 %buildroot%_bindir/dart
 ln -s ../lib/dart/include %buildroot%_includedir/dart
@@ -206,6 +209,10 @@ find %buildroot%_libexecdir/dart/bin/resources/devtools -type f -exec chmod 644 
 %_libexecdir/dart/lib
 
 %changelog
+* Thu Dec 17 2026 Ivan Khanas <xeno@altlinux.org> 3.13.7-alt2
+- Fix FTBFS: avoid a binary ABI dependency on Binaryen in the bootstrap SDK.
+- Fix FTBFS: drop the obsolete private named parameters bootstrap flag.
+
 * Mon Nov 16 2026 David Sultaniiazov <x1z53@altlinux.org> 3.13.7-alt1
 - 3.13.7.
 - Simplify unbundle patch.

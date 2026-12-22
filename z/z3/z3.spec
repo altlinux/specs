@@ -1,11 +1,11 @@
 %define pypi_name z3-solver
 # CMake SOVERSION is ${Z3_VERSION_MAJOR}.${Z3_VERSION_MINOR}
-%define sover 5.1
+%define sover 5.5
 %define libz3 libz3_%sover
 %set_verify_elf_method strict
 
 Name:     z3
-Version:  5.1.0
+Version:  5.5.0
 Release:  alt1
 
 Summary:  High-performance theorem prover (SMT solver)
@@ -19,6 +19,8 @@ Source:   %name-%version.tar
 
 BuildRequires(pre): rpm-build-python3
 BuildRequires(pre): rpm-build-cmake
+BuildRequires(pre): rpm-macros-java
+BuildRequires: jpackage-17-compat
 BuildRequires: gcc-c++
 BuildRequires: libgmpxx-devel
 BuildRequires: python3-devel
@@ -66,6 +68,15 @@ Research.
 
 This package contains Python bindings of %name.
 
+%package java
+Summary: Java bindings of %name
+Group: Development/Java
+Requires: java-headless
+Requires: javapackages-filesystem
+
+%description java
+The Java API for the Z3 theorem prover and its JNI bridge.
+
 %prep
 %setup
 
@@ -76,7 +87,10 @@ This package contains Python bindings of %name.
     -DZ3_INCLUDE_GIT_DESCRIBE:BOOL=OFF \
     -DZ3_BUILD_DOCUMENTATION:BOOL=OFF \
     -DZ3_ENABLE_EXAMPLE_TARGETS:BOOL=OFF \
-    -DPYTHON_EXECUTABLE=$(which python3) \
+    -DPython3_EXECUTABLE=%_bindir/python3 \
+    -DCMAKE_SKIP_INSTALL_RPATH:BOOL=ON \
+    -DZ3_BUILD_JAVA_BINDINGS:BOOL=ON \
+    -DZ3_JAVA_JAR_INSTALLDIR:PATH=%_javadir \
     -DZ3_BUILD_PYTHON_BINDINGS:BOOL=ON \
     -DZ3_INSTALL_PYTHON_BINDINGS:BOOL=ON \
     -DZ3_USE_LIB_GMP:BOOL=ON \
@@ -99,6 +113,16 @@ export PYTHONPATH=%buildroot%python3_sitelibdir_noarch
 python3 -c "import z3; print (z3.get_version_string())"
 python3 examples/python/example.py
 
+jar=%buildroot%_javadir/com.microsoft.z3.jar
+javac -cp "$jar" -d %_cmake__builddir examples/java/JavaExample.java
+java -Djava.library.path=%buildroot%_libdir -cp "$jar:%_cmake__builddir" JavaExample \
+    > java-example.log 2>&1
+cat java-example.log
+grep -Fx 'Z3 Full Version: %version.0' java-example.log
+if grep -Eq '^(Z3 Managed Exception:|TEST CASE FAILED:|Unknown Exception:|Log is still open!)' java-example.log; then
+    exit 1
+fi
+
 %files
 %doc LICENSE.txt README.md RELEASE_NOTES.md
 %_bindir/%name
@@ -116,7 +140,15 @@ python3 examples/python/example.py
 %files -n python3-module-%name
 %python3_sitelibdir_noarch/%name
 
+%files java
+%_javadir/com.microsoft.z3.jar
+%_libdir/libz3java.so
+
 %changelog
+* Tue Dec 08 2026 Ivan Khanas <xeno@altlinux.org> 5.5.0-alt1
+- Updated to 5.5.0.
+- Packaged the Java API and its JNI bridge.
+
 * Tue Aug 18 2026 Anton Farygin <rider@altlinux.org> 5.1.0-alt1
 - 4.16.0 -> 5.1.0
 - packaged shared library as libz3_5.1 (SharedLibsPolicy)

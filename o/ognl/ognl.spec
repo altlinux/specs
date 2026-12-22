@@ -1,5 +1,5 @@
 Name:           ognl
-Version:        3.4.11
+Version:        3.4.18
 Release:        alt1
 
 Summary:        Object-Graph Navigation Language
@@ -16,6 +16,11 @@ BuildRequires:  jpackage-default
 BuildRequires:  mvn(org.codehaus.mojo:javacc-maven-plugin)
 BuildRequires:  mvn(javassist:javassist)
 BuildRequires:  mvn(org.easymock:easymock)
+BuildRequires:  maven-surefire-provider-junit5
+BuildRequires:  mvn(org.assertj:assertj-core)
+BuildRequires:  mvn(org.junit.jupiter:junit-jupiter-engine)
+BuildRequires:  mvn(org.junit.jupiter:junit-jupiter-params)
+BuildRequires:  mvn(org.junit.vintage:junit-vintage-engine)
 
 BuildArch:      noarch
 
@@ -58,6 +63,9 @@ using JavaCC. Further maintenance on all the code is done by Drew
 %doc LICENSE.txt *.md
 
 %changelog
+* Wed Dec 09 2026 Ivan Khanas <xeno@altlinux.org> 3.4.18-alt1
+- Updated to 3.4.18.
+
 * Mon Apr 20 2026 Evgeniy Srrov <scala@altlinux.org> 3.4.11-alt1
 - Updated to 3.4.11.
 - Returned to Sisyphus.
