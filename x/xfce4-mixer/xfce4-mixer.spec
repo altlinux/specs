@@ -1,6 +1,6 @@
 Name: xfce4-mixer
-Version: 4.20.0
-Release: alt2.g70658bd
+Version: 4.20.1
+Release: alt1
 
 Summary: A volume control application and plugin for the Xfce panel
 License: GPL-2.0+
@@ -13,8 +13,8 @@ Patch: %name-%version-%release.patch
 
 BuildRequires(pre): meson rpm-macros-meson >= 1.3.1-alt1
 BuildRequires: rpm-build-xfce4 xfce4-dev-tools >= 0.1.1-alt1
-BuildRequires: libxfce4ui-gtk3-devel libxfce4util-devel libxfconf-devel
-BuildRequires: libxfce4panel-gtk3-devel >= 4.14.0
+BuildRequires: libxfce4ui-gtk3-devel >= 4.18.0 libxfce4util-devel libxfconf-devel
+BuildRequires: libxfce4panel-gtk3-devel >= 4.18.0
 BuildRequires: gstreamer1.0-devel libkeybinder3-devel
 BuildRequires: libpulseaudio-devel libalsa-devel
 
@@ -30,7 +30,6 @@ the Xfce panel.
 %prep
 %setup
 %patch -p1
-%xfce4_cleanup_version
 
 %build
 %meson \
@@ -47,15 +46,17 @@ the Xfce panel.
 %find_lang %name
 
 %files -f %name.lang
-%doc README AUTHORS NEWS
+%doc README.md AUTHORS NEWS
 %_bindir/*
 %_libdir/xfce4/panel/plugins/*
 %_desktopdir/*
 %_datadir/xfce4/mixer/
 %_xfce4data/panel/plugins/*.desktop
-%_man1dir/*
 
 %changelog
+* Tue Dec 22 2026 Mikhail Efremov <sem@altlinux.org> 4.20.1-alt1
+- Updated to 4.20.1.
+
 * Tue Jun 09 2026 Mikhail Efremov <sem@altlinux.org> 4.20.0-alt2.g70658bd
 - Upstream git snapshot.
 
