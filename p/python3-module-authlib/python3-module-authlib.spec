@@ -2,7 +2,7 @@
 %def_without test
 
 Name:    python3-module-%modulename
-Version: 1.9.11
+Version: 1.9.12
 Release: alt1
 
 Summary: The ultimate Python library in building OAuth and OpenID Connect servers
@@ -90,6 +90,9 @@ authlib integration with django.
 %python3_sitelibdir/%modulename/integrations/flask_*/
 
 %changelog
+* Tue Dec 22 2026 Vitaly Lipatov <lav@altlinux.ru> 1.9.12-alt1
+- new version 1.9.12
+
 * Mon Dec 07 2026 Vitaly Lipatov <lav@altlinux.ru> 1.9.11-alt1
 - new version 1.9.11
 
