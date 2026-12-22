@@ -3,7 +3,7 @@
 %define basever 2.43
 
 Name: glibc
-Version: 2.43.0.35.fe0ccc
+Version: 2.43.0.111.a518d1
 
 Release: alt1
 Epoch: 6
@@ -749,6 +749,13 @@ fi
 %glibc_sourcedir
 
 %changelog
+* Fri Dec 18 2026 Gleb F-Malinovskiy <glebfm@altlinux.org> 6:2.43.0.111.a518d1-alt1
+- glibc-2.43-35-gfe0ccc9564 -> glibc-2.43-111-ga518d1764e (fixes CVE-2026-4046,
+  CVE-2026-5928, CVE-2026-6238, CVE-2026-86805, CVE-2026-19542, CVE-2026-19499,
+  CVE-2026-77117, CVE-2026-80489, CVE-2026-18374, CVE-2026-121758,
+  CVE-2026-124024, CVE-2026-115819, CVE-2026-100290, CVE-2026-126765,
+  CVE-2026-121757, CVE-2026-145112, CVE-2026-148716).
+
 * Tue Jun 09 2026 Gleb F-Malinovskiy <glebfm@altlinux.org> 6:2.43.0.35.fe0ccc-alt1
 - glibc-2.40-224-g573a7e46ec -> glibc-2.43-35-gfe0ccc9564.
 
