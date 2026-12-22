@@ -3,7 +3,7 @@
 %define oname imageio
 
 Name: python3-module-%oname
-Version: 2.38.2
+Version: 2.39.0
 Release: alt1
 Summary: Python library for reading and writing image data
 License: BSD-2-Clause
@@ -47,6 +47,9 @@ rm -rv %buildroot%python3_sitelibdir/%oname/testing.py
 %python3_sitelibdir/%oname-%version.dist-info
 
 %changelog
+* Tue Dec 22 2026 Alexander Kovalev <alexvk@altlinux.org> 2.39.0-alt1
+- New version 2.39.0.
+
 * Sun Nov 22 2026 Alexander Kovalev <alexvk@altlinux.org> 2.38.2-alt1
 - New version 2.38.2.
 
