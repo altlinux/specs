@@ -2,7 +2,7 @@
 %define dist XML-SAX
 Name: perl-%dist
 Version: 1.02
-Release: alt2
+Release: alt2.1
 
 Summary: Simple API for XML
 License: Artistic-1.0-Perl OR GPL-1.0-or-later
@@ -15,13 +15,16 @@ BuildArch: noarch
 
 BuildRequires: perl-Encode perl-XML-NamespaceSupport perl-XML-SAX-Base perl-autodie perl-devel
 
+# only loaded on demand to fetch XML by a network URI
+%filter_from_requires /^perl(LWP.UserAgent.pm)/d
+
 %description
 XML::SAX is a SAX parser access API for Perl. It includes classes
 and APIs required for implementing SAX drivers, along with a factory
 class for returning any SAX parser installed on the user's system.
 
 %prep
-%setup -q -n %{dist}-%{version}
+%setup -n %{dist}-%{version}
 
 # disable ParserDetails.ini update
 sed -i- '/^sub MY::install/s/MY/notMY/' Makefile.PL
@@ -50,6 +53,10 @@ fi
 %ghost %perl_vendor_privlib/XML/SAX/ParserDetails.ini
 
 %changelog
+* Tue Dec 22 2026 Vitaly Lipatov <lav@altlinux.ru> 1.02-alt2.1
+- NMU: drop the hard dependency on perl(LWP/UserAgent.pm), it is only needed
+  to fetch XML by a network URI (closes: #61813).
+
 * Wed Oct 21 2026 Alexey Shabalin <shaba@altlinux.org> 1.02-alt2
 - Remove the dependency on XML-LibXML and register PurePerl by default.
 
