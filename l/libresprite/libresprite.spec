@@ -1,6 +1,6 @@
 Name: libresprite
 Version: 1.3
-Release: alt1
+Release: alt2
 
 Summary: Animated sprite editor and pixel art tool
 License: GPL-2.0-only
@@ -11,8 +11,22 @@ Url: https://github.com/LibreSprite/LibreSprite
 # Source-url: https://github.com/LibreSprite/LibreSprite.git
 Source: %name-%version.tar
 
+# https://github.com/LibreSprite/LibreSprite/commit/b039598b45163a42469b660c9a179459cc753971
+Patch1: libresprite-1.3-dialog-id.patch
+# part of https://github.com/LibreSprite/LibreSprite/commit/f0dbc3df9f2b620cf82c9c967a05c02ef631a9c9
+Patch2: libresprite-1.3-storage-domain.patch
+# simplified from https://github.com/LibreSprite/LibreSprite/commit/2c9f344f653ea248e7b90ccd84d4426df204005b
+Patch3: libresprite-1.3-script-path.patch
+# part of https://github.com/LibreSprite/LibreSprite/commit/06d6011c882a97aa1d3236e0c47af5ff70ac7585
+Patch4: libresprite-1.3-dialog-from-event.patch
+# not for upstream: ai.js was removed after 1.3
+Patch5: libresprite-1.3-ai-easydiffusion.patch
+# for upstream
+Patch6: libresprite-1.3-script-messages.patch
+Patch7: libresprite-1.3-voxel-redraw.patch
+
 BuildRequires(pre): rpm-macros-cmake
-BuildRequires: cmake gcc-c++
+BuildRequires: rpm-build-cmake gcc-c++
 BuildRequires: libcurl-devel
 BuildRequires: libfreetype-devel
 BuildRequires: libgif-devel
@@ -43,6 +57,13 @@ Features:
 
 %prep
 %setup
+%patch1 -p1
+%patch2 -p1
+%patch3 -p1
+%patch4 -p1
+%patch5 -p1
+%patch6 -p1
+%patch7 -p1
 
 %build
 %cmake \
@@ -83,6 +104,13 @@ subst 's|^#!/usr/bin/sh|#!/bin/sh|' %buildroot%_bindir/libresprite-thumbnailer
 %_datadir/thumbnailers/libresprite.thumbnailer
 
 %changelog
+* Tue Dec 22 2026 Vitaly Lipatov <lav@altlinux.ru> 1.3-alt2
+- fix dialogs, events and entry values of scripts, Heightmap.js and Voxel.js
+  work again (closes: #60073)
+- ai.js: support the current EasyDiffusion API (closes: #60076)
+- ai.js: do not show a model button without a name (closes: #60079)
+- replace BuildRequires: cmake with rpm-build-cmake
+
 * Tue Oct 06 2026 Vitaly Lipatov <lav@altlinux.ru> 1.3-alt1
 - new version 1.3
 
