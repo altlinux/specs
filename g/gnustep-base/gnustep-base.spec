@@ -1,13 +1,13 @@
 %define _unpackaged_files_terminate_build 1
 %set_verify_elf_method unresolved=strict
-%define gnustep_ver 1.31
+%define gnustep_ver 1.32
 %def_without build_debug
 %def_without objc2
-%def_with doc
+%def_without doc
 
 Name: gnustep-base
-Version: 1.31.1
-Release: alt2
+Version: 1.32.0
+Release: alt1
 Epoch: 1
 
 Summary: GNUstep Base library package
@@ -20,7 +20,6 @@ Source: %name-%version.tar
 Source1: %name.init
 Patch1: %name-alt-objc2.patch
 Patch2: %name-use_system-wide_crypto-policies.patch
-Patch3: 0001-fix-signal-handler-for-dumping-internals-to-report-s.patch
 
 Requires: lib%name = %EVR
 
@@ -33,7 +32,7 @@ BuildRequires: libxml2-devel libxslt-devel zlib-devel libffi-devel mount
 BuildRequires: libgmp-devel libbfd-devel libgcrypt-devel
 BuildRequires: libicu-devel /proc
 %if_with doc
-BuildRequires: texinfo texi2html texlive-latex-base gnustep-make-doc
+BuildRequires: texinfo texi2html texlive-latex-base gnustep-make-doc texlive-fonts-sources
 %endif
 BuildRequires: tzdata ca-certificates
 
@@ -82,7 +81,6 @@ Development documentation for %name.
 %patch1 -p1
 %endif
 %patch2 -p1
-%patch3 -p1
 
 %build
 %if_with objc2
@@ -180,6 +178,10 @@ fi
 %endif
  
 %changelog
+* Mon Dec 21 2026 Andrey Cherepanov <cas@altlinux.org> 1:1.32.0-alt1
+- New version.
+- Build without documentation.
+
 * Mon May 25 2026 Andrey Cherepanov <cas@altlinux.org> 1:1.31.1-alt2
 - FTBFS: upstream fix for GCC 15.
 

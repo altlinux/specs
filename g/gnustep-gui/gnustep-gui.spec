@@ -1,16 +1,15 @@
-%define _unpackaged_files_terminate_build 1                                                                                                                                                   
+#define _unpackaged_files_terminate_build 1                                                                                                                                                   
 %set_verify_elf_method unresolved=strict
 %def_without objc2
+%def_without doc
 
 Name: gnustep-gui
-Version: 0.32.0
+Version: 0.33.0
 Release: alt1
 Summary: The GNUstep GUI library
 License: LGPL-2.1+ and GPL-3.0+
 Group: Development/Tools
 Url: http://www.gnustep.org/
-
-Packager: Andrey Cherepanov <cas@altlinux.org>
 
 # https://github.com/gnustep/gnustep-gui.git
 Source: libs-gui-%version.tar
@@ -25,8 +24,11 @@ BuildRequires: libpng-devel libcups-devel libaspell-devel aspell
 BuildRequires: libungif-devel libaudiofile-devel libportaudio2-devel
 BuildRequires: libX11-devel libicu-devel imake libImageMagick-devel
 BuildRequires: ImageMagick-tools libsndfile-devel libao-devel
-BuildRequires: flite-devel libicns-devel /proc gnustep-base-doc
+BuildRequires: flite-devel libicns-devel /proc
+%if_with doc
+BuildRequires: gnustep-base-doc
 BuildRequires: texinfo texi2html texlive-latex-base
+%endif
 BuildRequires: libgmp-devel libgnutls-devel libgcrypt-devel
 BuildRequires: libxslt-devel libffi-devel
 BuildRequires: libkrb5-devel
@@ -75,6 +77,7 @@ classes for handling events, colors, fonts, pasteboards and images.
 
 This package contains the header files for gnustep-gui.
 
+%if_with doc
 %package doc
 Summary: Documentation for %name
 Group: Documentation
@@ -92,6 +95,7 @@ lists, browser lists, and windows; there are also many associated
 classes for handling events, colors, fonts, pasteboards and images.
 
 This package contains the documentation for %name.
+%endif
 
 %prep
 %setup -n libs-gui-%version
@@ -113,10 +117,13 @@ This package contains the documentation for %name.
 	shared=yes \
 	AUXILIARY_CPPFLAGS='-I%_includedir/dispatch'
 
+%if_with doc
 %make_build -C Documentation \
 	messages=yes
+%endif
 
 %install
+export LD_LIBRARY_PATH=`pwd`/Source/obj:$LD_LIBRARY_PATH
 . %_datadir/GNUstep/Makefiles/GNUstep.sh
 %makeinstall_std GNUSTEP_INSTALLATION_DOMAIN=SYSTEM
 %makeinstall_std -C Documentation GNUSTEP_INSTALLATION_DOMAIN=SYSTEM
@@ -144,11 +151,17 @@ rm -fR %buildroot%_infodir
 %_datadir/GNUstep
 %_pkgconfigdir/%name.pc
 
+%if_with doc
 %files doc
 #_infodir/*
 %_docdir/GNUstep
+%endif
 
 %changelog
+* Mon Dec 21 2026 Andrey Cherepanov <cas@altlinux.org> 0.33.0-alt1
+- New version.
+- Built without documentation.
+
 * Wed Feb 12 2025 Andrey Cherepanov <cas@altlinux.org> 0.32.0-alt1
 - New version.
 

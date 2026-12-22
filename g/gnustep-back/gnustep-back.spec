@@ -1,8 +1,9 @@
 %set_verify_elf_method unresolved=strict
+%def_without doc
 
 Name: gnustep-back    
-Version: 0.32.0
-Release: alt2
+Version: 0.33.0
+Release: alt1
 Summary: The GNUstep back-end library
 License: LGPL-2.1+ and GPL-3.0+
 Group: Graphical desktop/GNUstep
@@ -11,7 +12,6 @@ URL: http://www.gnustep.org
 # https://github.com/gnustep/libs-back
 Source: libs-back-%version.tar
 Patch1: gnustep-back-DejaVu-compatible-font.patch
-Patch2: 0001-Source-x11-scale.c.patch
 
 BuildRequires: libfreetype-devel libX11-devel libXt-devel libXext-devel
 BuildRequires: libXmu-devel libICE-devel libXft-devel libGL-devel
@@ -19,8 +19,11 @@ BuildRequires: libart_lgpl-devel libglitz-devel libcairo-devel
 BuildRequires: gnustep-make-devel gnustep-base-devel
 BuildRequires: gnustep-gui-devel >= %version
 BuildRequires: libXcursor-devel libXfixes-devel
-BuildRequires: fonts-type1-urw gnustep-gui-doc
+BuildRequires: fonts-type1-urw
+%if_with doc
+BuildRequires: gnustep-gui-doc
 BuildRequires: texinfo /proc
+%endif
 BuildRequires: libgmp-devel libgnutls-devel libgcrypt-devel
 BuildRequires: libxslt-devel libffi-devel libicu-devel
 
@@ -34,6 +37,7 @@ the GNUstep GUI library on an X Windows System (other back-ends will
 be added later to allow you to use the GNUstep GUI Library in other
 windowing environments). This package includes development headers too.
 
+%if_with doc
 %package doc
 Summary: Documentation for %name
 Group: Development/Documentation
@@ -42,11 +46,11 @@ Requires: gnustep-gui-doc
 
 %description doc
 This is develompent documentation for %name.
+%endif
 
 %prep
 %setup -n libs-back-%version
 %patch1 -p1
-%patch2 -p1
 
 %build
 . %_datadir/GNUstep/Makefiles/GNUstep.sh
@@ -70,8 +74,10 @@ sed -i 's|i586|x86_64|g' $(find ./ -type f)
 	strip=no \
 	shared=yes
 
+%if_with doc
 %make_build -C Documentation \
 	messages=yes
+%endif
 
 %install
 . %_datadir/GNUstep/Makefiles/GNUstep.sh
@@ -98,10 +104,16 @@ gzip ChangeLog
 %_libdir/GNUstep
 %_man1dir/*
 
+%if_with doc
 %files doc
 %_docdir/GNUstep
+%endif
 
 %changelog
+* Mon Nov 30 2026 Andrey Cherepanov <cas@altlinux.org> 0.33.0-alt1
+- New version.
+- Built without documentation.
+
 * Mon May 25 2026 Andrey Cherepanov <cas@altlinux.org> 0.32.0-alt2
 - FTBFS: upstream fix for GCC 15.
 
