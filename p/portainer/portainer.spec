@@ -1,5 +1,5 @@
 Name: portainer
-Version: 2.45.5
+Version: 2.45.6
 Release: alt1
 
 Summary: A lightweight docker management UI
@@ -56,7 +56,7 @@ go build -x \
    --installsuffix cgo \
    --ldflags="-s -X 'github.com/portainer/liblicense.LicenseServerBaseURL=https://api.portainer.io' \
    -X 'github.com/portainer/portainer/pkg/build.BuildNumber=%release' \
-   -X 'github.com/portainer/portainer/pkg/build.GitCommit=6981dc67c177ab64d12bd74e1ccc02abf19bb057' \
+   -X 'github.com/portainer/portainer/pkg/build.GitCommit=1036679ff41d5899c7ea7bbb86ec2c2fbbb901a9' \
    -X 'github.com/portainer/portainer/pkg/build.GoVersion=%gover'" \
    -o "bin/portainer" ./api/cmd/portainer
 
@@ -98,6 +98,11 @@ exit 0
 %attr(700,portainer,portainer) %dir %_localstatedir/portainer/
 
 %changelog
+* Tue Dec 22 2026 Leontiy Volodin <lvol@altlinux.org> 2.45.6-alt1
+- New LTS version 2.45.6 (Fixes: CVE-2026-97044, CVE-2026-97047,
+  CVE-2026-97048, CVE-2026-97049, CVE-2026-97053, CVE-2026-97044,
+  CVE-2026-97047, CVE-2026-85280, GO-2026-5932).
+
 * Thu Dec 10 2026 Leontiy Volodin <lvol@altlinux.org> 2.45.5-alt1
 - New LTS version 2.45.5 (Fixes: CVE-2026-56857, CVE-2026-56866,
   CVE-2026-78659, CVE-2026-78660, CVE-2026-78667, CVE-2026-78669,

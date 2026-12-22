@@ -1,5 +1,5 @@
 Name: portainer-agent
-Version: 2.45.5
+Version: 2.45.6
 Release: alt1
 
 Summary: Agent for portainer
@@ -41,6 +41,11 @@ install -Dm755 dist/agent %buildroot%_bindir/portainer-agent
 %_bindir/portainer-agent
 
 %changelog
+* Tue Dec 22 2026 Leontiy Volodin <lvol@altlinux.org> 2.45.6-alt1
+- New LTS version 2.45.6 (Fixes: CVE-2026-97044, CVE-2026-97047,
+  CVE-2026-97048, CVE-2026-97049, CVE-2026-97053, CVE-2026-97044,
+  CVE-2026-97047, CVE-2026-85280, GO-2026-5932).
+
 * Thu Dec 10 2026 Leontiy Volodin <lvol@altlinux.org> 2.45.5-alt1
 - New LTS version 2.45.5 (Fixes: CVE-2026-56857, CVE-2026-56866,
   CVE-2026-78659, CVE-2026-78660, CVE-2026-78667, CVE-2026-78669,
