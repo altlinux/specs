@@ -2,7 +2,7 @@
 %define binname jg
 
 Name: jsongrep
-Version: 0.10.0
+Version: 0.11.0
 Release: alt1
 
 Summary: A path query language for JSON, YAML, TOML, and other serialization formats
@@ -40,6 +40,9 @@ install -Dm 755 "target/release/%binname" "%buildroot%_bindir/%binname"
 %_bindir/%binname
 
 %changelog
+* Tue Dec 22 2026 Vladislav Glinkin <smasher@altlinux.org> 0.11.0-alt1
+- New version 0.11.0.
+
 * Tue Sep 15 2026 Vladislav Glinkin <smasher@altlinux.org> 0.10.0-alt1
 - New version 0.10.0.
 
