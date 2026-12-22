@@ -23,7 +23,7 @@
 
 Name: plasma-%rname
 Version: 6.7.6
-Release: alt2
+Release: alt3
 %K6init no_altplace
 
 Group: System/Configuration/Packaging
@@ -67,6 +67,7 @@ Patch22: alt-xdg-current-desktop.patch
 Patch23: alt-add-stplr-dbus.patch
 Patch24: alt-add-launch-app-on-btn-click.patch
 Patch25: alt-add-packagekit-error-details-translation.patch
+Patch26: alt-fix-search-reset-on-tab-switch.patch
 
 BuildRequires(pre): rpm-build-kf6 rpm-macros-qt6-webengine
 BuildRequires: libvulkan-devel
@@ -252,6 +253,7 @@ tar xvf %SOURCE12 \
 %patch23 -p1
 %patch24 -p1
 %patch25 -p1
+%patch26 -p1
 
 if [ -d %_libdir/cmake/AppStreamQt6 -a ! -d %_libdir/cmake/AppStreamQt ] ; then
     mkdir -p cmake/AppStreamQt/
@@ -391,6 +393,9 @@ desktop-file-install --mode=0644 --dir %buildroot/%_K6start \
 %_K6lib/libDiscoverNotifiers.so.*
 
 %changelog
+* Tue Dec 22 2026 Dmitrii Fomchenkov <sirius@altlinux.org> 6.7.6-alt3
+- reset search query and results on tab switch (closes: 61723)
+
 * Thu Nov 19 2026 Dmitrii Fomchenkov <sirius@altlinux.org> 6.7.6-alt2
 - translate update failure pop-up notification string
 
