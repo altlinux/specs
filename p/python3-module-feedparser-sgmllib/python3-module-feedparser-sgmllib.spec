@@ -1,10 +1,10 @@
 %def_disable snapshot
 %define modname feedparser-sgmllib
 %define pypi_name feedparser_sgmllib
-%def_disable check
+%def_enable check
 
 Name: python3-module-%modname
-Version: 2.1.0
+Version: 2.2.0
 Release: alt1
 
 Summary: SGML library for feedparser
@@ -47,6 +47,9 @@ Source: %pypi_name-%version.tar
 %python3_sitelibdir/%{pyproject_distinfo %pypi_name}
 
 %changelog
+* Tue Dec 22 2026 Yuri N. Sedunov <aris@altlinux.org> 2.2.0-alt1
+- 2.2.0
+
 * Mon Aug 10 2026 Yuri N. Sedunov <aris@altlinux.org> 2.1.0-alt1
 - 2.1.0
 
