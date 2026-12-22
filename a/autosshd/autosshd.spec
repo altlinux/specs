@@ -4,7 +4,7 @@
 %define autossh_dir      /var/lib/autosshd
 
 Name: autosshd
-Version: 0.0.4
+Version: 0.0.5
 Release: alt1
 
 Summary: System administration - AutoSSH system level service
@@ -90,6 +90,9 @@ cp lib/systemd/system/autosshd.service %buildroot/lib/systemd/system/autosshd.se
 /lib/systemd/system/autosshd.service
 
 %changelog
+* Mon Dec 21 2026 Vitaly Lipatov <lav@altlinux.ru> 0.0.5-alt1
+- init script: start without /etc/sysconfig/network (NETWORKING unset).
+
 * Wed Sep 05 2018 Vitaly Lipatov <lav@altlinux.ru> 0.0.4-alt1
 - remove obsoleted anyssh.ru.conf, fix template for it
 - example.conf.template: example config (ALT bug #35349)
