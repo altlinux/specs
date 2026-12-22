@@ -1,8 +1,8 @@
 %define alterator_libexecdir %_prefix/libexec/alterator
 
 Name: alterator-manager
-Version: 0.2.3
-Release: alt2
+Version: 0.2.4
+Release: alt1
 
 Summary: Modular tool for system configuration via D-Bus
 License: GPL-2
@@ -58,16 +58,16 @@ mkdir -p %buildroot%_datadir/polkit-1/actions
 mkdir -p %buildroot%_docdir/%name-%version
 mv -f %buildroot%_prefix/lib/systemd/user/alterator-manager.service-user \
       %buildroot%_prefix/lib/systemd/user/alterator-manager.service
-mv -f %buildroot%_datadir/dbus-1/services/org.altlinux.alterator-manager.service-user \
-      %buildroot%_datadir/dbus-1/services/org.altlinux.alterator-manager.service
+mv -f %buildroot%_datadir/dbus-1/services/org.altlinux.alterator.service-user \
+      %buildroot%_datadir/dbus-1/services/org.altlinux.alterator.service
 cp README.md %buildroot%_docdir/%name-%version/
 cp -r docs %buildroot%_docdir/%name-%version/
 
 %files
 %_sbindir/%name
-%_datadir/dbus-1/system.d/org.altlinux.alterator-manager.conf
-%_datadir/dbus-1/services/org.altlinux.alterator-manager.service
-%_datadir/dbus-1/system-services/org.altlinux.alterator-manager.service
+%_datadir/dbus-1/system.d/org.altlinux.alterator.conf
+%_datadir/dbus-1/services/org.altlinux.alterator.service
+%_datadir/dbus-1/system-services/org.altlinux.alterator.service
 %_unitdir/alterator-manager.service
 %_prefix/lib/systemd/user/alterator-manager.service
 %_datadir/polkit-1/actions/org.altlinux.alterator.manager.policy
@@ -90,6 +90,14 @@ cp -r docs %buildroot%_docdir/%name-%version/
 %preun_service alterator-manager
 
 %changelog
+* Tue Dec 22 2026 Ivan Savin <svn17@altlinux.org> 0.2.4-alt1
+- Fix fails to start via dbus-broker-launch. Service files must be suffixed
+  *.service (as defined by dbus-daemon, the reference implementation) and the
+  part before that suffix should be the service-name given as Name= in the
+  file itself. (Closes: 61985)
+
+
+
 * Wed Dec 16 2026 Ivan Savin <svn17@altlinux.org> 0.2.3-alt2
 - Update docs/modules/remote(-ru).md.
 - Update docs/modules/backend3(-ru).md.
