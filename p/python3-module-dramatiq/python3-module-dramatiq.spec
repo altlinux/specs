@@ -5,19 +5,8 @@
 # tests require rabbitmq, redis, prometheus running services
 %def_without check
 
-%define add_python_extra() \
-%{expand:%%package -n %%name+%1 \
-Summary: %%summary \
-Group: Development/Python3 \
-Requires: %%name \
-%%pyproject_runtimedeps_metadata_extra %1 \
-%%description -n %%name+%1' \
-Extra "%1" for %%pypi_name. \
-%%files -n %%name+%1 \
-}
-
 Name: python3-module-%pypi_name
-Version: 2.2.0
+Version: 2.2.1
 Release: alt1
 
 Summary: A fast and reliable distributed task processing library for Python 3
@@ -29,35 +18,25 @@ Vcs: https://github.com/Bogdanp/dramatiq
 BuildArch: noarch
 
 Source0: %name-%version.tar
-Source1: %pyproject_deps_config_name
 Patch0: %name-%version-alt.patch
 
-# manually manage runtime dependencies with metadata
-AutoReq: yes, nopython3
-%pyproject_runtimedeps_metadata
-BuildRequires(pre): rpm-build-pyproject
-%pyproject_builddeps_build
-%if_with check
-%pyproject_builddeps_metadata_extra dev
-%pyproject_builddeps_check
-%endif
+%pyproject_configure_pypi_package
+BuildRequires(pre): rpm-build-pyproject >= 0.3.0
+%pyproject_configure_pypi_subpackage all
+%pyproject_configure_pypi_subpackage gevent
+%pyproject_configure_pypi_subpackage memcached
+%pyproject_configure_pypi_subpackage prometheus
+%pyproject_configure_pypi_subpackage rabbitmq
+%pyproject_configure_pypi_subpackage redis
+%pyproject_configure_pypi_subpackage watch
 
 %description
 %summary.
 
-%add_python_extra all
-%add_python_extra gevent
-%add_python_extra memcached
-%add_python_extra prometheus
-%add_python_extra rabbitmq
-%add_python_extra redis
-%add_python_extra watch
-
 %prep
 %setup
 %autopatch -p1
-%pyproject_deps_resync_build
-%pyproject_deps_resync_metadata
+%pyproject_setup_deps
 
 %build
 %pyproject_build
@@ -75,6 +54,9 @@ BuildRequires(pre): rpm-build-pyproject
 %python3_sitelibdir/%{pyproject_distinfo %pypi_name}/
 
 %changelog
+* Tue Dec 22 2026 Anton Zhukharev <ancieg@altlinux.org> 2.2.1-alt1
+- Updated to 2.2.1.
+
 * Tue Jul 21 2026 Anton Zhukharev <ancieg@altlinux.org> 2.2.0-alt1
 - Updated to 2.2.0.
 
