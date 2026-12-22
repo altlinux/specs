@@ -5,7 +5,7 @@
 Name: python3-module-html5lib
 Epoch: 1
 Version: 1.1
-Release: alt1.1
+Release: alt1.2
 
 Summary: Library for working with HTML5 documents
 
@@ -16,6 +16,7 @@ Url: https://github.com/html5lib/html5lib-python
 # Source-url: %__pypi_url %oname
 Source: %name-%version.tar
 Patch0: python3.14-ast-constant.patch
+Patch1: pytest9-unique-parameters.patch
 
 BuildRequires(pre): rpm-build-intro
 BuildRequires(pre): rpm-build-python3
@@ -48,6 +49,7 @@ This package contains documentation for html5lib.
 %prep
 %setup
 %patch0 -p1
+%patch1 -p1
 rm -f html5lib/tests/conftest.py
 # https://github.com/html5lib/html5lib-python/issues/433
 rm -f html5lib/tests/test_encoding.py
@@ -83,6 +85,9 @@ py.test3
 %endif
 
 %changelog
+* Tue Dec 22 2026 Vitaly Lipatov <lav@altlinux.ru> 1:1.1-alt1.2
+- Fix build with pytest 9.
+
 * Mon Aug 24 2026 Vitaly Lipatov <lav@altlinux.ru> 1:1.1-alt1.1
 - Fix build with Python 3.14.
 
