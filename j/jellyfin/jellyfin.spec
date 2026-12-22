@@ -3,7 +3,7 @@
 
 Name:    jellyfin
 Version: 12.4
-Release: alt1
+Release: alt2
 
 Summary: The Free Software Media System - Server Backend & API
 License: GPL-2.0
@@ -21,6 +21,7 @@ BuildRequires: /proc
 BuildRequires: pkgconfig(fontconfig)
 BuildRequires: liblttng-ust
 
+Requires: dotnet-aspnetcore-runtime-%dotnetver
 Requires: %name-web
 Requires: ffmpeg
 Requires: ffprobe
@@ -57,7 +58,7 @@ export DOTNET_CLI_TELEMETRY_OPTOUT=1
 export DOTNET_SKIP_FIRST_TIME_EXPERIENCE=1
 
 dotnet publish Jellyfin.Server --arch x64 --configuration Release \
-    --output=%OutputPath64 --self-contained \
+    --output=%OutputPath64 --self-contained false \
     -p:NuGetAudit=false \
     -p:DebugSymbols=false -p:DebugType=none
 
@@ -90,6 +91,9 @@ fi
 %dir %attr(2770,%name,%name) %_sharedstatedir/%name
 
 %changelog
+* Tue Dec 22 2026 Sergey Gvozdetskiy <serjigva@altlinux.org> 12.4-alt2
+- Built framework-dependent against system .NET runtime (Closes: #61283).
+
 * Mon Nov 09 2026 Sergey Gvozdetskiy <serjigva@altlinux.org> 12.4-alt1
 - New version.
 
