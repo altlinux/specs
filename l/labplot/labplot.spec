@@ -1,9 +1,9 @@
 ExcludeArch: %ix86
 %define _unpackaged_files_terminate_build 1
-%define soversion 2.12.0
+%define soversion 3.0.0
 Name: labplot
-Version: 2.12.1
-Release: alt5
+Version: 3.0.0
+Release: alt1
 Summary: Function and Data Plotter
 License: GPL-2.0+
 Group: Sciences/Mathematics
@@ -19,6 +19,7 @@ Patch1: %name-%version-%release.patch
 
 BuildRequires(pre): rpm-build-kf6
 BuildRequires: cmake gcc-c++ extra-cmake-modules
+BuildRequires: python3-devel
 BuildRequires: qt6-base-devel qt6-svg-devel
 BuildRequires: qt6-declarative-devel
 BuildRequires: libfftw3-devel
@@ -33,6 +34,7 @@ BuildRequires: kf6-karchive-devel kf6-kcompletion-devel kf6-kconfig-devel kf6-kc
 BuildRequires: kf6-kcoreaddons-devel kf6-kdoctools-devel kf6-ki18n-devel kf6-kiconthemes-devel
 BuildRequires: kf6-kio-devel kf6-knewstuff-devel kf6-ktextwidgets-devel
 BuildRequires: kf6-kwidgetsaddons-devel kf6-kxmlgui-devel
+BuildRequires: kf6-ktexteditor-devel
 BuildRequires: libXScrnSaver-devel libXau-devel libXcomposite-devel
 BuildRequires: libXdamage-devel libXdmcp-devel libXpm-devel libXt-devel
 BuildRequires: libXtst-devel libXv-devel libXxf86misc-devel
@@ -59,6 +61,7 @@ The plots now use double buffering and LabPlot supports scripting using QSA.
 %package -n liblabplot-devel
 Summary: Development files for labplot
 Group: Development/KDE and QT
+Requires: qt6-base-devel libgsl-devel
 
 %description -n liblabplot-devel
 This package contains the LabPlot Software Development Kit.
@@ -75,19 +78,6 @@ This package provides the shared library for LabPlot.
 %setup
 %patch1 -p1
 
-# fix missing QElapsedTimer include (qt6 >= 6.10)
-sed -i '/#include <QIcon>/a #include <QElapsedTimer>' \
-    src/backend/worksheet/plots/cartesian/XYFourierFilterCurve.cpp
-
-# fix Eigen3 detection with new cmake config (eigen3 >= 5.0):
-# Eigen3Config.cmake sets Eigen3_FOUND/Eigen3_VERSION/Eigen3::Eigen,
-# but not legacy EIGEN3_FOUND/EIGEN3_INCLUDE_DIR/EIGEN3_VERSION_STRING
-sed -i '/find_package(Eigen3 QUIET)/a\    if(Eigen3_FOUND AND NOT DEFINED EIGEN3_FOUND)\n        set(EIGEN3_FOUND TRUE)\n        get_target_property(EIGEN3_INCLUDE_DIR Eigen3::Eigen INTERFACE_INCLUDE_DIRECTORIES)\n        set(EIGEN3_VERSION_STRING "${Eigen3_VERSION}")\n    endif()' CMakeLists.txt
-
-# fix missing INTERFACE_INCLUDE_DIRECTORIES in cantor-devel cmake config:
-# CantorTargets.cmake omits include dirs, so cantor/session.h is not found
-sed -i 's|    return()|    if(TARGET Cantor::cantorlibs)\n        get_target_property(_ci Cantor::cantorlibs INTERFACE_INCLUDE_DIRECTORIES)\n        if(NOT _ci)\n            find_path(_ci cantor/session.h PATH_SUFFIXES KF6)\n            if(_ci)\n                set_target_properties(Cantor::cantorlibs PROPERTIES INTERFACE_INCLUDE_DIRECTORIES "${_ci}")\n            endif()\n        endif()\n    endif()\n    return()|' cmake/FindCantor.cmake
-
 %ifarch %e2k
 # strip UTF-8 BOM for lcc < 1.24
 find -name '*.cpp' -o -name '*.h' | xargs sed -ri 's,^\xEF\xBB\xBF,,'
@@ -95,8 +85,7 @@ find -name '*.cpp' -o -name '*.h' | xargs sed -ri 's,^\xEF\xBB\xBF,,'
 
 %build
 %K6build \
-    -DQT_VERSION_MAJOR=6 \
-    -DQT_FIND_PRIVATE_MODULES=ON \
+    -DCMAKE_REQUIRE_FIND_PACKAGE_Orcus:BOOL=ON \
     -DENABLE_READSTAT:BOOL=OFF \
     -DENABLE_VECTOR_BLF:BOOL=OFF \
     -DENABLE_REPRODUCIBLE:BOOL=ON \
@@ -105,6 +94,26 @@ find -name '*.cpp' -o -name '*.h' | xargs sed -ri 's,^\xEF\xBB\xBF,,'
 %install
 %K6install
 %find_lang %name --with-kde --all-name
+
+%check
+export QT_QPA_PLATFORM=offscreen LC_ALL=C.UTF-8
+%__kf6_buildsubdir/bin/MatrixTest copyPaste testLoadSaveWithData
+%__kf6_buildsubdir/bin/OdsFilterTest importFileSheetWithHeader
+%__kf6_buildsubdir/bin/StatisticalPlotsTest testHistogramFromSpreadsheet
+%__kf6_buildsubdir/bin/SpreadsheetTest testStatisticsSpreadsheetChangeMetrics
+%__kf6_buildsubdir/bin/DatapickerTest imageZoomActions
+LC_ALL=ru_RU.UTF-8 XDG_DATA_DIRS=%buildroot%_datadir:%_datadir %__kf6_buildsubdir/bin/MainWinTest
+
+# Verify the installed public headers and exported SDK symbols together.
+cat > sdk-check.cpp <<'EOF'
+#include <labplot.h>
+int main() {
+    ParquetFilter filter;
+}
+EOF
+%__cxx -std=c++17 -fPIC -I%buildroot%_includedir/labplot sdk-check.cpp \
+    -L%buildroot%_K6link -llabplot $(pkg-config --cflags --libs Qt6Widgets) -o sdk-check
+LD_LIBRARY_PATH=%buildroot%_libdir ./sdk-check
 
 %files -f %name.lang
 %doc AUTHORS README.md LICENSES/* ChangeLog
@@ -124,6 +133,13 @@ find -name '*.cpp' -o -name '*.h' | xargs sed -ri 's,^\xEF\xBB\xBF,,'
 %_K6link/liblabplot.so
 
 %changelog
+* Tue Dec 22 2026 Anton Farygin <rider@altlinux.org> 3.0.0-alt1
+- updated LabPlot from 2.12.1 to 3.0.0
+- restored ODS import (ALT #62007)
+- fixed loss of matrix formulas when reopening projects
+- fixed missing FITS primary headers in localized interfaces
+- fixed empty color map browser on first use
+
 * Tue Oct 06 2026 Anton Farygin <rider@altlinux.org> 2.12.1-alt5
 - package and apply gear-generated source patch (ALT #60818, ALT #42687)
 
