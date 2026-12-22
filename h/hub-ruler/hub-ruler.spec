@@ -1,7 +1,7 @@
 %define _unpackaged_files_terminate_build 1
 
 Name: hub-ruler
-Version: 0.6
+Version: 0.7
 Release: alt1
 
 Summary: Tools for working with infra
@@ -22,6 +22,7 @@ BuildRequires: vala
 BuildRequires: vala-tools
 BuildRequires: pkgconfig(flatpak)
 BuildRequires: pkgconfig(gee-0.8)
+BuildRequires: pkgconfig(appstream)
 BuildRequires: pkgconfig(gio-2.0)
 BuildRequires: pkgconfig(libserialize-7)
 BuildRequires: pkgconfig(libsoup-3.0)
@@ -45,6 +46,10 @@ BuildRequires: dbus
 %_bindir/ruler
 
 %changelog
+* Tue Dec 22 2026 Vladimir Romanov <rirusha@altlinux.org> 0.7-alt1
+- New version: 0.7.
+- Added `review` command.
+
 * Sun Dec 13 2026 Vladimir Romanov <rirusha@altlinux.org> 0.6-alt1
 - New version: 0.6.
 
