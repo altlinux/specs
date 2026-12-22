@@ -4,7 +4,7 @@
 %{?nodejs_find_provides_and_requires}
 
 Name: node-webpack
-Version: 5.114.0
+Version: 5.114.1
 Release: alt1
 
 Summary: A bundler for javascript and friends
@@ -71,6 +71,9 @@ rm -rf %buildroot/%nodejs_sitelib/%node_module/examples/
 %nodejs_sitelib/%node_module/
 
 %changelog
+* Tue Dec 22 2026 Vitaly Lipatov <lav@altlinux.ru> 5.114.1-alt1
+- new version 5.114.1
+
 * Sat Dec 19 2026 Vitaly Lipatov <lav@altlinux.ru> 5.114.0-alt1
 - new version 5.114.0
 
