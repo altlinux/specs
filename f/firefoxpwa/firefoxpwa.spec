@@ -2,7 +2,7 @@
 %define ext_id firefoxpwa@filips.si
 
 Name: firefoxpwa
-Version: 2.20.1
+Version: 2.21.0
 Release: alt1
 
 Summary: A tool to install, manage and use Progressive Web Apps (PWAs) in Mozilla Firefox
@@ -145,6 +145,9 @@ install -Dm 644 %SOURCE2 "%buildroot%firefox_arch_extensionsdir/%ext_id.xpi"
 %doc docs
 
 %changelog
+* Mon Dec 21 2026 Aleksandr Dovydenkov <asd@altlinux.org> 2.21.0-alt1
+- New version 2.21.0.
+
 * Tue Nov 10 2026 Aleksandr Dovydenkov <asd@altlinux.org> 2.20.1-alt1
 - Initial build for ALT Linux.
 
