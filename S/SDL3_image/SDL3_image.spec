@@ -1,7 +1,7 @@
 %define _unpackaged_files_terminate_build 1
 
 Name: SDL3_image
-Version: 3.4.8
+Version: 3.4.10
 Release: alt1
 
 Summary: Simple DirectMedia Layer - Image library
@@ -75,6 +75,9 @@ to develop SDL applications.
 %_libdir/cmake/%name
 
 %changelog
+* Tue Dec 22 2026 Nazarov Denis <nenderus@altlinux.org> 3.4.10-alt1
+- New version 3.4.10.
+
 * Mon Oct 05 2026 Nazarov Denis <nenderus@altlinux.org> 3.4.8-alt1
 - New version 3.4.8.
 
