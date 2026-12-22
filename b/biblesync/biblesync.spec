@@ -2,8 +2,8 @@
 %global __soversion 2.0
 
 Name: biblesync
-Version: 2.1.0
-Release: alt2
+Version: 2.2.0
+Release: alt1
 Summary: A Cross-platform library for sharing Bible navigation
 Group: System/Libraries
 License: Public Domain
@@ -39,7 +39,7 @@ that use %name.
 
 %prep
 %setup
-%patch0 -p1
+#patch0 -p1
 
 %build
 export CFLAGS="$RPM_OPT_FLAGS -fPIC"
@@ -70,6 +70,9 @@ popd
 %_man7dir/*
 
 %changelog
+* Tue Dec 22 2026 Ilya Mashkin <oddity@altlinux.ru> 2.2.0-alt1
+- 2.2.0
+
 * Sun Nov 23 2025 Ilya Mashkin <oddity@altlinux.ru> 2.1.0-alt2
 - Add patch
 
