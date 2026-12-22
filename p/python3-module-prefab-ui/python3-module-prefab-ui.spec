@@ -5,7 +5,7 @@
 %def_with check
 
 Name: python3-module-%pypi_name
-Version: 0.21.1
+Version: 0.22.0
 Release: alt1
 
 Summary: The generative UI framework that even humans can use
@@ -17,20 +17,12 @@ Vcs: https://github.com/PrefectHQ/prefab
 BuildArch: noarch
 
 Source0: %name-%version.tar
-Source1: %pyproject_deps_config_name
 Patch: %name-%version-alt.patch
 
-# manually manage runtime dependencies with metadata
-AutoReq: yes, nopython3
-%pyproject_runtimedeps_metadata
-BuildRequires(pre): rpm-build-pyproject
-%pyproject_builddeps_build
-%if_with check
-%add_pyproject_deps_check_filter pdbpp
-%add_pyproject_deps_check_filter polars
-%pyproject_builddeps_metadata
-%pyproject_builddeps_check
-%endif
+%pyproject_configure_with_check_filter pdbpp
+%pyproject_configure_with_check_filter polars
+%pyproject_configure_pypi_package
+BuildRequires(pre): rpm-build-pyproject >= 0.3.0
 
 %description
 Prefab is a UI framework for building rich, interactive interfaces in Python.
@@ -42,9 +34,7 @@ application.
 %setup
 %autopatch -p1
 %pyproject_scm_init v%version
-%pyproject_deps_resync_build
-%pyproject_deps_resync_metadata
-%pyproject_deps_resync_check_depgroup dev
+%pyproject_setup_deps
 
 %build
 %pyproject_build
@@ -62,5 +52,8 @@ application.
 %python3_sitelibdir/%{pyproject_distinfo %pypi_name}/
 
 %changelog
+* Tue Dec 22 2026 Anton Zhukharev <ancieg@altlinux.org> 0.22.0-alt1
+- Updated to 0.22.0.
+
 * Thu Oct 29 2026 Anton Zhukharev <ancieg@altlinux.org> 0.21.1-alt1
 - Packaged for ALT Sisyphus.
