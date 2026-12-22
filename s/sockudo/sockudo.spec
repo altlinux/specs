@@ -5,8 +5,8 @@
 %define _pseudouser_home     %_localstatedir/sockudo
 
 Name: sockudo
-Version: 5.2.0
-Release: alt3
+Version: 5.3.0
+Release: alt1
 
 Summary: A self-hosted realtime platform
 License: MIT
@@ -84,6 +84,9 @@ EOF
 %dir %attr(0750,%_pseudouser_user,%_pseudouser_group) %_pseudouser_home
 
 %changelog
+* Tue Dec 22 2026 Mikhail Nogin <joycap@altlinux.org> 5.3.0-alt1
+- Update to v5.3.0.
+
 * Tue Nov 24 2026 Mikhail Nogin <joycap@altlinux.org> 5.2.0-alt3
 - Moved Redis test setup to a separate script.
 - Set Rust flags via the rustflags macro.
