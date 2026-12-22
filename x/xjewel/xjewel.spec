@@ -1,6 +1,6 @@
 Name: xjewel
 Version: 1.6
-Release: alt7
+Release: alt8
 Epoch: 1
 
 Summary: An X Window System game of falling jewel blocks
@@ -21,7 +21,7 @@ Packager: Michael Shigorin <mike@altlinux.org>
 
 # Automatically added by buildreq on Sun Dec 13 2009
 BuildRequires: imake libX11-devel libXext-devel xorg-cf-files
-BuildRequires: gcc13
+BuildRequires: gcc
 
 %description
 Xjewel is an X Window System game much like Domain/Jewelbox
@@ -38,7 +38,9 @@ to get jewels in patterns of three when they come to rest.
 %patch3 -p1
 
 %build
-%set_gcc_version 13
+#set_gcc_version 13
+
+%add_optflags -std=gnu89
 
 xmkmf
 make "RPM_OPT_FLAGS=%optflags"
@@ -61,6 +63,9 @@ install -pDm644 %SOURCE4 %buildroot%_liconsdir/%name.xpm
 %_liconsdir/*
 
 %changelog
+* Tue Dec 22 2026 Ilya Mashkin <oddity@altlinux.ru> 1:1.6-alt8
+- Fix FTBFS
+
 * Wed Nov 20 2024 Ilya Mashkin <oddity@altlinux.ru> 1:1.6-alt7
 - Fix FTBFS
 
