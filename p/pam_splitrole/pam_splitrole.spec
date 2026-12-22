@@ -1,7 +1,7 @@
 %define _unpackaged_files_terminate_build 1
 
 Name: pam_splitrole
-Version: 0.1.0
+Version: 0.1.1
 Release: alt1
 
 Summary: PAM module that splits a login name into a user name and SELinux role/level
@@ -84,12 +84,15 @@ SELINUX_ROLE_REQUESTED и SELINUX_LEVEL_REQUESTED (для использован
 %makeinstall_std SECURITYDIR=%_pam_modules_dir SYSCONFDIR=%_sysconfdir/security PAMDIR=%_sysconfdir/pam.d MANDIR=%_mandir
 
 %files -n %pam_name
-%doc README.rus.md README.md pam_splitrole.pam
+%doc README.rus.md README.md
 %_pam_modules_dir/pam_splitrole.so
 %config(noreplace) %_sysconfdir/security/pam_splitrole.conf
 %_mandir/man8/pam_splitrole.8*
 %_mandir/ru/man8/pam_splitrole.8*
 
 %changelog
+* Tue Dec 22 2026 Paul Wolneykien <manowar@altlinux.org> 0.1.1-alt1
+- Include the PAM example stack into the manual pages.
+
 * Mon Dec 21 2026 Paul Wolneykien <manowar@altlinux.org> 0.1.0-alt1
 - Initial build for Sisyphus.
