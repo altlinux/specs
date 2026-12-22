@@ -83,7 +83,7 @@ Summary(uk_UA.UTF8): Відкрита SCADA система
 Summary(de_DE.UTF8): Open SCADA-System
 Name: openscada
 Version: 0.9.9
-Release: alt1
+Release: alt2
 # Source-url: https://mirror.eterfund.ru/ftp.oscada.org/OpenSCADA/0.9/openscada-%version.tar.xz
 Source: openscada-%version.tar
 # Source1-url: https://mirror.eterfund.ru/ftp.oscada.org/OpenSCADA/0.9/openscada-res-%version.tar.xz
@@ -91,12 +91,14 @@ Source1: openscada-res-%version.tar
 Patch: added_lsb_header.patch
 Patch1: openscada-0.9.2-fix-build-with-qt5-5.15.patch
 Patch2: openscada-0.9.8-fix-build.patch
+# upstream: http://oscada.org, ALT #43450, #43448
+Patch3: openscada-0.9.9-fix-models-window-and-manual.patch
+# upstream: http://oscada.org, ALT #43450
+Patch4: openscada-0.9.9-fix-button-focus-frame.patch
 License: GPLv2
 Group: Engineering
 Packager: Anton Midyukov <antohami@altlinux.org>
 URL: http://oscada.org
-
-%define srcname openscada-%version
 
 BuildRequires: glibc-devel gcc-c++
 BuildRequires: pkgconfig(gdlib)
@@ -1277,14 +1279,13 @@ The %{name}-Special.FLibSYS package - provides the library of system API of user
 Das Paket %{name}-Special.FLibSYS - bibliothek mit System-API für spezifische Programmierung.
 
 %prep
-%setup -q -n %srcname
-%setup -a 1 -n %srcname
-mv openscada-res-%version/* .
-rmdir openscada-res-%version
+%setup -a1
 
 %patch -p1
 %patch1 -p2
 %patch2 -p2
+%patch3 -p1
+%patch4 -p1
 
 %build
 %autoreconf
@@ -1707,6 +1708,15 @@ ln -s %_defaultdocdir/%name-docUK-%version %buildroot/%_datadir/openscada/docs/u
 %endif
 
 %changelog
+* Tue Dec 22 2026 Vitaly Lipatov <lav@altlinux.ru> 0.9.9-alt2
+- update to the upstream 0.9.9 tarballs of 2026-05-13
+- UI.Vision: do not draw the focus frame over the button text
+- Model.Boiler: run the project in an ordinary window with a title bar
+  (closes: #43450)
+- Model.Boiler, Model.AGLKS: open the project manual in the OpenSCADA wiki
+  (closes: #43448)
+- unpack the resources with a single setup macro
+
 * Thu Mar 05 2026 Vitaly Lipatov <lav@altlinux.ru> 0.9.9-alt1
 - new version 0.9.9
 
