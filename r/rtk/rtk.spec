@@ -1,7 +1,7 @@
 %define _unpackaged_files_terminate_build 1
 
 Name: rtk
-Version: 1.3.0
+Version: 1.4.0
 Release: alt1
 
 Summary: CLI proxy that reduces LLM token consumption on common dev commands
@@ -38,6 +38,9 @@ cargo build --release %{?_smp_mflags} --offline --locked --no-default-features
 %_bindir/%name
 
 %changelog
+* Tue Dec 22 2026 Vladislav Glinkin <smasher@altlinux.org> 1.4.0-alt1
+- New version 1.4.0.
+
 * Thu Dec 03 2026 Vladislav Glinkin <smasher@altlinux.org> 1.3.0-alt1
 - New version 1.3.0 (Closes: #61746).
 - Build the OSS edition and exclude BUSL-licensed components from the sources.
