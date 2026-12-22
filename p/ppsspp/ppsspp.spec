@@ -8,7 +8,7 @@
 %define libchdr_commit 47d794151b2b64f6aba60304e6480f4f5a2bc24b
 %define rapidjson_commit 73063f5002612c6bf64fe24f851cd5cc0d83eef9
 %define lua_commit 7648485f14e8e5ee45e8e39b1eb4d3206dbd405a
-%define aemu_postoffice_commit f9ac614f2962b7096beaf6d86bd00c727ce895a0
+%define aemu_postoffice_commit 530b83579ca555b8ed8a01b787207aadb4933dba
 %define nanosvg_commit 478dbb8f7ed11c3d9b20b3986a8ee2283f483ef7
 %define libretro_common_commit 4ed412f88fedd38750c898f75178b4f7d15274fb
 
@@ -17,7 +17,7 @@
 %endif
 
 Name: ppsspp
-Version: 2.0.1
+Version: 2.0.2
 Release: alt1
 
 Summary: PlayStation Portable Emulator
@@ -61,6 +61,7 @@ Source13: libretro-common-%libretro_common_commit.tar
 Patch0: %name-alt-git.patch
 
 Requires: %name-common = %EVR
+Requires: pipewire-jack-libs
 Obsoletes: %name-qt < %version
 
 BuildRequires(pre): fontconfig-devel
@@ -220,6 +221,10 @@ const char *PPSSPP_GIT_VERSION = \"%{version}\";
 %_libexecdir/libretro/%{name}_libretro.so
 
 %changelog
+* Tue Dec 22 2026 Nazarov Denis <nenderus@altlinux.org> 2.0.2-alt1
+- Version 2.0.2
+- Added missing runtime dependency pipewire-jack-libs (SDL3 fails to initialize without it)
+
 * Fri Dec 18 2026 Nazarov Denis <nenderus@altlinux.org> 2.0.1-alt1
 - Version 2.0.1
 
