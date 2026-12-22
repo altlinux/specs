@@ -1,6 +1,6 @@
 Name: libmateweather
 Version: 1.28.2
-Release: alt1
+Release: alt2
 Epoch: 1
 Summary: Libraries to allow MATE Desktop to display weather information
 License: GPLv2+ and LGPLv2+
@@ -13,7 +13,7 @@ Patch: %name-%version-%release.patch
 
 Requires: %name-data = %epoch:%version-%release
 
-BuildRequires: mate-common gtk-doc libgtk+3-devel libsoup-devel libxml2-devel
+BuildRequires: mate-common gtk-doc libgtk+3-devel libsoup3.0-devel libxml2-devel
 
 %description
 Libraries to allow MATE Desktop to display weather information
@@ -41,7 +41,6 @@ Development files for libmateweather
 %autoreconf
 %configure \
 	--enable-gtk-doc-html \
-	--enable-locations-compression \
 	--disable-static \
 	--disable-schemas-compile
 
@@ -67,6 +66,9 @@ Development files for libmateweather
 %_pkgconfigdir/*.pc
 
 %changelog
+* Mon Dec 21 2026 Valery Inozemtsev <shrek@altlinux.ru> 1:1.28.2-alt2
+- port to libsoup-3.0 (closes: #62018)
+
 * Wed Jan 14 2026 Valery Inozemtsev <shrek@altlinux.ru> 1:1.28.2-alt1
 - 1.28.2
 
