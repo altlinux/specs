@@ -6,7 +6,7 @@
 %def_with check
 
 Name: python3-module-%pypi_name
-Version: 8.3
+Version: 8.4
 Release: alt1
 Summary: Zope testrunner script
 License: ZPL-2.1
@@ -59,6 +59,9 @@ cp -al %buildroot%_bindir/zope-testrunner{,3}
 %exclude %python3_sitelibdir/%ns_name/%mod_name/tests/
 
 %changelog
+* Wed Dec 02 2026 Vitaly Lipatov <lav@altlinux.ru> 8.4-alt1
+- New version 8.4.
+
 * Tue Aug 25 2026 Stanislav Levin <slev@altlinux.org> 8.3-alt1
 - 8.2 -> 8.3
 
