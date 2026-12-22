@@ -2,7 +2,7 @@
 %define optflags_lto %nil
 
 Name: matrix-synapse
-Version: 1.167.0
+Version: 1.167.1
 Release: alt1
 
 Summary: Synapse: Matrix reference homeserver
@@ -196,6 +196,17 @@ rm -rfv %buildroot%python3_sitelibdir_noarch/synmark/
 %attr(0750,_synapse,_synapse) /var/log/synapse/
 
 %changelog
+* Tue Dec 22 2026 Vitaly Lipatov <lav@altlinux.ru> 1.167.1-alt1
+- new version 1.167.1
+- update serde_json to 1.0.157 (RUSTSEC-2026-0650)
+- fixes:
+  + GHSA-8rmq-64fp-85fp: enforce room authorisation over federation
+  + GHSA-gww6-985p-v6q7: prevent event forgery via third-party invites
+  + GHSA-x5rg-w87j-96q7: prevent signing forged local events
+  + GHSA-85qm-j8xp-c5c8: reject forged room invites
+  + GHSA-5932-7xvf-gh5q: prevent unauthorised local joins
+  + GHSA-g6m5-2jr6-xcjx: prevent reflected XSS in legacy SSO
+
 * Thu Dec 17 2026 Vitaly Lipatov <lav@altlinux.ru> 1.167.0-alt1
 - new version 1.167.0
 
