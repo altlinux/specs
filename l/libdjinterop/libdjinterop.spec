@@ -3,16 +3,18 @@
 %def_disable clang
 
 Name: libdjinterop
-Version: 0.24.3
-Release: alt3
+Version: 0.27.1
+Release: alt1
 
 Summary: C++ library for access to DJ record libraries
 
 License: LGPL-3.0+
 Group: System/Libraries
-Url: https://github.com/xsco/libdjinterop
+URL: https://github.com/xsco/libdjinterop
+VCS: https://github.com/xsco/libdjinterop
 
-Source: %url/archive/%version/%name-%version.tar.gz
+# Source-url: https://github.com/xsco/libdjinterop/archive/%version/%name-%version.tar.gz
+Source: %name-%version.tar
 Patch0: %name-%version-%release.patch
 Patch1: libdjinterop-0.20.2-alt-fix-GNUInstallDirs.patch
 
@@ -84,6 +86,10 @@ cmake --build "%_cmake__builddir" -j%__nprocs
 %_libdir/%name.so
 
 %changelog
+* Tue Dec 22 2026 Leontiy Volodin <lvol@altlinux.org> 0.27.1-alt1
+- New version 0.27.1.
+- Added VCS tag.
+
 * Tue Apr 29 2025 Leontiy Volodin <lvol@altlinux.org> 0.24.3-alt3
 - Added missing headers for install.
 
