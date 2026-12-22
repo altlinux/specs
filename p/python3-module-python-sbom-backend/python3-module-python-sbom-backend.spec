@@ -3,7 +3,7 @@
 %def_disable check
 
 Name: python3-module-%modname
-Version: 0.1.1
+Version: 0.1.2
 Release: alt1
 
 Summary: PEP 517 build-backend wrapper that embeds PEP 770 CycloneDX SBOMs into wheels and sdists
@@ -18,7 +18,7 @@ Source: https://pypi.io/packages/source/p/%pypi_name/%pypi_name-%version.tar.gz
 BuildArch: noarch
 
 BuildRequires(pre): rpm-build-python3
-BuildRequires: python3(wheel) python3(uv_build)
+BuildRequires: python3(wheel) python3(flit_core)
 %{?_enable_check:BuildRequires: python3(flit-core) python3(pytest)
 BuildRequires: python3(pytest-cov) python3(pytest-mock)}
 
@@ -47,6 +47,9 @@ to build without it.
 %python3_sitelibdir/%{pyproject_distinfo %pypi_name}
 
 %changelog
+* Tue Dec 22 2026 Yuri N. Sedunov <aris@altlinux.org> 0.1.2-alt1
+- 0.1.2
+
 * Tue Dec 15 2026 Yuri N. Sedunov <aris@altlinux.org> 0.1.1-alt1
 - first build for Sisyphus
 
