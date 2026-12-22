@@ -1,6 +1,6 @@
 Summary: Ristretto is an image-viewer for the Xfce Desktop Environment
 Name: ristretto
-Version: 0.14.0
+Version: 0.14.1
 Release: alt1
 License: GPLv2+
 Url: https://docs.xfce.org/apps/ristretto/start
@@ -14,7 +14,8 @@ Packager: Xfce Team <xfce@packages.altlinux.org>
 
 BuildRequires(pre): rpm-build-xfce4 >= 0.6.0 xfce4-dev-tools >= 4.16.0
 BuildRequires(pre): meson rpm-macros-meson >= 1.3.1-alt1
-BuildRequires: libxfce4ui-gtk3-devel libxfce4util-devel libxfconf-devel
+BuildRequires: libxfce4ui-gtk3-devel >= 4.18.0 libxfce4util-devel libxfconf-devel
+BuildRequires: libxfce4windowing-devel >= 4.20.0
 %if_xfce4_need_exo
 BuildRequires: libexo-gtk3-devel
 %endif
@@ -47,6 +48,9 @@ environment.
 %_iconsdir/hicolor/*/apps/*
 
 %changelog
+* Tue Dec 22 2026 Mikhail Efremov <sem@altlinux.org> 0.14.1-alt1
+- Updated to 0.14.1.
+
 * Tue Mar 10 2026 Mikhail Efremov <sem@altlinux.org> 0.14.0-alt1
 - Dropped obsoleted patch for libmagic-4.*.
 - Switched to meson build.
