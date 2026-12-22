@@ -5,7 +5,7 @@
 
 Name:    python3-module-%pypi_name
 Version: 0.18.1
-Release: alt1
+Release: alt2
 
 Summary: High-performance graph library for Python written in Rust
 License: Apache-2.0 AND BSD-3-Clause
@@ -31,7 +31,11 @@ BuildRequires: python3-module-networkx
 BuildRequires: python3-module-matplotlib
 BuildRequires: python3-module-Pillow
 BuildRequires: graphviz
+# Graphviz requires system fonts to render node labels.
+BuildRequires: fonts-ttf-dejavu
 BuildRequires: python3-module-scipy
+# numpy.testing is packaged separately in some ALT branches.
+BuildRequires: python3-module-numpy-testing
 %endif
 
 # rustworkx.rustworkx.generators is an embedded PyO3 submodule.
@@ -81,5 +85,9 @@ export CARGO_NET_OFFLINE=true
 %python3_sitelibdir/%{pyproject_distinfo %pypi_name}
 
 %changelog
+* Mon Dec 21 2026 Nikita Shmatko <nash@altlinux.org> 0.18.1-alt2
+- Added numpy.testing as a test dependency.
+- Added DejaVu fonts for Graphviz rendering tests.
+
 * Wed Oct 28 2026 Nikita Shmatko <nash@altlinux.org> 0.18.1-alt1
 - Initial build for Sisyphus.
