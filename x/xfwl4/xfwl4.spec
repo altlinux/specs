@@ -1,5 +1,7 @@
+%define vendored_src vendor-crates
+
 Name: xfwl4
-Version: 4.21.3
+Version: 4.21.4
 Release: alt1
 
 Summary: Xfce's Wayland Compositor
@@ -10,7 +12,8 @@ Packager: Xfce Team <xfce@packages.altlinux.org>
 Url: https://docs.xfce.org/xfce/xfwl4/start
 Vcs: https://gitlab.xfce.org/xfce/xfwl4.git
 Source0: %name-%version.tar
-Source1: vendor-%version.tar
+Source1: %vendored_src-%version.tar
+Source2: vendor-%version.tar
 Patch: %name-%version-%release.patch
 ExcludeArch: i586
 
@@ -48,6 +51,7 @@ implemented yet.
 %prep
 %setup
 tar xf %SOURCE1
+tar xf %SOURCE2
 %patch -p1
 # Use system package for xfce-wayland-protocols
 rmdir resources/xfce-wayland-protocols/
@@ -62,14 +66,14 @@ replace_crate_with_system()
 	local protos_dir="$1"; shift
 	local system_protos_dir=
 
-	rm -rf vendor/"$crate_name"/"$protos_dir"
+	rm -rf %vendored_src/"$crate_name"/"$protos_dir"
 	system_protos_dir="$(pkg-config --variable=pkgdatadir "$package_name")"
 	[ -d "$system_protos_dir" ] || exit 1
-	ln -sr "$system_protos_dir" vendor/"$crate_name"/"$protos_dir"
+	ln -sr "$system_protos_dir" %vendored_src/"$crate_name"/"$protos_dir"
 
 	jq -r ".files | keys[] | select(startswith(\"$protos_dir/\"))" \
-			vendor/"$crate_name"/.cargo-checksum.json | while read fpath; do
-		sed -r -i "s;,?\"$fpath\":[[:blank:]]*\"[^\"]*\";;" vendor/"$crate_name"/.cargo-checksum.json
+			%vendored_src/"$crate_name"/.cargo-checksum.json | while read fpath; do
+		sed -r -i "s;,?\"$fpath\":[[:blank:]]*\"[^\"]*\";;" %vendored_src/"$crate_name"/.cargo-checksum.json
 	done
 }
 
@@ -82,7 +86,7 @@ cat >> .cargo/config.toml <<EOF
 replace-with = "vendored-sources"
 
 [source.vendored-sources]
-directory = "vendor"
+directory = "%vendored_src"
 
 [term]
 verbose = true
@@ -96,11 +100,6 @@ rustflags = ["-Copt-level=2", "-Cdebuginfo=1"]
 
 [profile.release]
 strip = false
-
-[source."git+https://github.com/smithay/smithay?rev=c132890145517efe8a114767357afa392b7862dc"]
-git = "https://github.com/smithay/smithay"
-rev = "c132890145517efe8a114767357afa392b7862dc"
-replace-with = "vendored-sources"
 EOF
 
 %build
@@ -127,6 +126,9 @@ EOF
 %config %_datadir/xfce4/%name/defaults
 
 %changelog
+* Tue Dec 22 2026 Mikhail Efremov <sem@altlinux.org> 4.21.4-alt1
+- Updated to 4.21.4.
+
 * Fri Dec 18 2026 Mikhail Efremov <sem@altlinux.org> 4.21.3-alt1
 - Patches from upstream:
   + Fix xdg-session toplevel pruning code
