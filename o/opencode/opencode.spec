@@ -46,7 +46,7 @@
 %endif
 
 Name: opencode
-Version: 2.6.6
+Version: 2.6.7
 Release: alt1
 
 Summary: AI coding agent for the terminal
@@ -83,7 +83,11 @@ Source6: ripgrep-16.0.0-aarch64-unknown-linux-gnu.tar.gz
 # workspace on the Rune framework), committed unpacked: the closure covers
 # crates.io plus the git-pinned rune framework, and the guest wasm builds
 # (tools/terminal-wasm, the rune spell/mermaid engines) share the directory.
-# Produced by cargo vendor; see opencode_webbuild.
+# Produced by cargo vendor; see opencode_webbuild. The rune-cli/ subtree
+# stages the `rune split` tool of the same pinned revision (a synthetic
+# workspace of the crates the tool needs, with its own vendored closure):
+# since 2.6.7 the browser bundle is cut into a main chunk plus lazy chunks,
+# and rune-cli/scripts/web-chunk-loader.mjs ships as the page's loader.
 Source7: %name-cargo-vendor-%version.tar
 # Builds the browser (WebAssembly) bundle the CLI embeds for `opencode
 # serve`: a bash port of upstream's scripts/web.ps1, which needs PowerShell
@@ -419,7 +423,7 @@ done
   <url type="homepage">https://%name.ai</url>
   <content_rating type="oars-1.1"/>
   <releases>
-    <release version="%version" date="2026-12-18">
+    <release version="%version" date="2026-12-22">
       <description>
         <p>First native build: the Electron client is rewritten in Rust on
         Rune, with Psychoscript GUI plugins, an automations workbench, tab
@@ -474,6 +478,15 @@ test "$(%buildroot%_bindir/%name-desktop --version)" = "opencode-rune %version (
 %_metainfodir/%name-desktop.metainfo.xml
 
 %changelog
+* Mon Dec 22 2026 Nazarov Denis <nenderus@altlinux.org> 2.6.7-alt1
+- Update to 2.6.7
+- Browser bundle (opencode serve) now ships the upstream split-wasm
+  layout: the module is cut into a main chunk plus lazy chunks by the
+  rune split tool (rune-cli, staged and built offline from the pinned
+  Rune revision), with the split manifest and chunk loader published
+  alongside the page
+- Rune framework rebuilt at 591bc516d5
+
 * Sun Dec 20 2026 Nazarov Denis <nenderus@altlinux.org> 2.6.6-alt1
 - Update to 2.6.6
 - Desktop: GUI plugins for web and remote servers; infinite scroll with
