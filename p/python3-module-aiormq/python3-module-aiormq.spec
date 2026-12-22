@@ -6,8 +6,8 @@
 %def_without check
 
 Name: python3-module-%pypi_name
-Version: 7.2.5
-Release: alt2
+Version: 7.2.6
+Release: alt1
 
 Summary: Pure python AMQP 0.9.1 asynchronous client library
 License: Apache-2.0
@@ -50,6 +50,9 @@ sed -i '/^version/s/= .*/= "%version"/' pyproject.toml
 %python3_sitelibdir/%{pyproject_distinfo %pypi_name}/
 
 %changelog
+* Tue Dec 22 2026 Anton Zhukharev <ancieg@altlinux.org> 7.2.6-alt1
+- Updated to 7.2.6.
+
 * Mon Nov 23 2026 Stanislav Levin <slev@altlinux.org> 7.2.5-alt2
 - Resynced deps to get Python requirement.
 
