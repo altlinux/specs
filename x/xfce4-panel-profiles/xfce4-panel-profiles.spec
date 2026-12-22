@@ -1,6 +1,6 @@
 Name: xfce4-panel-profiles
-Version: 1.1.1
-Release: alt2
+Version: 1.1.2
+Release: alt1
 
 Summary: A simple application to manage Xfce panel layouts
 License: GPL-3.0+
@@ -42,7 +42,7 @@ export these panel layouts.
 %find_lang %name
 
 %files -f %name.lang
-%doc %_defaultdocdir/%name
+%doc AUTHORS NEWS README.md
 %_bindir/%name
 %_datadir/%name/
 %_desktopdir/*.desktop
@@ -51,6 +51,10 @@ export these panel layouts.
 %_man1dir/%name.*
 
 %changelog
+* Tue Dec 22 2026 Mikhail Efremov <sem@altlinux.org> 1.1.2-alt1
+- Fixed xubuntu-12.04 layout (closes: #60679).
+- Updated to 1.1.2.
+
 * Wed Sep 16 2026 Mikhail Efremov <sem@altlinux.org> 1.1.1-alt2
 - Added SL-11 layout.
 
