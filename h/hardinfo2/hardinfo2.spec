@@ -1,7 +1,7 @@
 %define _unpackaged_files_terminate_build 1
 
 Name: hardinfo2
-Version: 2.3.1
+Version: 2.3.7
 Release: alt1
 
 Summary: System Information and Benchmark for Linux Systems
@@ -76,40 +76,43 @@ install -D %_builddir/%{name}-%{version}/tools/hardinfo2 %buildroot/%_initdir/%n
 %_initdir/%name
 
 %changelog
+* Tue Dec 22 2026 Vladislav Glinkin <smasher@altlinux.org> 2.3.7-alt1
+- New version 2.3.7.
+
 * Tue Jul 28 2026 Vladislav Glinkin <smasher@altlinux.org> 2.3.1-alt1
-- Updated from 2.2.16 to 2.3.1
+- New version 2.3.1.
 
 * Mon Mar 23 2026 Vladislav Glinkin <smasher@altlinux.org> 2.2.16-alt2.ge49ec08d
-- Built from commit with memory leaks fixes (Closes: #58315)
+- Built from a commit that fixes memory leaks (Closes: #58315).
 
 * Fri Mar 13 2026 Vladislav Glinkin <smasher@altlinux.org> 2.2.16-alt1
-- New version (2.2.16)
-- Built without Qt5 benchmarks (Closes: #57631)
+- New version 2.2.16.
+- Built without Qt5 benchmarks (Closes: #57631).
 
 * Mon Aug 18 2025 Vladislav Glinkin <smasher@altlinux.org> 2.2.13-alt1
-- 2.2.10 -> 2.2.13
+- New version 2.2.13.
 
 * Sun May 04 2025 Vladislav Glinkin <smasher@altlinux.org> 2.2.10-alt1.gitda7f31d
-- 2.2.7 -> 2.2.10
-- Fixed output of operating system information for ALT (Closes: #54105)
-- Built with systemd/SysV service
-- Commit hash: da7f31d
+- New version 2.2.10.
+- Fixed output of operating system information for ALT (Closes: #54105).
+- Built with systemd/SysV service.
+- Commit hash: da7f31d.
 
 * Tue Mar 11 2025 Vladislav Glinkin <smasher@altlinux.org> 2.2.7-alt1
-- 2.2.4 -> 2.2.7
+- New version 2.2.7.
 
 * Wed Nov 20 2024 Ilya Sorochan <k0tran@altlinux.org> 2.2.4-alt1
-- 2.2.1 -> 2.2.4
+- New version 2.2.4.
 
 * Wed Oct 30 2024 Vladislav Glinkin <smasher@altlinux.org> 2.2.1-alt1
-- 2.1.17 -> 2.2.1
+- New version 2.2.1.
 
 * Tue Oct 01 2024 Vladislav Glinkin <smasher@altlinux.org> 2.1.17-alt1
-- Update to 2.1.17
+- New version 2.1.17.
 
 * Mon Sep 30 2024 Vladislav Glinkin <smasher@altlinux.org> 2.1.14-alt2
-- Add find_lang to spec file
+- Added find_lang to spec file.
 
 * Thu Sep 26 2024 Vladislav Glinkin <smasher@altlinux.org> 2.1.14-alt1
-- Initial build for ALT
+- Initial build for ALT.
 
