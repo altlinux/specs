@@ -1,5 +1,5 @@
 Name: parole
-Version: 4.20.0
+Version: 4.20.1
 Release: alt1
 
 %if_xfce4_wayland_support
@@ -7,7 +7,7 @@ Release: alt1
 %else
 %def_disable wayland
 %endif
-%def_disable docs
+%def_enable docs
 
 Summary: Media player for the Xfce desktop
 License: GPLv2+
@@ -21,11 +21,11 @@ Packager: Xfce Team <xfce@packages.altlinux.org>
 
 BuildRequires(pre): meson rpm-macros-meson >= 1.3.1-alt1
 BuildRequires(pre): rpm-build-xfce4 >= 0.3.0 xfce4-dev-tools
-BuildRequires: libxfce4ui-gtk3-devel libxfce4util-devel libxfconf-devel
+BuildRequires: libxfce4ui-gtk3-devel >= 4.18.0 libxfce4util-devel libxfconf-devel
 BuildRequires: libgtk+3-devel libnotify-devel taglib-devel
 BuildRequires: gstreamer1.0-devel gst-plugins1.0-devel
 BuildRequires: libdbus-glib-devel libdbus-devel
-%{?_enable_docs:BuildRequires: BuildRequires: gtk-doc}
+%{?_enable_docs:BuildRequires: gtk-doc}
 
 Requires: gstreamer1.0
 Requires: gst-plugins-base1.0 gst-plugins-good1.0 gst-plugins-bad1.0 gst-plugins-ugly1.0 gst-libav
@@ -71,7 +71,7 @@ for developing plugins for %name.
 %_bindir/%name
 %_libdir/%name-*/
 %_desktopdir/*.desktop
-%_datadir/metainfo/%name.appdata.xml
+%_datadir/metainfo/*.xml
 %_iconsdir/hicolor/*/apps/*
 %_datadir/%name/
 
@@ -82,6 +82,10 @@ for developing plugins for %name.
 %endif
 
 %changelog
+* Tue Dec 22 2026 Mikhail Efremov <sem@altlinux.org> 4.20.1-alt1
+- Enabled devel documentation again.
+- Updated to 4.20.0.
+
 * Thu May 22 2025 Mikhail Efremov <sem@altlinux.org> 4.20.0-alt1
 - Fixed taglib version check.
 - Built with taglib-2.x.
