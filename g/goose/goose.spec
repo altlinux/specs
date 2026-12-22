@@ -1,13 +1,13 @@
 %global _unpackaged_files_terminate_build 1
 
 Name: goose
-Version: 1.57.0
+Version: 1.64.0
 Release: alt1
 Summary: An open source, extensible AI agent
 License: Apache-2.0
 Group: Development/Tools
-Url: https://block.github.io/goose
-VCS: https://github.com/block/goose
+Url: https://goose-docs.ai/
+VCS: https://github.com/aaif-goose/goose
 
 Source: %name-%version.tar
 Source1: vendor-alt.tar
@@ -78,6 +78,10 @@ install -Dm644 goose.fish %buildroot%_datadir/fish/vendor_completions.d/goose.fi
 %doc LICENSE
 
 %changelog
+* Tue Dec 22 2026 Ajrat Makhmutov <rauty@altlinux.org> 1.64.0-alt1
+- New version.
+- Update the project homepage and source repository URLs.
+
 * Mon Nov 02 2026 Alexey Shabalin <shaba@altlinux.org> 1.57.0-alt1
 - Updated to 1.57.0.
 - Added shell completions for Bash, Zsh and Fish.
