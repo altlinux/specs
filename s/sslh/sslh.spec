@@ -1,5 +1,5 @@
 Name: sslh
-Version: 2.3.1
+Version: 2.3.2
 Release: alt1
 
 Summary: A ssl/ssh multiplexer
@@ -57,6 +57,10 @@ install -m 644 %SOURCE4 %buildroot%_sysconfdir/%name/sslh.cfg
 %config(noreplace) %_sysconfdir/%name/sslh.cfg
 
 %changelog
+* Tue Dec 22 2026 Vitaly Lipatov <lav@altlinux.ru> 2.3.2-alt1
+- new version 2.3.2
+- add LSB header to the SysV init script
+
 * Tue May 05 2026 Vitaly Lipatov <lav@altlinux.ru> 2.3.1-alt1
 - new version 2.3.1
 
