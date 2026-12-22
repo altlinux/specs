@@ -84,11 +84,11 @@
 %vulkan_drivers_add swrast
 
 %define ver_major 26.3
-%define ver_minor 2
+%define ver_minor 3
 
 Name: Mesa
 Version: %ver_major.%ver_minor
-Release: alt2
+Release: alt1
 Epoch: 4
 License: MIT
 Summary: OpenGL compatible 3D graphics library
@@ -515,6 +515,9 @@ ln -s libGLX_mesa.so.0.0.0 %buildroot%_libdir/libGLX_indirect.so.0
 %files -n mesa-dri-drivers
 
 %changelog
+* Tue Dec 22 2026 Valery Inozemtsev <shrek@altlinux.ru> 4:26.3.3-alt1
+- 26.3.3
+
 * Tue Dec 15 2026 Valery Inozemtsev <shrek@altlinux.ru> 4:26.3.2-alt2
 - enabled GLES1
 
