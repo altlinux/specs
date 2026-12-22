@@ -4,7 +4,7 @@
 %def_with check
 
 Name: python3-module-%pypi_name
-Version: 1.9.3
+Version: 1.10.0
 Release: alt1
 
 Summary: QUIC and HTTP/3 implementation in Python
@@ -12,6 +12,7 @@ License: BSD-3-Clause
 Group: Development/Python3
 Url: https://pypi.org/project/aioquic
 Vcs: https://github.com/aiortc/aioquic
+BuildArch: noarch
 
 Source0: %name-%version.tar
 Patch: %name-%version-alt.patch
@@ -51,6 +52,11 @@ regularly tested for interoperability against other QUIC implementations.
 %python3_sitelibdir/%{pyproject_distinfo %pypi_name}
 
 %changelog
+* Tue Dec 22 2026 Alexandr Shashkin <dutyrok@altlinux.org> 1.10.0-alt1
+- Updated to 1.10.0.
+- Switched to a pure-Python packet buffer implementation
+  (C extension removed).
+
 * Mon Dec 14 2026 Alexandr Shashkin <dutyrok@altlinux.org> 1.9.3-alt1
 - Updated to 1.9.3.
 

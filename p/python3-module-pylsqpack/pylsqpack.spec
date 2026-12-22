@@ -4,7 +4,7 @@
 %def_with check
 
 Name: python3-module-%pypi_name
-Version: 1.1.3
+Version: 1.2.0
 Release: alt1
 
 Summary: Python bindings for ls-qpack
@@ -50,6 +50,9 @@ with QPACK.
 %python3_sitelibdir/%{pyproject_distinfo %pypi_name}
 
 %changelog
+* Tue Dec 22 2026 Alexandr Shashkin <dutyrok@altlinux.org> 1.2.0-alt1
+- Updated to 1.2.0.
+
 * Tue Dec 08 2026 Alexandr Shashkin <dutyrok@altlinux.org> 1.1.3-alt1
 - Updated to 1.1.3.
 

@@ -3,7 +3,7 @@
 %define module_name logfire_api
 
 Name: python3-module-logfire-api
-Version: 6.2.0
+Version: 6.3.0
 Release: alt1
 
 Summary: Shim for the Logfire SDK which does nothing unless Logfire is installed
@@ -49,6 +49,9 @@ cd -
 %python3_sitelibdir/%{pyproject_distinfo %pypi_name}/
 
 %changelog
+* Tue Dec 22 2026 Alexandr Shashkin <dutyrok@altlinux.org> 6.3.0-alt1
+- Updated to 6.3.0.
+
 * Tue Dec 15 2026 Alexandr Shashkin <dutyrok@altlinux.org> 6.2.0-alt1
 - Updated to 6.2.0.
 

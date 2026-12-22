@@ -6,7 +6,7 @@
 %def_with check
 
 Name: python3-module-%pypi_name
-Version: 0.29.3
+Version: 0.29.5
 Release: alt1
 
 Summary: Typer, build great CLIs. Easy to code. Based on Python type hints
@@ -120,6 +120,9 @@ export TERM="xterm-256color"
 %python3_sitelibdir/%{pyproject_distinfo %slim_pypi_name}
 
 %changelog
+* Tue Dec 22 2026 Alexandr Shashkin <dutyrok@altlinux.org> 0.29.5-alt1
+- Updated to 0.29.5.
+
 * Tue Dec 15 2026 Alexandr Shashkin <dutyrok@altlinux.org> 0.29.3-alt1
 - Updated to 0.29.3.
 

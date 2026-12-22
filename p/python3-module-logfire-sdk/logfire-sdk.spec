@@ -3,8 +3,8 @@
 %def_with check
 
 Name: python3-module-%pypi_name
-Version: 6.2.0
-Release: alt2
+Version: 6.3.0
+Release: alt1
 
 Summary: Observability and telemetry tooling for Python built on OpenTelemetry
 License: MIT
@@ -191,6 +191,13 @@ cd -
 # (test_configure, test_logfire_api, test_otel_logs, aiohttp-client, asgi,
 # and fastapi 0.141.1 for the subapp tests); numpy tests hardcoding the
 # int64 dtype, which is int32 on i586.
+# New in 6.3.0: snapshots re-recorded against otel 1.46 span shapes and
+# instrumentation 0.67 output (sqlite3 db.* attributes, scrubbing,
+# configure/code source resource snapshots) while Sisyphus ships
+# instrumentation 0.65b0; the mcp v2 builtin-otel snapshot drifted with
+# the 6.3.0 dependency bump; the system metrics suite trips
+# warnings-as-errors on an unclosed sqlite3 fixture database under
+# Python 3.14.
 ln -s logfire-sdk/dist dist
 %pyproject_run_pytest --session-timeout=600 \
 	-W 'ignore::cryptography.utils.CryptographyDeprecationWarning' \
@@ -238,7 +245,15 @@ ln -s logfire-sdk/dist dist
 	--deselect 'tests/test_json_args.py::test_log_non_scalar_args[numpy_array_3d]' \
 	--deselect 'tests/test_json_args.py::test_log_non_scalar_args[numpy_matrix]' \
 	--deselect tests/test_json_args.py::test_numpy_array_truncation \
-	--deselect tests/test_distribution_metadata.py::test_editable_sdk_uses_the_source_tree
+	--deselect tests/test_distribution_metadata.py::test_editable_sdk_uses_the_source_tree \
+	--deselect tests/otel_integrations/test_sqlite3.py::test_sqlite3_instrumentation \
+	--deselect tests/otel_integrations/test_sqlite3.py::test_instrument_sqlite3_connection \
+	--deselect tests/otel_integrations/test_starlette.py::test_scrubbing \
+	--deselect tests/test_configure.py::test_environment \
+	--deselect tests/test_configure.py::test_code_source \
+	--deselect tests/test_configure.py::test_code_source_without_root_path \
+	--deselect tests/otel_integrations/test_mcp_v2.py::test_instrument_mcp_v2_builtin_otel \
+	--deselect tests/otel_integrations/test_system_metrics.py::test_all_system_metrics_collection
 
 %files
 %doc logfire-sdk/README.md logfire-sdk/LICENSE
@@ -251,6 +266,9 @@ ln -s logfire-sdk/dist dist
 %python3_sitelibdir/%{pyproject_distinfo %pypi_name}/
 
 %changelog
+* Tue Dec 22 2026 Alexandr Shashkin <dutyrok@altlinux.org> 6.3.0-alt1
+- Updated to 6.3.0.
+
 * Fri Dec 18 2026 Alexandr Shashkin <dutyrok@altlinux.org> 6.2.0-alt2
 - Fixed FTBFS: built with opentelemetry 1.46.
 

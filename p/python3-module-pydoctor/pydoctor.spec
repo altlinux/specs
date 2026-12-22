@@ -6,7 +6,7 @@
 
 Name: python3-module-%pypi_name
 Version: 25.10.1
-Release: alt2
+Release: alt3
 
 Summary: This is pydoctor, an API documentation generator that works by static analysis
 License: MIT and Apache-2.0
@@ -57,7 +57,16 @@ classes implement which interface, and vice versa.
 
 %check
 export PYTHONDEVMODE=1
-%pyproject_run_pytest
+# Deselect test_repeatable_options_multiple_configs_and_args: it breaks with
+# configargparse >= 1.10, where command-line options win over config file
+# values in more cases. Bundled short flags like -vv now count as setting the
+# option, so the config file value is skipped instead of applied together
+# with the command-line flags (ConfigArgParse 1.10.0 release notes cite this
+# exact case for count options: prog -vv with verbose = 2 gave verbose=4,
+# now it gives verbose=2). The test expects the pre-1.10 semantics where
+# both apply: config verbose = 1 plus -vv gave verbosity 3, now it gives 2.
+# Upstream pydoctor has no fix as of 25.10.1.
+%pyproject_run_pytest --deselect pydoctor/test/test_options.py::test_repeatable_options_multiple_configs_and_args
 
 %files
 %doc README.rst LICENSE.txt
@@ -66,6 +75,12 @@ export PYTHONDEVMODE=1
 %python3_sitelibdir/%{pyproject_distinfo %pypi_name}
 
 %changelog
+* Tue Dec 22 2026 Alexandr Shashkin <dutyrok@altlinux.org> 25.10.1-alt3
+- Fixed FTBFS with configargparse 1.10:
+  + command-line options now win over config file values;
+  + excluded the repeatable-option test that expected the old
+    merge behavior.
+
 * Wed Feb 25 2026 Stanislav Levin <slev@altlinux.org> 25.10.1-alt2
 - NMU: fixed FTBFS (pytest 9).
 

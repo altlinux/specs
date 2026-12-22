@@ -9,8 +9,8 @@
 %def_with check
 
 Name: python3-module-%pypi_name
-Version: 1.3
-Release: alt2.%version_beta
+Version: 1.4
+Release: alt1.%version_beta
 
 Summary: OpenTelemetry Google GenAI instrumentation
 License: Apache-2.0
@@ -22,6 +22,11 @@ BuildArch: noarch
 Source0: %name-%version.tar
 # Upstream pytest plugin for the GenAI suites (not on PyPI), tests only.
 Source1: test-util-genai-%version.tar
+# Workspace files for the test suite, copied from the monorepo root; the
+# copy rule flattens the policies/ paths to these basenames.
+Source2: versions.env
+Source3: genai_content_validation.rego
+Source4: genai_span_validation.rego
 Patch: %name-%version-alt.patch
 
 BuildRequires(pre): rpm-macros-pyproject >= 0.3.0
@@ -32,6 +37,7 @@ BuildRequires: rpm-build-pyproject
 # The tox test_deps and pytest_deps plus the deps of the test-util
 # plugin; tox.ini lives in the monorepo root, outside this tarball.
 BuildRequires: python3-module-fsspec
+BuildRequires: python3-module-jsonschema
 BuildRequires: python3-module-opentelemetry-sdk
 BuildRequires: python3-module-opentelemetry-test-utils
 BuildRequires: python3-module-pytest-asyncio
@@ -53,6 +59,11 @@ metrics describing the GenAI operations in aggregate.
 %setup -a1
 %autopatch -p1
 %pyproject_setup_deps
+# The GenAI tests resolve the workspace root (versions.env + policies/) by
+# walking up from the test-util plugin; rebuild the monorepo layout here.
+install -D -m644 %SOURCE2 versions.env
+install -D -m644 %SOURCE3 policies/genai_content_validation.rego
+install -D -m644 %SOURCE4 policies/genai_span_validation.rego
 
 %build
 %pyproject_build
@@ -65,8 +76,14 @@ export PYTHONPATH="$PWD/test-util-genai/src"
 # Replay the recorded cassettes only: hasher has no network, and the
 # fixtures switch to fake credentials just in that mode.
 # test_conformance.py drives the external OpenTelemetry Weaver binary.
+# The interactions e2e suite downloads the pinned genai-semconv registry at
+# runtime (RuntimeError: Failed to fetch genai-semconv from
+# https://github.com/open-telemetry/semantic-conventions-genai/archive/v0.1.0.tar.gz).
+# hasher has no network, so these tests cannot run hermetically; deselect them.
 %pyproject_run_pytest -ra --vcr-record=none tests \
 	--session-timeout=600 \
+	-m 'not network' \
+	-p conftest_alt \
 	--ignore tests/test_conformance.py
 
 %files
@@ -75,6 +92,9 @@ export PYTHONPATH="$PWD/test-util-genai/src"
 %python3_sitelibdir/%{pyproject_distinfo %pypi_name}
 
 %changelog
+* Tue Dec 22 2026 Alexandr Shashkin <dutyrok@altlinux.org> 1.4-alt1.b0
+- Updated to 1.4.
+
 * Tue Nov 10 2026 Alexandr Shashkin <dutyrok@altlinux.org> 1.3-alt2.b0
 - Split opentelemetry-instrumentation-google-genai out into a separate
   source package.

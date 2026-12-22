@@ -9,8 +9,8 @@
 %def_with check
 
 Name: python3-module-%pypi_name
-Version: 1.3
-Release: alt3.%version_beta
+Version: 1.4
+Release: alt1.%version_beta
 
 Summary: OpenTelemetry GenAI utilities
 License: Apache-2.0
@@ -31,6 +31,7 @@ BuildRequires: python3-module-pytest-asyncio
 BuildRequires: python3-module-opentelemetry-sdk
 BuildRequires: python3-module-opentelemetry-test-utils
 BuildRequires: python3-module-pytest-timeout
+BuildRequires: python3-module-wrapt
 %endif
 %pyproject_configure_pypi_package
 
@@ -39,6 +40,8 @@ The GenAI Utils package provides boilerplate and helpers to standardize
 instrumentation for Generative AI: a telemetry handler for invocation
 lifecycles, a structured data model for GenAI interactions, completion
 hooks for uploading content to external storage and the GenAI metrics.
+
+%pyproject_configure_pypi_subpackage wrapt
 
 %prep
 %setup -a1
@@ -53,7 +56,10 @@ hooks for uploading content to external storage and the GenAI metrics.
 
 %check
 export PYTHONPATH="$PWD/scripts"
-%pyproject_run_pytest -ra --session-timeout=600 tests
+# The test cross-checks handler.py's schema URL against the semconv-genai
+# pin in the monorepo-root versions.env, which is not part of this tarball.
+%pyproject_run_pytest -ra --session-timeout=600 tests \
+	--deselect tests/test_handler_scope.py::test_schema_url_matches_pinned_semconv_genai
 
 %files
 %doc README.rst LICENSE
@@ -61,6 +67,9 @@ export PYTHONPATH="$PWD/scripts"
 %python3_sitelibdir/%{pyproject_distinfo %pypi_name}
 
 %changelog
+* Tue Dec 22 2026 Alexandr Shashkin <dutyrok@altlinux.org> 1.4-alt1.b0
+- Updated to 1.4.
+
 * Mon Nov 23 2026 Stanislav Levin <slev@altlinux.org> 1.3-alt3.b0
 - Resynced deps to get Python requirement.
 

@@ -4,7 +4,7 @@
 %def_with check
 
 Name: python3-module-%pypi_name
-Version: 0.29.2
+Version: 0.29.3
 Release: alt1
 
 Summary: Deploy and manage FastAPI Cloud apps from the command line
@@ -63,6 +63,9 @@ BuildRequires: git
 %python3_sitelibdir/%{pyproject_distinfo %pypi_name}/
 
 %changelog
+* Tue Dec 22 2026 Alexandr Shashkin <dutyrok@altlinux.org> 0.29.3-alt1
+- Updated to 0.29.3.
+
 * Tue Dec 15 2026 Alexandr Shashkin <dutyrok@altlinux.org> 0.29.2-alt1
 - Updated to 0.29.2.
 

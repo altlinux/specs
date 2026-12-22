@@ -4,7 +4,7 @@
 %def_with check
 
 Name: python3-module-%pypi_name
-Version: 1.10.0
+Version: 1.11.2
 Release: alt1
 
 Summary: The little ASGI framework that shines
@@ -56,6 +56,11 @@ It is production-ready, and gives you the following:
 %prep
 %setup
 %autopatch -p1
+# Upstream derives the package version from git tags via
+# uv-dynamic-versioning; the gear tarball carries no git metadata, so
+# pin the fallback version the backend falls back to (httpx2 recipe).
+sed -i 's/fallback-version = ".*"/fallback-version = "%version"/' \
+	pyproject.toml
 %pyproject_deps_resync_build
 %pyproject_deps_resync_metadata
 %if_with check
@@ -77,6 +82,9 @@ It is production-ready, and gives you the following:
 %python3_sitelibdir/%{pyproject_distinfo %pypi_name}
 
 %changelog
+* Tue Dec 22 2026 Alexandr Shashkin <dutyrok@altlinux.org> 1.11.2-alt1
+- Updated to 1.11.2.
+
 * Wed Oct 28 2026 Alexandr Shashkin <dutyrok@altlinux.org> 1.10.0-alt1
 - Updated to 1.10.0.
 
@@ -86,7 +94,7 @@ It is production-ready, and gives you the following:
 * Wed Sep 23 2026 Alexandr Shashkin <dutyrok@altlinux.org> 1.7.0-alt1
 - Updated to 1.7.0.
 
-* Fri Sep 17 2026 Alexandr Shashkin <dutyrok@altlinux.org> 1.6.0-alt1
+* Thu Sep 17 2026 Alexandr Shashkin <dutyrok@altlinux.org> 1.6.0-alt1
 - Updated to 1.6.0.
 
 * Tue Jun 16 2026 Alexandr Shashkin <dutyrok@altlinux.org> 1.3.1-alt1
