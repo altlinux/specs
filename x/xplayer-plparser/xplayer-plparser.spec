@@ -2,7 +2,7 @@
 
 Name: xplayer-plparser
 Version: 1.0.3
-Release: alt1
+Release: alt2
 
 Summary: Shared libraries of the Xplayer media player play list parser
 Group: System/Libraries
@@ -13,7 +13,7 @@ Source: %name-%version.tar
 Patch: %name-%version.patch
 
 BuildRequires: gnome-common gobject-introspection-devel gtk-doc intltool libarchive-devel
-BuildRequires: libgcrypt-devel libgmime3.0-devel libsoup-devel libxml2-devel meson
+BuildRequires: libgcrypt-devel libgmime3.0-devel libxml2-devel meson
 
 %description
 Shared libraries that come with the Xplayer media player.
@@ -93,6 +93,9 @@ GObject introspection devel data for the Xplayer playlist parser library
 %_datadir/gir-1.0/*
 
 %changelog
+* Tue Dec 22 2026 Valery Inozemtsev <shrek@altlinux.ru> 1.0.3-alt2
+- removed libsoup dependension
+
 * Thu Dec 08 2022 Valery Inozemtsev <shrek@altlinux.ru> 1.0.3-alt1
 - 1.0.3
 
