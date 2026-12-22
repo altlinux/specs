@@ -1,8 +1,9 @@
 %define _unpackaged_files_terminate_build 1
+%define githash a6343de
 
 Name:    lios
 Version: 20250608
-Release: alt2
+Release: alt4.%githash
 
 Summary: Linux-intelligent-ocr-solution
 License: GPL-3.0
@@ -20,6 +21,14 @@ BuildArch: noarch
 
 Source: %name-%version.tar
 Patch0: %name-fix-pathes.patch
+Patch1: %name-localization-update.patch
+Patch2: %name-readme-wayland-deps.patch
+Patch3: %name-cam-localization-import.patch
+Patch4: %name-wayland-screenshot-capture.patch
+Patch5: %name-wayland-screenshot-error-handling.patch
+Patch6: %name-cam-capture-guards.patch
+Patch7: %name-ocr-fork-context.patch
+Patch8: %name-cam-xid-and-device-fixes.patch
 
 %description
 Lios is a free and open source software for converting print in to text using either scanner, camera, or screenshot
@@ -64,6 +73,8 @@ chmod 755 %buildroot%_bindir/%name
 %_bindir/%name
 %_datadir/applications/Lios-ocr-screenshot.desktop
 %_datadir/applications/Lios.desktop
+%dir %_datadir/%name
+%dir %_datadir/%name/icons
 %_datadir/%name/icons/*.png
 %_datadir/%name/*.text
 %_datadir/%name/%name.png
@@ -76,6 +87,13 @@ chmod 755 %buildroot%_bindir/%name
 %python3_sitelibdir/%name-2.5.dist-info
 
 %changelog
+* Thu Dec 17 2026 Artem Semenov <savoptik@altlinux.org> 20250608-alt4.a6343de
+- Fixed webcam scan (Closes: 57649).
+- Fixed screen capture on Wayland (Closes: 57646).
+
+* Thu Dec 17 2026 Artem Semenov <savoptik@altlinux.org> 20250608-alt3.a6343de
+- Fixed unknoun dir.
+
 * Mon Jan 26 2026 Artem Semenov <savoptik@altlinux.org> 20250608-alt2
 - Fixed pathes (Closes: 57645)
 
