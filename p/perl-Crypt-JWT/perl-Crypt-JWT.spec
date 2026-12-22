@@ -1,7 +1,7 @@
 %define real_name Crypt-JWT
 
 Name: perl-%real_name
-Version: 0.038
+Version: 0.039
 Release: alt1
 
 Summary: JSON Web Token (JWT, JWS, JWE, JWK)
@@ -26,7 +26,7 @@ EdDSA and A128/192/256KW key wrapping plus the standard compression and content
 encryption algorithms.
 
 %prep
-%setup -q -n %real_name-%version
+%setup -n %real_name-%version
 
 %build
 %perl_vendor_build
@@ -40,5 +40,8 @@ encryption algorithms.
 %perl_vendor_privlib/Crypt/KeyWrap*
 
 %changelog
+* Tue Dec 22 2026 Vitaly Lipatov <lav@altlinux.ru> 0.039-alt1
+- new version 0.039
+
 * Mon Jul 27 2026 Vitaly Lipatov <lav@altlinux.ru> 0.038-alt1
 - initial build for Sisyphus
