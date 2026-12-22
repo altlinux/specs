@@ -13,7 +13,7 @@
 %define llvm_version  21.1
 
 Name: firefox
-Version: 162.0.1
+Version: 162.0.2
 Release: alt1
 
 Summary: Fast, private and secure web browser
@@ -161,6 +161,11 @@ Most likely you don't need to use this package.
 %prep
 %setup -a 9
 %autopatch -p1
+
+for strings in browser/components/genai/alt-l10n/*.ftl; do
+	loc=${strings##*/}
+	cat "$strings" >> "l10n/${loc%.ftl}/browser/browser/genai.ftl"
+done
 
 cp -f %SOURCE3 .mozconfig
 
@@ -389,6 +394,11 @@ rm -rf -- \
 %config(noreplace) %_sysconfdir/firefox/defaults/pref/all-privacy.js
 
 %changelog
+* Tue Dec 22 2026 Ajrat Makhmutov <rauty@altlinux.org> 162.0.2-alt1
+- New version.
+- Add GigaChat as a built-in chatbot provider.
+- Fix automatic prompt submission to ChatGPT.
+
 * Fri Dec 18 2026 Ajrat Makhmutov <rauty@altlinux.org> 162.0.1-alt1
 - New version.
 - Fixes:
