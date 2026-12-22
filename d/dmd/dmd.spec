@@ -11,7 +11,7 @@ ExclusiveArch: %ix86 x86_64
 
 Name: dmd
 Version: 2.114.0
-Release: alt1
+Release: alt3
 Summary: The D Programming Language
 Group: Development/Other
 License: BSL-1.0
@@ -27,6 +27,7 @@ Source3: tools-%version.tar
 
 Patch1: druntime-2.110.0-alt-build.patch
 Patch2: dmd-2.112.1-alt-build.patch
+Patch3: dmd-2.114.0-alt-cgcod-bpred-index.patch
 
 BuildRequires: gcc-c++ curl-devel
 BuildRequires: zlib-devel
@@ -35,7 +36,6 @@ BuildRequires: dmd
 BuildRequires: /proc
 
 Provides: libdruntime = %EVR
-Conflicts: ldc
 Requires: /proc
 
 Requires: dmd-tools = %EVR
@@ -105,10 +105,18 @@ Phobos is the standard runtime library that comes with the D language compiler.
 
 %patch1 -p2
 %patch2 -p2
+%patch3 -p2
 
 %build
 pushd src
+%ifarch %ix86
+# Host DMD 2.114.0 miscompiles blcodgen with -O or -inline; bootstrap an unoptimized compiler first.
+%make_build -C .. MODEL=%MODEL PIC=1 BUILD=debug ENABLE_DEBUG=0 HOST_DFLAGS=-release dmd
+mv ../generated/linux/debug/%MODEL/dmd ../generated/dmd-bootstrap
+%make_build -C .. MODEL=%MODEL PIC=1 BUILD=release ENABLE_RELEASE=1 HOST_DMD="$(cd .. && pwd)/generated/dmd-bootstrap"
+%else
 %make_build -f posix.mak MODEL=%MODEL PIC=1 BUILD=release ENABLE_RELEASE=1
+%endif
 popd
 
 pushd ../phobos
@@ -206,6 +214,12 @@ cp -r ../tools/man/man1/* %buildroot%_man1dir/
 %_libdir/libphobos2.a
 
 %changelog
+* Tue Dec 22 2026 Anton Farygin <rider@altlinux.org> 2.114.0-alt3
+- Fixed x86 register value merge for repeated predecessor blocks, which broke i586 bootstrap.
+
+* Tue Dec 22 2026 Anton Farygin <rider@altlinux.org> 2.114.0-alt2
+- Removed obsolete conflict with ldc (closes: #61881).
+
 * Tue Nov 10 2026 Andrey Kovalev <ded@altlinux.org> 2.114.0-alt1
 - updated from 2.113.0 to 2.114.0
 
