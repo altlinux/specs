@@ -4,7 +4,7 @@
 %def_without check
 
 Name: musacad
-Version: 0.10.0
+Version: 0.11.0
 Release: alt1
 
 Summary: High-performance, multi-threaded 2D CAD in modern C++23
@@ -84,6 +84,9 @@ Features:
 %_datadir/metainfo/org.musacad.MusaCAD.metainfo.xml
 
 %changelog
+* Wed Dec 23 2026 Nikolay Strelkov <snk@altlinux.org> 0.11.0-alt1
+- New version 0.11.0.
+
 * Sat Dec 05 2026 Nikolay Strelkov <snk@altlinux.org> 0.10.0-alt1
 - New version 0.10.0.
 
