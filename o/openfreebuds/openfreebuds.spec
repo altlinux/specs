@@ -2,7 +2,7 @@
 %def_with check
 
 Name: openfreebuds
-Version: 0.18.1
+Version: 0.19.0
 Release: alt1
 Summary: Open source app for HUAWEI FreeBuds
 License: GPL-3.0
@@ -102,6 +102,9 @@ install -m 0644 openfreebuds_qt/assets/pw.mmk.OpenFreebuds.png %buildroot%_pixma
 %exclude %python3_sitelibdir/openfreebuds_qt/designer/*.ui
 
 %changelog
+* Wed Dec 23 2026 Alexander Makeenkov <amakeenk@altlinux.org> 0.19.0-alt1
+- Updated to version 0.19.0.
+
 * Fri Sep 18 2026 Alexander Makeenkov <amakeenk@altlinux.org> 0.18.1-alt1
 - Updated to version 0.18.1.
 
