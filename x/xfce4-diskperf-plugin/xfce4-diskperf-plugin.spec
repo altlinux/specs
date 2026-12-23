@@ -1,5 +1,5 @@
 Name: xfce4-diskperf-plugin
-Version: 2.8.0
+Version: 2.8.1
 Release: alt1
 
 Summary: Disk performance plugin for the Xfce panel
@@ -14,9 +14,9 @@ Source: %name-%version.tar
 
 BuildRequires(pre): meson rpm-macros-meson >= 1.3.1-alt1
 BuildRequires: rpm-build-xfce4 xfce4-dev-tools
-BuildRequires: libxfce4panel-gtk3-devel libxfce4ui-gtk3-devel libxfce4util-devel
+BuildRequires: libxfce4panel-gtk3-devel >= 4.18.0 libxfce4ui-gtk3-devel libxfce4util-devel
 
-Requires: xfce4-panel >= 4.16
+Requires: xfce4-panel >= 4.18.0
 
 %define _unpackaged_files_terminate_build 1
 
@@ -41,6 +41,9 @@ Requires: xfce4-panel >= 4.16
 %_datadir/xfce4/panel/plugins/*.desktop
 
 %changelog
+* Wed Dec 23 2026 Mikhail Efremov <sem@altlinux.org> 2.8.1-alt1
+- Updated to 2.8.1.
+
 * Mon May 19 2025 Mikhail Efremov <sem@altlinux.org> 2.8.0-alt1
 - Switched to meson build.
 - Updated to 2.8.0.
