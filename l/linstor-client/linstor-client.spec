@@ -3,7 +3,7 @@
 
 Name: linstor-client
 Summary: Linstor Client
-Version: 1.29.1
+Version: 1.30.2
 Release: alt1
 Group: Development/Python3
 License: GPLv3
@@ -46,6 +46,9 @@ python3 setup.py build_man
 %endif
 
 %changelog
+* Wed Dec 23 2026 Andrew A. Vasilyev <andy@altlinux.org> 1.30.2-alt1
+- 1.30.2
+
 * Thu Sep 10 2026 Andrew A. Vasilyev <andy@altlinux.org> 1.29.1-alt1
 - 1.29.1
 
