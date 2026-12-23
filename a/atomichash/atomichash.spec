@@ -6,7 +6,7 @@
 
 Name: atomichash
 Version: 1.0.1
-Release: alt1
+Release: alt2
 
 Summary: Atomic, non-blocking, hash-based data structures for Java
 License: Apache-2.0
@@ -44,7 +44,7 @@ API documentation for the atomichash library.
 # Remove junit-jupiter dep (version came from parent BOM) and re-add with explicit version
 %pom_remove_dep org.junit.jupiter:junit-jupiter
 %pom_add_dep org.junit.jupiter:junit-jupiter:5.10.2:test
-%pom_add_dep org.apache.commons:commons-lang3:3.17.0:test
+%pom_change_dep org.apache.commons:commons-lang3: org.apache.commons:commons-lang3:3.17.0
 
 %build
 %mvn_build %{?_without_check:-f}
@@ -61,5 +61,8 @@ API documentation for the atomichash library.
 %files javadoc -f .mfiles-javadoc
 
 %changelog
+* Tue Dec 22 2026 Timofei Fedotov <sovtouch@altlinux.org> 1.0.1-alt2
+- Fixed FTBFS.
+
 * Thu May 29 2026 Timofei Fedotov <sovtouch@altlinux.org> 1.0.1-alt1
 - Initial build for ALT Sisyphus.

@@ -3,7 +3,7 @@
 %def_without check
 
 Name: ibus-typing-booster
-Version: 2.31.4
+Version: 2.31.6
 Release: alt1
 
 Summary: Intelligent typing completion input method for IBus
@@ -119,6 +119,9 @@ fi
 %_datadir/applications/emoji-picker.desktop
 
 %changelog
+* Tue Dec 22 2026 Timofei Fedotov <sovtouch@altlinux.org> 2.31.6-alt1
+- Updated to 2.31.6.
+
 * Tue Nov 17 2026 Timofei Fedotov <sovtouch@altlinux.org> 2.31.4-alt1
 - Updated to 2.31.4.
 

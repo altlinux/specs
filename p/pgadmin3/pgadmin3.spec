@@ -3,7 +3,7 @@
 %def_with check
 
 Name: pgadmin3
-Version: 1.27.0
+Version: 1.27.1
 Release: alt1
 
 Summary: Graphical administration and development tool for PostgreSQL
@@ -107,5 +107,8 @@ ctest --test-dir %_cmake__builddir \
 %_datadir/pixmaps/pgadmin3.png
 
 %changelog
+* Tue Dec 22 2026 Timofei Fedotov <sovtouch@altlinux.org> 1.27.1-alt1
+- Updated to 1.27.1.
+
 * Tue Oct 20 2026 Timofei Fedotov <sovtouch@altlinux.org> 1.27.0-alt1
 - Initial build for ALT Sisyphus (Closes: #60633).

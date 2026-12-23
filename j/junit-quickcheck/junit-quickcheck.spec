@@ -4,7 +4,7 @@
 
 Name: junit-quickcheck
 Version: 1.0
-Release: alt1
+Release: alt2
 
 Summary: Property-based testing, JUnit-style
 License: MIT
@@ -109,6 +109,10 @@ done
 %mvn_package "com.pholser:junit-quickcheck-core" junit-quickcheck-core
 %mvn_package "com.pholser:junit-quickcheck-generators" junit-quickcheck-generators
 
+# Replace compiler plugins before adding test configuration to avoid duplicates
+%pom_remove_plugin :maven-compiler-plugin core
+%pom_remove_plugin :maven-compiler-plugin generators
+
 # Exclude tests incompatible with Java 17 module system, Mockito 5.x and updated dependencies
 %pom_xpath_inject "pom:build/pom:plugins" \
     "<plugin><groupId>org.apache.maven.plugins</groupId>\
@@ -156,5 +160,8 @@ done
 %files javadoc -f .mfiles-javadoc
 
 %changelog
+* Tue Dec 22 2026 Timofei Fedotov <sovtouch@altlinux.org> 1.0-alt2
+- Fixed FTBFS.
+
 * Thu Jun 11 2026 Timofei Fedotov <sovtouch@altlinux.org> 1.0-alt1
 - Initial build for ALT Sisyphus.
