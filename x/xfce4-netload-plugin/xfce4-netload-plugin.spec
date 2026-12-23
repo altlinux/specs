@@ -1,5 +1,5 @@
 Name: xfce4-netload-plugin
-Version: 1.5.0
+Version: 1.5.1
 Release: alt1
 
 Summary: Netload monitor plugin for the Xfce panel
@@ -14,7 +14,7 @@ Patch: %name-%version-%release.patch
 
 BuildRequires(pre): meson rpm-macros-meson >= 1.3.1-alt1
 BuildRequires: rpm-build-xfce4 xfce4-dev-tools
-BuildRequires: libxfce4util-devel libxfce4panel-gtk3-devel >= 4.16.0 libxfce4ui-gtk3-devel
+BuildRequires: libxfce4util-devel libxfce4panel-gtk3-devel >= 4.18.0 libxfce4ui-gtk3-devel
 BuildRequires: glib2-devel libgtk+3-devel
 
 Requires: xfce4-panel
@@ -46,6 +46,9 @@ Requires: xfce4-panel
 %_datadir/icons/hicolor/*/*/*
 
 %changelog
+* Wed Dec 23 2026 Mikhail Efremov <sem@altlinux.org> 1.5.1-alt1
+- Updated to 1.5.1.
+
 * Tue May 20 2025 Mikhail Efremov <sem@altlinux.org> 1.5.0-alt1
 - Fixed bogus date in changelog.
 - Switched to meson build.
