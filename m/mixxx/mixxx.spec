@@ -7,7 +7,7 @@
 %endif
 
 Name: mixxx
-Version: 2.6.0
+Version: 2.6.1
 Release: alt1
 
 Summary: Free digital DJ software
@@ -95,6 +95,9 @@ cmake --build "%_cmake__builddir" -j%__nprocs
 %_udevrulesdir/69-%name-usb-uaccess.rules
 
 %changelog
+* Wed Dec 23 2026 Leontiy Volodin <lvol@altlinux.org> 2.6.1-alt1
+- New version 2.6.1.
+
 * Tue Dec 22 2026 Leontiy Volodin <lvol@altlinux.org> 2.6.0-alt1
 - New version 2.6.0.
 - Updated requirement for libdjinterop version.
