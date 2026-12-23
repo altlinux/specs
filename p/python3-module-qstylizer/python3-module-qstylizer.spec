@@ -1,10 +1,11 @@
 %define _unpackaged_files_terminate_build 1
 %define pypi_name qstylizer
+%define mod_name qstylizer
 
 %def_with check
 
 Name: python3-module-%pypi_name
-Version: 0.2.4
+Version: 0.2.5
 Release: alt1
 
 Summary: Qt stylesheet generation utility for PyQt/PySide
@@ -16,30 +17,20 @@ Vcs: https://github.com/blambright/qstylizer
 BuildArch: noarch
 
 Source0: %name-%version.tar
-Source1: %pyproject_deps_config_name
+Patch0: %name-%version-alt.patch
 
-%pyproject_runtimedeps_metadata
-BuildRequires(pre): rpm-build-pyproject
-%pyproject_builddeps_build
-
-%if_with check
-%add_pyproject_deps_check_filter pytest-catchlog
-%pyproject_builddeps_metadata_extra test
-%pyproject_builddeps_check
-%endif
+%pyproject_configure_with_check_filter pytest-catchlog
+%pyproject_configure_pypi_package
+BuildRequires(pre): rpm-build-pyproject >= 0.3.0
 
 %description
 %summary.
 
 %prep
 %setup
+%autopatch -p1
 %pyproject_scm_init
-%pyproject_deps_resync_build
-%pyproject_deps_resync_metadata
-
-%if_with check
-%pyproject_deps_resync_check_pipreqfile requirements.txt
-%endif
+%pyproject_setup_deps
 
 %build
 %pyproject_build
@@ -51,11 +42,13 @@ BuildRequires(pre): rpm-build-pyproject
 %pyproject_run_pytest -vra
 
 %files
-%doc LICENSE.txt README.rst
-%python3_sitelibdir/%pypi_name/
+%python3_sitelibdir/%mod_name/
 %python3_sitelibdir/%{pyproject_distinfo %pypi_name}/
 
 %changelog
+* Wed Dec 23 2026 Anton Zhukharev <ancieg@altlinux.org> 0.2.5-alt1
+- Updated to 0.2.5.
+
 * Thu Nov 21 2024 Anton Vyatkin <toni@altlinux.org> 0.2.4-alt1
 - New version 0.2.4.
 
@@ -67,4 +60,3 @@ BuildRequires(pre): rpm-build-pyproject
 
 * Fri Oct 13 2023 Anton Zhukharev <ancieg@altlinux.org> 0.2.2-alt1
 - Built for ALT Sisyphus.
-
