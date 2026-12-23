@@ -1,6 +1,6 @@
 Name: xfce4-settings
 Version: 4.21.4
-Release: alt1
+Release: alt2
 Summary: Settings Manager for Xfce
 Summary (ru_RU.UTF-8): Менеджер настроек Xfce
 
@@ -75,6 +75,12 @@ mv -f merged_ru.po po/ru.po
 %find_lang %name
 install -pDm0755 %SOURCE1 %buildroot%_bindir/xfce4-fixkeyboard
 
+# These desktop files were renamed in xfce4-settings-4.21.3,
+# so create symlinks for backward compatibility.
+for dfname in display-settings keyboard-settings mouse-settings settings-manager; do
+	ln -s xfce4-"$dfname".desktop %buildroot%_desktopdir/xfce-"$dfname".desktop
+done
+
 %files -f %name.lang
 %doc README.md NEWS COPYING AUTHORS
 %_bindir/*
@@ -90,6 +96,9 @@ install -pDm0755 %SOURCE1 %buildroot%_bindir/xfce4-fixkeyboard
 %_iconsdir/*/*/*/*.*
 
 %changelog
+* Thu Dec 24 2026 Mikhail Efremov <sem@altlinux.org> 4.21.4-alt2
+- Created symlinks to desktop files for backward compatibility.
+
 * Thu Dec 17 2026 Mikhail Efremov <sem@altlinux.org> 4.21.4-alt1
 - Updated to 4.21.4.
 
