@@ -8,7 +8,7 @@
 
 Name: fex-emu
 Version: 2612.1
-Release: alt1
+Release: alt2
 
 Summary: A fast usermode x86 and x86-64 emulator for Arm64 Linux
 License: MIT
@@ -39,6 +39,14 @@ BuildRequires: python3-module-packaging python3-module-setuptools
 BuildRequires: qt6-base-devel qt6-declarative-devel
 
 Requires: curl squashfuse squashfs-tools erofs-utils
+
+# FEX CMake tunes the build for the BUILD host CPU unless the flags already
+# carry -mcpu/-mtune (TUNE_CPU logic in CMakeLists.txt): aarch64_fit_native
+# picks the build host CPU (Ampere1a on girar aarch64 builders) and the
+# emitted instructions (stlur etc., ARMv8.8/8.9) SIGILL on Cortex-A76-class
+# hosts (RK3588 etc.) at first guest code execution. -mcpu=generic skips the
+# host tuning; -march=armv8-a+crc is FEX's own generic CPU baseline.
+%add_optflags -mcpu=generic -march=armv8-a+crc
 
 %description
 FEX allows you to run x86 applications on ARM64 Linux devices, similar to
@@ -79,13 +87,16 @@ Documentation for FEX.
 # inside the package, so its install is dropped
 sed -i FEXCore/Source/CMakeLists.txt \
     -e '/install(TARGETS ${PROJECT_NAME}_shared LIBRARY/,/COMPONENT Libraries)/d'
+# erofsfuse lives in %_sbindir, which is absent from the default user PATH
+sed -i Source/Tools/FEXServer/SquashFS.cpp \
+    -e 's|argv\[0\] = EroFS ? "erofsfuse"|argv[0] = EroFS ? "%_sbindir/erofsfuse"|'
 
 %build
 export CC=clang
 export CXX=clang++
 
 %cmake \
-  -DCMAKE_BUILD_TYPE=Release \
+  -DCMAKE_BUILD_TYPE=RelWithDebInfo \
   -DUSE_LINKER=lld \
   -DENABLE_LTO=True \
   -DBUILD_TESTING=False \
@@ -125,5 +136,16 @@ if [ $1 -eq 0 ]; then
 fi
 
 %changelog
+* Wed Dec 23 2026 Nazarov Denis <nenderus@altlinux.org> 2612.1-alt2
+- Pin the CPU baseline (-mcpu=generic -march=armv8-a+crc): FEX CMake tunes
+  the build for the BUILD host CPU (aarch64_fit_native picks the build
+  host, e.g. Ampere1a on distro aarch64 builders), and the emitted
+  instructions (stlur etc.) SIGILL on Cortex-A76-class hosts (RK3588 etc.)
+  at first guest code execution.
+- FEXServer: exec erofsfuse by absolute path (%_sbindir) - it is absent
+  from the default user PATH, which broke the RootFS mount.
+- Keep RelWithDebInfo build type (same -O2 optimization as Release, keeps
+  debug info for crash forensics).
+
 * Tue Dec 15 2026 Nazarov Denis <nenderus@altlinux.org> 2612.1-alt1
 - Initial build for ALT Linux.
