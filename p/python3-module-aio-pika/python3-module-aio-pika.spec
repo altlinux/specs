@@ -6,7 +6,7 @@
 %def_without check
 
 Name: python3-module-%pypi_name
-Version: 10.2.6
+Version: 10.2.7
 Release: alt1
 
 Summary: AMQP 0.9 client designed for asyncio and humans
@@ -58,6 +58,9 @@ sed -i '/^version/s/= .*/= "%version"/' pyproject.toml
 %python3_sitelibdir/%{pyproject_distinfo %pypi_name}/
 
 %changelog
+* Wed Dec 23 2026 Anton Zhukharev <ancieg@altlinux.org> 10.2.7-alt1
+- Updated to 10.2.7.
+
 * Tue Dec 22 2026 Anton Zhukharev <ancieg@altlinux.org> 10.2.6-alt1
 - Updated to 10.2.6.
 
