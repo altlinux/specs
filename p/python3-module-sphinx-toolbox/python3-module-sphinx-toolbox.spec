@@ -4,7 +4,7 @@
 
 Name:    python3-module-%pypi_name
 Version: 4.5.0
-Release: alt1
+Release: alt2
 
 Summary: Box of handy tools for Sphinx
 License: MIT
@@ -20,12 +20,14 @@ BuildRequires: python3-module-whey
 BuildArch: noarch
 
 Source: %pypi_name-%version.tar
+Patch: python3-module-sphinx-toolbox-debian-python-3.15.patch
 
 %description
 %summary.
 
 %prep
 %setup -n %pypi_name-%version
+%patch -p1
 
 %build
 %pyproject_build
@@ -43,6 +45,9 @@ Source: %pypi_name-%version.tar
 %python3_sitelibdir/%{pyproject_distinfo sphinx-toolbox}
 
 %changelog
+* Wed Dec 23 2026 Gleb F-Malinovskiy <glebfm@altlinux.org> 4.5.0-alt2
+- Applied Debian patch to add support of Python 3.15.
+
 * Thu Dec 17 2026 Andrey Cherepanov <cas@altlinux.org> 4.5.0-alt1
 - New version.
 
