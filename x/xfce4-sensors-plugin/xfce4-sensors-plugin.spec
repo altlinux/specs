@@ -1,5 +1,5 @@
 Name: xfce4-sensors-plugin
-Version: 1.5.0
+Version: 1.5.1
 Release: alt1
 
 Summary: Sensors plugin for Xfce Desktop
@@ -21,16 +21,19 @@ Patch: %name-%version-%release.patch
 BuildRequires(pre): meson rpm-macros-meson >= 1.3.1-alt1
 BuildRequires: rpm-build-xfce4 xfce4-dev-tools
 BuildRequires: gcc-c++
-BuildRequires: libxfce4panel-gtk3-devel >= 4.16.0 libxfce4ui-gtk3-devel >= 4.16.0 libxfce4util-devel >= 4.17.2
+BuildRequires: libxfce4panel-gtk3-devel >= 4.18.0 libxfce4ui-gtk3-devel >= 4.18.0 libxfce4util-devel >= 4.18.0
 BuildRequires: hddtemp libsensors3-devel libnotify-devel
 %{?_enable_xnvctrl:BuildRequires: nvidia-settings-devel}
 
-Requires: xfce4-panel >= 4.17 hddtemp lm_sensors3
+Requires: xfce4-panel hddtemp lm_sensors3
 
 %define _unpackaged_files_terminate_build 1
 
 %description
-%name
+The sensors plugin allows to conveniently track the status of any sensor
+available in your system, including mainboard and processor sensors,
+harddisk sensors and ACPI. Visualization is available in three different
+ways. The package also delivers a stand-alone application.
 
 %prep
 %setup
@@ -64,6 +67,10 @@ Requires: xfce4-panel >= 4.17 hddtemp lm_sensors3
 %_man1dir/xfce4-sensors.1*
 
 %changelog
+* Wed Dec 23 2026 Mikhail Efremov <sem@altlinux.org> 1.5.1-alt1
+- Updated description.
+- Updated to 1.5.1.
+
 * Wed May 21 2025 Mikhail Efremov <sem@altlinux.org> 1.5.0-alt1
 - Switched to meson build.
 - Updated to 1.5.0.
