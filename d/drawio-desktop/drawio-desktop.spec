@@ -1,7 +1,7 @@
 %define appdir %_datadir/%name
 
 Name:    drawio-desktop
-Version: 32.8.0
+Version: 33.0.6
 Release: alt1
 
 Summary: Desktop application for draw.io diagrams
@@ -64,5 +64,8 @@ node --test src/test/*.test.js
 %_iconsdir/hicolor/256x256/apps/%name.png
 
 %changelog
+* Tue Dec 22 2026 Evgeniy Serov <scala@altlinux.org> 33.0.6-alt1
+- Updated to 33.0.6.
+
 * Tue Dec 08 2026 Evgeniy Serov <scala@altlinux.org> 32.8.0-alt1
 - Initial build for Sisyphus.
