@@ -2,7 +2,7 @@
 
 %define _name exercise-timer
 %define __name hiit
-%define ver_major 1.10
+%define ver_major 1.11
 %define beta %nil
 %define rdn_name xyz.safeworlds.%__name
 
@@ -67,6 +67,9 @@ built for the GNOME desktop using Libadwaita.
 
 
 %changelog
+* Wed Dec 23 2026 Yuri N. Sedunov <aris@altlinux.org> 1.11.0-alt1
+- 1.11.0
+
 * Sun May 31 2026 Yuri N. Sedunov <aris@altlinux.org> 1.10.0-alt1
 - 1.10.0
 
