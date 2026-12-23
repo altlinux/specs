@@ -1,7 +1,7 @@
 %define zabbix_user	zabbix
 %define zabbix_group	zabbix
 %define zabbix_home	/dev/null
-%define svnrev		c81e276e505
+%define svnrev		03cea9fa2bc
 
 %def_with pgsql
 %def_enable java
@@ -17,7 +17,7 @@
 %endif
 
 Name: zabbix
-Version: 8.0.0
+Version: 8.0.1
 Release: alt1
 Epoch: 1
 
@@ -545,13 +545,13 @@ find conf src/go/conf -type f -print0 | xargs -0 sed -i \
 	-e "s,/tmp/mysql.sock,%_localstatedir/mysql/mysql.sock,g" \
 	-e "s,Include=/usr/local/etc/zabbix_agentd.conf.d/,Include=%_sysconfdir/%name/zabbix_agentd.conf.d/,g" --
 
-%install
 # Generate *.mo files
 for pofile in `find ui/locale -type f -name '*.po'`
 do
     msgfmt --use-fuzzy -c -o ${pofile%%po}mo $pofile
 done
 
+%install
 export GOFLAGS="-mod=vendor"
 %makeinstall
 
@@ -582,8 +582,9 @@ install -m0640 src/go/conf/zabbix_agent2.d/plugins.d/*.conf %buildroot%_sysconfd
 %endif
 
 # frontends
-mv ui/locale/*.sh .
 cp -r ui %buildroot%webserver_webappsdir/%name/
+# Remove shell-scripts from web
+rm -f %buildroot%webserver_webappsdir/%name/ui/locale/*.sh
 
 # apache2 config
 install -pDm0644 sources/%name.conf %buildroot%_sysconfdir/httpd2/conf/addon.d/A.%name.conf
@@ -645,10 +646,10 @@ cat src/zabbix_java/settings.sh | sed \
 %endif
 
 # ChangeLog
-bzip2 ChangeLog
+xz -k ChangeLog
 
-# remove Makefile* files from database/*
-find ./database/postgresql  -name 'Makefile*' -exec rm '{}' ';'
+# remove Makefile and Makefile.in files from database/*
+find ./database/postgresql -name "Makefile" -delete -or -name "Makefile.in" -delete
 
 %pre common
 /usr/sbin/groupadd -r -f %zabbix_group ||:
@@ -779,7 +780,7 @@ fi
 
 %if_with pgsql
 %files common-database-pgsql
-%doc database/postgresql/*.sql database/postgresql/timescaledb
+%doc database/postgresql/*
 %endif
 
 %files server-common
@@ -792,14 +793,13 @@ fi
 %files server-mysql
 %_sbindir/%{name}_mysql
 %_initdir/%{name}_mysql
-%_unitdir/*mysql*
+%_unitdir/%{name}_mysql.service
 
 %if_with pgsql
 %files server-pgsql
 %_sbindir/%{name}_pgsql
 %_initdir/%{name}_pgsql
-%_unitdir/*pgsql*
-%exclude %_unitdir/*proxy_pgsql*
+%_unitdir/%{name}_pgsql.service
 %endif
 
 %files proxy-common
@@ -809,23 +809,20 @@ fi
 %files proxy
 %_sbindir/%{name}_proxy
 %_initdir/%{name}_proxy
-%_unitdir/*proxy*
-%if_with pgsql
-%exclude %_unitdir/*proxy_pgsql*
-%endif
+%_unitdir/%{name}_proxy.service
 
 %if_with pgsql
 %files proxy-pgsql
 %_sbindir/%{name}_proxy_pgsql
 %_initdir/%{name}_proxy_pgsql
-%_unitdir/*proxy_pgsql*
+%_unitdir/%{name}_proxy_pgsql.service
 %endif
 
 %if_enabled java
 %files java-gateway
 %_sbindir/%{name}_java_gateway
 %_initdir/%{name}_java_gateway
-%_unitdir/*java_gateway*
+%_unitdir/%{name}_java_gateway.service
 %config(noreplace) %attr(0640,root,%zabbix_group) %_sysconfdir/%name/%{name}_java_gateway.conf
 %config(noreplace) %attr(0640,root,%zabbix_group) %_sysconfdir/%name/%{name}_java_gateway_logback.xml
 %_javadir/*
@@ -835,7 +832,7 @@ fi
 %config(noreplace) %attr(0640,root,%zabbix_group) %_sysconfdir/%name/%{name}_agentd.conf
 %dir %attr(0750,root,%zabbix_group) %_sysconfdir/%name/zabbix_agentd.conf.d
 %_initdir/%{name}_agentd
-%_unitdir/*agentd*
+%_unitdir/%{name}_agentd.service
 %_sbindir/%{name}_agentd
 %_bindir/%{name}_sender
 %_man8dir/%{name}_agentd.*
@@ -848,7 +845,7 @@ fi
 %dir %attr(0750,root,%zabbix_group) %_sysconfdir/%name/zabbix_agent2.conf.d/plugins.d
 %config(noreplace) %attr(0640,root,%zabbix_group) %_sysconfdir/%name/zabbix_agent2.conf.d/plugins.d/*
 %_initdir/%{name}_agent2
-%_unitdir/*agent2*
+%_unitdir/%{name}_agent2.service
 %_sbindir/%{name}_agent2
 %_man8dir/%{name}_agent2.*
 %endif
@@ -857,7 +854,7 @@ fi
 %files web-service
 %config(noreplace) %attr(0640,root,%zabbix_group) %_sysconfdir/%name/%{name}_web_service.conf
 %_initdir/%{name}_web_service
-%_unitdir/*_web_service*
+%_unitdir/%{name}_web_service.service
 %_sbindir/%{name}_web_service
 %_man8dir/%{name}_web_service.*
 %endif
@@ -867,7 +864,7 @@ fi
 
 %files phpfrontend-engine
 %webserver_webappsdir/%name
-%doc add_new_language.sh make_mo.sh update_po.sh
+%doc ui/locale/*.sh
 
 %files phpfrontend-php8.2
 %files phpfrontend-php8.3
@@ -891,7 +888,7 @@ fi
 %files phpfrontend-nginx-php8.5-fpm-fcgi
 
 %files doc
-%doc AUTHORS NEWS README INSTALL ChangeLog.bz2
+%doc AUTHORS NEWS README INSTALL ChangeLog.xz
 
 %files contrib
 %doc misc/snmptrap/*
@@ -900,6 +897,9 @@ fi
 %_includedir/%name
 
 %changelog
+* Wed Dec 23 2026 Alexei Takaseev <taf@altlinux.org> 1:8.0.1-alt1
+- 8.0.1
+
 * Thu Nov 05 2026 Alexei Takaseev <taf@altlinux.org> 1:8.0.0-alt1
 - 8.0.0
 

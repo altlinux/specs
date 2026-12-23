@@ -1,7 +1,7 @@
 %define zabbix_group    zabbix
 
 Name:   zabbix-agent2-plugin-mssql
-Version: 8.0.0
+Version: 8.0.1
 Release: alt1
 
 Summary: Provides native Zabbix solution for monitoring MS-SQL
@@ -42,6 +42,9 @@ mv mssql.conf %{buildroot}%{_sysconfdir}/zabbix/zabbix_agent2.conf.d/plugins.d
 %config(noreplace) %attr(0640,root,%zabbix_group) %_sysconfdir/zabbix/zabbix_agent2.conf.d/plugins.d/mssql.conf
 
 %changelog
+* Wed Dec 23 2026 Alexei Takaseev <taf@altlinux.org> 8.0.1-alt1
+- 8.0.1
+
 * Thu Nov 05 2026 Alexei Takaseev <taf@altlinux.org> 8.0.0-alt1
 - 8.0.0
 
