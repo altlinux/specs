@@ -1,5 +1,5 @@
 Name: fast_float
-Version: 9.0.1
+Version: 9.0.2
 Release: alt1
 
 Summary: Fast & exact implementation of C++ from_chars for float/double
@@ -59,6 +59,9 @@ fi
 %_datadir/cmake/FastFloat
 
 %changelog
+* Wed Dec 23 2026 Nazarov Denis <nenderus@altlinux.org> 9.0.2-alt1
+- New version 9.0.2.
+
 * Fri Dec 18 2026 Nazarov Denis <nenderus@altlinux.org> 9.0.1-alt1
 - New version 9.0.1.
 
