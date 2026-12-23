@@ -1,7 +1,7 @@
 %define _unpackaged_files_terminate_build 1
 
 Name: alt-packages
-Version: 0.7.1
+Version: 0.8.0
 Release: alt1
 
 Summary: ALT Packages - Alterator application for managing system packages and package repositories
@@ -30,13 +30,14 @@ BuildRequires: kf6-breeze-icons-devel
 BuildRequires: nlohmann-json-devel
 
 Requires: libqt6-quickcontrols2
-Requires: alterator-entry >= 0.4.13-alt1
-Requires: alterator-backend-packages >= 0.2.21-alt1
-Requires: alterator-backend-source >= 0.1.6-alt1
+Requires: alterator-entry >= 0.4.18-alt1
+Requires: alterator-backend-packages >= 0.2.24-alt1
+Requires: alterator-backend-source >= 0.1.7-alt2
 Requires: alterator-backend-categories
 Requires: alt-components >= 0.6.16
+Requires: alterator-backend-edition >= 0.4.4-alt1
 Requires: alterator-manager >= 0.1.25
-Requires: alterator-module-executor >= 0.1.29
+Requires: alterator-module-executor >= 0.1.36
 
 Provides: alterator-application-packages = %version-%release
 Obsoletes: alterator-application-packages < 0.3.3
@@ -67,6 +68,16 @@ and package repositories through apt and rpm.
 %_K6dbus_srv/*.service
 
 %changelog
+* Wed Nov 11 2026 Maria Alexeeva <alxvmr@altlinux.org> 0.8.0-alt1
+- Added:
+  + source filtering by the current edition.
+- Changed:
+  + reworked asynchronous signature checks;
+  + updated dependencies and translations.
+- Fixed:
+  + possible crash when loading the source list (thx shshnik);
+  + segmentation fault when switching sources during signature checks.
+
 * Wed Nov 11 2026 Maria Alexeeva <alxvmr@altlinux.org> 0.7.1-alt1
 - Changed (thx Oleg Chagaev):
   + reworked the additional repositories dialog;

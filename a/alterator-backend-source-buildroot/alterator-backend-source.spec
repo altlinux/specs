@@ -5,7 +5,7 @@
 
 Name: alterator-backend-source-buildroot
 Version: 0.1.7
-Release: alt1
+Release: alt2
 
 Summary: System software sources manager for Alterator
 License: GPLv2+
@@ -46,6 +46,7 @@ Requires: alterator-entry
 Requires: apt-query
 Requires: apt-source >= 0.1.2
 Requires: apt-alt-source = %EVR
+Requires: alt-sources-base
 
 %description -n %name_
 %summary.
@@ -164,6 +165,10 @@ fi
 
 
 %changelog
+* Fri Dec 18 2026 Maria Alexeeva <alxvmr@altlinux.org> 0.1.7-alt2
+- Add a dependency on the repository containing the default
+  sources, alt-sources-base.
+
 * Wed Dec 02 2026 Maria Alexeeva <alxvmr@altlinux.org> 0.1.7-alt1
 - Add compatibility with alterator-module-executor 0.1.36.
 

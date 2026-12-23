@@ -2,7 +2,7 @@
 %define short_name actl
 
 Name: alteratorctl
-Version: 0.5.0
+Version: 0.5.1
 Release: alt1
 
 Summary: CLI for alterator-explorer
@@ -22,13 +22,13 @@ Requires: alterator-backend-packages >= 0.2.24-alt1
 Requires: alterator-backend-component >= 0.3.7
 Requires: alterator-backend-images >= 0.1.0
 Requires: alterator-backend-browsing >= 0.1.0
-Requires: alterator-interface-edition >= 0.4.2
 Requires: alterator-interface-diag >= 0.1.5
 Requires: alterator-backend-systeminfo >= 0.4.3
 Requires: alterator-interface-service >= 0.2.1-alt2
-Requires: alterator-backend-source >= 0.1.6-alt1
-Requires: alt-components-base >= 0.10.16
+Requires: alterator-backend-source >= 0.1.7-alt2
 Requires: alterator-backend-images >= 0.1.1-alt1
+Requires: alterator-backend-edition >= 0.4.4
+Requires: alt-components-base >= 0.10.17
 Requires: libtomlc99 polkit libjson-glib
 
 Source0: %name-%version.tar
@@ -66,6 +66,15 @@ ln -s %_bindir/%name %buildroot%_bindir/%short_name
 %_datadir/fish/vendor_completions.d/%short_name.fish
 
 %changelog
+* Fri Dec 18 2026 Maria Alexeeva <alxvmr@altlinux.org> 0.5.1-alt1
+- Added filtering by the current edition to `sources list`, with a warning
+  about hidden active sources and an `--all` option to show all sources.
+- Fixed D-Bus interface checks before calling the Info method.
+- Fixed validation of integer service parameters and array indices
+  (thx Pavel Khromov).
+- Replaced alterator-interface-edition with alterator-backend-edition
+  (thx Pavel Khromov).
+
 * Mon Dec 14 2026 Pavel Khromov <hromovpi@altlinux.org> 0.5.0-alt1
 - Added the images module for listing container images by owner and displaying
   associated container details, with JSON output.

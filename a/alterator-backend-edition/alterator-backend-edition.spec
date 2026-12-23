@@ -2,7 +2,7 @@
 %define shortname edition
 
 Name: alterator-backend-%{shortname}
-Version: 0.4.3
+Version: 0.4.4
 Release: alt1
 
 Summary: Alterator backend for edition
@@ -78,6 +78,10 @@ if [ $1 = 0 ]; then
 fi
 
 %changelog
+* Tue Dec 22 2026 Maria Alexeeva <alxvmr@altlinux.org> 0.4.4-alt1
+- Fix handling of edition backend exit codes.
+- Add exit code descriptions to D-Bus interface documentation.
+
 * Mon Jul 20 2026 Maria Alexeeva <alxvmr@altlinux.org> 0.4.3-alt1
 - Fix (thx Ajrat Makhmutov):
   + edition resolution via dconf when VARIANT_ID does not match the

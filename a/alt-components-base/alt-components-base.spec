@@ -1,7 +1,7 @@
 %define _unpackaged_files_terminate_build 1
 
 Name: alt-components-base
-Version: 0.10.16
+Version: 0.10.17
 Release: alt1
 
 Summary: Base set of ALT Distributions components
@@ -15,7 +15,7 @@ Source0: %name-%version.tar
 
 BuildRequires: cmark
 BuildRequires: autoconf-common
-BuildRequires: alterator-entry >= 0.4.17
+BuildRequires: alterator-entry >= 0.4.18
 BuildRequires: python3-module-html5lib
 BuildRequires(pre): rpm-macros-alterator
 
@@ -183,6 +183,10 @@ install -v -p -m 755 -D scripts/alt-components-base-editions.sh %buildroot%_libe
 %_alterator_datadir/editions/edition_education
 
 %changelog
+* Mon Dec 14 2026 Maria Alexeeva <alxvmr@altlinux.org> 0.10.17-alt1
+- Add sources list for editions.
+- Add udev Group Policy support (thx Valentin Sokolov).
+
 * Fri Nov 20 2026 Maria Alexeeva <alxvmr@altlinux.org> 0.10.16-alt1
 - Add the Nextcloud container service component (thx Evgenii Sozonov).
 
