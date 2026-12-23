@@ -1,5 +1,7 @@
+%define xfce_min_vers 4.18.0
+
 Name: xfce4-eyes-plugin
-Version: 4.7.0
+Version: 4.7.1
 Release: alt1
 
 Summary: Eyes plugin for Xfce Desktop
@@ -14,9 +16,9 @@ Patch: %name-%version-%release.patch
 
 BuildRequires(pre): meson rpm-macros-meson >= 1.3.1-alt1
 BuildRequires(pre): rpm-build-xfce4 xfce4-dev-tools
-BuildRequires: libxfce4panel-gtk3-devel libxfce4ui-gtk3-devel libxfce4util-devel
+BuildRequires: libxfce4panel-gtk3-devel >= %xfce_min_vers libxfce4ui-gtk3-devel >= %xfce_min_vers libxfce4util-devel >= %xfce_min_vers
 
-Requires: xfce4-panel >= 4.16
+Requires: xfce4-panel >= %xfce_min_vers
 
 %define _unpackaged_files_terminate_build 1
 
@@ -44,6 +46,9 @@ Scary!
 %_iconsdir/hicolor/*/apps/*.png
 
 %changelog
+* Wed Dec 23 2026 Mikhail Efremov <sem@altlinux.org> 4.7.1-alt1
+- Updated to 4.7.1.
+
 * Mon May 19 2025 Mikhail Efremov <sem@altlinux.org> 4.7.0-alt1
 - Switched to meson build.
 - Updated to 4.7.0.
