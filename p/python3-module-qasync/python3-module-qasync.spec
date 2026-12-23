@@ -3,12 +3,12 @@
 %def_with check
 
 Name: python3-module-%module_name
-Version: 0.28.0
+Version: 0.29.1
 Release: alt1
 Summary: Python library for using asyncio in Qt-based applications
 License: BSD-2-Clause
 Group: Development/Python3
-Url: https://pypi.org/project/qasync
+URL: https://pypi.org/project/qasync
 VCS: https://github.com/CabbageDevelopment/qasync
 
 Source: %name-%version.tar
@@ -48,6 +48,9 @@ export QT_QPA_PLATFORM=offscreen
 %doc LICENSE
 
 %changelog
+* Wed Dec 23 2026 Alexander Makeenkov <amakeenk@altlinux.org> 0.29.1-alt1
+- Updated to version 0.29.1.
+
 * Sat Jun 13 2026 Alexander Makeenkov <amakeenk@altlinux.org> 0.28.0-alt1
 - Updated to version 0.28.0.
 
