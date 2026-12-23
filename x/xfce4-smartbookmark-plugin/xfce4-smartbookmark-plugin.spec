@@ -1,5 +1,5 @@
 Name: xfce4-smartbookmark-plugin
-Version: 0.6.0
+Version: 0.6.1
 Release: alt1
 
 Summary: Smart bookmarks for the Xfce panel
@@ -14,10 +14,10 @@ Patch: %name-%version-%release.patch
 
 BuildRequires(pre): meson rpm-macros-meson >= 1.3.1-alt1
 BuildRequires: rpm-build-xfce4 xfce4-dev-tools
-BuildRequires: libxfce4util-devel libxfce4panel-gtk3-devel libxfce4ui-gtk3-devel
+BuildRequires: libxfce4util-devel libxfce4panel-gtk3-devel >= 4.18.0 libxfce4ui-gtk3-devel
 BuildRequires: libgtk+3-devel
 
-Requires: xfce4-panel >= 4.16
+Requires: xfce4-panel
 
 %define _unpackaged_files_terminate_build 1
 
@@ -44,6 +44,9 @@ directly to your browser and perform custom searches.
 %_datadir/xfce4/panel/plugins/*.desktop
 
 %changelog
+* Wed Dec 23 2026 Mikhail Efremov <sem@altlinux.org> 0.6.1-alt1
+- Updated to 0.6.1.
+
 * Wed May 21 2025 Mikhail Efremov <sem@altlinux.org> 0.6.0-alt1
 - Switched to meson build.
 - Updated to 0.6.0.
