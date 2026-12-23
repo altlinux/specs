@@ -4,7 +4,7 @@
 
 Name: links2
 Version: 2.30
-Release: alt2
+Release: alt3
 
 Summary: Lynx-like text and graphics WWW browser
 # actually GPLv2+ with OpenSSL exception, stupid SPDX doesn't grok that
@@ -106,6 +106,7 @@ cat <<__EOF__ >%buildroot%_desktopdir/%name.desktop
 [Desktop Entry]
 Type=Application
 Name=Links 2
+Icon=%name
 Exec=xlinks2
 Terminal=false
 Categories=Network;WebBrowser;
@@ -137,6 +138,9 @@ chmod +x %buildroot%_bindir/x%name
 # - consider system publicsuffix like debian
 
 %changelog
+* Wed Dec 23 2026 Andrew A. Vasilyev <andy@altlinux.org> 2.30-alt3
+- NMU: add icon to desktop (Closes: #56116)
+
 * Wed Aug 26 2026 Andrew A. Vasilyev <andy@altlinux.org> 2.30-alt2
 - NMU: fix FTBFS with gcc15
 
