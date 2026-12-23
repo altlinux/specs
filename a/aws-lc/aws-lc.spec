@@ -1,7 +1,7 @@
 %define sover 1
 
 Name: aws-lc
-Version: 5.18.0
+Version: 5.19.0
 Release: alt1
 
 Summary: General-purpose cryptographic library maintained by AWS
@@ -91,6 +91,9 @@ conflicts with system OpenSSL.
 %_libdir/ssl/
 
 %changelog
+* Wed Dec 23 2026 Vitaly Lipatov <lav@altlinux.ru> 5.19.0-alt1
+- new version 5.19.0
+
 * Thu Dec 17 2026 Vitaly Lipatov <lav@altlinux.ru> 5.18.0-alt1
 - new version 5.18.0
 
