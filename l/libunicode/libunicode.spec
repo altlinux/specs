@@ -3,7 +3,7 @@
 %def_with check
 
 Name: libunicode
-Version: 0.9.5
+Version: 0.10.0
 Release: alt1
 
 Summary: Modern C++20 Unicode library
@@ -12,6 +12,10 @@ Group: System/Libraries
 Url: https://github.com/contour-terminal/libunicode
 
 Source: %name-%version.tar
+
+# wget -c ftp://ftp.unicode.org/Public/18.0.0/idna/{IdnaMappingTable,IdnaTestV2}.txt
+Source1: IdnaMappingTable.txt
+Source2: IdnaTestV2.txt
 
 BuildRequires(pre): rpm-macros-cmake
 
@@ -47,10 +51,18 @@ The %{name}-tools package contains tools about %name.
 
 %prep
 %setup
+mkdir _ucd
+cp -v %SOURCE1 %SOURCE2 _ucd/
 
 %build
 %cmake \
+       -Wno-author \
+       -DLIBUNICODE_TOOLS=ON \
        -DLIBUNICODE_UCD_DIR=%_datadir/unicode/ucd \
+       -DLIBUNICODE_IDNA_DIR=_ucd \
+       -DLIBUNICODE_IDNA_MAPPING_TABLE_SHA256=a03b1eb38032268c696406a83f0972d6a815acd2c8d4151d42ec0fda70ffced1 \
+       -DLIBUNICODE_IDNA_TEST_SHA256=0236b75c5b20dfd857b3b5cf75509887959d6ab00d6c7bda9b7dc3df518c1fde \
+       -DLIBUNICODE_UCD_VERSION=%(rpm -q --qf '%%{version}' unicode-ucd) \
 %if_with check
        -DLIBUNICODE_TESTING=ON
 %else
@@ -79,6 +91,9 @@ The %{name}-tools package contains tools about %name.
 %_bindir/unicode-query
 
 %changelog
+* Wed Dec 23 2026 Nikolay Strelkov <snk@altlinux.org> 0.10.0-alt1
+- New version 0.10.0.
+
 * Thu Nov 05 2026 Nikolay Strelkov <snk@altlinux.org> 0.9.5-alt1
 - New version 0.9.5.
 
