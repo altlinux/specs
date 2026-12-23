@@ -1,8 +1,8 @@
 %def_enable libgtop
 
 Name: xfce4-systemload-plugin
-Version: 1.4.0
-Release: alt2
+Version: 1.4.1
+Release: alt1
 
 Summary: System load plugin for the Xfce panel
 Summary(ru_RU.UTF-8): Отображение использования ресурсов системы на панели Xfce
@@ -17,12 +17,12 @@ Patch: %name-%version-%release.patch
 
 BuildRequires(pre): meson rpm-macros-meson >= 1.3.1-alt1
 BuildRequires: rpm-build-xfce4 xfce4-dev-tools
-BuildRequires: libxfce4util-devel >= 4.17.2 libxfce4ui-gtk3-devel >= 4.16.0 libxfce4panel-gtk3-devel >= 4.16.0 libxfconf-devel >= 4.16.0
+BuildRequires: libxfce4util-devel libxfce4ui-gtk3-devel libxfce4panel-gtk3-devel >= 4.18.0 libxfconf-devel
 BuildRequires: gcc-c++
 BuildRequires: libX11-devel libgtk+3-devel libstartup-notification libupower-devel
 %{?_enable_libgtop:BuildRequires: libgtop-devel}
 
-Requires: xfce4-panel >= 4.17
+Requires: xfce4-panel
 
 %define _unpackaged_files_terminate_build 1
 
@@ -57,6 +57,9 @@ system uptime in the Xfce4 panel
 %_iconsdir/hicolor/*/apps/*.*
 
 %changelog
+* Wed Dec 23 2026 Mikhail Efremov <sem@altlinux.org> 1.4.1-alt1
+- Updated to 1.4.1.
+
 * Thu Nov 26 2026 Mikhail Efremov <sem@altlinux.org> 1.4.0-alt2
 - Updated Russian translation.
 - Added 'ms' and 's' strings to translation.
