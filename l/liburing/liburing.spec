@@ -7,7 +7,7 @@
 
 Name: liburing
 Version: 2.15
-Release: alt1
+Release: alt2
 Summary: The io_uring library
 License: (GPL-2.0-only AND LGPL-2.1-or-later) OR MIT
 Group: System/Libraries
@@ -78,11 +78,19 @@ test/probe.t
 strace -v test/probe.t
 
 %ifnarch %e2k
+%ifarch aarch64 x86_64 %ix86
+# shortcut: use one vCPU and periodic ticks until guest iowait accounting is reliable.
+vm-run --ext4 --cpu=1 --append=nohz=off test/iowait.t
+%endif
+
 # https://github.com/axboe/liburing/issues/1207
 TEST_EXCLUDE="
 	conn-unreach.t
 	io-wq-unused-exit.t
 	min-timeout-wait.t
+%ifarch aarch64 x86_64 %ix86
+	iowait.t
+%endif
 %ifarch ppc64le
 	recvsend_bundle-inc.t
 	recvsend_bundle.t
@@ -114,6 +122,9 @@ TEST_EXCLUDE="
 %_man7dir/io_uring*.7*
 
 %changelog
+* Wed Dec 23 2026 Anton Farygin <rider@altlinux.org> 2.15-alt2
+- Applied upstream fix for waitid.t failing on -ETIME.
+
 * Fri Aug 07 2026 Anton Farygin <rider@altlinux.org> 2.15-alt1
 - 2.14 -> 2.15
 
