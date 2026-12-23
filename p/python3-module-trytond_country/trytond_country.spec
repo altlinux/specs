@@ -2,7 +2,7 @@
 %define oname trytond_country
 
 Name: python3-module-%oname
-Version: 8.0.0
+Version: 8.2.0
 Release: alt1
 Summary: Tryton module with countries
 
@@ -50,6 +50,9 @@ This package contains tests for %oname.
 
 
 %changelog
+* Wed Dec 23 2026 Anton Vyatkin <toni@altlinux.org> 8.2.0-alt1
+- new version 8.2.0
+
 * Thu Apr 23 2026 Nikita Panov <nexxy@altlinux.org> 8.0.0-alt1
 - new version 8.0.0
 
