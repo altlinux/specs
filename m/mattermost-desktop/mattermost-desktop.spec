@@ -1,7 +1,7 @@
 %define appdir %_libdir/%name
 
 Name: mattermost-desktop
-Version: 6.4.2
+Version: 6.4.3
 Release: alt1
 
 Summary: Mattermost desktop client
@@ -88,6 +88,9 @@ install -Dpm0644 src/assets/linux/app_icon.png \
 %_iconsdir/hicolor/512x512/apps/%name.png
 
 %changelog
+* Mon Dec 21 2026 Evgeniy Serov <scala@altlinux.org> 6.4.3-alt1
+- Updated to 6.4.3.
+
 * Thu Dec 17 2026 Evgeniy Serov <scala@altlinux.org> 6.4.2-alt1
 - Updated to 6.4.2.
 
