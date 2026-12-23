@@ -1,5 +1,5 @@
 Name: mattermost-server
-Version: 12.2.0
+Version: 12.2.1
 Release: alt1
 
 Summary: Mattermost collaboration server
@@ -22,7 +22,7 @@ ExcludeArch: %ix86
 
 BuildRequires(pre): rpm-macros-systemd
 BuildRequires(pre): rpm-macros-nodejs
-BuildRequires: golang >= 1.27.4
+BuildRequires: golang >= 1.27.5
 BuildRequires: node24
 BuildRequires: npm24
 BuildRequires: node-sharp
@@ -96,6 +96,9 @@ install -Dpm0644 %SOURCE4 %buildroot%_sysusersdir/mattermost.conf
 %dir %attr(0750, mattermost, mattermost) %_sharedstatedir/mattermost
 
 %changelog
+* Mon Dec 21 2026 Evgeniy Serov <scala@altlinux.org> 12.2.1-alt1
+- Updated to 12.2.1.
+
 * Thu Dec 17 2026 Evgeniy Serov <scala@altlinux.org> 12.2.0-alt1
 - Updated to 12.2.0.
 - Removed prebuilt native binaries from vendored dependencies.
