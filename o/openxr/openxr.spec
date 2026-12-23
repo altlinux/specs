@@ -1,7 +1,7 @@
 %define _unpackaged_files_terminate_build 1
 
 Name: openxr
-Version: 1.1.63
+Version: 1.1.65
 Release: alt1
 
 Summary: An API for writing VR and AR software
@@ -102,6 +102,9 @@ rm -v %buildroot%_docdir/openxr/LICENSE
 %_pkgconfigdir/*.pc
 
 %changelog
+* Wed Dec 23 2026 Mikhail Tergoev <fidel@altlinux.org> 1.1.65-alt1
+- updated from 1.1.63 to 1.1.65
+
 * Fri Sep 18 2026 Mikhail Tergoev <fidel@altlinux.org> 1.1.63-alt1
 - 1.1.63
 
