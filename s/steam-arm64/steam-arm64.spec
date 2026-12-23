@@ -1,6 +1,6 @@
 Name: steam-arm64
 Version: 1.0.1
-Release: alt1
+Release: alt2
 
 Summary: Launcher for the native ARM64 Steam client
 License: MIT and ALT-Steam
@@ -26,6 +26,9 @@ Requires: bash
 Requires: bsdtar
 Requires: coreutils
 Requires: curl
+# client needs lsof to establish its IPC connection to steamwebhelper;
+# without it startup fails with "Unexpected Transport Error (0x3008)"
+Requires: lsof
 # client runtime libraries (NEEDED entries of the steamrtarm64 binaries)
 Requires: libGL
 Requires: libSDL3
@@ -88,6 +91,11 @@ done
 %_defaultdocdir/steam/*
 
 %changelog
+* Wed Dec 24 2026 Nazarov Denis <nenderus@altlinux.org> 1.0.1-alt2
+- Add lsof to Requires: the client needs it to establish the IPC
+  connection to steamwebhelper; without lsof startup fails with
+  "Unexpected Transport Error (0x3008)"
+
 * Sat Dec 12 2026 Nazarov Denis <nenderus@altlinux.org> 1.0.1-alt1
 - Update launcher to upstream v1.0.1: restore client restart handling
   lost in the initial packaging (relaunch by exit code 42 after an update)
