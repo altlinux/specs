@@ -1,5 +1,5 @@
 Name: python3-module-onvif-parsers
-Version: 3.5.0
+Version: 3.6.0
 Release: alt1
 
 Summary: Parsers for ONVIF events
@@ -43,6 +43,9 @@ BuildRequires(pre): rpm-build-pyproject
 %python3_sitelibdir/onvif_parsers-%version.dist-info
 
 %changelog
+* Wed Dec 23 2026 Sergey Bolshakov <sbolshakov@altlinux.org> 3.6.0-alt1
+- 3.6.0 released
+
 * Mon Dec 14 2026 Sergey Bolshakov <sbolshakov@altlinux.org> 3.5.0-alt1
 - 3.5.0 released
 
