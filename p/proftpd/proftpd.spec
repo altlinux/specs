@@ -1,11 +1,15 @@
 %define ver 1.3.9
+%define mod_proxy_ver 0.9.8
+%ifnarch %ix86
 %def_with mod_proxy
-%define mod_proxy_ver 0.9.5
+%else
+%def_without mod_proxy
+%endif
 %define git %nil
 
 Name: proftpd
 Version: %ver
-Release: alt5.f
+Release: alt6.g
 
 %define _libexecdir %{expand:%_libdir}
 # TODO
@@ -391,9 +395,11 @@ Module for generating a unique ID for each FTP session.
 Module which handles the IdentLookups configuration directive and IDENTD
 protocol lookups
 
+%if_with mod_proxy
 %description -n %name-mod_proxy
 The mod_proxy module for ProFTPD proxies FTP/FTPS connections, supporting both
 forward and reverse proxy configurations.
+%endif
 
 %description -n %name-devel
 ProFTPD development header files
@@ -775,6 +781,10 @@ fi
 %_controldir/%name
 
 %changelog
+* Wed Dec 23 2026 L.A. Kostis <lakostis@altlinux.ru> 1.3.9-alt6.g
+- 1.3.9g.
+- mod_proxy: update to 0.9.8 and disable build on %%ix86.
+
 * Wed Dec 09 2026 L.A. Kostis <lakostis@altlinux.ru> 1.3.9-alt5.f
 - 1.3.9f.
 
