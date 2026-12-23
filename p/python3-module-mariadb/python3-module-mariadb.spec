@@ -1,9 +1,12 @@
 %define _unpackaged_files_terminate_build 1
 %define pypi_name mariadb
-%define import_name mariadb
+%define mod_name mariadb
+
+# requires running mariadb dbms
+%def_without check
 
 Name: python3-module-%pypi_name
-Version: 1.1.14
+Version: 1.1.15
 Release: alt1
 
 Summary: MariaDB Connector/Python
@@ -13,12 +16,11 @@ Url: https://pypi.org/project/mariadb/
 Vcs: https://github.com/mariadb-corporation/mariadb-connector-python
 
 Source0: %name-%version.tar
-Source1: %pyproject_deps_config_name
 Patch0: %name-%version-alt.patch
 
-%pyproject_runtimedeps_metadata
-BuildRequires(pre): rpm-build-pyproject
-%pyproject_builddeps_build
+%pyproject_configure_without_autodiscovery
+%pyproject_configure_pypi_package
+BuildRequires(pre): rpm-build-pyproject >= 0.3.0
 BuildRequires: libmariadb-devel
 
 %description
@@ -30,8 +32,7 @@ client library for client server communication.
 %prep
 %setup
 %autopatch -p1
-%pyproject_deps_resync_build
-%pyproject_deps_resync_metadata
+%pyproject_setup_deps
 
 %build
 %pyproject_build
@@ -39,12 +40,17 @@ client library for client server communication.
 %install
 %pyproject_install
 
+%check
+%pyproject_run_unittest discover -v testing
+
 %files
-%doc CHANGELOG.md README.md
-%python3_sitelibdir/%import_name/
+%python3_sitelibdir/%mod_name/
 %python3_sitelibdir/%{pyproject_distinfo %pypi_name}/
 
 %changelog
+* Wed Dec 23 2026 Anton Zhukharev <ancieg@altlinux.org> 1.1.15-alt1
+- Updated to 1.1.15.
+
 * Tue Oct 28 2025 Anton Zhukharev <ancieg@altlinux.org> 1.1.14-alt1
 - Updated to 1.1.14.
 
@@ -72,4 +78,3 @@ client library for client server communication.
 
 * Sun Jun 18 2023 Anton Zhukharev <ancieg@altlinux.org> 1.1.6-alt1
 - Initial build for ALT Sisyphus.
-
