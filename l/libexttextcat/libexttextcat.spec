@@ -2,15 +2,15 @@
 %define _unpackaged_files_terminate_build 1
 
 Name: libexttextcat
-Version: 3.4.6
-Release: alt1.1
+Version: 3.4.9
+Release: alt1
 
 Summary: Text categorisation library
 License: BSD
 Group: Development/Other
-Url: https://wiki.documentfoundation.org/Libexttextcat
+URL: https://wiki.documentfoundation.org/Libexttextcat
+VCS: https://git.libreoffice.org/libexttextcat
 
-# git-vcs git://gerrit.libreoffice.org/libexttextcat
 Source: %name-%version.tar
 
 BuildRequires(pre): rpm-build-vala
@@ -73,6 +73,9 @@ mkdir -p m4
 %_bindir/*
 
 %changelog
+* Wed Dec 23 2026 Andrey Cherepanov <cas@altlinux.org> 3.4.9-alt1
+- New version.
+
 * Mon Aug 21 2023 Ivan A. Melnikov <iv@altlinux.org> 3.4.6-alt1.1
 - NMU: fix vapi packaging
   + put *.vapi file into devel subpackage, where it belongs

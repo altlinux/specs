@@ -51,7 +51,7 @@
 
 Name: libreoffice
 %define hversion 26.8
-%define urelease 3.1
+%define urelease 4.1
 Version: %hversion.%urelease
 Release: alt1
 %define uversion %version.%urelease
@@ -82,7 +82,7 @@ Source:	libreoffice-%version.tar.xz
 Source1: libreoffice-dictionaries-%version.tar.xz
 Source2: libreoffice-help-%version.tar.xz
 Source3: libreoffice-translations-%version.tar.xz
-Source4: libreoffice-%version-ru.tar
+#Source4: libreoffice-%version-ru.tar
 
 Source10: libreoffice-ext_sources-%version.tar
 Source200: key.gpg
@@ -476,7 +476,7 @@ Provides additional %{langname} translations and resources for %name. \
 %prep
 echo Direct build
 %setup -q -n libreoffice-%version -a10 -b1 -b2 -b3
-tar xf %SOURCE4 --strip-components=1 -C translations/source/ru
+#tar xf %SOURCE4 --strip-components=1 -C translations/source/ru
 
 ## FC apply patches
 #patch1 -p1
@@ -856,9 +856,9 @@ tar xf %SOURCE401 -C %buildroot%_iconsdir/hicolor/symbolic/apps
 
 # Fix shebang for python3
 find %buildroot%lodir -name "__init__.py" -size 0 -exec bash -c 'echo "#!/usr/bin/python3" > "$1"' _ {} \;
-find %buildroot%lodir -name \*.py > py.files
-cat py.files | xargs grep -l '^#!/usr/bin/python3' > py_with_shebang.files
-comm -23 <(sort py.files) <(sort py_with_shebang.files) | xargs subst '1i #!%__python3'
+find %buildroot%lodir -name \*.py | sort > py.files
+cat py.files | xargs grep -l '^#!/usr/bin/python3' | sort > py_with_shebang.files
+comm -23 py.files py_with_shebang.files | xargs subst '1i #!%__python3'
 
 %files
 %if_with java
@@ -934,11 +934,19 @@ comm -23 <(sort py.files) <(sort py_with_shebang.files) | xargs subst '1i #!%__p
 %_includedir/LibreOfficeKit
 
 %changelog
+* Wed Dec 23 2026 Andrey Cherepanov <cas@altlinux.org> 26.8.4.1-alt1
+- New version (fixes in 26.8.3.1 CVE-2026-101931, CVE-2026-126796).
+
 * Fri Nov 13 2026 Andrey Cherepanov <cas@altlinux.org> 26.8.3.1-alt1
 - New version.
 
 * Thu Oct 29 2026 Andrey Cherepanov <cas@altlinux.org> 26.8.2.2-alt1
-- New version.
+- New version (fixes: CVE-2026-101932, CVE-2026-100101, CVE-2026-101351,
+  CVE-2026-101352, CVE-2026-101353, CVE-2026-101892, CVE-2026-101929,
+  CVE-2026-101930, CVE-2026-101933, CVE-2026-104007, CVE-2026-104692,
+  CVE-2026-104920, CVE-2026-104933, CVE-2026-108169, CVE-2026-18563,
+  CVE-2026-84443, CVE-2026-97892, CVE-2026-97894, CVE-2026-97999,
+  CVE-2026-98100, CVE-2026-104815, CVE-2026-5202, CVE-2026-63271).
 
 * Sat Oct 24 2026 Andrey Cherepanov <cas@altlinux.org> 26.8.1.1-alt3
 - Fixed underlined after being added to the spelling dictionary (ALT #57049).
@@ -948,7 +956,8 @@ comm -23 <(sort py.files) <(sort py_with_shebang.files) | xargs subst '1i #!%__p
 
 * Tue Oct 13 2026 Andrey Cherepanov <cas@altlinux.org> 26.8.1.1-alt1
 - New version (fixes: CVE-2026-63266, CVE-2026-63267, CVE-2026-63268,
-  CVE-2026-63269, CVE-2026-63270, CVE-2026-63277).
+  CVE-2026-63269, CVE-2026-63270, CVE-2026-63277, CVE-2026-76181,
+  CVE-2026-18565, CVE-2026-84234, CVE-2026-87932).
 - Fixed Impress crash when scrolling through slides (ALT #60819).
 
 * Sun Sep 06 2026 Andrey Cherepanov <cas@altlinux.org> 26.8.0.3-alt1
