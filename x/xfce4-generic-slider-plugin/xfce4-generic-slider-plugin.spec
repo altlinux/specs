@@ -1,6 +1,7 @@
 %define _name xfce4-generic-slider
+%define xfce_min_vers 4.18.0
 Name: %_name-plugin
-Version: 1.1.0
+Version: 1.1.1
 Release: alt1
 
 Summary: A slider for adjusting the value passed to a command
@@ -15,7 +16,7 @@ Patch: %name-%version-%release.patch
 
 BuildRequires(pre): meson rpm-macros-meson >= 1.3.1-alt1
 BuildRequires: rpm-build-xfce4 xfce4-dev-tools
-BuildRequires: libxfce4util >= 4.16.0 libxfce4ui-gtk3-devel >= 4.16.0 libxfce4panel-gtk3-devel >= 4.16.0
+BuildRequires: libxfce4util >= %xfce_min_vers libxfce4ui-gtk3-devel >= %xfce_min_vers libxfce4panel-gtk3-devel >= %xfce_min_vers
 
 Requires: xfce4-panel
 
@@ -48,6 +49,9 @@ ln -s README.md README
 %_datadir/xfce4/panel/plugins/*.desktop
 
 %changelog
+* Wed Dec 23 2026 Mikhail Efremov <sem@altlinux.org> 1.1.1-alt1
+- Updated to 1.1.1.
+
 * Mon May 19 2025 Mikhail Efremov <sem@altlinux.org> 1.1.0-alt1
 - Switched to meson build.
 - Updated to 1.1.0.
