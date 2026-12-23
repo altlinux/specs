@@ -1,5 +1,5 @@
 Name: xfce4-time-out-plugin
-Version: 1.2.0
+Version: 1.2.1
 Release: alt1
 
 Summary: Timeout plugin for Xfce panel
@@ -13,10 +13,10 @@ Source: %name-%version.tar
 
 BuildRequires(pre): meson rpm-macros-meson >= 1.3.1-alt1
 BuildRequires: rpm-build-xfce4 xfce4-dev-tools
-BuildRequires: libxfce4util-devel libxfce4ui-gtk3-devel libxfce4panel-gtk3-devel >= 4.16.0
+BuildRequires: libxfce4util-devel libxfce4ui-gtk3-devel libxfce4panel-gtk3-devel >= 4.18.0
 BuildRequires: libX11-devel
 
-Requires: xfce4-panel >= 4.16
+Requires: xfce4-panel
 
 %define _unpackaged_files_terminate_build 1
 
@@ -50,6 +50,9 @@ exercising, cleaning up or whatever.
 %_iconsdir/hicolor/scalable/apps/*.svg
 
 %changelog
+* Wed Dec 23 2026 Mikhail Efremov <sem@altlinux.org> 1.2.1-alt1
+- Updated to 1.2.1.
+
 * Wed May 21 2025 Mikhail Efremov <sem@altlinux.org> 1.2.0-alt1
 - Switched to meson build.
 - Updated to 1.2.0.
