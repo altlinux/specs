@@ -1,5 +1,5 @@
 Name: xfce4-genmon-plugin
-Version: 4.3.0
+Version: 4.3.1
 Release: alt1
 
 Summary: Generic monitor plugin for the Xfce panel
@@ -14,7 +14,7 @@ Patch: %name-%version-%release.patch
 
 BuildRequires(pre): meson rpm-macros-meson >= 1.3.1-alt1
 BuildRequires: rpm-build-xfce4 xfce4-dev-tools
-BuildRequires: libxfce4util libxfce4panel-gtk3-devel >= 4.16.0 libxfce4ui-gtk3-devel libxfconf-devel
+BuildRequires: libxfce4util-devel libxfce4panel-gtk3-devel >= 4.18.0 libxfce4ui-gtk3-devel libxfconf-devel
 
 Requires: xfce4-panel
 
@@ -33,6 +33,9 @@ captures its output and displays it as a string into the panel.
 %meson
 %meson_build -v
 
+%check
+%meson_test
+
 %install
 %meson_install
 %find_lang %name
@@ -45,6 +48,11 @@ captures its output and displays it as a string into the panel.
 %_iconsdir/hicolor/*/apps/*
 
 %changelog
+* Wed Dec 23 2026 Mikhail Efremov <sem@altlinux.org> 4.3.1-alt1
+- Enabled tests.
+- Fixed BR.
+- Updated to 4.3.1.
+
 * Tue May 20 2025 Mikhail Efremov <sem@altlinux.org> 4.3.0-alt1
 - Switched to meson build.
 - Updated to 4.3.0.
