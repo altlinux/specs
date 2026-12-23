@@ -1,5 +1,5 @@
 Name: xfce4-taskmanager
-Version: 1.6.0
+Version: 1.6.1
 Release: alt1
 
 Summary: Taskmanager for Xfce Desktop
@@ -14,7 +14,7 @@ Patch: %name-%version-%release.patch
 
 BuildRequires(pre): meson
 BuildRequires: rpm-build-xfce4 xfce4-dev-tools
-BuildRequires: libxfce4ui-gtk3-devel >= 4.18.0 libxfconf-devel
+BuildRequires: libxfce4util-devel >= 4.18.0 libxfce4ui-gtk3-devel >= 4.18.0 libxfconf-devel
 BuildRequires: glib2-devel libXmu-devel
 BuildRequires: libgtk+3-devel libcairo-devel libwnck3-devel
 BuildRequires: libgio-devel
@@ -48,6 +48,9 @@ BuildRequires: libgio-devel
 %_iconsdir/hicolor/*/*/*.*
 
 %changelog
+* Wed Dec 23 2026 Mikhail Efremov <sem@altlinux.org> 1.6.1-alt1
+- Updated to 1.6.1.
+
 * Thu May 22 2025 Mikhail Efremov <sem@altlinux.org> 1.6.0-alt1
 - Switched to meson build.
 - Updated to 1.6.0.
