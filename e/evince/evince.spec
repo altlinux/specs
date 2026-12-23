@@ -18,7 +18,7 @@
 %def_disable debug
 
 Name: evince
-Version: %ver_major.6
+Version: %ver_major.7
 Release: alt1%beta
 
 Summary: A document viewer
@@ -231,6 +231,9 @@ using Evince library.
 
 
 %changelog
+* Wed Dec 23 2026 Yuri N. Sedunov <aris@altlinux.org> 48.7-alt1
+- 48.7
+
 * Tue Dec 15 2026 Yuri N. Sedunov <aris@altlinux.org> 48.6-alt1
 - 48.6 (fixed CVE-2026-115544)
 
