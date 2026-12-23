@@ -4,7 +4,7 @@
 %def_with check
 
 Name: luciole
-Version: 1.2.0
+Version: 1.3.0
 Release: alt1
 
 Summary: A smooth, native Wayland file manager
@@ -155,6 +155,9 @@ sed -i "s|assets/screenshots/||g" README.md
 %_datadir/zsh/site-functions/_luciole
 
 %changelog
+* Wed Dec 23 2026 Nikolay Strelkov <snk@altlinux.org> 1.3.0-alt1
+- New version 1.3.0.
+
 * Wed Dec 16 2026 Nikolay Strelkov <snk@altlinux.org> 1.2.0-alt1
 - New version 1.2.0.
 
