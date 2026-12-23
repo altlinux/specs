@@ -1,7 +1,7 @@
 %define soname 0
 
 Name: shader-slang
-Version: 2026.19
+Version: 2026.24.2
 Release: alt1
 
 Summary: Slang shading language compiler
@@ -69,9 +69,12 @@ sed -i 's|^        DESTINATION lib$|        DESTINATION %_lib|' \
     source/slang/CMakeLists.txt
 
 %build
+# The numeric version controls SONAMEs and plugin names. Keep the ALT ABI
+# names while exposing the release version through the compiler API.
 %cmake \
     -DCMAKE_BUILD_TYPE=Release \
-    -DSLANG_VERSION=%version \
+    -DSLANG_VERSION_NUMERIC=0.0.0 \
+    -DSLANG_VERSION_FULL=%version \
     -DSLANG_ENABLE_SLANGC=ON \
     -DSLANG_ENABLE_SLANGD=OFF \
     -DSLANG_ENABLE_SLANGI=OFF \
@@ -142,6 +145,10 @@ rm -v %buildroot%_libdir/libslang.so
 %_pkgconfigdir/*.pc
 
 %changelog
+* Wed Dec 23 2026 Vitaly Lipatov <lav@altlinux.ru> 2026.24.2-alt1
+- new version 2026.24.2
+- fix the version reported by slangc while preserving library SONAMEs.
+
 * Mon Oct 12 2026 Vitaly Lipatov <lav@altlinux.ru> 2026.19-alt1
 - new version 2026.19
 - Fix hash call with unordered_dense 5.
