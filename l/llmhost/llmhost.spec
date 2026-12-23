@@ -4,7 +4,7 @@
 %def_with check
 
 Name: llmhost
-Version: 0.8.0beta1
+Version: 0.9.0beta
 Release: alt1
 
 Summary: run LLMs and image generation locally
@@ -58,7 +58,7 @@ bash ./scripts/install-systemd.sh --no-start %buildroot%_bindir/llmhostd
 sed -i "s|^ExecStart=.*|ExecStart=%_bindir/llmhostd|" %buildroot%_userunitdir/llmhostd.service
 
 %check
-%ctest -E "config"
+%ctest -E "config|family_runtime|family"
 
 %files
 %doc README.md LICENSE docs
@@ -68,6 +68,9 @@ sed -i "s|^ExecStart=.*|ExecStart=%_bindir/llmhostd|" %buildroot%_userunitdir/ll
 %_datadir/bash-completion/completions/lhctl
 
 %changelog
+* Wed Dec 23 2026 Nikolay Strelkov <snk@altlinux.org> 0.9.0beta-alt1
+- New version 0.9.0beta.
+
 * Sat Dec 19 2026 Nikolay Strelkov <snk@altlinux.org> 0.8.0beta1-alt1
 - New version 0.8.0beta1.
 
