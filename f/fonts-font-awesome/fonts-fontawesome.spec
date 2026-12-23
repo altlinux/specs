@@ -6,7 +6,7 @@
 
 Name: fonts-font-awesome
 Version: 4.7.0
-Release: alt4
+Release: alt5
 Summary: Iconic font set, web files
 Group: System/Fonts/True type
 License: OFL-1.1 and MIT
@@ -51,6 +51,12 @@ This package contains OpenType font files which are typically used locally.
 %setup -q -n font-awesome-%version
 %autopatch -p1
 cp -p %SOURCE2 .
+
+# Keep the style sheets in sync with the subset fonts.
+sed -i '/^\.fa-intersex:before,/,/^}/d; /^\.fa-transgender-alt:before {/,/^}/d' css/font-awesome.css
+sed -i -E 's/\.fa-intersex:before,\.fa-transgender:before\{[^}]*\}//g; s/\.fa-transgender-alt:before\{[^}]*\}//g' css/font-awesome.min.css
+sed -i -E '/-(intersex|transgender|transgender-alt):/d' \
+    less/{icons,variables}.less scss/_{icons,variables}.scss
 
 %build
 cd fonts
@@ -109,6 +115,9 @@ ln -s %_datadir/fontconfig/conf.avail/%fontconf %buildroot%_sysconfdir/fonts/con
 
 
 %changelog
+* Wed Dec 23 2026 Sergey Konev <darisishe@altlinux.org> 4.7.0-alt5
+- Align the CSS, LESS and SCSS icon definitions with the packaged fonts.
+
 * Fri Dec 04 2026 Grant Makyan <karonus@altlinux.org> 4.7.0-alt4
 - Remove the selected icon mappings from all Font Awesome font formats.
 
