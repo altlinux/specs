@@ -4,7 +4,7 @@
 %filter_from_requires /^python3(gi.repository.Gio)/d
 
 Name: boxflat
-Version: 1.36.2
+Version: 1.37.2
 Release: alt1
 
 Summary: Boxflat for Moza Racing. Control your Moza gear settings!
@@ -56,6 +56,9 @@ mv -v %buildroot%_datadir/%name/%name %buildroot%python3_sitelibdir/
 %python3_sitelibdir/%name/
 
 %changelog
+* Wed Dec 23 2026 Mikhail Tergoev <fidel@altlinux.org> 1.37.2-alt1
+- updated from 1.36.2 to 1.37.2
+
 * Wed Aug 26 2026 Mikhail Tergoev <fidel@altlinux.org> 1.36.2-alt1
 - 1.36.2
 
