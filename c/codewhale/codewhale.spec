@@ -6,7 +6,7 @@
 %define zsh_completionsdir %_datadir/zsh/site-functions
 
 Name: codewhale
-Version: 0.10.5
+Version: 0.10.6
 Release: alt1
 
 Summary: Open-source coding agent for your terminal
@@ -55,12 +55,9 @@ mkdir -p %buildroot%bash_completionsdir
 mkdir -p %buildroot%fish_completionsdir
 mkdir -p %buildroot%zsh_completionsdir
 
-%buildroot%_bindir/codewhale completions bash \
-    > %buildroot%bash_completionsdir/codewhale
-%buildroot%_bindir/codewhale completions fish \
-    > %buildroot%fish_completionsdir/codewhale.fish
-%buildroot%_bindir/codewhale completions zsh \
-    > %buildroot%zsh_completionsdir/_codewhale
+%buildroot%_bindir/codewhale completions bash > %buildroot%bash_completionsdir/codewhale
+%buildroot%_bindir/codewhale completions fish > %buildroot%fish_completionsdir/codewhale.fish
+%buildroot%_bindir/codewhale completions zsh > %buildroot%zsh_completionsdir/_codewhale
 
 %files
 %_bindir/codewhale
@@ -69,6 +66,9 @@ mkdir -p %buildroot%zsh_completionsdir
 %zsh_completionsdir/_codewhale
 
 %changelog
+* Wed Dec 23 2026 Anton Zhukharev <ancieg@altlinux.org> 0.10.6-alt1
+- Updated to 0.10.6.
+
 * Fri Dec 11 2026 Anton Zhukharev <ancieg@altlinux.org> 0.10.5-alt1
 - Updated to 0.10.5.
 
