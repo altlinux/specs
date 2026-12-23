@@ -5,18 +5,17 @@
 %define soverhl 320
 
 Name: lib%oname
-Version: 2.2.0
-Release: alt3
+Version: 2.3.0
+Release: alt1
 
 Summary: Hierarchical Data Format 5 library
 License: BSD
 Group: System/Libraries
 
-Url: http://www.hdfgroup.org/HDF5/
+Url: https://www.hdfgroup.org/solutions/hdf5/
 VCS: https://github.com/HDFGroup/hdf5.git
 Source: %name-%version.tar
 Patch0: %name-alt-disable-rpath.patch
-Patch1: %name-alt-settings-link-libs.patch
 
 BuildRequires: gcc-c++
 BuildRequires: libssl-devel
@@ -87,7 +86,6 @@ This package contains tools for work with HDF5.
 # ALT: h5cc/h5c++ add -Wl,-rpath,%_libdir by default; RPATH to the standard
 # libdir is forbidden by verify-elf and breaks packages linking via h5cc.
 %patch0 -p1
-%patch1 -p1
 
 %ifarch %e2k
 # too many unsupported warning options
@@ -146,6 +144,9 @@ rm -rf %buildroot%_libdir/cmake/Modules/Findlibaec.cmake
 %_libdir/libhdf5.settings
 
 %changelog
+* Wed Dec 23 2026 Anton Farygin <rider@altlinux.org> 2.3.0-alt1
+- 2.2.0 -> 2.3.0
+
 * Thu Sep 03 2026 Anton Farygin <rider@altlinux.org> 2.2.0-alt3
 - libhdf5.settings: join Extra libraries with spaces instead of ";" (closes: 60389)
 
