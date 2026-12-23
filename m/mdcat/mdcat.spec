@@ -2,7 +2,7 @@
 %def_with check
 
 Name: mdcat
-Version: 2.20.2
+Version: 2.21.0
 Release: alt1
 Summary: cat for markdown
 License: MPL-2.0
@@ -13,6 +13,13 @@ VCS: https://github.com/BIRSAx2/mdcat
 Source: %name-%version.tar
 Source1: vendor.tar
 Patch: alt-default-pager-lessi.patch
+Patch1: i586-usize-overflow.patch
+
+%ifarch %ix86
+# Reduce LLVM memory consumption in 32-bit address space (merman-render)
+%define rust_codegen_units 64
+%define rust_debug "limited"
+%endif
 
 BuildRequires(pre): rpm-macros-rust
 BuildRequires: rpm-build-rust
@@ -32,7 +39,7 @@ Fancy cat for Markdown.
 
 %prep
 %setup -a1
-%patch -p1
+%autopatch -p1
 %rust_prep
 
 %build
@@ -84,6 +91,9 @@ install -Dm 0644 mdpick.fish %buildroot%_datadir/fish/vendor_completions.d/mdpic
 %_datadir/fish/vendor_completions.d/mdpick.fish
 
 %changelog
+* Wed Dec 23 2026 Alexander Makeenkov <amakeenk@altlinux.org> 2.21.0-alt1
+- Updated to version 2.21.0.
+
 * Wed Dec 09 2026 Alexander Makeenkov <amakeenk@altlinux.org> 2.20.2-alt1
 - Updated to version 2.20.2.
 
