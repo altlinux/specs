@@ -4,7 +4,7 @@
 %def_with check
 
 Name: nim
-Version: 2.4.0
+Version: 2.4.4
 Release: alt1
 
 Summary: Statically typed compiled systems programming language
@@ -110,7 +110,7 @@ bin/nim c --noNimblePath --skipUserCfg --skipParentCfg --hints:off koch
 ln -sf $(which nim) bin/nim
 %endif
 ./koch boot -d:release --skipUserCfg --skipParentCfg --hints:off
-./koch toolsnoexternal --skipUserCfg --skipParentCfg --hints:off
+./koch toolsnoexternal --path:"$PWD" --skipUserCfg --skipParentCfg --hints:off
 
 %install
 install -Dm755 bin/nim %buildroot%_bindir/nim
@@ -171,6 +171,9 @@ testament --targets:c pat tests/stdlib/tos.nim
 %_bindir/testament
 
 %changelog
+* Tue Dec 22 2026 Timofei Fedotov <sovtouch@altlinux.org> 2.4.4-alt1
+- Updated to 2.4.4.
+
 * Tue Nov 10 2026 Timofei Fedotov <sovtouch@altlinux.org> 2.4.0-alt1
 - Updated to 2.4.0.
 
