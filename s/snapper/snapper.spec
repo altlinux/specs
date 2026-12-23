@@ -1,16 +1,19 @@
 # systemd units for snapper
 %define snapper_svcs snapper-boot.service snapper-boot.timer snapper-cleanup.service snapper-cleanup.timer snapper-timeline.service snapper-timeline.timer snapperd.service
+%define snapper_backup_svcs snapper-backup.service snapper-backup.timer snapper-sync.service
 
 %define soname 8
+%define _unpackaged_files_terminate_build 1
 
 Name: snapper
-Version: 0.13.1
+Version: 0.13.2
 Group: System/Base
-Release: alt1
+Release: alt2
 Summary: Tool for filesystem snapshot management
 License: GPL-2.0-only
 Url: http://snapper.io
 Source0: %name-%version.tar
+Patch0: %name-alt.patch
 VCS: https://github.com/openSUSE/snapper
 
 BuildRequires: autoconf
@@ -37,6 +40,7 @@ BuildRequires: libe2fs-devel
 BuildRequires: libncurses-devel
 BuildRequires: libpam-devel
 BuildRequires: zlib-devel
+BuildRequires: libssl-devel
 Requires: lib%name%soname = %EVR
 Requires: diffutils
 
@@ -60,6 +64,7 @@ for filesystem snapshot management.
 
 %package -n snapper-backup
 Requires: snapper = %EVR
+Requires: jq
 Summary: A backup program for snapper
 Group: System/Base
 
@@ -108,9 +113,11 @@ A PAM module for calling snapper during user login and logout.
 
 %prep
 %setup
+%patch0 -p1
 # use libexecdir
 find -type f -exec sed -i -e "s|/usr/lib/snapper|%_libexecdir/%name|g" {} ';'
 sed -i -e "s|/usr/lib/systemd/system|%_unitdir|g"  data/Makefile.am
+sed -i 's/man:snbk(5)/man:snbk(8)/' data/backup.timer
 
 %build
 autoreconf -vfi
@@ -125,6 +132,8 @@ autoreconf -vfi
 %install
 %makeinstall_std
 install -Dpm0644 data/sysconfig.snapper %buildroot%_sysconfdir/sysconfig/%name
+# CmpDirs.cc uses private headers. Build it with -I. in the examples directory.
+install -Dpm0644 -t examples/c++-lib/snapper snapper/Compare.h snapper/FileUtils.h
 %find_lang %name
 find %buildroot -name '*.la' -print -delete
 rm -rf %buildroot%_sysconfdir/cron.hourly
@@ -144,6 +153,11 @@ make check
 %postun
 %systemd_postun_with_restart %snapper_svcs
 
+%post -n snapper-backup
+%systemd_post %snapper_backup_svcs
+
+%preun -n snapper-backup
+%systemd_preun %snapper_backup_svcs
 
 %files -f snapper.lang
 %doc AUTHORS COPYING
@@ -151,8 +165,13 @@ make check
 %_sbindir/mksubvolume
 %_sbindir/snapperd
 %config(noreplace) %_sysconfdir/logrotate.d/snapper
-%_unitdir/%{name}*
-%exclude %_unitdir/snapper-backup.*
+%_unitdir/snapper-boot.service
+%_unitdir/snapper-boot.timer
+%_unitdir/snapper-cleanup.service
+%_unitdir/snapper-cleanup.timer
+%_unitdir/snapper-timeline.service
+%_unitdir/snapper-timeline.timer
+%_unitdir/snapperd.service
 %_datadir/bash-completion/completions/snapper
 %_datadir/zsh/site-functions/_snapper
 %_datadir/dbus-1/system.d/org.opensuse.Snapper.conf
@@ -161,7 +180,6 @@ make check
 %_mandir/man8/mksubvolume.8*
 %_mandir/man8/snapperd.8*
 %_mandir/man5/snapper-configs.5*
-%dir %_libexecdir/%name
 %_libexecdir/%name/installation-helper
 %_libexecdir/%name/systemd-helper
 
@@ -174,17 +192,25 @@ make check
 
 %files -n snapper-backup
 %_sbindir/snbk
+%_sbindir/snapper-sync
 %dir %_sysconfdir/snapper/backup-configs
 %dir %_sysconfdir/snapper/certs
 %_datadir/bash-completion/completions/snbk
-%_unitdir/snapper-backup.*
+%_unitdir/snapper-backup.service
+%_unitdir/snapper-backup.timer
+%_unitdir/snapper-sync.service
+%_unitdir/snapper-boot.timer.d
+%_unitdir/snapper-timeline.timer.d
 %_man8dir/snbk.8*
+%_man8dir/snapper-sync.8*
 %_man5dir/snapper-backup-configs.5*
 
 
 %files -n lib%name-common
 %dir %_sysconfdir/%name
 %dir %_sysconfdir/%name/configs
+%dir %_libexecdir/%name
+%dir %_libexecdir/%name/plugins
 %dir %_datadir/%name
 %dir %_datadir/%name/config-templates
 %_datadir/%name/config-templates/default
@@ -194,7 +220,7 @@ make check
 
 %files devel
 %doc examples/c/*.c
-%doc examples/c++-lib/*.cc
+%doc examples/c++-lib/*.cc examples/c++-lib/snapper
 %_libdir/libsnapper.so
 %_includedir/%name/
 
@@ -204,6 +230,19 @@ make check
 %_mandir/man8/pam_snapper.8*
 
 %changelog
+* Wed Dec 23 2026 Anton Farygin <rider@altlinux.org> 0.13.2-alt2
+- fixed change detection for preserved mtimes and invalidated stale comparison lists
+- prevented snapperd from recreating deleted configuration files
+- validated all configuration keys before applying changes
+- fixed LIBSNAPPER_VERSION_AT_LEAST in the public header
+- packaged snapper-sync, its systemd files and man page in snapper-backup
+- added systemd scriptlets for snapper-backup and fixed the timer's man page reference
+- included the plugins directory in libsnapper-common
+- included the private headers for CmpDirs.cc in the examples directory
+
+* Tue Dec 22 2026 Anton Farygin <rider@altlinux.org> 0.13.2-alt1
+- 0.13.1 -> 0.13.2
+
 * Mon May 04 2026 Anton Farygin <rider@altlinux.org> 0.13.1-alt1
 - 0.13.0 -> 0.13.1
 
