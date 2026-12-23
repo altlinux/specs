@@ -1,6 +1,6 @@
 Name: xfce4-places-plugin
-Version: 1.9.0
-Release: alt3
+Version: 1.9.1
+Release: alt1
 
 Summary: This plugin is a menu with quick access to folders, documents, and removable media
 License: GPLv2+
@@ -14,7 +14,7 @@ Patch: %name-%version-%release.patch
 
 BuildRequires(pre): meson rpm-macros-meson >= 1.3.1-alt1
 BuildRequires(pre): rpm-build-xfce4 >= 0.6.0-alt1 xfce4-dev-tools
-BuildRequires: libxfce4panel-gtk3-devel libxfce4ui-gtk3-devel libxfce4util-devel
+BuildRequires: libxfce4panel-gtk3-devel >= 4.18.0 libxfce4ui-gtk3-devel libxfce4util-devel
 %if_xfce4_need_exo
 BuildRequires: libexo-gtk3-devel
 # libexo-gtk3 4.20.0-alt2 has backported patches
@@ -23,7 +23,7 @@ Requires: libexo-gtk3 >= 4.20.0-alt2
 BuildRequires: libxfconf-devel
 BuildRequires: libgio-devel libnotify-devel
 
-Requires: xfce4-panel >= 4.16
+Requires: xfce4-panel
 
 %define _unpackaged_files_terminate_build 1
 
@@ -59,6 +59,9 @@ so that it shares bookmarks with Thunar, Nautilus, the GNOME Panel, etc.
 %_datadir/xfce4/panel/plugins/*.desktop
 
 %changelog
+* Wed Dec 23 2026 Mikhail Efremov <sem@altlinux.org> 1.9.1-alt1
+- Updated to 1.9.1.
+
 * Sun Nov 15 2026 Mikhail Efremov <sem@altlinux.org> 1.9.0-alt3
 - Quote path passed to the file manager (closes: #61321).
 
