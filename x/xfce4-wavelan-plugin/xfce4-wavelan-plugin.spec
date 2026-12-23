@@ -1,5 +1,5 @@
 Name: xfce4-wavelan-plugin
-Version: 0.7.0
+Version: 0.7.1
 Release: alt1
 
 Summary: This Xfce panel plugin is used to display stats from a wireless LAN interface
@@ -13,7 +13,7 @@ Patch: %name-%version-%release.patch
 
 BuildRequires(pre): meson rpm-macros-meson >= 1.3.1-alt1
 BuildRequires(pre): rpm-build-xfce4 xfce4-dev-tools
-BuildRequires: libxfce4util-devel libxfce4panel-gtk3-devel >= 4.16.0 libxfce4ui-gtk3-devel
+BuildRequires: libxfce4util-devel libxfce4panel-gtk3-devel >= 4.18.0 libxfce4ui-gtk3-devel
 
 Requires: xfce4-panel
 
@@ -44,6 +44,9 @@ Network name (current SSID of the WaveLAN network).
 %_datadir/xfce4/panel/plugins/*.desktop
 
 %changelog
+* Thu Dec 24 2026 Mikhail Efremov <sem@altlinux.org> 0.7.1-alt1
+- Updated to 0.7.1.
+
 * Wed May 21 2025 Mikhail Efremov <sem@altlinux.org> 0.7.0-alt1
 - Switched to meson build.
 - Updated to 0.7.0.
