@@ -1,6 +1,6 @@
 Name: mate-panel
-Version: 1.28.6
-Release: alt3
+Version: 1.28.8
+Release: alt1
 Epoch: 2
 Summary: MATE Desktop panel and applets
 License: GPLv2+
@@ -88,6 +88,9 @@ find %buildroot%_libdir -name \*.la -delete
 %_datadir/gir-1.0/MatePanelApplet-4.0.gir
 
 %changelog
+* Wed Dec 23 2026 Valery Inozemtsev <shrek@altlinux.ru> 2:1.28.8-alt1
+- 1.28.8
+
 * Wed Oct 28 2026 Valery Zabrovsky <brow@altlinux.org> 2:1.28.6-alt3
 - panel-menu-items.c: Fall back to user name if real name is "Unknown".
 

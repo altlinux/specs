@@ -5,7 +5,7 @@
 %define _libexecdir %_prefix/libexec
 
 Name: mate-document-viewer
-Version: 1.28.7
+Version: 1.28.10
 Release: alt1
 Epoch: 1
 Summary: Document viewer
@@ -166,7 +166,7 @@ find %buildroot%_libdir -name \*.la -delete
 %exclude %_libdir/atril/3/backends/libxpsdocument.so*
 %exclude %_libdir/atril/3/backends/xpsdocument.atril-backend
 %endif
-%if_enabled xps
+%if_enabled epub
 %exclude %_libdir/atril/3/backends/libepubdocument.so*
 %exclude %_libdir/atril/3/backends/epubdocument.atril-backend
 %endif
@@ -213,8 +213,11 @@ find %buildroot%_libdir -name \*.la -delete
 %_datadir/gtk-doc/html/*
 
 %changelog
+* Wed Dec 23 2026 Valery Inozemtsev <shrek@altlinux.ru> 1:1.28.10-alt1
+- 1.28.10
+
 * Mon Sep 14 2026 Valery Inozemtsev <shrek@altlinux.ru> 1:1.28.7-alt1
-- 1.26.7
+- 1.28.7
 
 * Wed Jun 03 2026 Valery Inozemtsev <shrek@altlinux.ru> 1:1.28.6-alt1
 - 1.28.6

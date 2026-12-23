@@ -1,5 +1,5 @@
 Name: mate-desktop
-Version: 1.28.2
+Version: 1.28.3
 Release: alt1
 Epoch: 1
 Summary: Shared code for mate-panel, mate-session, mate-file-manager, etc
@@ -103,6 +103,9 @@ __EOF__
 %_datadir/gir-1.0/MateDesktop-2.0.gir
 
 %changelog
+* Wed Dec 23 2026 Valery Inozemtsev <shrek@altlinux.ru> 1:1.28.3-alt1
+- 1.28.3
+
 * Tue Mar 12 2024 Valery Inozemtsev <shrek@altlinux.ru> 1:1.28.2-alt1
 - 1.28.2
 
