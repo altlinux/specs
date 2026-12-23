@@ -6,7 +6,7 @@
 %endif
 
 Name: xfce4-calculator-plugin
-Version: 0.8.0
+Version: 0.8.1
 Release: alt1
 
 Summary: A calculator plugin for the Xfce panel
@@ -21,9 +21,9 @@ Patch: %name-%version-%release.patch
 
 BuildRequires(pre): meson rpm-macros-meson >= 1.3.1-alt1
 BuildRequires: rpm-build-xfce4 xfce4-dev-tools
-BuildRequires: libxfce4panel-gtk3-devel libxfce4ui-gtk3-devel libxfce4util-devel
+BuildRequires: libxfce4panel-gtk3-devel >= 4.18 libxfce4ui-gtk3-devel libxfce4util-devel
 
-Requires: xfce4-panel >= 4.16
+Requires: xfce4-panel >= 4.18
 
 %description
 Simple command line based calculator for the Xfce panel
@@ -51,6 +51,9 @@ Simple command line based calculator for the Xfce panel
 %_iconsdir/hicolor/*/apps/*
 
 %changelog
+* Wed Dec 23 2026 Mikhail Efremov <sem@altlinux.org> 0.8.1-alt1
+- Updated to 0.8.1.
+
 * Mon May 19 2025 Mikhail Efremov <sem@altlinux.org> 0.8.0-alt1
 - Switched to meson build.
 - Updated to 0.8.0.
