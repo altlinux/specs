@@ -2,7 +2,7 @@
 
 Name: pi
 Epoch:1 
-Version: 1.10.0
+Version: 1.11.0
 Release: alt1
 
 Summary: Terminal AI coding agent with read, bash, edit and write tools
@@ -17,6 +17,7 @@ Source2: %name-%version-ai-node_modules.tar
 Source3: %name-%version-coding-agent-node_modules.tar
 Source4: %name-%version-model-data.tar
 Source5: copy-production-tree.mjs
+Source6: %name-%version-chord-node_modules.tar
 # pi is managed by RPM: no online version check, no self-update.
 Patch0: pi-1.4.0-alt-disable-update-check.patch
 # The esbuild bundle is only for npm distribution; we ship the unbundled
@@ -36,6 +37,8 @@ BuildRequires: /proc
 Requires: node >= 22.19
 Requires: ripgrep
 Requires: fd
+Requires: git-core
+Requires: coreutils
 # chord (experimental plugin bundling) shells out to esbuild, but the shipped
 # dist excludes src/experimental (tsconfig.build.json), so nothing reaches it.
 # If upstream ships the experimental server again: Requires: esbuild and
@@ -46,6 +49,9 @@ Requires: fd
 # Image resize uses photon wasm and is optional.
 AutoReq: yes,nonodejs,nonodejs_native,nomono,nolua,nopython,nopython3,noshebang
 AutoProv: no
+
+# The example ships prebuilt JS and WASM. Only rebuilding it needs emcc.
+%add_findreq_skiplist %nodejs_sitelib/%name/examples/extensions/doom-overlay/doom/build.sh
 
 Provides: node-%name = %EVR
 Obsoletes: pi-coding-agent
@@ -60,7 +66,7 @@ tag and ships the production JavaScript tree plus vendored npm dependencies.
 It needs only a Node.js runtime at install time.
 
 %prep
-%setup -a1 -a2 -a3 -a4
+%setup -a1 -a2 -a3 -a4 -a6
 %patch0 -p1
 %patch1 -p1
 
@@ -105,6 +111,9 @@ node packages/coding-agent/dist/cli.js --help >/dev/null
 %nodejs_sitelib/%name/
 
 %changelog
+* Tue Dec 22 2026 Anton Farygin <rider@altlinux.org> 1:1.11.0-alt1
+- 1.10.0 -> 1.11.0
+
 * Sat Dec 12 2026 Anton Farygin <rider@altlinux.org> 1:1.10.0-alt1
 - 1.9.1 -> 1.10.0
 
