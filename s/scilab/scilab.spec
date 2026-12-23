@@ -10,7 +10,7 @@
 
 Name: scilab
 Version: 2027.0.0
-Release: alt2
+Release: alt3
 Epoch: 1
 
 Summary: Open source, cross-platform numerical computational package
@@ -237,6 +237,10 @@ xvfb-run -a -s '-screen 0 1280x1024x24' dbus-run-session -- \
 %_xdgmimedir/packages/scilab.xml
 
 %changelog
+* Wed Dec 23 2026 Ajrat Makhmutov <rauty@altlinux.org> 1:2027.0.0-alt3
+- Fix FTBFS with HDF5 1.14.3 on p11 by selecting the required API
+  versions explicitly when the headers default to the 1.8 API.
+
 * Tue Dec 15 2026 Ajrat Makhmutov <rauty@altlinux.org> 1:2027.0.0-alt2
 - Prefer the versioned Jakarta Activation 1.x JAR at build time.
 - Preserve user-supplied initial derivative sensitivities in the IDA solver.
