@@ -2,17 +2,18 @@
 %define pkgdocdir %_docdir/%name-%version
 
 Name: opensaml
-Version: 3.3.1
+Version: 3.3.2
 Release: alt1
 
 Summary: Security Assertion Markup Language library
 
 License: Apache-2.0
 Group: System/Libraries
-Url: https://wiki.shibboleth.net/confluence/display/OpenSAML/
-Vcs: https://git.shibboleth.net/git/cpp-opensaml.git
+URL: https://wiki.shibboleth.net/confluence/display/OpenSAML/
+VCS: https://codeberg.org/Shibboleth/cpp-opensaml
 
-Source: https://shibboleth.net/downloads/c++-opensaml/%version/%name-%version.tar.gz
+# Source-url: https://shibboleth.net/downloads/c++-opensaml/%version/%name-%version.tar.gz
+Source: %name-%version.tar
 
 BuildRequires: gcc-c++ doxygen boost-devel-headers liblog4shib-devel libxerces-c-devel >= 3.2 libxml-security-c-devel libxmltooling-devel
 
@@ -101,6 +102,10 @@ rm -f %buildroot/%_libdir/libsaml.la
 %_pkgconfigdir/opensaml.pc
 
 %changelog
+* Wed Dec 23 2026 Leontiy Volodin <lvol@altlinux.org> 3.3.2-alt1
+- New version 3.3.2.
+- Updated VCS tag.
+
 * Fri Mar 14 2025 Leontiy Volodin <lvol@altlinux.org> 3.3.1-alt1
 - New version 3.3.1.
 - Added vcs tag.
