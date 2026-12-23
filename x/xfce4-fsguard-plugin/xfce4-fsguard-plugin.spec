@@ -1,5 +1,5 @@
 Name: xfce4-fsguard-plugin
-Version: 1.2.0
+Version: 1.2.1
 Release: alt1
 
 Summary: Plugin checks the chosen mountpoint for free disk space
@@ -14,7 +14,7 @@ Patch: %name-%version-%release.patch
 
 BuildRequires(pre): meson rpm-macros-meson >= 1.3.1-alt1
 BuildRequires: rpm-build-xfce4 xfce4-dev-tools
-BuildRequires: libxfce4panel-gtk3-devel >= 4.16 libxfce4ui-gtk3-devel libxfce4util-devel
+BuildRequires: libxfce4panel-gtk3-devel >= 4.18.0 libxfce4ui-gtk3-devel libxfce4util-devel
 
 Requires: xfce4-panel
 
@@ -46,6 +46,9 @@ directory in the file manager.
 %_iconsdir/hicolor/*/*/*
 
 %changelog
+* Wed Dec 23 2026 Mikhail Efremov <sem@altlinux.org> 1.2.1-alt1
+- Updated to 1.2.1.
+
 * Mon May 19 2025 Mikhail Efremov <sem@altlinux.org> 1.2.0-alt1
 - Switched to meson build.
 - Updated to 1.2.0.
