@@ -1,5 +1,5 @@
 Name: xfce4-timer-plugin
-Version: 1.8.0
+Version: 1.8.1
 Release: alt1
 
 Summary: Timer plugin for Xfce
@@ -14,7 +14,7 @@ Patch: %name-%version-%release.patch
 
 BuildRequires(pre): meson rpm-macros-meson >= 1.3.1-alt1
 BuildRequires: rpm-build-xfce4 xfce4-dev-tools
-BuildRequires: libxfce4util-devel libxfce4ui-gtk3-devel libxfce4panel-gtk3-devel
+BuildRequires: libxfce4util-devel libxfce4ui-gtk3-devel libxfce4panel-gtk3-devel >= 4.18.0
 
 Requires: xfce4-panel
 
@@ -44,6 +44,9 @@ of them can be run at a time.
 %_iconsdir/hicolor/*/apps/*.*
 
 %changelog
+* Wed Dec 23 2026 Mikhail Efremov <sem@altlinux.org> 1.8.1-alt1
+- Updated to 1.8.1.
+
 * Wed May 21 2025 Mikhail Efremov <sem@altlinux.org> 1.8.0-alt1
 - Switched to meson build.
 - Updated to 1.8.0.
