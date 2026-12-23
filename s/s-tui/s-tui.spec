@@ -2,7 +2,7 @@
 %def_with check
 
 Name: s-tui
-Version: 1.5.0
+Version: 1.5.1
 Release: alt1
 Summary: Terminal-based CPU stress and monitoring utility
 Summary(ru_RU.UTF-8): Терминальная утилита для стресс-тестирования и мониторинга ЦП
@@ -65,6 +65,9 @@ s-tui — терминальный интерфейс для мониторин�
 %python3_sitelibdir_noarch/%{pyproject_distinfo %name}
 
 %changelog
+* Wed Dec 23 2026 Alexander Makeenkov <amakeenk@altlinux.org> 1.5.1-alt1
+- Updated to version 1.5.1.
+
 * Sun Aug 23 2026 Alexander Makeenkov <amakeenk@altlinux.org> 1.5.0-alt1
 - Updated to version 1.5.0.
 - Enabled the test suite during package build.
