@@ -2,7 +2,7 @@ Name: kernel-image-6.18
 Release: alt1
 %define kernel_src_version	6.18
 %define kernel_base_version	6.18
-%define kernel_sublevel	.70
+%define kernel_sublevel	.71
 %define kernel_extra_version	%nil
 %define kversion	%kernel_base_version%kernel_sublevel%kernel_extra_version
 %define kernel_latest	latest
@@ -617,6 +617,9 @@ check-pesign-helper
 %files checkinstall
 
 %changelog
+* Wed Dec 23 2026 Kernel Bot <kernelbot@altlinux.org> 6.18.71-alt1
+- v6.18.71 (2026-12-23).
+
 * Sun Dec 20 2026 Kernel Bot <kernelbot@altlinux.org> 6.18.70-alt1
 - v6.18.70 (2026-12-20).
 
