@@ -1,8 +1,8 @@
 %global _unpackaged_files_terminate_build 1
 
 Name: stork
-Version: 2.6.0
-Release: alt2
+Version: 2.7.0
+Release: alt1
 Summary: Monitoring and management dashboard for ISC Kea DHCP and BIND 9
 License: MPL-2.0
 Group: Monitoring
@@ -15,6 +15,7 @@ Source3: stork-agent.sysusers
 Patch0: %name-%version-alt-packaging.patch
 
 ExclusiveArch: %go_arches
+ExcludeArch: %ix86
 BuildRequires(pre): rpm-build-golang
 BuildRequires(pre): rpm-macros-systemd
 BuildRequires: golang python3-module-sphinx python3-module-sphinx_rtd_theme
@@ -154,6 +155,9 @@ backend/stork-agent register --help | grep -q 'default: 8381'
 %dir /usr/lib/%name-agent/hooks
 
 %changelog
+* Wed Dec 23 2026 Anton Farygin <rider@altlinux.org> 2.7.0-alt1
+- Update to v2.7.0.
+
 * Fri Dec 04 2026 Anton Farygin <rider@altlinux.org> 2.6.0-alt2
 - Fixed service setup, agent registration and 32-bit builds.
 - Added manual pages, web documentation and license notices.
