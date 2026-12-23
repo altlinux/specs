@@ -1,5 +1,5 @@
 Name: dxvk
-Version: 3.1.1
+Version: 3.2.1
 Release: alt1
 Summary: Vulkan-based implementation of D3D8, D3D9, D3D10 and D3D11 (DXVK Native)
 
@@ -55,6 +55,8 @@ Development headers and pkg-config files for DXVK Native.
 %install
 %meson_install
 rm %buildroot%_includedir/%name/{README.md,COPYING.MinGW-w64.txt}
+rm -r %buildroot%_includedir/libdisplay-info
+rm %buildroot%_libdir/libdisplay-info.a %buildroot%_libdir/pkgconfig/libdisplay-info.pc
 
 %files -n lib%name
 %doc LICENSE README.md dxvk.conf
@@ -67,5 +69,9 @@ rm %buildroot%_includedir/%name/{README.md,COPYING.MinGW-w64.txt}
 %_pkgconfigdir/%{name}-*.pc
 
 %changelog
+* Mon Dec 14 2026 Mikhail Tergoev <fidel@altlinux.org> 3.2.1-alt1
+- updated from 3.1.1 to 3.2.1
+- excluded internal libdisplay-info development files
+
 * Thu Nov 12 2026 Mikhail Tergoev <fidel@altlinux.org> 3.1.1-alt1
 - initial build for ALT Sisyphus
