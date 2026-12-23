@@ -2,7 +2,7 @@
 %define _unpackaged_files_terminate_build 1
 
 Name: libmpdclient
-Version: 2.27
+Version: 2.28
 Release: alt1
 
 Summary: MPD client library
@@ -63,6 +63,9 @@ Development documentation for %name.
 %_docdir/%name
 
 %changelog
+* Wed Dec 23 2026 Mikhail Tergoev <fidel@altlinux.org> 2.28-alt1
+- updated from 2.27 to 2.28
+
 * Fri Sep 18 2026 Mikhail Tergoev <fidel@altlinux.org> 2.27-alt1
 - Updated to upstream version 2.27.
 
