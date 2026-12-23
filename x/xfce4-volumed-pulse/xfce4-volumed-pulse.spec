@@ -1,5 +1,5 @@
 Name: xfce4-volumed-pulse
-Version: 0.3.0
+Version: 0.3.1
 Release: alt1
 
 Summary: Daemon to add additional functionality to the volume keys of the keyboard (for pulseaudio)
@@ -50,6 +50,9 @@ Fork of Xfce4-Volumed to use PulseAudio.
 %_bindir/%name
 
 %changelog
+* Wed Dec 23 2026 Mikhail Efremov <sem@altlinux.org> 0.3.1-alt1
+- Updated to 0.3.1.
+
 * Thu May 22 2025 Mikhail Efremov <sem@altlinux.org> 0.3.0-alt1
 - Switched to meson build.
 - Updated to 0.3.0.
