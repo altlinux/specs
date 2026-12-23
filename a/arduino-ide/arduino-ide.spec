@@ -1,17 +1,17 @@
 %define _unpackaged_files_terminate_build 1
-%define electron_version 42.10.1
+%define electron_version 45.3.3
 %define arduino_cli_version 1.5.1
 
 Name: arduino-ide
 Version: 2.3.10
-Release: alt4
+Release: alt5
 
 Summary: IDE for Arduino boards and compatible microcontroller platforms
 License: AGPL-3.0
 Group: Education
 Url: https://arduino.cc
 VCS: https://github.com/arduino/arduino-ide.git
-ExcludeArch: %ix86
+ExclusiveArch: %electron_arches
 
 Source0: %name-%version.tar
 Source1: %name-%version-predownloaded.tar
@@ -21,6 +21,7 @@ Patch1: system-electron-skip-theia-ffmpeg.patch
 Patch2: system-electron-drivelist-lazy-bindings.patch
 Patch3: system-electron-disable-node-pty-native.patch
 Patch4: system-native-node-modules.patch
+Patch5: %name-%version-alt-theia-socket-credentials.patch
 
 Requires: electron = %electron_version
 Requires: arduino-cli
@@ -33,6 +34,7 @@ Requires: node-parcel-watcher
 Requires: node-keytar
 Requires: node-native-keymap
 
+BuildRequires(pre): rpm-macros-electron
 BuildRequires: /proc
 BuildRequires: node
 BuildRequires: yarn
@@ -98,6 +100,9 @@ install -m644 -D %buildroot%_libdir/arduino-ide/resources/app/resources/icons/51
 %_iconsdir/arduino-ide.png
 
 %changelog
+* Thu Dec 10 2026 Grant Makyan <karonus@altlinux.org> 2.3.10-alt5
+- Update electron version to 45.3.3.
+
 * Fri Nov 13 2026 Grant Makyan <karonus@altlinux.org> 2.3.10-alt4
 - Show sketch windows even without ready-to-show on Wayland (Closes: 61380).
 
