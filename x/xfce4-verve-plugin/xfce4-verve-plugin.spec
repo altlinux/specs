@@ -1,6 +1,6 @@
 Name: xfce4-verve-plugin
-Version: 2.1.0
-Release: alt2
+Version: 2.1.1
+Release: alt1
 
 Summary: Command line plugin for Xfce Desktop
 License: GPLv2+
@@ -17,7 +17,7 @@ Provides: verve-plugin
 
 BuildRequires(pre): meson rpm-macros-meson >= 1.3.1-alt1
 BuildRequires(pre): rpm-build-xfce4 >= 0.6.0-alt1 xfce4-dev-tools
-BuildRequires: libxfce4util-devel libxfce4panel-gtk3-devel >= 4.16.0 libxfce4ui-gtk3-devel
+BuildRequires: libxfce4util-devel libxfce4panel-gtk3-devel >= 4.18.0 libxfce4ui-gtk3-devel
 BuildRequires: libpcre2-devel
 
 Requires: xfce4-panel
@@ -60,6 +60,9 @@ plugin for the Xfce panel. It supports several nice features, such as:
 %_datadir/xfce4/panel/plugins/*.desktop
 
 %changelog
+* Thu Dec 24 2026 Mikhail Efremov <sem@altlinux.org> 2.1.1-alt1
+- Updated to 2.1.1.
+
 * Tue Jan 20 2026 Mikhail Efremov <sem@altlinux.org> 2.1.0-alt2
 - Rebuilt with libxfce4ui-4.21.
 
