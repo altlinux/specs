@@ -1,6 +1,6 @@
 Name: xfce4-terminal
-Version: 1.2.0
-Release: alt1.1
+Version: 1.2.1
+Release: alt1
 
 Summary: Terminal emulator application for Xfce
 Summary (ru_RU.UTF-8): Эмулятор терминала для Xfce
@@ -24,6 +24,13 @@ BuildRequires: libxfce4util >= 4.16.0 libxfconf-devel >= 4.16.0 libxfce4ui-gtk3-
 BuildRequires: libpcre2-devel
 BuildRequires: docbook-dtds docbook-style-xsl libvte3-devel
 %{?_enable_wayland:Buildrequires: libgtk-layer-shell-devel}
+# libxfce4session-client library exists since xfce4-session-4.21.2-alt1, but we can't check
+# xfce4-session version: it don't installed in the build chroot.
+# So check xfce4-dev-tools verdion instead, if it >= 4.21.4 then
+# libxfce4session-client-devel should exist.
+%if "%(rpmevrcmp %_xfce4_get_devtools_version 4.21.4)" != "-1"
+BuildRequires: libxfce4session-client-devel
+%endif
 BuildRequires: xsltproc
 
 Requires: xfce4-common
@@ -75,6 +82,10 @@ __EOF__
 %_desktopdir/*
 
 %changelog
+* Wed Dec 23 2026 Mikhail Efremov <sem@altlinux.org> 1.2.1-alt1
+- Dropped obsoleted patch.
+- Updated to 1.2.1.
+
 * Tue Oct 13 2026 Vitaly Lipatov <lav@altlinux.ru> 1.2.0-alt1.1
 - NMU: fix build without gtk-layer-shell (wayland disabled): guard idle ids in finalize.
 
