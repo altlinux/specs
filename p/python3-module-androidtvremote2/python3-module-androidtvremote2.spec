@@ -2,7 +2,7 @@
 %define module_name androidtvremote2
 
 Name: python3-module-%module_name
-Version: 0.3.2
+Version: 0.3.3
 Release: alt1
 Summary: A Python library implementing the Android TV Remote protocol v2
 License: Apache-2.0
@@ -41,6 +41,9 @@ on most Android TV devices.
 %python3_sitelibdir/%{pyproject_distinfo %module_name}
 
 %changelog
+* Wed Dec 23 2026 Alexander Makeenkov <amakeenk@altlinux.org> 0.3.3-alt1
+- Updated to version 0.3.3.
+
 * Fri Sep 04 2026 Alexander Makeenkov <amakeenk@altlinux.org> 0.3.2-alt1
 - Updated to version 0.3.2.
 
