@@ -5,7 +5,7 @@
 
 Name: quodlibet
 Version: 4.7.0
-Release: alt0.dev0
+Release: alt1.dev0
 
 Summary: audio library tagger, manager, and player for GTK+
 Group: Sound
@@ -22,9 +22,9 @@ BuildArch: noarch
 
 Requires(pre): exfalso = %version-%release
 Requires: python3 >= 3.7
-# explicitly required gtk+3 and soup-2.4
+# explicitly required gtk+3 and soup-3.0
 Requires: typelib(Gtk) = 3.0
-Requires: typelib(Soup) = 2.4
+Requires: typelib(Soup) = 3.0
 Requires: gvfs dbus dconf
 Requires: python3-module-musicbrainzngs >= 0.6
 
@@ -104,6 +104,9 @@ subst "s|\('share', '\)appdata'|\1metainfo'|" gdist/appdata.py
 %python3_sitelibdir_noarch/%name-*-py*
 
 %changelog
+* Wed Dec 23 2026 Yuri N. Sedunov <aris@altlinux.org> 4.7.0-alt1.dev0
+- required 'typelib(Soup)=3.0'
+
 * Thu Mar 21 2024 Ildar Mulyukov <ildar@altlinux.ru> 4.7.0-alt0.dev0
 - new version
 - mask excessive dependency on raven (ALT #48073)
