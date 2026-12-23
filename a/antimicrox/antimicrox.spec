@@ -1,7 +1,7 @@
 %global appname io.github.antimicrox.antimicrox
 
 Name: antimicrox
-Version: 3.6.1
+Version: 3.6.2
 Release: alt1
 
 Summary: Graphical program used to map keyboard buttons and mouse controls to a gamepad
@@ -19,9 +19,8 @@ BuildRequires: extra-cmake-modules
 BuildRequires: libX11-devel
 BuildRequires: libXi-devel
 BuildRequires: libXtst-devel
-BuildRequires: qt5-base-devel
-BuildRequires: qt5-tools-devel
-BuildRequires: qt5-x11extras-devel
+BuildRequires: qt6-base-devel
+BuildRequires: qt6-tools-devel
 BuildRequires: libSDL2-devel
 BuildRequires: itstool
 BuildRequires: gettext-tools
@@ -39,7 +38,7 @@ AntiMicro which was inspired by QJoyPad but has additional features.
 %setup
 
 %build
-%cmake
+%cmake -DUSE_QT6_BY_DEFAULT=ON
 %cmake_build
 
 %install
@@ -68,6 +67,10 @@ rm -rv %buildroot%_iconsdir/breeze
 %_bindir/appstream-util validate-relax --nonet %buildroot%_datadir/metainfo/%appname.appdata.xml
 
 %changelog
+* Wed Dec 23 2026 Mikhail Tergoev <fidel@altlinux.org> 3.6.2-alt1
+- updated from 3.6.1 to 3.6.2
+- build with Qt6 instead of Qt5
+
 * Tue Jun 16 2026 Mikhail Tergoev <fidel@altlinux.org> 3.6.1-alt1
 - 3.6.1
 
