@@ -1,5 +1,7 @@
+%define xfce_min_vers 4.18.0
+
 Name: xfce4-cpufreq-plugin
-Version: 1.3.0
+Version: 1.3.1
 Release: alt1
 
 Summary: Show CPU freqency and governours plugin for the Xfce panel
@@ -13,11 +15,11 @@ Patch: %name-%version-%release.patch
 
 BuildRequires(pre): meson rpm-macros-meson >= 1.3.1-alt1
 BuildRequires: rpm-build-xfce4 xfce4-dev-tools
-BuildRequires: libxfce4panel-gtk3-devel >= 4.16.0 libxfce4ui-gtk3-devel >= 4.16.0 libxfce4util-devel >= 4.17.2
+BuildRequires: libxfce4panel-gtk3-devel >= %xfce_min_vers libxfce4ui-gtk3-devel >= %xfce_min_vers libxfce4util-devel >= %xfce_min_vers
 BuildRequires: gcc-c++
 BuildRequires: libgtk+3-devel
 
-Requires: xfce4-panel >= 4.17
+Requires: xfce4-panel >= %xfce_min_vers
 
 %define _unpackaged_files_terminate_build 1
 
@@ -48,6 +50,9 @@ to change any of these CPU settings.
 %_datadir/xfce4/panel/plugins/*.desktop
 
 %changelog
+* Wed Dec 23 2026 Mikhail Efremov <sem@altlinux.org> 1.3.1-alt1
+- Updated to 1.3.1.
+
 * Mon May 19 2025 Mikhail Efremov <sem@altlinux.org> 1.3.0-alt1
 - Switched to meson build.
 - Updated to 1.3.0.
