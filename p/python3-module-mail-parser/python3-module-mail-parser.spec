@@ -5,7 +5,7 @@
 %def_with check
 
 Name: python3-module-%pypi_name
-Version: 4.15.0
+Version: 4.16.0
 Release: alt1
 
 Summary: Improved wrapper for email standard library
@@ -49,6 +49,9 @@ you can use in your code. It's the key module of SpamScope.
 %python3_sitelibdir/%{pyproject_distinfo %pypi_name}/
 
 %changelog
+* Wed Dec 23 2026 Anton Zhukharev <ancieg@altlinux.org> 4.16.0-alt1
+- Updated to 4.16.0.
+
 * Wed Dec 16 2026 Anton Zhukharev <ancieg@altlinux.org> 4.15.0-alt1
 - Updated to 4.15.0 (fixes CVE-2026-129296, CVE-2026-129297, CVE-2026-129299,
   CVE-2026-129300).
