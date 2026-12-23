@@ -3,7 +3,7 @@
 %define rname kcm-howdy
 
 Name: %rname
-Version: 6.0.3
+Version: 6.0.4
 Release: alt1
 
 Summary: KDE Workspace 6 Howdy configuration module
@@ -34,16 +34,6 @@ BuildRequires: qt6-multimedia-devel
 BuildRequires: libopencv-devel
 BuildRequires: dlib-devel
 BuildRequires: libsystemd-devel
-
-# needed for dlib
-BuildRequires: libgif-devel
-BuildRequires: libsqlite3-devel
-BuildRequires: libavdevice-devel
-BuildRequires: libavfilter-devel
-BuildRequires: libswresample-devel
-BuildRequires: libswscale-devel
-BuildRequires: liblapack-devel
-BuildRequires: libopenblas-devel
 
 Requires: howdy
 
@@ -84,6 +74,9 @@ sed -i "s/^minimum-uid=.*/minimum-uid=$UID_MIN/" %module_config_file
 %_K6dbus_sys_srv/org.kde.kcontrol.kcmhowdy.service
 
 %changelog
+* Mon Dec 21 2026 Anton Golubev <golubevan@altlinux.org> 6.0.4-alt1
+- remove redundant dlib dependencies
+
 * Mon Dec 07 2026 Anton Golubev <golubevan@altlinux.org> 6.0.3-alt1
 - avoid using dlib::cv_image (ALT #61783) (tnx rider@)
 - hide KCM keys in the onboarding view (ALT #53628) (tnx rider@)
