@@ -1,5 +1,5 @@
 Name: xfce4-notes-plugin
-Version: 1.12.0
+Version: 1.12.1
 Release: alt1
 
 Summary: Sticky notes plugin for the Xfce panel
@@ -15,11 +15,13 @@ Patch: %name-%version-%release.patch
 
 BuildRequires(pre): meson rpm-macros-meson >= 1.3.1-alt1
 BuildRequires: rpm-build-xfce4 xfce4-dev-tools
-BuildRequires: libxfce4panel-gtk3-devel >= 4.16.0 libxfce4ui-gtk3-devel libxfconf-devel
+BuildRequires: libxfce4panel-gtk3-devel >= 4.18.0 libxfce4ui-gtk3-devel libxfconf-devel
 BuildRequires: libxfce4util-vala libxfce4panel-gtk3-vala libxfconf-vala libxfce4ui-gtk3-vala
 BuildRequires: libcairo-gobject-devel
 BuildRequires: libgtksourceview4-devel
 BuildRequires: vala
+
+Requires: xfce4-panel
 
 %define _unpackaged_files_terminate_build 1
 
@@ -52,6 +54,9 @@ BuildRequires: vala
 %_desktopdir/xfce4-notes.desktop
 
 %changelog
+* Wed Dec 23 2026 Mikhail Efremov <sem@altlinux.org> 1.12.1-alt1
+- Updated to 1.12.1.
+
 * Tue May 20 2025 Mikhail Efremov <sem@altlinux.org> 1.12.0-alt1
 - Switched to meson build.
 - Updated to 1.12.0.
