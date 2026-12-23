@@ -1,12 +1,12 @@
 %define _unpackaged_files_terminate_build 1
 
 %def_with libQgpsmm
-%define abiversion 32
+%define abiversion 33
 
 Name: gpsd
 Summary: Service daemon for mediating access to a GPS
-Version: 3.27.5
-Release: alt2
+Version: 3.28
+Release: alt1
 License: BSD-2-Clause
 Group: System/Servers
 Url: https://gpsd.gitlab.io/gpsd/index.html
@@ -283,6 +283,9 @@ install -p -m 0644 %name-%version/packaging/rpm/gpsd.sysconfig %buildroot/%_sysc
 %python3_sitelibdir/*.egg-info
 
 %changelog
+* Sat Dec 19 2026 Anton Farygin <rider@altlinux.org> 3.28-alt1
+- 3.27.5 -> 3.28
+
 * Thu Aug 20 2026 Anton Farygin <rider@altlinux.org> 3.27.5-alt2
 - Backported upstream fix for gpsprof:
   * escaped quotes, backticks, and newlines in gnuplot titles;

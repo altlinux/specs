@@ -6,7 +6,7 @@
 
 Name: waybar
 Version: 0.16.0
-Release: alt1
+Release: alt2
 
 Summary: Highly customizable Wayland bar for Sway and Wlroots based compositors
 License: MIT
@@ -18,6 +18,7 @@ Source: %name-%version.tar
 Patch0: 0001-Revert-hyprland-workspaces-range-find-lint-cleanup.patch
 Patch1: 0002-Install-missing-man-pages.patch
 Patch2: 0003-Fix-backlight-rounding-on-x87.patch
+Patch3: waybar-0.16.0-alt-limit-stream-drain.patch
 
 BuildRequires(pre): rpm-build-xdg
 
@@ -116,6 +117,9 @@ GPS module for Waybar.
 %_man5dir/waybar-gps.5.*
 
 %changelog
+* Wed Dec 23 2026 Anton Farygin <rider@altlinux.org> 0.16.0-alt2
+- Fixed main loop starvation on continuous command output that caused i586 test timeout.
+
 * Fri Nov 06 2026 Anton Zhukharev <ancieg@altlinux.org> 0.16.0-alt1
 - Updated to 0.16.0.
 
