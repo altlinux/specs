@@ -3,7 +3,7 @@
 %def_with check
 
 Name: python3-module-otbr-api
-Version: 3.1.0
+Version: 3.2.0
 Release: alt1
 Summary: Python API for the Open Thread Border Router
 License: MIT
@@ -47,6 +47,9 @@ Python package to interact with an OTBR via its REST API.
 %python3_sitelibdir/%{pyproject_distinfo %pypi_name}
 
 %changelog
+* Wed Dec 23 2026 Alexander Makeenkov <amakeenk@altlinux.org> 3.2.0-alt1
+- Updated to version 3.2.0.
+
 * Sun Oct 11 2026 Alexander Makeenkov <amakeenk@altlinux.org> 3.1.0-alt1
 - Updated to version 3.1.0.
 
