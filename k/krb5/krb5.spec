@@ -12,7 +12,7 @@
 %define _runstatedir /run
 
 Name: krb5
-Version: 1.22.3
+Version: 1.22.5
 Release: alt1
 
 %if_without bootstrap
@@ -523,6 +523,19 @@ fi
 # {{{ changelog
 
 %changelog
+* Wed Dec 23 2026 Ivan A. Melnikov <iv@altlinux.org> 1.22.5-alt1
+- 1.22.5
+- Fixes:
+  + CVE-2026-131917 Prevent a ping-pong denial of service attack against kadmind using the password change service
+  + CVE-2026-131918 Fix a KDC bug allowing clients to bypass the TGS checksum
+  + CVE-2026-137717 Prevent a stack exhaustion denial of service attack against the KDC involving a large number of padata requests
+  + CVE-2026-138338 Fix a loophole allowing a bypass of the account lockout mechanism
+  + CVE-2026-144713 Fix an auth_to_local matching bug that could allow impersonation by a rogue KDC in a connected realm
+  + CVE-2026-144714 Prevent a memory exhaustion denial of service attack against the KDC involving a large number of components in a cross-realm TGS name
+  + CVE-2026-144715 Fix a KDB bug allowing possible KDC or kadmind memory corruption when a database entry contains an oversized long-term key
+  + CVE-2026-144716 Fix a name matching issue in kadmind that could allow unauthorized access to the incremental propagation service
+  + CVE-2026-155441 Fix a kadmind regression in the 1.22.4 release that allows a password change request to trigger a free of an invalid pointer
+
 * Fri Nov 20 2026 Ivan A. Melnikov <iv@altlinux.org> 1.22.3-alt1
 - 1.22.3
 - Fixes:
