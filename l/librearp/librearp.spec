@@ -1,16 +1,17 @@
 Name: librearp
 Version: 2.5
-Release: alt1
+Release: alt3
 
 Summary: A pattern-based arpeggio generator
 License: GPLv3
 Group: Sound
-Url: https://librearp.gitlab.io/
+URL: https://librearp.gitlab.io/
+VCS: https://gitlab.com/LibreArp/LibreArp.git
 
-ExcludeArch: ppc64le
+ExcludeArch: %ix86
 
 Source0: %name-%version-%release.tar
-Source1: juce.tar
+Source1: deps-%version-%release.tar
 
 BuildRequires: cmake gcc-c++
 BuildRequires: ladspa_sdk
@@ -50,16 +51,20 @@ mkdir -p %buildroot%_libdir/{lv2,vst3}
 cp -av %_cmake__builddir/LibreArp_artefacts/LV2/* %buildroot%_libdir/lv2/
 cp -av %_cmake__builddir/LibreArp_artefacts/VST3/* %buildroot%_libdir/vst3/
 
-%if 0
 %files -n lv2-librearp-plugin
 %doc LICENSE.* README.*
 %_libdir/lv2/*
-%endif
 
 %files -n vst3-librearp-plugin
 %doc LICENSE.* README.*
 %_libdir/vst3/*
 
 %changelog
+* Tue Dec 22 2026 Sergey Bolshakov <sbolshakov@altlinux.org> 2.5-alt3
+- built lv2 plugin
+
+* Thu May 22 2025 Sergey Bolshakov <sbolshakov@altlinux.org> 2.5-alt2
+- rebuilt with recent juce
+
 * Tue Jan 30 2024 Sergey Bolshakov <sbolshakov@altlinux.ru> 2.5-alt1
 - 2.5 released
