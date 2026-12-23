@@ -2,7 +2,7 @@
 %define module_name imap_tools
 
 Name: python3-module-%module_name
-Version: 1.16.0
+Version: 1.17.2
 Release: alt1
 Summary: High level lib for work with email by IMAP
 License: Apache-2.0
@@ -44,6 +44,9 @@ High level lib for work with email by IMAP:
 %doc LICENSE README.rst
 
 %changelog
+* Wed Dec 23 2026 Alexander Makeenkov <amakeenk@altlinux.org> 1.17.2-alt1
+- Updated to version 1.17.2.
+
 * Sun Oct 25 2026 Alexander Makeenkov <amakeenk@altlinux.org> 1.16.0-alt1
 - Updated to version 1.16.0.
 
