@@ -1,6 +1,6 @@
 Name:    gnucash-docs
-Version: 5.17
-Release: alt2
+Version: 5.18
+Release: alt1
 
 Summary: Documentation for the Gnucash
 
@@ -68,6 +68,9 @@ done
 %_datadir/doc/HTML/*/gnucash-*
 
 %changelog
+* Wed Dec 23 2026 Andrey Cherepanov <cas@altlinux.org> 5.18-alt1
+- New version.
+
 * Tue Dec 22 2026 Vitaly Lipatov <lav@altlinux.ru> 5.17-alt2
 - Install HTML documentation for KDE Help Center (closes: #49976).
 

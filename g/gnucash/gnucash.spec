@@ -5,7 +5,7 @@
 %def_with aqbanking
 
 Name: 	 gnucash
-Version: 5.17
+Version: 5.18
 Release: alt1
 
 Summary: GnuCash is an application to keep track of your finances
@@ -20,7 +20,7 @@ Packager: Andrey Cherepanov <cas@altlinux.org>
 Source:  %name-%version.tar
 Source1: gtest.tar
 Source2: %name.1
-# This source got from https://sourceforge.net/projects/gnucash/files/gnucash%20(stable)/4.6/gnucash-4.6.tar.bz2
+# This source got from wget --content-disposition 'https://sourceforge.net/projects/gnucash/files/gnucash%20%28stable%29/5.18/gnucash-5.18.tar.bz2/download'
 Source3: gnc-vcs-info.h
 Source4: ChangeLog
 Source5: %name-README.RU
@@ -223,6 +223,9 @@ rm -rf %buildroot%_datadir/guile/site/*/tests \
 %files quotes
 
 %changelog
+* Wed Dec 23 2026 Andrey Cherepanov <cas@altlinux.org> 5.18-alt1
+- New version.
+
 * Wed Sep 30 2026 Andrey Cherepanov <cas@altlinux.org> 5.17-alt1
 - New version.
 
