@@ -1,7 +1,7 @@
 %def_enable extras
 
 Name: vkd3d-proton
-Version: 3.1
+Version: 3.2
 Release: alt1
 
 Summary: Fork of VKD3D, which aims at implementing the full Direct3D 12 API on top of Vulkan
@@ -95,5 +95,8 @@ done
 %endif
 
 %changelog
+* Wed Dec 23 2026 Mikhail Tergoev <fidel@altlinux.org> 3.2-alt1
+- updated from 3.1 to 3.2
+
 * Thu Nov 12 2026 Mikhail Tergoev <fidel@altlinux.org> 3.1-alt1
 - initial build for ALT Sisyphus
