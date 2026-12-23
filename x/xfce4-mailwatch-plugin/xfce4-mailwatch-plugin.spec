@@ -1,6 +1,6 @@
 Name: xfce4-mailwatch-plugin
-Version: 1.4.0
-Release: alt2
+Version: 1.4.1
+Release: alt1
 
 Summary: The Xfce4 Mailwatch Plugin is a multi-protocol, multi-mailbox mail watcher
 Summary(ru_RU.UTF8): Многопротокольный апплет для проверки нескольких почтовых ящиков для Xfce4
@@ -15,11 +15,13 @@ Patch: %name-%version-%release.patch
 
 BuildRequires(pre): meson rpm-macros-meson >= 1.3.1-alt1
 BuildRequires(pre): rpm-build-xfce4 >= 0.6.0-alt1 xfce4-dev-tools
-BuildRequires: libxfce4panel-gtk3-devel libxfce4ui-gtk3-devel libxfce4util-devel
+BuildRequires: libxfce4panel-gtk3-devel >= 4.18.0 libxfce4ui-gtk3-devel libxfce4util-devel
 %if_xfce4_need_exo
 BuildRequires: libexo-gtk3-devel
 %endif
 BuildRequires: libgnutls-devel libgcrypt-devel
+
+Requires: xfce4-panel
 
 %define _unpackaged_files_terminate_build 1
 
@@ -44,7 +46,6 @@ Currently, the protocols supported are:
 
 %meson_build -v
 
-
 %install
 %meson_install
 %find_lang %name
@@ -57,6 +58,9 @@ Currently, the protocols supported are:
 %_datadir/xfce4/panel/plugins/*.desktop
 
 %changelog
+* Wed Dec 23 2026 Mikhail Efremov <sem@altlinux.org> 1.4.1-alt1
+- Updated to 1.4.1.
+
 * Tue Jan 20 2026 Mikhail Efremov <sem@altlinux.org> 1.4.0-alt2
 - Rebuilt with libxfce4ui-4.21.
 
