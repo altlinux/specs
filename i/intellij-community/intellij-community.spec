@@ -1,7 +1,6 @@
 %define _unpackaged_files_terminate_build 1
-%define idea_build 263.7307.353
-%define pycharm_build 263.7307.351
-%define pycharm_version 2026.3.0.2
+%define idea_build 263.8311.190
+%define pycharm_build 263.8311.194
 
 %ifarch aarch64
 %define idea_arch aarch64
@@ -20,7 +19,7 @@
 %endif
 
 Name: intellij-community
-Version: 2026.3.0.1
+Version: 2026.3.1
 Release: alt1
 
 Summary: Shared sources for IntelliJ IDEA Community and PyCharm Community
@@ -65,6 +64,8 @@ Source19: intellij-native-crates.tar.gz
 Source20: build-native-installers
 Source21: intellij-native-notices.tar.gz
 Source22: archive-lock.tsv
+Source23: com.jetbrains.intellij.idea.community.metainfo.xml
+Source24: com.jetbrains.pycharm.community.metainfo.xml
 
 # Offline Bazel, host toolchains and installer inputs
 Patch1: 0001-Resolve-external-Maven-files-through-the-system-XMvn.patch
@@ -90,7 +91,6 @@ Patch18: 0018-Use-system-CatBoost-for-MLAPI.patch
 Patch19: 0019-Resolve-the-versioned-Grazie-NLP-common.patch
 Patch20: 0020-Resolve-Compose-desktop-saveable-from-the-system-RPM.patch
 Patch21: 0021-Verify-XMvn-versioned-compatibility-capabilities.patch
-Patch22: 0022-Use-the-release-Grazie-gateway-with-JBCloudAPI.patch
 Patch23: 0023-Use-system-savedstate-compose-for-desktop.patch
 Patch24: 0024-Use-the-system-fastutil-for-the-8.5.15-desktop-API.patch
 Patch25: 0025-Exclude-two-TEST-only-library-wrappers-from-installers.patch
@@ -189,8 +189,6 @@ Patch112: 0112-Use-the-runtime-document-namespace-for-SPDX-references.patch
 Patch113: 0113-Parse-Kotlin-Gradle-plugin-versions-with-tooling-core.patch
 Patch114: 0114-Stage-SPDX-model-jars-in-the-installer-project-model.patch
 Patch115: 0115-Use-the-Plexus-managed-Maven-model-validator.patch
-Patch116: 0116-Use-the-Compose-Swing-declared-callback.patch
-Patch117: 0117-Use-a-virtual-Swing-node-for-form-row-layout.patch
 Patch118: 0118-Use-nullable-Python-lookup-inputs-with-system-StreamEx.patch
 Patch119: 0119-Configure-signing-for-the-local-settings-sync-repository.patch
 Patch120: 0120-Adapt-the-JSON-Schema-wrapper-to-networknt-3.patch
@@ -202,8 +200,6 @@ Patch123: 0123-Keep-Kotlin-2.4-progressive-checks.patch
 Patch124: 0124-Read-active-Kotlin-options-in-the-JPS-converter.patch
 Patch125: 0125-Remove-the-retired-Gradle-KPM-import.patch
 Patch126: 0126-Use-Kotlin-2.5-compiler-argument-helpers.patch
-Patch127: 0127-Use-the-generic-Compose-Swing-node-in-the-inspector.patch
-Patch128: 0128-Use-Compose-Swing-viewport-scopes-in-the-update-tool.patch
 Patch129: 0129-Drop-the-obsolete-Trang-URL-exception-catch.patch
 Patch130: 0130-Resolve-split-Grazie-rules-through-XMvn.patch
 Patch131: 0131-Match-Kotlin-2.5-Extras-serialization-nullability.patch
@@ -229,6 +225,9 @@ Patch149: 0149-Stage-system-JNA-native-library-on-Linux.patch
 Patch150: 0150-Record-resolved-RPM-JAR-provenance-in-SPDX.patch
 Patch151: 0151-Share-MLAPI-Core-across-the-PyCharm-feature-bridges.patch
 Patch152: 0152-Resolve-versioned-AndroidX-artifacts.patch
+Patch153: 0153-Read-plugin-module-sets-from-the-option-list.patch
+Patch154: 0154-Handle-empty-rows-in-the-interpreter-selector.patch
+Patch155: 0155-Use-the-Resolver-2-API-in-the-Maven-integration.patch
 
 BuildRequires(pre): rpm-macros-java
 BuildRequires: bazel
@@ -349,10 +348,8 @@ BuildRequires: mvn(androidx.collection:collection-jvm:1.6.0)
 BuildRequires: mvn(androidx.compose.runtime:runtime-annotation-jvm)
 BuildRequires: mvn(androidx.compose.runtime:runtime-desktop)
 BuildRequires: mvn(androidx.compose.runtime:runtime-retain-desktop)
-BuildRequires: mvn(androidx.lifecycle:lifecycle-common-jvm:2.9.4)
-BuildRequires: mvn(androidx.lifecycle:lifecycle-runtime-compose-desktop) >= 2.11.0
-BuildRequires: mvn(androidx.lifecycle:lifecycle-runtime-compose-desktop:2.9.4)
-BuildRequires: mvn(androidx.lifecycle:lifecycle-runtime-desktop:2.9.4)
+BuildRequires: mvn(androidx.graphics:graphics-shapes-desktop)
+BuildRequires: mvn(androidx.lifecycle:lifecycle-runtime-compose-desktop)
 BuildRequires: mvn(androidx.lifecycle:lifecycle-viewmodel-compose-desktop)
 BuildRequires: mvn(androidx.lifecycle:lifecycle-viewmodel-desktop)
 BuildRequires: mvn(androidx.lifecycle:lifecycle-viewmodel-savedstate-desktop)
@@ -795,6 +792,7 @@ BuildRequires: mvn(org.jetbrains.compose.swing:swing-ui-foundation)
 BuildRequires: mvn(org.jetbrains.compose.ui:ui-desktop)
 BuildRequires: mvn(org.jetbrains.compose.ui:ui-geometry-desktop)
 BuildRequires: mvn(org.jetbrains.compose.ui:ui-graphics-desktop)
+BuildRequires: mvn(org.jetbrains.compose.ui:ui-skiko-desktop)
 BuildRequires: mvn(org.jetbrains.compose.ui:ui-text-desktop)
 BuildRequires: mvn(org.jetbrains.compose.ui:ui-unit-desktop)
 BuildRequires: mvn(org.jetbrains.compose.ui:ui-util-desktop)
@@ -1086,14 +1084,13 @@ Requires: mvn(net.fellbaum:jemoji)
 Requires: mvn(ai.grazie.nlp:nlp-common-jvm:0.9.12)
 Requires: mvn(ai.grazie.spell:hunspell-en)
 Requires: mvn(org.jetbrains.compose.runtime:runtime-saveable-desktop)
+Requires: mvn(org.jetbrains.compose.ui:ui-skiko-desktop)
 Requires: mvn(org.jetbrains.androidx.savedstate:savedstate-compose-desktop)
 Requires: mvn(androidx.compose.runtime:runtime-annotation-jvm)
 Requires: mvn(androidx.compose.runtime:runtime-desktop)
 Requires: mvn(androidx.arch.core:core-common)
-Requires: mvn(androidx.lifecycle:lifecycle-common-jvm:2.9.4)
-Requires: mvn(androidx.lifecycle:lifecycle-runtime-desktop:2.9.4)
-Requires: mvn(androidx.lifecycle:lifecycle-runtime-compose-desktop:2.9.4)
-Requires: mvn(androidx.lifecycle:lifecycle-runtime-compose-desktop) >= 2.11.0
+Requires: mvn(androidx.graphics:graphics-shapes-desktop)
+Requires: mvn(androidx.lifecycle:lifecycle-runtime-compose-desktop)
 Requires: mvn(androidx.lifecycle:lifecycle-viewmodel-desktop)
 Requires: mvn(org.jetbrains.intellij.deps.completion:completion-ranking-kotlin:0.4.1)
 Requires: mvn(org.jetbrains.intellij.deps.completion:completion-ranking-java)
@@ -1123,7 +1120,6 @@ make changes with refactoring tools. Run and debug applications and
 tests from the IDE.
 
 %package -n pycharm-community
-Version: %pycharm_version
 Summary: Python development with PyCharm Community
 Group: Development/Tools
 URL: https://www.jetbrains.com/pycharm
@@ -1187,14 +1183,13 @@ Requires: mvn(net.fellbaum:jemoji)
 Requires: mvn(ai.grazie.nlp:nlp-common-jvm:0.9.12)
 Requires: mvn(ai.grazie.spell:hunspell-en)
 Requires: mvn(org.jetbrains.compose.runtime:runtime-saveable-desktop)
+Requires: mvn(org.jetbrains.compose.ui:ui-skiko-desktop)
 Requires: mvn(org.jetbrains.androidx.savedstate:savedstate-compose-desktop)
 Requires: mvn(androidx.compose.runtime:runtime-annotation-jvm)
 Requires: mvn(androidx.compose.runtime:runtime-desktop)
 Requires: mvn(androidx.arch.core:core-common)
-Requires: mvn(androidx.lifecycle:lifecycle-common-jvm:2.9.4)
-Requires: mvn(androidx.lifecycle:lifecycle-runtime-desktop:2.9.4)
-Requires: mvn(androidx.lifecycle:lifecycle-runtime-compose-desktop:2.9.4)
-Requires: mvn(androidx.lifecycle:lifecycle-runtime-compose-desktop) >= 2.11.0
+Requires: mvn(androidx.graphics:graphics-shapes-desktop)
+Requires: mvn(androidx.lifecycle:lifecycle-runtime-compose-desktop)
 Requires: mvn(androidx.lifecycle:lifecycle-viewmodel-desktop)
 Requires: mvn(ai.catboost:catboost-prediction)
 Requires: mvn(ai.catboost:catboost-common)
@@ -1397,18 +1392,28 @@ install_product idea .alt/idea-product ideaIC-%idea_build \
 install_product pycharm .alt/pycharm-product pycharmPC-%pycharm_build \
     python/build/images/linux/product_128.png PyCharm
 
+install -Dm644 %SOURCE23 \
+    %buildroot%_datadir/metainfo/com.jetbrains.intellij.idea.community.metainfo.xml
+install -Dm644 %SOURCE24 \
+    %buildroot%_datadir/metainfo/com.jetbrains.pycharm.community.metainfo.xml
+
 %files -n idea-community
 %_libdir/idea/
 %_bindir/idea
 %_desktopdir/idea.desktop
+%_datadir/metainfo/com.jetbrains.intellij.idea.community.metainfo.xml
 %_iconsdir/hicolor/128x128/apps/idea.png
 
 %files -n pycharm-community
 %_libdir/pycharm/
 %_bindir/pycharm
 %_desktopdir/pycharm.desktop
+%_datadir/metainfo/com.jetbrains.pycharm.community.metainfo.xml
 %_iconsdir/hicolor/128x128/apps/pycharm.png
 
 %changelog
+* Wed Dec 23 2026 Ivan Khanas <xeno@altlinux.org> 2026.3.1-alt1
+- New version.
+
 * Mon Nov 30 2026 Ivan Khanas <xeno@altlinux.org> 2026.3.0.1-alt1
 - Initial build for ALT.

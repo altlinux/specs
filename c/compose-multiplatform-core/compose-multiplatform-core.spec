@@ -1,7 +1,7 @@
 %define _unpackaged_files_terminate_build 1
 
 Name: compose-multiplatform-core
-Version: 1.12.2
+Version: 1.13.0
 Release: alt1
 
 Summary: Compose Multiplatform desktop runtime and UI libraries
@@ -27,6 +27,7 @@ BuildRequires: mvn(org.jetbrains:annotations)
 BuildRequires: kotlinx-coroutines
 BuildRequires: mvn(org.jetbrains.kotlinx:kotlinx-serialization-core-jvm)
 BuildRequires: kotlinx-atomicfu
+BuildRequires: mvn(androidx.graphics:graphics-shapes-desktop)
 BuildRequires: mvn(org.jetbrains.skiko:skiko-awt)
 BuildRequires: mvn(org.jspecify:jspecify)
 BuildRequires: mvn(org.jetbrains.kotlin:kotlin-test-junit)
@@ -75,6 +76,13 @@ Group: Development/Java
 
 %description navigationevent
 Navigation event dispatch and Compose integration libraries.
+
+%package ui-skiko
+Summary: Skiko graphics and text backend for Compose UI
+Group: Development/Java
+
+%description ui-skiko
+Desktop Compose graphics and text implementations backed by Skiko.
 
 %package foundation
 Summary: Compose Foundation, layout and animation libraries
@@ -131,6 +139,7 @@ artifacts=$(paste -sd, alt-jvm/build/publications.list)
 %mvn_package org.jetbrains.compose.animation:* foundation
 %mvn_package org.jetbrains.compose.material:* material
 %mvn_package androidx.compose.animation:animation-tooling-internal tooling
+%mvn_package org.jetbrains.compose.ui:ui-skiko* ui-skiko
 %mvn_package org.jetbrains.compose.ui:ui-tooling* tooling
 %mvn_package androidx.compose.runtime:runtime-rxjava3* runtime-rxjava3
 %mvn_package org.jetbrains.compose.desktop:* desktop
@@ -156,6 +165,8 @@ artifacts=$(paste -sd, alt-jvm/build/publications.list)
 
 %files navigationevent -f .mfiles-navigationevent
 
+%files ui-skiko -f .mfiles-ui-skiko
+
 %files foundation -f .mfiles-foundation
 
 %files material -f .mfiles-material
@@ -167,5 +178,8 @@ artifacts=$(paste -sd, alt-jvm/build/publications.list)
 %files desktop -f .mfiles-desktop
 
 %changelog
+* Fri Dec 18 2026 Ivan Khanas <xeno@altlinux.org> 1.13.0-alt1
+- New version.
+
 * Fri Nov 06 2026 Ivan Khanas <xeno@altlinux.org> 1.12.2-alt1
 - Initial build for ALT.

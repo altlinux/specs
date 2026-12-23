@@ -2,7 +2,7 @@
 
 Name: androidx-savedstate
 Version: 1.4.0
-Release: alt1
+Release: alt2
 
 Summary: AndroidX SavedState and its Compose integration for desktop JVMs
 License: Apache-2.0
@@ -28,7 +28,7 @@ BuildRequires: mvn(org.jetbrains.kotlin:kotlin-stdlib)
 BuildRequires: mvn(org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm)
 BuildRequires: mvn(org.jetbrains.kotlinx:kotlinx-serialization-core-jvm)
 BuildRequires: mvn(androidx.annotation:annotation-jvm)
-BuildRequires: mvn(androidx.lifecycle:lifecycle-common-jvm:2.9.4)
+BuildRequires: mvn(androidx.lifecycle:lifecycle-common-jvm)
 BuildRequires: mvn(androidx.compose.runtime:runtime-desktop)
 
 %description
@@ -51,5 +51,8 @@ cp -p %SOURCE1 .
 %doc LICENSE.txt
 
 %changelog
+* Thu Dec 17 2026 Ivan Khanas <xeno@altlinux.org> 1.4.0-alt2
+- Build with AndroidX Lifecycle 2.11.
+
 * Tue Dec 01 2026 Ivan Khanas <xeno@altlinux.org> 1.4.0-alt1
 - Initial build for ALT.
