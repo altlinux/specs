@@ -1,7 +1,7 @@
 %define modulename fontTools
 
 Name: python3-module-fonttools
-Version: 4.68.0
+Version: 4.69.1
 Release: alt1
 
 Summary: Converts OpenType and TrueType fonts to and from XML
@@ -89,6 +89,13 @@ rm -fv %buildroot%python3_sitelibdir/%modulename/pens/quartzPen.py
 
 
 %changelog
+* Wed Dec 23 2026 Vitaly Lipatov <lav@altlinux.ru> 4.69.1-alt1
+- new version 4.69.1
+- fixes:
+  + GHSA-868m-5w35-h9cq: bound WOFF and WOFF2 decompression.
+  + CVE-2025-66034, GHSA-768j-98cg-p3fv: prevent path traversal in varLib.
+  + CVE-2023-45139, GHSA-6673-4983-2vx5: prevent XXE in subsetting.
+
 * Thu Nov 26 2026 Vitaly Lipatov <lav@altlinux.ru> 4.68.0-alt1
 - new version 4.68.0
 
