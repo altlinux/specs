@@ -5,7 +5,7 @@
 ExcludeArch: %ix86
 
 Name: postgresql%pg_ver-%prog_name
-Version: 4.7.4
+Version: 4.8.0
 Release: alt1
 Summary: Pgpool is a connection pooling/replication server for PostgreSQL
 License: BSD
@@ -19,6 +19,7 @@ Source3: pgpool.init
 Source4: pgpool.sysconfig
 Patch0: 0001-Update-path-for-socket-and-log.patch
 Patch1: 0002-pgpool-II-4.6.3-fix-build-doc.patch
+Patch2: 0003-pgpool-II-4.8.0-fix-build-doc.patch
 
 BuildRequires: OpenSP
 BuildRequires: docbook-style-dsssl
@@ -55,6 +56,7 @@ Postgresql extensions libraries and sql files for pgpool-II.
 %setup -n %prog_name-%version
 %patch0 -p1
 %patch1 -p1
+%patch2 -p1
 
 %build
 export CC=%__cc
@@ -69,7 +71,7 @@ export CXX=%__cxx
     --with-memcached=%_includedir/libmemcached \
     --sysconfdir=%_sysconfdir/%sname
 
-%make_build -j1
+%make_build
 %make_build -C src/sql/pgpool-recovery
 %make_build -C src/sql/pgpool-regclass
 %make_build -C src/sql/pgpool_adm
@@ -137,6 +139,9 @@ fi
 %attr(1775,root,postgres) %dir %_logdir/%sname
 
 %changelog
+* Wed Dec 23 2026 Alexei Takaseev <taf@altlinux.org> 4.8.0-alt1
+- 4.8.0
+
 * Fri Dec 11 2026 Alexei Takaseev <taf@altlinux.org> 4.7.4-alt1
 - 4.7.4 (Fixes: CVE-2026-92872, CVE-2026-92873)
 - Build for PostgreSQL 19
