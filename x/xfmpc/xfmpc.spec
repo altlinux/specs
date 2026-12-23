@@ -1,6 +1,6 @@
 Name: xfmpc
 Summary: MPD client written in GTK+ for Xfce
-Version: 0.4.0
+Version: 0.4.1
 Release: alt1
 License: GPL-2.0+
 Url: https://docs.xfce.org/apps/xfmpc/start
@@ -43,6 +43,9 @@ A graphical GTK+ MPD client focusing on low footprint.
 %_man1dir/xfmpc.1.*
 
 %changelog
+* Wed Dec 23 2026 Mikhail Efremov <sem@altlinux.org> 0.4.1-alt1
+- Updated to 0.4.1.
+
 * Thu May 22 2025 Mikhail Efremov <sem@altlinux.org> 0.4.0-alt1
 - Switched to meson build.
 - Updated to 0.4.0.
