@@ -1,9 +1,9 @@
 %global _unpackaged_files_terminate_build 1
 %global import_path github.com/navidrome/navidrome
-%global commit_hash b2debbb
+%global commit_hash 759695a
 
 Name: navidrome
-Version: 0.65.0
+Version: 0.66.0
 Release: alt1
 Summary: Modern Music Server and Streamer compatible with Subsonic/Airsonic
 License: GPL-3.0
@@ -79,6 +79,19 @@ install -m 0644 %SOURCE5 %buildroot%_unitdir/navidrome.service
 %dir %attr(750, navidrome, navidrome) %_sharedstatedir/navidrome
 
 %changelog
+* Wed Dec 23 2026 Alexander Makeenkov <amakeenk@altlinux.org> 0.66.0-alt1
+- Updated to version 0.66.0.
+- Security fixes:
+  + GHSA-v77x-wpcv-x3r2: Unauthenticated memory exhaustion through the Subsonic login limiter.
+  + GHSA-gh69-92hg-2p5f: Unauthenticated memory exhaustion through compressed responses.
+  + GHSA-rcmw-mcxr-x445: Login rate limit bypass through a trusted reverse proxy.
+  + GHSA-7rcv-fh2v-66r5: Memory exhaustion through large Jellyfin /Items pages.
+  + GHSA-p6hg-f9j6-2x8x: Memory exhaustion through large native API request bodies.
+  + GHSA-4f2p-2qw9-f6pr: Arbitrary file read through a symlinked lyrics file.
+  + GHSA-49hx-2hqj-3r35: Arbitrary file read through a symlinked playlist image.
+  + GHSA-rp5p-r4m3-67p5: Plugin host guard bypass with IPv6 zones.
+  + GHSA-689c-cmq8-32jv: Outbound address guard allowed non-public ranges.
+
 * Thu Dec 03 2026 Alexander Makeenkov <amakeenk@altlinux.org> 0.65.0-alt1
 - Updated to version 0.65.0.
 
