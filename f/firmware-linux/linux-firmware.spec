@@ -2,7 +2,7 @@
 
 Name: firmware-linux
 Version: 20261124
-Release: alt1
+Release: alt2
 Summary: Firmware files used by the Linux kernel
 License: GPL-2.0-or-later and MIT and Redistributable, no modification permitted
 
@@ -140,6 +140,9 @@ end
 /lib/firmware/mellanox
 
 %changelog
+* Wed Dec 23 2026 Ivan A. Melnikov <iv@altlinux.org> 20261124-alt2
+- Backport update for rtw89 8852c firmware from upstream.
+
 * Wed Nov 25 2026 Ivan A. Melnikov <iv@altlinux.org> 20261124-alt1
 - Update to 20261124 (2026-11-24).
 
