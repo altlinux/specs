@@ -3,7 +3,7 @@
 %define cargo_install %rust_install
 
 Name: matrix-authentication-service
-Version: 1.31.0
+Version: 1.31.1
 Release: alt1
 
 Summary: OAuth 2.0 and OpenID Connect authentication server for Matrix
@@ -22,7 +22,7 @@ ExclusiveArch: x86_64 aarch64
 
 BuildRequires(pre): rpm-macros-rust
 BuildRequires: rpm-build-rust /proc
-BuildRequires: rpm-build-cmake gcc-c++
+BuildRequires: rpm-build-cmake gcc-c++ opa
 Requires: ca-certificates
 
 %description
@@ -64,6 +64,7 @@ directory = "vendor"
 EOF
 
 %build
+%make_build -C policies policy.wasm
 export VERGEN_GIT_DESCRIBE="v%version"
 %cargo_build --bin mas-cli --no-default-features --features docker
 
@@ -72,9 +73,10 @@ install -Dm0755 target/release/mas-cli %buildroot%_bindir/mas-cli
 install -Dm0644 %SOURCE2 %buildroot%_unitdir/mas.service
 install -Dm0644 %SOURCE3 %buildroot%_sysusersdir/mas.conf
 
-# Install prebuilt share data (templates, translations, frontend assets, policy)
+# Use the policy built from the same sources as mas-cli.
 mkdir -p %buildroot%_datadir/mas-cli
-tar xzf %SOURCE4 -C %buildroot%_datadir/mas-cli/ --strip-components=1
+tar xzf %SOURCE4 -C %buildroot%_datadir/mas-cli/ --strip-components=1 --exclude=share/policy.wasm
+install -m0644 policies/policy.wasm %buildroot%_datadir/mas-cli/
 
 # Config directory
 mkdir -p %buildroot%_sysconfdir/mas
@@ -91,6 +93,13 @@ mkdir -p %buildroot%_sysconfdir/mas
 %_datadir/mas-cli/
 
 %changelog
+* Wed Dec 23 2026 Vitaly Lipatov <lav@altlinux.ru> 1.31.1-alt1
+- new version 1.31.1
+- fixes:
+  + GHSA-8ww5-r5jp-fv6r: fix XSS in client registration redirect URIs.
+  + GHSA-fvp4-5fmc-7qx7: fix CSRF in the GraphQL API.
+- added BuildRequires: opa to build the WebAssembly policy from source.
+
 * Thu Dec 17 2026 Vitaly Lipatov <lav@altlinux.ru> 1.31.0-alt1
 - new version 1.31.0
 
