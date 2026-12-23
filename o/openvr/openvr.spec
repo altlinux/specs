@@ -5,7 +5,7 @@
 %define devname lib%name-devel
 
 Name: openvr
-Version: 2.15.6
+Version: 2.18.4
 Release: alt1
 
 Summary: Virtual reality SDK
@@ -90,6 +90,9 @@ rm -r thirdparty samples/thirdparty
 %_datadir/pkgconfig/%name.pc
 
 %changelog
+* Wed Dec 23 2026 Mikhail Tergoev <fidel@altlinux.org> 2.18.4-alt1
+- updated from 2.15.6 to 2.18.4
+
 * Mon Jun 15 2026 Mikhail Tergoev <fidel@altlinux.org> 2.15.6-alt1
 - 2.15.6
 
