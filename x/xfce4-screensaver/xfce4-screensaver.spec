@@ -1,6 +1,6 @@
 Name: xfce4-screensaver
-Version: 4.20.2
-Release: alt3
+Version: 4.20.3
+Release: alt1
 
 Summary: Screen saver and locker for Xfce
 License: GPLv2+ and LGPLv2+
@@ -75,10 +75,12 @@ and the Xfconf configuration backend.
 %_datadir/dbus-1/services/*.service
 %_datadir/desktop-directories/*.directory
 %_iconsdir/hicolor/*/apps/*
-%_man1dir/*
 %_pixmapsdir/*.svg
 
 %changelog
+* Wed Dec 23 2026 Mikhail Efremov <sem@altlinux.org> 4.20.3-alt1
+- 4.20.2 -> 4.20.3.
+
 * Thu Oct 29 2026 Mikhail Efremov <sem@altlinux.org> 4.20.2-alt3
 - Fixed crash for .desktop screensavers without options.
 - Used provider text domain for XML config translations.
