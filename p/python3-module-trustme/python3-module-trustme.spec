@@ -2,7 +2,7 @@
 
 Name:    python3-module-%modulename
 Version: 1.3.0
-Release: alt1
+Release: alt2
 
 Summary: #1 quality TLS certs while you wait, for the discerning tester
 License: Apache-2.0 or MIT
@@ -19,6 +19,8 @@ BuildRequires: python3-module-hatchling
 BuildArch: noarch
 
 Source:  %modulename-%version.tar
+# backported from https://github.com/python-trio/trustme/pull/732
+Patch0:  Only-add-subjectAltName-when-there-are-identities.patch
 
 %description
 trustme is a tiny Python package that does one thing: it gives you a
@@ -29,6 +31,7 @@ it. Trust me.
 
 %prep
 %setup -n %modulename-%version
+%autopatch -p1
 
 %build
 %pyproject_build
@@ -41,6 +44,9 @@ it. Trust me.
 %python3_sitelibdir/%{pyproject_distinfo %modulename}/
 
 %changelog
+* Tue Dec 22 2026 Stanislav Levin <slev@altlinux.org> 1.3.0-alt2
+- Fixed compatibility with cryptography 51.
+
 * Thu Aug 06 2026 Andrey Cherepanov <cas@altlinux.org> 1.3.0-alt1
 - New version.
 

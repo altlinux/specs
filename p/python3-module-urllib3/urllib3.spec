@@ -2,17 +2,6 @@
 %define pypi_name urllib3
 %define mod_name %pypi_name
 
-%define add_python_extra() \
-%{expand:%%package -n %%name+%1 \
-Summary: %%summary \
-Group: Development/Python3 \
-Requires: %%name \
-%{expand:%%pyproject_runtimedeps_metadata -- --extra %1} \
-%%description -n %%name+%1' \
-Extra "%1" for %%pypi_name. \
-%%files -n %%name+%1 \
-}
-
 # tests suite is very unstable (freezes or crashes) on arches different from
 # x86_64
 %if %_arch == x86_64
@@ -22,7 +11,7 @@ Extra "%1" for %%pypi_name. \
 %endif
 
 Name: python3-module-%pypi_name
-Version: 2.8.0
+Version: 2.8.1
 Release: alt1
 Epoch: 2
 Summary: HTTP library with thread-safe connection pooling, file post, and more
@@ -32,37 +21,26 @@ Url: https://pypi.org/project/urllib3/
 Vcs: https://github.com/urllib3/urllib3
 BuildArch: noarch
 Source: %name-%version.tar
-Source1: %pyproject_deps_config_name
 Patch: %name-%version.patch
-AutoReq: yes, nopython3
-%pyproject_runtimedeps_metadata
-BuildRequires(pre): rpm-build-pyproject
-%pyproject_builddeps_build
-%if_with check
-%pyproject_builddeps_metadata_extra socks
-%pyproject_builddeps_metadata_extra brotli
-%pyproject_builddeps_metadata_extra zstd
-%pyproject_builddeps_metadata_extra h2
-%pyproject_builddeps_check
-%endif
+%pyproject_configure_with_check_deps metadata_extra socks
+%pyproject_configure_with_check_deps metadata_extra brotli
+%pyproject_configure_with_check_deps metadata_extra zstd
+%pyproject_configure_with_check_deps metadata_extra h2
+%pyproject_configure_pypi_package
+BuildRequires(pre): rpm-build-pyproject >= 0.3.0
+%pyproject_configure_pypi_subpackage brotli
+%pyproject_configure_pypi_subpackage socks
+%pyproject_configure_pypi_subpackage zstd
+%pyproject_configure_pypi_subpackage h2
 
 %description
 urllib3 is a powerful, user-friendly HTTP client for Python.
-
-%add_python_extra brotli
-%add_python_extra socks
-%add_python_extra zstd
-%add_python_extra h2
 
 %prep
 %setup
 %patch -p1
 %pyproject_scm_init
-%pyproject_deps_resync_build
-%pyproject_deps_resync_metadata
-%if_with check
-%pyproject_deps_resync_check_depgroup test
-%endif
+%pyproject_setup_deps
 
 %build
 %pyproject_build
@@ -81,6 +59,10 @@ export NO_VENDORED_HYPERCORN=yes
 %python3_sitelibdir/%{pyproject_distinfo %pypi_name}/
 
 %changelog
+* Tue Dec 22 2026 Stanislav Levin <slev@altlinux.org> 2:2.8.1-alt1
+- 2.8.0 -> 2.8.1 (fixes: CVE-2026-141412, CVE-2026-141413, CVE-2026-141414,
+  CVE-2026-141415).
+
 * Mon Sep 28 2026 Stanislav Levin <slev@altlinux.org> 2:2.8.0-alt1
 - 2.7.0 -> 2.8.0
 
