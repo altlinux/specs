@@ -1,5 +1,5 @@
 Name: xfce4-battery-plugin
-Version: 1.2.0
+Version: 1.2.1
 Release: alt1
 
 Summary: Battery monitor plugin for the Xfce panel
@@ -15,7 +15,7 @@ Requires: xfce4-panel
 
 BuildRequires(pre): meson rpm-macros-meson >= 1.3.1-alt1
 BuildRequires: rpm-build-xfce4 xfce4-dev-tools
-BuildRequires: libxfce4util-devel libxfce4ui-gtk3-devel libxfce4panel-gtk3-devel >= 4.16
+BuildRequires: libxfce4util-devel libxfce4ui-gtk3-devel libxfce4panel-gtk3-devel >= 4.18
 
 %define _unpackaged_files_terminate_build 1
 
@@ -43,6 +43,9 @@ BuildRequires: libxfce4util-devel libxfce4ui-gtk3-devel libxfce4panel-gtk3-devel
 %exclude %_datadir/locale/uz@Latn/LC_MESSAGES/xfce4-battery-plugin.mo
 
 %changelog
+* Wed Dec 23 2026 Mikhail Efremov <sem@altlinux.org> 1.2.1-alt1
+- Updated to 1.2.1.
+
 * Mon May 19 2025 Mikhail Efremov <sem@altlinux.org> 1.2.0-alt1
 - Switched to meson build.
 - Updated to 1.2.0.
