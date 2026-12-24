@@ -6,7 +6,7 @@
 %define rdn_name io.github.alainm23.chrono
 
 Name: lib%_name
-Version: %ver_major.1
+Version: %ver_major.4
 Release: alt1
 
 Summary: A natural language date and time parser library for Vala/GLib applications
@@ -75,6 +75,9 @@ developing applications that use %name.
 
 
 %changelog
+* Tue Dec 22 2026 Yuri N. Sedunov <aris@altlinux.org> 1.0.4-alt1
+- 1.0.4
+
 * Sat Dec 05 2026 Yuri N. Sedunov <aris@altlinux.org> 1.0.1-alt1
 - 1.0.1
 

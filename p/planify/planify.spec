@@ -2,7 +2,7 @@
 %define _libexecdir %_prefix/libexec
 
 %define _name planify
-%define ver_major 4.21
+%define ver_major 4.22
 %define rdn_name io.github.alainm23.%_name
 %define chrono_ver 1.0.0
 
@@ -11,7 +11,7 @@
 %def_disable check
 
 Name: %_name
-Version: %ver_major.3
+Version: %ver_major.0
 Release: alt1
 
 Summary: Planify
@@ -31,7 +31,7 @@ Source: %_name-%version.tar
 %define gtk_ver 4.18
 %define adwaita_ver 1.7
 %define ecal_ver 3.45.1
-%define chrono_ver 1.0.0
+%define chrono_ver 1.0.4
 
 Requires: lib%_name = %EVR
 Requires: dconf
@@ -118,6 +118,9 @@ This package contains files necessary to develop Planify plugins.
 %_vapidir/%_name.*
 
 %changelog
+* Thu Dec 24 2026 Yuri N. Sedunov <aris@altlinux.org> 4.22.0-alt1
+- 4.22.0
+
 * Wed Dec 09 2026 Yuri N. Sedunov <aris@altlinux.org> 4.21.3-alt1
 - 4.21.3
 
