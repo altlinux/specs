@@ -5,7 +5,7 @@
 %def_with check
 
 Name: python3-module-%pypi_name
-Version: 1.15.0
+Version: 1.16.0
 Release: alt1
 
 Summary: A python refactoring library
@@ -17,18 +17,12 @@ Vcs: https://github.com/python-rope/rope
 BuildArch: noarch
 
 Source0: %name-%version.tar
-Source1: %pyproject_deps_config_name
 Patch0: %name-%version-alt.patch
 
-# manually manage runtime dependencies with metadata
-AutoReq: yes, nopython3
-%pyproject_runtimedeps_metadata
-BuildRequires(pre): rpm-build-pyproject
-%pyproject_builddeps_build
+%pyproject_configure_with_check_filter pip-tools
+%pyproject_configure_pypi_package
+BuildRequires(pre): rpm-build-pyproject >= 0.3.0
 %if_with check
-%add_pyproject_deps_check_filter pip-tools
-%pyproject_builddeps_metadata_extra dev
-%pyproject_builddeps_check
 BuildRequires: python3-modules-sqlite3
 BuildRequires: python3-module-pip
 %endif
@@ -39,8 +33,7 @@ BuildRequires: python3-module-pip
 %prep
 %setup
 %autopatch -p1
-%pyproject_deps_resync_build
-%pyproject_deps_resync_metadata
+%pyproject_setup_deps
 
 %build
 %pyproject_build
@@ -58,6 +51,9 @@ BuildRequires: python3-module-pip
 %python3_sitelibdir/%{pyproject_distinfo %pypi_name}/
 
 %changelog
+* Thu Dec 24 2026 Anton Zhukharev <ancieg@altlinux.org> 1.16.0-alt1
+- Updated to 1.16.0.
+
 * Mon Sep 28 2026 Anton Zhukharev <ancieg@altlinux.org> 1.15.0-alt1
 - Updated to 1.15.0.
 
