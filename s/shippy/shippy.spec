@@ -1,7 +1,7 @@
 %define _unpackaged_files_terminate_build 1
 
 Name: shippy
-Version: 1.5.6
+Version: 1.5.7
 Release: alt1
 
 Summary: Space invaders / Galaxians like game with power-ups
@@ -38,7 +38,6 @@ No longer! Shippy1984 is the game you have been waiting for!
 
 %install
 %cmake_install
-cp -a data/%name.ogg %buildroot%_datadir/%name/%name.ogg
 
 %files
 %doc --no-dereference LICENSE.txt
@@ -49,6 +48,9 @@ cp -a data/%name.ogg %buildroot%_datadir/%name/%name.ogg
 %_datadir/%name
 
 %changelog
+* Fri Dec 25 2026 Aleksandr Shamaraev <shad@altlinux.org> 1.5.7-alt1
+- 1.5.6 -> 1.5.7
+
 * Mon Aug 03 2026 Aleksandr Shamaraev <shad@altlinux.org> 1.5.6-alt1
 - 1.5.0 -> 1.5.6
 - spec cleanup
