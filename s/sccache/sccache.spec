@@ -3,7 +3,7 @@
 %define _customdocdir %_docdir/%name
 
 Name:    sccache
-Version: 0.21.0
+Version: 0.23.0
 Release: alt1
 
 Summary: sccache is ccache with cloud storage
@@ -60,6 +60,9 @@ sed -ir 's/^zstd = \(.*\)/zstd = { version = \1, features = ["pkg-config"] }/' C
 %doc README.md docs
 
 %changelog
+* Thu Dec 24 2026 Ivan A. Melnikov <iv@altlinux.org> 0.23.0-alt1
+- 0.23.0
+
 * Wed Dec 09 2026 Ivan A. Melnikov <iv@altlinux.org> 0.21.0-alt1
 - 0.21.0
 
