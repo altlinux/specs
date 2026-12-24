@@ -3,7 +3,7 @@
 %define incususer incusadm
 
 Name:		incus
-Version:	7.7.0
+Version:	7.8.0
 Release:	alt1
 Summary:	Incus is a system container and virtual machine manager
 
@@ -224,6 +224,9 @@ usermod --add-subuids 100000-165535 %incususer ||:
 %_man1dir/%name-agent.*
 
 %changelog
+* Fri Dec 18 2026 Mikhail Gordeev <obirvalger@altlinux.org> 7.8.0-alt1
+- Updated to 7.8.0.
+
 * Fri Nov 27 2026 Mikhail Gordeev <obirvalger@altlinux.org> 7.7.0-alt1
 - Updated to 7.7.0.
 
