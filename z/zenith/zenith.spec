@@ -1,5 +1,5 @@
 Name: zenith
-Version: 0.15.1
+Version: 0.15.2
 Release: alt1
 
 Summary: In terminal graphical metrics for your *nix system
@@ -64,6 +64,9 @@ install -Dm 0644 assets/%name.desktop %buildroot%_desktopdir/%name.desktop
 %_desktopdir/%name.desktop
 
 %changelog
+* Fri Dec 25 2026 Aleksandr Shamaraev <shad@altlinux.org> 0.15.2-alt1
+- 0.15.1 -> 0.15.2
+
 * Thu Sep 03 2026 Aleksandr Shamaraev <shad@altlinux.org> 0.15.1-alt1
 - 0.15.0 -> 0.15.1
 
