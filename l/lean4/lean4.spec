@@ -3,7 +3,7 @@
 
 Name: lean4
 Version: 4.37.1
-Release: alt1
+Release: alt2
 
 Summary: Lean theorem prover and programming language with Lake
 
@@ -18,19 +18,20 @@ Source: %name-%version.tar
 Source1: leangz-0.1.20.tar
 Source2: %name-development-%version.tar
 Source3: config.toml
-Patch0: cadical-2.1-reserve.patch
+Patch0: cadical-3.1.patch
+Patch1: cadical-shared.patch
 
 # leanc embeds linker arguments for these system development libraries.
 # They are needed when users build native Lean programs, beyond ELF deps.
 Requires: /usr/bin/clang /usr/bin/cadical /usr/bin/make /usr/bin/find
-Requires: libstdc++-devel libgmp-devel libuv-devel libssl-devel
+Requires: libcadical-devel libstdc++-devel libgmp-devel libuv-devel libssl-devel
 Requires: leangz
 
 BuildRequires(pre): rpm-macros-cmake rpm-macros-rust
 BuildRequires: rpm-build-cmake rpm-build-rust /proc
 BuildRequires: gcc-c++ /usr/bin/clang /usr/bin/clang++ /usr/bin/pkg-config
 BuildRequires: libgmp-devel >= 6.3.0 libuv-devel libssl-devel
-BuildRequires: cadical libcadical-devel-static libzstd-devel
+BuildRequires: cadical libcadical-devel >= 3.1.1 libzstd-devel
 BuildRequires: git-core ctest python3 perl
 
 %description
@@ -42,6 +43,7 @@ C sources distributed with Lean, without downloading a binary toolchain.
 %prep
 %setup -a1 -a2
 %patch0 -p1
+%patch1 -p1
 install -D %SOURCE3 leangz-0.1.20/.cargo/config.toml
 
 %build
@@ -60,7 +62,7 @@ popd
     -DLLVM=OFF -DUSE_LAKE_CACHE=OFF \
     -DSTRIP_BINARIES=OFF \
     -DCADICAL=%_bindir/cadical \
-    -DCADICAL_LIB=%_libdir/libcadical.a \
+    -DCADICAL_LIB=%_libdir/libcadical.so \
     -DCADICAL_INCLUDE_DIR=%_includedir \
     -DINSTALL_CADICAL=OFF \
     -DLEANTAR="$PWD/leangz-0.1.20/target/release/leantar" -DINSTALL_LEANTAR=OFF \
@@ -98,6 +100,11 @@ done
 %_prefix/src/lean
 
 %changelog
+* Wed Dec 23 2026 Vitaly Lipatov <lav@altlinux.ru> 4.37.1-alt2
+- fix build with CaDiCaL 3.1.
+- link against shared CaDiCaL to avoid GOT overflow on aarch64.
+- replace libcadical-devel-static with libcadical-devel in BuildRequires.
+
 * Fri Dec 18 2026 Vitaly Lipatov <lav@altlinux.ru> 4.37.1-alt1
 - new version 4.37.1
 
