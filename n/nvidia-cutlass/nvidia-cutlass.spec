@@ -1,8 +1,8 @@
 %define _unpackaged_files_terminate_build 1
 
 Name:    nvidia-cutlass
-Version: 4.4.2
-Release: alt2
+Version: 4.9.0
+Release: alt1
 
 Summary: CUDA Templates and Python DSLs for High-Performance Linear Algebra
 License: BSD-3-Clause
@@ -62,6 +62,9 @@ export CUDACXX=%_bindir/nvcc
 %_cmakedir/NvidiaCutlass
 
 %changelog
+* Thu Dec 24 2026 Mikhail Tergoev <fidel@altlinux.org> 4.9.0-alt1
+- updated from 4.4.2 to 4.9.0
+
 * Tue Sep 15 2026 Mikhail Tergoev <fidel@altlinux.org> 4.4.2-alt2
 - Use rpm-macros-cuda-toolkit for host compiler and CUDA architectures.
 
