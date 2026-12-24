@@ -3,7 +3,7 @@
 %define sover 3
 
 Name:    vsgXchange
-Version: 1.1.14
+Version: 1.1.15
 Release: alt1
 
 Summary: Utility library for converting data+materials to/from VulkanSceneGraph
@@ -84,6 +84,9 @@ Group: Development/C++
 %_cmakedir/*
 
 %changelog
+* Thu Dec 24 2026 Artem Semenov <savoptik@altlinux.org> 1.1.15-alt1
+- New version 1.1.15.
+
 * Fri Oct 16 2026 Artem Semenov <savoptik@altlinux.org> 1.1.14-alt1
 - New version 1.1.14.
 
