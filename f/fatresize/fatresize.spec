@@ -1,23 +1,27 @@
+%def_enable check
+
 Name: fatresize
-Version: 1.0.3
-Release: alt14
+Version: 1.1.0
+Release: alt1
 
 Summary: The FAT16/FAT32 non-destructive resizer.
-License: %gpl2plus
+License: GPL-3.0-or-later
 Group: File tools
-Url: http://sourceforge.net/projects/%name/
+Url: https://github.com/ya-mouse/fatresize
 
-# git://fatresize.git.sourceforge.net/gitroot/fatresize/fatresize
 Source: %name-%version.tar.gz
-# See original debian patch
-# http://anonscm.debian.org/cgit/parted/debian/fatresize.git/tree/debian/patches/libparted-3.1.patch
-Patch: fatresize-1.0.3-libparted-3.1.patch
-
 # https://github.com/ya-mouse/fatresize/pull/42
-Patch2: fatresize-1.0.3-autoconf-2.72.patch
+Patch: fatresize-1.1.0-autoconf-2.72.patch
+# Release builds of libparted do not export ped_assert.
+Patch1: fatresize-1.1.0-libparted-debug.patch
+Patch2: fatresize-1.1.0-resize-geometry.patch
+Patch3: fatresize-1.1.0-partition-number.patch
 
-BuildRequires: libparted-devel >= 1.8.0 libe2fs-devel
-BuildRequires: rpm-build-licenses docbook-to-man docbook-dtds OpenSP 
+BuildRequires: libparted-devel >= 2.4 libe2fs-devel
+BuildRequires: docbook-to-man docbook-dtds OpenSP
+%if_enabled check
+BuildRequires: dosfstools parted
+%endif
 
 %description
 The FAT16/FAT32 non-destructive resizer.
@@ -25,7 +29,9 @@ The FAT16/FAT32 non-destructive resizer.
 %prep
 %setup
 %patch -p1
-%patch2 -p2
+%patch1 -p1
+%patch2 -p1
+%patch3 -p1
 
 %build
 %add_optflags -funsigned-char
@@ -36,12 +42,38 @@ The FAT16/FAT32 non-destructive resizer.
 %install
 %makeinstall_std
 
+%if_enabled check
+%check
+export PATH="$PATH:/sbin:%_sbindir"
+mkfs.fat -F 16 -s 4 -C volume.img $((112 * 1024))
+truncate -s 160M disk.img
+parted -s disk.img mklabel msdos mkpart primary fat16 1MiB 113MiB \
+    mkpart primary fat16 121MiB 153MiB
+dd if=volume.img of=disk.img bs=1M seek=1 conv=sparse,notrunc
+
+./fatresize -f -s 96Mi volume.img
+./fatresize -i volume.img | grep -Fx "Cur size: $((96 * 1024 * 1024))"
+fsck.fat -n volume.img
+
+./fatresize -f -n 1 -s 96Mi disk.img
+./fatresize -i -n 1 disk.img | grep -Fx "Cur size: $((96 * 1024 * 1024))"
+./fatresize -f -n 1 -s max disk.img
+./fatresize -i -n 1 disk.img | grep -Fx "Cur size: $((120 * 1024 * 1024))"
+%endif
+
 %files
 %doc AUTHORS ChangeLog README
 %_sbindir/*
 %_man1dir/%name.1.*
 
 %changelog
+* Thu Dec 24 2026 Anton Farygin <rider@altlinux.org> 1.1.0-alt1
+- Updated to 1.1.0.
+- Dropped the upstreamed libparted patch and rebased the Autoconf 2.72 fix.
+- Fixed linking against libparted built without debugging support.
+- Fixed partition selection and resizing of FAT volumes and disk images.
+- Added resize tests using temporary FAT16 images.
+
 * Mon May 19 2025 Oleg Solovyov <mcpain@altlinux.org> 1.0.3-alt14
 - fix build with autoconf 2.72
 
