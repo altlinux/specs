@@ -17,7 +17,7 @@
 
 Name: gdal
 Version: 3.13.4
-Release: alt1
+Release: alt2
 
 Summary: The Geospatial Data Abstraction Library (GDAL)
 License: MIT
@@ -83,6 +83,9 @@ BuildRequires: python3-module-numpy-testing
 BuildRequires: /proc
 %endif
 BuildRequires: python3-module-filelock
+%ifarch %e2k
+BuildRequires: clang
+%endif
 
 %description
 The Geospatial Data Abstraction Library (GDAL) is a unifying
@@ -152,14 +155,18 @@ sed -i -E 's/^(.*<Image>\(rc, )isBigTIFF/bool fix=isBigTIFF;\1fix/' third_party/
 sed -i -E 's/(m_o(Map.*|Conf))\{\};/\1={};/' frmts/zarr/zarr.h ogr/ogrsf_frmts/gmlas/ogr_gmlas.h
 sed -i -E 's/(m_anArrow.*)\{\};/\1={};/' ogr/ogrsf_frmts/generic/ograrrowarrayhelper.h
 # error: incomplete type is not allowed
-sed -i '/class GDALRasterAttributeTable;/i #include "gdal_rat.h"' gcore/gdal_multidim.h
+sed -i '/class GDALRasterAttributeTable;/i #include "gdal_rat.h"' gcore/multidim/gdal_multidim.h
 sed -i '/class GDALPansharpenOperation;/i #include "gdalpansharpen.h"' frmts/vrt/vrtdataset.h
+sed -i '/class GTiffJPEGOverviewDS;/i #include "gtiffjpegoverviewds.h"' frmts/gtiff/gtiffdataset.h
 sed -i '/class MEMDataset;/i #include "memdataset.h"' apps/gdalalg_vector_pipeline.h
 %endif
 
 %build
 %add_optflags -fno-strict-aliasing
 %cmake -GNinja \
+%ifarch %e2k
+	-DCMAKE_C{_COMPILER=clang,XX_COMPILER=clang++} \
+%endif
 	-DBUILD_DOCS=%{with docs} \
 	-DBUILD_SHARED_LIBS:BOOL=ON \
 	-DCMAKE_INSTALL_INCLUDEDIR:PATH=%_includedir/%name \
@@ -310,6 +317,9 @@ popd
 %python3_sitelibdir/osgeo_utils
 
 %changelog
+* Tue Dec 22 2026 Ilya Kurdyukov <ilyakurdyukov@altlinux.org> 3.13.4-alt2
+- e2k build fix
+
 * Sat Dec 12 2026 Andrey Cherepanov <cas@altlinux.org> 3.13.4-alt1
 - New version.
 
