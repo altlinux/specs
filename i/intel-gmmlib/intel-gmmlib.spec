@@ -2,7 +2,7 @@
 %define soversion 12
 ExclusiveArch: x86_64
 Name:     intel-gmmlib
-Version: 22.10.2
+Version: 22.11.0
 Release:  alt1
 Summary:  Intel(R) Graphics Memory Management Library
 License:  MIT
@@ -50,6 +50,9 @@ rm -f %buildroot/%_libdir/*.a
 %_pkgconfigdir/*.pc
 
 %changelog
+* Thu Dec 24 2026 Anton Farygin <rider@altlinux.org> 22.11.0-alt1
+- 22.10.2 -> 22.11.0
+
 * Sun Sep 13 2026 Anton Farygin <rider@altlinux.org> 22.10.2-alt1
 - 22.10.1 -> 22.10.2
 
