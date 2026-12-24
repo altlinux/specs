@@ -4,7 +4,7 @@
 
 Name: manticore
 Version: 29.9.0
-Release: alt2.4
+Release: alt2.5
 
 Summary: Manticore full-text search server
 
@@ -184,6 +184,9 @@ done
 %_bindir/index_converter
 
 %changelog
+* Wed Dec 23 2026 Vitaly Lipatov <lav@altlinux.ru> 29.9.0-alt2.5
+- rebuild for libroaring ABI 33.
+
 * Mon Dec 07 2026 Vitaly Lipatov <lav@altlinux.ru> 29.9.0-alt2.4
 - add rpm-macros-cmake as a pre-build dependency.
 - rebuild for libroaring ABI 32.

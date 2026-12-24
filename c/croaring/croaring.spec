@@ -1,7 +1,7 @@
-%define abiversion 32
+%define abiversion 33
 
 Name: croaring
-Version: 5.6.1
+Version: 5.7.1
 Release: alt1
 
 Summary: Roaring bitmaps in C (and C++)
@@ -25,6 +25,7 @@ major systems such as Apache Lucene, Apache Druid, Apache Spark, and LinkedIn.
 %package -n libroaring%abiversion
 Summary: CRoaring shared library
 Group: System/Libraries
+Obsoletes: libroaring32 < %EVR
 
 %description -n libroaring%abiversion
 Shared library for CRoaring bitmaps.
@@ -63,6 +64,11 @@ Header files and CMake configuration for developing with CRoaring.
 %_libdir/pkgconfig/roaring.pc
 
 %changelog
+* Tue Dec 22 2026 Vitaly Lipatov <lav@altlinux.ru> 5.7.1-alt1
+- new version 5.7.1
+- switch to libroaring33 (SONAME bump)
+- obsolete libroaring32 on upgrade
+
 * Mon Dec 07 2026 Vitaly Lipatov <lav@altlinux.ru> 5.6.1-alt1
 - new version 5.6.1
 - switch to libroaring32 (SONAME bump).
