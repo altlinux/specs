@@ -1,5 +1,5 @@
 Name: cloudcli
-Version: 1.37.13
+Version: 1.37.14
 Release: alt1
 
 Summary: Web UI for coding agent command-line sessions
@@ -109,7 +109,7 @@ install -d %buildroot%_bindir
 sed 's|@LIBDIR@|%_libdir|g' %SOURCE3 > %buildroot%_bindir/%name
 chmod 755 %buildroot%_bindir/%name
 install -d %buildroot%_libdir/node_modules/%name/electron
-cp -a electron/{main.js,preload.cjs,cloud.js,desktopWindow.js,desktopNotifications.js,localServer.js,serverInstaller.js,tabs.js,viewHost.js,launcher} %buildroot%_libdir/node_modules/%name/electron/
+cp -a electron/{main.js,preload.cjs,cloud.js,desktopWindow.js,desktopNotifications.js,localServer.js,serverInstaller.js,servers.js,tabs.js,viewHost.js,launcher} %buildroot%_libdir/node_modules/%name/electron/
 install -d %buildroot%_bindir
 sed 's|@LIBDIR@|%_libdir|g' %SOURCE5 > %buildroot%_bindir/cloudcli-desktop
 chmod 755 %buildroot%_bindir/cloudcli-desktop
@@ -131,6 +131,10 @@ install -m 644 public/logo-512.png %buildroot%_datadir/icons/hicolor/512x512/app
 %_libdir/node_modules/%name/electron/
 
 %changelog
+* Wed Dec 23 2026 Vitaly Lipatov <lav@altlinux.ru> 1.37.14-alt1
+- new version 1.37.14
+- include servers.js required by the desktop launcher.
+
 * Thu Dec 17 2026 Vitaly Lipatov <lav@altlinux.ru> 1.37.13-alt1
 - new version 1.37.13
 
