@@ -1,8 +1,8 @@
 %define gst_api_ver 1.0
 
 Name: clementine
-Version: 1.4.9
-Release: alt1.g7bfc7d4
+Version: 1.4.11.44
+Release: alt1.g83c7d4223
 Summary: A music player and library organiser
 
 Group: Sound
@@ -161,6 +161,9 @@ appstream-util validate-relax --nonet %buildroot%_datadir/metainfo/org.clementin
 
 
 %changelog
+* Thu Dec 24 2026 Andrew A. Vasilyev <andy@altlinux.org> 1.4.11.44-alt1.g83c7d4223
+- Update upstream source to 1.4.11-044-g83c7d4223
+
 * Wed Dec 09 2026 Andrew A. Vasilyev <andy@altlinux.org> 1.4.9-alt1.g7bfc7d4
 - Update upstream source to 1.4.9
 
