@@ -1,6 +1,6 @@
 Name: rednotebook
 Version: 2.43
-Release: alt1
+Release: alt2
 
 Summary: A desktop diary
 
@@ -21,9 +21,9 @@ Requires: python3-module-yaml >= 3.10
 #Requires: typelib(Gtk)
 Requires: libgtk+3-gir
 # Requires: typelib(GtkSource)
-Requires: libgtksourceview3-gir
+Requires: libgtksourceview4-gir
 # Requires: typelib(WebKit2)
-Requires: libwebkit2gtk-gir
+Requires: libwebkit2gtk4.1-gir
 
 %description
 RedNotebook is a desktop diary that makes it very easy for you
@@ -52,6 +52,10 @@ and does so in style.
 %python3_sitelibdir/%{name}*.egg-info
 
 %changelog
+* Tue Dec 22 2026 Vitaly Lipatov <lav@altlinux.ru> 2.43-alt2
+- require libwebkit2gtk4.1-gir instead of libwebkit2gtk-gir (closes: #62024).
+- require libgtksourceview4-gir instead of libgtksourceview3-gir.
+
 * Thu Oct 29 2026 Vitaly Lipatov <lav@altlinux.ru> 2.43-alt1
 - new version 2.43
 
