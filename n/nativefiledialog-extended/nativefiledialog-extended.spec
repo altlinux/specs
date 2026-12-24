@@ -1,5 +1,5 @@
 Name: nativefiledialog-extended
-Version: 1.2.1
+Version: 1.4.1
 Release: alt1
 Summary: Native file dialog library with C and C++ bindings
 
@@ -10,11 +10,15 @@ Url: https://github.com/btzy/nativefiledialog-extended
 Source: %name-%version.tar
 
 Patch0: nfd-alt-LoongArch-fix.patch
+Patch1: nfd-alt-system-wayland-protocols.patch
 
 BuildRequires(pre): rpm-macros-cmake
 BuildRequires: cmake
 BuildRequires: gcc-c++
 BuildRequires: libgtk+3-devel
+BuildRequires: pkgconfig(sysprof-capture-4)
+BuildRequires: pkgconfig(libwebp)
+BuildRequires: pkgconfig(wayland-protocols)
 BuildRequires: libpcre2-devel
 BuildRequires: libffi-devel
 BuildRequires: bzlib-devel
@@ -83,6 +87,7 @@ mlabbe/nativefiledialog).
 %prep
 %setup
 %patch0 -p1
+%patch1 -p1
 
 %build
 %cmake \
@@ -105,6 +110,11 @@ mlabbe/nativefiledialog).
 %_libdir/cmake/nfd/
 
 %changelog
+* Thu Dec 24 2026 Mikhail Tergoev <fidel@altlinux.org> 1.4.1-alt1
+- updated from 1.2.1 to 1.4.1
+- fixed FTBFS
+- fixed installation of the versioned CMake config
+
 * Mon Aug 19 2024 Mikhail Tergoev <fidel@altlinux.org> 1.2.1-alt1
 - updated to upstream 1.2.1
 
