@@ -2,8 +2,9 @@
 %def_with gui
 
 Name: ansifilter
-Version: 2.24
+Version: 2.25
 Release: alt1
+
 Summary: ANSI terminal escape code converter
 Group: Text tools
 License: GPL-3.0-only
@@ -51,6 +52,9 @@ popd
 %install
 %makeinstall_std %{?_with_gui:install-gui}
 
+%check
+sh tests/regression_artbuffer_bounds.sh %buildroot%_bindir/%name
+
 %files
 %doc %_docdir/%name
 %_bindir/%name
@@ -62,11 +66,15 @@ popd
 %if_with gui
 %files gui
 %_bindir/%name-gui
-%_desktopdir/%name.desktop
+%_desktopdir/io.gitlab.saalen.%name.desktop
 %_pixmapsdir/%name.xpm
 %endif
 
 %changelog
+* Mon Dec 21 2026 Valery Zabrovsky <brow@altlinux.org> 2.25-alt1
+- New version 2.25.
+- Add check section.
+
 * Thu Oct 01 2026 Valery Zabrovsky <brow@altlinux.org> 2.24-alt1
 - New version 2.24.
 
