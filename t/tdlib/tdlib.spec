@@ -14,9 +14,11 @@
 %def_with clang
 %endif
 
+%define abiversion 1.8.72
+
 Name: tdlib
-Version: 1.8.69
-Release: alt2
+Version: 1.8.72
+Release: alt1
 
 Summary: Cross-platform library for building Telegram clients
 
@@ -25,7 +27,7 @@ Group: Development/C++
 Url: https://github.com/tdlib/td
 
 #Source-url: %url/archive/v%version.tar.gz#/%name-%version.tar.gz
-# Source-url: https://github.com/tdlib/td/commit/0e88653dcbf4e44c73cb655a05b58cd749a91169
+# Source-url: https://github.com/tdlib/td/commit/13dc0eb1222c037858df722cb0141ec436bb23b2
 Source: %name-%version.tar
 
 Patch: %name-system-crypto.patch
@@ -70,10 +72,18 @@ TDLib (Telegram Database library) is a cross-platform library for
 building Telegram clients. It can be easily used from almost any
 programming language.
 
+%package -n lib%name%abiversion
+Summary: Shared libraries for TDLib
+Group: System/Libraries
+Obsoletes: %name < %EVR
+
+%description -n lib%name%abiversion
+%summary.
+
 %package -n lib%name-devel
 Summary: Development files for %name
 Group: Development/C++
-Requires: %name = %EVR
+Requires: lib%name%abiversion = %EVR
 Provides: %name-devel = %EVR
 Obsoletes: %name-devel < %EVR
 
@@ -178,10 +188,10 @@ rm -f %_libdir/libtdutils.a
 %_includedir/td/e2e/
 %endif
 
-%files
+%files -n lib%name%abiversion
 %doc LICENSE_1_0.txt
 %doc README.md CHANGELOG.md
-%_libdir/libtd*.so.%version
+%_libdir/libtdjson.so.%abiversion
 
 %files -n lib%name-devel
 %_datadir/tdlib/td_api.tl
@@ -203,6 +213,10 @@ rm -f %_libdir/libtdutils.a
 %endif
 
 %changelog
+* Tue Dec 22 2026 Vitaly Lipatov <lav@altlinux.ru> 1.8.72-alt1
+- new version 1.8.72
+- rename runtime package to libtdlib1.8.72 for the new SONAME.
+
 * Sun Nov 29 2026 Vitaly Lipatov <lav@altlinux.ru> 1.8.69-alt2
 - install td_api.tl with development files and publish its path in tdjson.pc
 

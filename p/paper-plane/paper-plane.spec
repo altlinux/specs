@@ -3,7 +3,7 @@
 
 Name: paper-plane
 Version: 0.1.1
-Release: alt1
+Release: alt2
 
 Summary: Chat over Telegram on a modern and elegant client
 License: GPL-3.0
@@ -16,6 +16,7 @@ ExcludeArch: %ix86
 Source0: %name.tar
 Source1: %name-development-%version.tar
 Source2: config.toml
+Patch1: 0001-fix-login-Handle-missing-Terms-of-Service-of-TDLib.patch
 
 BuildRequires(pre): rpm-macros-meson
 BuildRequires: meson
@@ -51,6 +52,7 @@ the following things are already working:
 
 %prep
 %setup -n paper-plane -a1
+%patch1 -p1
 install -vD %SOURCE2 .cargo/config.toml
 
 %build
@@ -74,6 +76,9 @@ rm %buildroot%_datadir/locale/zh_Hans/LC_MESSAGES/paper-plane.mo
 %_datadir/%name/
 
 %changelog
+* Tue Dec 22 2026 Vitaly Lipatov <lav@altlinux.ru> 0.1.1-alt2
+- Fixed build with TDLib 1.8.72.
+
 * Wed Dec 02 2026 Vitaly Lipatov <lav@altlinux.ru> 0.1.1-alt1
 - New version 0.1.1 from vitlav/paper-plane; BuildRequires: pkgconfig(egl),
   pkgconfig(gstreamer-1.0), pkgconfig(gstreamer-allocators-1.0),
