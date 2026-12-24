@@ -8,13 +8,15 @@ BuildRequires: gcc-c++
 %define develname libopenlibm-devel
 
 Summary:        High quality system independent, open source libm
+
 Name:           openlibm
 Version:        0.8.1
-Release:        alt1_1
+Release:        alt2
 License:        BSD and MIT and ISC and Public Domain
 Group:          System/Libraries
 URL:            https://github.com/JuliaLang/openlibm/
-Source0:        https://github.com/JuliaLang/openlibm/archive/v%{version}/%{name}-%{version}.tar.gz
+# Source-url: https://github.com/JuliaLang/openlibm/archive/v%version.tar.gz
+Source0:        %name-%version.tar
 Source44: import.info
 
 %description
@@ -50,7 +52,7 @@ Contains header files for developing applications that use the %{name}
 library.
 
 %prep
-%setup -q
+%setup
 
 # File under the Apple Public Source License Version 1.1
 rm -f test/ieeetestnew.c
@@ -58,8 +60,10 @@ rm -f test/ieeetestnew.c
 rm -f i387/osx_asm.h
 
 %build
-
-%make_build
+# Older assembly objects lack a non-executable stack note.
+# glibc >= 2.41 rejects dlopen() of a library that requests an executable stack.
+# https://github.com/JuliaMath/openlibm/issues/340
+%make_build LDFLAGS="-Wl,-z,noexecstack"
 
 %check
 # Tests still fail on ARM because of floating-point exceptions
@@ -84,8 +88,10 @@ rm %{buildroot}%{_libdir}/libopenlibm.a
 %{_libdir}/pkgconfig/openlibm.pc
 %{_includedir}/openlibm/
 
-
 %changelog
+* Sun Dec 13 2026 Vitaly Lipatov <lav@altlinux.ru> 0.8.1-alt2
+- build shared library with a non-executable stack.
+
 * Sat Dec 24 2022 Igor Vlasenko <viy@altlinux.org> 0.8.1-alt1_1
 - update by mgaimport
 
