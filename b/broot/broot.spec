@@ -1,7 +1,7 @@
 %def_with check
 
 Name: broot
-Version: 1.62.0
+Version: 1.63.0
 Release: alt1
 Summary: A new way to see and navigate directory trees
 License: MIT
@@ -44,6 +44,9 @@ install -Dm 0644 man/page %buildroot%_man1dir/%name.1
 %_man1dir/%name.1.*
 
 %changelog
+* Wed Dec 23 2026 Alexander Makeenkov <amakeenk@altlinux.org> 1.63.0-alt1
+- Updated to version 1.63.0.
+
 * Mon Nov 02 2026 Alexander Makeenkov <amakeenk@altlinux.org> 1.62.0-alt1
 - Updated to version 1.62.0.
 
