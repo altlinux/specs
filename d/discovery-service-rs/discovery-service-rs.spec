@@ -1,7 +1,7 @@
 %define _unpackaged_files_terminate_build 1
 
 Name: discovery-service-rs
-Version: 0.2.0
+Version: 1.0.0
 Release: alt1
 
 Summary: The alternative to original Talos Discovery Service
@@ -11,8 +11,10 @@ Url: https://altlinux.space/alt-orchestra/discovery-service-rs
 Packager: Artyom Sinyugin <writers@altlinux.org>
 
 Source: %name-%version.tar
+Source1: vendor-%version.tar
 
 BuildRequires(pre): rpm-build-rust
+BuildRequires: rustc >= 1.100.1
 BuildRequires: protobuf-compiler libprotobuf-devel
 
 %description
@@ -22,7 +24,7 @@ alternative to the official discovery.talos.dev, allowing nodes to find each
 other without hardcoded IP addresses.
 
 %prep
-%setup
+%setup -a 1
 %rust_prep
 
 %build
@@ -59,6 +61,11 @@ useradd -r -g %name -d %_localstatedir/%name -M -s /dev/null -c "discovery-servi
 %dir %attr(0750, %name, %name) %_localstatedir/%name
 
 %changelog
+* Tue Dec 22 2026 Artyom Sinyugin <writers@altlinux.org> 1.0.0-alt1
+- Add configurable per-IP request limits and bound Watch resources.
+- Stream snapshots to disk and expand Prometheus metrics.
+- Require Rust 1.100.1 and update dependencies.
+
 * Fri Jul 24 2026 Artyom Sinyugin <writers@altlinux.org> 0.2.0-alt1
 - New version 0.2.0.
 - Dependencies update.
