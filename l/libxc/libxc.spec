@@ -1,5 +1,5 @@
 Name:     libxc
-Version:  7.2.1
+Version:  7.2.2
 Release:  alt1
 
 Summary:  Library of exchange-correlation functionals for density-functional theory
@@ -50,6 +50,9 @@ Group: Development/C
 %_pkgconfigdir/*.pc
 
 %changelog
+* Thu Dec 24 2026 Andrey Cherepanov <cas@altlinux.org> 7.2.2-alt1
+- New version.
+
 * Sun Dec 13 2026 Andrey Cherepanov <cas@altlinux.org> 7.2.1-alt1
 - New version.
 
