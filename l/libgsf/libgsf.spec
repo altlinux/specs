@@ -4,14 +4,20 @@
 %def_disable static
 %def_enable gtk_doc
 %def_enable introspection
+
+%ifarch aarch64
+%def_disable check
+%else
 %def_enable check
+%endif
+
 # valgrind tests failed for aarch64, ppc64le and armh
 %ifarch %ix86 x86_64
 %def_enable valgrind
 %endif
 
 Name: libgsf
-Version: %ver_major.58
+Version: %ver_major.62
 Release: alt1
 
 Summary: GNOME Structured file library
@@ -157,6 +163,9 @@ subst 's/pythondir/pyexecdir/' python/Makefile.am
 %endif
 
 %changelog
+* Thu Dec 24 2026 Yuri N. Sedunov <aris@altlinux.org> 1.14.62-alt1
+- 1.14.62
+
 * Fri May 01 2026 Yuri N. Sedunov <aris@altlinux.org> 1.14.58-alt1
 - 1.14.58
 

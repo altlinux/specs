@@ -7,14 +7,17 @@
 
 %def_with lasem
 %def_enable introspection
+# No GLX in hasher
 %ifarch %ix86 ppc64le
+%def_disable check
+%else
 %def_disable check
 %endif
 
 %def_enable gtk_doc
 
 Name: libgnomeoffice%api_ver
-Version: %ver_major.61
+Version: %ver_major.63
 Release: alt1
 
 Summary: Library for writing gnome office programs
@@ -35,6 +38,7 @@ Source: %_name-%version.tar
 %define gtk_ver 3.20
 %define cairo_ver 1.10.0
 %define lasem_ver 0.4.1
+%define rsvg_ver 2.52
 
 %{?_enable_introspection:BuildRequires(pre): rpm-build-gir}
 BuildRequires: libgio-devel >= %glib_ver
@@ -42,10 +46,14 @@ BuildRequires: libgsf-devel >= %gsf_ver
 BuildRequires: libgtk+3-devel >= %gtk_ver
 BuildRequires: libcairo-devel >= %cairo_ver
 BuildRequires: libgs-devel
-BuildRequires: libXext-devel libXrender-devel libxml2-devel libxslt-devel librsvg-devel
-BuildRequires: intltool gtk-doc
+BuildRequires: libXext-devel libXrender-devel libxml2-devel libxslt-devel
+BuildRequires: librsvg-devel >= %rsvg_ver
+BuildRequires: gtk-doc
+# IO::Compress::Gzip required for embedder
+BuildRequires: perl-IO-Compress
 %{?_enable_introspection:BuildRequires: gobject-introspection-devel libgsf-gir-devel libgtk+3-gir-devel}
 %{?_with_lasem:BuildRequires: liblasem-devel >= %lasem_ver}
+%{?_enable_check:BuildRequires: xvfb-run perl-XML-Parser}
 
 %description
 GOffice is a library that eases the task of writing gnome office
@@ -106,10 +114,10 @@ GObject introspection devel data for the Goffice library.
 %install
 %makeinstall_std
 
-%find_lang --output=%_name.lang %_name-%version
+%find_lang --output=%_name.lang %_name
 
 %check
-%make check
+%make -k check VERBOSE=1
 
 %files -f %_name.lang
 %_libdir/*.so.*
@@ -137,6 +145,7 @@ GObject introspection devel data for the Goffice library.
 %_includedir/lib%_name-%api_ver/
 %_libdir/*.so
 %_pkgconfigdir/*
+%_datadir/gettext/its/%_name-plugin.*
 
 %if_enabled gtk_doc
 %files devel-doc
@@ -153,6 +162,9 @@ GObject introspection devel data for the Goffice library.
 
 
 %changelog
+* Thu Dec 24 2026 Yuri N. Sedunov <aris@altlinux.org> 0.10.63-alt1
+- 0.10.63
+
 * Thu Apr 30 2026 Yuri N. Sedunov <aris@altlinux.org> 0.10.61-alt1
 - 0.10.61
 
