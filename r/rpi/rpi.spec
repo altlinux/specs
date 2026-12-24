@@ -2,7 +2,7 @@
 %def_with check
 
 Name: rpi
-Version: 1.4.0
+Version: 1.5.0
 Release: alt1
 Summary: Coding-agent runtime and terminal CLI inspired by Pi
 License: MIT
@@ -13,6 +13,8 @@ VCS: https://github.com/bigfish1913/pi-rust
 Source: %name-%version.tar
 Source1: vendor.tar
 Patch: alt-disable-self-update.patch
+# https://github.com/bigfish1913/pi-rust/pull/771
+Patch1: hex-highlights.patch
 
 ExcludeArch: %ix86
 
@@ -44,6 +46,9 @@ https://rpi.bigfisharc.cn/packages.html.
 %_bindir/rpi
 
 %changelog
+* Thu Dec 24 2026 Alexander Makeenkov <amakeenk@altlinux.org> 1.5.0-alt1
+- Updated to version 1.5.0.
+
 * Sun Dec 20 2026 Alexander Makeenkov <amakeenk@altlinux.org> 1.4.0-alt1
 - Updated to version 1.4.0.
 
