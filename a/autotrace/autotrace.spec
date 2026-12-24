@@ -1,11 +1,11 @@
-%define soname 4
+%define soname 5
 %def_with pstoedit
 %def_disable static
 %def_disable magick
 %define pstoedit_ver 3.32
 
 Name: autotrace
-Version: 0.40.1
+Version: 0.50.0
 Release: alt1
 
 Summary: Bitmap to vector graphics converter
@@ -22,6 +22,8 @@ BuildRequires: glib2-devel
 BuildRequires: gettext-devel
 BuildRequires: libstdc++-devel
 BuildRequires: intltool
+BuildRequires: zlib-devel
+BuildRequires: pkgconfig(gio-2.0)
 
 %description
 The aim of the AutoTrace project is the development of a freely
@@ -110,6 +112,9 @@ autoreconf -fisv
 %endif
 
 %changelog
+* Thu Dec 24 2026 Anton Farygin <rider@altlinux.org> 0.50.0-alt1
+- 0.40.1 -> 0.50.0
+
 * Sat Dec 19 2026 Anton Farygin <rider@altlinux.org> 0.40.1-alt1
 - 0.31.14 -> 0.40.1
 
