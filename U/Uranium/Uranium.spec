@@ -7,7 +7,7 @@
 
 Name: Uranium
 Version: 5.14.1
-Release: alt2
+Release: alt3
 
 Summary: A Python framework for building 3D printing desktop applications
 License: LGPL-3.0-or-later
@@ -79,6 +79,9 @@ if st and st.type == "link" then
 end
 
 %changelog
+* Wed Dec 16 2026 Valery Zabrovsky <brow@altlinux.org> 5.14.1-alt3
+- Append extension at the very end when saving a file (ALT #43363).
+
 * Tue Dec 15 2026 Valery Zabrovsky <brow@altlinux.org> 5.14.1-alt2
 - Set module install dir externally from Python macros.
 - Add BR: rpm-build-cmake.

@@ -8,7 +8,7 @@
 Name: cura
 Epoch: 1
 Version: 5.14.1
-Release: alt3
+Release: alt4
 
 Summary: 3D printer / slicing GUI
 License: LGPL-3.0-or-later
@@ -109,6 +109,10 @@ install -pD -m644 resources/images/%name-icon-32.png \
 %_iconsdir/hicolor/*/apps/%name-icon.png
 
 %changelog
+* Thu Dec 24 2026 Valery Zabrovsky <brow@altlinux.org> 1:5.14.1-alt4
+- Fix ExpandableComponent for Qt 6.11 (ALT #61980).
+- Don't use XDG Desktop Portal for now (related: #43363).
+
 * Wed Dec 16 2026 Valery Zabrovsky <brow@altlinux.org> 1:5.14.1-alt3
 - Fix welcome wizard sign-in button oversize after click (ALT #40977).
 
