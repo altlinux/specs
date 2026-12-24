@@ -3,7 +3,7 @@
 
 Name: lazarus
 Version: 4.8
-Release: alt2
+Release: alt3
 Epoch: 1
 
 Summary: Lazarus Component Library and IDE
@@ -35,6 +35,8 @@ Patch12: lazarus-lcl-with-multple-widget-sets.patch
 Patch13: lazarus-customform-sigsegv-fix.patch
 Patch14: lazarus_fpc_3.2.3-alt.patch
 Patch15: lazarus-fix-start-with-ru-locale.patch
+Patch16: lazarus-4.8-alt-select-code-block.patch
+Patch17: lazarus-4.8-alt-new-component.patch
 
 BuildRequires(pre): qt5-base-devel
 BuildRequires(pre): qt6-base-devel
@@ -161,6 +163,8 @@ subst 's|/usr/lib/|%{_libdir}/|' %PATCH4
 %patch13 -p2
 %patch14 -p0
 %patch15 -p1
+%patch16 -p1
+%patch17 -p1
 
 install -D -p -m 0644 %SOURCE3 tools/install/linux/environmentoptions.xml
 #sed -i -e 's,@version@,%version,g' tools/install/linux/helpoptions.xml docs/index.ru.html
@@ -406,6 +410,11 @@ subst 's|#!.*python$|#!%__python3|' %buildroot%_libdir/lazarus/components/GLScen
 %_libdir/libQt6Pas.so
 
 %changelog
+* Tue Dec 22 2026 Ajrat Makhmutov <rauty@altlinux.org> 1:4.8-alt3
+- Open the New Component dialog without saving
+  existing packages (Closes: 41497).
+- Fix selection of Pascal code blocks and declarations (Closes: 42056).
+
 * Wed Nov 11 2026 Grigory Ustinov <grenka@altlinux.org> 1:4.8-alt2
 - NMU: Fixed first-time launch in russian locale.
 
