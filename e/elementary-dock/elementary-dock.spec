@@ -4,7 +4,7 @@
 %define appname io.elementary.dock
 
 Name: elementary-dock
-Version: 9.0.0
+Version: 9.1.0
 Release: alt1
 
 Summary: A quick app launcher and window switcher for Pantheon and elementary OS
@@ -54,6 +54,9 @@ CFLAGS="%{optflags} -Wno-error=int-conversion"
 %exclude %_datadir/locale/zh_HANS/LC_MESSAGES/io.elementary.dock.mo
 
 %changelog
+* Thu Dec 24 2026 Nikolay Strelkov <snk@altlinux.org> 9.1.0-alt1
+- New version 9.1.0.
+
 * Sun Dec 13 2026 Nikolay Strelkov <snk@altlinux.org> 9.0.0-alt1
 - New version 9.0.0.
 
