@@ -1,11 +1,11 @@
 
-%define git_commit 1c61b54208ca6266129d0f2394c04bd8c44f98c5
-%define git_rev 7926
-%define sover 0.10
+%define git_commit d93e4449b8b2ed334e70bd1eb629d3a4484851cb
+%define git_rev 9242
+%define sover 0.11
 
 Name: mgba
-Version: 0.10.5
-Release: alt1.1
+Version: 0.11.0
+Release: alt1
 
 Summary: Game Boy Advance emulator
 License: MPL-2.0
@@ -30,6 +30,8 @@ BuildRequires: libavformat-devel
 BuildRequires: libedit-devel
 BuildRequires: libelf-devel
 BuildRequires: libepoxy-devel
+BuildRequires: libfreetype-devel
+BuildRequires: libjson-c-devel
 BuildRequires: libminizip-devel
 BuildRequires: libpng-devel
 BuildRequires: libsqlite3-devel
@@ -76,8 +78,8 @@ This package provides development files for library of mGBA.
 
 %build
 # Generate version strings
-sed -i -e 's/${GIT_COMMIT}/%git_commit/' src/core/version.c.in
 sed -i -e 's/${GIT_COMMIT_SHORT}/%(c=%{git_commit}; echo ${c:0:8})/' src/core/version.c.in
+sed -i -e 's/${GIT_COMMIT}/%git_commit/' src/core/version.c.in
 sed -i -e 's/${GIT_BRANCH}/%version/' src/core/version.c.in
 sed -i -e 's/${GIT_REV}/%git_rev/' src/core/version.c.in
 
@@ -109,6 +111,11 @@ sed -i -e 's/${GIT_REV}/%git_rev/' src/core/version.c.in
 %_libdir/lib%name.so
 
 %changelog
+* Thu Dec 24 2026 Nazarov Denis <nenderus@altlinux.org> 0.11.0-alt1
+- New version 0.11.0.
+- Enable JSON-C storage API and FreeType font rendering in scripts.
+- Fix version strings generation (GIT_COMMIT_SHORT substitution order).
+
 * Tue Mar 18 2025 Ivan A. Melnikov <iv@altlinux.org> 0.10.5-alt1.1
 - NMU: build with recent gcc (fixes FTBFS on loongarch64)
 
