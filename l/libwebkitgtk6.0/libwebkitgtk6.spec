@@ -60,7 +60,7 @@
 %def_enable bubblewrap_sandbox
 
 Name: libwebkitgtk%api_ver
-Version: %ver_major.5
+Version: %ver_major.6
 Release: alt1
 
 Summary: Web browser engine
@@ -432,6 +432,9 @@ install -pD -m755 %SOURCE1 %buildroot%_rpmmacrosdir/webki2gtk.env
 
 
 %changelog
+* Thu Dec 24 2026 Yuri N. Sedunov <aris@altlinux.org> 2.54.6-alt1
+- 2.54.6
+
 * Mon Dec 14 2026 Yuri N. Sedunov <aris@altlinux.org> 2.54.5-alt1
 - 2.54.5
 
