@@ -1,4 +1,4 @@
-%define tarver 2.1.0-1
+%define tarver 2.1.0-7
 %define mainver %( echo %tarver | sed 's/-.*//' )
 %define soname 0
 
@@ -9,14 +9,14 @@
 %def_with cocoa
 
 Name: giac
-Version: 2.1.0.1
-Release: alt2
+Version: 2.1.0.7
+Release: alt1
 
 Summary: Computer algebra system
 
 License: GPL-3.0+
 Group: Sciences/Mathematics
-Url: https://www-fourier.ujf-grenoble.fr/~parisse/giac.html
+Url: https://www-fourier.univ-grenoble-alpes.fr/~parisse/giac.html
 
 # Source-url: https://www-fourier.univ-grenoble-alpes.fr/~parisse/debian/dists/stable/main/source/giac_%tarver.tar.gz
 Source: %name-%version.tar.gz
@@ -236,6 +236,10 @@ rm %buildroot%_docdir/giac/Makefile.am
 %_docdir/giac/*/*
 
 %changelog
+* Thu Dec 24 2026 Leontiy Volodin <lvol@altlinux.org> 2.1.0.7-alt1
+- New version 2.1.0.7 (with rpmgs script).
+- Updated url tag.
+
 * Tue Dec 01 2026 Leontiy Volodin <lvol@altlinux.org> 2.1.0.1-alt2
 - Fixed build on libpari-gmp-tls10 (thanks debian for the patch).
 
