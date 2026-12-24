@@ -2,7 +2,7 @@
 %def_without check
 
 Name: chisel
-Version: 1.13.0
+Version: 1.13.1
 Release: alt1
 
 Summary: TCP tunnel over HTTP
@@ -51,6 +51,21 @@ export IGNORE_SOURCES=1
 %_bindir/%name
 
 %changelog
+* Tue Dec 22 2026 Vitaly Lipatov <lav@altlinux.ru> 1.13.1-alt1
+- new version 1.13.1
+- fixes:
+  + CVE-2026-56855: prevent established SSH channel deadlock.
+  + CVE-2026-78662: prevent undecided SSH channel deadlock.
+  + CVE-2026-78659: fix HTTP/2 trailer memory exhaustion.
+  + CVE-2026-78660: reject malformed HTTP/2 framing headers.
+  + CVE-2026-78663: fix HTTP/2 flow control accounting.
+  + CVE-2026-78669: fix HTTP/2 window update CPU exhaustion.
+  + CVE-2026-97032: fix HTTP/2 HPACK encoder race.
+  + CVE-2026-97044: fix excessive CPU use in IDNA processing.
+  + CVE-2026-97047: fix excessive CPU use forwarding HTTP trailers.
+  + CVE-2026-78661: fix quadratic HTML text node coalescing.
+  + CVE-2026-97045: check ancestor namespaces rendering raw HTML text.
+
 * Mon Oct 12 2026 Vitaly Lipatov <lav@altlinux.ru> 1.13.0-alt1
 - new version 1.13.0
 
