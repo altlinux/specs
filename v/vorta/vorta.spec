@@ -3,7 +3,7 @@
 
 Name: vorta
 Version: 0.12.2
-Release: alt1
+Release: alt2
 Summary: Desktop Backup Client for Borg Backup
 
 License: GPL-3.0-only
@@ -31,6 +31,7 @@ BuildRequires: borg
 BuildRequires: openssh-common
 BuildRequires: xvfb-run
 BuildRequires: xorg-xvfb
+BuildRequires: /proc
 %endif
 
 Requires: borg
@@ -78,5 +79,8 @@ desktop-file-validate %buildroot%_desktopdir/com.borgbase.Vorta.desktop
 %_datadir/icons/hicolor/scalable/apps/com.borgbase.Vorta.svg
 
 %changelog
+* Wed Dec 23 2026 Vladislav Eliseev <general@altlinux.org> 0.12.2-alt2
+- Added in build requires /proc for tests.
+
 * Thu Dec 10 2026 Vladislav Eliseev <general@altlinux.org> 0.12.2-alt1
 - Initial build for ALT.
