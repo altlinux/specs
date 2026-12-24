@@ -1,5 +1,5 @@
 Name:    installer-feature-online-repo
-Version: 0.21
+Version: 0.22
 Release: alt1
 
 Summary: Make online repositories available
@@ -27,6 +27,10 @@ install -pm755 *.sh %buildroot%hookdir/
 %hookdir/*
 
 %changelog
+* Thu Dec 24 2026 Anton Midyukov <antohami@altlinux.org> 0.22-alt1
+- Disable enabled repositories before adding.
+- Switch to https.
+
 * Mon Apr 28 2025 Michael Shigorin <mike@altlinux.org> 0.21-alt1
 - Add e2k repo support
 
