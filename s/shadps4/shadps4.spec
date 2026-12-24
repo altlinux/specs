@@ -15,10 +15,11 @@
 %define libressl_commit b0504086dbbc186724b0cc92e6ba1832c245de0b
 %define imguifiledialog_commit 57a1c6a6d44bd99e844e3642d27851f6c065af62
 %define minimp3_commit 7b590fdcfa5a79c033e76eacc05d0c3e4c79f536
+%define pfr_commit fab357997bfc2585a23eada915149f0ca2dc4f61
 
 Name: shadps4
-Version: 0.21.0
-Release: alt3
+Version: 0.22.0
+Release: alt1
 
 Summary: Sony PlayStation 4 emulator
 License: GPL-2.0
@@ -66,6 +67,8 @@ Source15: ZArchive-%zarchive_commit.tar
 Source16: protobuf-%protobuf_commit.tar
 # https://github.com/abseil/abseil-cpp/archive/refs/tags/20250512.1/abseil-cpp-20250512.1.tar.gz
 Source17: abseil-cpp-%abseil_version.tar
+# https://github.com/boostorg/pfr/archive/%pfr_commit/pfr-%pfr_commit.tar.gz
+Source18: pfr-%pfr_commit.tar
 
 Patch1: magic-enum-010-compat.patch
 
@@ -118,7 +121,7 @@ BuildRequires: libzstd-devel
 shadPS4 is an early PlayStation 4 emulator for Windows, Linux and macOS written in C++
 
 %prep
-%setup -n shadPS4-v.%version -b 1 -b 2 -b 3 -b 4 -b 5 -b 6 -b 7 -b 8 -b 9 -b 10 -b 11 -b 12 -b 13 -b 14 -b 15 -b 16 -b 17
+%setup -n shadPS4-v.%version -b 1 -b 2 -b 3 -b 4 -b 5 -b 6 -b 7 -b 8 -b 9 -b 10 -b 11 -b 12 -b 13 -b 14 -b 15 -b 16 -b 17 -b 18
 %patch1 -p1
 
 %__mv -Tf ../sirit-%sirit_commit externals/sirit
@@ -138,6 +141,7 @@ shadPS4 is an early PlayStation 4 emulator for Windows, Linux and macOS written 
 %__mv -Tf ../ZArchive-%zarchive_commit externals/zarchive
 %__mv -Tf ../protobuf-%protobuf_commit externals/protobuf
 %__mv -Tf ../abseil-cpp-%abseil_version externals/abseil-cpp
+%__mv -Tf ../pfr-%pfr_commit externals/boost-pfr
 
 sed -i 's/find_package(glslang 15 CONFIG)/find_package(glslang CONFIG)/g' CMakeLists.txt
 sed -i 's|find_package(zstd 1.5.6 CONFIG)|add_library(zstd::libzstd SHARED IMPORTED GLOBAL)\n    set_target_properties(zstd::libzstd PROPERTIES IMPORTED_LOCATION "%_libdir/libzstd.so" INTERFACE_INCLUDE_DIRECTORIES "%_includedir")|' CMakeLists.txt
@@ -177,6 +181,9 @@ export LDFLAGS="-fuse-ld=lld $LDFLAGS"
 %_iconsdir/hicolor/scalable/apps/net.%name.shadPS4.svg
 
 %changelog
+* Thu Dec 24 2026 Nazarov Denis <nenderus@altlinux.org> 0.22.0-alt1
+- Version 0.22.0
+
 * Wed Dec 02 2026 Nazarov Denis <nenderus@altlinux.org> 0.21.0-alt3
 - Add desktop file and icon
 
