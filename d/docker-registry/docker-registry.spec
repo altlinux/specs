@@ -1,6 +1,6 @@
 %global import_path github.com/docker/distribution
 Name:     docker-registry
-Version:  3.1.4
+Version:  3.1.5
 Release:  alt1
 
 Summary:  The Docker toolset to pack, ship, store, and deliver content
@@ -64,6 +64,9 @@ mkdir -p %buildroot/%_localstatedir/%name
 %dir %_localstatedir/%name
 
 %changelog
+* Wed Dec 23 2026 Mikhail Gordeev <obirvalger@altlinux.org> 3.1.5-alt1
+- New version 3.1.5.
+
 * Wed Dec 09 2026 Mikhail Gordeev <obirvalger@altlinux.org> 3.1.4-alt1
 - New version 3.1.4.
 
