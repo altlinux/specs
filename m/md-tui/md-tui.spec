@@ -2,7 +2,7 @@
 %global bin_name mdt
 
 Name: md-tui
-Version: 0.11.2
+Version: 0.13.0
 Release: alt1
 Summary: Markdown renderer in the terminal
 License: AGPL-3.0
@@ -34,6 +34,9 @@ TUI application for viewing markdown files directly in your terminal.
 %doc LICENSE
 
 %changelog
+* Thu Dec 24 2026 Alexander Makeenkov <amakeenk@altlinux.org> 0.13.0-alt1
+- Updated to version 0.13.0.
+
 * Sat Oct 31 2026 Alexander Makeenkov <amakeenk@altlinux.org> 0.11.2-alt1
 - Updated to version 0.11.2.
 
