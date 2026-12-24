@@ -3,7 +3,7 @@
 %def_with check
 
 Name: python3-module-argcomplete
-Version: 3.8.0
+Version: 3.9.3
 Release: alt1
 
 Summary: Bash tab completion for argparse
@@ -54,7 +54,6 @@ export SETUPTOOLS_SCM_PRETEND_VERSION=%version
 %check
 # https://github.com/kislyuk/argcomplete/issues/255
 sed -i -e "1s|#!.*python.*|#!%__python3|" test/prog test/*.py argcomplete/scripts/*
-sed -i -e "s|python |python3 |" test/test.py
 export PYTHONPATH=%buildroot%python3_sitelibdir
 export PATH=$PATH:%buildroot%_bindir
 # disable build isolation
@@ -69,6 +68,10 @@ export PIP_NO_BUILD_ISOLATION=NO
 %python3_sitelibdir/%{pyproject_distinfo %oname}
 
 %changelog
+* Wed Dec 23 2026 Vitaly Lipatov <lav@altlinux.ru> 3.9.3-alt1
+- New version 3.9.3.
+- Remove obsolete python command substitution that breaks zsh tests.
+
 * Wed Nov 25 2026 Anton Vyatkin <toni@altlinux.org> 3.8.0-alt1
 - New version 3.8.0.
 
