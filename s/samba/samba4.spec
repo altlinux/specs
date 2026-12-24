@@ -136,7 +136,7 @@
 
 Name:    samba
 Version: 4.23.13
-Release: alt1
+Release: alt2
 
 Group:   System/Servers
 Summary: The Samba4 CIFS and AD client and server suite
@@ -2433,6 +2433,9 @@ control role-sambashare enabled
 %endif
 
 %changelog
+* Tue Dec 15 2026 Vladimir Rubanov <august@altlinux.org> 4.23.13-alt2
+- Add implementation of elliptic cryptography and schema extention for LAPSv2.
+
 * Fri Nov 06 2026 Evgeny Sinelnikov <sin@altlinux.org> 4.23.13-alt1
 - Update to security release of Samba 4.23
 - Major changes from upstream:
