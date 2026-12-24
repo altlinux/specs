@@ -1,8 +1,8 @@
 %define oname grok
-%define abiversion 3
+%define abiversion 4
 
 Name: libgrokj2k
-Version: 21.3.2
+Version: 22.1.0
 Release: alt1
 
 Summary: World's Leading Open Source JPEG 2000 Codec
@@ -19,8 +19,8 @@ Source: %name-%version.tar
 # pinned to upstream commit ce0424bb375805955c0c5482a32ddb821708eb47
 Source2: spdlog-2.0.0.tar
 Patch0: grok-use-system-highway.patch
-Patch1: grok-tests-mapped-offset-64bit.patch
 Patch2: grok-test-data-optional.patch
+Patch3: grok-shm-depth.patch
 
 BuildRequires(pre): rpm-macros-cmake
 BuildRequires: perl-base perl-devel perl-Image-ExifTool
@@ -72,8 +72,8 @@ Compress and decompress tools for grokj2k:
 %prep
 %setup -a2
 %patch0 -p1
-%patch1 -p1
 %patch2 -p1
+%patch3 -p1
 %ifarch %e2k
 sed -i 's|set(CMAKE_CXX_STANDARD 20)|string(APPEND CMAKE_CXX_FLAGS " -std=gnu++2a")|' CMakeLists.txt
 sed -i 's|CMAKE_CXX_COMPILER_VERSION|12.0|' CMakeLists.txt
@@ -121,9 +121,9 @@ ctest --output-on-failure -j%__nprocs -E "$exclude"
 %doc README.md
 
 %files -n %name%abiversion
-%_libdir/%name.so.3
+%_libdir/%name.so.%abiversion
 %_libdir/%name.so.%version
-%_libdir/%{name}codec.so.3
+%_libdir/%{name}codec.so.%abiversion
 %_libdir/%{name}codec.so.%version
 
 %files -n grokj2k-tools
@@ -141,6 +141,11 @@ ctest --output-on-failure -j%__nprocs -E "$exclude"
 %_pkgconfigdir/libgrokj2kcodec.pc
 
 %changelog
+* Tue Dec 22 2026 Vitaly Lipatov <lav@altlinux.ru> 22.1.0-alt1
+- new version 22.1.0
+- update library SONAMEs to 4.
+- reject unsupported bit depths in shared memory batch compression.
+
 * Wed Dec 16 2026 Vitaly Lipatov <lav@altlinux.ru> 21.3.2-alt1
 - new version 21.3.2
 
