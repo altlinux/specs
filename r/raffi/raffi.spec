@@ -2,7 +2,7 @@
 %def_with check
 
 Name: raffi
-Version: 0.26.0
+Version: 0.28.0
 Release: alt1
 Summary: Flexible application launcher
 License: Apache-2.0
@@ -47,6 +47,9 @@ or operates using its own built-in native interface.
 %_bindir/%name
 
 %changelog
+* Sat Dec 19 2026 Alexander Makeenkov <amakeenk@altlinux.org> 0.28.0-alt1
+- Updated to version 0.28.0.
+
 * Mon Oct 26 2026 Alexander Makeenkov <amakeenk@altlinux.org> 0.26.0-alt1
 - Updated to version 0.26.0.
 - Excluded i586 arch.
