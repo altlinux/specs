@@ -1,6 +1,6 @@
 Name:          kea-manager
 Version:       1.0
-Release:       alt4.gita1f64ff
+Release:       alt7.git9fa8422
 License:       %gpl3only
 Group:         System/Configuration/Other
 Source:        %name-v%version.tar
@@ -66,6 +66,40 @@ chmod 755 %buildroot/%_bindir/kea-manager
 %_datadir/locale/en/LC_MESSAGES/*
 
 %changelog
+* Thu Dec 24 2026 Andrey Cherepanov <cas@altlinux.org> 1.0-alt7.git9fa8422
+- New snapshot.
+
+* Wed Dec 23 2026 Anton Shevtsov <shevtsov.anton@gmail.com> 1.0-alt6.git9fa8422
+- Update to upstream snapshot 9fa8422c3e02995218d07ec1844e256c9a806336.
+- Detect API configuration conflicts, skip unchanged services and guard write retries.
+- Preserve the selected DHCP option and its namespace, code and extra parameters.
+- Pass IPv6 lease types on deletion, including IA_PD; hide the type column for IPv4.
+- Read LFC .1/.2/.completed files in Kea order and retry when files rotate.
+- Deduplicate leases by address across IAID, DUID and lease type changes.
+- Poll statistics in a worker thread; discard stale results and avoid overlapping requests.
+- Limit HTTP(S)/UNIX replies to 16 MiB and bound response time; detect truncated replies.
+- Update README, English translation and regression/UI coverage (203 passing tests).
+
+* Tue Dec 22 2026 Anton Shevtsov <shevtsov.anton@gmail.com> 1.0-alt5.gitd1a54ad
+- Update to upstream snapshot d1a54adb8b6f7b7527764e7b373bc19b052f4803.
+- Stage configuration files and replace atomically; restore files on partial failure.
+- Preserve permissions, ownership and symlinks; retain backups if rollback fails.
+- Validate effective HA TLS settings before file/API saves and validate peer URLs.
+- Require a DHCPv6 endpoint for IPv6 lease requests; remove IPv4 fallback.
+- Apply API configuration in a worker thread with progress and duplicate-run protection.
+- Apply configuration snapshots; preserve later edits and clean up UI callbacks.
+- Update documentation, translations and regression/UI coverage (173 passing tests).
+
+* Tue Dec 22 2026 Anton Shevtsov <shevtsov.anton@gmail.com> 1.0-alt4.git7dc3075
+- Update to upstream snapshot 7dc307509c2b94b75c0de91a6f79629a4895272c.
+- Add global and per-peer HA TLS settings with inheritance and validation.
+- Align HA action buttons and keep status layout stable during polling.
+- Show hook parameter requirements and block invalid file/API saves.
+- Preserve empty parameters objects required by ddns_tuning and ping_check.
+- Validate required hook fields and DHCP family compatibility before writes.
+- Update desktop entry, documentation and English translations.
+- Extend regression and UI coverage to 164 passing tests.
+
 * Mon Dec 21 2026 Andrey Cherepanov <cas@altlinux.org> 1.0-alt4.gita1f64ff
 - New snapshot.
 
