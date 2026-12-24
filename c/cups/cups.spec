@@ -1,6 +1,6 @@
 Name: cups
 Version: 2.4.21
-Release: alt2
+Release: alt3
 
 Summary: Common Unix Printing System - server package
 License: Apache-2.0
@@ -408,6 +408,15 @@ fi
 %config(noreplace) %_sysconfdir/xinetd.d/%name-lpd
 
 %changelog
+* Thu Dec 24 2026 Anton Farygin <rider@altlinux.org> 2.4.21-alt3
+- Backported six commits from the upstream 2.4.x branch.
+  + Made cupsGetDests skip invalid printer attributes (Closes: #61946).
+  + Stopped cupsd -t from deleting jobs and history (Closes: #61993).
+  + Enforced the job-priority range of 1 to 100 in Set-Job-Attributes.
+  + Fixed ippeveprinter rejecting requests to localhost.
+  + Removed REG_ICASE from IPP language tag and MIME type checks.
+  + Restored multi-line writes in cupsRasterWritePixels.
+
 * Mon Dec 14 2026 Anton Farygin <rider@altlinux.org> 2.4.21-alt2
 - Restored partial and multi-line raster reads (Closes: #61904)
 
