@@ -4,7 +4,7 @@
 
 Name: 	 xrdp
 Version: 0.10.7
-Release: alt2
+Release: alt3
 
 Summary: An open source remote desktop protocol (RDP) server
 
@@ -23,7 +23,6 @@ Source7: xrdp-sesman.pam
 Source8: xrdp-polkit-1.rules
 
 # patches from Debian
-Patch2: asm-xorgxrdp.diff
 Patch3: make-fixes.diff
 Patch5: misc-fixes.diff
 Patch10: lfs.diff
@@ -38,16 +37,15 @@ Patch16: xrdp-alt-ppc64le-support.patch
 # Fedora patches
 Patch21: xrdp-service.patch
 Patch22: xrdp-0.9.6-script-interpreter.patch
-Patch23: xrdp-0.9.9-sesman.patch
-Patch24: xrdp-0.9.10-scripts-libexec.patch
 Patch25: xrdp-0.9.14-arch.patch
 Patch28: xrdp-0.9.14-vnc-uninit.patch
-Patch30: xrdp-0.9.14-xrdp-ini.patch
 Patch31: xrdp-0.9.15-g_check_user_in_group.patch
 
 Patch32: xrdp-ssh-agent-fix.patch
 
 BuildPreReq: rpm-build-intro rpm-macros-intro-conflicts
+# for get_xorg_abi_* macros
+BuildRequires(pre): xorg-sdk
 BuildRequires: libjpeg-devel
 BuildRequires: libturbojpeg-devel
 BuildRequires: libpam-devel
@@ -61,7 +59,6 @@ BuildRequires: libXfont2-devel
 BuildRequires: libfuse3-devel
 BuildRequires: libopus-devel
 BuildRequires: openssl
-BuildRequires: xorg-sdk
 BuildRequires: nasm
 # For glamor support
 BuildRequires: libgbm-devel
@@ -109,6 +106,9 @@ or VNC forwarding mode, any sort of desktop can be used.
 Summary: Remote Desktop Protocol (RDP) modules for X.org
 Group: System/X11
 Provides: xorgxrdp = %EVR
+# the modules are loaded only by Xorg with the ABI they were built for
+Requires: XORG_ABI_VIDEODRV = %get_xorg_abi_videodrv
+Requires: XORG_ABI_XINPUT = %get_xorg_abi_xinput
 
 %description -n xorg-drv-xrdp
 xorgxrdp is a set of drivers (screen device, keyboard, and mouse)
@@ -119,7 +119,6 @@ operation, most standard X11 fonts and tools need to be installed.
 %setup
 tar xf %SOURCE4
 tar xf %SOURCE6
-#patch2 -p1
 %patch3 -p1
 %patch5 -p1
 %patch10 -p1
@@ -332,6 +331,11 @@ subst 's|^#runtime_|runtime_|' %_sysconfdir/%name/%name.ini && echo "Uncomment r
 %_x11modulesdir/input/*.so
 
 %changelog
+* Tue Dec 22 2026 Vitaly Lipatov <lav@altlinux.ru> 0.10.7-alt3
+- xorg-drv-xrdp: require ABI of xorg-server (closes: #61988).
+- Added LSB header to the init script.
+- Removed unused patches.
+
 * Mon Dec 21 2026 Andrey Cherepanov <cas@altlinux.org> 0.10.7-alt2
 - Rebuilt with xorg-server.
 - Fixed permuission according to /usr/share/xrdp/xrdp-chkpriv.
