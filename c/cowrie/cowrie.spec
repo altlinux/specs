@@ -1,5 +1,5 @@
 Name: cowrie
-Version: 3.1.12
+Version: 3.1.13
 Release: alt1
 Summary: SSH and Telnet honeypot
 
@@ -13,7 +13,6 @@ Source2: cowrie.sysusers
 Source3: cowrie.logrotate
 Source4: cowrie.cfg
 Source5: README.ALT
-Patch0: cowrie-external-auth.patch
 
 BuildArch: noarch
 AutoProv: yes,nopython3
@@ -43,7 +42,6 @@ log brute force attacks and shell interaction performed by attackers.
 
 %prep
 %setup
-%patch0 -p1
 # Distribution versions replace the upstream lock file constraints.
 sed -i 's/==/>=/g' pyproject.toml
 # Optional integrations are not installed by default.
@@ -157,6 +155,10 @@ rm -rf %buildroot%python3_sitelibdir/cowrie/test
 %config(noreplace) %attr(-,cowrie,cowrie) /var/lib/cowrie/honeyfs/
 
 %changelog
+* Wed Dec 23 2026 Vitaly Lipatov <lav@altlinux.ru> 3.1.13-alt1
+- new version 3.1.13
+- drop the external authentication patch merged upstream.
+
 * Tue Dec 15 2026 Vitaly Lipatov <lav@altlinux.ru> 3.1.12-alt1
 - new version 3.1.12
 
