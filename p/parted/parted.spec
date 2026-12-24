@@ -25,7 +25,7 @@
 Name: parted
 %define lname lib%name
 Version: 3.8.14
-Release: alt1
+Release: alt2
 
 Summary: Flexible partitioning tool
 Summary(uk_UA.UTF-8): Универсальний інструмент для роботи з разділами диску
@@ -239,6 +239,11 @@ __MENU__
 
 
 %changelog
+* Wed Dec 23 2026 Anton Farygin <rider@altlinux.org> 3.8.14-alt2
+- Fixed in-place growth of FAT32 volumes with small clusters (closes: #62070).
+- Preserved the volume label and hidden sector count and updated the
+  backup FSInfo sector when growing FAT32 volumes.
+
 * Mon Dec 21 2026 Anton Farygin <rider@altlinux.org> 3.8.14-alt1
 - 3.8 -> 3.8.14
 - Preserved FAT32 when shrinking small volumes in place.
