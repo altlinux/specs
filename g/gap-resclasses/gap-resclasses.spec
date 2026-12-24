@@ -1,7 +1,7 @@
 %define repo resclasses
 
 Name: gap-resclasses
-Version: 4.8.0
+Version: 4.8.1
 Release: alt1
 Summary: GAP: Set-Theoretic Computations with Residue Classes
 License: GPL-2.0+
@@ -47,6 +47,9 @@ Recommends: gap-io >= 4.4.5.
 %gap_sitelib/%repo/
 
 %changelog
+* Thu Dec 24 2026 Leontiy Volodin <lvol@altlinux.org> 4.8.1-alt1
+- New version 4.8.1.
+
 * Wed Oct 14 2026 Leontiy Volodin <lvol@altlinux.org> 4.8.0-alt1
 - New version 4.8.0.
 

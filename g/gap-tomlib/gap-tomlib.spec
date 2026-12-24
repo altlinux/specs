@@ -2,7 +2,7 @@
 
 Name: gap-tomlib
 Summary: GAP: tables of marks
-Version: 1.2.11
+Version: 1.2.12
 Release: alt1
 License: GPL-2.0+
 Group: Sciences/Mathematics
@@ -18,7 +18,7 @@ BuildArch: noarch
 BuildPreReq: rpm-macros-gap
 
 # PackageInfo.g
-Requires: gap >= 4.4
+Requires: gap >= 4.9.1
 Requires: gap-atlasrep >= 1.5
 # Recommends: gap-ctbllib >= 1.1
 
@@ -39,6 +39,9 @@ Recommends: gap-ctbllib >= 1.1.
 %gap_sitelib/%repo/
 
 %changelog
+* Thu Dec 24 2026 Leontiy Volodin <lvol@altlinux.org> 1.2.12-alt1
+- New version 1.2.12.
+
 * Thu Oct 02 2025 Leontiy Volodin <lvol@altlinux.org> 1.2.11-alt1
 - New version 1.2.11.
 - Added VCS tag.
