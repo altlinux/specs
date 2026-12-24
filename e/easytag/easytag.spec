@@ -3,10 +3,11 @@
 %define ver_major 2.4
 %define xdg_name org.gnome.EasyTAG
 %def_disable nautilus
+%def_disable cddb
 
 Name: easytag
 Version: %ver_major.3
-Release: alt6.2
+Release: alt6.3
 
 Summary: Audio files tag viewer/editor
 Summary(ru_RU.UTF-8): Утилита для редактирования тегов звуковых файлов
@@ -21,10 +22,12 @@ Source: %name-%version.tar
 %else
 Source: https://download.gnome.org/sources/%name/%ver_major/%name-%version.tar.xz
 %endif
+# backported from https://github.com/maazl/easytag
+Patch: easytag-2.4.3-alt-no-cddb.patch
 
 Requires: dconf yelp
 
-BuildRequires: rpm-build-gnome intltool gcc-c++ yelp-tools
+BuildRequires: rpm-build-gnome intltool gcc-c++
 BuildRequires: xsltproc docbook-dtds docbook-style-xsl
 BuildRequires: desktop-file-utils
 BuildRequires: yelp-tools libappstream-glib-devel /usr/bin/appstreamcli
@@ -37,7 +40,7 @@ BuildRequires: pkgconfig(id3tag) id3lib-devel
 BuildRequires: pkgconfig(taglib-2) >= 2.0
 BuildRequires: pkgconfig(wavpack) >= 4.40
 BuildRequires: pkgconfig(gio-2.0) >= 2.32.0
-BuildRequires: pkgconfig(libsoup-2.4)
+%{?_enable_cddb:BuildRequires: pkgconfig(libsoup-2.4)}
 %{?_enable_nautilus:BuildRequires: libnautilus-devel}
 
 %description
@@ -54,6 +57,7 @@ Monkey's звуковых файлов.
 
 %prep
 %setup
+%patch -p1
 #sed -i 's/^TAGLIB_DEPS="taglib/&-0/' configure.ac
 
 %build
@@ -62,7 +66,8 @@ Monkey's звуковых файлов.
 %autoreconf
 %configure \
     --disable-appdata-validate \
-    %{?_enable_nautilus:--enable-nautilus-actions}
+    %{?_enable_nautilus:--enable-nautilus-actions} \
+    %{subst_enable cddb}
 %nil
 %make_build
 
@@ -92,6 +97,10 @@ Monkey's звуковых файлов.
 %doc ChangeLog HACKING README THANKS TODO
 
 %changelog
+* Thu Dec 24 2026 Yuri N. Sedunov <aris@altlinux.org> 2.4.3-alt6.3
+- built with --disable-cddb: CDDB/freedb lookups are obsolete and rely
+  on unmaintained libsoup2
+
 * Mon Nov 02 2026 Yuri N. Sedunov <aris@altlinux.org> 2.4.3-alt6.2
 - rebuilt with taglib-2 (ALT #61289)
 
