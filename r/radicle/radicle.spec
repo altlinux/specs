@@ -1,5 +1,5 @@
 Name: radicle
-Version: 1.10.3
+Version: 1.11.0
 Release: alt1
 
 Summary: Radicle Heartwood Protocol & Stack
@@ -74,6 +74,9 @@ done
 %_localstatedir/radicle
 
 %changelog
+* Thu Dec 24 2026 Sergey Bolshakov <sbolshakov@altlinux.org> 1.11.0-alt1
+- 1.11.0 released
+
 * Wed Sep 09 2026 Sergey Bolshakov <sbolshakov@altlinux.org> 1.10.3-alt1
 - 1.10.3 released
 
