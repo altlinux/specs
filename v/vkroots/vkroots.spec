@@ -1,6 +1,6 @@
 Name: vkroots
-Version: 0.0.0.2
-Release: alt1.c07bb6f
+Version: 0.0.0.3
+Release: alt1.20733b9
 
 Summary: vkroots is a framework for writing Vulkan layers that takes all the complexity/hastle away from you!
 License: MIT AND LGPL-2.1-or-later AND Apache-2.0
@@ -51,6 +51,9 @@ and they are automagically hooked using C++20 concepts magic!
 %_pkgconfigdir/%name.pc
 
 %changelog
+* Thu Dec 24 2026 Mikhail Tergoev <fidel@altlinux.org> 0.0.0.3-alt1.20733b9
+- updated to upstream commit 20733b9
+
 * Tue Mar 05 2024 Mikhail Tergoev <fidel@altlinux.org> 0.0.0.2-alt1.c07bb6f
 - updated to upstream commit c07bb6f
 
