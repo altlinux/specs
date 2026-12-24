@@ -2,7 +2,7 @@
 %define php_branch 8.4
 
 Name: gromox
-Version: 3.14
+Version: 3.15
 Release: alt1
 ExcludeArch: %ix86
 
@@ -27,6 +27,7 @@ BuildRequires: libmariadb-devel php%php_branch-devel
 # Required by the installed migration helper and RPM Perl dependency analysis.
 BuildRequires: perl(JSON/PP.pm)
 BuildRequires: pkgconfig(fmt) >= 8
+BuildRequires: pkgconfig(icu-uc)
 BuildRequires: pkgconfig(jsoncpp) >= 1.4.0
 BuildRequires: pkgconfig(krb5-gssapi)
 BuildRequires: pkgconfig(libHX) >= 4.28
@@ -131,6 +132,10 @@ rm -f %buildroot%_libdir/libgromox*.so %buildroot%_libdir/libgx*.so
 %doc README.rst doc/changelog.rst README.ALT.md README.ALT.ru.md
 
 %changelog
+* Tue Dec 22 2026 Vitaly Lipatov <lav@altlinux.ru> 3.15-alt1
+- new version 3.15
+- added BuildRequires: pkgconfig(icu-uc) for Unicode case folding
+
 * Tue Dec 15 2026 Vitaly Lipatov <lav@altlinux.ru> 3.14-alt1
 - initial build for Sisyphus
 - exclude i586 due to incompatible time_t types.
