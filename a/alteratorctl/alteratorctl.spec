@@ -2,7 +2,7 @@
 %define short_name actl
 
 Name: alteratorctl
-Version: 0.5.2
+Version: 0.5.3
 Release: alt1
 
 Summary: CLI for alterator-explorer
@@ -66,6 +66,9 @@ ln -s %_bindir/%name %buildroot%_bindir/%short_name
 %_datadir/fish/vendor_completions.d/%short_name.fish
 
 %changelog
+* Thu Dec 24 2026 Maria Alexeeva <alxvmr@altlinux.org> 0.5.3-alt1
+- Fixed locale for image CLI tests.
+
 * Wed Dec 23 2026 Maria Alexeeva <alxvmr@altlinux.org> 0.5.2-alt1
 - Fixed display sources when edition retrieval fails.
 

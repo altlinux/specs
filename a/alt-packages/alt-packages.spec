@@ -1,7 +1,7 @@
 %define _unpackaged_files_terminate_build 1
 
 Name: alt-packages
-Version: 0.8.0
+Version: 0.8.1
 Release: alt1
 
 Summary: ALT Packages - Alterator application for managing system packages and package repositories
@@ -68,6 +68,9 @@ and package repositories through apt and rpm.
 %_K6dbus_srv/*.service
 
 %changelog
+* Thu Dec 24 2026 Maria Alexeeva <alxvmr@altlinux.org> 0.8.1-alt1
+- Removed redundant semicolon.
+
 * Wed Nov 11 2026 Maria Alexeeva <alxvmr@altlinux.org> 0.8.0-alt1
 - Added:
   + source filtering by the current edition.
