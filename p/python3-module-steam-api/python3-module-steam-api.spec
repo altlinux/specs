@@ -2,7 +2,7 @@
 %define pypi_name python_steam_api
 
 Name: python3-module-%oname
-Version: 2.2.0
+Version: 2.20
 Release: alt1
 
 Summary: This library providing of steam-api
@@ -13,6 +13,7 @@ Group: Development/Python3
 
 # Source-url: %__pypi_url %pypi_name
 Source: %name-%version.tar
+Patch0: fix-package-version.patch
 
 BuildRequires(pre): rpm-build-intro
 BuildRequires(pre): rpm-build-python3
@@ -26,6 +27,7 @@ BuildArch: noarch
 
 %prep
 %setup
+%autopatch -p1
 
 %build
 %pyproject_build
@@ -38,6 +40,10 @@ BuildArch: noarch
 %python3_sitelibdir/%{pyproject_distinfo %pypi_name}
 
 %changelog
+* Thu Dec 24 2026 Mikhail Tergoev <fidel@altlinux.org> 2.20-alt1
+- updated from 2.2.0 to 2.20
+- fixed FTBFS
+
 * Mon Aug 25 2025 Mikhail Tergoev <fidel@altlinux.org> 2.2.0-alt1
 - 2.2.0
 
