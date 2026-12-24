@@ -5,8 +5,8 @@
 %def_with check
 
 Name: python3-module-%pypi_name
-Version: 1.15.0
-Release: alt2
+Version: 1.15.2
+Release: alt1
 
 Summary: Python package for protontricks
 License: GPL-3.0
@@ -62,6 +62,9 @@ rm %buildroot%_bindir/protontricks-desktop-install
 %_desktopdir/protontricks*.desktop
 
 %changelog
+* Thu Dec 24 2026 Anton Zhukharev <ancieg@altlinux.org> 1.15.2-alt1
+- Updated to 1.15.2.
+
 * Mon Nov 23 2026 Stanislav Levin <slev@altlinux.org> 1.15.0-alt2
 - Resynced deps to get Python requirement.
 
