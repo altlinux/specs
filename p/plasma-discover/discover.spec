@@ -23,7 +23,7 @@
 
 Name: plasma-%rname
 Version: 6.7.6
-Release: alt3
+Release: alt4
 %K6init no_altplace
 
 Group: System/Configuration/Packaging
@@ -393,6 +393,9 @@ desktop-file-install --mode=0644 --dir %buildroot/%_K6start \
 %_K6lib/libDiscoverNotifiers.so.*
 
 %changelog
+* Thu Dec 24 2026 Dmitrii Fomchenkov <sirius@altlinux.org> 6.7.6-alt4
+- fix applying translation to popup notification
+
 * Tue Dec 22 2026 Dmitrii Fomchenkov <sirius@altlinux.org> 6.7.6-alt3
 - reset search query and results on tab switch (closes: 61723)
 
