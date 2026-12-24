@@ -1,5 +1,5 @@
 Version: 3.2.4
-Release: alt4
+Release: alt5
 
 %def_enable doc
 
@@ -15,6 +15,7 @@ Buildarch: noarch
 Patch: TPG-python321esc.patch
 Patch1: TPG-beautify.patch
 PAtch2: TPG-double_exception.patch
+Patch3: TPG-3.2.4-alt-python3.15.patch
 
 # Automatically added by buildreq on Wed Jan 31 2024
 # optimized out: bash5 libgpg-error libx265-199 python3 python3-base python3-dev python3-module-pkg_resources python3-module-py3dephell python3-module-setuptools sh5 tex-common texlive texlive-collection-basic texlive-dist
@@ -40,6 +41,7 @@ Toy Parser Generator -- это лексический и синтаксичес�
 %patch -p2
 %patch1 -p3
 %patch2 -p2
+%patch3 -p2
 
 %build
 %pyproject_build
@@ -63,6 +65,9 @@ Toy Parser Generator -- это лексический и синтаксичес�
 %python3_sitelibdir/*
 
 %changelog
+* Thu Dec 24 2026 Gleb F-Malinovskiy <glebfm@altlinux.org> 3.2.4-alt5
+- Applied a patch for Python 3.15 support.
+
 * Wed Jul 31 2024 Fr. Br. George <george@altlinux.org> 3.2.4-alt4
 - Fix double exception messaging issue
 

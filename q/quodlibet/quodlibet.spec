@@ -5,7 +5,7 @@
 
 Name: quodlibet
 Version: 4.7.0
-Release: alt1.dev0
+Release: alt2.dev0
 
 Summary: audio library tagger, manager, and player for GTK+
 Group: Sound
@@ -17,6 +17,7 @@ Source: %url/releases/download/release-%version/%name-%version.tar.gz
 %else
 Source: %name-%version.tar
 %endif
+Patch: quodlibet-4.7.0-upstream-python3.15.patch
 
 BuildArch: noarch
 
@@ -66,6 +67,7 @@ FLAC, MP3, Musepack, and MOD.
 
 %prep
 %setup
+%patch -p1
 
 # fix appdata install path
 subst "s|\('share', '\)appdata'|\1metainfo'|" gdist/appdata.py
@@ -104,6 +106,9 @@ subst "s|\('share', '\)appdata'|\1metainfo'|" gdist/appdata.py
 %python3_sitelibdir_noarch/%name-*-py*
 
 %changelog
+* Thu Dec 24 2026 Gleb F-Malinovskiy <glebfm@altlinux.org> 4.7.0-alt2.dev0
+- Backported upstream commit for Python 3.15 support.
+
 * Wed Dec 23 2026 Yuri N. Sedunov <aris@altlinux.org> 4.7.0-alt1.dev0
 - required 'typelib(Soup)=3.0'
 

@@ -1,6 +1,6 @@
 Name:    libleatherman
 Version: 1.12.13
-Release: alt1
+Release: alt2
 Summary: A collection of C++ and CMake utility libraries
  
 Group:   System/Libraries
@@ -11,6 +11,7 @@ Packager: Andrey Cherepanov <cas@altlinux.org>
 Source: leatherman-%version.tar
 Patch1: fedora-shared_nowide.patch
 Patch2: libleatherman-Catch-SIGSTKSZ-not-constexpr.patch
+Patch3: libleatherman-1.12.13-alt-python3.15.patch
  
 BuildRequires(pre): cmake
 BuildRequires(pre): rpm-build-ninja
@@ -41,6 +42,7 @@ Development headers for leatherman.
 %prep
 %setup -n leatherman-%version
 %patch1 -p1
+%patch3 -p1
 # Ruby 2.3 fix: replace rb_data_object_alloc symbol with rb_data_object_wrap
 sed -i 's/rb_data_object_alloc/rb_data_object_wrap/g' \
 	$( grep -rl rb_data_object_alloc ruby )
@@ -79,6 +81,9 @@ zip -ru Catch-1.10.0.zip Catch-1.10.0/
 %_libdir/cmake/leatherman
 
 %changelog
+* Thu Dec 24 2026 Gleb F-Malinovskiy <glebfm@altlinux.org> 1.12.13-alt2
+- Applied a patch for Python 3.15 support.
+
 * Wed Apr 10 2024 Andrey Cherepanov <cas@altlinux.org> 1.12.13-alt1
 - New version.
 

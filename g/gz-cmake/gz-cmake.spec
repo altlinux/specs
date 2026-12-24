@@ -2,7 +2,7 @@
 
 Name: gz-cmake
 Version: 5.1.1
-Release: alt1
+Release: alt2
 
 Summary: A set of CMake modules that are used by the C++-based Gazebo projects
 License: Apache-2.0
@@ -12,6 +12,7 @@ Vcs: https://github.com/gazebosim/gz-cmake
 
 Source: %name-%version.tar
 Patch: gz-cmake-alt-find-ogre-next.patch
+Patch1: gz-cmake-5.1.1-upstream-python3.15.patch
 
 BuildRequires(pre): cmake
 BuildRequires(pre): rpm-build-python3
@@ -44,6 +45,9 @@ up a modern cmake build system using good practices.
 %_datadir/gz/gz-cmake
 
 %changelog
+* Thu Dec 24 2026 Gleb F-Malinovskiy <glebfm@altlinux.org> 5.1.1-alt2
+- Backported upstream commit for Python 3.15 support.
+
 * Wed Jul 29 2026 Pavel Petrykin <silverducks@altlinux.org> 5.1.1-alt1
 - New version.
 
