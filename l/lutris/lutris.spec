@@ -4,7 +4,7 @@
 
 Name: lutris
 Version: 0.5.23
-Release: alt1
+Release: alt2
 
 Summary: Manager for game installation and execution
 
@@ -30,7 +30,7 @@ BuildPreReq: meson
 # optimized out: libgpg-error python3 python3-base python3-dev python3-module-pkg_resources python3-module-py3dephell python3-module-setuptools sh5 xz
 BuildRequires: python3-module-pyproject-installer python3-module-wheel python3-module-setuptools
 %endif
-Requires: python3-module-magic python3-module-pygobject3 python3-module-pylint python3-module-distro python3-module-setproctitle python3-module-Pillow libgdk-pixbuf-gir libgnome-desktop3-gir libwebkit2gtk-gir libnotify-gir libgtk+3-gir
+Requires: python3-module-magic python3-module-pygobject3 python3-module-pylint python3-module-distro python3-module-setproctitle python3-module-Pillow libgdk-pixbuf-gir libgnome-desktop3-gir libwebkit2gtk4.1-gir libnotify-gir libgtk+3-gir
 Requires: python3-module-evdev
 # Recommends: psmisc p7zip curl cabextract xrandr glibc-gconv-modules winetricks
 
@@ -83,6 +83,9 @@ chmod +x %buildroot%_datadir/lutris/bin/lutris-wrapper
 %_man1dir/%name.1.xz
 
 %changelog
+* Thu Dec 24 2026 Leontiy Volodin <lvol@altlinux.org> 0.5.23-alt2
+- Updated list of requires (ALT #62058).
+
 * Tue Dec 01 2026 Leontiy Volodin <lvol@altlinux.org> 0.5.23-alt1
 - New version 0.5.23.
 
