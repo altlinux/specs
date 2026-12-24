@@ -1,27 +1,27 @@
 %define _unpackaged_files_terminate_build 1
 
 Name: xfce4-indicator-plugin
-Version: 2.5.0
-Release: alt2
+Version: 2.5.1
+Release: alt1
 
 Summary: Plugin to display information from applications in the Xfce panel
 License: GPL-2.0-or-later
 Group: Graphical desktop/XFce
+VCS: https://github.com/xfce-mirror/xfce4-indicator-plugin
 Url: https://docs.xfce.org/panel-plugins/xfce4-indicator-plugin
 
 Source: %name-%version.tar
 
-Patch: %name-%version-%release.patch
+BuildRequires(pre): rpm-macros-meson
 
-BuildRequires(pre): rpm-build-xfce4
+BuildRequires: meson
+BuildRequires: cmake
+BuildRequires: pkgconfig(libxfce4panel-2.0)
+BuildRequires: pkgconfig(libxfce4ui-2)
+BuildRequires: pkgconfig(libxfconf-0)
+BuildRequires: pkgconfig(ayatana-indicator3-0.4)
 
-BuildRequires: libayatana-indicator3-devel
-BuildRequires: libxfce4panel-gtk3-devel
-BuildRequires: libxfce4ui-gtk3-devel
-BuildRequires: libxfce4util-devel
-BuildRequires: libxfconf-devel
-
-Requires: xfce4-panel >= 4.11
+Requires: xfce4-panel >= 4.18
 
 %description
 A small plugin to display information from various applications
@@ -32,24 +32,27 @@ Ubuntu's MessagingMenu design specification.
 %setup
 
 %build
-%xfce4reconf
-%configure \
-	--enable-maintainer-mode \
-	--enable-debug=minimum
-%make_build
+%meson
+%meson_build
 
 %install
-%makeinstall_std
+%meson_install
+
 %find_lang %name
+
+%check
+%meson_test
 
 %files -f %name.lang
 %doc README.md AUTHORS COPYING* NEWS
 %_libdir/xfce4/panel/plugins/libindicator-plugin.so
-%exclude %_libdir/xfce4/panel/plugins/libindicator-plugin.la
 %_iconsdir/hicolor/*/apps/%name.*
 %_datadir/xfce4/panel/plugins/indicator.desktop
 
 %changelog
+* Thu Dec 24 2026 Nikolay Strelkov <snk@altlinux.org> 2.5.1-alt1
+- New version 2.5.1.
+
 * Thu Jan 22 2026 Nikolay Strelkov <snk@altlinux.org> 2.5.0-alt2
 - Fix FTBFS by adding libxfce4util-devel and libxfconf-devel buildreqs.
 
