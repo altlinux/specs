@@ -2,7 +2,7 @@
 %define _stripped_files_terminate_build 1
 
 Name:    castxml
-Version: 0.8.0
+Version: 0.9.0
 Release: alt1
 
 Summary: C-family abstract syntax tree XML output tool
@@ -83,6 +83,9 @@ popd
 %_datadir/%name/empty.cpp
 
 %changelog
+* Thu Dec 24 2026 Anton Farygin <rider@altlinux.org> 0.9.0-alt1
+- 0.8.0 -> 0.9.0
+
 * Thu Sep 24 2026 Anton Farygin <rider@altlinux.org> 0.8.0-alt1
 - 0.7.0 -> 0.8.0
 
