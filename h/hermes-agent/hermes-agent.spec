@@ -5,7 +5,7 @@
 Name: hermes-agent
 Epoch: 1
 Version: 1.0.6
-Release: alt1
+Release: alt2
 
 Summary: Locally-run AI agent with tool use, web browsing, and automation
 Group: Development/Other
@@ -16,8 +16,13 @@ Vcs: https://github.com/NousResearch/hermes-agent.git
 # Source-url: https://github.com/NousResearch/hermes-agent/archive/refs/tags/v%version.tar.gz
 Source: %name-%version.tar
 Source1: %name-development-%version.tar
+Source2: %pyproject_deps_config_name
 Patch: hermes-agent-61760.patch
 Patch1: hermes-agent-version-stamp.patch
+Patch2: hermes-agent-system-tools.patch
+Patch3: hermes-agent-no-downloads.patch
+Patch4: hermes-agent-no-self-update.patch
+Patch5: hermes-agent-alt-packages.patch
 
 BuildArch: noarch
 
@@ -28,6 +33,25 @@ BuildRequires: python3-module-setuptools python3-module-wheel
 # native bundler and CSS modules built from source in ALT
 BuildRequires: /usr/bin/node /usr/bin/rolldown /usr/bin/esbuild
 BuildRequires: node-lightningcss node-tailwindcss-oxide
+
+# requires-python of the application and of its package manager (pm/)
+Requires: python3 >= 3.14
+Requires: python3 < 3.15
+# tools upstream downloads on the first start
+Requires: /usr/bin/ffmpeg
+Requires: /usr/bin/node
+Requires: /usr/bin/npm
+Requires: /usr/bin/rg
+
+# most modules are imported inside functions, where python3.req does not look:
+# take the dependencies from the upstream metadata
+# not in Sisyphus
+%add_pyproject_deps_runtime_filter '^browser-harness$' '^firecrawl-anydoc$' '^resvg-py$'
+# optional: too old in Sisyphus (needs >= 0.11), not built for i586
+%add_pyproject_deps_runtime_filter '^nemo-relay$' '^pillow-heif$'
+# the C part of ruamel.yaml, packaged as ruamel-yaml.clib
+%add_pyproject_deps_runtime_filter '^ruamel-yaml-clib$'
+%pyproject_runtimedeps_metadata
 
 # application: keep its modules private and provide nothing but itself
 AutoProv: yes,nopython3
@@ -47,11 +71,18 @@ use, web browsing, automation, voice, messaging, and many integrations.
 %setup -a1
 %patch -p1
 %patch1 -p1
+%patch2 -p1
+%patch3 -p1
+%patch4 -p1
+%patch5 -p1
 
 # Bump pyproject version to match git tag (upstream forgets to sync)
 sed -i 's/^version = ".*"/version = "%version"/' pyproject.toml
 # Strip non-ASCII description (em-dash) that breaks sisyphus_check
 sed -i 's/ - / - /g; s/—/-/g' pyproject.toml
+# upstream setup.py blocks wheel builds unless this flag is set
+export HERMES_NIX_BUILD=1
+%pyproject_deps_resync_metadata
 
 # Remove the TUI and the WhatsApp bridge (not built here)
 rm -rv ui-tui scripts/whatsapp-bridge
@@ -103,7 +134,23 @@ stamp_path=$(PYTHONPATH=%buildroot%_datadir/%name python3 -c 'from pm.paths impo
 python3 scripts/write_install_stamp.py \
 	--output "$stamp_path" \
 	--display-version %version --base-version %version \
-	--update-mechanism external
+	--distribution alt --update-mechanism external
+# the system Python modules are the dependency environment of the application
+# (both library dirs: the package is noarch)
+mkdir -p %buildroot%_datadir/%name/pm-runtime
+python3 - "$stamp_path" %buildroot%_datadir/%name/pm-runtime/pm-runtime.json <<EOF
+import json, sys
+noarch = "/usr/lib/python3/site-packages"
+with open(sys.argv[1]) as f:
+    stamp = json.load(f)
+stamp["pythonPath"] = ["%_datadir/%name", "/usr/lib64/python3/site-packages", noarch]
+stamp["pmRuntime"] = "%_datadir/%name/pm-runtime"
+for path, data in (sys.argv[1], stamp), (sys.argv[2], {"python": "%__python3", "sitePackages": noarch}):
+    with open(path, "w") as f:
+        f.write(json.dumps(data, indent=2) + "\n")
+EOF
+# hermes update names the system package manager
+echo alt > %buildroot%_datadir/%name/.install_method
 # the wheel does not ship runtime data; installed code resolves these dirs next to its modules
 cp -a locales skills optional-skills plugin-catalog %buildroot%_datadir/%name/
 # the built dashboard is not package data of the wheel
@@ -131,6 +178,19 @@ done
 %_datadir/%name/
 
 %changelog
+* Wed Dec 23 2026 Vitaly Lipatov <lav@altlinux.ru> 1:1.0.6-alt2
+- do not download binaries into ~/.hermes (closes: #62065):
+  + use python3, uv, node, npm, pnpm, ripgrep, ffmpeg and chromium
+    from the system (based on the patch by iv@)
+  + use the system Python modules, never build a private environment
+  + disable all downloads: tools, PyPI and npm packages, language
+    servers, speech models, background install of default plugins
+- remove the self-update code: hermes update points to epm
+- install espeak-ng for NeuTTS with epm or apt-get
+- require python3 3.14 explicitly
+- require ffmpeg, node, npm and ripgrep
+- require the Python modules listed in the upstream metadata
+
 * Thu Dec 17 2026 Vitaly Lipatov <lav@altlinux.ru> 1:1.0.6-alt1
 - new version 1.0.6 (closes: #61944)
 
