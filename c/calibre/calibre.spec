@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 Name: calibre
-Version: 9.16.0
+Version: 9.21.0
 Release: alt1
 
 Summary: A e-book library management application
@@ -19,8 +19,8 @@ Source: %name-%version.tar
 Patch1: calibre-no-update.patch
 Patch2: calibre-nodisplay.patch
 Patch4: alt-drop-pykakasi.patch
-Patch5: alt-import-foreign-parent.patch
 Patch6: alt-desktop-ru.patch
+Patch7: alt-news-article-body.patch
 
 AutoProv:no
 
@@ -121,6 +121,7 @@ BuildRequires: libtiff-devel
 #>= 4.6.0
 BuildRequires: libwebp-devel >= 1.3.2
 BuildRequires: libavif-devel
+BuildRequires: libjxl-devel
 BuildRequires: libfreetype-devel >= 2.13.2
 BuildRequires: libgraphite2-devel >= 1.3.4
 BuildRequires: fontconfig-devel >= 2.14.2
@@ -160,7 +161,9 @@ BuildRequires: libhunspell-devel >= 1.7.2
 %py3_use lxml >= 4.9.3
 %py3_use pychm >= 0.8.6
 %py3_use html5-parser >= 0.4.12
-%py3_use css-parser >= 1.0.10
+BuildRequires: python3-module-kgcss
+# Imported lazily by calibre.utils.grammar.rules.
+%py3_use kovidgoyal-langtool >= 1.3.0
 %py3_use dateutil >= 2.8.2
 %py3_use tzlocal
 %py3_use jeepney >= 0.8.0
@@ -254,8 +257,8 @@ TXT, PDF, LRS и FB2.
 %patch1 -p1
 %patch2 -p1
 %patch4 -p1
-%patch5 -p1
 %patch6 -p1
+%patch7 -p1
 # then drop pykakasi autoreq
 rm -f src/calibre/ebooks/unihandecode/jadecoder.py
 
@@ -311,7 +314,6 @@ cp -a man-pages/ %buildroot%_mandir
 #rm -rv %buildroot%calibredir/rapydscript/
 
 rm -rv %buildroot%_datadir/bash-completion
-rm -rv %buildroot%_libdir/calibre/tinycss/tests
 
 #chrpath -d %buildroot%_libdir/%name/%name/plugins/*.so
 
@@ -362,6 +364,14 @@ grep -q '^Categories=Qt;' %buildroot%_desktopdir/calibre-gui.desktop
 %_datadir/mime/packages/calibre-mimetypes.xml
 
 %changelog
+* Tue Dec 22 2026 Vitaly Lipatov <lav@altlinux.ru> 9.21.0-alt1
+- new version 9.21.0
+- drop the import dialog parent patch merged upstream
+- added BuildRequires: libjxl-devel for the JPEG XL plugin
+- added BuildRequires: python3-module-kgcss instead of css-parser
+- use python3-module-kovidgoyal-langtool for grammar checking
+- prefer marked-up news article bodies over teasers (closes: #47367)
+
 * Tue Oct 20 2026 Vitaly Lipatov <lav@altlinux.ru> 9.16.0-alt1
 - new version 9.16.0
 - added BuildRequires: libavif-devel (new avif plugin)
