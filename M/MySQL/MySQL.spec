@@ -13,8 +13,8 @@
 %define ROUTER_ROOT %_localstatedir/mysqlrouter
 
 Name: MySQL
-Version: 8.4.13
-Release: alt2
+Version: 8.4.13.1
+Release: alt1
 
 Summary: A very fast and reliable SQL database engine
 Summary(ru_RU.UTF-8): Очень быстрый и надежный SQL-сервер
@@ -983,6 +983,9 @@ cd %_cmake__builddir && ctest --output-on-failure -R '.*-t' -LE NDB -j4
 %attr(3770,root,mysql) %dir %ROOT/tmp
 
 %changelog
+* Wed Dec 02 2026 Nikolai Kostrigin <nickel@altlinux.org> 8.4.13.1-alt1
+- new version 8.4.13 -> 8.4.13.1
+
 * Thu Nov 12 2026 Ajrat Makhmutov <rauty@altlinux.org> 8.4.13-alt2
 - Fix FTBFS with protobuf 36 nodiscard annotations.
 - Fix MySQL Shell FTBFS with GCC 16 array-bounds diagnostics.
