@@ -2,7 +2,7 @@
 
 Name:    projectlibre
 Version: 1.9.8
-Release: alt4
+Release: alt5
 
 Summary: ProjectLibre - The open source replacement of Microsoft Project
 License: CPAL
@@ -14,7 +14,6 @@ ExclusiveArch: %java_arches
 Source:  %name-%version.tar
 Source1: %name.watch
 Patch0: %name-%version-alt-patch.patch
-Patch1: projectlibre-1.9.8-alt-fix-vendor-itext.patch
 
 BuildRequires(pre): rpm-macros-java
 BuildRequires: ant
@@ -51,6 +50,7 @@ BuildRequires: rtfparserkit
 BuildRequires: xalan-j2
 BuildRequires: xstream
 Requires: java-21-openjdk-devel
+Requires: /usr/bin/xdg-open
 
 %define projectlibredir %_libexecdir/%name
 
@@ -72,7 +72,7 @@ added key features:
 
 %prep
 %setup
-%autopatch0 -p1
+%autopatch -p1
 
 # Set Java version
 subst 's/\(source\|target\)="[0-9.]\+"/\1="%java_version"/g' `find . -name build.xml`
@@ -110,16 +110,22 @@ EOF
 install -Dm0755 %name %buildroot%_bindir/%name
 
 install -Dm0644 projectlibre_build/resources/%name.desktop %buildroot%_desktopdir/%name.desktop
-install -Dm0644 projectlibre_build/resources/%name.png %buildroot%_pixmapsdir/%name.png
+install -Dm0644 projectlibre_build/resources/%name.png %buildroot%_iconsdir/hicolor/128x128/apps/%name.png
 
 %files
 %doc projectlibre_build/license/*
 %_bindir/%name
 %projectlibredir
 %_desktopdir/*
-%_pixmapsdir/*
+%_iconsdir/hicolor/128x128/apps/%name.png
 
 %changelog
+* Tue Dec 22 2026 Vitaly Lipatov <lav@altlinux.ru> 1.9.8-alt5
+- Fix the task information dialog: Information, Notes and double click on
+  a task work again (closes: #61136).
+- Fix help links of dialogs and open links without GVfs (closes: #39149).
+- Install the icon to the hicolor theme.
+
 * Mon Dec 07 2026 Ivan Khanas <xeno@altlinux.org> 1.9.8-alt4
 - Fix the project information and working calendar dialogs (Closes: #61032).
 
