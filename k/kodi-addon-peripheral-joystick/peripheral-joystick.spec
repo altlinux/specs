@@ -1,5 +1,5 @@
 Name: kodi-addon-peripheral-joystick
-Version: 22.0.11
+Version: 22.1.1
 Release: alt1
 
 Summary: Joystick support for Kodi
@@ -32,6 +32,9 @@ BuildRequires: cmake gcc-c++ kodi-devel libtinyxml2-devel libudev-devel
 %_datadir/kodi/addons/peripheral.joystick
 
 %changelog
+* Thu Dec 24 2026 Sergey Bolshakov <sbolshakov@altlinux.org> 22.1.1-alt1
+- 22.1.1 released
+
 * Fri Sep 04 2026 Sergey Bolshakov <sbolshakov@altlinux.org> 22.0.11-alt1
 - 22.0.11 released
 
