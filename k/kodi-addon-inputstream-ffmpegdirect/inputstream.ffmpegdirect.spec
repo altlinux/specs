@@ -1,5 +1,5 @@
 Name: kodi-addon-inputstream-ffmpegdirect
-Version: 22.2.10
+Version: 22.2.12
 Release: alt1
 
 Summary: FFmpeg stream addon for Kodi
@@ -37,6 +37,9 @@ BuildRequires: libpostproc-devel bzlib-devel zlib-devel
 %_datadir/kodi/addons/*
 
 %changelog
+* Thu Dec 24 2026 Sergey Bolshakov <sbolshakov@altlinux.org> 22.2.12-alt1
+- 22.2.12 released
+
 * Mon Nov 02 2026 Sergey Bolshakov <sbolshakov@altlinux.org> 22.2.10-alt1
 - 22.2.10 released
 
