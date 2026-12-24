@@ -1,7 +1,7 @@
 %define _unpackaged_files_terminate_build 1
 
 Name: obs-studio-plugin-multi-rtmp
-Version: 0.7.4
+Version: 0.8.0.0
 Release: alt1
 
 Summary: This is a plugin to streaming to multiple RTMP servers concurrently
@@ -11,6 +11,7 @@ Group: Video
 Url: https://github.com/sorayuki/obs-multi-rtmp
 
 Source: %name-%version.tar
+Patch0: fix-unused-row-counter.patch
 
 BuildRequires(pre): rpm-macros-cmake
 
@@ -35,6 +36,7 @@ It can also use standalone encoders with basic configuration (bitrate).
 
 %prep
 %setup
+%autopatch -p1
 
 %build
 %add_optflags -Wno-reorder
@@ -50,6 +52,10 @@ It can also use standalone encoders with basic configuration (bitrate).
 %_datadir/obs/obs-plugins/obs-multi-rtmp
 
 %changelog
+* Thu Dec 24 2026 Mikhail Tergoev <fidel@altlinux.org> 0.8.0.0-alt1
+- updated from 0.7.4 to 0.8.0.0
+- fixed FTBFS
+
 * Tue Jun 16 2026 Mikhail Tergoev <fidel@altlinux.org> 0.7.4-alt1
 - 0.7.4
 
