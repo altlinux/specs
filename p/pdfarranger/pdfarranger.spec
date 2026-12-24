@@ -1,6 +1,6 @@
 Name: pdfarranger
 Version: 1.14.0
-Release: alt1
+Release: alt2
 Url: https://github.com/pdfarranger/pdfarranger
 Group: Publishing
 License: GPLv3
@@ -14,6 +14,11 @@ Requires: python3-module-%name = %version-%release, python3-module-pikepdf
 # optimized out: bash5 libgpg-error python3 python3-base python3-dev python3-module-pkg_resources python3-module-py3dephell python3-module-setuptools sh5
 BuildRequires: python3-module-distutils-extra python3-module-pyproject-installer python3-module-wheel
 
+BuildRequires: rpm-build-python3
+# typelib() dependencies
+BuildRequires: rpm-build-gir
+BuildRequires: desktop-file-utils
+
 %description
 Pdfarranger is a small python-gtk application, which helps the user to
 merge or split pdf documents and rotate, crop and rearrange their pages
@@ -23,6 +28,13 @@ for pikepdf.
 %package -n python3-module-%name
 Summary: Supplemental module for %name
 Group: Development/Python3
+# gir-python.req ignores gi.require_version(): typelib(Gtk) can be GTK 4
+Requires: typelib(Gtk) = 3.0
+Requires: typelib(Gdk) = 3.0
+# gi._gi_cairo is loaded by pygobject itself, there is no import to detect
+Requires: python3-module-pygobject3
+# poppler-glib converts the password to ISO-8859-1 and aborts without the module
+Requires: glibc-gconv-modules
 %description -n python3-module-%name
 Supplemental module for %name, %summary
 
@@ -36,6 +48,9 @@ Supplemental module for %name, %summary
 %pyproject_install
 install -d %buildroot%_iconsdir
 cp -a data/icons/* %buildroot/%_iconsdir/
+desktop-file-install --dir %buildroot%_desktopdir \
+	--add-category=Publishing \
+	%buildroot%_desktopdir/com.github.jeromerobert.pdfarranger.desktop
 
 %find_lang %name
 
@@ -51,6 +66,15 @@ cp -a data/icons/* %buildroot/%_iconsdir/
 %python3_sitelibdir_noarch/*
 
 %changelog
+* Tue Dec 22 2026 Vitaly Lipatov <lav@altlinux.ru> 1.14.0-alt2
+- add dependency on GTK 3 typelibs, fix start error (closes: #53237)
+- add dependency on python3-module-pygobject3 for cairo support,
+  fix missing page thumbnails (closes: #60714)
+- add dependency on glibc-gconv-modules, fix abort on opening a file
+- add BuildRequires: rpm-build-gir (typelib dependencies)
+- add Publishing category to desktop file (repocop)
+- add BuildRequires: rpm-build-python3, desktop-file-utils
+
 * Fri Jul 17 2026 Vitaly Lipatov <lav@altlinux.ru> 1.14.0-alt1
 - new version 1.14.0
 
