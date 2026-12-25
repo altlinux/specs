@@ -4,7 +4,7 @@
 %def_with check
 
 Name:    python3-module-%oname
-Version: 0.4.8
+Version: 0.4.9
 Release: alt1
 
 Summary: Separate project for HTML cleaning functionalities copied from lxml.html.clean.
@@ -50,6 +50,12 @@ Therefore we decided to extract the problematic part to a separate project.
 %python3_sitelibdir/%{pyproject_distinfo %pypi_name}
 
 %changelog
+* Fri Dec 25 2026 Anton Vyatkin <toni@altlinux.org> 0.4.9-alt1
+- New version 0.4.9.
+- Fixes:
+  + GHSA-qgr5-rrvv-9mx2.
+  + GHSA-v93c-8m8x-93pv.
+
 * Mon Dec 21 2026 Anton Vyatkin <toni@altlinux.org> 0.4.8-alt1
 - New version 0.4.8.
 
