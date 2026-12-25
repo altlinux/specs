@@ -4,7 +4,7 @@
 %def_with check
 
 Name: python3-module-Pygments
-Version: 2.21.0
+Version: 2.21.1
 Release: alt1
 Summary: Pygments is a syntax highlighting package written in Python
 License: BSD-2-Clause
@@ -13,21 +13,12 @@ Url: https://pypi.org/project/Pygments
 VCS: https://github.com/pygments/pygments.git
 BuildArch: noarch
 Source: %name-%version.tar
-Source1: %pyproject_deps_config_name
 Patch0: %name-%version-alt.patch
-AutoReq: yes, nopython3
-%pyproject_runtimedeps_metadata
-# PEP503 normalized name
-Provides: python3-module-pygments = %EVR
+%pyproject_configure_with_check_filter wcag-contrast-ratio
+%pyproject_configure_pypi_package
 # PyPI well known name
 %py3_provides %pypi_name
-BuildRequires(pre): rpm-build-pyproject
-%pyproject_builddeps_build
-%if_with check
-%add_pyproject_deps_check_filter wcag-contrast-ratio
-%pyproject_builddeps_metadata
-%pyproject_builddeps_check
-%endif
+BuildRequires(pre): rpm-build-pyproject >= 0.3.0
 
 %description
 It is a generic syntax highlighter for general use in all kinds of
@@ -42,11 +33,7 @@ to prettify source code. Highlights are:
 %prep
 %setup
 %autopatch -p1
-%pyproject_deps_resync_build
-%pyproject_deps_resync_metadata
-%if_with check
-%pyproject_deps_resync_check_tox tox.ini testenv
-%endif
+%pyproject_setup_deps
 
 %build
 %pyproject_build
@@ -69,6 +56,9 @@ rm -fv %buildroot%python3_sitelibdir/pygments/sphinxext.py
 %python3_sitelibdir/%{pyproject_distinfo %pypi_name}
 
 %changelog
+* Wed Dec 23 2026 Stanislav Levin <slev@altlinux.org> 2.21.1-alt1
+- 2.21.0 -> 2.21.1
+
 * Wed Aug 19 2026 Stanislav Levin <slev@altlinux.org> 2.21.0-alt1
 - 2.20.0 -> 2.21.0
 
