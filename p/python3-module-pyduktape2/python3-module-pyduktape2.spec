@@ -4,7 +4,7 @@
 
 Name:    python3-module-%pypi_name
 Version: 0.5.0
-Release: alt1
+Release: alt2
 
 Summary: Embed the Duktape JS interpreter in Python
 License: GPL-2.0-or-later
@@ -17,6 +17,10 @@ BuildREquires: rpm-build-python3
 BuildRequires: python3-module-setuptools
 BuildRequires: python3-module-wheel
 BuildRequires: python3-module-Cython
+
+%if_with check
+BuildRequires: python3-module-pytest
+%endif
 
 Source: %name-%version.tar
 
@@ -51,5 +55,8 @@ original object environment.
 %python3_sitelibdir/%{pyproject_distinfo %pypi_name}
 
 %changelog
+* Fri Dec 25 2026 Nikita Shmatko <nash@altlinux.org> 0.5.0-alt2
+- NMU: Added an explicit build dependency on pytest.
+
 * Tue Oct 06 2026 Evgeniy Serov <scala@altlinux.org> 0.5.0-alt1
 - Initial build for Sisyphus.
