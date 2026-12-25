@@ -50,6 +50,7 @@
 %def_enable jpegxl
 %endif
 %def_enable sysprof
+%def_disable webrtc
 
 # since 2.19.x in some build environments
 # while build webki2gtk-dep typelibs this error appears
@@ -61,7 +62,7 @@
 
 Name: libwebkitgtk%api_ver
 Version: %ver_major.6
-Release: alt1
+Release: alt2
 
 Summary: Web browser engine
 Group: System/Libraries
@@ -83,6 +84,7 @@ Patch2000: webkitgtk-2.34.3-alt-e2k.patch
 %define gst_ver 1.24.9
 
 Requires: gst-plugins-base1.0 >= %gst_ver gst-plugins-good1.0 gst-plugins-bad1.0 gst-libav
+%{?_enable_webrtc:Requires: gst-plugins-nice1.0}
 Requires: hyphen-en hyphen-ru
 %{?_enable_bubblewrap_sandbox:Requires: bubblewrap >= %bwrap_ver xdg-dbus-proxy}
 
@@ -158,6 +160,7 @@ BuildRequires: libbacktrace-devel
 # since 2.45.x
 %{?_enable_sysprof:BuildRequires: pkgconfig(sysprof-capture-4)}
 %{?_enable_skia:BuildRequires: libepoxy-devel}
+%{?_enable_webrtc:BuildRequires: pkgconfig(nice) pkgconfig(openssl)}
 
 %description
 WebKit is an open source web browser engine.
@@ -362,7 +365,9 @@ export PYTHON=%__python3
 %{?_enable_soup2:-DUSE_SOUP2=ON} \
 %{?_disable_webdriver:-DENABLE_WEBDRIVER=OFF} \
 %{?_enable_gtk4:-DUSE_GTK4=ON} \
-%{?_disable_sysprof:-DUSE_SYSTEM_SYSPROF_CAPTURE=NO}
+%{?_disable_sysprof:-DUSE_SYSTEM_SYSPROF_CAPTURE=NO} \
+%{?_enable_webrtc:-DENABLE_WEB_RTC=ON -DUSE_GSTREAMER_WEBRTC=ON -DUSE_LIBRICE=OFF} \
+%{?_disable_webrtc:-DENABLE_WEB_RTC=OFF}
 %nil
 %ifarch x86_64
 [ %__nprocs -lt 128 ] || export NPROCS=128
@@ -432,6 +437,10 @@ install -pD -m755 %SOURCE1 %buildroot%_rpmmacrosdir/webki2gtk.env
 
 
 %changelog
+* Fri Dec 25 2026 Yuri N. Sedunov <aris@altlinux.org> 2.54.6-alt2
+- added optional GStreamer WebRTC support (disabled by default),
+  used libnice instead of librice with -DUSE_LIBRICE=OFF (ALT #40918)
+
 * Thu Dec 24 2026 Yuri N. Sedunov <aris@altlinux.org> 2.54.6-alt1
 - 2.54.6
 
