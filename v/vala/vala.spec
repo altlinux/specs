@@ -9,7 +9,7 @@
 
 Name: vala
 Version: %ver_major.19
-Release: alt1
+Release: alt1.1
 
 Summary: Vala is a programming language which makes GNOME programming easy
 Group: Development/C
@@ -32,6 +32,13 @@ Requires(pre): rpm-build-vala vapi-common = %EVR
 
 # to avoid duplicate provides
 %filter_from_provides /libsoup-2.4\|libsoup-3.0\|libgeoclue-2.0/d
+# to avoid dependency on libsoup-2.4
+%filter_from_requires /libsoup-2.4/d
+
+# or drop this?
+#/usr/share/vala-0.56/vapi/libsoup-2.4.*
+#/usr/share/vala-0.56/vapi/libsoup-3.0.*
+#/usr/share/vala-0.56/vapi/libgeoclue-2.0.*
 
 BuildRequires(pre): rpm-build-vala
 BuildRequires: /proc flex libgio-devel >= 2.48.0 xsltproc help2man dbus-tools-gui gobject-introspection-devel
@@ -273,6 +280,9 @@ mkdir -p %buildroot%_datadir/vala/vapi
 
 
 %changelog
+* Fri Dec 25 2026 Yuri N. Sedunov <aris@altlinux.org> 0.56.19-alt1.1
+- dropped libsoup-2.4 dependency
+
 * Mon Mar 30 2026 Yuri N. Sedunov <aris@altlinux.org> 0.56.19-alt1
 - 0.56.19
 
