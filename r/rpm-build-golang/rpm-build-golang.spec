@@ -1,8 +1,8 @@
 %def_disable bootstrap
 
 Name:      rpm-build-golang
-Version:   1.1.0
-Release:   alt1.1
+Version:   1.2.0
+Release:   alt2
 Summary:   RPM build enviroment to build GO packages
 Group:     Development/Other
 License:   GPL
@@ -67,6 +67,12 @@ cp %SOURCE8 %buildroot%_rpmmacrosdir/golang.env
 %_rpmmacrosdir/golang.env
 
 %changelog
+* Fri Dec 25 2026 Michael Shigorin <mike@altlinux.org> 1.2.0-alt2
+- Build for sisyphus.
+
+* Wed Dec 23 2026 Alexander Pankratov <pankratovar@altlinux.org> 1.2.0-alt1
+- Add macros for support rewrite CGO backend to clang compiler on E2K architecture
+
 * Wed Aug 19 2026 Michael Shigorin <mike@altlinux.org> 1.1.0-alt1.1
 - Added %%e2k to %%go_arches.
 
