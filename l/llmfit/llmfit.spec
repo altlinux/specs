@@ -1,9 +1,12 @@
 %define _unpackaged_files_terminate_build 1
 
+%ifarch %ix86
+%define rust_lto "off"
+%endif
 %def_with check
 
 Name: llmfit
-Version: 1.1.25
+Version: 1.1.27
 Release: alt1
 
 Summary: Hundreds of models & providers
@@ -15,6 +18,7 @@ VCS: https://github.com/AlexsJones/llmfit.git
 # Source-url: https://github.com/AlexsJones/%name/archive/refs/tags/v%version.tar.gz
 Source: %name-%version.tar
 Source1: vendor-%version.tar
+Patch0: alt-fix-llama-cli-cnv.patch
 
 BuildRequires(pre): rpm-macros-rust
 BuildRequires: cargo-vendor-checksum
@@ -30,9 +34,7 @@ well on your machine.
 
 %prep
 %setup -a1
-%ifarch %ix86
-%define rust_lto "thin"
-%endif
+%patch0 -p1
 %rust_prep
 cargo-vendor-checksum --vendor vendor --all
 
@@ -57,6 +59,10 @@ NPROCS=2
 %_bindir/%name
 
 %changelog
+* Tue Dec 22 2026 Dmitrii Fomchenkov <sirius@altlinux.org> 1.1.27-alt1
+- new version
+- do not pass unsupported -cnv flag to llama-cli (closes: 60893)
+
 * Mon Dec 14 2026 Dmitrii Fomchenkov <sirius@altlinux.org> 1.1.25-alt1
 - new version
 
