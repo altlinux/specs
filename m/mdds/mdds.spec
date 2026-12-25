@@ -1,5 +1,5 @@
 Name: mdds
-Version: 3.1.0
+Version: 3.2.1
 Release: alt1
 Summary: A collection of multi-dimensional data structures and indexing algorithms
 
@@ -94,6 +94,9 @@ cp -a ./example %buildroot/%_docdir/%name-%version/
 %_datadir/pkgconfig/*
 
 %changelog
+* Fri Dec 25 2026 Andrey Cherepanov <cas@altlinux.org> 3.2.1-alt1
+- New version.
+
 * Mon Oct 27 2025 Andrey Cherepanov <cas@altlinux.org> 3.1.0-alt1
 - Updated to 3.1.0
 
