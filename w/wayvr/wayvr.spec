@@ -2,7 +2,7 @@
 
 Name:    wayvr
 Version: 26.12.0
-Release: alt1
+Release: alt2
 
 Summary: Your way to enjoy VR on Linux
 License: GPL-3.0-only
@@ -13,6 +13,7 @@ VCS:     https://github.com/wayvr-org/wayvr.git
 Source:  %name-%version.tar
 Source1: %name-development-%version.tar
 Patch0:  wayvr-26.7.0-openvr-system.patch
+Patch1:  wayvr-26.12.0-openvr2-chaperone.patch
 
 BuildRequires(pre): rpm-macros-systemd
 BuildRequires: rpm-build-rust
@@ -47,6 +48,7 @@ allowing a high degree of customizability.
 %prep
 %setup -a1
 %patch0 -p1
+%patch1 -p1
 
 mkdir -p .cargo
 cat > .cargo/config.toml << 'CARGO_EOF'
@@ -111,6 +113,9 @@ install -Dm644 %name.service %buildroot%_userunitdir/%name.service
 %_userunitdir/%name.service
 
 %changelog
+* Fri Dec 25 2026 Sergey Palcheh <minergenon@altlinux.org> 26.12.0-alt2
+- fixed build with system OpenVR 2.x (chaperone_setup API)
+
 * Mon Dec 14 2026 Sergey Palcheh <minergenon@altlinux.org> 26.12.0-alt1
 - new version 26.12.0
 
