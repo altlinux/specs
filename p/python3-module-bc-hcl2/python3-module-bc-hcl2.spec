@@ -4,7 +4,7 @@
 
 Name:    python3-module-bc-hcl2
 Version: 0.4.3
-Release: alt1
+Release: alt2
 
 Summary: Python parser for HashiCorp HCL2
 License: MIT
@@ -15,6 +15,7 @@ BuildRequires(pre): rpm-build-pyproject
 BuildRequires: python3-module-setuptools python3-module-wheel
 
 %if_with check
+BuildRequires: python3-module-pytest
 BuildRequires: python3-module-lark
 %endif
 
@@ -55,5 +56,8 @@ rm -rf %buildroot%python3_sitelibdir/test
 %python3_sitelibdir/%{pyproject_distinfo bc_python_hcl2}
 
 %changelog
+* Fri Dec 25 2026 Nikita Shmatko <nash@altlinux.org> 0.4.3-alt2
+- Added an explicit build dependency on pytest.
+
 * Tue Dec 01 2026 Nikita Shmatko <nash@altlinux.org> 0.4.3-alt1
 - Initial build for Sisyphus.
