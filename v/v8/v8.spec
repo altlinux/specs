@@ -4,7 +4,7 @@
 
 Name: v8
 Version: 15.5.35.25
-Release: alt1
+Release: alt2
 
 Summary: Google V8 JavaScript engine
 License: BSD-3-Clause and Apache-2.0 and Unicode-3.0 and Zlib and MIT
@@ -72,6 +72,7 @@ engine. This package contains the shared library.
 %package devel
 Summary: Development files for V8
 Group: Development/Other
+Requires: libabseil-cpp-devel
 Requires: libv8_%{soname} = %EVR
 
 %description devel
@@ -152,6 +153,51 @@ cp -a include/libplatform %buildroot%_includedir/v8/
 install -m644 out/Release/gen/include/v8-gn.h %buildroot%_includedir/v8/
 rm -f %buildroot%_includedir/v8/cppgc/DEPS %buildroot%_includedir/v8/libplatform/DEPS
 
+# V8-internal headers used by embedders of the inspector protocol API
+cp -a out/Release/gen/include/inspector %buildroot%_includedir/v8
+# mimic the source tree layout
+ln -s . %buildroot%_includedir/v8/include
+# and dependencies
+cpio -pmd %buildroot%_includedir/v8 << EOF
+src/base/abort-mode.h
+src/base/algorithm.h
+src/base/atomic-utils.h
+src/base/atomicops.h
+src/base/base-export.h
+src/base/bit-field.h
+src/base/bits.h
+src/base/build_config.h
+src/base/compiler-specific.h
+src/base/enum-set.h
+src/base/flags.h
+src/base/hashing.h
+src/base/immediate-crash.h
+src/base/logging.h
+src/base/macros.h
+src/base/memcopy.h
+src/base/strong-alias.h
+src/base/template-utils.h
+src/base/vector.h
+src/base/numbers/diy-fp.h
+src/base/numbers/double.h
+src/common/globals.h
+src/debug/debug-interface.h
+src/debug/interface-types.h
+src/inspector/string-16.h
+src/inspector/string-util.h
+src/inspector/v8-string-conversions.h
+EOF
+
+mkdir -p %buildroot%_includedir/v8/src/inspector/protocol
+install -m644 out/Release/gen/src/inspector/protocol/*.h \
+	%buildroot%_includedir/v8/src/inspector/protocol
+mkdir -p %buildroot%_includedir/v8/third_party/inspector_protocol/crdtp
+install -m644 third_party/inspector_protocol/crdtp/*.h \
+	%buildroot%_includedir/v8/third_party/inspector_protocol/crdtp
+mkdir -p %buildroot%_includedir/v8/third_party/rapidhash-v8
+install -m644 third_party/rapidhash-v8/*.h \
+	%buildroot%_includedir/v8/third_party/rapidhash-v8
+
 cat > %buildroot%_libdir/pkgconfig/v8.pc <<EOF
 prefix=%_prefix
 exec_prefix=%_exec_prefix
@@ -179,5 +225,8 @@ EOF
 %_libdir/pkgconfig/v8.pc
 
 %changelog
+* Thu Dec 24 2026 Sergey Bolshakov <sbolshakov@altlinux.org> 15.5.35.25-alt2
+- packaged selected internal headers to v8-devel
+
 * Mon Nov 23 2026 Ilya Muhamadeev <nicourced@altlinux.org> 15.5.35.25-alt1
 - Initial build.
