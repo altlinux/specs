@@ -3,7 +3,7 @@
 %def_with check
 
 Name: sdns
-Version: 1.9.2
+Version: 1.9.3
 Release: alt1
 Summary: Recursive DNS resolver with DNSSEC support
 License: MIT
@@ -84,6 +84,12 @@ cd "$BUILDDIR/src/$IMPORT_PATH"
 %_datadir/fish/vendor_completions.d/%name.fish
 
 %changelog
+* Fri Dec 25 2026 Alexander Makeenkov <amakeenk@altlinux.org> 1.9.3-alt1
+- Updated to version 1.9.3.
+- Security fixes:
+  + GHSA-jjhw-6hx6-7prr: Delegation cache matched zones by hash alone.
+  + GHSA-g6mx-mcv9-g6p8: DNS rebinding reached the management API.
+
 * Sun Dec 06 2026 Alexander Makeenkov <amakeenk@altlinux.org> 1.9.2-alt1
 - Updated to version 1.9.2.
 
