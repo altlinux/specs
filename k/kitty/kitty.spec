@@ -3,7 +3,7 @@
 
 Name: kitty
 Version: 0.51.1
-Release: alt1
+Release: alt2
 
 Summary: Cross-platform, fast, feature-rich, GPU based terminal
 License: GPL-3.0
@@ -242,6 +242,10 @@ PYTHONPATH="$PWD" linux-package/bin/kitty +launch ./test.py
 %_bindir/kitten
 
 %changelog
+* Fri Dec 25 2026 Gleb F-Malinovskiy <glebfm@altlinux.org> 0.51.1-alt2
+- Backported upstream fix for the test_get_fallback_font_returns_new_reference
+  test to fix build with Python 3.15.
+
 * Mon Nov 23 2026 Egor Ignatov <egori@altlinux.org> 0.51.1-alt1
 - New version 0.51.1.
 
