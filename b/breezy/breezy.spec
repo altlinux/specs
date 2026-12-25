@@ -6,7 +6,7 @@
 
 Name: breezy
 Version: 3.3.26
-Release: alt1
+Release: alt2
 
 Summary: Breezy is a fork of the Bazaar version control system
 License: GPL-2.0-or-later
@@ -174,6 +174,9 @@ install -m0644 man1/brz.1 %buildroot%_man1dir/
 %endif
 
 %changelog
+* Fri Dec 25 2026 Gleb F-Malinovskiy <glebfm@altlinux.org> 3.3.26-alt2
+- Updated bundled cargo modules to fix build with Python 3.15.
+
 * Mon Dec 14 2026 L.A. Kostis <lakostis@altlinux.ru> 3.3.26-alt1
 - 3.3.26.
 
