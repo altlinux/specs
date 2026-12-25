@@ -1,7 +1,7 @@
 %define _unpackaged_files_terminate_build 1
 
 Name: alt-components-base
-Version: 0.10.17
+Version: 0.10.18
 Release: alt1
 
 Summary: Base set of ALT Distributions components
@@ -183,6 +183,9 @@ install -v -p -m 755 -D scripts/alt-components-base-editions.sh %buildroot%_libe
 %_alterator_datadir/editions/edition_education
 
 %changelog
+* Thu Dec 24 2026 Evgenii Sozonov <arzdez@altlinux.org> 0.10.18-alt1
+- components: Switch nextcloud-container to the ALT Registry image
+
 * Mon Dec 14 2026 Maria Alexeeva <alxvmr@altlinux.org> 0.10.17-alt1
 - Add sources list for editions.
 - Add udev Group Policy support (thx Valentin Sokolov).

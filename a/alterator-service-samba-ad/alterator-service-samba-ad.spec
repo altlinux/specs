@@ -3,7 +3,7 @@
 %define module_name alterator_service_samba_ad
 %define schema_name service_samba_ad.schema.json
 Name: alterator-service-samba-ad
-Version: 0.8.5
+Version: 0.8.7
 Release: alt1
 
 Summary: Service for Samba AD management
@@ -29,7 +29,7 @@ Requires: alterator-entry >= 0.4.8
 Requires: task-samba-dc
 Requires: task-auth-ad-winbind
 Requires: gpupdate
-Requires: diag-domain-controller >= 0.4.5-alt1
+Requires: diag-domain-controller >= 0.5.1-alt1
 Requires: alterator-service-chrony >= 0.4-alt1
 Requires: samba-extension-laps-v2-schema >= 0.2-alt1
 %description
@@ -93,6 +93,20 @@ find ./alterator/ -type f -exec alterator-entry validate {} \+
 %python3_sitelibdir/%{pyproject_distinfo %module_name}
 
 %changelog
+* Thu Dec 24 2026 Evgenii Sozonov <arzdez@altlinux.org> 0.8.7-alt1
+- Fix Configure fields and make DC client mode explicit
+- Hide LAPSv2 setup once the schema is ready
+
+* Mon Dec 14 2026 Evgenii Sozonov <arzdez@altlinux.org> 0.8.6-alt1
+- Prepare DNS and verify readiness on the first restored DC start
+- Flush NetworkManager DNS before restoring resolv.conf
+- Reload sshd after applying the DC client policy
+- Expose deploy parameters to Samba pre-deployment diagnostics
+- Filter Configure fields by current controller roles
+- Separate DC, domain and forest functional level upgrades
+- Group LAPS and SYSVOL status by role
+- Persist the AD search domain in openresolv configuration
+
 * Mon Nov 30 2026 Evgenii Sozonov <arzdez@altlinux.org> 0.8.5-alt1
 - Make domain backup database checks opt-in
 - Restore original host configuration after domain recovery

@@ -2,7 +2,7 @@
 %define diagnostic_tool domain-controller
 
 Name: diag-%diagnostic_tool
-Version: 0.5.0
+Version: 0.6.0
 Release: alt1
 
 Summary: Domain Controller Diagnostic Tool
@@ -14,6 +14,8 @@ Source: %name-%version.tar
 
 Requires: alterator-module-executor >= 0.1.29
 Requires: alterator-interface-diag = 0.1.5
+Requires: jq
+Requires: netcat
 
 BuildRequires(pre): rpm-macros-alterator
 %ifnarch %e2k
@@ -52,6 +54,50 @@ shellcheck %name
 %_iconsdir/hicolor/scalable/apps/%name.svg
 
 %changelog
+* Thu Dec 24 2026 Evgenii Sozonov <arzdez@altlinux.org> 0.6.0-alt1
+- Deleted func are_there_errors_in_samba_databases, edited
+  description and man-file (thx Movchan Anton)
+- Validate Kerberos ticket lifetime parameters in smb.conf,
+  GptTmpl.inf and gpo.tdb: - check parameter presence, integer type,
+  sign and ranges;  - check valid special values from invalid negative
+  values; - handle -1 and 0 according; - detect unsafe cached values
+  such as -24 and 0; - verify converted GPO values against gpo.tdb; -
+  detect missing and stale values left in gpo.tdb; - report differences
+  between effective GPO and smb.conf values (thx Movchan Anton)
+- Added test is_dns_backend_correct. The DNS server currently
+  in use is identified and compared against the one specified in
+  smb.conf. Added test description and changed man-file (thx Movchan Anton)
+- Added join_domain_controller_ports_listening test (thx Movchan Anton)
+- Added description for new listening ports test on a join domain,
+  changed man-file, added description for ipAddressDC (thx Movchan Anton)
+- Changed TMP environment variable (thx Movchan Anton)
+- Added Samba replication status test - is_status_replication_ok. For
+  autorisation used data from DC (thx Movchan Anton)
+- Added description for Samba replication status test (thx Movchan Anton)
+- Changed man-file for Samba replication status test (thx Movchan Anton)
+- Added service status check. Removed dependency on the order of
+  fields in systemctl show (thx Movchan Anton)
+- Changed etc to configs directory in created report-archive (thx Movchan Anton)
+- Added tests for created archive. Included - Created and unpacking
+  tar.gz, checking including journal report and manifest, checking
+  incliding all accessible conf-file, checking absence of a secret
+  file krb5.keytab (thx Movchan Anton)
+- Collect Samba, Kerberos, DNS, hostname and Chrony
+  configuration. Include *.conf fragments from krb5.conf.d and
+  chrony.d. Skip missing files and record their status in the
+  report. Preserve original paths and restrict archive permissions
+  to 0600 (thx Movchan Anton)
+- Changed manual. Added information about the configuration files,
+  which will be added to the createdreport-archive. (thx Movchan Anton)
+- fix: fix: added separation of the test and its result for graphics (thx Sergey Savelev)
+- fix: correct handling of samba-tool in is_list_trusts_validated (thx Sergey Savelev)
+- fix: adjusted port handling for chrony (thx Sergey Savelev)
+- refactor: removed unnecessary logic with Kerberos ticket expiration
+  checks (thx Sergey Savelev)
+- ci: add sast for shell scripts (thx shshnik)
+- feat: added tests to verify the validity of the Kerberos tickets
+  lifetime (thx Sergey Savelev)
+  
 * Wed Mar 11 2026 Kozyrev Yuri <kozyrevid@altlinux.org> 0.5.0-alt1
 - feat: added smb and nmb service checks
 - refactor: replaced service_running with service_status

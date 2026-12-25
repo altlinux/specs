@@ -1,7 +1,7 @@
 %define _unpackaged_files_terminate_build 1
 %define service service-chrony
 Name: alterator-service-chrony
-Version: 0.5
+Version: 0.6
 Release: alt1
 
 Summary: Service for managment chrony
@@ -24,7 +24,7 @@ Requires: alterator-entry >= 0.4.8
 Requires: chrony
 
 %description
-Service for deploy chrony.
+Service for deploy and manage chrony.
 
 %prep
 %setup
@@ -52,6 +52,10 @@ find service-* -type f -exec shellcheck {} \+
 %_localstatedir/alterator/service/chrony/default-chrony.conf
 
 %changelog
+* Mon Dec 14 2026 Evgenii Sozonov <arzdez@altlinux.org> 0.6-alt1
+- Fix chrony configuration handling and add client/server modes
+- ci: add sast for shell scripts (thx shshnik)
+
 * Thu Mar 26 2026 Evgenii Sozonov <arzdez@altlinux.org> 0.5-alt1
 - Fix typo (Closes: #58119)
 - Change service name

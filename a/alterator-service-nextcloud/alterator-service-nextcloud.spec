@@ -3,7 +3,7 @@
 %define _unpackaged_files_terminate_build 1
 
 Name: alterator-service-nextcloud
-Version: 0.2
+Version: 0.3
 Release: alt1
 
 Summary: Alterator service backend for rootless Nextcloud containers
@@ -70,6 +70,9 @@ install -p -m 0644 -D alterator/service-nextcloud.backend \
 %python3_sitelibdir/%{pyproject_distinfo %module_name}
 
 %changelog
+* Thu Dec 24 2026 Evgenii Sozonov <arzdez@altlinux.org> 0.3-alt1
+- Use the Nextcloud image from ALT Registry
+
 * Tue Aug 18 2026 Maria Alexeeva <alxvmr@altlinux.org> 0.2-alt1
 - Validate cron units only in the standard systemd user unit directory.
 - Require image backend provisioning of rootless mapping helpers.
