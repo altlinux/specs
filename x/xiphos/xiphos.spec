@@ -1,8 +1,8 @@
 %undefine __cmake_in_source_build
 
 Name: xiphos
-Version: 4.3.2.14
-Release: alt3
+Version: 4.5.1
+Release: alt1
 Summary: Bible study and research tool
 Url: http://xiphos.org/
 Group: Text tools
@@ -21,10 +21,10 @@ Obsoletes: gnomesword
 
 BuildRequires(pre): rpm-macros-cmake
 BuildRequires(pre): rpm-build-gir
-BuildRequires: biblesync-devel >= 2.0.1
+BuildRequires: biblesync-devel >= 2.2.0
 BuildRequires: cmake desktop-file-utils intltool libGConf libdbus-glib-devel libdbus-devel 
 BuildRequires: libappstream-glib libdbus-glib-devel libminizip-devel libwebkit2gtk4.1-devel  libdatrie-devel libjpeg-devel
-BuildRequires: libsword-devel libxml2-devel yelp-tools perl
+BuildRequires: libsword-devel libxml2-devel yelp-tools perl appstream libsqlite3-devel libspeechd-devel
 
 BuildRequires: gcc gcc-c++ 
 BuildRequires: libsoup-gir-devel libgtksourceview4-gir-devel
@@ -88,6 +88,9 @@ desktop-file-install --delete-original         \
 %_man1dir/%{name}*
 
 %changelog
+* Tue Dec 22 2026 Ilya Mashkin <oddity@altlinux.ru> 4.5.1-alt1
+- 4.5.1
+
 * Sat Sep 19 2026 Ilya Mashkin <oddity@altlinux.ru> 4.3.2.14-alt3
 - Fixed conflict between libsoup2 and libsoup3 (Closes: #60587)
 - Fixed crush/freeze (Closes: #44763)
