@@ -3,7 +3,7 @@
 %define oname docutils
 %def_enable check
 Summary: Docutils -- Python Documentation Utilities
-Version: 0.23
+Version: 0.23.2
 Release: alt1
 Name: python3-module-%oname
 License: PDDL and Python and BSD and GPLv3
@@ -49,6 +49,9 @@ python3 test/alltests.py
 %python3_sitelibdir/*
 
 %changelog
+* Fri Dec 25 2026 Anton Farygin <rider@altlinux.org> 0.23.2-alt1
+- 0.23 -> 0.23.2
+
 * Tue Aug 18 2026 Anton Farygin <rider@altlinux.org> 0.23-alt1
 - 0.22.4 -> 0.23
 
