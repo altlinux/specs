@@ -4,8 +4,8 @@
 
 Name: pve-qemu-server
 Summary: PVE Qemu Server Tools
-Version: 9.2.24
-Release: alt2
+Version: 9.2.26
+Release: alt1
 License: AGPL-3.0+
 Group: System/Servers
 Url: https://www.proxmox.com
@@ -96,6 +96,10 @@ touch /run/qemu-server/force-legacy-cleanup \
 %perl_vendor_privlib/PVE/QemuMigrate/Helpers.pm
 
 %changelog
+* Sat Dec 26 2026 Sergey Konev <darisishe@altlinux.org> 9.2.26-alt1
+- 9.2.26.
+- Adjust hotplug tests for the ALT PCI address map.
+
 * Sat Dec 26 2026 Sergey Konev <darisishe@altlinux.org> 9.2.24-alt2
 - Require swtpm and swtpm-tools >= 0.10.0 for TPM 2.0 profile selection.
 
