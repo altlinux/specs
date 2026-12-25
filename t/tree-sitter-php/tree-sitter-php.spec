@@ -1,5 +1,5 @@
 Name: tree-sitter-php
-Version: 0.25.3
+Version: 0.26.0
 Release: alt1
 
 Summary: PHP grammar for tree-sitter
@@ -31,6 +31,9 @@ cp -a queries %buildroot%_libdir/tree-sitter-php
 %_libdir/tree-sitter-php
 
 %changelog
+* Fri Dec 25 2026 Sergey Bolshakov <sbolshakov@altlinux.org> 0.26.0-alt1
+- 0.26.0 released
+
 * Thu Dec 24 2026 Sergey Bolshakov <sbolshakov@altlinux.org> 0.25.3-alt1
 - 0.25.3 released
 
