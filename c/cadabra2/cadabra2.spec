@@ -3,7 +3,7 @@
 
 Name: cadabra2
 Version: 2.6.1
-Release: alt1
+Release: alt2
 
 Summary: A field-theory motivated approach to computer algebra
 License: GPL-3.0-or-later
@@ -39,7 +39,6 @@ BuildRequires: python3-module-setuptools
 BuildRequires: icon-theme-hicolor
 BuildRequires: libgtkmm3-devel
 BuildRequires: libgtksourceview3-devel
-BuildRequires: libgtksourceviewmm3-devel
 BuildRequires: libgtkmm4-devel
 BuildRequires: tbb-devel
 BuildRequires: libtinyxml2-devel
@@ -119,6 +118,9 @@ kernel for Jupyter
 %endif
 
 %changelog
+* Fri Dec 25 2026 Gleb F-Malinovskiy <glebfm@altlinux.org> 2.6.1-alt2
+- Removed redundant BR: libgtksourceviewmm3-devel to fix FTBFS.
+
 * Tue Dec 01 2026 Ulysses Apokin <ulysses@altlinux.org> 2.6.1-alt1
 - New version.
 
