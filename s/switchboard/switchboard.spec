@@ -1,11 +1,15 @@
 %def_disable snapshot
-%define ver_major 8.0
+%define __name settings
+%define _name switchboard
+%define xdg_name org.pantheon.%_name
+%define rdn_name io.elementary.%__name
+%define ver_major 9.0
 %define api_ver 3
 
-Name: switchboard
-%define xdg_name org.pantheon.%name
-%define rdn_name io.elementary.settings
-Version: %ver_major.3
+%def_enable check
+
+Name: %_name
+Version: %ver_major.0
 Release: alt1
 
 Summary: Modular Desktop Settings Hub for elementary OS
@@ -16,15 +20,16 @@ Url: https://github.com/elementary/switchboard
 Vcs: https://github.com/elementary/switchboard.git
 
 %if_disabled snapshot
-Source: %url/archive/%version/%name-%version.tar.gz
+Source: %url/archive/%version/%_name-%version.tar.gz
 %else
-Source: %name-%version.tar
+Source: %_name-%version.tar
 %endif
 
 Provides: %rdn_name = %EVR
+Provides: elementary-%__name = %EVR
 Requires: lib%name = %EVR
 
-%define granite_ver 7.0.0
+%define granite_ver 7.7.0
 %define adw_ver 1.4
 
 BuildRequires(pre): rpm-macros-meson rpm-build-vala
@@ -52,7 +57,7 @@ Requires: lib%name = %EVR
 This package contains files that are needed to develop Switchboard plugins.
 
 %prep
-%setup
+%setup -n %__name-%version
 
 %build
 %meson
@@ -62,13 +67,16 @@ This package contains files that are needed to develop Switchboard plugins.
 %meson_install
 %find_lang %rdn_name
 
+%check
+%__meson_test
+
 %files -f %rdn_name.lang
 %_bindir/%rdn_name
 %_desktopdir/%rdn_name.desktop
 %_datadir/dbus-1/services/%rdn_name.service
 %_datadir/glib-2.0/schemas/%rdn_name.gschema.xml
 %_iconsdir/hicolor/*x*/*/%rdn_name.*
-%_datadir/metainfo/%rdn_name.appdata.xml
+%_datadir/metainfo/%rdn_name.metainfo.xml
 
 %files -n lib%name
 %_libdir/lib%name-%api_ver.so.*
@@ -81,6 +89,9 @@ This package contains files that are needed to develop Switchboard plugins.
 %_vapidir/%name-%api_ver.vapi
 
 %changelog
+* Fri Dec 25 2026 Yuri N. Sedunov <aris@altlinux.org> 9.0.0-alt1
+- 9.0.0
+
 * Wed Jul 30 2025 Yuri N. Sedunov <aris@altlinux.org> 8.0.3-alt1
 - 8.0.3
 
