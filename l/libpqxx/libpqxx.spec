@@ -1,9 +1,10 @@
 %def_without doc
+%define abiversion 8.0
 Name: libpqxx
 Summary: C++ client API for PostgreSQL
 License: BSD
 Epoch: 1
-Version: 7.10.5
+Version: 8.0.2
 Release: alt1
 Group: System/Libraries
 BuildRequires(pre): rpm-macros-cmake
@@ -29,10 +30,17 @@ C++ client API for PostgreSQL. The standard front-end (in the sense of
 "language binding") for writing C++ programs that use PostgreSQL.
 Supersedes older libpq++ interface.
 
+%package -n %name%abiversion
+Group: System/Libraries
+Summary: C++ client library for PostgreSQL
+
+%description -n %name%abiversion
+%summary.
+
 %package devel
 Group: Development/C
 Summary: Development files for %name
-Requires: %name = %epoch:%version-%release
+Requires: %name%abiversion = %epoch:%version-%release
 Requires: pkgconfig
 %description devel
 %summary.
@@ -64,12 +72,12 @@ sed -i '/Args, Args/{N;s/\.\.\./ /g}' include/pqxx/internal/conversions.hxx
 %install
 %cmake_install
 
-%files
-%doc AUTHORS NEWS README.md VERSION
+%files -n %name%abiversion
 %doc --no-dereference COPYING
-%_libdir/%name-7.10.so
+%_libdir/%name-%abiversion.so
 
 %files devel
+%doc AUTHORS NEWS README.md VERSION
 %dir %_libdir/cmake/%name
 %_includedir/pqxx
 %_libdir/%name.so
@@ -97,6 +105,10 @@ sed -i '/Args, Args/{N;s/\.\.\./ /g}' include/pqxx/internal/conversions.hxx
 %endif
 
 %changelog
+* Thu Nov 26 2026 Anton Farygin <rider@altlinux.org> 1:8.0.2-alt1
+- 7.10.5 -> 8.0.2
+- moved the shared library to libpqxx8.0 to comply with SharedLibsPolicy
+
 * Sat Jan 10 2026 Anton Farygin <rider@altlinux.org> 1:7.10.5-alt1
 - 7.10.3 -> 7.10.5
 
