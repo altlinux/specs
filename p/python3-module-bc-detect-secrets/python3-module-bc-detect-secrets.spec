@@ -4,7 +4,7 @@
 
 Name:    python3-module-bc-detect-secrets
 Version: 1.5.52
-Release: alt1
+Release: alt2
 
 Summary: Tool of detecting and preventing secrets in code
 License: Apache-2.0
@@ -19,6 +19,7 @@ BuildRequires: python3-module-setuptools python3-module-wheel
 BuildRequires: git-core
 BuildRequires: python3-module-pytest
 BuildRequires: python3-module-responses
+BuildRequires: python3-module-yaml
 BuildRequires: python3-module-unidiff
 BuildRequires: python3-module-pyahocorasick
 BuildRequires: python3-module-gibberish-detector
@@ -67,5 +68,8 @@ git add test_data
 %python3_sitelibdir/%{pyproject_distinfo bc_detect_secrets}
 
 %changelog
+* Wed Dec 23 2026 Nikita Shmatko <nash@altlinux.org> 1.5.52-alt2
+- Added missing build dependency on PyYAML.
+
 * Thu Oct 15 2026 Nikita Shmatko <nash@altlinux.org> 1.5.52-alt1
 - Initial build for Sisyphus.
