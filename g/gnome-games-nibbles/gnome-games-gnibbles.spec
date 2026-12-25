@@ -10,7 +10,7 @@
 %define _libexecdir %_prefix/libexec
 
 Name: gnome-games-%_name
-Version: %ver_major.2
+Version: %ver_major.3
 Release: alt1%beta
 
 Summary: Guide a worm around a maze
@@ -75,6 +75,9 @@ much room to move.
 %doc NEWS
 
 %changelog
+* Fri Dec 25 2026 Yuri N. Sedunov <aris@altlinux.org> 4.6.3-alt1
+- 4.6.3
+
 * Tue Oct 13 2026 Yuri N. Sedunov <aris@altlinux.org> 4.6.2-alt1
 - 4.6.2 (ported from Vala to C++)
 
