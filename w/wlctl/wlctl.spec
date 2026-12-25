@@ -3,7 +3,7 @@
 
 Name: wlctl
 Version: 0.1.10
-Release: alt1
+Release: alt2
 Summary: TUI for managing wifi/ethernet/vpn on Linux with NetworkManager
 License: GPL-3.0
 Group: System/Configuration/Networking
@@ -12,11 +12,12 @@ VCS: https://github.com/aashish-thapa/wlctl
 
 Source: %name-%version.tar
 Source1: vendor.tar
+Patch: wlctl-librespeed.patch
 
 BuildRequires(pre): rpm-macros-rust
 BuildRequires: rpm-build-rust
 
-Requires: speedtest-cli
+Requires: librespeed-cli
 
 %description
 Features:
@@ -30,6 +31,7 @@ Features:
 
 %prep
 %setup -a1
+%patch -p1
 %rust_prep
 
 %build
@@ -45,6 +47,9 @@ Features:
 %_bindir/%name
 
 %changelog
+* Fri Dec 25 2026 Alexander Makeenkov <amakeenk@altlinux.org> 0.1.10-alt2
+- Switched runtime dependency from speedtest-cli to librespeed-cli.
+
 * Sat Aug 29 2026 Alexander Makeenkov <amakeenk@altlinux.org> 0.1.10-alt1
 - Updated to version 0.1.10.
 
