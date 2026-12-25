@@ -1,5 +1,5 @@
 Name: gap-aclib
-Version: 1.4
+Version: 1.5
 Release: alt1
 Summary: GAP: Almost Crystallographic Groups
 License: Artistic-2.0
@@ -12,7 +12,7 @@ Source: aclib-%version.tar
 Patch: %name-%version-%release.patch
 
 BuildPreReq: rpm-macros-gap
-Requires: gap >= 4.7
+Requires: gap >= 4.13
 Requires: gap-polycyclic >= 1.0
 #Suggests:       gap-crystcat >= 1.1
 
@@ -34,6 +34,9 @@ nilpotent-by-finite and has no non-trivial finite normal subgroups.
 %gap_sitearch/aclib/
 
 %changelog
+* Fri Dec 25 2026 Leontiy Volodin <lvol@altlinux.org> 1.5-alt1
+- New version 1.5.
+
 * Thu Aug 13 2026 Leontiy Volodin <lvol@altlinux.org> 1.4-alt1
 - New version 1.4.
 

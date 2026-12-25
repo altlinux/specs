@@ -1,7 +1,7 @@
 %define repo alnuth
 
 Name: gap-alnuth
-Version: 4.0.2
+Version: 4.1.0
 Release: alt1
 Summary: GAP: Algebraic number theory and an interface to KANT
 License: GPL-2.0+
@@ -15,7 +15,7 @@ Patch: alnuth-%version-%release.patch
 
 BuildArch: noarch
 BuildRequires: rpm-macros-gap
-Requires: gap-core >= 4.8
+Requires: gap-core >= 4.13
 Requires: gap-polycyclic >= 1.1
 Requires: pari-gp >= 2.5
 
@@ -41,6 +41,9 @@ over number fields.
 %gap_sitelib/%repo/
 
 %changelog
+* Fri Dec 25 2026 Leontiy Volodin <lvol@altlinux.org> 4.1.0-alt1
+- New version 4.1.0.
+
 * Mon Jun 22 2026 Leontiy Volodin <lvol@altlinux.org> 4.0.2-alt1
 - New version 4.0.2.
 
