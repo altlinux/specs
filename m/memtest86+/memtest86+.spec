@@ -1,5 +1,5 @@
 Name: memtest86+
-Version: 9.10
+Version: 9.20
 Release: alt1
 
 Summary: Memory test for x86 architecture
@@ -86,6 +86,9 @@ mkdir -p %buildroot%_sbindir
 %doc README.md
 
 %changelog
+* Fri Dec 25 2026 Anton Midyukov <antohami@altlinux.org> 9.20-alt1
+- New version 9.20.
+
 * Fri Dec 04 2026 Anton Midyukov <antohami@altlinux.org> 9.10-alt1
 - New version 9.10.
 
