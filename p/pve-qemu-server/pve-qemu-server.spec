@@ -5,7 +5,7 @@
 Name: pve-qemu-server
 Summary: PVE Qemu Server Tools
 Version: 9.2.24
-Release: alt1
+Release: alt2
 License: AGPL-3.0+
 Group: System/Servers
 Url: https://www.proxmox.com
@@ -22,7 +22,8 @@ Obsoletes: qemu-server < %EVR
 Requires: pve-cluster >= 9.1.13 libpve-cluster-perl >= 9.1.10
 Requires: pve-guest-common >= 6.0.15 pve-storage >= 9.1.17
 Requires: pve-common >= 9.2.10
-Requires: socat genisoimage pve-qemu-system >= 11.1 swtpm swtpm-tools proxmox-websocket-tunnel dbus
+Requires: socat genisoimage pve-qemu-system >= 11.1 proxmox-websocket-tunnel dbus
+Requires: swtpm >= 0.10.0 swtpm-tools >= 0.10.0
 Requires: conntrack-tools python3-module-virt-firmware proxmox-termproxy >= 2.1.0
 Conflicts: pve-ha-manager < 4.0.1 pve-manager < 6.0.13
 BuildRequires: pve-cluster >= 9.1.13 libpve-cluster-perl >= 9.1.10
@@ -95,6 +96,9 @@ touch /run/qemu-server/force-legacy-cleanup \
 %perl_vendor_privlib/PVE/QemuMigrate/Helpers.pm
 
 %changelog
+* Sat Dec 26 2026 Sergey Konev <darisishe@altlinux.org> 9.2.24-alt2
+- Require swtpm and swtpm-tools >= 0.10.0 for TPM 2.0 profile selection.
+
 * Tue Dec 15 2026 Sergey Konev <darisishe@altlinux.org> 9.2.24-alt1
 - 9.2.24.
 - Preserve the ALT block lock and VGA tests.
