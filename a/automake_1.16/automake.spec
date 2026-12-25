@@ -5,7 +5,7 @@
 %define apiname %realname%suff
 
 Name: %realname%dialect
-Version: 1.16.5
+Version: 1.16.92
 Release: alt1
 
 %define mydatadir %_datadir/%apiname
@@ -32,7 +32,7 @@ Conflicts: automake_1.14 < 1.14.1-alt5
 
 BuildPreReq: autoconf >= 2:2.69, gnu-config, help2man, makeinfo, perl-threads
 BuildPreReq: perl(TAP/Parser.pm)
-%{!?__buildreqs:%{!?_without_check:%{!?_disable_check:BuildRequires: dejagnu expect flex gcc-c++ gcc-fortran makedepend}}}
+%{!?__buildreqs:%{!?_without_check:%{!?_disable_check:BuildRequires: dejagnu expect flex gcc-c++ gcc-fortran makedepend python3-module-docutils}}}
 
 %description
 Automake is a tool for automatically generating `Makefile.in'
@@ -63,6 +63,9 @@ rm %buildroot%_aclocaldir/README
 # Provided by automake package.
 rm %buildroot%_bindir/{aclocal,automake}
 rm %buildroot%_man1dir/{aclocal,automake}.1*
+
+# Provided by the latest automake.
+rm %buildroot%_infodir/automake-history.info
 
 # Replace config.* copies with symlinks to original files.
 for f in %_datadir/gnu-config/config.*; do
@@ -104,6 +107,10 @@ chmod -R u+rwX t
 %docdir/
 
 %changelog
+* Thu Dec 10 2026 Daniel Zagaynov <kotopesutility@altlinux.org> 1.16.92-alt1
+- v1.16.5 -> v1.16.92.
+- Removed Automake History, since it's already packaged in the latest Automake.
+
 * Fri Jul 28 2023 Gleb F-Malinovskiy <glebfm@altlinux.org> 1.16.5-alt1
 - v1.16.3 -> v1.16.5.
 - Backported testsuite fixes from the master branch (thx Frederic Berat,

@@ -1,8 +1,8 @@
 %set_compress_method none
-%define automake_version 1.16
+%define automake_version 1.20
 
 Name: automake-defaults
-Version: 1.16
+Version: %automake_version
 Release: alt1
 Epoch: 1
 
@@ -63,6 +63,9 @@ done
 %_man1dir/aclocal.1.xz
 
 %changelog
+* Fri Dec 04 2026 Daniel Zagaynov <kotopesutility@altlinux.org> 1:1.20-alt1
+- 1.16 -> 1.20.
+
 * Mon Apr 08 2019 Dmitry V. Levin <ldv@altlinux.org> 1:1.16-alt1
 - 1.14 -> 1.16.
 
