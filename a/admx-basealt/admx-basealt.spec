@@ -1,7 +1,7 @@
 %define _destdir %_datadir/PolicyDefinitions
 
 Name: admx-basealt
-Version: 0.10.0
+Version: 0.11.0
 Release: alt1
 
 Summary: BaseALT-specific ADMX policy templates
@@ -36,6 +36,21 @@ done
 %_destdir
 
 %changelog
+* Tue Dec 22 2026 Valentin Sokolov <sova@altlinux.org> 0.11.0-alt1
+- Added a policy to control password prompts after automatic screen locking in KDE Plasma 6
+- Added a policy to control animation speed in KDE Plasma 5 and 6
+- Fixed GNOME sleep policy labels for AC power (closes: 55621)
+- Added GNOME cursor size names alongside pixel values (closes: 55615)
+- Clarified directory requirements and removal behavior for network shares (closes: 49030)
+- Documented that the KDE graphical effects policy requires X11 (closes: 57516)
+- Clarified when INI values containing commas can be written without quotes (closes: 59425)
+- Corrected the greeter background policy description and documented plugin requirements (closes: 60336)
+- Added a separate lock for mouse precedence in the KDE window activation policy (closes: 57519)
+- Clarified KDE screen lock settings and password delay labels (closes: 53796)
+- Fixed the highest rendering latency value and clarified that the policy applies only to KDE Plasma 5 (closes: 53805)
+- Fixed the KDE system language setting and its lock (closes: 48833)
+- Fixed minimum and default values for MATE screensaver timers (closes: 49302)
+
 * Thu Nov 05 2026 Valentin Sokolov <sova@altlinux.org> 0.10.0-alt1
 - Added KDE Plasma 6 power management policies
 - Added shutdown on inactivity to KDE Plasma 6 power policies
