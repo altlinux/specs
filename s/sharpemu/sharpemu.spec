@@ -3,10 +3,10 @@
 
 # ALT release suffix (e.g. .release.4, .hotfix.2, .rc1).
 # Set to %nil when the upstream version has no suffix.
-%define version_suffix .obsidian
+%define version_suffix .release.2
 # Upstream tag/source-tarball suffix, dash-separated (e.g. -release.4, -hotfix.2, -rc1).
 # Set to %nil when the upstream version has no suffix.
-%define upstream_suffix -obsidian
+%define upstream_suffix -release.2
 
 Name: sharpemu
 Version: 0.0.10
@@ -181,6 +181,9 @@ chmod +x %buildroot%_bindir/%name
 %_libexecdir/%name/
 
 %changelog
+* Thu Dec 25 2026 Nazarov Denis <nenderus@altlinux.org> 0.0.10-alt1.release.2
+- Update to v0.0.10-release.2
+
 * Sun Dec 20 2026 Nazarov Denis <nenderus@altlinux.org> 0.0.10-alt1.obsidian
 - Update to v0.0.10-obsidian
 - Refresh the NuGet cache: bump the linux-x64 runtime/crossgen2 packs and
