@@ -5,7 +5,7 @@
 %define _cmake__builddir BUILD
 
 Name: deepin-network-core
-Version: 6.3.1
+Version: 6.3.2
 Release: alt1
 Summary: Deepin desktop-environment - network core files
 License: LGPL-3.0-or-later and GPL-3.0-or-later
@@ -165,6 +165,9 @@ patchelf %buildroot%_libdir/dde-control-center/plugins_v1.1/network/network.so -
 %_libdir/lib%repo.so
 
 %changelog
+* Fri Dec 25 2026 Leontiy Volodin <lvol@altlinux.org> 6.3.2-alt1
+- New version 6.3.2.
+
 * Thu Dec 17 2026 Leontiy Volodin <lvol@altlinux.org> 6.3.1-alt1
 - New version 6.3.1.
 - Moved dcc plugins to v1.1 folder.
