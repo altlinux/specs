@@ -2,10 +2,9 @@
 %define _libexecdir %_prefix/libexec
 
 %def_disable clang
-%def_without cracklib
 
 Name: deepin-pw-check
-Version: 6.1.0
+Version: 6.1.1
 Release: alt1
 
 Summary: Verify the validity of the password for DDE
@@ -19,8 +18,6 @@ Source0: %name-%version.tar
 # go mod vendor -o ../vendor
 Source1: vendor.tar
 Patch0: %name-%version-%release.patch
-Patch1: deepin-pw-check-6.0.2-alt-libdir.patch
-Patch2: deepin-pw-check-6.0.6-alt-exclude-cracklib.patch
 
 %if_enabled clang
 BuildRequires: clang-devel
@@ -31,9 +28,7 @@ BuildRequires: gcc-c++
 BuildRequires: rpm-build-golang /proc
 BuildRequires: deepin-gettext-tools
 BuildRequires: libpam0-devel
-%if_with cracklib
-BuildRequires: cracklib-devel
-%endif
+BuildRequires: libpasswdqc-devel
 BuildRequires: libiniparser-devel
 BuildRequires: glib2-devel
 BuildRequires: libgtk+3-devel
@@ -72,12 +67,6 @@ This package provides static libraries for %name.
 %prep
 %setup -a1
 %patch0 -p1
-%patch1 -p1
-%if_without cracklib
-%patch2 -p2
-%else
-patch -p1 < rpm/0001-Mangle-Suit-Cracklib2.9.6.patch
-%endif
 sed -i 's|os-version|uos-version|g' \
   tool/pwd_conf_update.c
 # do not use uadp
@@ -129,6 +118,10 @@ export GO111MODULE=on
 %_libdir/libdeepin_pw_check.a
 
 %changelog
+* Fri Dec 25 2026 Leontiy Volodin <lvol@altlinux.org> 6.1.1-alt1
+- New version 6.1.1.
+- Migrated from cracklib to libpasswdqc (ALT #40644).
+
 * Thu Dec 17 2026 Leontiy Volodin <lvol@altlinux.org> 6.1.0-alt1
 - New version 6.1.0.
 
