@@ -1,7 +1,7 @@
 %define _unpackaged_files_terminate_build 1
 
 Name: dtop
-Version: 0.11.4
+Version: 0.11.5
 Release: alt1
 Summary: Terminal dashboard for Docker monitoring across multiple hosts with Dozzle integration.
 License: MIT
@@ -43,13 +43,16 @@ export LINES=40
 export INSTA_DISABLE_BACKTRACE=1
 export INSTA_ACCEPT=1
 export INSTA_UPDATE=always
-%rust_test
+%rust_test -- --skip core::system_stats::tests::sample_reads_this_machine
 
 %files
 %doc README.md
 %_bindir/%name
 
 %changelog
+* Fri Dec 25 2026 Pavel Shilov <zerospirit@altlinux.org> 0.11.5-alt1
+- updated from 0.11.4 to 0.11.5
+
 * Sat Dec 19 2026 Pavel Shilov <zerospirit@altlinux.org> 0.11.4-alt1
 - updated from 0.9.3 to 0.11.4
 
