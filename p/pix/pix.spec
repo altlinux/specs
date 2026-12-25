@@ -14,7 +14,7 @@
 
 Name: pix
 Version: 3.4.15
-Release: alt3
+Release: alt4
 
 Summary: An image viewer and browser utility.
 License: GPL-2.0-or-later
@@ -53,6 +53,12 @@ BuildPreReq: gstreamer%gst_api_ver-devel >= %gst_ver gst-plugins%gst_api_ver-dev
 
 BuildRequires: libjpeg-devel libpng-devel libtiff-devel zlib-devel
 BuildRequires: librsvg-devel intltool perl-XML-Parser gnome-common yelp-tools
+BuildRequires: libgomp-devel
+BuildRequires: pkgconfig(lcms2)
+BuildRequires: pkgconfig(colord)
+BuildRequires: pkgconfig(libjxl)
+BuildRequires: pkgconfig(libheif)
+BuildRequires: pkgconfig(libraw)
 BuildRequires: gsettings-desktop-schemas-devel libwebp-devel >= %webp_ver
 %{?_enable_libopenraw:BuildPreReq: libopenraw-gnome-devel >= %openraw_ver}
 %{?_enable_libbrasero:BuildRequires: libbrasero-devel >= %brasero_ver}
@@ -127,6 +133,9 @@ rm -r %buildroot%_datadir/locale/sr@Latn
 %_libdir/pkgconfig/%name.pc
 
 %changelog
+* Fri Dec 25 2026 Anton Midyukov <antohami@altlinux.org> 3.4.15-alt4
+- Rebuild with enable lcms2, colord, libjxl, libheif, libraw.
+
 * Fri Dec 25 2026 Anton Midyukov <antohami@altlinux.org> 3.4.15-alt3
 - Rebuild with -Dwebservices=false.
 
