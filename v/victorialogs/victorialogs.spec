@@ -5,7 +5,7 @@
 %def_with system_libzstd
 
 Name: victorialogs
-Version: 1.47.0
+Version: 1.56.0
 Release: alt1
 Summary: Log management and log analytics system from VictoriaMetrics
 
@@ -25,7 +25,7 @@ Patch: %name-%version.patch
 #ExclusiveArch:  %go_arches
 ExclusiveArch: x86_64 aarch64 loongarch64 riscv64
 BuildRequires(pre): rpm-macros-golang
-BuildRequires: rpm-build-golang golang >= 1.24.6
+BuildRequires: rpm-build-golang golang >= 1.27.5
 %if_with system_libzstd
 BuildRequires: libzstd-devel-static
 %endif
@@ -165,6 +165,11 @@ useradd -r -g _%name -c 'Victoria Logs Daemon' \
 %dir %attr(0755, _%name, _%name) %_sharedstatedir/victoria-logs/vlagent-remotewrite-data
 
 %changelog
+* Tue Dec 22 2026 Alexander Stepchenko <geochip@altlinux.org> 1.56.0-alt1
+- 1.47.0 -> 1.56.0.
+- Fixes:
+  + CVE-2026-139998: React Router: Polynomial-time ReDoS in matchPath and matchRoutes trailing-slash handling
+
 * Tue Mar 10 2026 Alexey Shabalin <shaba@altlinux.org> 1.47.0-alt1
 - updated from 1.27.0 to 1.47.0
 

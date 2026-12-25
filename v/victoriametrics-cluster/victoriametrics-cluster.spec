@@ -5,7 +5,7 @@
 %def_with system_libzstd
 
 Name: victoriametrics-cluster
-Version: 1.142.0
+Version: 1.159.0
 Release: alt1
 Summary: The best long-term remote storage for Prometheus
 
@@ -27,7 +27,7 @@ Source7: vmstorage.sysconfig
 #ExclusiveArch:  %go_arches
 ExclusiveArch: x86_64 aarch64 riscv64 loongarch64
 BuildRequires(pre): rpm-macros-golang
-BuildRequires: rpm-build-golang golang >= 1.26.2
+BuildRequires: rpm-build-golang golang >= 1.27.5
 %if_with system_libzstd
 BuildRequires: libzstd-devel-static
 %endif
@@ -166,6 +166,12 @@ install -m644 %SOURCE7 %buildroot%_sysconfdir/sysconfig/vmstorage
 %dir %attr(0755, _victoriametrics, _victoriametrics) %_sharedstatedir/victoria-metrics/cluster-data
 
 %changelog
+* Mon Dec 21 2026 Alexander Stepchenko <geochip@altlinux.org> 1.159.0-alt1
+- 1.142.0 -> 1.159.0.
+- Fixes:
+  + CVE-2026-41680: Marked: OOM Denial of Service via Infinite Recursion in marked Tokenizer
+  + CVE-2026-139998: React Router: Polynomial-time ReDoS in matchPath and matchRoutes trailing-slash handling
+
 * Fri May 08 2026 Alexey Shabalin <shaba@altlinux.org> 1.142.0-alt1
 - updated from 1.122.0 to 1.142.0
 
