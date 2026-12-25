@@ -1,8 +1,8 @@
 %define _unpackaged_files_terminate_build 1
 
 Name: firmware-linux
-Version: 20261124
-Release: alt2
+Version: 20261224
+Release: alt1
 Summary: Firmware files used by the Linux kernel
 License: GPL-2.0-or-later and MIT and Redistributable, no modification permitted
 
@@ -123,7 +123,7 @@ end
 /lib/firmware/netronome
 
 %files liquidio
-%doc LICENSES/LICENCE.cavium_liquidio
+%doc LICENSES/LICENCE.cavium-liquidio
 /lib/firmware/liquidio
 
 %files qcom
@@ -140,6 +140,9 @@ end
 /lib/firmware/mellanox
 
 %changelog
+* Fri Dec 25 2026 Ivan A. Melnikov <iv@altlinux.org> 20261224-alt1
+- Update to 20261224 (2026-12-24).
+
 * Wed Dec 23 2026 Ivan A. Melnikov <iv@altlinux.org> 20261124-alt2
 - Backport update for rtw89 8852c firmware from upstream.
 
