@@ -1,5 +1,5 @@
 Name: hut
-Version: 0.8.0
+Version: 0.9.0
 Release: alt1
 Source: %name-%version.tar.gz
 # VERSION=0.6.0; git archive --prefix=hut-$VERSION/ v$VERSION -o ~/tmp/hut-$VERSION.tar.gz
@@ -39,6 +39,9 @@ Run hut init to get started. Read the man page to learn about all commands.
 %_man1dir/*
 
 %changelog
+* Fri Dec 25 2026 Fr. Br. George <george@altlinux.org> 0.9.0-alt1
+- Autobuild version bump to 0.9.0
+
 * Sun Aug 30 2026 Fr. Br. George <george@altlinux.org> 0.8.0-alt1
 - Autobuild version bump to 0.8.0
 
