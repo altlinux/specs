@@ -1,7 +1,7 @@
 %def_disable clang
 
 Name: deepin-compressor
-Version: 6.5.43
+Version: 6.6.0
 Release: alt1
 Epoch: 1
 
@@ -30,7 +30,7 @@ BuildRequires(pre): gcc-c++
 BuildRequires(pre): desktop-file-utils rpm-macros-dqt6
 # Automatically added by buildreq on Thu Apr 24 2025
 # optimized out: cmake cmake-modules dqt6-base-common dqt6-base-devel dqt6-tools gcc-c++ glib2-devel glibc-kernheaders-generic glibc-kernheaders-x86 libdouble-conversion3 libdqt6-concurrent libdqt6-core libdqt6-core5compat libdqt6-dbus libdqt6-gui libdqt6-network libdqt6-printsupport libdqt6-waylandclient libdqt6-widgets libdqt6-xml libdtk6core-devel libdtk6gui-devel libdtk6log-devel libglvnd-devel libgpg-error libp11-kit libsasl2-3 libssl-devel libstartup-notification libstdc++-devel libwayland-client libwayland-cursor libxkbcommon-devel ninja-build pkg-config python3 python3-base sh5 vulkan-headers zlib-devel
-BuildRequires: dqt6-5compat-devel dqt6-svg-devel dqt6-tools-devel dtk6-common-devel dkf6-karchive-devel dkf6-kcodecs-devel libarchive-devel libcups-devel libdtk6widget-devel libgio-devel libminizip-devel libmount-devel libzip-devel
+BuildRequires: dqt6-5compat-devel dqt6-svg-devel dqt6-tools-devel dtk6-common-devel dkf6-karchive-devel dkf6-kcodecs-devel libarchive-devel libcups-devel libdtk6widget-devel libgio-devel libminizip-devel libmount-devel libzip-devel bzlib-devel liblzma-devel
 BuildRequires: vulkan-headers libdqt6-concurrent libwayland-client-devel
 
 %description
@@ -39,10 +39,13 @@ BuildRequires: vulkan-headers libdqt6-concurrent libwayland-client-devel
 %prep
 %setup
 %autopatch -p1
-sed -i 's|/usr/lib|%_libdir|' \
-    src/source/common/pluginmanager.cpp
 sed -i 's|include <zip.h>|include <libzip/zip.h>|' \
-    3rdparty/libzipplugin/libzipplugin.h
+    src/archive/backends/libzip/libzip_backend.cpp \
+    src/archive/backends/libzip/libzip_backend.h \
+    tests/contract/libzip_contract_test.cpp \
+    tests/contract/long_name_test.cpp
+sed -i '/QT_LRELEASE/s|/lib/qt${QT_VERSION_MAJOR}/bin/lrelease|${CMAKE_INSTALL_PREFIX}/share/dqt${QT_VERSION_MAJOR}/bin/lrelease|' \
+    cmake/translation-generate.cmake
 
 %build
 %if_enabled clang
@@ -55,8 +58,7 @@ export READELF="llvm-readelf"
 %DQ6build \
     -DVERSION=%version \
     -DCMAKE_INSTALL_LIBDIR=%_libdir \
-    -DLIB_INSTALL_DIR=%_libdir \
-    -DCOMPRESSOR_PLUGIN_PATH=%_libdir/%name/plugins \
+    -DLIB_INSTALL_DIR=%_libdir
 #
 
 %install
@@ -79,9 +81,6 @@ desktop-file-validate %buildroot%_desktopdir/%name.desktop
 %_datadir/mime/packages/%name.xml
 %dir %_datadir/applications/context-menus/
 %_datadir/applications/context-menus/*.conf
-%dir %_libdir/%name/
-%dir %_libdir/%name/plugins/
-%_libdir/%name/plugins/*.so
 %ifarch x86_64 aarch64
 # pzip is only available on x86_64 and aarch64 -- see deepin-compressor/src/CMakeLists.txt
 %dir %_libexecdir/%name/
@@ -100,6 +99,9 @@ desktop-file-validate %buildroot%_desktopdir/%name.desktop
 %_datadir/dsg/configs/org.deepin.compressor/org.deepin.compressor*.json
 
 %changelog
+* Fri Dec 25 2026 Leontiy Volodin <lvol@altlinux.org> 1:6.6.0-alt1
+- New version 6.6.0.
+
 * Tue Dec 15 2026 Leontiy Volodin <lvol@altlinux.org> 1:6.5.43-alt1
 - New version 6.5.43.
 
