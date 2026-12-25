@@ -1,13 +1,13 @@
-%define soversion 1.2
+%define soversion 1.3
 Name: libcodec2
-Version: 1.2.0
+Version: 1.3.0
 Release: alt1
 
 Summary: libcodec2 is a library for the codec2 low bit rate speech codec
 License: LGPLv2.1
 Group: System/Libraries
 
-Url: http://rowetel.com/codec2.html
+Url: https://github.com/drowe67/codec2
 Source0: %name-%version.tar
 Source1: %name.watch
 
@@ -72,6 +72,9 @@ EOF
 %_libdir/pkgconfig/codec2.pc
 
 %changelog
+* Thu Dec 24 2026 Anton Farygin <rider@altlinux.org> 1.3.0-alt1
+- 1.2.0 -> 1.3.0
+
 * Tue Feb 13 2024 Anton Farygin <rider@altlinux.ru> 1.2.0-alt1
 - 1.0.5 -> 1.2.0
 
