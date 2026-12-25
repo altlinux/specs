@@ -1,5 +1,5 @@
 Name: tree-sitter
-Version: 0.27.2
+Version: 0.27.3
 Release: alt1
 
 Summary: Parser generator tool and an incremental parsing library
@@ -8,11 +8,15 @@ Group: Development/Tools
 
 Url: https://github.com/tree-sitter/tree-sitter
 Source: %name-%version.tar
+Source1: %name-%version-vendor.tar
 
 BuildRequires: gcc make
 %ifnarch %e2k
 BuildRequires: rust-cargo
-BuildRequires: clang22.1 clang22.1-support libclang22 libclang-cpp22 libstdc++-devel llvm-common
+# rquickjs-sys runs bindgen only on targets without bundled bindings.
+%ifnarch %ix86 x86_64 aarch64 armh loongarch64
+BuildRequires: clang22.1 libclang22
+%endif
 BuildRequires: /proc
 %endif
 
@@ -47,21 +51,14 @@ Tree-sitter CLI tool
 %setup
 
 %ifnarch %e2k
-mkdir -p .cargo
-cat >> .cargo/config.toml <<EOF
-[source.crates-io]
-replace-with = "vendored-sources"
-
-[source.vendored-sources]
-directory = "vendor"
-EOF
+tar -xf %SOURCE1
 %endif
 
 %build
-%make_build
+%make_build PREFIX=%_prefix LIBDIR=%_libdir INCLUDEDIR=%_includedir
 
 %ifnarch %e2k
-cargo build --offline --release
+cargo build --frozen --release --package %name-cli --config vendor/vendor_source.toml
 %endif
 
 %install
@@ -80,6 +77,15 @@ install -m 0755 target/release/%name %buildroot%_bindir
 # install directory for parser symlinks
 install -d %{buildroot}%{_libdir}/%name
 
+%ifnarch %e2k
+%check
+export XDG_CACHE_HOME="$PWD/.cache"
+cd test/fixtures/test_grammars/basic_cst
+install -Dm644 corpus.txt test/corpus/basic_cst.txt
+%buildroot%_bindir/%name generate --js-runtime native
+%buildroot%_bindir/%name test
+%endif
+
 %files -n lib%name
 %_libdir/*.so.0.*
 %_libdir/%name
@@ -97,6 +103,9 @@ install -d %{buildroot}%{_libdir}/%name
 %endif
 
 %changelog
+* Fri Dec 25 2026 Anton Farygin <rider@altlinux.org> 0.27.3-alt1
+- 0.27.2 -> 0.27.3
+
 * Tue Dec 08 2026 Ilya Sorochan <k0tran@altlinux.org> 0.27.2-alt1
 - new version
 
