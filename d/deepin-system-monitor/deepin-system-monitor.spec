@@ -4,7 +4,7 @@
 %def_disable clang
 
 Name: deepin-system-monitor
-Version: 6.5.51
+Version: 6.5.53
 Release: alt1
 
 Summary: A more user-friendly system monitor
@@ -128,6 +128,9 @@ desktop-file-validate %buildroot%_desktopdir/%name.desktop ||:
 %_datadir/deepin-log-viewer/deepin-log.conf.d/org.deepin.system-monitor.json
 
 %changelog
+* Fri Dec 25 2026 Leontiy Volodin <lvol@altlinux.org> 6.5.53-alt1
+- New version 6.5.53.
+
 * Mon Dec 07 2026 Leontiy Volodin <lvol@altlinux.org> 6.5.51-alt1
 - New version 6.5.51.
 
