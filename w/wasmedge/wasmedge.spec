@@ -14,7 +14,7 @@
 
 %define sover 0
 Name: wasmedge
-Version: 0.18.1
+Version: 0.19.0
 Release: alt1
 Summary: A lightweight, high-performance, and extensible WebAssembly runtime
 License: Apache-2.0
@@ -31,6 +31,7 @@ BuildRequires: libfmt-devel
 BuildRequires: libspdlog-devel
 BuildRequires: ninja-build
 BuildRequires: zlib-devel
+BuildRequires: pkgconfig(tree-sitter)
 %if_enabled aot
 BuildRequires: lld-devel
 BuildRequires: llvm-devel
@@ -113,6 +114,9 @@ ls -la *.wasm
 %_libdir/libwasmedge.so
 
 %changelog
+* Fri Dec 25 2026 Andrew A. Vasilyev <andy@altlinux.org> 0.19.0-alt1
+- Update to 0.19.0 (2026-12-18).
+
 * Mon Nov 02 2026 Andrew A. Vasilyev <andy@altlinux.org> 0.18.1-alt1
 - Update to 0.18.1 (2026-10-22).
 
