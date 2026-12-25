@@ -16,7 +16,7 @@
 %endif
 
 Name: ImageMagick
-Version: 7.1.2.36
+Version: 7.1.2.38
 Release: alt1
 
 Summary: An X application for displaying and manipulating images
@@ -26,6 +26,7 @@ Url: https://imagemagick.org
 VCS: https://github.com/ImageMagick/ImageMagick
 Source0: %name-%version.tar
 Patch0: %name-%version-%release.patch
+Patch1: %name-alt-guided-filter-tests.patch
 
 Source1: %name.desktop
 Source2: imagemagick16.png
@@ -157,6 +158,7 @@ Documentation for %name
 %prep
 %setup -q 
 %patch0 -p1
+%patch1 -p1
 touch config.rpath
 
 %ifarch %e2k
@@ -228,12 +230,12 @@ mv %buildroot%_docdir/%name-%mversion %buildroot%_docdir/%name-%dversion
 %files doc
 %dir %_docdir/%name-%dversion
 %dir %_docdir/%name-%dversion/www
-%_docdir/%name-%dversion/LICENSE
+%_docdir/%name-%dversion/LICENSE.md
 %_docdir/%name-%dversion/index.html
 %_docdir/%name-%dversion/www/*
 
 %files -n lib%name%mversion.%soname
-%doc LICENSE
+%doc LICENSE.md
 %dir %_libdir/%mgkdir-%dversion
 %dir %_libdir/%mgkdir-%dversion/modules-%qlev
 %dir %_libdir/%mgkdir-%dversion/modules-%qlev/coders
@@ -263,6 +265,9 @@ mv %buildroot%_docdir/%name-%mversion %buildroot%_docdir/%name-%dversion
 %endif
 
 %changelog
+* Fri Dec 25 2026 Anton Farygin <rider@altlinux.org> 7.1.2.38-alt1
+- 7.1.2.36 -> 7.1.2.38
+
 * Thu Nov 26 2026 Anton Farygin <rider@altlinux.org> 7.1.2.36-alt1
 - 7.1.2.35 -> 7.1.2.36
 
