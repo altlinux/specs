@@ -5,7 +5,7 @@
 %def_with system_libzstd
 
 Name: victoriametrics
-Version: 1.142.0
+Version: 1.159.0
 Release: alt1
 Summary: The best long-term remote storage for Prometheus
 
@@ -235,6 +235,9 @@ install -m644 %SOURCE13 %buildroot%_sysconfdir/%name/vmauth/config.yml
 %_unitdir/vmauth.service
 
 %changelog
+* Fri Dec 25 2026 Andrey Cherepanov <cas@altlinux.org> 1.159.0-alt1
+- New version (fixes: CVE-2026-61625, CVE-2026-19898).
+
 * Fri May 08 2026 Alexey Shabalin <shaba@altlinux.org> 1.142.0-alt1
 - updated from 1.122.1 to 1.142.0
 
