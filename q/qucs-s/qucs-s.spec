@@ -2,7 +2,7 @@
 %define _unpackaged_files_terminate_build 1
 
 Name: qucs-s
-Version: 26.1.1
+Version: 26.2.0
 Release: alt1
 
 Summary: Circuit simulator
@@ -72,6 +72,9 @@ done > %name.lang
 %_man1dir/*
 
 %changelog
+* Fri Dec 25 2026 Anton Midyukov <antohami@altlinux.org> 26.2.0-alt1
+- New version 26.2.0.
+
 * Wed Apr 29 2026 Polina Poidenko <polipoki@altlinux.org> 26.1.1-alt1
 - New version 26.1.1.
 
