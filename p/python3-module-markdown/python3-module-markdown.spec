@@ -7,7 +7,7 @@
 %def_enable check
 
 Name: python3-module-%pypi_name
-Version: %ver_major.4
+Version: %ver_major.5
 Release: alt1
 
 Summary: Python implementation of Markdown text-to-HTML convertor.
@@ -81,6 +81,9 @@ export PYTHONPATH=%buildroot%python3_sitelibdir
 %doc README* docs/changelog.md
 
 %changelog
+* Fri Dec 25 2026 Yuri N. Sedunov <aris@altlinux.org> 3.11.5-alt1
+- 3.11.5
+
 * Wed Nov 25 2026 Yuri N. Sedunov <aris@altlinux.org> 3.11.4-alt1
 - 3.11.4
 
