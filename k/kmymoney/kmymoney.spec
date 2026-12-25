@@ -9,7 +9,7 @@
 
 Name:    kmymoney
 Version: 5.2.2
-Release: alt1
+Release: alt2
 
 Summary: A Personal Finance Manager for KDE
 Summary(ru_RU.UTF-8): Учёт финансов под KDE
@@ -85,7 +85,7 @@ BuildRequires: libgmp_cxx-devel
 BuildRequires: libgpgme-devel
 BuildRequires: libgwenhywfar-devel >= 4.0.0
 BuildRequires: libical-devel
-BuildRequires: libical-glib
+BuildRequires: libical-glib-devel
 BuildRequires: libicu-devel
 BuildRequires: libofx-devel >= 0.9.4
 BuildRequires: libspeex-devel
@@ -390,6 +390,9 @@ Internationalization and documentation for KMyMoney
 %exclude %_K6doc/en
 
 %changelog
+* Fri Dec 25 2026 Gleb F-Malinovskiy <glebfm@altlinux.org> 5.2.2-alt2
+- Updated BR: libical-glib -> libical-glib-devel to fix FTBFS.
+
 * Tue Feb 24 2026 Andrey Cherepanov <cas@altlinux.org> 5.2.2-alt1
 - New version.
 
