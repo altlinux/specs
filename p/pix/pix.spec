@@ -14,7 +14,7 @@
 
 Name: pix
 Version: 3.4.15
-Release: alt2
+Release: alt3
 
 Summary: An image viewer and browser utility.
 License: GPL-2.0-or-later
@@ -36,10 +36,8 @@ Provides: pix-data = %EVR
 %define exiv2_ver 0.20
 %define openraw_ver 0.0.8
 %define brasero_ver 3.2.0
-%define soup_ver 2.36
 %define gnome_common_ver 2.8.0
 %define webp_ver 0.2.0
-%define webkit_ver 4.1
 %define champlain_ver 0.12.0
 %define desktop_file_utils_ver 0.8
 
@@ -54,10 +52,8 @@ BuildPreReq: libclutter-devel libclutter-gtk3-devel >= %clutter_gtk_ver
 BuildPreReq: gstreamer%gst_api_ver-devel >= %gst_ver gst-plugins%gst_api_ver-devel >= %gst_ver
 
 BuildRequires: libjpeg-devel libpng-devel libtiff-devel zlib-devel
-BuildRequires: libsoup-gnome-devel >= %soup_ver libsecret-devel
 BuildRequires: librsvg-devel intltool perl-XML-Parser gnome-common yelp-tools
-BuildRequires: gsettings-desktop-schemas-devel libwebp-devel >= %webp_ver libjson-glib-devel
-BuildRequires: pkgconfig(webkit2gtk-%webkit_ver)
+BuildRequires: gsettings-desktop-schemas-devel libwebp-devel >= %webp_ver
 %{?_enable_libopenraw:BuildPreReq: libopenraw-gnome-devel >= %openraw_ver}
 %{?_enable_libbrasero:BuildRequires: libbrasero-devel >= %brasero_ver}
 %{?_enable_web_albums:BuildRequires: bison flex}
@@ -103,7 +99,7 @@ This package contains headers needed to build extensions for pix.
 %patch -p1
 
 %build
-%meson
+%meson -Dwebservices=false
 %meson_build
 
 %install
@@ -131,6 +127,9 @@ rm -r %buildroot%_datadir/locale/sr@Latn
 %_libdir/pkgconfig/%name.pc
 
 %changelog
+* Fri Dec 25 2026 Anton Midyukov <antohami@altlinux.org> 3.4.15-alt3
+- Rebuild with -Dwebservices=false.
+
 * Tue Dec 22 2026 Anton Midyukov <antohami@altlinux.org> 3.4.15-alt2
 - Rebuild with pkgconfig(webkit2gtk-4.1) (Closes: 62027).
 
