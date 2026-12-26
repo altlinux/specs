@@ -3,8 +3,8 @@
 %def_disable python
 
 Name: brial
-Version: 1.2.15
-Release: alt2
+Version: 1.2.16
+Release: alt1
 Summary: Framework for Boolean Rings
 # The entire source code is GPLv2+ except the Cudd directory that is BSD
 License: GPL-2.0+ and BSD-3-Clause
@@ -122,6 +122,9 @@ make check
 %endif
 
 %changelog
+* Sat Dec 26 2026 Leontiy Volodin <lvol@altlinux.org> 1.2.16-alt1
+- New version 1.2.16.
+
 * Wed Nov 11 2026 Leontiy Volodin <lvol@altlinux.org> 1.2.15-alt2
 - Fixed build with gcc16.
 
