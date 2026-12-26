@@ -1,6 +1,6 @@
 Name: mpack
 Version: 1.6
-Release: alt4
+Release: alt5
 
 Summary: %name and munpack MIME e-mail utilities
 License: Distributable
@@ -24,8 +24,8 @@ The Macintosh version can also decode messages in split-BinHex format.
 %setup -q
 #patch0 -p1
 mv configure.in configure.ac
-ln -s /usr/share/automake-1.16/compile compile
-ln -s /usr/share/automake-1.16/depcomp depcomp
+ln -s /usr/share/automake-1.20/compile compile
+ln -s /usr/share/automake-1.20/depcomp depcomp
 
 %build
 %add_optflags -std=gnu17
@@ -46,6 +46,9 @@ ln -s /usr/share/automake-1.16/depcomp depcomp
 %doc README.unix
 
 %changelog
+* Sat Dec 26 2026 Aleksandr Shamaraev <shad@altlinux.org> 1.6-alt5
+- rebuilded with automake-1.20
+
 * Thu Apr 23 2026 Aleksandr Shamaraev <shad@altlinux.org> 1.6-alt4
 - Fixed FTBFS.
 
