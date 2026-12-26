@@ -1,5 +1,5 @@
 Name: dos2unix
-Version: 7.5.6
+Version: 7.5.8
 Release: alt1
 
 Summary: Text file format converter
@@ -43,6 +43,9 @@ rm -rf man/{es,nl}
 %doc *.txt
 
 %changelog
+* Sun Dec 27 2026 Ilya Mashkin <oddity@altlinux.ru> 7.5.8-alt1
+- 7.5.8
+
 * Tue Jun 16 2026 Ilya Mashkin <oddity@altlinux.ru> 7.5.6-alt1
 - 7.5.6
 
