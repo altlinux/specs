@@ -1,18 +1,16 @@
 Name: sidplayfp
-Version: 2.2.1
+Version: 3.2.3
 Release: alt1
 Summary: SID chip music module player
 Group: Sound
 License: GPLv2+
-Url: http://sourceforge.net/projects/sidplay-residfp/
-Source: http://downloads.sourceforge.net/sidplay-residfp/%name-%version.tar.gz
-Source44: %name.watch
-Patch0: %name-g++8.patch
+Url: https://github.com/libsidplayfp/sidplayfp
+Source: https://github.com/libsidplayfp/sidplayfp/archive/refs/tags/v%version.tar.gz#/%name-%version.tar
 
-BuildRequires: libsidplayfp-devel >= 2.2.0
-# Automatically added by buildreq on Fri Oct 13 2017
-# optimized out: glibc-kernheaders-x86 gnu-config libgpg-error libstdc++-devel pkg-config python-base python-modules
-BuildRequires: gcc-c++ glibc-kernheaders-generic libalsa-devel libpulseaudio-devel libsidplayfp-devel
+BuildRequires: libsidplayfp-devel >= 2.0
+# Automatically added by buildreq on Thu Dec 03 2026
+# optimized out: glibc-kernheaders-generic glibc-kernheaders-x86 gnu-config libgpg-error libstdc++-devel perl perl-Encode perl-Pod-Escapes perl-Pod-Simple perl-parent perl-podlators pkg-config python3-base sh5
+BuildRequires: gcc-c++ libsidplayfp-devel perl-Pod-Usage python3
 
 %description
 A player for playing SID music modules originally created on the Commodore 64
@@ -20,9 +18,9 @@ and compatibles.
 
 %prep
 %setup
-# #%patch0 -p2
 
 %build
+%autoreconf
 %configure
 %make_build
 
@@ -30,13 +28,16 @@ and compatibles.
 %makeinstall_std
 
 %files
-%doc AUTHORS COPYING README TODO
+%doc AUTHORS* COPYING* NEWS* README* TODO*
 %_bindir/sidplayfp
 %_bindir/stilview
 %_mandir/man?/sidplayfp.*
 %_man1dir/stilview.1*
 
 %changelog
+* Mon Nov 23 2026 Ildar Mulyukov <ildar@altlinux.ru> 3.2.3-alt1
+- new version
+
 * Tue Aug 31 2021 Motsyo Gennadi <drool@altlinux.ru> 2.2.1-alt1
 - 2.2.1
 
