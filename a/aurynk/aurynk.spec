@@ -1,7 +1,7 @@
 %define _unpackaged_files_terminate_build 1
 
 Name: aurynk
-Version: 1.3.1
+Version: 1.4.0
 Release: alt1
 
 Summary: Wirelessly connect, manage and control your Android devices from Linux
@@ -73,12 +73,16 @@ sed -i "s|data/screenshots/|screenshots/|g" README.md
 %_iconsdir/hicolor/*/apps/io.github.IshuSinghSE.aurynk.png
 %_iconsdir/hicolor/*/apps/io.github.IshuSinghSE.aurynk.*.png
 %_iconsdir/hicolor/scalable/apps/io.github.IshuSinghSE.aurynk.svg
+%_iconsdir/hicolor/scalable/apps/io.github.IshuSinghSE.aurynk.*.svg
 %dir %_datadir/%name
 %_datadir/%name/*
 %_datadir/metainfo/io.github.IshuSinghSE.aurynk.metainfo.xml
 %python3_sitelibdir/%name/
 
 %changelog
+* Sat Dec 26 2026 Nikolay Strelkov <snk@altlinux.org> 1.4.0-alt1
+- New version 1.4.0.
+
 * Tue May 05 2026 Nikolay Strelkov <snk@altlinux.org> 1.3.1-alt1
 - New version 1.3.1.
 
