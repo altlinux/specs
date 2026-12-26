@@ -30,7 +30,7 @@
 
 Name: libuniset2
 Version: 2.45.2
-Release: alt1
+Release: alt2
 Summary: UniSet - library for building distributed industrial control systems
 
 License: LGPL-2.1
@@ -803,6 +803,9 @@ rm -f %buildroot%_docdir/%oname/html/*.md5
 # history of current unpublished changes
 
 %changelog
+* Sat Dec 26 2026 Pavel Vainerman <pv@altlinux.ru> 2.45.2-alt2
+- supported libpqxx8 (thank`s glebfm@)
+
 * Fri May 22 2026 Pavel Vainerman <pv@altlinux.ru> 2.45.2-alt1
 - (jscript): fixed build for new quickjs
 - (modbus): fixed "registrers check"
