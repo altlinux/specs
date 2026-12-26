@@ -1,6 +1,6 @@
 Name: steam-arm64
 Version: 1.0.1
-Release: alt2
+Release: alt3
 
 Summary: Launcher for the native ARM64 Steam client
 License: MIT and ALT-Steam
@@ -53,6 +53,10 @@ Requires: pipewire-libs
 Requires: sysctl-conf-userns
 Requires: xorg-xwayland
 
+# apt-get install steam on aarch64 resolves to this package (the i586
+# source steam does not build for aarch64)
+Provides: steam = %EVR
+
 %description
 Launcher for the native ARM64 (aarch64) Steam client. The package contains
 no Valve binaries: on the first run the launcher downloads the client from
@@ -91,6 +95,10 @@ done
 %_defaultdocdir/steam/*
 
 %changelog
+* Sat Dec 26 2026 Nazarov Denis <nenderus@altlinux.org> 1.0.1-alt3
+- Add Provides: steam = %EVR so that "apt-get install steam" resolves
+  to this package on aarch64
+
 * Wed Dec 24 2026 Nazarov Denis <nenderus@altlinux.org> 1.0.1-alt2
 - Add lsof to Requires: the client needs it to establish the IPC
   connection to steamwebhelper; without lsof startup fails with
