@@ -2,7 +2,7 @@
 %define rel alt1
 
 Name: qbittorrent
-Version: 5.3.1
+Version: 5.3.2
 Epoch: 1
 Release: %rel
 
@@ -134,6 +134,9 @@ desktop-file-install \
 %_datadir/metainfo/*.xml
 
 %changelog
+* Sun Dec 27 2026 Ilya Mashkin <oddity@altlinux.ru> 1:5.3.2-alt1
+- 5.3.2
+
 * Sat Nov 28 2026 Ilya Mashkin <oddity@altlinux.ru> 1:5.3.1-alt1
 - 5.3.1
 
