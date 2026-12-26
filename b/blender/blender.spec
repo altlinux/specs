@@ -66,7 +66,7 @@
 %endif
 
 Name: blender
-Version: 4.5.16
+Version: 4.5.18
 Release: alt1
 Summary: 3D modeling, animation, rendering and post-production
 License: GPL-3.0-or-later
@@ -544,6 +544,9 @@ install -Dm644 %SOURCE2 %buildroot%_datadir/thumbnailers/blender.thumbnailer
 %endif
 
 %changelog
+* Fri Dec 25 2026 Anton Farygin <rider@altlinux.org> 4.5.18-alt1
+- 4.5.16 -> 4.5.18
+
 * Sat Nov 14 2026 Anton Farygin <rider@altlinux.org> 4.5.16-alt1
 - 4.5.14 -> 4.5.16
 
