@@ -1,4 +1,4 @@
-%def_disable snapshot
+%def_enable snapshot
 
 %define ver_major 43
 %define beta %nil
@@ -11,7 +11,7 @@
 
 Name: devhelp
 Version: %ver_major.0
-Release: alt1%beta
+Release: alt2%beta
 
 Summary: Developer's help program
 Group: Development/Other
@@ -30,16 +30,14 @@ Source: %name-%version%beta.tar
 %define webkit_api_ver 4.1
 %define webkit_ver 2.26
 %define glib_ver 2.64
-%define amtk_ver 5.0
 
 Requires: lib%name = %version-%release
 
 BuildRequires(pre): rpm-macros-meson rpm-build-gnome rpm-build-python3
-BuildRequires: meson gtk-doc yelp-tools /usr/bin/appstream-util
+BuildRequires: meson gtk-doc yelp-tools /usr/bin/appstreamcli
 BuildRequires: pkgconfig(gtk+-3.0) >= %gtk_ver
 BuildRequires: pkgconfig(webkit2gtk-%webkit_api_ver) >= %webkit_ver
 BuildRequires: pkgconfig(gio-2.0) >= %glib_ver
-BuildRequires: pkgconfig(amtk-5) >= %amtk_ver
 BuildRequires: zlib-devel
 BuildRequires: gobject-introspection-devel libgtk+3-gir-devel libwebkit2gtk%webkit_api_ver-gir-devel
 BuildRequires: gsettings-desktop-schemas-devel
@@ -58,7 +56,7 @@ This package provides shared library required for Devhelp to work.
 %package -n lib%name-devel
 Summary: Devhelp widgets headers
 Group: Development/C
-Requires: lib%name = %version-%release
+Requires: lib%name = %EVR
 
 %description -n lib%name-devel
 This package provides files required to develop programs that use
@@ -67,7 +65,7 @@ Devhelp widgets.
 %package -n lib%name-gir
 Summary: GObject introspection data for the Devhelp library
 Group: System/Libraries
-Requires: lib%name = %version-%release
+Requires: lib%name = %EVR
 
 %description -n lib%name-gir
 This package provides GObject introspection data for the Devhelp
@@ -77,8 +75,8 @@ library.
 Summary: GObject introspection devel data for the Devhelp library
 Group: Development/Other
 BuildArch: noarch
-Requires: lib%name-gir = %version-%release
-Requires: lib%name-devel = %version-%release
+Requires: lib%name-gir = %EVR
+Requires: lib%name-devel = %EVR
 
 %description -n lib%name-gir-devel
 This package provides GObject introspection devel data for the Devhelp
@@ -96,7 +94,7 @@ This package provides development documentation for the Devhelp library.
 %package -n gedit-plugin-%name
 Summary: DevHelp integration into GEdit
 Group: Development/Other
-Requires: %name = %version-%release
+Requires: %name = %EVR
 
 %description -n gedit-plugin-%name
 This plugin for GEdit enables using DevHelp from inside the editor.
@@ -134,7 +132,7 @@ mkdir -p %buildroot%_devhelpdir/{specs,books}
 %_datadir/dbus-1/services/%{xdg_name}*.service
 %_datadir/glib-2.0/schemas/org.gnome.devhelp.gschema.xml
 %_man1dir/%name.1.*
-%_datadir/metainfo/%{xdg_name}*.appdata.xml
+%_datadir/metainfo/%{xdg_name}*.metainfo.xml
 %doc NEWS README*
 
 %files -n lib%name
@@ -154,7 +152,6 @@ mkdir -p %buildroot%_devhelpdir/{specs,books}
 
 %if_enabled gtk_doc
 %files -n lib%name-devel-doc
-#%_datadir/gtk-doc/html/%name-*/
 %_datadir/doc/%name-%api_ver_major
 %endif
 
@@ -163,6 +160,9 @@ mkdir -p %buildroot%_devhelpdir/{specs,books}
 %gedit_pluginsdir/*}
 
 %changelog
+* Sat Dec 26 2026 Yuri N. Sedunov <aris@altlinux.org> 43.0-alt2
+- updated to 43.0-36-g7921625b, fixed BR
+
 * Wed Sep 21 2022 Yuri N. Sedunov <aris@altlinux.org> 43.0-alt1
 - 43.0
 

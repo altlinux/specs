@@ -3,7 +3,7 @@
 
 Name: telepathy-%_name
 Version: 0.8.0
-Release: alt3
+Release: alt3.1
 
 Summary: SIP connection manager for the Telepathy framework
 License: LGPL-2.1
@@ -11,13 +11,13 @@ Group: Networking/Instant messaging
 Url: http://sourceforge.net/projects/tp-sofiasip
 
 Source: http://telepathy.freedesktop.org/releases/%name/%name-%version.tar.gz
+Patch: telepathy-rakia-0.8.0-python3.patch
 
 Obsoletes: telepathy-sofiasip
 Provides: telepathy-sofiasip = %version-%release
 
 BuildRequires: libdbus-devel libdbus-glib-devel libsofia-sip-glib-devel >= 1.12.11 libgio-devel >= 2.30
-BuildRequires: libtelepathy-glib-devel >= 0.17.7 
-BuildRequires: python2-base python-modules-xml
+BuildRequires: libtelepathy-glib-devel >= 0.17.7
 BuildRequires: xsltproc
 %{?_enable_check:
 BuildRequires: python-module-twisted-words python-module-twisted-core-gui dbus-tools-gui
@@ -41,6 +41,7 @@ This package provides development files and documentation for telepathy-%name
 
 %prep
 %setup
+%patch -p1
 
 %build
 %autoreconf
@@ -64,6 +65,9 @@ This package provides development files and documentation for telepathy-%name
 %_man8dir/%name.*
 
 %changelog
+* Sat Dec 26 2026 Yuri N. Sedunov <aris@altlinux.org> 0.8.0-alt3.1
+- fixed build with python3
+
 * Sun Jun 20 2021 Yuri N. Sedunov <aris@altlinux.org> 0.8.0-alt3
 - updated BR
 

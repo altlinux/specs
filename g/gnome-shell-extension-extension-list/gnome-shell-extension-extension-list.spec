@@ -13,7 +13,7 @@
 %def_enable check
 
 Name: gnome-shell-extension-%_name
-Version: %ver_major.0
+Version: %ver_major.2
 Release: alt1%beta
 
 %define gettext_domain %name
@@ -65,6 +65,9 @@ Simple GNOME Shell extension manager in the top panel.
 %doc README.md
 
 %changelog
+* Sat Dec 26 2026 Yuri N. Sedunov <aris@altlinux.org> 51.2-alt1
+- 51.2
+
 * Mon Sep 21 2026 Yuri N. Sedunov <aris@altlinux.org> 51.0-alt1
 - 51.0
 

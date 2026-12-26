@@ -6,7 +6,7 @@
 
 Name: gxkb
 Version: 0.9.6
-Release: alt1
+Release: alt1.1
 
 Summary: X11 keyboard indicator and switcher
 License: GPL-2.0
@@ -34,6 +34,7 @@ sed -i 's@bw\.png[[:space:]]*\\@&\n    by.png           \\@
         s@rs\.png[[:space:]]*\\@&\n    ru.png           \\@' data/flags/Makefile.am
 
 %build
+%autoreconf
 %configure %{subst_enable appindicator}
 %make_build
 
@@ -49,6 +50,9 @@ sed -i 's@bw\.png[[:space:]]*\\@&\n    by.png           \\@
 %doc README* doc/AUTHORS doc/NEWS
 
 %changelog
+* Sat Dec 26 2026 Yuri N. Sedunov <aris@altlinux.org> 0.9.6-alt1.1
+- fixed build with automake-1.20
+
 * Mon Oct 07 2024 Yuri N. Sedunov <aris@altlinux.org> 0.9.6-alt1
 - 0.9.6
 
