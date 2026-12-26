@@ -1,5 +1,5 @@
 Name: hackbrowserdata
-Version: 1.2.0
+Version: 1.3.0
 Release: alt1
 
 Summary: Command-line tool for decrypting and exporting browser data
@@ -40,6 +40,9 @@ install -m755 cmd/hack-browser-data/hack-browser-data  %buildroot/%_bindir/hack-
 %_bindir/hack-browser-data
 
 %changelog
+* Sat Dec 26 2026 Andrew A. Vasilyev <andy@altlinux.org> 1.3.0-alt1
+- v1.3.0
+
 * Mon Nov 02 2026 Andrew A. Vasilyev <andy@altlinux.org> 1.2.0-alt1
 - v1.2.0
 
