@@ -1,7 +1,7 @@
-%def_enable snapshot
+%def_disable snapshot
 
 %define _name blur-my-shell
-%define ver_major 80
+%define ver_major 81
 %define beta %nil
 %define uuid %_name@aunetx
 %define xdg_name org.gnome.shell.extensions.%_name
@@ -75,6 +75,9 @@ popd
 %doc README.md
 
 %changelog
+* Sat Dec 26 2026 Yuri N. Sedunov <aris@altlinux.org> 81-alt1
+- 81
+
 * Thu Dec 17 2026 Yuri N. Sedunov <aris@altlinux.org> 80-alt1
 - 80-2-ge129c62
 
