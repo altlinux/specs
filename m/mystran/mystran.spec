@@ -2,8 +2,8 @@
 %define _stripped_files_terminate_build 1
 
 Name: mystran
-Version: 19.0.0
-Release: alt2
+Version: 20.0.0
+Release: alt1
 
 Summary: General purpose finite element analysis solver
 License: MIT
@@ -21,6 +21,7 @@ BuildRequires: gcc-c++
 BuildRequires: gcc-fortran
 BuildRequires: liblapack-devel
 BuildRequires: libopenblas-devel
+BuildRequires: libgomp-devel
 
 %description
 MYSTRAN is a general purpose finite element analysis computer program
@@ -51,6 +52,9 @@ install -Dpm755 Binaries/mystran %buildroot%_bindir/mystran
 %exclude %_libdir
 
 %changelog
+* Sat Dec 26 2026 Nikolay Strelkov <snk@altlinux.org> 20.0.0-alt1
+- New version 20.0.0.
+
 * Sun Nov 01 2026 Nikolay Strelkov <snk@altlinux.org> 19.0.0-alt2
 - Spec refined.
 
