@@ -4,7 +4,7 @@
 %define appname io.elementary.settings.mouse-touchpad
 
 Name: switchboard-plug-mouse-touchpad
-Version: 8.1.0
+Version: 9.0.0
 Release: alt1
 
 Summary: Switchboard Mouse & Touchpad Plug
@@ -49,6 +49,9 @@ This plug configures mouse and touchpad.
 %_datadir/metainfo/io.elementary.settings.mouse-touchpad.metainfo.xml
 
 %changelog
+* Sat Dec 26 2026 Nikolay Strelkov <snk@altlinux.org> 9.0.0-alt1
+- New version 9.0.0.
+
 * Fri Feb 06 2026 Nikolay Strelkov <snk@altlinux.org> 8.1.0-alt1
 - New version 8.1.0.
 

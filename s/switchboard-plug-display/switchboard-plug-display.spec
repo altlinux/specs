@@ -4,7 +4,7 @@
 %define appname io.elementary.settings.display
 
 Name: switchboard-plug-display
-Version: 8.0.3
+Version: 9.0.0
 Release: alt1
 
 Summary: Switchboard Displays Plug
@@ -22,6 +22,7 @@ BuildRequires: meson
 BuildRequires: cmake
 BuildRequires: vala-tools
 BuildRequires: pkgconfig(switchboard-3)
+BuildRequires: pkgconfig(pantheon-wayland-1)
 
 %description
 Settings plugin for display settings.
@@ -47,8 +48,12 @@ resolution.
 %doc COPYING README.md
 %_libdir/switchboard-3/hardware/libdisplay.so
 %_datadir/metainfo/io.elementary.settings.display.metainfo.xml
+%_datadir/glib-2.0/schemas/io.elementary.settings.display.gschema.xml
 
 %changelog
+* Sat Dec 26 2026 Nikolay Strelkov <snk@altlinux.org> 9.0.0-alt1
+- New version 9.0.0.
+
 * Sun Aug 16 2026 Nikolay Strelkov <snk@altlinux.org> 8.0.3-alt1
 - New version 8.0.3.
 
