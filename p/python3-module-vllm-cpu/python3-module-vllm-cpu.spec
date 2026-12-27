@@ -2,7 +2,7 @@
 
 Name: python3-module-vllm-cpu
 Version: 0.26.0
-Release: alt1
+Release: alt2
 Summary: A high-throughput and memory-efficient inference engine for LLMs (CPU)
 License: Apache-2.0
 Group: Development/Python3
@@ -18,7 +18,6 @@ ExclusiveArch: x86_64 aarch64
 # Disable python3 autoprovides to avoid duplicate Provides between CPU/CUDA variants.
 AutoProv: nopython3
 Conflicts: python3-module-vllm-cuda
-%py3_provides vllm
 
 # libtorch-cpu suppresses soname autoprovides; python3-module-torch-cpu pulls
 # the required libraries, so drop the generated soname Requires.
@@ -152,5 +151,8 @@ export CMAKE_BUILD_PARALLEL_LEVEL=%__nprocs
 %python3_sitelibdir/vllm-*.dist-info/
 
 %changelog
+* Sun Dec 27 2026 Pavel Shilov <zerospirit@altlinux.org> 0.26.0-alt2
+- Drop duplicate python3(vllm) Provides conflicting with CUDA build.
+
 * Sun Dec 27 2026 Pavel Shilov <zerospirit@altlinux.org> 0.26.0-alt1
 - Initial build for Sisyphus.
