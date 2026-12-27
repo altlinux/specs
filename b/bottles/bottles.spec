@@ -2,7 +2,7 @@
 
 Name:     bottles
 Version:  60.0
-Release:  alt1
+Release:  alt2
 Epoch:    1
 
 Summary:  Easily manage wine prefixes in a new way. Run Windows software and games on Linux
@@ -25,7 +25,6 @@ BuildRequires: blueprint-compiler
 BuildRequires: libadwaita-gir-devel
 BuildRequires: desktop-file-utils
 
-Requires: typelib(WebKit2) = 4.0
 Requires: typelib(GtkSource) = 5
 Requires: python3(yaml)
 Requires: cabextract
@@ -66,6 +65,9 @@ echo %_datadir/locale/zh_Hant/LC_MESSAGES/bottles.mo >> %name.lang
 %_datadir/metainfo/*.metainfo.xml
 
 %changelog
+* Sun Dec 27 2026 Andrey Cherepanov <cas@altlinux.org> 1:60.0-alt2
+- Removed typelib(WebKit2) (ALT #62060).
+
 * Mon Nov 24 2025 Andrey Cherepanov <cas@altlinux.org> 1:60.0-alt1
 - New version (ALT #56984).
 
