@@ -2,7 +2,7 @@
 %define _unpackaged_files_terminate_build 1
 
 Name: vcmi
-Version: 1.7.5
+Version: 1.8.0
 Release: alt1
 
 Summary: Open-source project aiming to reimplement HMM3:WoG game engine
@@ -32,6 +32,7 @@ BuildRequires: boost-program_options-devel
 BuildRequires: boost-asio-devel
 BuildRequires: boost-interprocess-devel
 BuildRequires: boost-geometry-devel
+BuildRequires: boost-beast-devel
 BuildRequires: pkgconfig(libavcodec)
 BuildRequires: pkgconfig(libavdevice)
 BuildRequires: pkgconfig(libavformat)
@@ -39,6 +40,7 @@ BuildRequires: pkgconfig(libavutil)
 BuildRequires: pkgconfig(libswscale)
 BuildRequires: pkgconfig(libswresample)
 BuildRequires: pkgconfig(libavfilter)
+BuildRequires: pkgconfig(libcurl)
 BuildRequires: pkgconfig(minizip)
 BuildRequires: pkgconfig(Qt6Network)
 BuildRequires: pkgconfig(Qt6Widgets)
@@ -107,9 +109,8 @@ mv innoextract launcher/lib/
 %cmake \
 	-DCMAKE_SKIP_INSTALL_RPATH:BOOL=no \
 	-DCMAKE_BUILD_TYPE=RelWithDebInfo \
-	-UCMAKE_INSTALL_LIBDIR \
+	-DLIB_DIR=%_lib/%name \
 	-DCMAKE_INSTALL_RPATH_USE_LINK_PATH=ON \
-	-DCMAKE_INSTALL_RPATH=%_libdir/%name \
 	-DENABLE_TEST=OFF \
 	-DFORCE_BUNDLED_FL=OFF \
 	-DENABLE_INNOEXTRACT=ON \
@@ -139,6 +140,9 @@ rm -f %buildroot%_libdir/*.a
 %_libdir/%name/
 
 %changelog
+* Sun Dec 27 2026 Anton Midyukov <antohami@altlinux.org> 1.8.0-alt1
+- New version 1.8.0.
+
 * Sat Aug 15 2026 Anton Midyukov <antohami@altlinux.org> 1.7.5-alt1
 - New version 1.7.5.
 
