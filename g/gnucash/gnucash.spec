@@ -6,7 +6,7 @@
 
 Name: 	 gnucash
 Version: 5.18
-Release: alt1
+Release: alt2
 
 Summary: GnuCash is an application to keep track of your finances
 Summary(ru_RU.UTF8): Программа учёта финансов GnuCash
@@ -66,7 +66,7 @@ BuildRequires: boost-asio-devel
 BuildRequires: aqbanking-devel
 %endif
 BuildRequires: libgmock-devel libgtest-devel
-BuildRequires: libwebkit2gtk-devel
+BuildRequires: libwebkit2gtk4.1-devel
 %if_enabled python
 BuildRequires: python3-devel
 %endif
@@ -223,6 +223,9 @@ rm -rf %buildroot%_datadir/guile/site/*/tests \
 %files quotes
 
 %changelog
+* Sun Dec 27 2026 Andrey Cherepanov <cas@altlinux.org> 5.18-alt2
+- Built with libwebkit2gtk4.1-devel (ALT #62025).
+
 * Wed Dec 23 2026 Andrey Cherepanov <cas@altlinux.org> 5.18-alt1
 - New version.
 
