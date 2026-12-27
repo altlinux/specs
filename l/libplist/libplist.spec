@@ -7,7 +7,7 @@
 %def_enable check
 
 Name: libplist
-Version: 2.9.0
+Version: 2.9.1
 Release: alt1
 
 Summary: Library for manipulating Apple Binary and XML Property Lists
@@ -114,6 +114,9 @@ Python3 libraries and bindings for %name
 %endif
 
 %changelog
+* Sun Dec 27 2026 Yuri N. Sedunov <aris@altlinux.org> 2.9.1-alt1
+- 2.9.1
+
 * Fri Dec 25 2026 Yuri N. Sedunov <aris@altlinux.org> 2.9.0-alt1
 - 2.9.0
 
