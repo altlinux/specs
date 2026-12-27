@@ -3,7 +3,7 @@
 %def_with check
 
 Name: mate-clipboard
-Version: 2.0.1
+Version: 2.0.2
 Release: alt1
 
 Summary: A clipboard manager for MATE with Wayland and X support
@@ -71,5 +71,8 @@ Features:
 %_datadir/mate-panel/applets/org.mate.panel.ClipmanApplet.mate-panel-applet
 
 %changelog
+* Sun Dec 27 2026 Nikolay Strelkov <snk@altlinux.org> 2.0.2-alt1
+- New version 2.0.2.
+
 * Fri Nov 13 2026 Nikolay Strelkov <snk@altlinux.org> 2.0.1-alt1
 - Initial build for Sisyphus
