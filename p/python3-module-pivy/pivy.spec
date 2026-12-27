@@ -1,7 +1,7 @@
 %define oname pivy
 Name: python3-module-%oname
-Version: 0.6.11
-Release: alt2
+Version: 0.6.12
+Release: alt1
 Epoch: 2
 Summary: Pivy is a Coin binding for Python
 License: ISC
@@ -58,6 +58,9 @@ mv %buildroot%python3_sitelibdir_noarch/%oname \
 %python3_sitelibdir/*
 
 %changelog
+* Sun Dec 27 2026 Andrey Cherepanov <cas@altlinux.org> 2:0.6.12-alt1
+- New version.
+
 * Sat Oct 17 2026 Anton Vyatkin <toni@altlinux.org> 2:0.6.11-alt2
 - NMU: Fixed FTBFS.
 
