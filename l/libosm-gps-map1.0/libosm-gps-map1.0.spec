@@ -7,7 +7,7 @@
 %def_enable gtk_doc
 
 Name: lib%_name%api_ver
-Version: 1.2.2
+Version: 1.2.3
 Release: alt1
 
 Summary: Gtk+3 widget for displaying map tiles
@@ -93,8 +93,8 @@ mv %buildroot%_datadir/gtk-doc/html/lib%libname{,-%api_ver}
 %make -k check VERBOSE=1
 
 %files
-%doc AUTHORS README NEWS
 %_libdir/lib%libname-%api_ver.so.*
+%doc AUTHORS README NEWS
 
 %files devel
 %_includedir/%libname-%api_ver/
@@ -116,6 +116,9 @@ mv %buildroot%_datadir/gtk-doc/html/lib%libname{,-%api_ver}
 
 
 %changelog
+* Sun Dec 27 2026 Yuri N. Sedunov <aris@altlinux.org> 1.2.3-alt1
+- 1.2.3
+
 * Mon Oct 12 2026 Yuri N. Sedunov <aris@altlinux.org> 1.2.2-alt1
 - 1.2.2
 
