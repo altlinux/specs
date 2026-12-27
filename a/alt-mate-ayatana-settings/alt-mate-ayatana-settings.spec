@@ -1,8 +1,8 @@
 %define _unpackaged_files_terminate_build 1
 
 Name: alt-mate-ayatana-settings
-Version: 0.01
-Release: alt3.1
+Version: 0.02
+Release: alt1
 
 Summary: Special settings for ALT Linux with MATE and Ayatana Indicators
 License: GPL-2.0
@@ -18,6 +18,7 @@ Requires: mate-file-manager-open-terminal
 Requires: mate-applets
 Requires: mate-media
 Requires: mate-tweak
+Requires: pkexec
 Requires: mate-indicator-applet
 Requires: plank
 Requires: tilda
@@ -161,6 +162,9 @@ echo "         using MATE Tweak utility!"
 %endif
 
 %changelog
+* Sun Dec 27 2026 Nikolay Strelkov <snk@altlinux.org> 0.02-alt1
+- New version 0.02.
+
 * Wed Sep 10 2025 Nikolay Strelkov <snk@altlinux.org> 0.01-alt3.1
 - Made package arch-dependent since we use %%ifarch
 * Mon Sep 08 2025 Nikolay Strelkov <snk@altlinux.org> 0.01-alt3
