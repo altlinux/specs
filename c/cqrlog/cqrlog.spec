@@ -1,5 +1,5 @@
 Name: cqrlog
-Version: 3.4.0
+Version: 4.0.0
 Release: alt1
 Summary: An amateur radio contact logging program
 
@@ -64,6 +64,9 @@ rm -rf %buildroot%_datadir/%name/cqrlog-apparmor-fix
 %_iconsdir/hicolor/*/apps/%name.png
 
 %changelog
+* Sun Dec 27 2026 Andrey Cherepanov <cas@altlinux.org> 4.0.0-alt1
+- New version.
+
 * Sun Nov 22 2026 Andrey Cherepanov <cas@altlinux.org> 3.4.0-alt1
 - New version.
 
