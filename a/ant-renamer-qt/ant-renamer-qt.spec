@@ -3,7 +3,7 @@
 %def_with check
 
 Name: ant-renamer-qt
-Version: 3.5.0
+Version: 3.6.0
 Release: alt1
 
 Summary: Rename many files at once
@@ -61,6 +61,9 @@ sed -i "s|docs/screenshots/English/||" README.md
 %_datadir/metainfo/fr.morfredus.AntRenamerQt.metainfo.xml
 
 %changelog
+* Sun Dec 27 2026 Nikolay Strelkov <snk@altlinux.org> 3.6.0-alt1
+- New version 3.6.0.
+
 * Wed Dec 16 2026 Nikolay Strelkov <snk@altlinux.org> 3.5.0-alt1
 - New version 3.5.0.
 
