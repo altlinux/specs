@@ -17,7 +17,7 @@ Obsoletes: gambas3-%{*} < %EVR \
 
 Name: gambas
 Version: 3.22.2
-Release: alt1
+Release: alt2
 
 Summary: IDE based on a basic interpreter with object extensions
 License: GPL-2.0+
@@ -106,7 +106,7 @@ BuildRequires: libmpg123-devel
 BuildRequires: libfluidsynth-devel
 BuildRequires: libncurses-devel
 BuildRequires: libzstd-devel
-BuildRequires: libwebkit2gtk-devel
+BuildRequires: libwebkit2gtk4.1-devel
 BuildRequires: libpoppler-cpp-devel
 BuildRequires: libpoppler-glib-devel
 
@@ -1972,6 +1972,9 @@ rm -rf %buildroot%appdir/info/gb.jit.*
 %appdir/info/gb.highlight.list
 
 %changelog
+* Sun Dec 27 2026 Andrey Cherepanov <cas@altlinux.org> 3.22.2-alt2
+- Built with libwebkit2gtk4.1-devel (ALT #62053).
+
 * Sat Oct 03 2026 Andrey Cherepanov <cas@altlinux.org> 3.22.2-alt1
 - New version.
 
