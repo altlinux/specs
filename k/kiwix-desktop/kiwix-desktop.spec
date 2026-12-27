@@ -1,7 +1,7 @@
 %define _unpackaged_files_terminate_build 1
 
 Name: kiwix-desktop
-Version: 2.5.1
+Version: 2.6.0
 Release: alt1
 
 Summary: Offline reader for works with the highly compressed ZIM file format
@@ -18,10 +18,11 @@ Requires: aria2
 BuildRequires(pre): qt6-base-devel
 BuildRequires(pre): rpm-macros-qt6-webengine
 BuildRequires: aria2
-BuildRequires: libkiwix-devel
+BuildRequires: libkiwix-devel >= 15.0.0
 BuildRequires: qt6-svg-devel
 BuildRequires: qt6-tools
 BuildRequires: qt6-webengine-devel
+BuildRequires: libtorrent-rasterbar-devel
 
 %description
 Kiwix is an offline reader and manager for online content
@@ -35,6 +36,7 @@ the highly compressed ZIM file format.
 
 %build
 export PATH=%_qt6_bindir:$PATH
+%add_optflags -Wno-error=sfinae-incomplete
 %qmake_qt6 PREFIX=%_prefix
 %make_build
 
@@ -51,6 +53,9 @@ export PATH=%_qt6_bindir:$PATH
 %_iconsdir/hicolor/*x*/apps/%name.png
 
 %changelog
+* Sun Dec 27 2026 Andrey Cherepanov <cas@altlinux.org> 2.6.0-alt1
+- New version.
+
 * Sun Jan 04 2026 Andrey Cherepanov <cas@altlinux.org> 2.5.1-alt1
 - New version.
 

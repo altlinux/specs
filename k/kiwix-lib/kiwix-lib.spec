@@ -1,14 +1,14 @@
 %define _unpackaged_files_terminate_build 1
-%define soname 14
+%define soname 15
 
-Name:     kiwix-lib
-Version: 14.2.1
-Release:  alt1
+Name:    kiwix-lib
+Version: 15.0.0
+Release: alt1
 
-Summary:  Common code base for all Kiwix ports
-License:  GPL-3.0-or-later
-Group:    Other
-Url:      https://github.com/kiwix/kiwix-lib
+Summary: Common code base for all Kiwix ports
+License: GPL-3.0-or-later
+Group:   Other
+Url:     https://github.com/kiwix/kiwix-lib
 
 Source:   %name-%version.tar
 
@@ -70,6 +70,9 @@ sed -i "s/compiler.get_id()/'gcc'/" meson.build
 %_man1dir/*.1*
 
 %changelog
+* Sun Dec 27 2026 Andrey Cherepanov <cas@altlinux.org> 15.0.0-alt1
+- New version.
+
 * Tue May 19 2026 Anton Farygin <rider@altlinux.org> 14.2.1-alt1
 - 14.2.0 -> 14.2.1
 
