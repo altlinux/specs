@@ -6,7 +6,7 @@
 %def_with check
 
 Name:    python3-module-%pypi_name
-Version: 4.16.0
+Version: 4.16.1
 Release: alt1
 
 Summary: Python Engine.IO server and client
@@ -72,6 +72,9 @@ This package contains documentation for %pypi_name.
 %doc examples
 
 %changelog
+* Sun Dec 27 2026 Aleksandr Shamaraev <shad@altlinux.org> 4.16.1-alt1
+- 4.16.0 -> 4.16.1
+
 * Fri Dec 25 2026 Aleksandr Shamaraev <shad@altlinux.org> 4.16.0-alt1
 - 4.15.3 -> 4.16.0
 
