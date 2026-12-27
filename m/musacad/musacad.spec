@@ -4,7 +4,7 @@
 %def_without check
 
 Name: musacad
-Version: 0.11.0
+Version: 0.12.0
 Release: alt1
 
 Summary: High-performance, multi-threaded 2D CAD in modern C++23
@@ -78,12 +78,17 @@ Features:
 %doc assets/branding/musacad_logo.svg assets/screenshots/*.png
 %doc CONTRIBUTORS.md docs
 %doc LICENSE COPYING COPYING.LESSER
+%_bindir/musacad
 %_bindir/musacad_app
 %_desktopdir/org.musacad.MusaCAD.desktop
 %_iconsdir/hicolor/scalable/apps/org.musacad.MusaCAD.svg
 %_datadir/metainfo/org.musacad.MusaCAD.metainfo.xml
+%_datadir/mime/packages/org.musacad.MusaCAD.xml
 
 %changelog
+* Sun Dec 27 2026 Nikolay Strelkov <snk@altlinux.org> 0.12.0-alt1
+- New version 0.12.0.
+
 * Wed Dec 23 2026 Nikolay Strelkov <snk@altlinux.org> 0.11.0-alt1
 - New version 0.11.0.
 
