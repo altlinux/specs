@@ -1,6 +1,6 @@
 Name: eden
 Version: 0.2.1
-Release: alt2.3
+Release: alt2.4
 
 Summary: Nintendo Switch Emulator
 License: GPLv3+
@@ -19,6 +19,7 @@ Patch0: fix-strncmp.patch
 Patch1: fix-fmt-format.patch
 Patch2: fix-httplib-headers.patch
 Patch3: fix-httplib-progress.patch
+Patch4: fix-httplib-response-move.patch
 
 BuildRequires: /proc
 BuildRequires: alt-os-release
@@ -76,6 +77,7 @@ Eden is an experimental open-source emulator for the Nintendo Switch, built with
 %patch1 -p1
 %patch2 -p1
 %patch3 -p1
+%patch4 -p1
 
 %build
 sed -i -e 's/-Werror=conversion/-Wno-error=conversion/' src/input_common/CMakeLists.txt
@@ -129,6 +131,9 @@ export LDFLAGS="-fuse-ld=lld $LDFLAGS"
 %_iconsdir/hicolor/scalable/apps/dev.%{name}_emu.%name.svg
 
 %changelog
+* Sun Dec 27 2026 Nazarov Denis <nenderus@altlinux.org> 0.2.1-alt2.4
+- Adapt to cpp-httplib 0.73 move-only Response
+
 * Fri Dec 18 2026 Nazarov Denis <nenderus@altlinux.org> 0.2.1-alt2.3
 - Adapt to cpp-httplib 0.72 ProgressHandler API
 

@@ -6,7 +6,7 @@
 
 Name: yuzu
 Version: 1734
-Release: alt10
+Release: alt11
 
 Summary: Nintendo Switch emulator/debugger
 License: GPLv3+
@@ -41,6 +41,7 @@ Patch12: %name-clang21-flow-block-alt.patch
 Patch13: %name-boost-process-alt.patch
 Patch14: %name-asio-io-context-alt.patch
 Patch15: %name-renderdoc-alt.patch
+Patch16: %name-httplib-response-move-alt.patch
 
 BuildRequires: /proc
 BuildRequires: alt-os-release
@@ -157,6 +158,9 @@ export LDFLAGS="-fuse-ld=lld $LDFLAGS"
 %_iconsdir/hicolor/scalable/apps/org.%{name}_emu.%name.svg
 
 %changelog
+* Sun Dec 27 2026 Nazarov Denis <nenderus@altlinux.org> 1734-alt11
+- Adapt to cpp-httplib 0.73 move-only Response
+
 * Sat Oct 10 2026 Nazarov Denis <nenderus@altlinux.org> 1734-alt10
 - Restore in sisyphus, fix FTBFS with current sisyphus:
   - add <cstring> to common PCH (fmt 12 dropped transitive include)

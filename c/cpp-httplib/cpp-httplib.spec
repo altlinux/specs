@@ -1,8 +1,8 @@
 %define _unpackaged_files_terminate_build 1
-%define sover 0.72
+%define sover 0.73
 
 Name: cpp-httplib
-Version: 0.72.0
+Version: 0.73.0
 Release: alt1
 
 Summary: A C++11 single-file header-only cross platform HTTP/HTTPS library.
@@ -65,6 +65,9 @@ Header files for lib%name
 %_includedir/httplib.h
 
 %changelog
+* Sun Dec 27 2026 Nazarov Denis <nenderus@altlinux.org> 0.73.0-alt1
+- New version 0.73.0.
+
 * Fri Dec 18 2026 Nazarov Denis <nenderus@altlinux.org> 0.72.0-alt1
 - New version 0.72.0.
 
