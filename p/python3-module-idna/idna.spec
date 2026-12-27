@@ -5,7 +5,7 @@
 %def_with check
 
 Name: python3-module-%pypi_name
-Version: 3.20
+Version: 3.22
 Release: alt1
 Summary: Internationalized Domain Names in Applications (IDNA)
 License: BSD
@@ -14,15 +14,10 @@ Url: https://pypi.org/project/idna/
 Vcs: https://github.com/kjd/idna
 BuildArch: noarch
 Source: %name-%version.tar
-Source1: %pyproject_deps_config_name
-AutoReq: yes, nopython3
-%pyproject_runtimedeps_metadata
-BuildRequires(pre): rpm-build-pyproject
-%pyproject_builddeps_build
-%if_with check
-%pyproject_builddeps_metadata
-%pyproject_builddeps_check
-%endif
+%pyproject_configure_without_autodiscovery
+%pyproject_configure_with_check_deps pip_reqfile .github/requirements/test.in
+%pyproject_configure_pypi_package
+BuildRequires(pre): rpm-build-pyproject >= 0.3.0
 
 %description
 Support for Internationalized Domain Names in Applications (IDNA) and
@@ -33,12 +28,7 @@ security vulnerabilities.
 
 %prep
 %setup
-%pyproject_deps_resync_build
-%pyproject_deps_resync_metadata
-%if_with check
-# see .github/workflows/python-package.yml
-%pyproject_deps_resync_check_pipreqfile .github/requirements/test.in
-%endif
+%pyproject_setup_deps
 
 %build
 %pyproject_build
@@ -55,6 +45,9 @@ security vulnerabilities.
 %python3_sitelibdir/%{pyproject_distinfo %pypi_name}/
 
 %changelog
+* Thu Dec 24 2026 Stanislav Levin <slev@altlinux.org> 3.22-alt1
+- 3.20 -> 3.22
+
 * Fri Oct 09 2026 Stanislav Levin <slev@altlinux.org> 3.20-alt1
 - 3.18 -> 3.20
 
