@@ -1,7 +1,7 @@
 %define _unpackaged_files_terminate_build 1
 
 Name: rgbds
-Version: 1.0.4
+Version: 1.0.5
 Release: alt1
 Summary: Rednex Game Boy Development System - An assembly toolchain for the Nintendo Game Boy and Game Boy Color 
 License:  MIT
@@ -43,6 +43,9 @@ export CFLAGS="%optflags"
 %_man7dir/*.7.*
 
 %changelog
+* Sun Dec 27 2026 Pavel Shilov <zerospirit@altlinux.org> 1.0.5-alt1
+- updated from 1.0.4 to 1.0.5
+
 * Fri Nov 27 2026 Pavel Shilov <zerospirit@altlinux.org> 1.0.4-alt1
 - updated from 1.0.3 to 1.0.4
 
