@@ -5,7 +5,7 @@
 
 Name: playmymusic
 Version: 2.2.1
-Release: alt1
+Release: alt2
 
 Summary: music player for listening to local music files, online radios and audio CDs
 License: GPL-3.0-or-later
@@ -29,6 +29,7 @@ BuildRequires: pkgconfig(granite)
 BuildRequires: pkgconfig(sqlite3)
 BuildRequires: pkgconfig(gstreamer-pbutils-1.0)
 BuildRequires: pkgconfig(taglib_c-0)
+BuildRequires: pkgconfig(libsoup-2.4)
 BuildRequires: vapi(granite)
 
 Provides: melody = %version
@@ -79,5 +80,9 @@ sed -i "s|data/icons/64/|%_iconsdir/hicolor/64x64/apps/|" README.md
 %_datadir/metainfo/%{appname}.appdata.xml
 
 %changelog
+* Sun Dec 27 2026 Nikolay Strelkov <snk@altlinux.org> 2.2.1-alt2
+- Fixed FTBFS.
+
 * Tue Dec 23 2025 Nikolay Strelkov <snk@altlinux.org> 2.2.1-alt1
 - Initial build for Sisyphus
+

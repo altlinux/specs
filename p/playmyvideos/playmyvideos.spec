@@ -5,7 +5,7 @@
 
 Name: playmyvideos
 Version: 1.1.2
-Release: alt1
+Release: alt2
 
 Summary: video player for watching local video files
 License: GPL-3.0-or-later
@@ -28,6 +28,7 @@ BuildRequires: pkgconfig(granite)
 BuildRequires: pkgconfig(sqlite3)
 BuildRequires: pkgconfig(clutter-gtk-1.0)
 BuildRequires: pkgconfig(clutter-gst-3.0)
+BuildRequires: pkgconfig(libsoup-2.4)
 BuildRequires: vapi(granite)
 
 Provides: cinema = %version
@@ -72,5 +73,9 @@ sed -i "s|data/icons/64/|%_iconsdir/hicolor/64x64/apps/|" README.md
 %_datadir/metainfo/%{appname}.appdata.xml
 
 %changelog
+* Sun Dec 27 2026 Nikolay Strelkov <snk@altlinux.org> 1.1.2-alt2
+- Fixed FTBFS.
+
 * Tue Dec 23 2025 Nikolay Strelkov <snk@altlinux.org> 1.1.2-alt1
 - Initial build for Sisyphus
+
