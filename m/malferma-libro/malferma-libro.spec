@@ -3,7 +3,7 @@
 %define longname io.github.malferma_libro.Reader
 
 Name: malferma-libro
-Version: 0.8.0
+Version: 0.9.0
 Release: alt1
 
 Summary: Free and open-source desktop ebook reader
@@ -54,6 +54,9 @@ install -Dm 0644 data/metainfo/%longname.metainfo.xml %buildroot%_datadir/metain
 %python3_sitelibdir/%{pyproject_distinfo %oname}
 
 %changelog
+* Mon Dec 28 2026 Aleksandr Shamaraev <shad@altlinux.org> 0.9.0-alt1
+- 0.8.0 -> 0.9.0
+
 * Tue Dec 22 2026 Aleksandr Shamaraev <shad@altlinux.org> 0.8.0-alt1
 - First build.
 
