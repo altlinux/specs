@@ -2,7 +2,7 @@
 
 Name: libexif-gtk
 Version: 0.5.0
-Release: alt1
+Release: alt1.1
 
 Summary: libexif-gtk provides GTK+ widgets to display/edit EXIF tags
 Summary (ru_RU.UTF-8): libexif-gtk содержит элементы интерфейса GTK+ для показа и редактирования EXIF данных
@@ -54,6 +54,7 @@ This library provides GTK+ widgets to display/edit EXIF tags.
 %patch1 -p1
 
 %build
+%autoreconf
 %configure %{subst_enable static}
 %make_build
 
@@ -76,6 +77,9 @@ This library provides GTK+ widgets to display/edit EXIF tags.
 %endif
 
 %changelog
+* Mon Dec 21 2026 Daniel Zagaynov <kotopesutility@altlinux.org> 0.5.0-alt1.1
+- NMU: run %%autoreconf to fix FTBFS with automake-1.20
+
 * Mon Oct 09 2023 Dmitriy Khanzhin <jinn@altlinux.org> 0.5.0-alt1
 - 0.5.0
 

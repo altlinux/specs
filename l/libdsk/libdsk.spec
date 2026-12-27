@@ -13,7 +13,7 @@ BuildRequires: gcc-c++
 Name:           lib%sname
 Summary:        A library for accessing floppy drives and disk images transparently
 Version:        1.5.21
-Release:        alt1_1
+Release:        alt1_2
 License:        LGPLv2+
 Group:          System/Libraries
 URL:            https://www.seasip.info/Unix/LibDsk/index.html
@@ -75,6 +75,7 @@ files. You'll also need to install the libdsk package.
 sed -i -e 's,\(^AM_INIT_AUTOMAKE\)\((\[\(.*\)\])\|(\(.*\))\|.*\),\1([%{automake_opts} \3\4]),' configure.ac
 
 %build
+%autoreconf
 %configure --disable-static
 %make_build
 
@@ -103,6 +104,9 @@ done
 
 
 %changelog
+* Sat Dec 26 2026 Daniel Zagaynov <kotopesutility@altlinux.org> 1.5.21-alt1_2
+- NMU: run %%autoreconf to fix FTBFS with automake-1.20
+
 * Tue Apr 08 2025 Igor Vlasenko <viy@altlinux.org> 1.5.21-alt1_1
 - update by mgaimport
 

@@ -8,7 +8,7 @@
 
 Name: eepm-rpm-build
 Version: %major.2
-Release: alt2
+Release: alt2.1
 
 Summary: Simplified RPM rpmbuild used in epm repack
 
@@ -65,6 +65,7 @@ This rpmbuild built in distro agnostic way to support epm repack.
 %__subst "s|#%%_binary_payload.*|%%_binary_payload	%default_payload|" macros.in
 
 %build
+%autoreconf
 %configure \
 	--with-vendor=EEPM \
 	--disable-ndb \
@@ -147,6 +148,9 @@ rm -rf %buildroot%_mandir/
 %rpmhome/rpmuncompress
 
 %changelog
+* Mon Dec 21 2026 Daniel Zagaynov <kotopesutility@altlinux.org> 4.18.2-alt2.1
+- NMU: run %%autoreconf to fix FTBFS with automake-1.20
+
 * Wed Mar 27 2024 Vitaly Lipatov <lav@altlinux.ru> 4.18.2-alt2
 - add ALT patches for homedir and _tmpdir (ALT bug 49639)
 - set ALT defaults for some base macros

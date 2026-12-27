@@ -2,7 +2,7 @@
 
 Name: xoscope
 Version: 2.3
-Release: alt2
+Release: alt2.1
 
 Summary: xoscope: digital oscilloscope
 
@@ -27,6 +27,7 @@ xoscope: digital oscilloscope
 %patch1 -p2
 
 %build
+%autoreconf
 %configure
 %make_build
 
@@ -43,6 +44,9 @@ xoscope: digital oscilloscope
 %doc README AUTHORS NEWS TODO
 
 %changelog
+* Mon Dec 21 2026 Daniel Zagaynov <kotopesutility@altlinux.org> 2.3-alt2.1
+- NMU: run %%autoreconf to fix FTBFS with automake-1.20
+
 * Fri Dec 13 2024 Vitaly Lipatov <lav@altlinux.ru> 2.3-alt2
 - fix build, fix license
 

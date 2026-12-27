@@ -1,6 +1,6 @@
 Name: libdvbcsa
 Version: 1.1.0
-Release: alt7
+Release: alt7.1
 
 Summary: DVB Common Scrambling Algorithm with encryption and decryption capabilities
 License: GPLv2
@@ -49,7 +49,7 @@ developing applications that use %name.
 %patch0 -p1
 
 %build
-./bootstrap
+%autoreconf
 %configure \
 	--disable-static \
 %ifarch %ix86 x86_64
@@ -70,6 +70,9 @@ developing applications that use %name.
 %_libdir/libdvbcsa.so
 
 %changelog
+* Mon Dec 21 2026 Daniel Zagaynov <kotopesutility@altlinux.org> 1.1.0-alt7.1
+- NMU: run %%autoreconf to fix FTBFS with automake-1.20
+
 * Wed Aug 25 2021 Alexei Takaseev <taf@altlinux.org> 1.1.0-alt7
 - Disable static
 

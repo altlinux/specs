@@ -2,7 +2,7 @@
 
 Name: ebook-speaker
 Version: 6.2.0
-Release: alt2
+Release: alt2.1
 
 Summary: eBook reader that reads aloud in a synthetic voice
 License: GPL-2.0-or-later AND LGPL-3.0-or-later
@@ -102,6 +102,7 @@ sed -i "/^Comment=Speaking e-reader/d" doc/ebook-speaker.desktop
 sed -i "s/Categories=.*/Categories=Accessibility;Utility;ConsoleOnly;/" doc/ebook-speaker.desktop
 
 %build
+%autoreconf
 %configure
 %make_build
 
@@ -130,6 +131,9 @@ cp -pv doc/ebook-speaker.svg %buildroot%_iconsdir/hicolor/scalable/apps/
 %_iconsdir/hicolor/scalable/apps/ebook-speaker.svg
 
 %changelog
+* Mon Dec 21 2026 Daniel Zagaynov <kotopesutility@altlinux.org> 6.2.0-alt2.1
+- NMU: run %%autoreconf to fix FTBFS with automake-1.20
+
 * Fri Jan 30 2026 Nikolay Strelkov <snk@altlinux.org> 6.2.0-alt2
 - Exclude riscv64 as not runnable.
 
