@@ -1,6 +1,6 @@
 %def_disable snapshot
 
-%define ver_major 1.12
+%define ver_major 1.13
 %define libname mesonbuild
 %define pkgdocdir %_docdir/%name-%version
 
@@ -13,12 +13,14 @@
 
 Name: meson
 Version: %ver_major.1
-Release: alt1.1
+Release: alt1
 
 Summary: High productivity build system
 Group: Development/Python3
 License: Apache-2.0
 Url: https://mesonbuild.com/
+
+Vcs: https://github.com/mesonbuild/meson.git
 
 %if_disabled snapshot
 Source: https://github.com/mesonbuild/meson/archive/%version/%name-%version.tar.gz
@@ -140,6 +142,9 @@ MESON_PRINT_TEST_OUTPUT=1 ./run_tests.py
 %endif
 
 %changelog
+* Wed Dec 23 2026 Yuri N. Sedunov <aris@altlinux.org> 1.13.1-alt1
+- 1.13.1
+
 * Sun Dec 06 2026 Yuri N. Sedunov <aris@altlinux.org> 1.12.1-alt1.1
 - meson.macros:
   added %meson_test_prereq macro for tests with "build_by_default: false."
