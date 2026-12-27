@@ -13,7 +13,7 @@
 %def_disable nvfwreset
 
 Name: mstflint
-Version: 4.38.0.1
+Version: 4.38.1.1
 Release: alt1
 
 Summary: Mellanox firmware burning application
@@ -35,6 +35,7 @@ BuildRequires: gcc-c++
 %{?_enable_openssl:BuildRequires: libssl-devel openssl}
 
 BuildRequires: libiniparser-devel jsoncpp-devel libmuparser-devel libsqlite3-devel
+BuildRequires: pkgconfig(expat)
 AutoReq: yes, nopython
 
 %add_python_compile_exclude %_libdir/%name/python_tools
@@ -96,6 +97,9 @@ popd
 %_man1dir/*
 
 %changelog
+* Sun Dec 27 2026 Andrew A. Vasilyev <andy@altlinux.org> 4.38.1.1-alt1
+- v4.38.1-1
+
 * Tue Nov 10 2026 Andrew A. Vasilyev <andy@altlinux.org> 4.38.0.1-alt1
 - v4.38.0-1
 
