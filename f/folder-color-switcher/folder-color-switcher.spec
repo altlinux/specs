@@ -1,5 +1,5 @@
 Name: folder-color-switcher
-Version: 1.7.3
+Version: 1.7.4
 Release: alt1
 
 Summary: Folder Color Switcher extensions
@@ -69,6 +69,9 @@ cp -a usr/* %buildroot%prefix
 %_datadir/nemo-python/extensions/nemo-%name.py
 
 %changelog
+* Sun Dec 27 2026 Alexander Kovalev <alexvk@altlinux.org> 1.7.4-alt1
+- New version 1.7.4.
+
 * Thu Nov 26 2026 Alexander Kovalev <alexvk@altlinux.org> 1.7.3-alt1
 - New version 1.7.3.
 
