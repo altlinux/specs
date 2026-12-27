@@ -1,7 +1,7 @@
 %define _unpackaged_files_terminate_build 1
 
 Name: soapyremote
-Version: 0.5.4
+Version: 0.5.5
 Release: alt1
 
 Summary: Use SoapySDR devices over network
@@ -41,6 +41,9 @@ modules on the server as if they were local module
 %_sysctldir/10-SoapySDRServer.conf
 
 %changelog
+* Sun Dec 27 2026 Nikolay Strelkov <snk@altlinux.org> 0.5.5-alt1
+- New version 0.5.5.
+
 * Sat Nov 14 2026 Nikolay Strelkov <snk@altlinux.org> 0.5.4-alt1
 - New version 0.5.4.
 
