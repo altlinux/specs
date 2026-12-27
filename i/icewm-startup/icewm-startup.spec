@@ -1,10 +1,11 @@
-%def_without xtdesktop
+%def_without blueberry
 %def_without desklaunch
 %def_without ivman
-%def_without blueberry
+%def_without menu
 %def_with spacefm
+%def_without xtdesktop
 Name: icewm-startup
-Version: 0.217
+Version: 0.218
 Release: alt1
 
 Summary: simple pluggable IceWM autostart manager
@@ -12,7 +13,7 @@ Summary: simple pluggable IceWM autostart manager
 Summary(ru_RU.UTF-8): менеджер автозапуска программ IceWM
 License: GPLv2+
 Group: Graphical desktop/Icewm
-Url: http://git.altlinux.org
+Url: http://www.altlinux.org/IceWM
 
 Packager: Igor Vlasenko <viy@altlinux.org>
 #Source: %name-%version.tar.bz2
@@ -217,6 +218,7 @@ Summary: start gnome networkmanager applet
 Requires: %name ModemManager NetworkManager NetworkManager-l2tp-gtk3
 Requires: /usr/bin/nm-applet /usr/bin/nmtui usb-modeswitch
 Requires: /usr/libexec/polkit-1/polkit-gnome-authentication-agent-1
+Requires: /usr/bin/pkexec
 AutoReq: no
 
 %description networkmanager
@@ -259,7 +261,7 @@ pnmixer plug-in for simple sound volume control.
 Group: Graphical desktop/Icewm
 Summary: polkit-gnome autostart at IceWM startup
 Summary(ru_RU.UTF-8): автозапуск polkit-gnome при старте IceWM
-Requires: %name polkit-gnome
+Requires: %name polkit-gnome /usr/bin/pkexec
 AutoReq: no
 
 %description polkit-gnome
@@ -316,6 +318,7 @@ AutoReq: no
 tray_mixer_plus plug-in for simple sound volume control.
 
 
+%if_with menu
 %package update-menus
 Group: Graphical desktop/Icewm
 Summary: autoupdate of user menu at IceWM startup
@@ -332,6 +335,7 @@ update-menus plug-in для менеджера автозапуска прогр
 Автообновление запускается только если пользователь
 не пользуется общесистемным меню, а предпочитает
 локальное меню из ~/.icewm/menu.
+%endif
 
 
 %if_with xtdesktop
@@ -499,6 +503,7 @@ for file in ~/.icewm/shutdown.d/*; do
 done
 EOF
 
+%if_with menu
 cat <<EOF > %buildroot/%icewmconfdir/startup.d/001-update-menus
 #!/bin/sh
 # if user has no local menu we will not create it either.
@@ -507,6 +512,7 @@ if [ -e ~/.icewm/menu ]; then
   update-menus&
 fi
 EOF
+%endif
 
 cat <<EOF > %buildroot/%icewmconfdir/startup.d/000-simple-sound
 #!/bin/sh
@@ -741,8 +747,10 @@ fi
 %files tray_mixer_plus
 %config %icewmconfdir/startup.d/070-tray_mixer_plus
 
+%if_with menu
 %files update-menus
 %config %icewmconfdir/startup.d/001-update-menus
+%endif
 
 %files xscreensaver
 %config %icewmconfdir/startup.d/xscreensaver
@@ -760,6 +768,11 @@ fi
 %icewmconfdir/XXkb.conf
 
 %changelog
+* Thu Dec 24 2026 Dmitriy Khanzhin <jinn@altlinux.org> 0.218-alt1
+- disabled build update-menus
+- added R: /usr/bin/pkexec into polkit-gnome and networkmanager
+- fixed Url
+
 * Wed Apr 16 2025 Dmitriy Khanzhin <jinn@altlinux.org> 0.217-alt1
 - added fbxkb
 - enabled build spacefm again

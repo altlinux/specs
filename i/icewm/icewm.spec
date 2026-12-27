@@ -4,10 +4,12 @@
 %def_with markdown
 # Choose build tools between cmake or autotools
 %def_with cmake_build
+# Enable/disable  build with debian menu support
+%def_without debian_menu
 
 Name: icewm
 Version: 4.2.0
-Release: alt1
+Release: alt2
 Epoch:3
 
 Summary: X11 Window Manager
@@ -25,7 +27,9 @@ Obsoletes: %realname-githubmod < %version-%release
 Obsoletes: %realname-light < %version-%release
 
 Source0: %realname-%version.tar
+%if_with debian_menu
 Source2: %realname.menu-method
+%endif
 Source3: %realname-16.png
 Source4: %realname-32.png
 Source5: %realname-48.png
@@ -65,6 +69,7 @@ maintained on Github https://github.com/bbidulock/icewm
 
 Recommends: iftop, mutt
 
+%if_with debian_menu
 %package menu-method
 Summary: Menu-method to create old style IceWM menu
 Group: Graphical desktop/Icewm
@@ -74,6 +79,7 @@ Requires: %realname = %EVR
 
 %description menu-method
 This package contains menu-method to create old style IceWM menu
+%endif
 
 %package themes
 Summary: Extra themes for IceWM
@@ -143,7 +149,9 @@ mv -f %buildroot%_datadir/%realname %buildroot/%_x11x11dir/
 
 mkdir -p %buildroot%_x11sysconfdir/%realname
 for i in menu menu.lock; do touch %buildroot%_x11sysconfdir/%realname/$i; done
+%if_with debian_menu
 install -pD -m755 %SOURCE2 %buildroot%_sysconfdir/menu-methods/%realname
+%endif
 install -pD -m644 %SOURCE3 %buildroot%_miconsdir/%realname.png
 install -pD -m644 %SOURCE4 %buildroot%_niconsdir/%realname.png
 install -pD -m644 %SOURCE5 %buildroot%_liconsdir/%realname.png
@@ -172,6 +180,7 @@ then
   cp -f %_x11x11dir/%realname/menu %_x11sysconfdir/%realname/menu
 fi
 
+%if_with debian_menu
 %pre menu-method
 if [ $1 -eq 1 ]
   then
@@ -187,6 +196,7 @@ if [ $1 -eq 0 ]
     then mv -f %_x11sysconfdir/%realname/menu.save %_x11sysconfdir/%realname/menu
   fi
 fi
+%endif
 
 %files -f %realname.lang
 %dir %_x11sysconfdir/%realname
@@ -210,13 +220,18 @@ fi
 %dir %_icewmdocdir
 %_icewmdocdir/*
 
+%if_with debian_menu
 %files menu-method
 %config(noreplace) %_sysconfdir/menu-methods/*
+%endif
 
 %files themes
 %_x11x11dir/%realname/themes/*
 
 %changelog
+* Sun Dec 27 2026 Dmitriy Khanzhin <jinn@altlinux.org> 3:4.2.0-alt2
+- built without debian menu support
+
 * Mon Dec 14 2026 Dmitriy Khanzhin <jinn@altlinux.org> 3:4.2.0-alt1
 - 4.2.0
 
