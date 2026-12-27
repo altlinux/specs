@@ -2,7 +2,7 @@
 %define pg_ver 17
 
 Name: postgresql%pg_ver-postgis
-Version: 3.7.0
+Version: 3.7.1
 Release: alt1
 
 Summary: Geographic Information Systems Extensions to PostgreSQL %pg_ver
@@ -88,6 +88,9 @@ rm -rf %buildroot%_libdir/liblwgeom.a
 %_datadir/pgsql/extension
 
 %changelog
+* Sun Dec 27 2026 Andrey Cherepanov <cas@altlinux.org> 3.7.1-alt1
+- New version.
+
 * Wed Nov 04 2026 Andrey Cherepanov <cas@altlinux.org> 3.7.0-alt1
 - New version.
 
