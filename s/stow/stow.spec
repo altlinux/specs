@@ -2,7 +2,7 @@
 
 Name: stow
 Version: 2.4.1
-Release: alt1
+Release: alt1.1
 
 Summary: Manage installation of multiple softwares in the same directory tree
 License: GPLv3
@@ -70,6 +70,9 @@ rm %buildroot%_defaultdocdir/stow/*.md
 %_defaultdocdir/stow
 
 %changelog
+* Tue Dec 22 2026 Daniel Zagaynov <kotopesutility@altlinux.org> 2.4.1-alt1.1
+- NMU: apply debian patch to fix FTBFS with automake-1.20
+
 * Tue Dec 03 2024 Egor Ignatov <egori@altlinux.org> 2.4.1-alt1
 - 2.4.1
 
