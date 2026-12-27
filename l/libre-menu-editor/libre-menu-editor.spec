@@ -1,11 +1,11 @@
 %def_disable snapshot
 
 %define _name libre-menu-editor
-%define ver_major 1.10
+%define ver_major 1.11
 %define rdn_name page.codeberg.libre_menu_editor.LibreMenuEditor
 
 Name: %_name
-Version: %ver_major.5
+Version: %ver_major.0
 Release: alt1
 
 Summary: Menu editor
@@ -52,6 +52,9 @@ Menu editor for GNOME.
 %doc readme.*
 
 %changelog
+* Sun Dec 27 2026 Yuri N. Sedunov <aris@altlinux.org> 1:1.11.0-alt1
+- 1.11.0
+
 * Fri Aug 28 2026 Yuri N. Sedunov <aris@altlinux.org> 1:1.10.5-alt1
 - 1.10.5
 
