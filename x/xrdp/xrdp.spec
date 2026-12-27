@@ -3,8 +3,8 @@
 %def_without smartcard
 
 Name: 	 xrdp
-Version: 0.10.7
-Release: alt3
+Version: 0.10.8
+Release: alt1
 
 Summary: An open source remote desktop protocol (RDP) server
 
@@ -331,6 +331,13 @@ subst 's|^#runtime_|runtime_|' %_sysconfdir/%name/%name.ini && echo "Uncomment r
 %_x11modulesdir/input/*.so
 
 %changelog
+* Sun Dec 27 2026 Andrey Cherepanov <cas@altlinux.org> 0.10.8-alt1
+- New version (fixes: CVE-2026-81171 (the fix in 0.10.7 was incomplete),
+  GHSA-qgp8-hg49-694j, GHSA-325h-3m9m-h3xw, GHSA-v365-qpjj-hrvq,
+  GHSA-3rrp-fg6q-5v63, GHSA-j2gc-fx52-x3xm, GHSA-w369-4q85-793r,
+  GHSA-949j-3xv3-cm65, GHSA-46hm-8p7r-ghrm, GHSA-87xq-x5c7-v2qh,
+  GHSA-4mhr-p8p6-mh9h, GHSA-q78h-v6gv-p36p (the fix in 0.10.7 was incomplete).
+
 * Tue Dec 22 2026 Vitaly Lipatov <lav@altlinux.ru> 0.10.7-alt3
 - xorg-drv-xrdp: require ABI of xorg-server (closes: #61988).
 - Added LSB header to the init script.
