@@ -14,7 +14,7 @@
 %define docpage https://alt-atomic.org/
 
 Name: branding-alt-atomic-onyx
-Version: 20261227
+Version: 20261227.1
 Release: alt1
 
 # ptyxis doesn't support i586
@@ -162,6 +162,9 @@ plymouth-set-default-theme %theme
 %_datadir/glib-2.0/schemas/*.override
 
 %changelog
+* Sun Dec 27 2026 Vladimir Romanov <rirusha@altlinux.org> 20261227.1-alt1
+- Fixed `ID` field at `os-release` file.
+
 * Sun Dec 27 2026 Vladimir Romanov <rirusha@altlinux.org> 20261227-alt1
 - Dropped deprecated override.
 - Put in order app lists.
