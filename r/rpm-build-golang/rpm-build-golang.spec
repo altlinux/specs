@@ -1,7 +1,7 @@
 %def_disable bootstrap
 
 Name:      rpm-build-golang
-Version:   1.2.0
+Version:   1.3.0
 Release:   alt2
 Summary:   RPM build enviroment to build GO packages
 Group:     Development/Other
@@ -67,6 +67,12 @@ cp %SOURCE8 %buildroot%_rpmmacrosdir/golang.env
 %_rpmmacrosdir/golang.env
 
 %changelog
+* Mon Dec 28 2026 Michael Shigorin <mike@altlinux.org> 1.3.0-alt2
+- Build for sisyphus.
+
+* Mon Dec 28 2026 Alexander Pankratov <pankratovar@altlinux.org> 1.3.0-alt1
+- The macro 'golang_buildmode_pie' has been extended to include the 'e2k' architecture.
+
 * Fri Dec 25 2026 Michael Shigorin <mike@altlinux.org> 1.2.0-alt2
 - Build for sisyphus.
 
