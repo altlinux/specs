@@ -1,5 +1,5 @@
 Name:           jline
-Version:        3.30.16
+Version:        3.30.18
 Release:        alt1
 
 Summary:        Java library for handling console input
@@ -19,7 +19,6 @@ BuildRequires:  maven-local
 # required for tests
 BuildRequires:  nano
 
-BuildRequires:  mvn(org.sonatype.oss:oss-parent:pom:)
 BuildRequires:  mvn(org.apache.felix:maven-bundle-plugin)
 BuildRequires:  mvn(org.easymock:easymock)
 BuildRequires:  mvn(com.google.code.findbugs:jsr305)
@@ -29,6 +28,8 @@ BuildRequires:  mvn(org.apache.maven.plugins:maven-dependency-plugin)
 BuildRequires:  mvn(org.apache.maven.plugins:maven-source-plugin)
 BuildRequires:  mvn(com.google.jimfs:jimfs)
 BuildRequires:  mvn(org.slf4j:slf4j-jdk14)
+BuildRequires:  mvn(org.apiguardian:apiguardian-api)
+BuildRequires:  mvn(org.fusesource.jansi:jansi)
 
 %description 
 JLine is a Java library for handling console input. It is similar in
@@ -241,6 +242,9 @@ install -p -m 755 libjlinenative.so %buildroot%_libdir/%name/
 %files terminal-jni -f .mfiles-jline-terminal-jni
 
 %changelog
+* Fri Dec 25 2026 Anton Meleshnikov <alton@altlinux.org> 3.30.18-alt1
+- Updated to 3.30.18.
+
 * Thu Aug 27 2026 Evgeniy Serov <scala@altlinux.org> 3.30.16-alt1
 - Updated to 3.30.16 (Fixes: CVE-2026-56740, CVE-2026-56741).
 - Fixed the path used to load the native library.
