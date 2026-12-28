@@ -2,16 +2,20 @@
 %define api_ver 1.0
 %define _libexecdir %_prefix/libexec
 %define rdn_name net.hadess.SensorProxy
+%define __meson_test_timeout_multiplier 4
 
-# QRTR bus unavailable. Make sure access to AF_QIPCRTR address family is granted
+%ifarch aarch64
+%def_enable ssc_support
+%else
 %def_disable ssc_support
+%endif
 %def_enable gtk_doc
 %def_disable gtk_tests
 %def_enable check
 
 Name: iio-sensor-proxy
 Version: %ver_major.9
-Release: alt1
+Release: alt1.2
 
 Summary: IIO sensors to input device proxy
 Group: System/Kernel and hardware
@@ -36,7 +40,8 @@ BuildRequires: libpolkit-devel
 %{?_enable_gtk_tests:BuildRequires: libgtk+3-devel}
 %{?_enable_check:
 BuildRequires: /proc /dev/pts dbus-tools-gui python3-module-psutil
-BuildRequires: python3-module-pygobject3 python3-module-dbusmock typelib(UMockdev) = 1.0}
+BuildRequires: python3-module-pygobject3 python3-module-dbusmock typelib(UMockdev) = 1.0
+%{?_enable_ssc_support:BuildRequires: libssc-tests libqrtr}}
 
 %description
 %name is a framework for accessing the various environmental sensors
@@ -80,9 +85,12 @@ Developer documentation for %name.
 %meson_install
 
 %check
+%{?_enable_ssc_support:
+export PYTHONPATH=%python3_sitelibdir_noarch/ssc_server
+/usr/libexec/installed-tests/libssc/ssc-server &}
 # see tests/integration-test.py
 export LC_ALL=fr_FR.UTF-8
-dbus-run-session %__meson_test -t 4
+dbus-run-session %__meson_test --no-suite ssc
 
 %files
 %_libexecdir/%name
@@ -100,6 +108,14 @@ dbus-run-session %__meson_test -t 4
 
 
 %changelog
+* Mon Dec 28 2026 Yuri N. Sedunov <aris@altlinux.org> 3.9-alt1.2
+- split integration and SSC tests in separate meson suites and skipped
+  the 'ssc' suite during %%check (fails on girar due to missing
+  QIPCRTR kernel module support) (ALT #59720)
+
+* Fri Jul 03 2026 Yuri N. Sedunov <aris@altlinux.org> 3.9-alt1.1
+- enabled Qualcomm SSC support (ALT #59720)
+
 * Tue Mar 03 2026 Yuri N. Sedunov <aris@altlinux.org> 3.9-alt1
 - 3.9
 - optional "Qualcomm SSC support" via libssc (disabled now)
