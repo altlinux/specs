@@ -3,7 +3,7 @@
 
 Name: beakerlib
 Version: 1.33.4
-Release: alt1
+Release: alt2
 Summary: BeakerLib is a shell-level integration testing library
 License: GPL-2.0
 Group: Development/Other
@@ -48,12 +48,16 @@ mkdir -p %buildroot%_prefix
 %_pkgdocdir/testwatcher.txt
 %doc html/
 %_datadir/%name
-%_datadir/vim/vimfiles/after/
+%_datadir/vim/vimfiles/after/ftdetect/beakerlib.vim
+%_datadir/vim/vimfiles/after/syntax/beakerlib.vim
 %_mandir/man1/beakerlib*.1*
 %_pkgdocdir/examples/
 %_bindir/%name-*
 
 %changelog
+* Mon Dec 28 2026 Pavel Shilov <zerospirit@altlinux.org> 1.33.4-alt2
+- do not own vim-common directories; list vim plugin files explicitly
+
 * Fri Nov 27 2026 Pavel Shilov <zerospirit@altlinux.org> 1.33.4-alt1
 - updated from 1.33.3 to 1.33.4
 
