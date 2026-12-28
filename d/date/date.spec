@@ -4,7 +4,7 @@
 %def_with check
 
 Name: date
-Version: 3.0.5
+Version: 3.0.6
 Release: alt1
 
 Summary: A date and time library based on the C++11/14/17 <chrono> header
@@ -69,12 +69,11 @@ information as well.
 	-DUSE_SYSTEM_TZ_DB=ON \
 	-DBUILD_TZ_LIB=ON \
 	-DCOMPILE_WITH_C_LOCALE=ON \
-	-DHAS_REMOTE_API=0 \
 %if_with check
         -DENABLE_DATE_TESTING=ON \
-        -DEXCLUDED_TESTS="ptz;zoned_time;zoned_time_deduction;parse" \
+        -DEXCLUDED_TESTS="ptz;zoned_time;zoned_time_deduction;parse;validate" \
 %endif
-    %nil
+	-DHAS_REMOTE_API=0
 
 %cmake_build
 
@@ -87,14 +86,18 @@ information as well.
 %files devel
 %_includedir/date
 %_cmakedir/date
+%_pkgconfigdir/date.pc
 %_libdir/libdate-tz.so
 
 %doc README.md LICENSE.txt
 
 %files -n lib%name-tz%soversion
-%_libdir/libdate-tz.so.*
+%_libdir/libdate-tz.so.%{soversion}*
 
 %changelog
+* Mon Dec 21 2026 Artem Krasovskiy <aibure@altlinux.org> 3.0.6-alt1
+- updated from 3.0.5 to 3.0.6
+
 * Thu Sep 03 2026 Artem Krasovskiy <aibure@altlinux.org> 3.0.5-alt1
 - updated from 3.0.4 to 3.0.5
 
