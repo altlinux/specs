@@ -1,10 +1,10 @@
-%define daterev 20260404
-%define gitsnapshot 14ec60f248547d4d062a1160f0fc26d742319888
+%define daterev 20261219
+%define gitsnapshot c86acf0b05839aa7b973bef5f8591a60caa8a13a
 %define version_major 15
 %define version_minor 0
 
 Name: openttd
-Version: 15.3
+Version: 16.0
 Release: alt1
 
 Summary: An open source clone of the Microprose game "Transport Tycoon Deluxe"
@@ -67,6 +67,9 @@ echo "%version" >.version
 %_man6dir/*
 
 %changelog
+* Mon Dec 28 2026 Anton Farygin <rider@altlinux.org> 16.0-alt1
+- 15.3 -> 16.0
+
 * Tue Apr 07 2026 Anton Farygin <rider@altlinux.org> 15.3-alt1
 - 15.2 -> 15.3
 
