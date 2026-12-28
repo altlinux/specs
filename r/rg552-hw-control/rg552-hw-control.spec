@@ -1,5 +1,5 @@
 Name: rg552-hw-control
-Version: 0.2
+Version: 0.3
 Release: alt1
 
 Summary: Set of tools for hardware control on Anbernic RG552
@@ -20,13 +20,9 @@ Source: %name-%version.tar
 %setup -n %name-%version
 
 %install
-for binary in rg552-fancontrol rg552-wifi; do
-install -Dm0755 $binary %buildroot%_bindir/$binary
-done
+install -Dm0755 rg552-wifi %buildroot%_bindir/rg552-wifi
 
-for service in rg552-fancontrol.service rg552-wifi.service; do
-install -Dm0644 $service %buildroot%_unitdir/$service
-done
+install -Dm0644 rg552-wifi.service %buildroot%_unitdir/rg552-wifi.service
 
 mkdir -p %buildroot%_presetdir
 install -m 0644 20-rg552-hardware.preset %buildroot%_presetdir/
@@ -41,12 +37,15 @@ install -m 0644 20-rg552-hardware.preset %buildroot%_presetdir/
 %preun_service rg552-wifi
 
 %files
-%_bindir/*
-%_unitdir/*.service
+%_bindir/rg552-wifi
+%_unitdir/rg552-wifi.service
 # %%_udevrulesdir/*.rules
 %_presetdir/20-rg552-hardware.preset
 
 %changelog
+* Fri Nov 20 2026 Artyom Bystrov <arbars@altlinux.org> 0.3-alt1
+- Remove fan control
+
 * Sat Dec 07 2024 Oleg Shchavelev <oleg@altlinux.org> 0.2-alt1
 - NMU: add support of fan speed control by GUI plugin in phosh-mobile-settings,
   see https://github.com/Maks1mS/rg552-hw-control (thx to Maks1mS)
