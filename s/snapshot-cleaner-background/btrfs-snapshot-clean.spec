@@ -1,5 +1,5 @@
 Name: snapshot-cleaner-background
-Version: 0.1.1
+Version: 0.1.2
 Release: alt1
 Summary: Cleanup old on-demand Timeshift btrfs snapshots
 License: MIT
@@ -26,30 +26,23 @@ install -D -m 0755 bin/btrfs-snapshot-clean %buildroot%_sbindir/btrfs-snapshot-c
 install -D -m 0644 config/btrfs-snapshot-clean.conf %buildroot%_sysconfdir/sysconfig/btrfs-snapshot-clean.conf
 install -D -m 0644 systemd/btrfs-snapshot-clean.service %buildroot%_unitdir/btrfs-snapshot-clean.service
 install -D -m 0644 systemd/btrfs-snapshot-clean.timer %buildroot%_unitdir/btrfs-snapshot-clean.timer
+mkdir -p %buildroot/%_unitdir/timers.target.wants/
+ln -sr %buildroot/%_unitdir/btrfs-snapshot-clean.timer %buildroot/%_unitdir/timers.target.wants/
 
 %check
 bash tests/test_cleanup.sh
-
-%post
-if [ "$1" -eq 1 ]; then
-    systemctl enable --now btrfs-snapshot-clean.timer >/dev/null 2>&1 || :
-fi
-
-%preun
-if [ "$1" -eq 0 ]; then
-    systemctl disable --now btrfs-snapshot-clean.timer >/dev/null 2>&1 || :
-fi
-
-%postun
-systemctl daemon-reload >/dev/null 2>&1 || :
 
 %files
 %_sbindir/btrfs-snapshot-clean
 %config(noreplace) %_sysconfdir/sysconfig/btrfs-snapshot-clean.conf
 %_unitdir/btrfs-snapshot-clean.service
 %_unitdir/btrfs-snapshot-clean.timer
+%_unitdir/timers.target.wants/btrfs-snapshot-clean.timer
 
 %changelog
+* Mon Dec 28 2026 Daniil-Viktor Ratkin <krf10@altlinux.org> 0.1.2-alt1
+- update install
+
 * Tue Oct 27 2026 Daniil-Viktor Ratkin <krf10@altlinux.org> 0.1.1-alt1
 - clean up snapshots created only by packagekit
 
