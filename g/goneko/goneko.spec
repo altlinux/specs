@@ -3,7 +3,7 @@
 %global import_path crg.eti.br/go/neko
 
 Name: goneko
-Version: 0.1.50
+Version: 0.1.54
 Release: alt1
 
 Summary: A cross-platform open-source animated cursor-chasing cat
@@ -39,7 +39,7 @@ export IMPORT_PATH="%import_path"
 export GOPATH="$BUILDDIR:%go_path"
 %golang_prepare
 cd "$BUILDDIR/src/$IMPORT_PATH"
-%golang_build .
+%golang_build ./cmd/neko
 
 %install
 export BUILDDIR="$PWD/.build"
@@ -54,6 +54,9 @@ mv %buildroot%_bindir/{neko,%name}
 %_bindir/%name
 
 %changelog
+* Mon Dec 21 2026 Artem Krasovskiy <aibure@altlinux.org> 0.1.54-alt1
+- Updated to 0.1.54.
+
 * Fri Nov 13 2026 Artem Krasovskiy <aibure@altlinux.org> 0.1.50-alt1
 - Updated to 0.1.50.
 
