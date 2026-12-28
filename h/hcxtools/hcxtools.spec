@@ -1,7 +1,7 @@
 %define _unpackaged_files_terminate_build 1
 
 Name: hcxtools
-Version: 8.0.0
+Version: 8.1.1
 Release: alt1
 
 Summary: Tools to convert packets from capture files to hash files
@@ -36,6 +36,9 @@ for use with Hashcat or John the Ripper.
 %doc README.md license.txt changelog
 
 %changelog
+* Mon Dec 21 2026 Artem Krasovskiy <aibure@altlinux.org> 8.1.1-alt1
+- New version 8.1.1.
+
 * Wed Oct 28 2026 Artem Krasovskiy <aibure@altlinux.org> 8.0.0-alt1
 - New version 8.0.0.
 
