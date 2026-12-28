@@ -2,7 +2,7 @@
 %def_with check
 
 Name: fulcio
-Version: 1.10.0
+Version: 1.10.2
 Release: alt1
 
 Summary: Sigstore OIDC PKI
@@ -92,6 +92,9 @@ done
 %_datadir/fish/vendor_completions.d/certificate-maker.fish
 
 %changelog
+* Mon Dec 28 2026 Egor Ignatov <egori@altlinux.org> 1.10.2-alt1
+- New version 1.10.2.
+
 * Sun Nov 15 2026 Egor Ignatov <egori@altlinux.org> 1.10.0-alt1
 - New version 1.10.0.
 
