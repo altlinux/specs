@@ -3,7 +3,7 @@
 %define _unpackaged_files_terminate_build 1
 
 Name: alterator-service-nextcloud
-Version: 0.3
+Version: 0.3.1
 Release: alt1
 
 Summary: Alterator service backend for rootless Nextcloud containers
@@ -18,6 +18,7 @@ Source1: %pyproject_deps_config_name
 BuildRequires(pre): rpm-macros-alterator
 BuildRequires(pre): rpm-build-pyproject
 BuildRequires: python3-module-tomlkit
+BuildRequires: alterator-entry
 %pyproject_runtimedeps_metadata
 %pyproject_builddeps_build
 
@@ -26,7 +27,7 @@ Requires: alterator-manager
 Requires: alterator-module-executor
 Requires: alterator-interface-service >= 0.3
 Requires: alterator-backend-images
-Requires: alterator-service-nextcloud-quadlet
+Requires: alterator-service-nextcloud-quadlet >= 0.3
 Requires: python3-base
 Requires: podman >= 5
 Requires: systemd
@@ -60,6 +61,9 @@ install -p -m 0644 -D alterator/service-nextcloud.service \
 install -p -m 0644 -D alterator/service-nextcloud.backend \
     %buildroot%_datadir/alterator/backends/service-nextcloud.backend
 
+%check
+find ./alterator/ -type f -exec alterator-entry validate {} \+
+
 %files
 %alterator_service_libexecdir/alterator-service-nextcloud
 %_datadir/alterator/services/service-nextcloud.service
@@ -70,6 +74,9 @@ install -p -m 0644 -D alterator/service-nextcloud.backend \
 %python3_sitelibdir/%{pyproject_distinfo %module_name}
 
 %changelog
+* Fri Dec 25 2026 Evgenii Sozonov <arzdez@altlinux.org> 0.3.1-alt1
+- Add password to required parameters
+
 * Thu Dec 24 2026 Evgenii Sozonov <arzdez@altlinux.org> 0.3-alt1
 - Use the Nextcloud image from ALT Registry
 

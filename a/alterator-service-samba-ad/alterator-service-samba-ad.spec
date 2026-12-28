@@ -4,7 +4,7 @@
 %define schema_name service_samba_ad.schema.json
 Name: alterator-service-samba-ad
 Version: 0.8.7
-Release: alt1
+Release: alt2
 
 Summary: Service for Samba AD management
 License: GPLv3
@@ -29,8 +29,8 @@ Requires: alterator-entry >= 0.4.8
 Requires: task-samba-dc
 Requires: task-auth-ad-winbind
 Requires: gpupdate
-Requires: diag-domain-controller >= 0.5.1-alt1
-Requires: alterator-service-chrony >= 0.4-alt1
+Requires: diag-domain-controller >= 0.6-alt1
+Requires: alterator-service-chrony >= 0.6-alt1
 Requires: samba-extension-laps-v2-schema >= 0.2-alt1
 %description
 Service for Samba AD management.
@@ -93,6 +93,9 @@ find ./alterator/ -type f -exec alterator-entry validate {} \+
 %python3_sitelibdir/%{pyproject_distinfo %module_name}
 
 %changelog
+* Fri Dec 25 2026 Evgenii Sozonov <arzdez@altlinux.org> 0.8.7-alt2
+- Fix requires
+
 * Thu Dec 24 2026 Evgenii Sozonov <arzdez@altlinux.org> 0.8.7-alt1
 - Fix Configure fields and make DC client mode explicit
 - Hide LAPSv2 setup once the schema is ready
