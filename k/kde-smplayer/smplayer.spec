@@ -7,7 +7,7 @@
 %define XDE KDE
 %define xapp %nil
 Name: %xde-%rname
-Version: 25.6.0.10369
+Version: 26.8.29
 Release: alt1
 
 %define qt_bin_dir %_qt6_bindir
@@ -130,6 +130,7 @@ export QMAKE=%qt_qmake
 
 
 %install
+export CFLAGS_EXTRA="-Wno-error=unused-but-set-variable"
 %make DESTDIR=%buildroot install
 
 # renames
@@ -180,6 +181,9 @@ done
 
 
 %changelog
+* Mon Dec 28 2026 Sergey V Turchin <zerg@altlinux.org> 26.8.29-alt1
+- new version
+
 * Tue Nov 25 2025 Sergey V Turchin <zerg@altlinux.org> 25.6.0.10369-alt1
 - build Qt6 version
 
