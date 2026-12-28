@@ -2,7 +2,7 @@
 %define import_path honnef.co/go/tools
 
 Name: staticcheck
-Version: 0.8.1
+Version: 0.8.2
 Release: alt1
 
 Summary: The advanced Go linter
@@ -48,6 +48,9 @@ export IGNORE_SOURCES=1
 %_bindir/%name
 
 %changelog
+* Mon Dec 21 2026 Artem Krasovskiy <aibure@altlinux.org> 0.8.2-alt1
+- updated from 0.8.1 to 0.8.2
+
 * Wed Sep 23 2026 Artem Krasovskiy <aibure@altlinux.org> 0.8.1-alt1
 - updated from 0.7.0 to 0.8.1
 
