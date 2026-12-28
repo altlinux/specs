@@ -1,11 +1,11 @@
 Name: kernel-image-rockchip64
 Release: alt1
-%define kernel_src_version	6.18
-%define kernel_base_version	6.18
-%define kernel_sublevel	.70
+%define kernel_src_version	7.3
+%define kernel_base_version	7.3
+%define kernel_sublevel	.11
 %define kernel_extra_version	%nil
 %define kversion	%kernel_base_version%kernel_sublevel%kernel_extra_version
-%define kernel_latest	latest
+%define kernel_latest	mainline
 Version: %kversion
 
 %define krelease	%release
@@ -39,226 +39,350 @@ Packager: Kernel Maintainers Team <kernel@packages.altlinux.org>
 Patch0: %name-%version-%release.patch
 # Armbian patches
 Patch0001: 0001-Import-DTS-from-Armbian.patch
-Patch0002: add-board-helios64.patch
-Patch0003: board-bobcat-29x-net-phy-motorcomm-add-YT8512B-support.patch
-Patch0004: board-firefly-rk3399-dts.patch
-Patch0005: board-helios64-dts-fix-stability-issues.patch
-Patch0006: board-helios64-remove-pcie-ep-gpios.patch
-Patch0007: board-nanopc-t4-add-typec-dp.patch
-Patch0008: board-nanopi-m4v2-dts-add-sound-card.patch
-Patch0009: board-nanopi-m5-add-wifi-bt-ufs-and-misc.patch
-Patch0010: board-nanopi-m5-enable-hdmi-sound.patch
-Patch0011: board-nanopi-r2c-plus.patch
-Patch0012: board-nanopi-r2s.patch
-Patch0013: board-nanopi-r3s-fix-leds.patch
-Patch0014: board-nanopi-r4s-pwmfan.patch
-Patch0015: board-nanopi-zero2-enable-pcie.patch
-Patch0016: board-odroidm1-add-nodes-for-i2c-pwm-uart-spi.patch
-Patch0017: board-odroidm2-enable-hdmi-audio.patch
-Patch0018: board-odroidm2-fix-for-ethernet.patch
-Patch0019: board-odroidm2-fix-usbc-in-otg-mode.patch
-Patch0020: board-odroidm2-support-for-vu8s-panel.patch
-Patch0021: board-odroidvu8m-panel.patch
-Patch0022: board-orangepi3b-add-uwe5622-wifi-bt-nodes.patch
-Patch0023: board-orangepi5plus-fix-hym8563-irq-pin.patch
-Patch0024: board-orangepi5pro-net-phy-motorcomm-Support-YT8531S-PHY-in-YT6801-Ethe.patch
-Patch0025: board-orangepi5pro-net-stmmac-Add-generic-suspend-resume-helper-for-PCI.patch
-Patch0026: board-orangepi5pro-net-stmmac-Add-glue-driver-for-Motorcomm-YT6801-ethe.patch
-Patch0027: board-orangepi5pro-net-stmmac-dwmac-motorcomm-Fix-compilation-errors-an.patch
-Patch0028: board-orangepi5pro-net-stmmac-dwmac-motorcomm-fix-eFUSE-MAC-Address-Rea.patch
-Patch0029: board-orangepi5-sata-supply.patch
-Patch0030: board-orangepi5-sd-drop-sdr104.patch
-Patch0031: board-orangepi-r1-plus.patch
-Patch0032: board-orangepi-rk3399-pcie.patch
-Patch0033: board-pbp-add-dp-alt-mode.patch
-Patch0034: board-radxa-e25-sdmmc0-fix.patch
-Patch0035: board-radxa-e25-usb3-and-emmc-fix.patch
-Patch0036: board-rk3328-roc-cc-dts-enable-dmc.patch
-Patch0037: board-rk3328-roc-cc-dts-ram-profile.patch
-Patch0038: board-rk3328-roc-pc-dts-ram-profile.patch
-Patch0039: board-rk3328-roc-pc.patch
-Patch0040: board-rock3a-0001-emmc-sfc.patch
-Patch0041: board-rock3a-0002-usb3.patch
-Patch0042: board-rock3a-0003-add-gpio-names.patch
-Patch0043: board-rock5c-add-gpio-names.patch
-Patch0044: board-rock64-mail-supply.patch
-Patch0045: board-rockpi3-enable-dmc.patch
-Patch0046: board-rockpi4-0003-arm64-dts-pcie.patch
-Patch0047: board-rockpi-4a-cap-spi-nor-frequency.patch
-Patch0048: board-rockpi-4b-cap-spi-nor-frequency.patch
-Patch0049: board-rockpi-4c-cap-spi-nor-frequency.patch
-Patch0050: board-rockpi4-gmac-describe-phy.patch
-Patch0051: board-rockpi4-sound-dit-disabled-by-default.patch
-Patch0052: board-rockpis-dts-fixes.patch
-Patch0053: board-rockpro64-0001-Add-pcie-bus-scan-delay.patch
-Patch0054: board-rockpro64-change-rx_delay-for-gmac.patch
-Patch0055: board-rockpro64-fix-emmc.patch
-Patch0056: board-rockpro64-fix-spi1-flash-speed.patch
-Patch0057: board-rockpro64-work-led-heartbeat.patch
-Patch0058: board-rocks0.patch
-Patch0059: board-sakurapi-rk3308b-fix-vop-panel.patch
-Patch0060: board-sakurapi-rk3308b-fix-wlan-broken.patch
-Patch0061: board-sakurapi-rk3308b-spidev.patch
-Patch0062: board-station-m2.patch
-Patch0063: board-station-p2.patch
-Patch0064: drv-bluetooth-hci-sprd-broken-park-link-quirk-v6.16-plus.patch
-Patch0065: drv-spi-spidev-remove-warnings.patch
-Patch0066: general-add-hdmi-mks-ips50-resolutions.patch
-Patch0067: general-add-miniDP-dt-doc.patch
-Patch0068: general-add-miniDP-virtual-extcon.patch
-Patch0069: general-add-overlay-compilation-support.patch
-Patch0070: general-add-overlay-configfs.patch
-Patch0071: general-add-panel-simple-dsi.patch
-Patch0072: general-add-xtx-spi-nor-chips.patch
-Patch0073: general-ASoC-codecs-es8328-allow-sharing-LRCK-for-microphone.patch
-Patch0074: general-can-4-rockchip_canfd-prevent-TX-stall-on-echo-skb-fail.patch
-Patch0075: general-can-5-rockchip_canfd-retry-the-outstanding-TX-buffer.patch
-Patch0076: general-can-6-rockchip_canfd-serialize-TX-state-and-command-wr.patch
-Patch0077: general-cryptov1-trng.patch
-Patch0078: general-disable-mtu-validation.patch
-Patch0079: general-driver-tm16xx-led-driver.patch
-Patch0080: general-drm-panel-add-yixian-yx0345-panel.patch
-Patch0081: general-drm-rockchip-Set-dma-mask-to-64-bit.patch
-Patch0082: general-dw-hdmi-qp-error2info-logging-k618.patch
-Patch0083: general-dw-wdt-1-deassert-reset-before-register-access.patch
-Patch0084: general-dw-wdt-2-check-reset-deassert-error.patch
-Patch0085: general-dw-wdt-3-use-devm-reset-control-deasserted.patch
-Patch0086: general-dw-wdt-4-hold-reset-across-suspend.patch
-Patch0087: general-dw-wdt-5-clean-up-resume-error-paths.patch
-Patch0088: general-dw-wdt-6-keep-reset-deasserted-on-failed-resume.patch
-Patch0089: general-dw-wdt-7-fail-suspend-if-reset-assert-fails.patch
-Patch0090: general-fix-es8316-kernel-panic.patch
-Patch0091: general-fix-mmc-signal-voltage-before-reboot.patch
-Patch0092: general-fortify-disable-colored-diagnostics-in-test_fortify.patch
-Patch0093: general-hdmi-clock-fixes.patch
-Patch0094: general-increase-spdif-dma-burst.patch
-Patch0095: general-increasing_DMA_block_memory_allocation_to_2048.patch
-Patch0096: general-pl330-01-fix-periodic-transfers.patch
-Patch0097: general-pl330-02-add-support-for-interleaved-transfers.patch
-Patch0098: general-pl330-04-bigger-mcode-buffer.patch
-Patch0099: general-pl330-05-fix-unbalanced-power-down.patch
-Patch0100: general-pl330-06-fix-buffer-underruns.patch
-Patch0101: general-pmdomain-rockchip-put-only-the-clocks-that-were-got.patch
-Patch0102: general-pm-runtime-01-stop-checking-barrier-return.patch
-Patch0103: general-pm-runtime-02-make-barrier-return-void.patch
-Patch0104: general-pm-runtime-03-allow-resume-retry.patch
-Patch0105: general-possibility-of-disabling-rk808-rtc.patch
-Patch0106: general-rk3328-dtsi-trb-ent-quirk.patch
-Patch0107: general-rk3588-i2s-mclk-output-gate-1-bindings.patch
-Patch0108: general-rk3588-i2s-mclk-output-gate-2-allow-grf-type-sys.patch
-Patch0109: general-rk3588-i2s-mclk-output-gate-3-grf-header.patch
-Patch0110: general-rk3588-i2s-mclk-output-gate-4-gate-grf-clocks.patch
-Patch0111: general-rk3588-i2s-mclk-output-gate-5-ignore-unused.patch
-Patch0112: general-rk808-configurable-switch-voltage-steps.patch
-Patch0113: general-rockchip-overlays.patch
-Patch0114: general-rt5651-add-mclk.patch
-Patch0115: general-st7796-driver.patch
-Patch0116: general-v4l2-iep-driver.patch
-Patch0117: general-workaround-broadcom-bt-serdev.patch
-Patch0118: HACK-Ignore-SError-to-enable-rk3399-PCIe-bus-enumera.patch
-Patch0119: iommu-rockchip-drop-global-rk-ops-per-device-ops.patch
-Patch0120: kernel-6.8-tools-cgroup-makefile.patch
-Patch0121: media-0001-Add-rkvdec-Support-v5.patch
-Patch0122: media-0002-media-rkvdec-remove-vb2_is_busy-check-in-rkvdec_s_ct.patch
-Patch0123: media-0002-v4l2-core-Initialize-h264-frame_mbs_only_flag-.patch
-Patch0124: media-0003-rk3568-disable-hantro-h264.patch
-Patch0125: media-0007-add-verisilicon-AV1-iommu-driver.patch
-Patch0126: media-0010-rk3588-rkvdec-vp9-vdpu381.patch
-Patch0127: mmc-sdio-skip-cmd11-voltage-switch-when-already-1v8.patch
-Patch0128: net-ethernet-realtek-add-r8169-LED-configuration-from-OF.patch
-Patch0129: net-phy-realtek-add-rtl8211x-LED-configuration-from-OF.patch
-Patch0130: net-usb-r8152-add-LED-configuration-from-OF.patch
-Patch0131: orangepi5-ultra-hdmirx-dts-fix.patch
-Patch0132: regulator-add-fan53200-driver.patch
-Patch0133: rk3308-0001-pinctrl-slew-mux.patch
-Patch0134: rk3308-acodec-vendor-driver.patch
-Patch0135: rk3308-add-gmac-alias.patch
-Patch0136: rk3308-add-missing-i2s-controllers.patch
-Patch0137: rk3308-add-tsadc-driver.patch
-Patch0138: rk3308-dts-legacy-cryptov2.patch
-Patch0139: rk3308-dts-thermal-zones.patch
-Patch0140: rk3308-fix-10mbit-ethernet.patch
-Patch0141: rk3308-fix-uart-dma.patch
-Patch0142: rk3308-internal-rgb-lcdc.patch
-Patch0143: rk3308-vop-output.patch
-Patch0144: rk3328-add-dmc-driver.patch
-Patch0145: rk3328-add-rga-node.patch
-Patch0146: rk3328-dtsi-spdif.patch
-Patch0147: rk3328-dtsi-usb3-reset-properties.patch
-Patch0148: rk3328-inno-usb3phy-driver.patch
-Patch0149: rk3328-roc-cc-add-missing-nodes.patch
-Patch0150: rk3399-add-sclk-i2sout-src-clock.patch
-Patch0151: rk3399-dmc-polling-rate.patch
-Patch0152: rk3399-dts-add-watchdog-reset-line.patch
-Patch0153: rk3399-enable-dwc3-xhci-usb-trb-quirk.patch
-Patch0154: rk3399-fix-pci-phy.patch
-Patch0155: rk3399-fix-usb-phy.patch
-Patch0156: rk3399-rp64-pcie-Reimplement-rockchip-PCIe-bus-scan-delay.patch
-Patch0157: rk3399-rp64-pcie-retry-unstable-link.patch
-Patch0158: rk3399-sd-drive-level-8ma.patch
-Patch0159: rk3399-sd-pwr-pinctrl.patch
-Patch0160: rk3399-unlock-temperature.patch
-Patch0161: rk3399-usbc-notify-typec-dp-hpd-state-through-extcon.patch
-Patch0162: rk3399-usbc-phy-phy-rockchip-inno-usb2-Decrease-delay-between-po.patch
-Patch0163: rk3399-usbc-phy-rockchip-inno-usb2-More-robust-charger-detection.patch
-Patch0164: rk3399-usbc-phy-rockchip-naneng-Add-fallback-for-old-DTs.patch
-Patch0165: rk3399-usbc-Revert-usb-typec-tcpm-unregister-existing-source-cap.patch
-Patch0166: rk3399-usbc-usb-dwc3-Extend-reset-quirk-support-to-include-role-.patch
-Patch0167: rk3399-usbc-usb-dwc3-Track-the-power-state-of-usb3_generic_phy.patch
-Patch0168: rk3399-usbc-usb-typec-altmodes-displayport-Respect-DP_CAP_RECEPT.patch
-Patch0169: rk3399-usbc-usb-typec-tcpm-Fix-PD-devices-capabilities-registrat.patch
-Patch0170: rk3399-usbc-usb-typec-tcpm-Unregister-altmodes-before-registerin.patch
-Patch0171: rk3399-usbc-usb-typec-typec-extcon-Add-typec-extcon-bridge-drive.patch
-Patch0172: rk3528-01-arm64-dts-rockchip-Add-PCIe-Gen2x1-controller-for-RK.patch
-Patch0173: rk3528-02-arm64-dts-rockchip-Add-SFC-node-for-RK3528.patch
-Patch0174: rk3528-10-phy-rockchip-inno-usb2-Add-support-for-RK3528.patch
-Patch0175: rk3528-11-arm64-dts-rockchip-rk3528-Add-USB-controller-and-PHY-nodes.patch
-Patch0176: rk3528-12-arm64-dts-rockchip-nanopi-zero2-Enable-USB.patch
-Patch0177: rk3528-13-phy-rockchip-inno-usb2-fix-otg-timer-cleanup.patch
-Patch0178: rk3528-14-arm64-dts-rockchip-nanopi-zero2-fix-ethernet-phy-reset.patch
-Patch0179: rk3528-15-arm64-dts-rockchip-rock-2-enable-USB.patch
-Patch0180: rk3528-16-arm64-dts-rockchip-rock-2-power-the-Wi-Fi-module.patch
-Patch0181: rk3528-17-arm64-dts-rockchip-rock-2-run-the-SD-card-at-50-MHz.patch
-Patch0182: rk3528-18-arm64-rockchip-rk3528-add-thermal-support-backport.patch
-Patch0183: rk3528-19-arm64-dts-rockchip-rock-2a-enable-the-USB-3.0-port.patch
-Patch0184: rk3528-net-dsa-realtek-fixes-for-radxa-e24c-switch-chip.patch
-Patch0185: rk356x-add-164.82MHz-fractional-PLL-rate-for-HDMI.patch
-Patch0186: rk356x-add-51.2MHz-PLL-rate-for-HDMI.patch
-Patch0187: rk356x-add-rkvdec2-support.patch
-Patch0188: rk356x-hdmi-add-31.5MHz-PLL-rate.patch
-Patch0189: rk3576-0001-gpio-rockchip-set-input-direction-when-request-irq.patch
-Patch0190: rk3576-0002-mmc-dw_mmc-rockchip-add-v2-tuning-support.patch
-Patch0191: rk3576-0003-pmdomain-rockchip-add-always-on-support.patch
-Patch0192: rk3576-0004-dt-bindings-pwm-rockchip-rk3576-pwm.patch
-Patch0193: rk3576-0005-mfd-rockchip-add-mfpwm-driver.patch
-Patch0194: rk3576-0006-pwm-rockchip-pwmv4-driver.patch
-Patch0195: rk3576-0007-counter-rockchip-pwm-capture-driver.patch
-Patch0196: rk3576-0008-arm64-dts-rk3576-add-pwm-nodes.patch
-Patch0197: rk3576-0009-arm64-dts-rk3576-add-dma-coherent-pcie-gmac.patch
-Patch0198: rk3576-0015-asoc-rockchip-sai-keep-32-bit-slots-in-provider-mode.patch
-Patch0199: rk3588-0010-fix-clk-divisions-INLINE-REWORK.patch
-Patch0200: rk3588-0025-add-missing-op-nodes.patch
-Patch0201: rk3588-1010-arm64-dts-rock-5b-Slow-down-emmc-to-hs200.patch
-Patch0202: rk3588-1040-board-khadas-edge2-add-nodes.patch
-Patch0203: rk3588-1041-board-khadas-edge2-mcu.patch
-Patch0204: rk3588-1051-board-nanopc-t6-fan-support.patch
-Patch0205: rk3588-1052-board-nanopc-t6-fix-usb3-a.patch
-Patch0206: rk3588-1064-arm64-dts-rockchip-Add-missing-hym8563-clock-frequen.patch
-Patch0207: rk3588-1100-arm64-dts-rockchip-opi5-max-add-2nd-hdmi.patch
-Patch0208: rk3588-1101-arm64-dts-rockchip-opi5-max-add-hdmi-sound.patch
-Patch0209: rk3588-1102-arm64-dts-rockchip-opi5-compact-fix-bluetooth.patch
-Patch0210: rk3588-1200-arm64-dts-rockchip-Enable-the-NPU-on-NanoPC-T6-LTS.patch
-Patch0211: rk3588-1201-arm64-dts-rockchip-Enable-the-NPU-on-CM3588.patch
-Patch0212: rk3588-1202-arm64-dts-rockchip-Enable-the-NPU-on-Turing-RK1.patch
-Patch0213: rk3588-1210-arm64-dts-rockchip-Enable-HDMI1-and-audio-for-HDMI0and1.patch
-Patch0214: rk3588-1211-arm64-dts-rk3588s-roc-pc-Enable-HDMI-audio.patch
-Patch0215: rk3588-1212-arm64-dts-Automatic-fan-speed-and-USB-3.0-Type-A-por.patch
-Patch0216: rk3588-1213-arm64-dts-rk3588s-roc-pc-Enable-USB-type-C-port.patch
-Patch0217: rk3588-1230-can-rockchip-add-rk3588-can-support.patch
-Patch0218: rk3588-Revert-drm-rockchip-dw_hdmi_qp-remove-attach-encoder-call.patch
-Patch0219: rockchip-inno-usb2-keep-peripheral-phy-active-on-dcp.patch
-Patch0220: temporary-workaround-dma-reset.patch
-Patch0221: wifi-4003-add-bcm43342-chip.patch
+Patch0002: 912-usb-typec-tcpm-fusb302-drain-rx-fifo-on-tx_success-gcrcsent.patch
+Patch0003: 913-debug-tcpm-fusb302.patch
+Patch0004: 914-phy-rockchip-naneng-combphy-fix-rk3588-pipe_con1_for_sata-offset.patch
+Patch0005: board-armsom-cm5-io-01-typec-vbus.patch
+Patch0006: board-armsom-cm5-io-02-npu.patch
+Patch0007: board-armsom-cm5-io-03-bluetooth.patch
+Patch0008: board-armsom-sige5-npu.patch
+Patch0009: board-bobcat-29x-net-phy-motorcomm-add-YT8512B-support.patch
+Patch0010: board-firefly-rk3399-dts.patch
+Patch0011: board-gameforce-ace-0001-input-joystick-add-Gameforce-Ace-joypad-driver.patch
+Patch0012: board-gameforce-ace-0002-dts.patch
+Patch0013: board-gameforce-ace-0003-input-joystick-gameforce-joypad-fixes.patch
+Patch0014: board-h96-max-v58-01-rtc-alarm-irq.patch
+Patch0015: board-h96-max-v58-02-reboot-to-maskrom.patch
+Patch0016: board-h96-max-v58-03-wlan-pcie-supply.patch
+Patch0017: board-h96-max-v58-hdmi-01-ddc.patch
+Patch0018: board-h96-max-v58-hdmi-02-audio.patch
+Patch0019: board-h96-max-v58-ir-01-media-rc-keymap.patch
+Patch0020: board-h96-max-v58-ir-02-dt-bindings-rc.patch
+Patch0021: board-h96-max-v58-ir-03-dts-select-handset.patch
+Patch0022: board-h96-max-v58-npu.patch
+Patch0023: board-h96-max-v58-panel.patch
+Patch0024: board-helios64-01-buttons.patch
+Patch0025: board-helios64-02-fan-tach-pinctrl.patch
+Patch0026: board-helios64-03-beeper.patch
+Patch0027: board-helios64-04-usb-hub-labels.patch
+Patch0028: board-helios64-05-leds-front-panel.patch
+Patch0029: board-helios64-06-leds-system.patch
+Patch0030: board-helios64-07-leds-power-pwm.patch
+Patch0031: board-helios64-08-gpu.patch
+Patch0032: board-helios64-09-emmc-hs400es.patch
+Patch0033: board-helios64-11-usb-host0.patch
+Patch0034: board-helios64-13-gpio-expander.patch
+Patch0035: board-helios64-14-charger.patch
+Patch0036: board-helios64-15-fan-node-names.patch
+Patch0037: board-helios64-16-fan-cooling-cells.patch
+Patch0038: board-helios64-17-cpufreq-all-opps.patch
+Patch0039: board-helios64-18-power-tree.patch
+Patch0040: board-helios64-19-unused-regulators.patch
+Patch0041: board-helios64-20-vdd-center-log.patch
+Patch0042: board-helios64-21-vdd-cpu-b.patch
+Patch0043: board-helios64-23-pcie-pwr-en-name.patch
+Patch0044: board-helios64-25-sdmmc-sdr104.patch
+Patch0045: board-helios64-26-sdmmc-power-pin.patch
+Patch0046: board-helios64-27-typec-dp.patch
+Patch0047: board-helios64-28-hdmi-dp-sound.patch
+Patch0048: board-helios64-29-i2c7-i2c8.patch
+Patch0049: board-helios64-30-uart0.patch
+Patch0050: board-helios64-31-rk808-buck-steps.patch
+Patch0051: board-helios64-32-phy-wol.patch
+Patch0052: board-helios64-33-pcie-no-ep-gpios.patch
+Patch0053: board-lckfb-tspi-3m-01-onboard-hardware.patch
+Patch0054: board-nanopc-t4-add-typec-dp.patch
+Patch0055: board-nanopi-m4v2-dts-add-sound-card.patch
+Patch0056: board-nanopi-m5-add-wifi-bt-and-misc.patch
+Patch0057: board-nanopi-m5-npu.patch
+Patch0058: board-nanopi-r2c-plus.patch
+Patch0059: board-nanopi-r2s.patch
+Patch0060: board-nanopi-r3s-fix-leds.patch
+Patch0061: board-nanopi-r3s-fix-missing-ethernet1-alias.patch
+Patch0062: board-nanopi-r4s-pwmfan.patch
+Patch0063: board-nanopi-zero2-enable-pcie.patch
+Patch0064: board-odroidm1-add-nodes-for-i2c-pwm-uart-spi.patch
+Patch0065: board-odroidm1-change-ethernet-TXD-timing-delay-value.patch
+Patch0066: board-odroidm1-sd-uhs-sdr104.patch
+Patch0067: board-odroidm2-enable-hdmi-audio.patch
+Patch0068: board-odroidm2-fix-for-ethernet.patch
+Patch0069: board-odroidm2-fix-usbc-in-otg-mode.patch
+Patch0070: board-odroidm2-support-for-vu8s-panel.patch
+Patch0071: board-odroidvu8m-panel.patch
+Patch0072: board-orangepi3b-0001-add-uwe5622-wifi-bt-nodes.patch
+Patch0073: board-orangepi3b-0002-specify-target-supply-for-sata2.patch
+Patch0074: board-orangepi-5-es8388-route-mclk-to-io.patch
+Patch0075: board-orangepi5plus-fix-hym8563-irq-pin.patch
+Patch0076: board-orangepi5-sata-supply.patch
+Patch0077: board-orangepi5-sd-drop-sdr104.patch
+Patch0078: board-orangepi-r1-plus.patch
+Patch0079: board-orangepi-rk3399-pcie.patch
+Patch0080: board-pbp-add-dp-alt-mode.patch
+Patch0081: board-radxa-e20c-rtc.patch
+Patch0082: board-radxa-e20c-tsadc.patch
+Patch0083: board-radxa-e20c-wan-jack-leds.patch
+Patch0084: board-radxa-e25-sdmmc0-fix.patch
+Patch0085: board-radxa-e25-usb3-and-emmc-fix.patch
+Patch0086: board-rgds-01-asoc-aw87391.patch
+Patch0087: board-rgds-03-goodix-no-cfg-from-disk.patch
+Patch0088: board-rgds-04-usb-otg-dual-role.patch
+Patch0089: board-rk3328-roc-cc-dts-enable-dmc.patch
+Patch0090: board-rk3328-roc-cc-dts-ram-profile.patch
+Patch0091: board-rk3328-roc-pc-dts-ram-profile.patch
+Patch0092: board-rk3328-roc-pc.patch
+Patch0093: board-rock-2-enable-ohci-tsadc-and-wifi-power.patch
+Patch0094: board-rock-2f-enable-pcie.patch
+Patch0095: board-rock3a-0001-emmc-sfc.patch
+Patch0096: board-rock3a-0002-usb3.patch
+Patch0097: board-rock3a-0003-add-gpio-names.patch
+Patch0098: board-rock5c-add-gpio-names.patch
+Patch0099: board-rockpi3-enable-dmc.patch
+Patch0100: board-rockpi4-0003-arm64-dts-pcie.patch
+Patch0101: board-rockpi-4a-cap-spi-nor-frequency.patch
+Patch0102: board-rockpi-4b-cap-spi-nor-frequency.patch
+Patch0103: board-rockpi-4c-cap-spi-nor-frequency.patch
+Patch0104: board-rockpi4-gmac-describe-phy.patch
+Patch0105: board-rockpi4-sd-uhs.patch
+Patch0106: board-rockpi4-sound-dit-disabled-by-default.patch
+Patch0107: board-rockpis-dts-fixes.patch
+Patch0108: board-rockpro64-0001-Add-pcie-bus-scan-delay.patch
+Patch0109: board-rockpro64-change-rx_delay-for-gmac.patch
+Patch0110: board-rockpro64-fix-emmc.patch
+Patch0111: board-rockpro64-fix-spi1-flash-speed.patch
+Patch0112: board-rockpro64-work-led-heartbeat.patch
+Patch0113: board-rocks0.patch
+#Patch0114: board-sakurapi-rk3308b-fix-vop-panel.patch
+#Patch0115: board-sakurapi-rk3308b-fix-wlan-broken.patch
+#Patch0116: board-sakurapi-rk3308b-spidev.patch
+Patch0117: board-station-m2.patch
+Patch0118: board-station-p2.patch
+Patch0119: board-youyeetoo-yy3588-01-led-colors.patch
+Patch0120: board-youyeetoo-yy3588-02-pd-supplies.patch
+Patch0121: board-youyeetoo-yy3588-03-codec-mclk-gate.patch
+Patch0122: drv-spi-spidev-remove-warnings.patch
+Patch0123: general-add-hdmi-mks-ips50-resolutions.patch
+Patch0124: general-add-miniDP-dt-doc.patch
+Patch0125: general-add-miniDP-virtual-extcon.patch
+Patch0126: general-add-overlay-compilation-support.patch
+Patch0127: general-add-overlay-configfs.patch
+Patch0128: general-add-xtx-spi-nor-chips.patch
+Patch0129: general-ASoC-codecs-es8328-allow-sharing-LRCK-for-microphone.patch
+Patch0130: general-auxdisplay-add-a-driver-for-Vinka-VK2C21-Segment-LCD.patch
+Patch0131: general-backlight-add-gp7101-i2c-pwm-driver.patch
+Patch0132: general-can-4-rockchip_canfd-prevent-TX-stall-on-echo-skb-fail.patch
+Patch0133: general-can-5-rockchip_canfd-retry-the-outstanding-TX-buffer.patch
+Patch0134: general-can-6-rockchip_canfd-serialize-TX-state-and-command-wr.patch
+Patch0135: general-cryptov1-trng.patch
+Patch0136: general-disable-mtu-validation.patch
+Patch0137: general-driver-tm16xx-led-driver.patch
+Patch0138: general-drm-panel-add-rocknix-generic-dsi.patch
+Patch0139: general-drm-panel-add-yixian-yx0345-panel.patch
+Patch0140: general-drm-rockchip-Set-dma-mask-to-64-bit.patch
+Patch0141: general-drv-net-phy-Add-maxio-phys-driver.patch
+Patch0142: general-dw-hdmi-qp-error2info-logging-k7.patch
+Patch0143: general-dw-wdt-1-deassert-reset-before-register-access.patch
+Patch0144: general-dw-wdt-2-check-reset-deassert-error.patch
+Patch0145: general-dw-wdt-3-use-devm-reset-control-deasserted.patch
+Patch0146: general-dw-wdt-6-keep-reset-deasserted-on-failed-resume.patch
+Patch0147: general-fix-es8316-kernel-panic.patch
+Patch0148: general-fix-mmc-signal-voltage-before-reboot.patch
+Patch0149: general-fortify-disable-colored-diagnostics-in-test_fortify.patch
+Patch0150: general-hdmi-clock-fixes.patch
+Patch0151: general-increase-spdif-dma-burst.patch
+Patch0152: general-increasing_DMA_block_memory_allocation_to_2048.patch
+Patch0153: general-input-add-spi-mcu-joypad-01-options.patch
+Patch0154: general-input-add-spi-mcu-joypad-02-core.patch
+Patch0155: general-input-add-spi-mcu-joypad-03-input.patch
+Patch0156: general-input-add-spi-mcu-joypad-04-leds.patch
+Patch0157: general-input-rmi4-reset-gpio.patch
+Patch0158: general-pl330-01-fix-periodic-transfers.patch
+Patch0159: general-pl330-02-add-support-for-interleaved-transfers.patch
+Patch0160: general-pl330-04-bigger-mcode-buffer.patch
+Patch0161: general-pl330-05-fix-unbalanced-power-down.patch
+Patch0162: general-pl330-06-fix-buffer-underruns.patch
+Patch0163: general-pmdomain-rockchip-put-only-the-clocks-that-were-got.patch
+Patch0164: general-possibility-of-disabling-rk808-rtc.patch
+Patch0165: general-power-supply-add-cw221x.patch
+Patch0166: general-power-supply-rk817-charger-Configure-USB-input-limit.patch
+Patch0167: general-power-supply-sgm41542-enable-charging-on-vbus-attach.patch
+Patch0168: general-rk3328-dtsi-trb-ent-quirk.patch
+Patch0169: general-rk808-configurable-switch-voltage-steps.patch
+Patch0170: general-rockchip-overlays.patch
+Patch0171: general-rt5651-add-mclk.patch
+Patch0172: general-st7796-driver.patch
+Patch0173: general-usb-typec-rt1711h-add-husb311.patch
+Patch0174: general-v4l2-iep-driver.patch
+Patch0175: general-workaround-broadcom-bt-serdev.patch
+Patch0176: HACK-Ignore-SError-to-enable-rk3399-PCIe-bus-enumera.patch
+Patch0177: kernel-6.8-tools-cgroup-makefile.patch
+Patch0178: media-0002-media-rkvdec-remove-vb2_is_busy-check-in-rkvdec_s_ct.patch
+Patch0179: media-0003-rk3568-disable-hantro-h264.patch
+Patch0180: media-0010-rk3588-rkvdec-vp9-vdpu381.patch
+Patch0181: media-0011-media-rkvdec-leave-the-clocks-to-runtime-PM.patch
+Patch0182: mmc-sdio-skip-cmd11-voltage-switch-when-already-1v8.patch
+Patch0183: net-ethernet-realtek-add-r8169-LED-configuration-from-OF.patch
+Patch0184: net-phy-realtek-add-rtl8211x-LED-configuration-from-OF.patch
+Patch0185: net-stmmac-dwmac-rk-keep-gmac-powered-for-phy-wol.patch
+Patch0186: net-usb-r8152-add-LED-configuration-from-OF.patch
+Patch0187: orangepi5-ultra-hdmirx-dts-fix.patch
+Patch0188: regulator-add-fan53200-driver.patch
+Patch0189: rk3308-0001-pinctrl-slew-mux.patch
+Patch0190: rk3308-acodec-vendor-driver.patch
+Patch0191: rk3308-add-gmac-alias.patch
+Patch0192: rk3308-add-missing-i2s-controllers.patch
+Patch0193: rk3308-add-tsadc-driver.patch
+Patch0194: rk3308-dts-legacy-cryptov2.patch
+Patch0195: rk3308-dts-thermal-zones.patch
+Patch0196: rk3308-fix-10mbit-ethernet.patch
+Patch0197: rk3308-fix-uart-dma.patch
+Patch0198: rk3308-internal-rgb-lcdc.patch
+Patch0199: rk3308-vop-output.patch
+Patch0200: rk3328-add-dmc-driver.patch
+Patch0201: rk3328-add-rga-node.patch
+Patch0202: rk3328-dtsi-spdif.patch
+Patch0203: rk3328-dtsi-usb3-reset-properties.patch
+Patch0204: rk3328-inno-usb3phy-driver.patch
+Patch0205: rk3328-roc-cc-add-missing-nodes.patch
+Patch0206: rk3399-add-sclk-i2sout-src-clock.patch
+Patch0207: rk3399-dmc-polling-rate.patch
+Patch0208: rk3399-drm-panfrost-gate-the-gpu-clocks-in-runtime-suspend.patch
+Patch0209: rk3399-dts-add-watchdog-reset-line.patch
+Patch0210: rk3399-enable-dwc3-xhci-usb-trb-quirk.patch
+Patch0211: rk3399-fix-pci-phy.patch
+Patch0212: rk3399-fix-usb-phy.patch
+Patch0213: rk3399-pcie-rockchip-host-async-probe.patch
+Patch0214: rk3399-rp64-pcie-Reimplement-rockchip-PCIe-bus-scan-delay.patch
+Patch0215: rk3399-rp64-pcie-retry-unstable-link.patch
+Patch0216: rk3399-sd-drive-level-8ma.patch
+Patch0217: rk3399-sd-pwr-pinctrl.patch
+Patch0218: rk3399-unlock-temperature.patch
+Patch0219: rk3399-usbc-notify-typec-dp-hpd-state-through-extcon.patch
+Patch0220: rk3399-usbc-phy-phy-rockchip-inno-usb2-Decrease-delay-between-po.patch
+Patch0221: rk3399-usbc-phy-rockchip-inno-usb2-More-robust-charger-detection.patch
+Patch0222: rk3399-usbc-phy-rockchip-naneng-Add-fallback-for-old-DTs.patch
+Patch0223: rk3399-usbc-Revert-usb-typec-tcpm-unregister-existing-source-cap.patch
+Patch0224: rk3399-usbc-usb-dwc3-Extend-reset-quirk-support-to-include-role-.patch
+Patch0225: rk3399-usbc-usb-dwc3-Track-the-power-state-of-usb3_generic_phy.patch
+Patch0226: rk3399-usbc-usb-typec-tcpm-Fix-PD-devices-capabilities-registrat.patch
+Patch0227: rk3399-usbc-usb-typec-typec-extcon-Add-typec-extcon-bridge-drive.patch
+Patch0228: rk3528-02-arm64-dts-rockchip-Add-SFC-node-for-RK3528.patch
+Patch0229: rk3528-13-phy-rockchip-inno-usb2-fix-otg-timer-cleanup.patch
+Patch0230: rk3528-14-arm64-dts-rockchip-nanopi-zero2-fix-ethernet-phy-reset.patch
+Patch0231: rk3528-17-arm64-dts-rockchip-rock-2-run-the-SD-card-at-50-MHz.patch
+Patch0232: rk3528-net-dsa-realtek-fixes-for-radxa-e24c-switch-chip.patch
+Patch0233: rk3528-pmdomain-rockchip-fixes-for-working-usb-rk3528.patch
+Patch0234: rk3528-thermal.patch
+Patch0235: rk3562-0001-arm64-dts-rockchip-Add-RNG-node-for-RK3562.patch
+Patch0236: rk3562-0002-arm64-dts-rockchip-add-USB3.0-and-USB2.0-nodes-for-R.patch
+Patch0237: rk3562-0003-soc-rockchip-add-Clock-Subunit-CSU-driver.patch
+Patch0238: rk3562-0004-arm64-dts-rockchip-add-RK3562-CSU-node.patch
+Patch0239: rk3562-0005-net-stmmac-dwmac-rk-add-RK3562-GMAC-support.patch
+Patch0240: rk3562-0006-arm64-dts-rockchip-add-RK3562-GMAC-nodes.patch
+Patch0241: rk3562-0009-clk-rockchip-fix-RK3562-VOP-clock-hierarchy.patch
+Patch0242: rk3562-0010-drm-rockchip-add-RK3562-VOP2-support.patch
+Patch0243: rk3562-0011-drm-rockchip-add-RK3562-MIPI-DSI-support.patch
+Patch0244: rk3562-0012-arm64-dts-rockchip-add-RK3562-display-nodes.patch
+Patch0245: rk3562-0013-arm64-dts-rockchip-add-SAI-nodes-for-RK3562.patch
+Patch0246: rk3562-0014-clk-rockchip-add-RK3562-SAI0-MCLK-GRF-gate.patch
+Patch0247: rk3562-0015-drm-panfrost-enable-extra-clocks-described-by-firmwa.patch
+Patch0248: rk3562-0016-pmdomain-rockchip-Add-support-for-rockchip-always-on.patch
+Patch0249: rk3562-0017-arm64-dts-rockchip-mark-the-RK3562-GPU-power-domain-.patch
+Patch0250: rk3562-0018-clk-rockchip-keep-the-VIO-interconnect-clock-enabled.patch
+Patch0251: rk3562-0019-thermal-rockchip-add-calibrated-TSADC-support.patch
+Patch0252: rk3562-0020-arm64-dts-rockchip-add-TSADC-and-thermal-zones.patch
+Patch0253: rk3562-0021-devfreq-event-add-DFI-monitoring.patch
+Patch0254: rk3562-0022-arm64-dts-add-DFI-monitoring.patch
+Patch0255: rk3562-0023-arm64-dts-add-watchdog.patch
+Patch0256: rk3562-0024-devfreq-add-DDR-firmware-frequency-control.patch
+Patch0257: rk3562-0025-arm64-dts-add-DDR-memory-controller.patch
+Patch0258: rk3562-0026-media-rockchip-add-JPEG-decoder-driver.patch
+Patch0259: rk3562-0027-arm64-dts-add-JPEG-decoder.patch
+Patch0260: rk3562-0028-clk-rockchip-register-the-RGA-BIU-gate.patch
+Patch0261: rk3562-0029-clk-rockchip-complete-the-VDPU-bus-clock-tree.patch
+Patch0262: rk3562-0030-media-rkvdec-add-VDPU382-decoding.patch
+Patch0263: rk3562-0031-arm64-dts-add-VDPU382-decoder.patch
+Patch0264: rk3562-0032-media-rga-add-RK3562-RGA2e-support.patch
+Patch0265: rk3562-0033-arm64-dts-add-RGA2e.patch
+Patch0266: rk3568-pcie-dw-rockchip-system-suspend-v9-00-PCI-dwc-Add-suspend_poweroff-flag.patch
+Patch0267: rk3568-pcie-dw-rockchip-system-suspend-v9-01-Fix-LTSSM-set-functions.patch
+Patch0268: rk3568-pcie-dw-rockchip-system-suspend-v9-02-Restore-vpcie3v3-regulator-handle.patch
+Patch0269: rk3568-pcie-dw-rockchip-system-suspend-v9-03-Move-devm_phy_get-out-of-phy_init.patch
+Patch0270: rk3568-pcie-dw-rockchip-system-suspend-v9-04-Add-helper-function-for-enhanced-LTS.patch
+Patch0271: rk3568-pcie-dw-rockchip-system-suspend-v9-05-Add-helper-function-for-controller-m.patch
+Patch0272: rk3568-pcie-dw-rockchip-system-suspend-v9-06-Add-helper-function-for-DLL-interrup.patch
+Patch0273: rk3568-pcie-dw-rockchip-system-suspend-v9-07-Add-pme_turn_off-support.patch
+Patch0274: rk3568-pcie-dw-rockchip-system-suspend-v9-08-Set-broken-L1SS-resume-flag.patch
+Patch0275: rk3568-pcie-dw-rockchip-system-suspend-v9-09-Add-system-PM-support.patch
+Patch0276: rk356x-add-164.82MHz-fractional-PLL-rate-for-HDMI.patch
+Patch0277: rk356x-add-51.2MHz-PLL-rate-for-HDMI.patch
+Patch0278: rk356x-add-rkvdec2-support.patch
+Patch0279: rk356x-hdmi-add-31.5MHz-PLL-rate.patch
+Patch0280: rk3576-0010-drm-rockchip-vop2-fix-gamma-lut-write-mask.patch
+Patch0281: rk3576-0011-drm-rockchip-vop2-vp2-primary-plane.patch
+Patch0282: rk3576-0013-mmc-sdhci-dwcmshc-rk3576-dll-tap-calibration.patch
+Patch0283: rk3576-0014-mmc-sdhci-dwcmshc-rk3562-dll-settings.patch
+Patch0284: rk3576-0015-asoc-rockchip-sai-keep-32-bit-slots-in-provider-mode.patch
+Patch0285: rk3576-0016-arm64-dts-rockchip-label-the-RK3576-GPU-power-domain.patch
+Patch0286: rk3576-npu-15-arm64-dts-rockchip-enable-the-NPU-on-rk3576-rock.patch
+Patch0287: rk3576-npu-v18.patch
+Patch0288: rk3576-pmdomain-v17.patch
+Patch0289: rk3576-pwm-v5-with-fix-for-v7.2.patch
+Patch0290: rk3588-0010-fix-clk-divisions-INLINE-REWORK.patch
+Patch0291: rk3588-0025-add-missing-op-nodes.patch
+Patch0292: rk3588-1010-arm64-dts-rock-5b-Slow-down-emmc-to-hs200.patch
+Patch0293: rk3588-1040-board-khadas-edge2-add-nodes.patch
+Patch0294: rk3588-1041-board-khadas-edge2-mcu.patch
+Patch0295: rk3588-1051-board-nanopc-t6-fan-support.patch
+Patch0296: rk3588-1052-board-nanopc-t6-fix-usb3-a.patch
+Patch0297: rk3588-1064-arm64-dts-rockchip-Add-missing-hym8563-clock-frequen.patch
+Patch0298: rk3588-1102-arm64-dts-rockchip-opi5-compact-fix-bluetooth.patch
+Patch0299: rk3588-1210-arm64-dts-rockchip-Enable-HDMI1-and-audio-for-HDMI0and1.patch
+Patch0300: rk3588-1211-arm64-dts-rk3588s-roc-pc-Enable-HDMI-audio.patch
+Patch0301: rk3588-1212-arm64-dts-Automatic-fan-speed-and-USB-3.0-Type-A-por.patch
+Patch0302: rk3588-1213-arm64-dts-rk3588s-roc-pc-Enable-USB-type-C-port.patch
+Patch0303: rk3588-1220-arm64-dts-rockchip-describe-pcie-ethernets-on-many-boards.patch
+Patch0304: rk3588-1221-arm64-fix-typec-for-orangepi-5-5b.patch
+Patch0305: rk3588-1230-arm64-dts-rockchip-add-CAN-controllers-to-rk3588-base.patch
+Patch0306: rk3588-1231-drm-rockchip-dw-hdmi-qp-support-inverted-hpd.patch
+Patch0307: rk3588-1232-drm-bridge-analogix-dp-use-wired-hpd-for-non-panel-bridges.patch
+Patch0308: rk3588-1233-arm64-dts-rockchip-describe-rk3588-pmu0-grf.patch
+Patch0309: rk3588-1301-drm-dw-hdmi-qp-HDMI-2.0-scrambling.patch
+Patch0310: rk3588-npu-dvfs-v2.patch
+Patch0311: rk3588-rock-5b-plus-add-gpio-line-names.patch
+Patch0312: rk35xx-1230-Revert-phy-rockchip-usbdp-Drop-DP-HPD-handling.patch
+Patch0313: rk35xx-1231-phy-rockchip-usbdp-Re-init-the-PHY-on-orientation-change.patch
+Patch0314: rk35xx-1232-phy-rockchip-usbdp-apply-pending-DP-HPD-state-on-PHY-init.patch
+Patch0315: rk35xx-1262-usb-typec-fusb302-toggle-default-rp.patch
+Patch0316: rk35xx-1263-usb-typec-fusb302-ignore-lone-ra.patch
+Patch0317: rk35xx-panthor-1GHz.patch
+Patch0318: rk35xx-usb-host-fix-suspend-freeze-usbphy1-clock.patch
+Patch0319: rockchip-inno-usb2-keep-peripheral-phy-active-on-dcp.patch
+Patch0320: rocket-rk356x-01-dt-bindings-npu-rockchip-rk3588-rknn-core-Add-RK3568.patch
+Patch0321: rocket-rk356x-02-arm64-dts-rockchip-rk356x-Add-the-NPU-and-its-IOMMU.patch
+Patch0322: rocket-rk356x-03-arm64-dts-rockchip-rk3568-rock-3b-Enable-the-NPU.patch
+Patch0323: rocket-rk356x-04-arm64-dts-rockchip-rk356x-Use-the-RK3568-IOMMU-compa.patch
+Patch0324: rocket-rk356x-05-accel-rocket-Introduce-per-SoC-rocket_soc_data.patch
+Patch0325: rocket-rk356x-06-accel-rocket-Derive-DMA-width-and-core-count-from-ma.patch
+Patch0326: rocket-rk356x-07-accel-rocket-Add-RK3568-SoC-support.patch
+Patch0327: rocket-rk356x-08-accel-rocket-Reset-the-NPU-before-detaching-the-IOMM.patch
+Patch0328: rocket-rk356x-09-accel-rocket-Keep-the-IOMMU-domain-attached-across-j.patch
+Patch0329: rocket-rk356x-10-accel-rocket-Count-the-RK3568-command-stream-in-sing.patch
+Patch0330: rocket-rk356x-11-accel-rocket-Keep-GEM-buffer-pages-below-4-GiB-on-32.patch
+Patch0331: rocket-rk356x-12-accel-rocket-Return-the-error-when-a-job-of-a-submit.patch
+Patch0332: rocket-rk356x-13-iommu-rockchip-Keep-RK3568-v2-IOMMU-page-tables-belo.patch
+Patch0333: rocket-rk356x-14-accel-rocket-Change-the-NPU-rate-only-between-jobs.patch
+Patch0334: rocket-rk356x-15-arm64-dts-rockchip-rk3568-rock-3a-Enable-the-NPU.patch
+Patch0335: rocket-rk356x-16-arm64-dts-rockchip-rk3566-rock-3c-Enable-the-NPU.patch
+Patch0336: rocket-rk356x-17-arm64-dts-rockchip-rk3568-radxa-cm3i-Enable-the-NPU.patch
+Patch0337: rocket-rk356x-18-arm64-dts-rockchip-rk3566-radxa-zero-3-Enable-the-NPU.patch
+Patch0338: rocket-rk356x-19-arm64-dts-rockchip-rk3566-orangepi-3b-Enable-the-NPU.patch
+Patch0339: rocket-rk356x-20-arm64-dts-rockchip-rk3566-nanopi-r3s-Enable-the-NPU.patch
+Patch0340: rocket-rk356x-21-arm64-dts-rockchip-rk3568-nanopi-r5s-Enable-the-NPU.patch
+Patch0341: rocket-rk356x-22-arm64-dts-rockchip-rk3568-bpi-r2-pro-Enable-the-NPU.patch
+Patch0342: rocket-rk356x-23-arm64-dts-rockchip-rk3566-bigtreetech-cb2-Enable-the-NPU.patch
+Patch0343: rocket-rk356x-25-iommu-rockchip-Keep-RK3576-NPU-and-RK3562-on-v2-ops.patch
+Patch0344: temporary-workaround-dma-reset.patch
+Patch0345: wifi-4003-add-bcm43342-chip.patch
 
 # ALT Patches
 Patch1000: 1000-drm_rockchip_dwhdmiqp-rockchip_attach_next_bridge_to_the_HDMI_bridge.patch
@@ -302,6 +426,7 @@ BuildRequires: libdb4-devel
 BuildRequires: libelf-devel
 BuildRequires: libgmp-devel
 BuildRequires: libmpc-devel
+BuildRequires: libzstd-devel
 BuildRequires: lzma-utils
 BuildRequires: openssl
 BuildRequires: openssl-devel
@@ -319,23 +444,7 @@ BuildRequires: ccache
 
 %description
 This package contains the Linux kernel %kernel_base_version that is used to boot and run
-your system and supports ARM Rockchip SoC's:
-    - px30
-    - rk3308
-    - rk3318
-    - rk3326
-    - rk3328
-    - rk3368
-    - rk3399
-    - rk3399pro
-    - rk3528
-    - rk3562
-    - rk3566
-    - rk3568
-    - rk3576
-    - rk3582
-    - rk3588
-    - rk3588s
+your system and supports ARM Rockchip 64-bits SoC's
 
 %package -n kernel-headers-%flavour
 Summary: Header files for the Linux kernel
@@ -392,12 +501,9 @@ subst 's/CC.*$(CROSS_COMPILE)gcc/CC         := $(shell echo $${GCC_USE_CCACHE:+c
 # get rid of unwanted files resulting from patch fuzz
 find . -name "*.orig" -delete -or -name "*~" -delete
 
-%build
+%conf
 banner build
 export ARCH=%base_arch
-export KBUILD_BUILD_USER=$(echo %buildhost | sed 's/[-.].*//')
-export KBUILD_BUILD_HOST='%{?disttag}%{!?disttag:%buildhost}'
-export KBUILD_BUILD_TIMESTAMP="$(LC_ALL=C date -ud @$SOURCE_DATE_EPOCH)"
 KernelVer=%kversion-%flavour-%krelease
 echo "Configuring Kernel $KernelVer"
 %make_build mrproper
@@ -408,7 +514,14 @@ CONFIGS="config config-rockchip64"
 scripts/kconfig/merge_config.sh -m $CONFIGS
 
 %make_build oldconfig
-%{?kconfig_hook}
+
+%build
+export ARCH=%base_arch
+export KBUILD_BUILD_USER=$(echo %buildhost | sed 's/[-.].*//')
+export KBUILD_BUILD_HOST='%{?disttag}%{!?disttag:%buildhost}'
+export KBUILD_BUILD_TIMESTAMP="$(LC_ALL=C date -ud @$SOURCE_DATE_EPOCH)"
+KernelVer=%kversion-%flavour-%krelease
+echo "Building Kernel $KernelVer"
 make -s kernelrelease | grep -Fx '%kversion-%flavour-%krelease'
 %make_build %make_target || {
 	%make %make_target V=1
@@ -419,9 +532,7 @@ make -s kernelrelease | grep -Fx '%kversion-%flavour-%krelease'
 	%make modules V=1
 	exit 1
 }
-%ifarch aarch64
 %make_build dtbs
-%endif
 
 echo "Kernel built $KernelVer"
 
@@ -541,7 +652,9 @@ for f in $KbuildFiles; do
 	[ -x "$f" ] && mode=755 || mode=644
 	install -Dp -m$mode "$f" %buildroot%kbuild_dir/"$f"
 done
-cp -a scripts/gdb -t %buildroot%kbuild_dir/scripts
+cp -va	scripts/gdb \
+	scripts/livepatch \
+	-t %buildroot%kbuild_dir/scripts
 
 # Fix symlinks to kernel sources in /lib/modules
 rm -f %buildroot%modules_dir/{build,source}
@@ -593,6 +706,9 @@ truncate -s0 %buildroot%modules_dir/modules.*.bin
 %modules_dir/build
 
 %changelog
+* Thu Dec 24 2026 Alexei Takaseev <taf@altlinux.org> 7.3.11-alt1
+- v7.3.11 (2026-12-23).
+
 * Mon Dec 21 2026 Alexei Takaseev <taf@altlinux.org> 6.18.70-alt1
 - v6.18.70 (2026-12-20).
 
