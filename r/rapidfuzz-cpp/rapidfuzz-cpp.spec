@@ -3,7 +3,7 @@
 %def_with check
 
 Name: rapidfuzz-cpp
-Version: 4.1.0
+Version: 4.2.0
 Release: alt1
 
 Summary: Rapid fuzzy string matching in C++ using the Levenshtein Distance
@@ -57,6 +57,9 @@ Group: Development/C++
 %_cmakedir/rapidfuzz
 
 %changelog
+* Mon Dec 28 2026 Anton Zhukharev <ancieg@altlinux.org> 4.2.0-alt1
+- Updated to 4.2.0.
+
 * Sun Dec 20 2026 Anton Zhukharev <ancieg@altlinux.org> 4.1.0-alt1
 - Updated to 4.1.0.
 
