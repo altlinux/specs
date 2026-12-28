@@ -5,7 +5,7 @@
 %def_with check
 
 Name: python3-module-%pypi_name
-Version: 2.11
+Version: 2.12
 Release: alt1
 
 Summary: Simple LaTeX parser providing latex-to-unicode and unicode-to-latex conversion
@@ -55,6 +55,9 @@ latexwalker).
 %python3_sitelibdir/%{pyproject_distinfo %pypi_name}
 
 %changelog
+* Mon Dec 28 2026 Nikolay Strelkov <snk@altlinux.org> 2.12-alt1
+- New version 2.12.
+
 * Sun Jul 26 2026 Nikolay Strelkov <snk@altlinux.org> 2.11-alt1
 - New version 2.11.
 
