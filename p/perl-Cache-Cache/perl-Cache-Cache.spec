@@ -11,25 +11,24 @@
 %define m_distro Cache-Cache
 %define m_name Cache::Cache
 %define m_author_id DCLINTON
-%define _disable_test 1
 
 Name: perl-Cache-Cache
-Version: 1.08
+Version: 2.00
 Release: alt1
 
-Summary: Cache-Cache - - the Cache interface
+Summary: Perl interface for persistent caches
 
-License: GPL or Artistic
+License: GPL-1.0-or-later OR Artistic-1.0-Perl
 Group: Development/Perl
-Url: http://search.cpan.org/~dclinton/Cache-Cache-1.04
+Url: https://metacpan.org/dist/Cache-Cache
 
 Packager: Vitaly Lipatov <lav@altlinux.ru>
 
 BuildArch: noarch
-Source: http://www.cpan.org/authors/id/R/RJ/RJBS/Cache-Cache-%{version}.tar.gz
+Source: https://cpan.metacpan.org/authors/id/R/RJ/RJBS/Cache-Cache-%{version}.tar.gz
 
 # Automatically added by buildreq on Sat Jun 14 2008 (-bi)
-BuildRequires: perl-Digest-SHA1 perl-Error perl-IPC-ShareLite perl-Log-Agent perl-Storable perl-devel
+BuildRequires: perl-Digest-SHA1 perl-Error perl-IPC-ShareLite perl-Log-Agent perl-Storable perl-devel perl(Test/More.pm)
 
 %description
 The Cache modules are designed to assist a developer in persisting
@@ -46,7 +45,7 @@ get, set, remove, size, purge, and clear instance methods and their
 corresponding static methods for persisting data across method calls.
 
 %prep
-%setup -q -n %m_distro-%version
+%setup -n %m_distro-%version
 
 %build
 %perl_vendor_build
@@ -59,6 +58,13 @@ corresponding static methods for persisting data across method calls.
 %perl_vendor_privlib/Cache/
 
 %changelog
+* Thu Dec 24 2026 Vitaly Lipatov <lav@altlinux.ru> 2.00-alt1
+- new version 2.00
+- enable upstream tests and update package metadata.
+- added BuildRequires: perl(Test/More.pm) for the test suite.
+- fixes:
+  + CVE-2026-151779: prevent command execution via cache file names.
+
 * Mon Jan 26 2015 Igor Vlasenko <viy@altlinux.ru> 1.08-alt1
 - automated CPAN update
 
