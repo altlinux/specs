@@ -3,12 +3,12 @@
 
 Name:    1c-preinstall
 Version: 8.5
-Release: alt2
+Release: alt3
 
 Summary: Set correct environment for 1C:Enterprise platform
 License: GPL-2.0
 Group:   System/Libraries
-URL:     http://1c.ru/
+URL:     https://1c.ru/
 Packager: Pavel Isopenko <pauli@altlinux.org>
 
 BuildArch: noarch
@@ -35,7 +35,7 @@ Requires: libdrm
 Requires: libEGL
 Requires: libepoxy
 Requires: libexpat
-Requires: libffi7
+Requires: libffi8
 Requires: libfontconfig1
 Requires: libfreetype
 Requires: libfribidi
@@ -124,6 +124,9 @@ install -Dpm 0755 %ftrigger %buildroot%_rpmlibdir/%ftrigger
 %_rpmlibdir/%ftrigger
 
 %changelog
+* Mon Dec 28 2026 Anton Farygin <rider@altlinux.org> 8.5-alt3
+- NMU: libffi7 -> libffi8
+
 * Fri Nov 20 2026 Aleksandr Shamaraev <shad@altlinux.org> 8.5-alt2
 - NMU: libthai -> libthai0
 
