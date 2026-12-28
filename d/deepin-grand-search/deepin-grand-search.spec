@@ -3,7 +3,7 @@
 %def_disable clang
 
 Name: deepin-grand-search
-Version: 6.0.52
+Version: 6.2.0
 Release: alt1
 
 Summary: Basic search tool for DDE
@@ -111,10 +111,13 @@ export READELF="llvm-readelf"
 # ---
 %dir %_datadir/dsg/
 %dir %_datadir/dsg/configs/
-%dir %_datadir/dsg/configs/org.deepin.dde.grandsearch/
-%_datadir/dsg/configs/org.deepin.dde.grandsearch/org.deepin.dde.grandsearch.json
+%dir %_datadir/dsg/configs/org.deepin.dde.grand-search/
+%_datadir/dsg/configs/org.deepin.dde.grand-search/org.deepin.dde.grand-search.json
 
 %changelog
+* Mon Dec 28 2026 Leontiy Volodin <lvol@altlinux.org> 6.2.0-alt1
+- New version 6.2.0.
+
 * Tue Nov 17 2026 Leontiy Volodin <lvol@altlinux.org> 6.0.52-alt1
 - New version 6.0.52.
 

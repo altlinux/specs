@@ -3,8 +3,8 @@
 %define sover 1
 
 Name: deepin-pdfium
-Version: 1.5.8
-Release: alt2
+Version: 1.6.0
+Release: alt1
 
 Summary: Development library for pdf on Deepin
 
@@ -86,6 +86,9 @@ export LDFLAGS="-fuse-ld=lld $LDFLAGS"
 %doc LICENSE debian/changelog
 
 %changelog
+* Mon Dec 28 2026 Leontiy Volodin <lvol@altlinux.org> 1.6.0-alt1
+- New version 1.6.0.
+
 * Tue Mar 03 2026 Leontiy Volodin <lvol@altlinux.org> 1.5.8-alt2
 - Fixed build on shrinked dqt6.
 
