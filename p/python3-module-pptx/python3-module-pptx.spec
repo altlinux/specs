@@ -2,7 +2,7 @@
 
 Name: python3-module-pptx
 Version: 1.0.2
-Release: alt1
+Release: alt2
 
 Summary: Create, read and update PowerPoint presentations
 
@@ -11,6 +11,7 @@ Group: Development/Python3
 URL: https://github.com/scanny/python-pptx
 # Source-url: https://files.pythonhosted.org/packages/52/a9/0c0db8d37b2b8a645666f7fd8accea4c6224e013c42b1d5c17c93590cd06/python_pptx-1.0.2.tar.gz
 Source: %name-%version.tar
+Patch: pytest-class-fixtures.patch
 
 BuildArch: noarch
 BuildRequires(pre): rpm-macros-python3
@@ -27,6 +28,7 @@ without requiring Microsoft PowerPoint to be installed.
 
 %prep
 %setup
+%patch -p1
 
 %build
 %pyproject_build
@@ -43,6 +45,9 @@ without requiring Microsoft PowerPoint to be installed.
 %python3_sitelibdir/%{pyproject_distinfo %pypi_name}/
 
 %changelog
+* Tue Dec 22 2026 Vitaly Lipatov <lav@altlinux.ru> 1.0.2-alt2
+- fix class-scoped test fixtures for pytest 9
+
 * Thu Dec 03 2026 Vitaly Lipatov <lav@altlinux.ru> 1.0.2-alt1
 - initial build for ALT Sisyphus
 
