@@ -1,5 +1,5 @@
 Name:          javaparser
-Version:       3.28.0
+Version:       3.28.2
 Release:       alt1
 
 Summary:       Java 1 to 25 Parser and Abstract Syntax Tree for Java
@@ -8,20 +8,20 @@ Group:         Development/Java
 URL:           https://javaparser.org
 VCS:           https://github.com/javaparser/javaparser
 
-Source0:       https://github.com/javaparser/javaparser/archive/%{name}-parent-%{version}.tar.gz
+Source0:       %name-%version.tar
 
 BuildRequires:  maven-local
 BuildRequires: /proc rpm-build-java
 BuildRequires: jpackage-default
 
 BuildRequires:  mvn(biz.aQute.bnd:bnd-maven-plugin)
-BuildRequires:  mvn(net.java.dev.javacc:javacc)
 BuildRequires:  mvn(org.codehaus.mojo:javacc-maven-plugin)
 BuildRequires:  mvn(org.codehaus.mojo:build-helper-maven-plugin)
 BuildRequires:  mvn(junit:junit)
 BuildRequires:  mvn(org.javassist:javassist)
 BuildRequires:  mvn(org.checkerframework:checker-qual)
-BuildArch:     noarch
+BuildRequires:  mvn(org.codehaus.mojo:templating-maven-plugin)
+BuildArch:      noarch
 
 %description
 This package contains a Java 1 to 25 Parser with AST generation and
@@ -31,14 +31,14 @@ ones to modify the source code.
 
 %package javadoc
 Group: Development/Java
-Summary: Javadoc for %{name}
+Summary: Javadoc for %name
 BuildArch: noarch
 
 %description javadoc
-This package contains API documentation for %{name}.
+This package contains API documentation for %name.
 
 %prep
-%setup -q -n %{name}-%{name}-parent-%{version}
+%setup -q -n %name-%name-parent-%version
 
 sed -i 's/\r//' readme.md
 
@@ -56,30 +56,11 @@ sed -i \
   -e 's/com.helger.maven/org.codehaus.mojo/' \
   javaparser-core/pom.xml
 
-# This plugin is not in Fedora, so use maven-resources-plugin to accomplish the same thing
-%pom_remove_plugin :templating-maven-plugin javaparser-core
-%pom_xpath_inject "pom:build" "
-<resources>
-  <resource>
-    <directory>src/main/java-templates</directory>
-    <filtering>true</filtering>
-    <targetPath>\${basedir}/src/main/java</targetPath>
-  </resource>
-</resources>" javaparser-core
-
 # Missing dep on jbehave for testing
 %pom_disable_module javaparser-core-testing
 %pom_disable_module javaparser-core-testing-bdd
 
 %pom_disable_module javaparser-symbol-solver-testing
-
-# Add required checker-qual for javaparser-symbol-solver-core
-%pom_xpath_inject "pom:dependencies" "
-<dependency>
-    <groupId>org.checkerframework</groupId>
-    <artifactId>checker-qual</artifactId>
-    <version>3.52.0</version>
-</dependency>" javaparser-symbol-solver-core
 
 # Only need to ship the core module
 %pom_disable_module javaparser-core-generators
@@ -100,6 +81,11 @@ sed -i \
 %doc --no-dereference LICENSE LICENSE.APACHE LICENSE.GPL LICENSE.LGPL
 
 %changelog
+* Fri Dec 25 2026 Anton Meleshnikov <alton@altlinux.org> 3.28.2-alt1
+- New version.
+- Cleanup spec.
+- Use templating-maven-plugin.
+
 * Mon Oct 19 2026 Anton Meleshnikov <alton@altlinux.org> 3.28.0-alt1
 - new version
 - added vcs tag
