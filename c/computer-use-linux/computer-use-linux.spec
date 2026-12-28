@@ -1,7 +1,7 @@
 %define _unpackaged_files_terminate_build 1
 
 Name: computer-use-linux
-Version: 0.7.76
+Version: 0.7.77
 Release: alt1
 
 Summary: Native Linux desktop control for AI agents over MCP, Pi native tools, and CLI
@@ -59,6 +59,9 @@ cp -r skills/%name/* %buildroot%_datadir/%name/skills/
 %_datadir/%name
 
 %changelog
+* Mon Dec 28 2026 Dmitrii Fomchenkov <sirius@altlinux.org> 0.7.77-alt1
+- new version
+
 * Fri Dec 25 2026 Dmitrii Fomchenkov <sirius@altlinux.org> 0.7.76-alt1
 - new version
 
