@@ -2,7 +2,7 @@
 %define import_path go2tv.app/go2tv/v2
 
 Name: go2tv
-Version: 2.8.0
+Version: 2.10.1
 Release: alt1
 
 Summary: Cast media files to UPnP/DLNA Media Renderers and Smart TVs
@@ -76,6 +76,9 @@ export IGNORE_SOURCES=1
 %_bindir/%name-lite
 
 %changelog
+* Mon Dec 21 2026 Artem Krasovskiy <aibure@altlinux.org> 2.10.1-alt1
+- Updated to 2.10.1.
+
 * Wed Oct 28 2026 Artem Krasovskiy <aibure@altlinux.org> 2.8.0-alt1
 - Updated to 2.8.0.
 
