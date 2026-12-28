@@ -1,7 +1,7 @@
 %define _unpackaged_files_terminate_build 1
 
 Name: faugus-launcher
-Version: 2.4.2
+Version: 2.7.2
 Release: alt1
 
 Summary: A simple and lightweight app for running Windows games using UMU-Launcher
@@ -25,12 +25,13 @@ BuildRequires: gtk-update-icon-cache
 # from Python (gamemoderun, mangohud, xdg-open, icoextract); keep these in sync.
 Requires: gamemode
 Requires: mangohud
-Requires: python3(dbus)
 Requires: python3(psutil)
 Requires: python3(PIL)
+Requires: python3(qrcode)
 Requires: typelib(Gtk) = 4.0
 Requires: typelib(Adw)
 Requires: typelib(Manette)
+Requires: typelib(WebKit) = 6.0
 Requires: xdg-utils
 Requires: /usr/bin/icoextract
 
@@ -60,6 +61,9 @@ Requires: /usr/bin/icoextract
 %_datadir/metainfo/io.github.Faugus.faugus-launcher.metainfo.xml
 
 %changelog
+* Mon Dec 28 2026 Boris Yumankulov <boria138@altlinux.org> 2.7.2-alt1
+- new version 2.7.2
+
 * Wed Sep 30 2026 Boris Yumankulov <boria138@altlinux.org> 2.4.2-alt1
 - new version 2.4.2
 
