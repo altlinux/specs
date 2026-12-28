@@ -1,5 +1,5 @@
 Name: mkimage-profiles
-Version: 2.0.0
+Version: 2.0.1
 Release: alt1
 
 Summary: ALT based distribution metaprofile
@@ -136,6 +136,13 @@ mv %buildroot%mpdir/doc/mkimage-profiles.7 %buildroot%_man7dir/
 %endif
 
 %changelog
+* Mon Dec 28 2026 Anton Midyukov <antohami@altlinux.org> 2.0.1-alt1
+- docs: add CONTRIBUTING.md and move coding style to top-level CODESTYLE.md.
+- init: enabled dbus-broker by default for all systemd targets.
+- x11: drop desktop+xorg list with obsolete and VM-specific drivers.
+- mp-commit: skip signing generated profile commits.
+- l10n: fix console keymap configuration.
+
 * Fri Dec 04 2026 Anton Midyukov <antohami@altlinux.org> 2.0.0-alt1
 - Migrated documentation to Markdown and updated its content.
 - Refactored `tar2fs`: `sudo` is no longer required, and filesystems are now
