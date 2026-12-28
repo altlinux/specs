@@ -1,57 +1,44 @@
+Name: maven-install-plugin
+Version: 3.2.0
+Release: alt2
+
+Summary: Maven Install Plugin
+License: Apache-2.0
 Group: Development/Other
-# BEGIN SourceDeps(oneline):
-BuildRequires: unzip
-# END SourceDeps(oneline)
+URL: https://maven.apache.org/plugins/maven-install-plugin
+VCS: https://github.com/apache/maven-install-plugin
+
+Source0: %name-%version.tar
+
+BuildRequires: maven-local
 BuildRequires: /proc rpm-build-java
 BuildRequires: jpackage-default
-# see https://bugzilla.altlinux.org/show_bug.cgi?id=10382
-%define _localstatedir %{_var}
-Name:           maven-install-plugin
-Version:        3.2.0
-Release:        alt1
-Summary:        Maven Install Plugin
 
-License:        Apache-2.0
-URL:            https://maven.apache.org/plugins/maven-install-plugin
-Source0:        https://github.com/apache/maven-install-plugin/archive/%name-%version.tar.gz
+BuildRequires: mvn(org.apache.maven:maven-artifact)
+BuildRequires: mvn(org.apache.maven:maven-core)
+BuildRequires: mvn(org.apache.maven:maven-model)
+BuildRequires: mvn(org.apache.maven:maven-plugin-api)
+BuildRequires: mvn(org.apache.maven.plugins:maven-plugins:pom:)
+BuildRequires: mvn(org.apache.maven.plugin-testing:maven-plugin-testing-harness)
+BuildRequires: mvn(org.apache.maven.plugin-tools:maven-plugin-annotations)
+BuildRequires: mvn(org.codehaus.plexus:plexus-utils)
 
-BuildArch:      noarch
-
-BuildRequires:  maven-local
-
-BuildRequires:  mvn(org.apache.maven:maven-artifact)
-BuildRequires:  mvn(org.apache.maven:maven-compat)
-BuildRequires:  mvn(org.apache.maven:maven-core)
-BuildRequires:  mvn(org.apache.maven:maven-model)
-BuildRequires:  mvn(org.apache.maven:maven-plugin-api)
-BuildRequires:  mvn(org.apache.maven.plugins:maven-plugins:pom:)
-BuildRequires:  mvn(org.apache.maven.plugin-testing:maven-plugin-testing-harness)
-BuildRequires:  mvn(org.apache.maven.plugin-tools:maven-plugin-annotations)
-BuildRequires:  mvn(org.codehaus.plexus:plexus-utils)
-Source44: import.info
+BuildArch: noarch
 
 %description
 Copies the project artifacts to the user's local repository.
 
 %package javadoc
 Group: Development/Java
-Summary:        Javadoc for %{name}
-Requires:       jpackage-utils
+Summary: Javadoc for %name
+Requires: jpackage-utils
 BuildArch: noarch
 
 %description javadoc
-API documentation for %{name}.
-
+API documentation for %name.
 
 %prep
 %setup
-# maven-core has scope "provided" in Plugin Testing Harness, so we
-# need to provide it or tests will fail to compile.  This works for
-# upstream because upstream uses a different version of Plugin Testing
-# Harness in which scope of maven-core dependency is "compile".
-%pom_add_dep org.apache.maven:maven-core::test
-
-%pom_add_dep org.apache.maven:maven-compat
 
 %build
 %mvn_build -f
@@ -66,6 +53,13 @@ API documentation for %{name}.
 %doc LICENSE NOTICE
 
 %changelog
+* Fri Dec 25 2026 Anton Meleshnikov <alton@altlinux.org> 3.2.0-alt2
+- FTBFS fix (remove %pom_add_dep: it's duplicated
+  maven-core and maven-compat dependencies).
+- Cleanup spec.
+- Added VCS tag.
+- Removed import.info.
+
 * Thu Sep 17 2026 Anton Meleshnikov <alton@altlinux.org> 3.2.0-alt1
 - new version
 
