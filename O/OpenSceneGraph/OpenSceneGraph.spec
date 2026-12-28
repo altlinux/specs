@@ -22,7 +22,7 @@
 
 Name: OpenSceneGraph
 Version: 3.6.5
-Release: alt6
+Release: alt7
 
 Summary: High performance real-time graphics toolkit
 License: LGPL-2.1-only WITH WxWindows-exception-3.1
@@ -99,6 +99,9 @@ BuildRequires: gst-plugins1.0-devel
 
 BuildRequires: libgdal-devel
 
+BuildRequires: libcollada-dom-devel
+BuildRequires: boost-filesystem-devel
+
 %ifarch %e2k
 # error: cpio archive too big - 4321M
 %define optflags_debug -g0
@@ -135,6 +138,13 @@ Group: System/Libraries
 
 %description gdal
 OSG Gdal plugin.
+
+%package dae
+Summary: OSG Dae plugin
+Group: System/Libraries
+
+%description dae
+OSG Dae plugin.
 
 %package gstreamer
 Summary: OSG gstreamer plugin
@@ -341,9 +351,11 @@ doxygen -u doc/Doxyfiles/doxyfile.cmake
 doxygen -u doc/Doxyfiles/openthreads.doxyfile.cmake
 
 %build
+export COLLADA_DIR="%_includedir/collada-dom2.5/1.5"
 %cmake -DCMAKE_BUILD_TYPE="Release" \
       -DLIB_POSTFIX=%(l=%{_lib}; echo ${l:3}) \
       -DCMAKE_CXX_FLAGS_RELEASE="-DNDEBUG" \
+      -DBUILD_OSG_PLUGINS=ON \
 %ifarch %e2k
       -DBUILD_OSG_EXAMPLES=OFF \
 %else
@@ -442,6 +454,7 @@ rm -rf %buildroot/usr/doc/
 %_libdir/osgPlugins-%version
 %exclude %_libdir/osgPlugins-%version/osgdb_gstreamer.so
 %exclude %_libdir/osgPlugins-%version/osgdb_gdal.so
+%exclude %_libdir/osgPlugins-%version/osgdb_dae.so
 %exclude %_libdir/osgPlugins-%version/osgdb_ogr.so
 %exclude %_libdir/osgPlugins-%version/osgdb_gstreamer.so
 %exclude %_libdir/osgPlugins-%version/osgdb_iv.so
@@ -449,6 +462,9 @@ rm -rf %buildroot/usr/doc/
 %files gdal
 %_libdir/osgPlugins-%version/osgdb_gdal.so
 %_libdir/osgPlugins-%version/osgdb_ogr.so
+
+%files dae
+%_libdir/osgPlugins-%version/osgdb_dae.so
 
 %files gstreamer
 %_libdir/osgPlugins-%version/osgdb_gstreamer.so
@@ -487,6 +503,9 @@ rm -rf %buildroot/usr/doc/
 %_includedir/OpenThreads
 
 %changelog
+* Mon Dec 28 2026 Aleksandr Shamaraev <shad@altlinux.org> 3.6.5-alt7
+- build with OpenSceneGraph-dae subpackage (ALT #62114)
+
 * Thu Jun 04 2026 Ilya Kurdyukov <ilyakurdyukov@altlinux.org> 3.6.5-alt6
 - e2k build fix
 
