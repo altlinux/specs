@@ -4,7 +4,7 @@
 %def_with check
 
 Name:    python3-module-%pypi_name
-Version: 0.341.2
+Version: 0.350.0
 Release: alt1
 
 Summary: A GraphQL library for Python that leverages type annotations
@@ -98,6 +98,9 @@ export DJANGO_SETTINGS_MODULE=tests.django.django_settings
 %python3_sitelibdir/%{pyproject_distinfo %pypi_name}
 
 %changelog
+* Fri Dec 25 2026 Alexander Burmatov <thatman@altlinux.org> 0.350.0-alt1
+- New version 0.350.0.
+
 * Fri Nov 13 2026 Alexander Burmatov <thatman@altlinux.org> 0.341.2-alt1
 - New version 0.341.2.
 

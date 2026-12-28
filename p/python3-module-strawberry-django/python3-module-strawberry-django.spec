@@ -4,7 +4,7 @@
 %def_with check
 
 Name:    python3-module-%pypi_name
-Version: 0.96.3
+Version: 0.99.4
 Release: alt1
 
 Summary: Strawberry GraphQL Django extension
@@ -64,6 +64,9 @@ echo 'STATIC_URL = "/static/"' >> tests/django_settings.py
 %python3_sitelibdir/%{pyproject_distinfo strawberry_graphql_django}
 
 %changelog
+* Fri Dec 25 2026 Alexander Burmatov <thatman@altlinux.org> 0.99.4-alt1
+- New 0.99.4 version.
+
 * Fri Nov 13 2026 Alexander Burmatov <thatman@altlinux.org> 0.96.3-alt1
 - New 0.96.3 version.
 

@@ -3,7 +3,7 @@
 %define mod_name %pypi_name
 
 Name: python3-module-redis-py
-Version: 8.2.0
+Version: 8.2.1
 Release: alt1
 Summary: Python client for Redis database and key-value store
 License: MIT
@@ -37,6 +37,9 @@ BuildRequires: python3-module-hatchling
 %python3_sitelibdir/%{pyproject_distinfo %pypi_name}/
 
 %changelog
+* Fri Dec 25 2026 Alexander Burmatov <thatman@altlinux.org> 8.2.1-alt1
+- New version 8.2.1.
+
 * Wed Dec 09 2026 Alexander Burmatov <thatman@altlinux.org> 8.2.0-alt1
 - New version 8.2.0.
 

@@ -5,7 +5,7 @@
 %def_with check
 
 Name: python3-module-%pypi_name
-Version: 0.1.3
+Version: 0.1.7
 Release: alt1
 
 Summary: A modern static site generator by the Material for MkDocs team
@@ -38,6 +38,10 @@ BuildRequires: python3-module-lxml
 BuildRequires: python3-module-pathspec
 BuildRequires: python3-module-mkdocstrings
 BuildRequires: python3-module-mkdocstrings-python
+BuildRequires: python3-module-jupytext
+BuildRequires: python3-module-ipykernel
+BuildRequires: python3-module-mistune
+BuildRequires: python3-module-nbconvert
 BuildRequires: python3-module-zensical-ui
 BuildRequires: pngquant
 %endif
@@ -59,9 +63,8 @@ install -vD %SOURCE2 .cargo/config.toml
 %pyproject_install
 
 %check
-%pyproject_run_pytest --import-mode=importlib -k "not test_png_optimization_respects_metadata_and_transparency \
-    and not test_audio_options_and_disabling_globals \
-    and not test_renames_and_ignored_commits_preserve_creation_history"
+%pyproject_run_pytest --import-mode=importlib \
+	-k "not test_png_optimization_respects_metadata_and_transparency and not test_renames_and_ignored_commits_preserve_creation_history"
 
 %files
 %_bindir/zensical
@@ -69,6 +72,9 @@ install -vD %SOURCE2 .cargo/config.toml
 %python3_sitelibdir/%{pyproject_distinfo %pypi_name}/
 
 %changelog
+* Thu Dec 24 2026 Alexander Burmatov <thatman@altlinux.org> 0.1.7-alt1
+- Updated to 0.1.7.
+
 * Wed Nov 25 2026 Alexander Burmatov <thatman@altlinux.org> 0.1.3-alt1
 - Updated to 0.1.3.
 
