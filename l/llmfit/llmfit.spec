@@ -6,7 +6,7 @@
 %def_with check
 
 Name: llmfit
-Version: 1.1.27
+Version: 1.1.28
 Release: alt1
 
 Summary: Hundreds of models & providers
@@ -59,6 +59,9 @@ NPROCS=2
 %_bindir/%name
 
 %changelog
+* Mon Dec 28 2026 Dmitrii Fomchenkov <sirius@altlinux.org> 1.1.28-alt1
+- new version
+
 * Tue Dec 22 2026 Dmitrii Fomchenkov <sirius@altlinux.org> 1.1.27-alt1
 - new version
 - do not pass unsupported -cnv flag to llama-cli (closes: 60893)
