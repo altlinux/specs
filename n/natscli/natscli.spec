@@ -2,7 +2,7 @@
 %define import_path github.com/nats-io/natscli
 
 Name: natscli
-Version: 0.5.1
+Version: 0.5.2
 Release: alt1
 
 Summary: The NATS Command Line Interface
@@ -49,6 +49,9 @@ export IGNORE_SOURCES=1
 %_bindir/nats
 
 %changelog
+* Mon Dec 21 2026 Artem Krasovskiy <aibure@altlinux.org> 0.5.2-alt1
+- New version 0.5.2.
+
 * Wed Oct 28 2026 Artem Krasovskiy <aibure@altlinux.org> 0.5.1-alt1
 - New version 0.5.1.
 
