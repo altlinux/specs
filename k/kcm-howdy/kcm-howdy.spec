@@ -3,7 +3,7 @@
 %define rname kcm-howdy
 
 Name: %rname
-Version: 6.0.4
+Version: 6.0.5
 Release: alt1
 
 Summary: KDE Workspace 6 Howdy configuration module
@@ -74,6 +74,9 @@ sed -i "s/^minimum-uid=.*/minimum-uid=$UID_MIN/" %module_config_file
 %_K6dbus_sys_srv/org.kde.kcontrol.kcmhowdy.service
 
 %changelog
+* Thu Dec 24 2026 Anton Golubev <golubevan@altlinux.org> 6.0.5-alt1
+- fix real-name parsing from GECOS fields
+
 * Mon Dec 21 2026 Anton Golubev <golubevan@altlinux.org> 6.0.4-alt1
 - remove redundant dlib dependencies
 
