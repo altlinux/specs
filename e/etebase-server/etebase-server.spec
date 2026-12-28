@@ -3,7 +3,7 @@
 %define mod_name etebase_server
 
 Name: etebase-server
-Version: 0.15.1
+Version: 0.15.4
 Release: alt1
 
 Summary: Etebase (EteSync 2.0) server
@@ -114,6 +114,10 @@ PYTHONPATH=%buildroot%python3_sitelibdir %__python3 %SOURCE3
 %python3_sitelibdir/%{pyproject_distinfo %mod_name}/
 
 %changelog
+* Thu Dec 24 2026 Vitaly Lipatov <lav@altlinux.ru> 0.15.4-alt1
+- new version 0.15.4
+- add condstop to the SysV init script for preun_service
+
 * Tue Dec 15 2026 Vitaly Lipatov <lav@altlinux.ru> 0.15.1-alt1
 - new version 0.15.1
 - add SysV init script for repocop compatibility
