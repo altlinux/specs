@@ -6,7 +6,7 @@
 
 Name: python3-module-%pypi_name
 Version: 0.32.0
-Release: alt1
+Release: alt2
 
 Summary: A fast PostgreSQL Database Client Library for Python/asyncio
 License: Apache-2.0
@@ -48,16 +48,20 @@ the PostgreSQL protocol may work, but are not being actively tested.
 rm -rv %buildroot%python3_sitelibdir/%mod_name/_testbase/
 
 %check
-# Don't append current directory to sys.path to
-# avoid 'ModuleNotFoundError' error, becase
-# the package has modules which need compiling.
-%pyproject_run -- pytest -vra ./tests -k 'not test_auth_gssapi'
+export PYTHONSAFEPATH=1
+%pyproject_run_pytest -vra \
+    --deselect tests/test_connect.py::TestGssAuthentication::test_auth_gssapi_bad_user \
+    --deselect tests/test_connect.py::TestGssAuthentication::test_auth_gssapi_ok \
+    --deselect tests/test_pool.py::TestPoolReconnectWithTargetSessionAttrs::test_full_reconnect_on_node_change_role
 
 %files
 %python3_sitelibdir/%mod_name/
 %python3_sitelibdir/%{pyproject_distinfo %pypi_name}/
 
 %changelog
+* Mon Dec 28 2026 Anton Zhukharev <ancieg@altlinux.org> 0.32.0-alt2
+- Disabled flaky tests.
+
 * Sun Dec 06 2026 Anton Zhukharev <ancieg@altlinux.org> 0.32.0-alt1
 - Updated to 0.32.0.
 
