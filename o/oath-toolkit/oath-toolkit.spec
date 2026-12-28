@@ -4,7 +4,7 @@
 %def_enable pam
 
 Name: oath-toolkit
-Version: 2.6.15
+Version: 2.6.16
 Release: alt1
 Summary: Toolkit for one-time password authentication systems
 License: GPLv3+
@@ -17,6 +17,7 @@ BuildRequires: libgcrypt-devel
 BuildRequires: pkgconfig(gtk-doc)
 BuildRequires: pkgconfig(libxml-2.0)
 BuildRequires: help2man gengetopt
+BuildRequires: openssl
 %{?_enable_pskc:BuildRequires: pkgconfig(xmlsec1) pkgconfig(xmlsec1-openssl)}
 %{?_enable_pam:BuildRequires: libpam-devel}
 
@@ -182,6 +183,9 @@ rm -r %buildroot%_datadir/gtk-doc
 %endif
 
 %changelog
+* Mon Dec 28 2026 Andrew A. Vasilyev <andy@altlinux.org> 2.6.16-alt1
+- 2.6.16
+
 * Tue Nov 03 2026 Andrew A. Vasilyev <andy@altlinux.org> 2.6.15-alt1
 - 2.6.15 (fixes: CVE-2026-109117)
 
