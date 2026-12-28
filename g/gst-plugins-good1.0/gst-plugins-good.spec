@@ -15,7 +15,7 @@
 %endif
 
 %def_disable doc
-%def_disable debugutils
+%def_enable debugutils
 %def_disable examples
 %ifarch %ix86 x86_64 aarch64
 %def_enable valgrind
@@ -24,7 +24,7 @@
 
 Name: %_name-good%api_ver
 Version: %ver_major.10
-Release: alt1
+Release: alt1.1
 
 Summary: A set of GStreamer plugins considered good
 Group: System/Libraries
@@ -144,6 +144,9 @@ sed -i -E 's/^static const GstV4l2.* ([^[ ]*) = \{$/#define \1 {/;T;:a;s/$/\\/;n
 %endif
 
 %changelog
+* Mon Dec 28 2026 Yuri N. Sedunov <aris@altlinux.org> 1.28.10-alt1.1
+- enabled debugutils (ALT #62112)
+
 * Fri Dec 11 2026 Yuri N. Sedunov <aris@altlinux.org> 1.28.10-alt1
 - 1.28.10 (fixed CVE-2026-145199, CVE-2026-145195, CVE-2026-135214,
   CVE-2026-135216)
