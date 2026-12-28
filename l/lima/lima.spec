@@ -2,7 +2,7 @@
 %define import_path github.com/lima-vm/lima/v2
 
 Name: lima
-Version: 2.2.1
+Version: 2.3.2
 Release: alt1
 
 Summary: Linux virtual machines, with a focus on running containers
@@ -70,10 +70,11 @@ cd .build/src/%import_path
 # limactl (CGO=1 for DNS resolver)
 CGO_ENABLED=1 \
 LDFLAGS="-X %import_path/pkg/version.Version=v%version" \
-%golang_build ./cmd/limactl
-
-# limactl-mcp
-%golang_build ./cmd/limactl-mcp
+%golang_build \
+    ./cmd/limactl \
+    ./cmd/limactl-mcp \
+    ./cmd/limactl-menu \
+    ./cmd/lima-privileged-net
 
 # guest agents (CGO=0, static, cross-compiled)
 mkdir -p "$BUILDDIR/guestagents"
@@ -109,6 +110,9 @@ mkdir -p %buildroot%_libexecdir/lima
 mkdir -p %buildroot%_datadir/lima
 
 mv %buildroot%_bindir/limactl-mcp %buildroot%_libexecdir/lima/
+mv %buildroot%_bindir/limactl-menu %buildroot%_libexecdir/lima/
+mkdir -p %buildroot%_libexecdir/lima/privileged
+mv %buildroot%_bindir/lima-privileged-net %buildroot%_libexecdir/lima/privileged/
 
 install -Dpm 0755 cmd/limactl-url-fedora-rawhide \
     %buildroot%_libexecdir/lima/limactl-url-fedora-rawhide
@@ -136,6 +140,9 @@ install -Dpm 0644 .build/share/man/man1/*.1 -t %buildroot%_mandir/man1/
 %_man1dir/limactl*.1*
 
 %changelog
+* Mon Dec 28 2026 Artem Krasovskiy <aibure@altlinux.org> 2.3.2-alt1
+- updated from 2.2.1 to 2.3.2
+
 * Wed Oct 28 2026 Artem Krasovskiy <aibure@altlinux.org> 2.2.1-alt1
 - updated from 2.2.0 to 2.2.1
 
