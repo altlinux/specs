@@ -3,7 +3,7 @@
 %def_with check
 
 Name: rio
-Version: 0.5.32
+Version: 0.6.0
 Release: alt1
 Summary: A hardware-accelerated GPU terminal emulator
 License: MIT
@@ -103,6 +103,9 @@ install -Dm0644 %bin_name-bindings.5 %buildroot%_man5dir/%bin_name-bindings.5
 %_man5dir/%bin_name-bindings.5*
 
 %changelog
+* Mon Dec 28 2026 Alexander Makeenkov <amakeenk@altlinux.org> 0.6.0-alt1
+- Updated to version 0.6.0.
+
 * Sun Nov 15 2026 Alexander Makeenkov <amakeenk@altlinux.org> 0.5.32-alt1
 - Updated to version 0.5.32.
 
