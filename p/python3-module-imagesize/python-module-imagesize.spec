@@ -3,7 +3,7 @@
 %def_with check
 
 Name: python3-module-imagesize
-Version: 2.0.1
+Version: 2.0.2
 Release: alt1
 
 Summary: Getting image size from png/jpeg/jpeg2000/gif file in pure Python
@@ -51,6 +51,9 @@ BuildRequires: python3-module-setuptools
 %python3_sitelibdir/%oname-%version.dist-info
 
 %changelog
+* Mon Dec 28 2026 Anton Vyatkin <toni@altlinux.org> 2.0.2-alt1
+- New version 2.0.2.
+
 * Tue Aug 25 2026 Anton Vyatkin <toni@altlinux.org> 2.0.1-alt1
 - New version 2.0.1.
 
