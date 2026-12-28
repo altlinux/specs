@@ -2,7 +2,7 @@
 %add_optflags -Wno-deprecated-declarations -Wno-address
 %global soversion 2
 Name: libvpl
-Version: 2.17.0
+Version: 2.18.0
 Release: alt1
 Summary: Intel Video Processing Library
 License: MIT
@@ -90,6 +90,9 @@ the Intel Video Processing Library.
 %_datadir/vpl/
 
 %changelog
+* Mon Dec 28 2026 Anton Farygin <rider@altlinux.org> 2.18.0-alt1
+- 2.17.0 -> 2.18.0
+
 * Fri Jun 26 2026 Anton Farygin <rider@altlinux.org> 2.17.0-alt1
 - 2.16.0 -> 2.17.0
 
