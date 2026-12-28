@@ -14,7 +14,7 @@
 %define _enable_test 1
 
 Name: perl-Module-CoreList
-Version: 5.20261119
+Version: 5.20261221
 Release: alt1
 
 Summary: Module-CoreList - what modules shipped with versions of perl
@@ -68,6 +68,9 @@ the perl sources are kept.
 %perl_vendor_privlib/Module/
 
 %changelog
+* Thu Dec 24 2026 Vitaly Lipatov <lav@altlinux.ru> 5.20261221-alt1
+- new version 5.20261221
+
 * Sat Nov 28 2026 Vitaly Lipatov <lav@altlinux.ru> 5.20261119-alt1
 - new version 5.20261119
 
