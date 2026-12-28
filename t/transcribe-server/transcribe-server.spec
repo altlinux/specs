@@ -4,7 +4,7 @@
 %set_verify_elf_method strict,lint=relaxed,lfs=relaxed
 
 Name: transcribe-server
-Version: 0.0.8
+Version: 0.0.9
 Release: alt1
 
 Summary: OpenAI-compatible speech-to-text server on top of transcribe.cpp
@@ -106,6 +106,9 @@ install -dm755 %buildroot%_localstatedir/transcribe/models
 %dir %_localstatedir/transcribe/models
 
 %changelog
+* Mon Dec 28 2026 Alexey Shabalin <shaba@altlinux.org> 0.0.9-alt1
+- Update to 0.0.9.
+
 * Thu Dec 03 2026 Alexey Shabalin <shaba@altlinux.org> 0.0.8-alt1
 - Update to 0.0.8.
 

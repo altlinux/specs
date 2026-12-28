@@ -14,7 +14,7 @@
 %define soversion 0
 
 Name: transcribe.cpp
-Version: 0.5.2
+Version: 0.6.0
 Release: alt1
 
 Summary: Speech-to-text (ASR) inference in C/C++
@@ -229,6 +229,9 @@ export PATH=$PWD/%_cmake__builddir/bin:$PATH
 %endif
 
 %changelog
+* Mon Dec 28 2026 Alexey Shabalin <shaba@altlinux.org> 0.6.0-alt1
+- Update to 0.6.0.
+
 * Thu Dec 03 2026 Alexey Shabalin <shaba@altlinux.org> 0.5.2-alt1
 - Update to 0.5.2.
 
