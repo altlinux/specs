@@ -1,5 +1,7 @@
+%define _unpackaged_files_terminate_build 1
+
 Name:    grub-customizer
-Version: 5.2.8
+Version: 6.0.0
 Release: alt1
 Summary: Grub Customizer is a graphical interface to configure the grub2/burg settings
 
@@ -9,9 +11,8 @@ URL:     https://launchpad.net/grub-customizer
 
 Source0: https://launchpad.net/grub-customizer/4.0/%{version}/+download/%{name}_%{version}.tar.gz
 Source1: %name.watch
-Source2: %name-ru.po
+#Source2: %name-ru.po
 Patch1:  grub-customizer-alt-desktop-l10n.patch
-Patch2:  grub-customizer-alt-complete-i18n.patch
 
 BuildRequires(pre): cmake
 BuildRequires: ctest
@@ -41,8 +42,7 @@ proxies (script output filter), if required.
 %prep
 %setup -q
 %patch1 -p2
-%patch2 -p2
-install -Dpm0644 %SOURCE2 translation/translation-ru.po
+#install -Dpm0644 %SOURCE2 translation/translation-ru.po
 rm -f translation/*.mo
 
 %build
@@ -78,10 +78,15 @@ install -m 0644 grub.cfg %buildroot%_sysconfdir/%name/grub.cfg
 %_libdir/grubcfg-proxy
 %_desktopdir/%name.desktop
 %_iconsdir/hicolor/*/apps/%name.svg
+%_iconsdir/hicolor/scalable/actions/%name-*.svg
 %_man1dir/%name.1*
-%_datadir/polkit-1/actions/net.launchpad.danielrichter2007.pkexec.grub-customizer.policy
+%_datadir/polkit-1/actions/*.policy
+%_libdir/grub-customizer-helper
 
 %changelog
+* Mon Dec 28 2026 Andrey Cherepanov <cas@altlinux.org> 6.0.0-alt1
+- New version.
+
 * Fri May 08 2026 Andrey Cherepanov <cas@altlinux.org> 5.2.8-alt1
 - New version.
 
