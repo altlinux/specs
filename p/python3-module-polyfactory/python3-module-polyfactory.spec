@@ -4,7 +4,7 @@
 %def_without check
 
 Name:    python3-module-%pypi_name
-Version: 3.2.0
+Version: 3.5.0
 Release: alt1
 
 Summary: Simple and powerful factories for mock data generation
@@ -60,6 +60,9 @@ structs and more.
 %python3_sitelibdir/%{pyproject_distinfo %pypi_name}
 
 %changelog
+* Mon Dec 28 2026 Evgeniy Martynenko <enimalojd@altlinux.org> 3.5.0-alt1
+- New version (3.5.0).
+
 * Wed Dec 24 2025 Alexander Burmatov <thatman@altlinux.org> 3.2.0-alt1
 - New 3.2.0 version.
 

@@ -6,7 +6,7 @@
 %def_with check
 
 Name: python3-module-%pypi_name
-Version: 0.17.0
+Version: 0.18.1
 Release: alt1
 Summary: Modern REST framework for Django with types and async support
 License: MIT
@@ -86,6 +86,9 @@ and OpenAPI schema generation.
 %python3_sitelibdir/__pycache__/%dmr_pytest_name.*
 
 %changelog
+* Mon Dec 28 2026 Evgeniy Martynenko <enimalojd@altlinux.org> 0.18.1-alt1
+- New version (0.18.1).
+
 * Tue Nov 10 2026 Evgeniy Martynenko <enimalojd@altlinux.org> 0.17.0-alt1
 - New version (0.17.0).
 
