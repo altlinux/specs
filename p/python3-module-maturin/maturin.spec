@@ -1,5 +1,5 @@
 Name: python3-module-maturin
-Version: 1.17.0
+Version: 1.17.1
 Release: alt1
 
 Summary: Rust within Python
@@ -53,6 +53,9 @@ tar cf %SOURCE1 .cargo vendor
 %python3_sitelibdir/maturin-%version.dist-info
 
 %changelog
+* Mon Dec 28 2026 Sergey Bolshakov <sbolshakov@altlinux.org> 1.17.1-alt1
+- 1.17.1 released
+
 * Wed Dec 23 2026 Sergey Bolshakov <sbolshakov@altlinux.org> 1.17.0-alt1
 - 1.17.0 released
 
