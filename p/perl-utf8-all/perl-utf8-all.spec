@@ -7,7 +7,7 @@ BuildRequires: perl-podlators
 %define _localstatedir %_var
 
 Name: perl-utf8-all
-Version: 0.026
+Version: 0.027
 Release: alt1
 
 Summary: Turn on Unicode everywhere
@@ -65,7 +65,7 @@ based on names. If you don't want UTF-8 for a particular file handle, you'll
 have to set binmode $filehandle.
 
 %prep
-%setup -q -n utf8-all-%{version}
+%setup -n utf8-all-%{version}
 
 %build
 perl Makefile.PL INSTALLMAN1DIR=%_man1dir INSTALLDIRS=vendor
@@ -81,10 +81,15 @@ make test
 
 %files
 %doc LICENSE README
-%doc Changes README.mkdn
+%doc Changes README.md
 %perl_vendor_privlib/*
 
 %changelog
+* Thu Dec 24 2026 Vitaly Lipatov <lav@altlinux.ru> 0.027-alt1
+- new version 0.027
+- update packaged documentation filename to README.md
+- remove quiet option from %%setup
+
 * Thu Oct 08 2026 Vitaly Lipatov <lav@altlinux.ru> 0.026-alt1
 - new version 0.026
 
