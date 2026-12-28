@@ -1,6 +1,6 @@
 Name: startup-rescue
-Version: 0.50
-Release: alt2
+Version: 0.51
+Release: alt1
 
 Summary: The system startup scripts for rescue disk
 License: GPL-2.0-or-later
@@ -71,6 +71,13 @@ install -pm755 rescue-remote.init %buildroot%_initdir/rescue-remote
 %_bindir/*
 
 %changelog
+* Mon Dec 28 2026 Anton Midyukov <antohami@altlinux.org> 0.51-alt1
+- Fix fixmbr (Closes: 62126):
+  + select only partitioned physical block devices for GRUB
+  + return non-zero exit status on bootloader installation failure
+  + explicitly specify --target=i386-pc for grub-install
+- fixmbr: drop lilo support.
+
 * Mon Mar 10 2025 Anton Midyukov <antohami@altlinux.org> 0.50-alt2
 - spec: add dependency on console-scripts
 
