@@ -7,7 +7,7 @@
 
 Name: hw-test
 Version: 2.3.0
-Release: alt1
+Release: alt2
 
 Summary: Hardware compatibility testing tool for ALT Linux
 Summary(ru_RU): Инструмент тестирования оборудования для ALT Linux
@@ -215,6 +215,9 @@ sed -i -E "s|$a|$b|g" /etc/sudoers
 %doc img html CHANGELOG.md LICENSE README.md
 
 %changelog
+* Mon Dec 28 2026 Pavel Shilov <zerospirit@altlinux.org> 2.3.0-alt2
+- fixed freedesktop Categories in desktop files
+
 * Wed Oct 07 2026 Pavel Shilov <zerospirit@altlinux.org> 2.3.0-alt1
 - Fixed (ALT #58367): no password prompt for dmesg during express sleep checks.
 - Fixed (ALT #53470): wait for confirmation of manual express checks (up to 5 min).
