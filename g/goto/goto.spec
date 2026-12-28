@@ -2,7 +2,7 @@
 %global import_path github.com/grafviktor/goto
 
 Name: goto
-Version: 1.7.1
+Version: 1.8.0
 Release: alt1
 Summary: %name is console SSH client application
 Group: Networking/Remote access
@@ -48,7 +48,7 @@ export GOPATH="$BUILDDIR:%go_path"
 export IGNORE_SOURCES=1
 %golang_install
 mkdir -p %buildroot_bindir
-ln -s %buildroot_bindir/%name %buildroot%_bindir/gg
+ln -s %name %buildroot%_bindir/gg
 
 %files
 %doc *.md
@@ -56,6 +56,9 @@ ln -s %buildroot_bindir/%name %buildroot%_bindir/gg
 %_bindir/gg
 
 %changelog
+* Mon Dec 28 2026 Pavel Shilov <zerospirit@altlinux.org> 1.8.0-alt1
+- updated from 1.7.1 to 1.8.0
+
 * Sat Dec 19 2026 Pavel Shilov <zerospirit@altlinux.org> 1.7.1-alt1
 - updated from 1.6.1 to 1.7.1
 

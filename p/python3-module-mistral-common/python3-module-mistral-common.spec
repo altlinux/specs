@@ -1,7 +1,7 @@
 %define _unpackaged_files_terminate_build 1
 %define pypi_name mistral-common
 Name: python3-module-mistral-common
-Version: 1.11.5
+Version: 1.13.1
 Release: alt1
 Summary: Mistral-common is a library of common utilities for Mistral AI
 License: Apache-2.0
@@ -48,5 +48,8 @@ Mistral-common is a library of common utilities for Mistral AI.
 %_bindir/mistral_common
 
 %changelog
+* Mon Dec 28 2026 Pavel Shilov <zerospirit@altlinux.org> 1.13.1-alt1
+- updated from 1.11.5 to 1.13.1
+
 * Sun Dec 27 2026 Pavel Shilov <zerospirit@altlinux.org> 1.11.5-alt1
 - Initial build for Sisyphus.

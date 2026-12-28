@@ -1,7 +1,7 @@
 %define _unpackaged_files_terminate_build 1
 
 Name: python3-module-nvtx
-Version: 0.2.15
+Version: 0.2.17
 Release: alt1
 Summary: Python NVTX - Python code annotation library
 License: Apache-2.0 WITH LLVM-exception
@@ -41,5 +41,8 @@ profiling with NVIDIA Nsight and other NVTX-aware tools.
 %python3_sitelibdir/%{pyproject_distinfo nvtx}
 
 %changelog
+* Mon Dec 28 2026 Pavel Shilov <zerospirit@altlinux.org> 0.2.17-alt1
+- updated from 0.2.15 to 0.2.17
+
 * Sun Dec 27 2026 Pavel Shilov <zerospirit@altlinux.org> 0.2.15-alt1
 - Initial build for Sisyphus.

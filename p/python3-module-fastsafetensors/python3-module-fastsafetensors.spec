@@ -1,7 +1,7 @@
 %define _unpackaged_files_terminate_build 1
 
 Name: python3-module-fastsafetensors
-Version: 0.3.2
+Version: 0.5.0
 Release: alt1
 Summary: High-performance safetensors model loader
 License: Apache-2.0
@@ -43,5 +43,8 @@ GPU-accelerated loading via direct storage and GPU direct storage APIs.
 %python3_sitelibdir/%{pyproject_distinfo fastsafetensors}
 
 %changelog
+* Mon Dec 28 2026 Pavel Shilov <zerospirit@altlinux.org> 0.5.0-alt1
+- updated from 0.3.2 to 0.5.0
+
 * Sun Dec 27 2026 Pavel Shilov <zerospirit@altlinux.org> 0.3.2-alt1
 - Initial build for Sisyphus.

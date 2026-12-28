@@ -5,13 +5,13 @@
 %def_with check
 
 Name: python3-module-%pypi_name
-Version: 0.33.3
+Version: 0.33.4
 Release: alt1
 Summary: SoCo (Sonos Controller) is a Python project that allows you to programmatically control Sonos speakers.
 License: MIT
 Group: Development/Python3
-Url: https://github.com/SoCo/SoCo
-Vcs: https://pypi.org/project/soco/
+Url: https://pypi.org/project/soco/
+Vcs: https://github.com/SoCo/SoCo
 
 BuildArch: noarch
 
@@ -66,6 +66,9 @@ BuildRequires: python3(build)
 %python3_sitelibdir/%{pyproject_distinfo %pypi_name}/
 
 %changelog
+* Mon Dec 28 2026 Pavel Shilov <zerospirit@altlinux.org> 0.33.4-alt1
+- updated from 0.33.3 to 0.33.4
+
 * Sun Dec 27 2026 Pavel Shilov <zerospirit@altlinux.org> 0.33.3-alt1
 - updated from 0.33.2 to 0.33.3
 
