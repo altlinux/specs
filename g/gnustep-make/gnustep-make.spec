@@ -8,7 +8,7 @@
 %define optflags_lto %nil
 
 Name: gnustep-make
-Version: 2.9.3
+Version: 2.9.4
 Release: alt1
 # https://github.com/gnustep/tools-make
 License: GPL-3.0+
@@ -67,12 +67,12 @@ OBJCFLAGS="%optflags"
 export OBJCFLAGS="$OBJCFLAGS -DGNUSTEP -DGNU_RUNTIME"
 export CFLAGS="%optflags"
 export CXXFLAGS="%optflags"
-export SHELLPROG="/bin/bash"
 %autoreconf
 %configure \
 	--libexecdir=%_libdir \
 	--enable-flattened \
 	--with-layout=fhs-system-alt \
+	--with-bash-path=/bin/bash \
 %if_with objc2
 	--with-objc-lib-flag=-lobjc2 \
 %endif
@@ -148,6 +148,7 @@ rm -f %buildroot%_infodir/*
 %files devel
 %attr(755,root,root) %_sysconfdir/profile.d/*
 %_datadir/GNUstep/Makefiles/*.make
+%_datadir/GNUstep/Makefiles/lsan-suppressions
 %_datadir/GNUstep/Makefiles/*.template
 %_datadir/GNUstep/Makefiles/Instance
 %_datadir/GNUstep/Makefiles/Master
@@ -161,6 +162,11 @@ rm -f %buildroot%_infodir/*
 %endif
 
 %changelog
+* Tue Dec 22 2026 Vitaly Lipatov <lav@altlinux.ru> 2.9.4-alt1
+- New version 2.9.4.
+- Adapt ALT resource paths and package LeakSanitizer suppressions.
+- Set the Bash path using the new configure option.
+
 * Thu Oct 08 2026 Vitaly Lipatov <lav@altlinux.ru> 2.9.3-alt1
 - New version 2.9.3.
 - Require makeinfo and texi2pdf and verify generated PDF/HTML manuals.
