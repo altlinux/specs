@@ -1,5 +1,5 @@
 Name: kodi-addon-pvr-iptvsimple
-Version: 22.6.5
+Version: 22.7.1
 Release: alt1
 
 Summary: IPTVSimple addon for Kodi
@@ -14,6 +14,7 @@ Source: %name-%version.tar
 
 BuildRequires: cmake gcc-c++ kodi-devel
 BuildRequires: libpugixml-devel liblzma-devel zlib-devel
+BuildRequires: nlohmann-json-devel
 
 %description
 %summary
@@ -33,6 +34,9 @@ BuildRequires: libpugixml-devel liblzma-devel zlib-devel
 %_datadir/kodi/addons/pvr.iptvsimple
 
 %changelog
+* Mon Dec 28 2026 Sergey Bolshakov <sbolshakov@altlinux.org> 22.7.1-alt1
+- 22.7.1 released
+
 * Wed Oct 07 2026 Sergey Bolshakov <sbolshakov@altlinux.org> 22.6.5-alt1
 - 22.6.5 released
 
