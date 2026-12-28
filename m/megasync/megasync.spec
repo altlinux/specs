@@ -1,5 +1,5 @@
 Name: megasync
-Version: 6.7.0.3
+Version: 7.0.1.0
 Release: alt1
 
 Summary: Easy automated syncing between your computers and your MEGA Cloud Drive
@@ -13,9 +13,9 @@ Packager: Vitaly Lipatov <lav@altlinux.ru>
 # Source-url: https://github.com/meganz/MEGAsync/archive/v%{version}_Linux.tar.gz
 Source: v%{version}_Linux.tar.gz
 
-# MEGAsync v6.6.2.0_Linux pins the MEGA SDK submodule to v10.19.0.
+# MEGAsync v7.0.1.0_Linux pins the MEGA SDK submodule to v10.23.0.
 # The SDK has no stable ABI: update megasync and libmegasdk together (one task).
-%define sdk_version 10.19.0
+%define sdk_version 10.23.0
 %define sdk_abiversion %(echo %sdk_version | cut -d. -f1-2)
 
 # Build with the installed MEGA SDK instead of the src/MEGASync/mega submodule
@@ -25,19 +25,22 @@ Patch3: megasync-6.6.2.0-system-gfxworker.patch
 Patch4: megasync-6.6.2.0-offline-clang-format.patch
 Patch5: megasync-6.6.2.0-zlib.patch
 
-BuildRequires(pre): rpm-build-cmake rpm-macros-qt5
+BuildRequires(pre): rpm-macros-cmake rpm-macros-qt5
+BuildRequires: rpm-build-cmake
 BuildRequires: gcc-c++
 BuildRequires: libmegasdk-devel = %sdk_version
-BuildRequires: qt5-base-devel qt5-declarative-devel qt5-svg-devel qt5-tools-devel qt5-x11extras-devel
+BuildRequires: qt6-base-devel >= 6.8
+BuildRequires: qt6-declarative-devel qt6-svg-devel qt6-tools-devel qt6-scxml-devel
+BuildRequires: desktop-file-utils
 BuildRequires: libxcb-devel zlib-devel
 
 # the soname (libmega.so.%sdk_abiversion) does not pin the SDK patch release
 Requires: libmega%sdk_abiversion = %sdk_version
-Requires: libmega-qt%sdk_abiversion = %sdk_version
+Requires: libmega%sdk_abiversion-qt6 = %sdk_version
 # the graphics helper is started by the path, not linked
 Requires: libmegasdk-gfxworker = %sdk_version
 # QML modules imported by the UI from the embedded resources
-Requires: qt5-quickcontrols qt5-quickcontrols2 qt5-graphicaleffects
+Requires: qt6-declarative
 
 %description
 Easy automated syncing between your computers and your MEGA cloud drive.
@@ -55,6 +58,7 @@ of the official sync client of MEGA: https://mega.nz/sync
 
 %build
 %cmake \
+    -DCMAKE_SKIP_INSTALL_RPATH=ON \
     -DCMAKE_BUILD_TYPE=RelWithDebInfo \
     -DUSE_SYSTEM_MEGA_SDK=ON \
     -DENABLE_DESKTOP_APP_WERROR=OFF \
@@ -70,6 +74,8 @@ of the official sync client of MEGA: https://mega.nz/sync
 # the project installs into usr/... relative to an empty prefix
 DESTDIR=%buildroot cmake --install %_cmake__builddir --prefix /
 
+desktop-file-edit --add-category=FileTransfer %buildroot%_desktopdir/%name.desktop
+
 %files
 %_bindir/%name
 %_desktopdir/%name.desktop
@@ -79,6 +85,16 @@ DESTDIR=%buildroot cmake --install %_cmake__builddir --prefix /
 %_datadir/%name/
 
 %changelog
+* Thu Dec 24 2026 Vitaly Lipatov <lav@altlinux.ru> 7.0.1.0-alt1
+- new version 7.0.1.0 (Qt6)
+- build with system MEGA SDK 10.23.0
+- drop qt5-base-devel, qt5-declarative-devel,
+  qt5-svg-devel, qt5-tools-devel and qt5-x11extras-devel
+- build with qt6-base-devel, qt6-declarative-devel, qt6-svg-devel,
+  qt6-tools-devel and qt6-scxml-devel for Qt State Machine
+- use desktop-file-utils to add the FileTransfer category
+- use rpm-macros-cmake for spec parsing and rpm-build-cmake for building
+
 * Mon Oct 26 2026 Vitaly Lipatov <lav@altlinux.ru> 6.7.0.3-alt1
 - new version 6.7.0.3
 

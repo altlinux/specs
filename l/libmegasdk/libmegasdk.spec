@@ -1,5 +1,5 @@
 Name: libmegasdk
-Version: 10.19.0
+Version: 10.23.0
 Release: alt1
 
 Summary: MEGA SDK - Client Access Engine
@@ -23,8 +23,9 @@ Patch5: libmegasdk-10.19.0-direct-deps.patch
 
 Packager: Vitaly Lipatov <lav@altlinux.ru>
 
-BuildRequires(pre): rpm-build-cmake
-BuildRequires: gcc-c++ qt5-base-devel
+BuildRequires(pre): rpm-macros-cmake
+BuildRequires: rpm-build-cmake
+BuildRequires: gcc-c++ qt6-base-devel
 BuildRequires: libcryptopp-devel libsodium-devel libsqlite3-devel libcurl-devel libssl-devel libicu-devel
 BuildRequires: libuv-devel libfreeimage-devel libmediainfo-devel libzen-devel libreadline-devel
 # libmediainfo.pc refers to glib-2.0 includes
@@ -45,32 +46,33 @@ MEGA is different - unlike the industry norm where the cloud storage provider ho
 with MEGA, you control the encryption, you hold the keys, and you decide who you grant or deny access to your files.
 
 %package -n libmega%abiversion
+Obsoletes: libmega10.19 < %EVR
 Summary: MEGA SDK shared library
 Group: System/Libraries
 
 %description -n libmega%abiversion
 MEGA SDK - Client Access Engine shared library.
 
-%package -n libmega-qt%abiversion
-Summary: Qt5 bindings for MEGA SDK shared library
+%package -n libmega%abiversion-qt6
+Obsoletes: libmega-qt10.19 < %EVR
+Summary: Qt6 bindings for MEGA SDK shared library
 Group: System/Libraries
 
-%description -n libmega-qt%abiversion
-Qt5 bindings for MEGA SDK - Client Access Engine shared library.
+%description -n libmega%abiversion-qt6
+Qt6 bindings for MEGA SDK - Client Access Engine shared library.
 
 %package devel
 Summary: Development files for %name
 Group: Development/C
 Requires: libmega%abiversion = %EVR
-Requires: libmega-qt%abiversion = %EVR
+Requires: libmega%abiversion-qt6 = %EVR
 # the exported CMake targets include MEGA::gfxworker
 Requires: %name-gfxworker = %EVR
-Provides: %name-devel-qt5 = %EVR
 Obsoletes: %name-devel-qt5 < %EVR
 
 %description devel
 This package contains the headers, pkg-config and CMake files necessary
-for developing with %name (including the Qt5 bindings).
+for developing with %name (including the Qt6 bindings).
 
 %package gfxworker
 Summary: MEGA SDK isolated graphics processing helper
@@ -128,7 +130,7 @@ Example tools from MEGA SDK - Client Access Engine
 %_libdir/libmega.so.%abiversion
 %_libdir/libmega.so.%version
 
-%files -n libmega-qt%abiversion
+%files -n libmega%abiversion-qt6
 %_libdir/libmega-qt.so.%abiversion
 %_libdir/libmega-qt.so.%version
 
@@ -147,6 +149,12 @@ Example tools from MEGA SDK - Client Access Engine
 %_bindir/megacli
 
 %changelog
+* Thu Dec 24 2026 Vitaly Lipatov <lav@altlinux.ru> 10.23.0-alt1
+- new version 10.23.0 (libmega.so.10.23)
+- switch SDK bindings to Qt6 and package them as libmega10.23-qt6
+- replace qt5-base-devel with qt6-base-devel for the bindings
+- use rpm-macros-cmake for spec parsing and rpm-build-cmake for building
+
 * Sun Oct 11 2026 Vitaly Lipatov <lav@altlinux.ru> 10.19.0-alt1
 - new version 10.19.0 (CMake build)
 - build SDKlib as shared libmega.so.10.19 (the ABI changes every minor release)
