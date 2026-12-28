@@ -3,7 +3,7 @@
 %define pypi_name radicale
 
 Name: radicale
-Version: 3.9.3
+Version: 3.9.4
 Release: alt1
 
 Summary: CalDAV and CardDAV server
@@ -15,6 +15,7 @@ Url: https://radicale.org/
 # Source-url: https://github.com/Kozea/Radicale/archive/refs/tags/v%version.tar.gz
 Source: %name-%version.tar
 Source1: %name.sysusers.conf
+Patch0: radicale-test-handle-width.patch
 
 BuildArch: noarch
 
@@ -62,6 +63,7 @@ as a library by other applications (for example, etesync-dav).
 
 %prep
 %setup
+%patch0 -p1
 # upstream unit expects the binary in /usr/libexec/radicale
 subst 's|^ExecStart=.*|ExecStart=%_bindir/radicale|' contrib/systemd/radicale.service
 
@@ -107,6 +109,12 @@ mkdir -p %buildroot%_localstatedir/%name/collections %buildroot%_cachedir/%name
 %python3_sitelibdir/%{pyproject_distinfo %pypi_name}/
 
 %changelog
+* Thu Dec 24 2026 Vitaly Lipatov <lav@altlinux.ru> 3.9.4-alt1
+- new version 3.9.4
+- fix the Windows file lock test on 32-bit hosts.
+- fixes:
+  + CVE-2026-130838: fix authorization bypass (fixed in 3.8.3).
+
 * Tue Dec 08 2026 Vitaly Lipatov <lav@altlinux.ru> 3.9.3-alt1
 - new version 3.9.3
 
