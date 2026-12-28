@@ -1,7 +1,7 @@
 %define _unpackaged_files_terminate_build 1
 
 Name: alt-components
-Version: 0.6.17
+Version: 0.6.18
 Release: alt1
 
 Summary: Alterator application for managing system components
@@ -27,7 +27,7 @@ BuildRequires: libexpected-devel
 BuildRequires: alterator-entry >= 0.4.6
 
 Requires: alterator-backend-images
-Requires: alterator-backend-packages >= 0.2.14-alt1
+Requires: alterator-backend-packages >= 0.2.22-alt1
 Requires: alterator-backend-component >= 0.3.7-alt1
 Requires: alterator-module-executor >= 0.1.29
 Requires: alterator-backend-systeminfo >= 0.4.3-alt1
@@ -66,6 +66,10 @@ find ./alterator/*.{object,application,backend} -type f -exec alterator-entry va
 %_iconsdir/hicolor/*/*/*.svg
 
 %changelog
+* Mon Dec 28 2026 Maria Alexeeva <alxvmr@altlinux.org> 0.6.18-alt1
+- Fix component filtering by architecture when the arches field is empty.
+- Bump the required version of alterator-backend-packages.
+
 * Thu Nov 12 2026 Maria Alexeeva <alxvmr@altlinux.org> 0.6.17-alt1
 - Add support for installing and removing container images.
 - Update browsing UI.

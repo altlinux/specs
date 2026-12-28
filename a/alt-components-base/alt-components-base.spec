@@ -1,7 +1,7 @@
 %define _unpackaged_files_terminate_build 1
 
 Name: alt-components-base
-Version: 0.10.18
+Version: 0.10.19
 Release: alt1
 
 Summary: Base set of ALT Distributions components
@@ -183,6 +183,9 @@ install -v -p -m 755 -D scripts/alt-components-base-editions.sh %buildroot%_libe
 %_alterator_datadir/editions/edition_education
 
 %changelog
+* Mon Dec 28 2026 Maria Alexeeva <alxvmr@altlinux.org> 0.10.19-alt1
+- Exclude components and packages unavailable on e2k (thx Dmitriy Terekhin).
+
 * Thu Dec 24 2026 Evgenii Sozonov <arzdez@altlinux.org> 0.10.18-alt1
 - components: Switch nextcloud-container to the ALT Registry image
 

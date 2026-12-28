@@ -2,7 +2,7 @@
 %define mod_name alterator_entry
 
 Name: alterator-entry
-Version: 0.4.18
+Version: 0.4.19
 Release: alt1
 
 Summary: Common files for Alterator Entry specification
@@ -75,6 +75,13 @@ find examples -type f | xargs ./scripts/alterator-entry validate
 %python3_sitelibdir/%{pyproject_distinfo %mod_name}
 
 %changelog
+* Mon Dec 28 2026 Maria Alexeeva <alxvmr@altlinux.org> 0.4.19-alt1
+- Filter components by architecture using the arches key
+  (thx Dmitriy Terekhin).
+- Document Alterator Framework module integration in Object entries
+  (thx Oleg Chagaev).
+- Fix typo in documentation (thx Andrey Alekseev).
+
 * Mon Dec 14 2026 Maria Alexeeva <alxvmr@altlinux.org> 0.4.18-alt1
 - Add sources list to edition entry.
 
