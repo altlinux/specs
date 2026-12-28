@@ -3,7 +3,7 @@
 %define boring_commit 156c7b75ae9b8c3b3f847acf264f17594c3859fb
 
 Name: curl-impersonate
-Version: 2.4.2
+Version: 2.5.0
 Release: alt1
 
 Summary: curl with browser TLS and HTTP fingerprints
@@ -119,7 +119,7 @@ build_private ngtcp2 -DENABLE_LIB_ONLY=ON \
     -DCMAKE_C_FLAGS="%optflags -I$private/include" \
     -DCMAKE_SHARED_LINKER_FLAGS="-Wl,--exclude-libs,ALL" \
     -DCMAKE_SKIP_RPATH=ON \
-    -DCMAKE_PROJECT_CURL_INCLUDE="$top/cmake/WebCrypto.cmake" \
+    -DCMAKE_PROJECT_CURL_INCLUDE="$top/cmake/Bridges.cmake" \
     -DCURL_IMPERSONATE_SOURCE_DIR="$top" \
     -DCURL_IMPERSONATE_VERSION=%version \
     -DCURL_IMPERSONATE_INSTALL_SHARED=ON -DCURL_DISABLE_INSTALL=ON \
@@ -187,6 +187,9 @@ cmp test-input test-output
 %_libdir/cmake/CurlImpersonate/
 
 %changelog
+* Thu Dec 24 2026 Vitaly Lipatov <lav@altlinux.ru> 2.5.0-alt1
+- new version (2.5.0)
+
 * Fri Dec 11 2026 Vitaly Lipatov <lav@altlinux.ru> 2.4.2-alt1
 - new version 2.4.2
 

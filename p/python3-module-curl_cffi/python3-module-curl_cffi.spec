@@ -2,7 +2,7 @@
 
 Name: python3-module-curl_cffi
 Version: 0.17.1
-Release: alt1
+Release: alt2
 
 Summary: Python CFFI bindings for curl with browser impersonation
 
@@ -66,6 +66,9 @@ PY
 %python3_sitelibdir/%{pyproject_distinfo %pypi_name}/
 
 %changelog
+* Thu Dec 24 2026 Vitaly Lipatov <lav@altlinux.ru> 0.17.1-alt2
+- rebuild against curl-impersonate 2.5.0.
+
 * Fri Dec 11 2026 Vitaly Lipatov <lav@altlinux.ru> 0.17.1-alt1
 - new version 0.17.1
 - fixes:
