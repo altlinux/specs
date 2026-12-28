@@ -1,5 +1,5 @@
 Name: unrtf
-Version: 0.21.12
+Version: 0.21.14
 Release: alt1
 
 Summary: UnRTF is a moderately complicated converter from RTF to other formats
@@ -62,6 +62,9 @@ autoreconf -fi
 %_datadir/%name/*
 
 %changelog
+* Mon Dec 28 2026 Ilya Mashkin <oddity@altlinux.ru> 0.21.14-alt1
+- 0.21.14
+
 * Sat Sep 19 2026 Ilya Mashkin <oddity@altlinux.ru> 0.21.12-alt1
 - 0.21.12
 
