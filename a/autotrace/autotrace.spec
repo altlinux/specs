@@ -5,7 +5,7 @@
 %define pstoedit_ver 3.32
 
 Name: autotrace
-Version: 0.50.0
+Version: 0.50.1
 Release: alt1
 
 Summary: Bitmap to vector graphics converter
@@ -112,6 +112,9 @@ autoreconf -fisv
 %endif
 
 %changelog
+* Mon Dec 28 2026 Anton Farygin <rider@altlinux.org> 0.50.1-alt1
+- 0.50.0 -> 0.50.1
+
 * Thu Dec 24 2026 Anton Farygin <rider@altlinux.org> 0.50.0-alt1
 - 0.40.1 -> 0.50.0
 
