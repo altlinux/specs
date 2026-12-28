@@ -1,7 +1,7 @@
 %def_without static
 
 Name: pstoedit
-Version: 4.02
+Version: 4.5
 Release: alt2
 
 Summary: converts Postscript(TM) and PDF files to other vector graphic formats
@@ -27,13 +27,15 @@ Patch14: pstoedit-3.45-elif.patch
 # Fix cflags of the pkg-config file
 Patch15:         pstoedit-pkglibdir.patch
 Patch16:         pstoedit-fix-gcc12.patch
-
+Patch17:         %{name}-force_CXXFLAGS.patch
 
 Requires: lib%name = %version-%release
 
 
 # Automatically added by buildreq on Tue May 30 2006
-BuildRequires: fontconfig gcc-c++ ghostscript-classic libgd-devel libImageMagick-devel libplotter-devel libpng-devel pkg-config
+BuildRequires: fontconfig gcc-c++ ghostscript-classic libgd-devel libImageMagick-devel libplotter-devel libpng-devel pkg-config libEMF-devel libplot-devel texlive
+BuildRequires: rpm-macros-qt6 qt6-base-devel qt6-tools qt6-svg-devel qt6-tools-devel qt6-qtbase-gui libqt6-gui cmake plotutils libmagic-devel autoconf-archive 
+BuildRequires: texlive-latex-recommended texlive-extra texlive-latex-extra texlive-collection-binextra chrpath
 
 %package -n lib%name
 Summary: Libraries for pstoedit
@@ -111,8 +113,9 @@ Static libraries for developing pstoedit addons
 %patch12 -p1 -b .gcc43
 #patch13 -p1 -b .asy
 #patch14 -p1 -b .elif
-%patch15 -p1
-%patch16 -p1
+#patch15 -p1
+#patch16 -p1
+#patch17 -p1
 
 %__chmod 644 doc/*
 %__chmod 644 examples/*
@@ -121,17 +124,34 @@ Static libraries for developing pstoedit addons
 %__chmod 644 othersrc/gsdllinc/*
 
 %build
-%configure
-sed -ri 's/^(hardcode_libdir_flag_spec|runpath_var)=.*/\1=/' libtool
-%make CXXFLAGS="$RPM_OPT_FLAGS" CFLAGS="$RPM_OPT_FLAGS"
+#set_gcc_version 13
+#./autogen.sh
+autoreconf -if --warnings=all
+export OPTFLAGS="%{optflags}"
+%configure --disable-static --enable-docs=yes \
+           --with-magick --with-libplot --with-emf --with-gui
 
+#sed -ri 's/^(hardcode_libdir_flag_spec|runpath_var)=.*/\1=/' libtool
+chmod +x doc/latex2man.local
+%make_build
+# --enable-docs=no
+
+
+
+#make CXXFLAGS="$RPM_OPT_FLAGS" CFLAGS="$RPM_OPT_FLAGS"
+
+#make_build CXXFLAGS="$RPM_OPT_FLAGS" CFLAGS="$RPM_OPT_FLAGS"
+#make_build
 
 %install
-%makeinstall pkgdatadir=$RPM_BUILD_ROOT%_datadir/pstoedit
+%makeinstall 
+#makeinstall pkgdatadir=$RPM_BUILD_ROOT%_datadir/pstoedit
 %__install -d $RPM_BUILD_ROOT%_man1dir
 %__install -m 664 doc/pstoedit.1 $RPM_BUILD_ROOT%_man1dir
 
 
+chrpath -d $RPM_BUILD_ROOT%{_bindir}/pstoedit
+#chrpath -d $RPM_BUILD_ROOT%{_bindir}/PstoeditQtGui
 
 # remove non-packaged files
 %__rm -f %buildroot%_libdir/*.la
@@ -144,7 +164,7 @@ sed -ri 's/^(hardcode_libdir_flag_spec|runpath_var)=.*/\1=/' libtool
 %files
 %_bindir/pstoedit
 %_man1dir/*
-%doc doc/changelog.htm doc/readme.txt doc/pstoedit.tex doc/pstoedit.pdf doc/pstoedit.htm doc/pstoedit.trans examples contrib/java
+%doc doc/changelog.htm README.md SECURITY.md doc/pstoedit.tex doc/pstoedit.pdf doc/pstoedit.htm doc/pstoedit.trans examples contrib/java
 
 %files -n lib%name
 %_libdir/*.so.*
@@ -156,7 +176,7 @@ sed -ri 's/^(hardcode_libdir_flag_spec|runpath_var)=.*/\1=/' libtool
 %files -n lib%name-devel
 %_libdir/*.so
 %_includedir/*
-%_datadir/aclocal/*
+#_datadir/aclocal/*
 %_libdir/pkgconfig/*
 
 %if_with static
@@ -167,6 +187,13 @@ sed -ri 's/^(hardcode_libdir_flag_spec|runpath_var)=.*/\1=/' libtool
 %endif
 
 %changelog
+* Mon Dec 28 2026 Ilya Mashkin <oddity@altlinux.ru> 4.5-alt2
+- add missing patch
+
+* Mon Dec 28 2026 Ilya Mashkin <oddity@altlinux.ru> 4.5-alt1
+- 4.5
+- Qt6 added to Reqs
+
 * Mon Aug 18 2025 Ilya Mashkin <oddity@altlinux.ru> 4.02-alt2
 - Fix FTBFS
 
