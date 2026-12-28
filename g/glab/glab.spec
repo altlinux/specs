@@ -8,7 +8,7 @@
 %def_with docs
 
 Name: glab
-Version: 1.130.0
+Version: 1.141.0
 Release: alt1
 
 Summary: A GitLab CLI tool bringing GitLab to your command line
@@ -100,6 +100,9 @@ mkdir -p %buildroot%zsh_completionsdir
 %_man1dir/*.1.*
 
 %changelog
+* Tue Dec 22 2026 Artem Krasovskiy <aibure@altlinux.org> 1.141.0-alt1
+- Updated to 1.141.0.
+
 * Fri Nov 13 2026 Artem Krasovskiy <aibure@altlinux.org> 1.130.0-alt1
 - Updated to 1.130.0.
 
