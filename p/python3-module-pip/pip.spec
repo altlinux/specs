@@ -7,7 +7,7 @@
 %def_with check
 
 Name: python3-module-%pypi_name
-Version: 26.3
+Version: 26.3.1
 Release: alt1
 
 Summary: The PyPA recommended tool for installing Python packages
@@ -118,6 +118,9 @@ export NO_LATEST_WHEELS=YES
 %system_wheels_path/%{pep427_name %pypi_name}-%version-*.whl
 
 %changelog
+* Fri Dec 25 2026 Stanislav Levin <slev@altlinux.org> 26.3.1-alt1
+- 26.3 -> 26.3.1
+
 * Tue Nov 03 2026 Stanislav Levin <slev@altlinux.org> 26.3-alt1
 - 26.2.2 -> 26.3
 
