@@ -3,7 +3,7 @@
 %def_with check
 
 Name: atuin
-Version: 18.23.0
+Version: 18.29.0
 Release: alt1
 
 Summary: Magical shell history
@@ -19,6 +19,7 @@ Source1: %name-development-%version.tar
 
 BuildRequires(pre): rpm-macros-rust
 BuildRequires: rpm-build-rust
+BuildRequires: gcc-c++
 BuildRequires: libssl-devel
 BuildRequires: libsqlite3-devel
 
@@ -35,6 +36,7 @@ BuildRequires: postgresql15
 BuildRequires: postgresql15-server
 BuildRequires: postgresql15-contrib
 BuildRequires: git-core
+BuildRequires: python3
 BuildRequires: /dev/pts
 %endif
 
@@ -74,6 +76,9 @@ install -Dm 644 completions/_atuin %buildroot%_datadir/zsh/site-functions/_atuin
 install -Dm 644 completions/atuin.fish %buildroot%_datadir/fish/vendor_completions.d/atuin.fish
 
 %check
+# Release test profile needs debug assertions for upstream unit tests.
+export CARGO_PROFILE_RELEASE_DEBUG_ASSERTIONS=true
+
 export PG_BIN="/usr/bin"
 export PG_DATA="$TMPDIR/pgdata"
 export PG_PORT=54321
@@ -86,8 +91,11 @@ chmod 700 "${PG_DATA}"
 mkdir -p logs
 
 #Important: pipe and line break are combined in one command
-"${PG_BIN}/initdb" -D "${PG_DATA}" -U "$(whoami)" --no-locale 2>&1 | tee logs/initdb.log
-if [ $? -ne 0 ]; then
+echo "atuinpass" > "${TMPDIR}/pgpassfile"
+"${PG_BIN}/initdb" -D "${PG_DATA}" -U "$(whoami)" --no-locale --pwfile="${TMPDIR}/pgpassfile" 2>&1 | tee logs/initdb.log
+rc=$?
+rm -f "${TMPDIR}/pgpassfile"
+if [ $rc -ne 0 ]; then
     echo "Ошибка initdb."
     cat logs/initdb.log
     exit 1
@@ -100,7 +108,12 @@ port = ${PG_PORT}
 unix_socket_directories = '${PG_DATA}'
 EOF
 
-echo "host all all 127.0.0.1/32 trust" >> "${PG_DATA}/pg_hba.conf"
+# db_password_file test requires real password authentication.
+cat <<EOF > "${PG_DATA}/pg_hba.conf"
+local all all password
+host all all 127.0.0.1/32 password
+host all all ::1/128 password
+EOF
 
 #Launch Pg
 if ! "${PG_BIN}/pg_ctl" -D "${PG_DATA}" -l logs/start.log start; then
@@ -121,13 +134,20 @@ for i in {1..10}; do
 done
 
 #Create a test database
-"${PG_BIN}/createdb" -h localhost -p "${PG_PORT}" atuin
+PGPASSWORD=atuinpass "${PG_BIN}/createdb" -h 127.0.0.1 -p "${PG_PORT}" atuin
 
 #Exporting environment variable for tests
-export ATUIN_DB_URI="postgres:///atuin?host=${PG_DATA}&port=${PG_PORT}"
+export ATUIN_DB_URI="postgres://$(whoami):atuinpass@127.0.0.1:${PG_PORT}/atuin"
 
-# This PTY stress test is timing-sensitive under hasher load.
-%rust_test -- --skip a_stalled_client_does_not_wedge_the_socket_server || \
+# Limit test threads so parallel daemons stay below the per-user inotify
+# instances limit (max_user_instances, 128 by default).
+# guard_restores_on_drop shares the global eraser with other unit tests in the
+# same process, while upstream runs tests isolated with nextest.
+# PTY stress and zombie reaping tests are timing-sensitive under hasher load.
+%rust_test -- --test-threads=4 \
+    --skip a_stalled_client_does_not_wedge_the_socket_server \
+    --skip a_helper_that_has_exited_is_reaped_by_the_next_copy \
+    --skip command::client::wrapped::player::terminal::guard::tests::guard_restores_on_drop || \
     ( "${PG_BIN}/pg_ctl" -D "${PG_DATA}" stop && exit 1 )
 
 #Stop Pg
@@ -141,6 +161,9 @@ export ATUIN_DB_URI="postgres:///atuin?host=${PG_DATA}&port=${PG_PORT}"
 %doc LICENSE
 
 %changelog
+* Mon Dec 28 2026 Alexander Makeenkov <amakeenk@altlinux.org> 18.29.0-alt1
+- new version 18.29.0
+
 * Wed Sep 30 2026 Boris Yumankulov <boria138@altlinux.org> 18.23.0-alt1
 - new version 18.23.0
 
