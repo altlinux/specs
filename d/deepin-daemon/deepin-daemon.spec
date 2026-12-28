@@ -6,7 +6,7 @@
 %define _libexecdir %_prefix/libexec
 
 Name: deepin-daemon
-Version: 6.3.0
+Version: 6.3.2
 Release: alt1
 Epoch: 2
 
@@ -227,6 +227,9 @@ exit 0
 %_datadir/lightdm/lightdm.conf.d/60-deepin.conf
 
 %changelog
+* Mon Dec 28 2026 Leontiy Volodin <lvol@altlinux.org> 2:6.3.2-alt1
+- New version 6.3.2.
+
 * Fri Dec 11 2026 Leontiy Volodin <lvol@altlinux.org> 2:6.3.0-alt1
 - New version 6.3.0.
 - Fixed permissions.
