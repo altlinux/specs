@@ -1,5 +1,5 @@
 Name: lightpanda
-Version: 1.0.10
+Version: 1.0.11
 Release: alt1
 
 Summary: Lightpanda headless browser
@@ -62,5 +62,8 @@ chrpath -d %buildroot%_bindir/lightpanda
 %_bindir/lightpanda
 
 %changelog
+* Mon Dec 28 2026 Sergey Bolshakov <sbolshakov@altlinux.org> 1.0.11-alt1
+- 1.0.11
+
 * Thu Dec 24 2026 Sergey Bolshakov <sbolshakov@altlinux.org> 1.0.10-alt1
 - 1.0.10 released
