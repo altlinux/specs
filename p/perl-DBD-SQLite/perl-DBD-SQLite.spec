@@ -1,7 +1,7 @@
 %define _unpackaged_files_terminate_build 1
 %define dist DBD-SQLite
 Name: perl-%dist
-Version: 1.78
+Version: 1.79
 Release: alt1
 
 Summary: SQLite driver for DBI interface in Perl
@@ -20,7 +20,7 @@ SQLite is a small C library that implements a self-contained,
 embeddable, zero-configuration SQL database engine.
 
 %prep
-%setup -q -n %{dist}-%{version}
+%setup -n %{dist}-%{version}
 #rm -rv inc/
 
 # remove sqlite sources
@@ -51,6 +51,10 @@ sed -i- 's/require DBD::SQLite/die/' Makefile.PL
 	%perl_vendor_autolib/DBD
 
 %changelog
+* Thu Dec 24 2026 Vitaly Lipatov <lav@altlinux.ru> 1.79-alt1
+- new version 1.79
+- remove the deprecated quiet setup option.
+
 * Mon Oct 12 2026 Vitaly Lipatov <lav@altlinux.ru> 1.78-alt1
 - NMU: new version 1.78.
 
