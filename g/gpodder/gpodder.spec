@@ -3,7 +3,7 @@
 
 Name: gpodder
 Version: 3.11.5
-Release: alt1
+Release: alt1.1
 
 Summary: Media aggregator and podcast client
 License: GPL-3.0-or-later
@@ -18,6 +18,7 @@ Source: https://github.com/gpodder/gpodder/archive/%version/%name-%version.tar.g
 Source: %name-%version.tar
 %endif
 Patch: %name-3.11.1-alt-AyatanaAppIndicator.patch
+Patch10: %name-3.11.5-up-webkit2gtk.patch
 
 BuildArch: noarch
 
@@ -42,7 +43,7 @@ BuildArch: noarch
 %define mgpoclient_ver 1.10
 %define podcastparser_ver 0.6.10
 
-Requires: typelib(Gtk) = 3.0 typelib(WebKit2) = 4.0
+Requires: typelib(Gtk) = 3.0 typelib(WebKit2) = 4.1
 Requires: python3-module-mygpoclient >= %mgpoclient_ver
 Requires: python3-module-podcastparser >= %podcastparser_ver
 Requires: python3-module-urllib3 >= %urllib3_ver
@@ -72,6 +73,7 @@ sync subscriptions, playback progress and starred episodes.
 %prep
 %setup
 %patch -p1
+%patch10 -p1
 find ./ -name "*.py" -print0 | \
 xargs -r0 sed -i -e "s|\(#\!/usr/bin/python\)$|\13|" --
 
@@ -103,6 +105,9 @@ PYTHON=python3 PYTEST=%_bindir/py.test3 %make unittest
 
 
 %changelog
+* Mon Dec 28 2026 Yuri N. Sedunov <aris@altlinux.org> 3.11.5-alt1.1
+- patched to use WebKit2-4.1 instead of 4.0
+
 * Wed Dec 18 2024 Yuri N. Sedunov <aris@altlinux.org> 3.11.5-alt1
 - 3.11.5
 

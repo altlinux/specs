@@ -8,7 +8,7 @@
 %def_disable check
 
 Name: lib%_name
-Version: 0.20.0
+Version: 0.21.0
 Release: alt1
 
 Summary: Hardware devices mocking library for creating unit tests and bug reporting
@@ -131,6 +131,9 @@ export PATH=/sbin:$PATH
 %_girdir/%namespace-%api_ver.gir
 
 %changelog
+* Sun Dec 27 2026 Yuri N. Sedunov <aris@altlinux.org> 0.21.0-alt1
+- 0.21.0
+
 * Sun Nov 15 2026 Yuri N. Sedunov <aris@altlinux.org> 0.20.0-alt1
 - 0.20.0
 
