@@ -2,7 +2,7 @@
 %define import_path github.com/google/osv-scanner/v2
 
 Name: osv-scanner
-Version: 2.7.0
+Version: 2.8.1
 Release: alt1
 
 Summary: Vulnerability scanner written in Go which uses the data provided by https://osv.dev
@@ -51,6 +51,9 @@ export IGNORE_SOURCES=1
 %_bindir/%name
 
 %changelog
+* Tue Dec 22 2026 Artem Krasovskiy <aibure@altlinux.org> 2.8.1-alt1
+- updated from 2.7.0 to 2.8.1
+
 * Wed Oct 28 2026 Artem Krasovskiy <aibure@altlinux.org> 2.7.0-alt1
 - updated from 2.4.0 to 2.7.0
 
