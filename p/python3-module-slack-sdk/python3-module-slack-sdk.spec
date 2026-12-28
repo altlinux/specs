@@ -3,8 +3,8 @@
 %def_with check
 
 Name: python3-module-%pypi_name
-Version: 3.35.0
-Release: alt2
+Version: 3.53.0
+Release: alt1
 
 Summary: Slack Developer Kit for Python
 License: MIT
@@ -15,7 +15,6 @@ VCS: https://github.com/slackapi/python-slack-sdk
 BuildArch: noarch
 
 Source: %name-%version.tar
-Patch: slack-sdk-3.35.0-aiohttp-test-fix.patch
 
 BuildRequires(pre): rpm-build-python3
 BuildRequires: python3-module-setuptools
@@ -30,6 +29,7 @@ BuildRequires: python3-module-sqlalchemy
 BuildRequires: python3-module-moto
 BuildRequires: python3-module-websocket-client
 BuildRequires: python3-module-pytest-asyncio
+BuildRequires: python3-module-pytest-timeout
 BuildRequires: python3-module-aiosqlite
 BuildRequires: python3-module-greenlet
 %endif
@@ -43,7 +43,6 @@ seamlessly when used together, too.
 
 %prep
 %setup
-%patch -p1
 
 %build
 %pyproject_build
@@ -61,6 +60,11 @@ seamlessly when used together, too.
 %python3_sitelibdir/%{pyproject_distinfo %pypi_name}
 
 %changelog
+* Sat Dec 26 2026 Vitaly Lipatov <lav@altlinux.ru> 3.53.0-alt1
+- NMU: new version 3.53.0.
+- Drop the aiohttp test patch (merged upstream).
+- Added BuildRequires: python3-module-pytest-timeout (used by the test suite).
+
 * Sun Oct 04 2026 Anton Vyatkin <toni@altlinux.org> 3.35.0-alt2
 - Fixed FTBFS.
 
