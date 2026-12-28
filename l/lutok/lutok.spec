@@ -9,7 +9,7 @@
 %def_disable check
 
 Name: lutok
-Version: 0.7.1
+Version: 0.7.2
 Release: alt1
 
 Summary: Lightweight C++ API library for Lua
@@ -118,7 +118,7 @@ $ kyua test -k %pkgtestsdir/Kyuafile
 %makeinstall_std
 
 %check
-%make -k check VERBOSE=1 DESTDIR=%buildroot
+%make -k check VERBOSE=1
 
 %files -n lib%name
 %_libdir/lib%name.so.%{sover}*
@@ -138,6 +138,9 @@ $ kyua test -k %pkgtestsdir/Kyuafile
 %endif
 
 %changelog
+* Mon Dec 28 2026 Yuri N. Sedunov <aris@altlinux.org> 0.7.2-alt1
+- 0.7.2
+
 * Thu Dec 03 2026 Yuri N. Sedunov <aris@altlinux.org> 0.7.1-alt1
 - 0.7.1
 
