@@ -5,7 +5,7 @@
 Name: hermes-agent
 Epoch: 1
 Version: 1.0.6
-Release: alt2
+Release: alt3
 
 Summary: Locally-run AI agent with tool use, web browsing, and automation
 Group: Development/Other
@@ -20,7 +20,7 @@ Source2: %pyproject_deps_config_name
 Patch: hermes-agent-61760.patch
 Patch1: hermes-agent-version-stamp.patch
 Patch2: hermes-agent-system-tools.patch
-Patch3: hermes-agent-no-downloads.patch
+Patch3: hermes-agent-no-own-code-installs.patch
 Patch4: hermes-agent-no-self-update.patch
 Patch5: hermes-agent-alt-packages.patch
 
@@ -42,6 +42,7 @@ Requires: /usr/bin/ffmpeg
 Requires: /usr/bin/node
 Requires: /usr/bin/npm
 Requires: /usr/bin/rg
+Requires: /usr/bin/uv
 
 # most modules are imported inside functions, where python3.req does not look:
 # take the dependencies from the upstream metadata
@@ -178,6 +179,13 @@ done
 %_datadir/%name/
 
 %changelog
+* Fri Dec 25 2026 Vitaly Lipatov <lav@altlinux.ru> 1:1.0.6-alt3
+- allow the downloads needed by the features the user turns on:
+  language servers, speech models, Python and npm tools
+- keep the background install of default plugins and the frontend
+  rebuild disabled
+- require uv
+
 * Wed Dec 23 2026 Vitaly Lipatov <lav@altlinux.ru> 1:1.0.6-alt2
 - do not download binaries into ~/.hermes (closes: #62065):
   + use python3, uv, node, npm, pnpm, ripgrep, ffmpeg and chromium
