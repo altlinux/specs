@@ -8,7 +8,7 @@
 
 Name: nss
 Version: 3.135
-Release: alt1
+Release: alt2
 
 Summary: Netscape Network Security Services(NSS)
 License: MPL-2.0
@@ -27,6 +27,7 @@ Source6: system-pkcs11.txt
 Patch001: 0001-Disable-test-dbtest-r-w-in-a-readonly-directory.patch
 Patch002: 0002-ALT-Disable-flaky-tests.patch
 Patch003: 0003-Disable-ssl_policy_pkix_ocsp-test.patch
+Patch004: 0004-Derive-certificate-IDs-for-unknown-key-algorithms.patch
 ### End Patches
 
 BuildRequires: gcc-c++
@@ -279,6 +280,9 @@ popd
 %files -n libnss-nssckbi-checkinstall
 
 %changelog
+* Mon Dec 28 2026 Ajrat Makhmutov <rauty@altlinux.org> 3.135-alt2
+- Restore import of certificates with unknown key algorithms (Closes: 61235).
+
 * Tue Dec 08 2026 Ajrat Makhmutov <rauty@altlinux.org> 3.135-alt1
 - New version.
 - Drop the superseded patch for certificates with unknown key algorithms.
