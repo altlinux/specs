@@ -1,7 +1,7 @@
 %define repo memory_allocator
 
 Name: python3-module-memory-allocator
-Version: 0.2.0
+Version: 0.2.2
 Release: alt1
 
 Summary: An extension class to allocate memory easily with cython
@@ -39,6 +39,9 @@ sed -i "/meson_version/i version: '%version'," meson.build
 %python3_sitelibdir/%repo
 
 %changelog
+* Mon Dec 28 2026 Leontiy Volodin <lvol@altlinux.org> 0.2.2-alt1
+- New version 0.2.2.
+
 * Mon Jan 12 2026 Leontiy Volodin <lvol@altlinux.org> 0.2.0-alt1
 - New version 0.2.0.
 - Migrated the build system to meson (by upstream).
