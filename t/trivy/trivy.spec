@@ -11,7 +11,7 @@
 %endif
 
 Name: trivy
-Version: 0.75.0
+Version: 0.77.0
 Release: alt1
 Summary: A Fast Vulnerability Scanner for Containers
 
@@ -115,6 +115,10 @@ rm -rf -- %buildroot%go_root
 %config(noreplace) %_sysconfdir/sysconfig/%name
 
 %changelog
+* Fri Dec 18 2026 Aleksandr Gamzin <gamzin@altlinux.org> 0.77.0-alt1
+- 0.77.0 (Fixes: CVE-2026-111943, CVE-2026-97045, CVE-2026-78661)
+- Fixed PURL generation for ALT Linux packages to use the RPM package type.
+
 * Wed Oct 07 2026 Aleksandr Gamzin <gamzin@altlinux.org> 0.75.0-alt1
 - 0.75.0 (Fixes: CVE-2026-63328)
 
