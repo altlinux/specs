@@ -2,7 +2,7 @@
 
 Name: pwnat
 Version: 0.3.0
-Release: alt2
+Release: alt3
 Summary: Allows clients behind NAT to communicate without any port forwarding 
 License: GPL-3.0
 Group: Networking/Remote access
@@ -34,9 +34,12 @@ install -Dm0644 manpage.txt %buildroot%_man1dir/%name.1
 %files
 %doc README.md README-udptunnel COPYING-pingtunnel
 %_bindir/%name
-%_man1dir/%name.1
+%_man1dir/%name.1.xz
 
 %changelog
+* Mon Dec 28 2026 Pavel Shilov <zerospirit@altlinux.org> 0.3.0-alt3
+- compress manual page
+
 * Thu Jul 24 2025 Pavel Shilov <zerospirit@altlinux.org> 0.3.0-alt2
 - Update based on upstream.
 
