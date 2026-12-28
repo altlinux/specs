@@ -1,5 +1,5 @@
 Name: qdirstat
-Version: 2.0
+Version: 2.0.1
 Release: alt1
 Summary: Qt-based directory statistics
 Group: File tools
@@ -70,6 +70,9 @@ appstream-util validate-relax --nonet %buildroot%_datadir/metainfo/%name.appdata
 %_datadir/icons/hicolor/scalable/apps/%name.svg
 
 %changelog
+* Mon Dec 28 2026 Ilya Mashkin <oddity@altlinux.ru> 2.0.1-alt1
+- 2.0.1
+
 * Wed Feb 11 2026 Ilya Mashkin <oddity@altlinux.ru> 2.0-alt1
 - 2.0
 - Build with Qt6
