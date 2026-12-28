@@ -3,7 +3,7 @@
 %global _cmake__builddir %_target_cpu-alt-linux
 
 Name:    vrpn
-Version: 07.36
+Version: 07.42
 Release: alt1
 
 Summary: Virtual Reality Peripheral Network
@@ -50,6 +50,7 @@ The VRPN server and sample configuration.
 Summary: Development files for VRPN
 Group: Development/C
 Requires: %name = %EVR
+Requires: libgpm-devel libhidapi-devel libwiiuse-devel jsoncpp-devel libusb-devel
 
 %description devel
 Headers and static libraries for building VRPN applications.
@@ -165,5 +166,8 @@ done
 %python3_sitelibdir/vrpn*.so
 
 %changelog
+* Mon Dec 28 2026 Sergey Palcheh <minergenon@altlinux.org> 07.42-alt1
+- new version 07.42
+
 * Thu Jul 16 2026 Sergey Palcheh <minergenon@altlinux.org> 07.36-alt1
 - Initial build for Sisyphus
