@@ -23,7 +23,7 @@
 
 Name: fpc
 Version: 3.2.4
-Release: alt1
+Release: alt2
 Epoch: 3
 
 Summary: Free Pascal Compiler -- Meta Package
@@ -213,6 +213,7 @@ mkdir -p %buildroot%_liconsdir
 mkdir -p %buildroot%_niconsdir
 mkdir -p %buildroot%_desktopdir
 install -p -m 644 %SOURCE1 %buildroot%_desktopdir
+mv %buildroot%_bindir/relpath %buildroot%_bindir/fpc-relpath
 mv %buildroot%_bindir/fp %buildroot%_bindir/fp-bin
 install -p -m 755 %SOURCE2 %buildroot%_bindir/fp
 install -p -m 644 install/unix/fp32x32.xpm %buildroot%_pixmapsdir/fp.xpm
@@ -369,7 +370,7 @@ Compiler:
 %_bindir/ptop
 %_bindir/ptop.rsj
 %_bindir/pyacc
-%_bindir/relpath
+%_bindir/fpc-relpath
 %_bindir/rmcvsdir
 %_bindir/rstconv*
 %_bindir/unitdiff*
@@ -413,7 +414,7 @@ Compiler:
 %_man1dir/ppumove.1*
 %_man1dir/ptop.1*
 %_man1dir/pyacc.1*
-%_man1dir/relpath.1*
+%_man1dir/fpc-relpath.1*
 %_man1dir/rmcvsdir.1*
 %_man1dir/rstconv.1*
 %_man1dir/unitdiff.1*
@@ -945,6 +946,10 @@ Free Pascal runtime library units cross-compiled for win32.
 %endif
 
 %changelog
+* Mon Dec 28 2026 Ajrat Makhmutov <rauty@altlinux.org> 3:3.2.4-alt2
+- Rename relpath to fpc-relpath to avoid a file
+  conflict with tsugaru-tests (Closes: 62119).
+
 * Sun Dec 20 2026 Ajrat Makhmutov <rauty@altlinux.org> 3:3.2.4-alt1
 - New version.
 - Build from the upstream Git tag with a cumulative ALT patch.
