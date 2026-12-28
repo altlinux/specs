@@ -8,7 +8,7 @@
 %def_with check
 
 Name: fzf
-Version: 0.76.0
+Version: 0.77.0
 Release: alt1
 Summary: A general-purpose command-line fuzzy finder
 
@@ -96,6 +96,9 @@ install -Dpm0644 plugin/fzf.vim %buildroot%vim_runtime_dir/plugin/fzf.vim
 %vim_runtime_dir/plugin/*
 
 %changelog
+* Mon Dec 28 2026 Alexander Makeenkov <amakeenk@altlinux.org> 0.77.0-alt1
+- Updated to version 0.77.0.
+
 * Tue Dec 15 2026 Alexander Makeenkov <amakeenk@altlinux.org> 0.76.0-alt1
 - Updated to version 0.76.0.
 
