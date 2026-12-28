@@ -4,6 +4,7 @@
 # These cannot be reduced until gpoa/ becomes a proper Python package.
 
 %add_python3_req_skip backend
+%add_python3_req_skip backend.applier_backend
 %add_python3_req_skip frontend.frontend_manager
 %add_python3_req_skip gpt.dynamic_attributes
 %add_python3_req_skip gpt.drives
@@ -37,6 +38,7 @@
 %add_python3_req_skip util.preg
 %add_python3_req_skip util.roles
 %add_python3_req_skip util.rpm
+%add_python3_req_skip util.samba_gpt
 %add_python3_req_skip util.sid
 %add_python3_req_skip util.signals
 %add_python3_req_skip util.system
@@ -81,7 +83,7 @@
 
 
 Name: gpupdate
-Version: 0.17.0
+Version: 0.17.1
 Release: alt1
 
 Summary: GPT applier
@@ -301,6 +303,14 @@ fi
 %doc doc
 
 %changelog
+* Mon Dec 28 2026 Valery Sinelnikov <greh@altlinux.org> 0.17.1-alt1
+- Isolate failed GPOs in Samba and FreeIPA and preserve healthy updates.
+- Warn on LDAP and GPT.INI version mismatches instead of aborting.
+- Fix loopback processing and independent Machine and User policy updates.
+- Fix compatibility with cached policies and user profiles from 0.16.4.
+- Fix KDE, INI, Files, Folders, Scripts and Polkit policy processing.
+- Improve error reporting and recovery from domain controller failures.
+
 * Mon Dec 21 2026 Valery Sinelnikov <greh@altlinux.org> 0.17.0-alt1
 - Speed up registry lookups, dconf reads and standalone SDK startup.
 - Batch User GSettings reads and speed up original state restoration.
