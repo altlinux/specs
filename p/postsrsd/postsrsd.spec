@@ -1,5 +1,5 @@
 Name: postsrsd
-Version: 2.4.1
+Version: 2.4.2
 Release: alt1
 
 Summary: Sender Rewriting Scheme daemon for Postfix
@@ -11,7 +11,7 @@ URL: https://github.com/roehling/postsrsd
 Source: %name-%version.tar
 
 BuildRequires(pre): rpm-macros-cmake
-BuildRequires: cmake gcc-c++
+BuildRequires: rpm-build-cmake gcc-c++
 BuildRequires: libconfuse-devel
 
 %description
@@ -55,6 +55,10 @@ fi
 /var/lib/postsrsd
 
 %changelog
+* Thu Dec 24 2026 Vitaly Lipatov <lav@altlinux.ru> 2.4.2-alt1
+- new version 2.4.2
+- use rpm-build-cmake for build dependencies.
+
 * Sun Oct 11 2026 Vitaly Lipatov <lav@altlinux.ru> 2.4.1-alt1
 - new version 2.4.1
 
