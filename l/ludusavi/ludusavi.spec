@@ -1,5 +1,5 @@
 Name:    ludusavi
-Version: 0.32.1
+Version: 0.32.2
 Release: alt1
 
 Summary: Backup tool for PC game saves
@@ -79,6 +79,9 @@ install -dm755 %buildroot%_datadir/fish/vendor_completions.d
 %_iconsdir/hicolor/scalable/apps/com.mtkennerly.ludusavi.svg
 
 %changelog
+* Mon Dec 28 2026 Sergey Palcheh <minergenon@altlinux.org> 0.32.2-alt1
+- new version 0.32.2
+
 * Fri Dec 25 2026 Sergey Palcheh <minergenon@altlinux.org> 0.32.1-alt1
 - new version 0.32.1
 
