@@ -3,7 +3,7 @@
 %def_with check
 
 Name: tremotesf
-Version: 2.11.0
+Version: 2.11.1
 Release: alt1
 
 Summary: Remote GUI for transmission-daemon
@@ -88,6 +88,9 @@ sed -i "s/0.22.5/0.21/" data/CMakeLists.txt
 %_datadir/metainfo/org.equeim.Tremotesf.appdata.xml
 
 %changelog
+* Mon Dec 28 2026 Nikolay Strelkov <snk@altlinux.org> 2.11.1-alt1
+- New version 2.11.1.
+
 * Wed Dec 23 2026 Nikolay Strelkov <snk@altlinux.org> 2.11.0-alt1
 - New version 2.11.0.
 
