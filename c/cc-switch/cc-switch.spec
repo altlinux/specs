@@ -1,5 +1,5 @@
 Name: cc-switch
-Version: 4.0.57
+Version: 4.0.59
 Release: alt1
 
 Summary: All-in-One Assistant for Claude Code, Codex and Gemini CLI
@@ -87,6 +87,8 @@ install -Dm644 src-tauri/icons/128x128@2x.png %buildroot%_iconsdir/hicolor/256x2
 # Desktop file
 install -Dm644 flatpak/com.ccswitch.desktop.desktop %buildroot%_desktopdir/com.ccswitch.desktop.desktop
 
+sed -i '/^Categories=/s/$/TextTools;/' %buildroot%_desktopdir/com.ccswitch.desktop.desktop
+
 # Metainfo
 install -Dm644 flatpak/com.ccswitch.desktop.metainfo.xml %buildroot%_datadir/metainfo/com.ccswitch.desktop.metainfo.xml
 
@@ -98,6 +100,10 @@ install -Dm644 flatpak/com.ccswitch.desktop.metainfo.xml %buildroot%_datadir/met
 %doc LICENSE
 
 %changelog
+* Tue Dec 22 2026 Vitaly Lipatov <lav@altlinux.ru> 4.0.59-alt1
+- New version 4.0.59
+- Add the TextTools desktop category for the prompt editor.
+
 * Sat Dec 19 2026 Vitaly Lipatov <lav@altlinux.ru> 4.0.57-alt1
 - New version 4.0.57
 
