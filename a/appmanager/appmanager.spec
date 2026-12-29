@@ -1,7 +1,7 @@
 %define _unpackaged_files_terminate_build 1
 
 Name: appmanager
-Version: 4.0.2
+Version: 4.0.3
 Release: alt1
 
 Summary: MacOS style AppImage installer and management application
@@ -69,6 +69,9 @@ integration, icon extraction, executable bits, and app updates.
 %_datadir/metainfo/com.github.AppManager.metainfo.xml
 
 %changelog
+* Tue Dec 29 2026 Nikolay Strelkov <snk@altlinux.org> 4.0.3-alt1
+- New version 4.0.3.
+
 * Sat Dec 26 2026 Nikolay Strelkov <snk@altlinux.org> 4.0.2-alt1
 - New version 4.0.2.
 
