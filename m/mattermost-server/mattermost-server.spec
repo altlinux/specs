@@ -1,6 +1,6 @@
 Name: mattermost-server
 Version: 12.2.1
-Release: alt1
+Release: alt2
 
 Summary: Mattermost collaboration server
 License: AGPL-3.0 and Apache-2.0
@@ -23,8 +23,8 @@ ExcludeArch: %ix86
 BuildRequires(pre): rpm-macros-systemd
 BuildRequires(pre): rpm-macros-nodejs
 BuildRequires: golang >= 1.27.5
-BuildRequires: node24
-BuildRequires: npm24
+BuildRequires: node
+BuildRequires: npm
 BuildRequires: node-sharp
 BuildRequires: /proc
 
@@ -39,7 +39,6 @@ A PostgreSQL database is required for storing server data.
 ln -s %nodejs_sitelib/sharp webapp/node_modules/sharp
 
 %build
-export PATH="%_prefix/lib/node24/bin:$PATH"
 export npm_config_offline=true
 (cd webapp && ./node_modules/.bin/patch-package && node -e 'require("sharp")')
 
@@ -96,6 +95,9 @@ install -Dpm0644 %SOURCE4 %buildroot%_sysusersdir/mattermost.conf
 %dir %attr(0750, mattermost, mattermost) %_sharedstatedir/mattermost
 
 %changelog
+* Tue Dec 29 2026 Evgeniy Serov <scala@altlinux.org> 12.2.1-alt2
+- Switched to default node and npm.
+
 * Mon Dec 21 2026 Evgeniy Serov <scala@altlinux.org> 12.2.1-alt1
 - Updated to 12.2.1.
 
