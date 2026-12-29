@@ -3,7 +3,7 @@
 %def_without docs
 
 Name: ocrmypdf
-Version: 17.15.1
+Version: 17.16.0
 Release: alt1
 
 Summary: Add an OCR text layer to scanned PDF files
@@ -62,7 +62,7 @@ Documentation for ocrmypdf
 %prep
 %setup
 
-subst 's|/usr/bin/env python$|/usr/bin/env python3|' misc/webservice.py
+subst 's|/usr/bin/env python$|/usr/bin/env python3|' examples/webservice.py
 
 # Cleanup shebang and executable bits.
 for f in src/%srcname/*.py src/%srcname/*/*.py; do
@@ -90,9 +90,24 @@ rm -rfv html/.{doctrees,buildinfo}
 install -Dpm 0644 misc/completion/ocrmypdf.bash %buildroot%_datadir/bash-completion/completions/ocrmypdf
 install -Dpm 0644 misc/completion/ocrmypdf.fish %buildroot%_datadir/fish/vendor_completions.d/ocrmypdf.fish
 
-# Install optional programs.
-install -Dpm 0755 misc/watcher.py %buildroot%_bindir/%srcname-watcher
-install -Dpm 0755 misc/webservice.py %buildroot%_bindir/%srcname-webservice
+# Upstream guards watcher imports as extras. Make them visible to py3req
+# for our standalone command, including the lazy Cyclopts help parser.
+cat > %buildroot%_bindir/%name-watcher <<'PYTHON'
+#!/usr/bin/python3
+import cyclopts
+import docstring_parser
+import dotenv
+import watchfiles
+from ocrmypdf.watcher import run
+
+run()
+PYTHON
+chmod 0755 %buildroot%_bindir/%name-watcher
+
+# The launcher resolves _webservice.py relative to its own real path.
+install -Dpm 0755 examples/webservice.py %buildroot%_datadir/%name/webservice.py
+install -Dpm 0644 examples/_webservice.py %buildroot%_datadir/%name/_webservice.py
+ln -s %_datadir/%name/webservice.py %buildroot%_bindir/%name-webservice
 
 %check
 k="${k-}${k+ and }not test_tesseract_config_invalid"
@@ -104,6 +119,7 @@ k="${k-}${k+ and }not test_tesseract_config_invalid"
 %_bindir/ocrmypdf
 %_bindir/ocrmypdf-watcher
 %_bindir/ocrmypdf-webservice
+%_datadir/%name/
 %python3_sitelibdir/%name/
 %python3_sitelibdir/%name-%version.dist-info/
 %_datadir/bash-completion/completions/ocrmypdf
@@ -118,6 +134,11 @@ k="${k-}${k+ and }not test_tesseract_config_invalid"
 %endif
 
 %changelog
+* Mon Dec 28 2026 Vitaly Lipatov <lav@altlinux.ru> 17.16.0-alt1
+- new version 17.16.0
+- install both web service files from examples.
+- use the new ocrmypdf.watcher entry point.
+
 * Wed Dec 16 2026 Vitaly Lipatov <lav@altlinux.ru> 17.15.1-alt1
 - new version 17.15.1
 
