@@ -1,10 +1,10 @@
-%define sonamev 0
+%define sonamev 4
+%define sonamevs 0
 
 %def_with tests
-%def_with python_ext
 
 Name: vapoursynth
-Version: 73
+Version: 83
 Release: alt1
 
 Summary: Video processing framework with simplicity in mind
@@ -14,45 +14,38 @@ Group: Video
 Url: https://www.vapoursynth.com
 Vcs: https://github.com/vapoursynth/vapoursynth
 
-Source: https://github.com/%name/%name/archive/R%version/%name-R%version.tar.gz
+# Source-url: https://github.com/%name/%name/archive/R%version/%name-R%version.tar.gz
+Source0: %name-R%version.tar
+Source1: pc.tar
 Patch0: %name-%version-%release.patch
-Patch1: %name-version-info.patch
-Patch2: %name-72-upstream-cython-31.patch
+Patch1: %name-82-opensuse-fhs-install.patch
 
 BuildRequires(pre): rpm-build-python3
 # Automatically added by buildreq on Mon Oct 30 2023
 # optimized out: glibc-kernheaders-generic glibc-kernheaders-x86 gnu-config libgpg-error libstdc++-devel perl pkg-config python3 python3-base python3-dev python3-module-setuptools sh5 xz
-BuildRequires: gcc-c++ libzimg-devel python3-module-Cython
-
-%if_with python_ext
-BuildRequires: python3-module-wheel
-%endif
-
-# python_ext
-%if_with tests
-BuildRequires: python3-test
-BuildRequires: python3-module-pytest
-%endif
+BuildRequires: gcc-c++ cmake meson libzimg-devel >= 3.0.6-alt2 python3-module-Cython libspirv-tools-devel glslang-devel vulkan-headers
 
 %description
 VapourSynth is an application for video manipulation. Or a plugin. Or a library.
 It is hard to tell because it has a core library written in C++ and a Python
 module to allow video scripts to be created.
 
-%package -n lib%name%version
+%package -n lib%name%sonamev
 Summary: VapourSynth core library with a C++ API
 Group: System/Libraries
 Provides: lib%name = %version
 Obsoletes: lib%name < %version
 
-%description -n lib%name%version
+%description -n lib%name%sonamev
 VapourSynth core library with a C++ API.
 
-%package -n lib%name-script%sonamev
+%package -n libvsscript%sonamevs
 Summary: VapourSynth script library with a C++ API
 Group: System/Libraries
+Provides: lib%name-script = %version
+Obsoletes: lib%name-script < %version
 
-%description -n lib%name-script%sonamev
+%description -n libvsscript%sonamevs
 VapourSynth script library with a C++ API.
 
 %package -n python3-module-%name
@@ -77,76 +70,64 @@ Group: Video
 This package contains the vspipe tool for interfacing with VapourSynth.
 
 %prep
-%setup -n %name-R%version
+%setup -n %name-R%version -a1
 %patch0 -p1
 %patch1 -p1
-%if "%(rpmquery --qf '%%{VERSION}' python3-module-Cython)" < "3.1.0"
-%patch2 -p1 -R
-%endif
-
-sed -i 's|#!/usr/bin/env python|#!%__python3|' setup.py
+# remove $$ORIGIN rpath
+sed -i '/install_rpath/d' meson.build
+# update pc files
+sed -e 's|@VERSION@|%version|;' \
+    -e 's|@libdir@|%_libdir|;' \
+    -i pc/*.pc.in
 
 %build
-%autoreconf
-%configure \
-    --disable-static \
-    --enable-x86-asm \
-    --enable-core \
-    --enable-vsscript \
-    --enable-vspipe \
-    --enable-python-module
-
-%make_build LIBDIR=%_libdir
+%add_optflags -march=native
+%meson
+%meson_build
 
 %install
-%makeinstall_std
+%meson_install
 
-%if_with python_ext
-# Python installer does not find -lvapoursynth.
-%add_optflags -L./.libs -lvapoursynth
-%pyproject_build && %pyproject_install
-%endif
-
-find %buildroot -type f -name "*.la" -delete
+mkdir -p %buildroot%_pkgconfigdir
+mv -f pc/%name.pc.in %buildroot%_pkgconfigdir/%name.pc
+mv -f pc/%name-script.pc.in %buildroot%_pkgconfigdir/%name-script.pc
 
 # Let RPM pick up docs in the files section
 rm -fr %buildroot%_docdir/%name
 
 %if_with tests
 %check
-# Python test does not find -lvapoursynth.
-export LD_LIBRARY_PATH=%buildroot%_libdir
-%pyproject_run_pytest -v
+%meson_test
 %endif
 
-%files -n lib%name%version
+%files -n lib%name%sonamev
 %doc ChangeLog COPYING.LESSER README.md
-%_libdir/lib%name.so.%{version}*
+%_libdir/lib%name.so.%{sonamev}*
 
-%files -n lib%name-script%sonamev
-%_libdir/lib%name-script.so.%{sonamev}*
+%files -n libvsscript%sonamevs
+%_libdir/libvsscript.so.%sonamevs
 
 %files -n python3-module-%name
-%python3_sitelibdir/%name.so
-%if_with python_ext
-%python3_sitelibdir/%name.abi3.so
-%python3_sitelibdir/%{pyproject_distinfo %name}/
-%endif
+%python3_sitelibdir/%name/
+
+%files tools
+%_bindir/vspipe
 
 %files devel
 %_includedir/%name/
 %_libdir/lib%name.so
-%_libdir/lib%name-script.so
+%_libdir/libvsscript.so
 %_pkgconfigdir/%name.pc
 %_pkgconfigdir/%name-script.pc
-
-%files tools
-%_bindir/vspipe
 
 # extensions built against stable API, drop versioned ABI req
 %filter_from_requires /%python3_ABI_dep/d
 
 %changelog
+* Tue Dec 29 2026 Leontiy Volodin <lvol@altlinux.org> 83-alt1
+- New version 83 (thanks opensuse for the patch).
+- Built via meson.
+
 * Fri Jan 23 2026 Leontiy Volodin <lvol@altlinux.org> 73-alt1
 - New version 73.
 

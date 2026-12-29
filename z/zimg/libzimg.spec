@@ -3,18 +3,21 @@
 
 Name: zimg
 Version: 3.0.6
-Release: alt1
+Release: alt2
 
 Summary: Scaling, color space conversion, and dithering library
 
 License: WTFPL
 Group: System/Libraries
-Url: https://github.com/sekrit-twc/zimg
+URL: https://github.com/sekrit-twc/zimg
 VCS: https://github.com/sekrit-twc/zimg
 
 Packager: Leontiy Volodin <lvol@altlinux.org>
 
-Source: %url/archive/release-%version/%gname-%version.tar.gz
+# Source-url: https://github.com/sekrit-twc/zimg/archive/release-%version/%gname-%version.tar.gz
+Source0: %gname-%version.tar
+Source1: googletest.tar
+Source2: graphengine.tar
 Patch: %name-%version-%release.patch
 
 BuildRequires: gcc-c++ autoconf automake libtool
@@ -52,8 +55,9 @@ The %name-devel package contains libraries and header files for
 developing applications that use %name.
 
 %prep
-%setup -n zimg-release-%version
+%setup -n zimg-release-%version -a1 -a2
 %patch -p1
+mv -f googletest test/extra
 
 %build
 autoreconf -vif
@@ -82,6 +86,9 @@ rm -fr %buildroot%_docdir/%gname
 %_pkgconfigdir/%gname.pc
 
 %changelog
+* Tue Dec 29 2026 Leontiy Volodin <lvol@altlinux.org> 3.0.6-alt2
+- New version 3.0.6-256-g61d7ab24.
+
 * Wed Aug 20 2025 Leontiy Volodin <lvol@altlinux.org> 3.0.6-alt1
 - New version 3.0.6.
 - Added VCS tag.
