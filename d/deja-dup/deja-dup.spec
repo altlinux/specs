@@ -1,5 +1,5 @@
 Name: deja-dup
-Version: 50.2
+Version: 50.3
 Release: alt1
 
 Summary: Simple backup tool and frontend for duplicity
@@ -90,6 +90,9 @@ desktop-file-validate %buildroot/%_sysconfdir/xdg/autostart/org.gnome.DejaDup.Mo
 #_datadir/help/*
 
 %changelog
+* Mon Dec 28 2026 Vitaly Lipatov <lav@altlinux.ru> 50.3-alt1
+- new version 50.3
+
 * Tue Oct 06 2026 Vitaly Lipatov <lav@altlinux.ru> 50.2-alt1
 - new version 50.2
 
