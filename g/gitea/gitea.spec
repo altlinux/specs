@@ -4,8 +4,8 @@
 %def_enable tarball
 
 Name:    gitea
-Version: 28.4.0
-Release: alt2
+Version: 28.5.0
+Release: alt1
 
 Summary: Git with a cup of tea, painless self-hosted git service
 
@@ -27,7 +27,7 @@ Patch2: ALT_config.patch
 Patch3: disable-strip.patch
 
 BuildRequires(pre): rpm-macros-golang
-BuildRequires: rpm-build-golang golang >= 1.27.4
+BuildRequires: rpm-build-golang golang >= 1.27.5
 %if_disabled tarball
 BuildRequires: npm >= 6.13.6-alt2 node >= 18.0.0 esbuild node-gyp go-bindata
 %endif
@@ -128,6 +128,14 @@ useradd -r -g %name -c 'Gitea daemon' \
 %_datadir/zsh/site-functions/_gitea
 
 %changelog
+* Tue Dec 29 2026 Alexey Shabalin <shaba@altlinux.org> 28.5.0-alt1
+- 28.5.0 (Fixes: CVE-2026-21390, CVE-2026-72504, CVE-2026-78035,
+  CVE-2026-154985, CVE-2026-154311, CVE-2026-152618, CVE-2026-154288,
+  CVE-2026-151447, CVE-2026-150502, CVE-2026-120728, CVE-2026-142019,
+  CVE-2026-154208, CVE-2026-149192, CVE-2026-155485, CVE-2026-154305,
+  CVE-2026-154986, CVE-2026-152179, CVE-2026-155477, CVE-2026-154261,
+  CVE-2026-154282, CVE-2026-154316, CVE-2026-154332).
+
 * Fri Dec 11 2026 Alexey Shabalin <shaba@altlinux.org> 28.4.0-alt2
 - Rebuild: alt1 mislabeled 28.1.0 as 28.4.0; this build has the real 28.4.0.
 - Build with the mattn sqlite driver.
