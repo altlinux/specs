@@ -2,7 +2,7 @@
 %define _unpackaged_files_terminate_build 1
 
 Name: admx-firefox
-Version: 8.4
+Version: 8.5
 Release: alt1
 
 Summary: Firefox-specific ADMX policy templates
@@ -48,6 +48,10 @@ done
 %_destdir/*/*.adml
 
 %changelog
+* Tue Dec 15 2026 Valentin Sokolov <sova@altlinux.org> 8.5-alt1
+- Updated Policy templates for Firefox 162 and Firefox ESR 153.9
+- Improved Russian descriptions of AIControls policies.
+
 * Mon Nov 09 2026 Valentin Sokolov <sova@altlinux.org> 8.4-alt1
 - Update Policy templates for Firefox 158 and Firefox ESR 153.5
 
