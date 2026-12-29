@@ -2,7 +2,7 @@
 %define config_dir gitlab-runner.d
 
 Name:    gitlab-runner
-Version: 19.6.2
+Version: 19.7.0
 Release: alt1
 
 Summary: GitLab Runner is the open source project that is used to run your CI/CD jobs and send the results back to GitLab
@@ -70,6 +70,9 @@ fi
 %attr(0770,root,gitlab-runner) %dir %_localstatedir/gitlab-runner
 
 %changelog
+* Tue Dec 29 2026 Andrew A. Vasilyev <andy@altlinux.org> 19.7.0-alt1
+- New version 19.7.0
+
 * Thu Dec 10 2026 Andrew A. Vasilyev <andy@altlinux.org> 19.6.2-alt1
 - New version 19.6.2
 
