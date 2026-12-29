@@ -3,7 +3,7 @@
 %define _libexecdir %_prefix/libexec
 %define xdg_name org.gnome.Shotwell
 
-%def_enable face_detection
+%def_disable face_detection
 %def_enable check
 
 %define ver_major 33
@@ -12,7 +12,7 @@
 
 Name: shotwell
 Version: %ver_major.2
-Release: alt1
+Release: alt1.1
 
 Summary: A digital photo organizer designed for the GNOME desktop environment
 Group: Graphics
@@ -26,7 +26,13 @@ Source: ftp://ftp.gnome.org/pub/gnome/sources/%name/%version/%name-%version.tar.
 %else
 Source: %name-%version.tar
 %endif
+#Source10: https://github.com/opencv/opencv_zoo/raw/refs/heads/main/models/face_detection_yunet/face_detection_yunet_2023mar.onnx
+#Source11: https://github.com/opencv/opencv_zoo/raw/refs/heads/main/models/face_recognition_sface/face_recognition_sface_2021dec.onnx
+
 Patch: %name-0.31.3-alt-no-dark-theme-by-default.patch
+
+#Patch10: %name-33.2-alt-opencv5.patch
+#Patch11: %name-33.2-ai-opencv5.patch
 
 %define gtk_ver 4.22
 %define gexiv_ver 0.16
@@ -38,7 +44,7 @@ Requires: dconf
 Requires: gst-plugins-base%gst_api_ver gst-plugins-good%gst_api_ver gst-libav
 
 BuildRequires(pre): rpm-macros-meson
-BuildRequires: meson vala-tools
+BuildRequires: meson vala-tools gcc-c++
 BuildRequires: desktop-file-utils yelp-tools /usr/bin/appstreamcli
 BuildRequires: libgtk4-devel >= %gtk_ver
 BuildRequires: pkgconfig(libsoup-3.0) >= %soup3_ver
@@ -54,7 +60,7 @@ BuildRequires: libsqlite3-devel
 BuildRequires: libgee0.8-devel gcr4-libs-devel gcr4-libs-vala
 BuildRequires: libsecret-devel
 BuildRequires: libportal-devel libportal-gtk4-devel
-%{?_enable_face_detection:BuildRequires: gcc-c++ libopencv-devel}
+%{?_enable_face_detection:BuildRequires: libopencv-devel}
 %{?_enable_check:BuildRequires: python3 dbus}
 
 %description
@@ -67,6 +73,10 @@ mode, and export them to share with others.
 %prep
 %setup
 %patch -b .no_dark_theme
+#%%patch10 -p1
+#%%patch11 -b .opencv5
+
+#cp %SOURCE10 %SOURCE11 subprojects/shotwell-facedetect/
 
 %ifarch %e2k
 sed -i 's/(&builder/((GVariantBuilder*)\&builder/' \
@@ -89,6 +99,7 @@ sed -i 's/(&builder/((GVariantBuilder*)\&builder/' \
 
 %install
 %meson_install
+#install -p -m644 %SOURCE10 %SOURCE11 -t %buildroot%_datadir/shotwell/facedetect/
 %find_lang --with-gnome --output=%name.lang %name %name-extras
 
 %check
@@ -123,6 +134,9 @@ sed -i 's/(&builder/((GVariantBuilder*)\&builder/' \
 
 
 %changelog
+* Thu Dec 03 2026 Yuri N. Sedunov <aris@altlinux.org> 33.2-alt1.1
+- disabled face detection (not ready for opencv5)
+
 * Fri Nov 06 2026 Yuri N. Sedunov <aris@altlinux.org> 33.2-alt1
 - 33.2
 
