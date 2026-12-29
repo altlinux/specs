@@ -6,7 +6,7 @@
 %def_with check
 
 Name: python3-module-%pypi_name
-Version: 1.2.1
+Version: 1.3.0
 Release: alt1
 
 Summary: Python library for doing approximate and phonetic matching of strings
@@ -17,18 +17,14 @@ Vcs: https://codeberg.org/jpt/jellyfish
 
 Source0: %name-%version.tar
 Source1: %name-%version-vendor.tar
-Source2: config.toml
-Source3: %pyproject_deps_config_name
+Source2: cargo-config.toml
 Patch0: %name-%version-alt.patch
 
-# manually manage runtime dependencies with metadata
-AutoReq: yes, nopython3
-%pyproject_runtimedeps_metadata
-BuildRequires(pre): rpm-build-pyproject
-%pyproject_builddeps_build
+%pyproject_configure_with_limited_api
+%pyproject_configure_without_autodiscovery
+%pyproject_configure_pypi_package
+BuildRequires(pre): rpm-build-pyproject >= 0.3.0
 %if_with check
-%pyproject_builddeps_metadata
-%pyproject_builddeps_check
 BuildRequires: python3-module-pytest
 %endif
 
@@ -37,13 +33,18 @@ Jellyfish is a library for approximate & phonetic matching of strings.
 
 %prep
 %setup -a1
-install -vD %SOURCE2 .cargo/config.toml
+[ -d .cargo ] || mkdir .cargo
+cat %_sourcedir/cargo-config.toml >> .cargo/config.toml
 %autopatch -p1
-%pyproject_deps_resync_build
-%pyproject_deps_resync_metadata
+%pyproject_setup_deps
 
 %build
-%pyproject_build
+export CARGO_PROFILE_RELEASE_CODEGEN_UNITS=1
+export CARGO_PROFILE_RELEASE_OPT_LEVEL=3
+export CARGO_PROFILE_RELEASE_DEBUG=true
+export CARGO_PROFILE_RELEASE_STRIP=none
+export CARGO_PROFILE_RELEASE_LTO=thin
+%pyproject_build --backend-config-settings='{"build-args":"--features pyo3/abi3,pyo3/extension-module,python"}'
 
 %install
 %pyproject_install
@@ -56,6 +57,9 @@ install -vD %SOURCE2 .cargo/config.toml
 %python3_sitelibdir/%{pyproject_distinfo %pypi_name}/
 
 %changelog
+* Tue Dec 29 2026 Anton Zhukharev <ancieg@altlinux.org> 1.3.0-alt1
+- Updated to 1.3.0.
+
 * Wed Mar 18 2026 Anton Zhukharev <ancieg@altlinux.org> 1.2.1-alt1
 - Updated to 1.2.1.
 
