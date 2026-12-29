@@ -1,5 +1,5 @@
 Name: giada
-Version: 1.6.0
+Version: 1.6.1
 Release: alt1
 
 Summary: Giada - Your Hardcore Loop Machine
@@ -64,6 +64,9 @@ rm -vf %buildroot{%_bindir/fltk*,%_libdir/libfltk*,%_mandir/man?/fltk*}
 %_datadir/metainfo/*.xml
 
 %changelog
+* Tue Dec 29 2026 Sergey Bolshakov <sbolshakov@altlinux.org> 1.6.1-alt1
+- 1.6.1 released
+
 * Wed Sep 23 2026 Sergey Bolshakov <sbolshakov@altlinux.org> 1.6.0-alt1
 - 1.6.0 released
 
