@@ -1,7 +1,7 @@
 %define xfce_min_version 4.16.0
 
 Name: xfdashboard
-Version: 1.89.2
+Version: 1.89.3
 Release: alt1
 
 Summary: A Gnome shell like dashboard for Xfce
@@ -81,6 +81,9 @@ This package contains development files required to build
 %_libdir/*.so
 
 %changelog
+* Tue Dec 29 2026 Mikhail Efremov <sem@altlinux.org> 1.89.3-alt1
+- Updated to 1.89.3.
+
 * Tue Dec 22 2026 Mikhail Efremov <sem@altlinux.org> 1.89.2-alt1
 - Updated to 1.89.2.
 
