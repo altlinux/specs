@@ -1,6 +1,6 @@
 %define oname soupsieve
 Name: python3-module-%oname
-Version: 4.1.5
+Version: 4.1.6
 Release: alt1
 
 Summary: A modern CSS selector implementation for BeautifulSoup
@@ -49,6 +49,21 @@ though there are a number that don't make sense in a non-browser environment.
 %python3_sitelibdir/*.dist-info
 
 %changelog
+* Mon Dec 28 2026 Vitaly Lipatov <lav@altlinux.ru> 4.1.6-alt1
+- new version 4.1.6
+- fixes:
+  + CVE-2026-49476, BDU:2026-19741, GHSA-2wc2-fm75-p42x: limit selector list
+    memory.
+  + CVE-2026-49477, BDU:2026-19742, GHSA-836r-79rf-4m37: fix attribute
+    backtracking.
+  + CVE-2026-85999, GHSA-j934-xhv5-fg8f: fix slow whitespace trimming.
+  + CVE-2026-86000, BDU:2026-15029, GHSA-gjv8-xp57-g29c: fix identifier
+    backtracking.
+  + CVE-2026-126190, GHSA-mmhr-3c5m-f64f: speed up descendant matching.
+  + CVE-2026-126191, GHSA-6655-6qjp-jx7x: fix CSS escape backtracking.
+  + CVE-2026-126192, GHSA-4j63-6c4x-wfg4: speed up sibling matching in :has().
+  + CVE-2026-126193, GHSA-7g44-g9rc-x53w: limit pseudo-class nesting.
+
 * Fri Dec 18 2026 Vitaly Lipatov <lav@altlinux.ru> 4.1.5-alt1
 - new version 4.1.5
 
