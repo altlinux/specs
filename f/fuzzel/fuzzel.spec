@@ -1,5 +1,5 @@
 Name: fuzzel
-Version: 1.15.0
+Version: 1.15.1
 Release: alt1
 
 Summary: Application launcher for wlroots based Wayland compositors
@@ -65,6 +65,9 @@ Features:
 %_sysconfdir/xdg/%name/
 
 %changelog
+* Tue Dec 29 2026 Egor Ignatov <egori@altlinux.org> 1.15.1-alt1
+- New version 1.15.1.
+
 * Mon Oct 05 2026 Egor Ignatov <egori@altlinux.org> 1.15.0-alt1
 - New version 1.15.0 (closes: #54764).
 
