@@ -1,5 +1,5 @@
 Name:          libspectrum
-Version:       1.8.0
+Version:       1.9.0
 Release:       alt1
 Summary:       ZX Spectrum emulation shared library
 License:       GPLv2
@@ -64,6 +64,9 @@ sed "s/1.4.4/1.4.5/" -i ./configure.ac
 %_includedir/%name.h
 
 %changelog
+* Mon Dec 28 2026 Vitaly Lipatov <lav@altlinux.ru> 1.9.0-alt1
+- New version 1.9.0.
+
 * Wed Nov 04 2026 Vitaly Lipatov <lav@altlinux.ru> 1.8.0-alt1
 - New version 1.8.0.
 
