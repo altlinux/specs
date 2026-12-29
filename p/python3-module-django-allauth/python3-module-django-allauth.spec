@@ -5,7 +5,7 @@
 %def_with check
 
 Name: python3-module-%pypi_name
-Version: 65.23.3
+Version: 65.23.4
 Release: alt1
 Summary: Integrated set of Django applications for account authentication
 License: MIT
@@ -67,6 +67,9 @@ export DJANGO_SETTINGS_MODULE=tests.projects.account_only.settings
 %python3_sitelibdir/%{pyproject_distinfo %pypi_name}/
 
 %changelog
+* Tue Dec 29 2026 Evgeniy Martynenko <enimalojd@altlinux.org> 65.23.4-alt1
+- New version (65.23.4).
+
 * Fri Dec 25 2026 Evgeniy Martynenko <enimalojd@altlinux.org> 65.23.3-alt1
 - New version (65.23.3).
 
