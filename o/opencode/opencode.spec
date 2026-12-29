@@ -46,7 +46,7 @@
 %endif
 
 Name: opencode
-Version: 2.6.7
+Version: 2.7.0
 Release: alt1
 
 Summary: AI coding agent for the terminal
@@ -478,6 +478,27 @@ test "$(%buildroot%_bindir/%name-desktop --version)" = "opencode-rune %version (
 %_metainfodir/%name-desktop.metainfo.xml
 
 %changelog
+* Mon Dec 29 2026 Nazarov Denis <nenderus@altlinux.org> 2.7.0-alt1
+- Update to 2.7.0
+- Code Mode takes over web fetching: the standalone webfetch tool is
+  removed, fetch() gated by the webfetch permission replaces it, and the
+  built-in explore agent allows execute by default
+- Scripts can call allowlisted OpenCode API routes with
+  fetch("opencode:///api/...") under the new opencode_api permission;
+  mutating session tools and worktree_create check permissions
+- Subagents wait for their background work before reporting, persistent
+  servers stay up, and compaction checkpoints retain subagents and jobs
+- Graduated experimental flags (subagent_join, codemode_shell_timeout,
+  opencode_api, compaction_jobs, litellm_gateways); no_project replaced by
+  the Desktop Home folder setting
+- Normalized Git project IDs: mixed-case remotes on major hosts and
+  userless SCP remotes share one project ID, sessions, saved permissions
+  and artifacts move automatically
+- Desktop: balanced Markdown table sizing with live reflow, nested
+  subagents in the activity list, full-text session search past 400 bytes,
+  rustls on aws-lc-rs for P-521 roots
+- Rune framework rebuilt at 68bbb641cc
+
 * Mon Dec 22 2026 Nazarov Denis <nenderus@altlinux.org> 2.6.7-alt1
 - Update to 2.6.7
 - Browser bundle (opencode serve) now ships the upstream split-wasm
