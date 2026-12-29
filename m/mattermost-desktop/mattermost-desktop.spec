@@ -2,7 +2,7 @@
 
 Name: mattermost-desktop
 Version: 6.4.3
-Release: alt1
+Release: alt2
 
 Summary: Mattermost desktop client
 License: Apache-2.0
@@ -19,8 +19,8 @@ Patch1: disable-update-notifications.patch
 
 ExcludeArch: %ix86
 
-BuildRequires: node24
-BuildRequires: npm24
+BuildRequires: node
+BuildRequires: npm
 BuildRequires: cmake
 BuildRequires: gcc-c++
 BuildRequires: /proc
@@ -41,7 +41,6 @@ Mattermost Desktop is an Electron client for connecting to Mattermost servers.
 sed -i "s|^const VERSION = childProcess.execSync.*|const VERSION = '%version';|" webpack.config.base.js
 
 %build
-export PATH="%_prefix/lib/node24/bin:$PATH"
 export npm_config_cache="$PWD/.npm-cache"
 export npm_config_offline=true
 export npm_config_audit=false
@@ -88,6 +87,10 @@ install -Dpm0644 src/assets/linux/app_icon.png \
 %_iconsdir/hicolor/512x512/apps/%name.png
 
 %changelog
+* Tue Dec 29 2026 Evgeniy Serov <scala@altlinux.org> 6.4.3-alt2
+- Disabled update checks and hid the refresh banner.
+- Switched to default node and npm.
+
 * Mon Dec 21 2026 Evgeniy Serov <scala@altlinux.org> 6.4.3-alt1
 - Updated to 6.4.3.
 
