@@ -1,5 +1,5 @@
 Name: patool
-Version: 4.1.0
+Version: 5.0.0
 Release: alt1
 
 Summary: Portable command line archive file manager
@@ -53,6 +53,11 @@ and do not require helper applications to be installed.
 %python3_sitelibdir/*
 
 %changelog
+* Mon Dec 28 2026 Vitaly Lipatov <lav@altlinux.ru> 5.0.0-alt1
+- new version 5.0.0
+- fixes:
+  + CVE-2026-124584, GHSA-p24m-wf3f-3mf5: skip symlinks on gzip extraction
+
 * Tue Oct 06 2026 Vitaly Lipatov <lav@altlinux.ru> 4.1.0-alt1
 - new version 4.1.0
 
