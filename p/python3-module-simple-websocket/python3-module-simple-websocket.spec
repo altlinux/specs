@@ -5,7 +5,7 @@
 %def_with check
 
 Name:    python3-module-%pypi_name
-Version: 1.3.1
+Version: 1.3.2
 Release: alt1
 
 Summary: Simple WebSocket server and client for Python.
@@ -65,6 +65,9 @@ This package contains documentation for %pypi_name.
 %doc examples
 
 %changelog
+* Wed Dec 30 2026 Aleksandr Shamaraev <shad@altlinux.org> 1.3.2-alt1
+- 1.3.1 -> 1.3.2
+
 * Sat Dec 26 2026 Aleksandr Shamaraev <shad@altlinux.org> 1.3.1-alt1
 - 1.2.2 -> 1.3.1
 
