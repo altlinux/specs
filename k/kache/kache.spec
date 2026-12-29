@@ -9,7 +9,7 @@
 %define zsh_completionsdir %_datadir/zsh/site-functions
 
 Name: kache
-Version: 2.5.1
+Version: 2.6.1
 Release: alt1
 
 Summary: Compiler cache for Rust, C/C++ and CUDA, with S3, GCS, shared-filesystem and OCI remotes
@@ -77,6 +77,9 @@ cargo test --locked --bin kache
 %zsh_completionsdir/_kache
 
 %changelog
+* Tue Dec 29 2026 Anton Zhukharev <ancieg@altlinux.org> 2.6.1-alt1
+- Updated to 2.6.1.
+
 * Mon Dec 07 2026 Anton Zhukharev <ancieg@altlinux.org> 2.5.1-alt1
 - Updated to 2.5.1.
 
