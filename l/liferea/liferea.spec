@@ -11,15 +11,17 @@
 %define __meson_test_timeout_multiplier 2
 
 Name: liferea
-Version: 2.0.4
-Release: alt1.1
+Version: 2.0.6
+Release: alt1
 
 Summary: A RSS News Reader for GNOME
 License: GPL-2.0-or-later
 Group: Networking/News
 Url: https://lzone.de/liferea
 
-Vcs: https://github.com/lwindolf/liferea.git
+#Vcs: https://github.com/lwindolf/liferea.git
+# since 2.0.5
+Vcs: https://codeberg.org/lwindolf/liferea.git
 
 Source: %name-%version.tar
 Patch: %name-%version-%release.patch
@@ -84,6 +86,8 @@ Allow Liferea to use GNOME keyring as password store
 %doc AUTHORS COPYING ChangeLog
 %_bindir/*
 %_libdir/%name/girepository-1.0/%namespace-%api_ver.typelib
+%dir %_libdir/%name/web-process-extensions
+%_libdir/%name/web-process-extensions/lib%name-web-extension.so
 %_datadir/%name/
 %_datadir/glib-2.0/schemas/*.xml
 %_datadir/metainfo/%rdn_name.appdata.xml
@@ -109,14 +113,15 @@ Allow Liferea to use GNOME keyring as password store
 %_libdir/%name/plugins/python-console.*
 %_libdir/%name/plugins/__pycache__/python-console.*
 %_libdir/%name/plugins/__pycache__/pc.*
-%_libdir/%name/plugins/open-website.*
-%_libdir/%name/plugins/__pycache__/open-website.*
 
 %files plugins-gnome-keyring
 %_libdir/%name/plugins/gnome-keyring.*
 %_libdir/%name/plugins/__pycache__/gnome-keyring.*
 
 %changelog
+* Tue Dec 29 2026 Yuri N. Sedunov <aris@altlinux.org> 2.0.6-alt1
+- 2.0.6 (upstream moved to codeberg)
+
 * Sat Dec 12 2026 Yuri N. Sedunov <aris@altlinux.org> 2.0.4-alt1.1
 - disabled %%check by default on aarch64
   (subscription test hangs on D-Bus/dconf activation in girar)
