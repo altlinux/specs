@@ -2,7 +2,7 @@
 %def_with check
 
 Name: rumdl
-Version: 0.3.5
+Version: 0.4.5
 Release: alt1
 Summary: A high-performance Markdown linter
 License: MIT
@@ -40,16 +40,29 @@ speed and developer experience improvements to the Markdown ecosystem.
 
 %check
 # Timing-based tests are not stable in a build chroot.
+# Upstream CI excludes perf::, linear_complexity, performance, scaling and
+# benchmark tests from cargo nextest and runs them only in a separate
+# retries-enabled profile, whereas cargo test runs all tests via libtest.
 %rust_test -- \
     --test-threads=1 \
     --skip rules::md057_existing_relative_links::exact_case_tests::test_a_listing_answers_until_the_directory_changes \
     --skip format_proof::tests::source_fragments_never_prove_a_native_rewrite \
-    --skip perf::rule_complexity_regression_test::test_md044_long_lines_linear_complexity
+    --skip perf:: \
+    --skip linear_complexity \
+    --skip performance \
+    --skip scaling \
+    --skip benchmark
 
 %files
 %_bindir/%name
 
 %changelog
+* Tue Dec 29 2026 Alexander Makeenkov <amakeenk@altlinux.org> 0.4.5-alt1
+- Updated to version 0.4.5.
+
+* Thu Dec 24 2026 Alexander Makeenkov <amakeenk@altlinux.org> 0.4.4-alt1
+- Updated to version 0.4.4.
+
 * Sun Nov 22 2026 Alexander Makeenkov <amakeenk@altlinux.org> 0.3.5-alt1
 - Updated to version 0.3.5.
 
