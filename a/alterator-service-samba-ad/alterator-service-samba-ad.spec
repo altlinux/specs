@@ -4,7 +4,7 @@
 %define schema_name service_samba_ad.schema.json
 Name: alterator-service-samba-ad
 Version: 0.8.8
-Release: alt1
+Release: alt2
 
 Summary: Service for Samba AD management
 License: GPLv3
@@ -32,6 +32,7 @@ Requires: gpupdate
 Requires: diag-domain-controller >= 0.6-alt1
 Requires: alterator-service-chrony >= 0.6-alt1
 Requires: samba-extension-laps-v2-schema >= 0.2-alt1
+Requires: svsync >= 1.2-alt1
 %description
 Service for Samba AD management.
 
@@ -93,6 +94,9 @@ find ./alterator/ -type f -exec alterator-entry validate {} \+
 %python3_sitelibdir/%{pyproject_distinfo %module_name}
 
 %changelog
+* Tue Dec 29 2026 Evgenii Sozonov <arzdez@altlinux.org> 0.8.8-alt2
+- Add requirement for svsync >= 1.2-alt1
+
 * Mon Dec 28 2026 Evgenii Sozonov <arzdez@altlinux.org> 0.8.8-alt1
 - Wait for Winbind after restarting Samba (Closes: #61933)
 - Restart sshd after applying the DC client policy (Closes: #61934)
