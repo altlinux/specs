@@ -7,7 +7,7 @@
 %def_disable check
 
 Name: libhttpserver
-Version: 2.0.1
+Version: 2.0.2
 Release: alt1
 
 Summary: libhttpserver is a C++ library for building high performance RESTful web servers
@@ -84,6 +84,9 @@ ln -sf ../configure .
 %_man3dir/%name.3*
 
 %changelog
+* Tue Dec 29 2026 Dmitrii Fomchenkov <sirius@altlinux.org> 2.0.2-alt1
+- new version
+
 * Thu Nov 05 2026 Dmitrii Fomchenkov <sirius@altlinux.org> 2.0.1-alt1
 - new version
 
