@@ -16,7 +16,7 @@
 %define gtk3_kbd_sover 0
 
 Name: libxfce4ui
-Version: 4.21.11
+Version: 4.21.12
 Release: alt1
 
 Summary: Various GTK widgets for Xfce
@@ -35,6 +35,7 @@ BuildRequires(pre): rpm-build-xfce4 xfce4-dev-tools
 BuildRequires(pre): meson rpm-macros-meson >= 1.3.1-alt1
 BuildRequires: libxfce4util-devel >= 4.20.0-alt1 libxfconf-devel >= 4.20.0
 BuildRequires: libX11-devel libXi-devel libICE-devel libSM-devel
+BuildRequires: libxkbcommon-devel
 BuildRequires: libgtk+3-devel
 BuildRequires: libwayland-client-devel wayland-devel wayland-protocols
 %{?_enable_libgtop:BuildRequires: libgtop-devel}
@@ -211,6 +212,9 @@ This package conteins Xfce utilities for %name.
 %_bindir/xfce-open
 
 %changelog
+* Tue Dec 29 2026 Mikhail Efremov <sem@altlinux.org> 4.21.12-alt1
+- Updated to 4.21.12.
+
 * Thu Dec 17 2026 Mikhail Efremov <sem@altlinux.org> 4.21.11-alt1
 - Updated to 4.21.11.
 
