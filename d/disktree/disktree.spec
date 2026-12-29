@@ -2,7 +2,7 @@
 %define _stripped_files_terminate_build 1
 
 Name: disktree
-Version: 1.5.0
+Version: 1.6.0
 Release: alt1
 
 Summary: GPUI treemap explorer for disk usage, in Omarchy's visual language
@@ -56,6 +56,9 @@ sed -e "s|@BINDIR@|%_bindir|" -e "s|@VERSION@|%version|" \
 %_desktopdir/disktree.desktop
 
 %changelog
+* Tue Dec 29 2026 Anton Zhukharev <ancieg@altlinux.org> 1.6.0-alt1
+- Updated to 1.6.0.
+
 * Fri Dec 11 2026 Anton Zhukharev <ancieg@altlinux.org> 1.5.0-alt1
 - Updated to 1.5.0.
 
