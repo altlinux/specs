@@ -365,7 +365,7 @@
 
 Name: java-27-openjdk
 Version: %featurever.%interimver.%updatever.%patchver.%buildver
-Release: alt5
+Release: alt6
 # java-1.5.0-ibm from jpackage.org set Epoch to 1 for unknown reasons
 # and this change was brought into RHEL-4. java-1.5.0-ibm packages
 # also included the epoch in their virtual provides. This created a
@@ -1440,11 +1440,19 @@ find %buildroot%_jvmdir/%{sdkdir -- $suffix}/legal -type f -exec chmod 644 {} \;
 # end, dual install
 done
 
-for rpm404_ghost in %_jvmdir/%sdkdir/lib/server/classes.jsa %_bindir/java %_jvmdir/jre %_bindir/keytool %_bindir/rmid %_bindir/rmiregistry %_jvmdir/jre-%origin %_jvmdir/jre-%javaver %_jvmdir/jre-%javaver-%origin %_bindir/javac %_jvmdir/java %_bindir/jaotc %_bindir/jlink %_bindir/jmod %_bindir/jnativescan %_bindir/jhsdb %_bindir/jar %_bindir/jarsigner %_bindir/javadoc %_bindir/javap %_bindir/jcmd %_bindir/jconsole %_bindir/jdb %_bindir/jdeps %_bindir/jdeprscan %_bindir/jimage %_bindir/jinfo %_bindir/jmap %_bindir/jps %_bindir/jrunscript %_bindir/jshell %_bindir/jstack %_bindir/jstat %_bindir/jstatd %_bindir/serialver %_jvmdir/java-%origin %_jvmdir/java-%javaver %_jvmdir/java-%javaver-%origin %_javadocdir/java %_javadocdir/java-zip %_bindir/jwebserver
+for rpm404_ghost in %_jvmdir/%sdkdir/lib/server/classes.jsa %_jvmdir/jre-%javaver %_jvmdir/jre-%javaver-%origin %_jvmdir/java-%javaver %_jvmdir/java-%javaver-%origin
 do
     mkdir -p %buildroot`dirname "$rpm404_ghost"`
     touch %buildroot"$rpm404_ghost"
 done
+
+%if %is_lts_jdk
+for rpm404_ghost in _bindir/java %_jvmdir/jre %_bindir/keytool %_bindir/rmid %_bindir/rmiregistry %_jvmdir/jre-%origin %_bindir/javac %_jvmdir/java %_bindir/jaotc %_bindir/jlink %_bindir/jmod %_bindir/jnativescan %_bindir/jhsdb %_bindir/jar %_bindir/jarsigner %_bindir/javadoc %_bindir/javap %_bindir/jcmd %_bindir/jconsole %_bindir/jdb %_bindir/jdeps %_bindir/jdeprscan %_bindir/jimage %_bindir/jinfo %_bindir/jmap %_bindir/jps %_bindir/jrunscript %_bindir/jshell %_bindir/jstack %_bindir/jstat %_bindir/jstatd %_bindir/serialver %_jvmdir/java-%origin %_javadocdir/java %_javadocdir/java-zip %_bindir/jwebserver
+do
+    mkdir -p %buildroot`dirname "$rpm404_ghost"`
+    touch %buildroot"$rpm404_ghost"
+done
+%endif
 
 export LANG=ru_RU.UTF-8
 if stat -t %buildroot%_datadir/applications/*policytool.desktop; then
@@ -1856,6 +1864,7 @@ rm -f %buildroot%_datadir/javadoc/java-zip
 %_jvmdir/%sdkdir/lib/security
 %if %is_system_jdk
 %if %is_release_build
+%if %is_lts_jdk
 %ghost %_bindir/java
 %ghost %_jvmdir/jre
 # https://bugzilla.redhat.com/show_bug.cgi?id=1312019
@@ -1864,6 +1873,7 @@ rm -f %buildroot%_datadir/javadoc/java-zip
 %ghost %_bindir/rmiregistry
 %ghost %_bindir/jwebserver
 %ghost %_jvmdir/jre-%origin
+%endif
 %ghost %_jvmdir/jre-%javaver
 %ghost %_jvmdir/jre-%javaver-%origin
 %endif
@@ -1944,6 +1954,7 @@ rm -f %buildroot%_datadir/javadoc/java-zip
 %endif
 %if %is_system_jdk
 %if %is_release_build
+%if %is_lts_jdk
 %ghost %_bindir/javac
 %ghost %_jvmdir/java
 %ghost %_bindir/jaotc
@@ -1971,6 +1982,7 @@ rm -f %buildroot%_datadir/javadoc/java-zip
 %ghost %_bindir/jstatd
 %ghost %_bindir/serialver
 %ghost %_jvmdir/java-%origin
+%endif
 %ghost %_jvmdir/java-%javaver
 %ghost %_jvmdir/java-%javaver-%origin
 %endif
@@ -2003,7 +2015,9 @@ rm -f %buildroot%_datadir/javadoc/java-zip
 %doc %_javadocdir/%uniquejavadocdir
 %if %is_system_jdk
 %if %is_release_build
+%if %is_lts_jdk
 %ghost %_javadocdir/java
+%endif
 %endif
 %endif
 
@@ -2020,6 +2034,9 @@ rm -f %buildroot%_datadir/javadoc/java-zip
 %endif
 
 %changelog
+* Mon Dec 28 2026 Artem Semenov <savoptik@altlinux.org> 27.0.1.3.1-alt6
+- Removed provides notpackaged files (Closes: 62132).
+
 * Mon Dec 21 2026 Artem Semenov <savoptik@altlinux.org> 27.0.1.3.1-alt5
 - Fixed jre-27 alternatives (Closes: 62004).
 
