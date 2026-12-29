@@ -4,7 +4,7 @@
 %def_with check
 
 Name: python3-module-%pypi_name
-Version: 5.4.1
+Version: 5.4.2
 Release: alt1
 Epoch: 1
 Summary: Low-level AMQP client for Python
@@ -14,15 +14,10 @@ Url: https://pypi.org/project/amqp/
 Vcs: http://github.com/celery/py-amqp.git
 BuildArch: noarch
 Source: %name-%version.tar
-Source1: %pyproject_deps_config_name
-AutoReq: yes, nopython3
-%pyproject_runtimedeps_metadata
-BuildRequires(pre): rpm-build-pyproject
-%pyproject_builddeps_build
-%if_with check
-%pyproject_builddeps_metadata
-%pyproject_builddeps_check
-%endif
+%pyproject_configure_without_autodiscovery
+%pyproject_configure_with_check_deps pip_reqfile requirements/test.txt
+%pyproject_configure_pypi_package
+BuildRequires(pre): rpm-build-pyproject >= 0.3.0
 
 %description
 This is a fork of amqplib_ which was originally written by Barry Pederson.
@@ -31,11 +26,7 @@ alternative when librabbitmq is not available.
 
 %prep
 %setup
-%pyproject_deps_resync_build
-%pyproject_deps_resync_metadata
-%if_with check
-%pyproject_deps_resync_check_pipreqfile requirements/test.txt
-%endif
+%pyproject_setup_deps
 
 %build
 %pyproject_build
@@ -51,6 +42,9 @@ alternative when librabbitmq is not available.
 %python3_sitelibdir/%{pyproject_distinfo %pypi_name}/
 
 %changelog
+* Tue Dec 29 2026 Stanislav Levin <slev@altlinux.org> 1:5.4.2-alt1
+- 5.4.1 -> 5.4.2
+
 * Wed Oct 07 2026 Stanislav Levin <slev@altlinux.org> 1:5.4.1-alt1
 - 5.3.1 -> 5.4.1
 
