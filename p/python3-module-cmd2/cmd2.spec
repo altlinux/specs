@@ -4,7 +4,7 @@
 %def_with check
 
 Name: python3-module-%oname
-Version: 4.4.5
+Version: 4.5.0
 Release: alt1
 
 Summary: A toolkit for simple interactive command-line applications
@@ -121,6 +121,9 @@ export TERM=xterm-256color
 %endif
 
 %changelog
+* Tue Dec 29 2026 Anton Vyatkin <toni@altlinux.org> 4.5.0-alt1
+- New version 4.5.0.
+
 * Fri Dec 04 2026 Anton Vyatkin <toni@altlinux.org> 4.4.5-alt1
 - New version 4.4.5.
 
