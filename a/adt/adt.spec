@@ -1,8 +1,8 @@
 %define _unpackaged_files_terminate_build 1
 
 Name: adt
-Version: 0.1.17
-Release: alt1
+Version: 0.1.18
+Release: alt1 
 
 Summary: ALT Diagnostic tool
 License: GPLv2+
@@ -63,6 +63,11 @@ install -v -p -m 644 -D setup/adt.application %buildroot%_datadir/alterator/appl
 %_man1dir/%name.1*
 
 %changelog
+* Tue Dec 29 2026 Maria Alexeeva <alxvmr@altlinux.org> 0.1.18-alt1
+- Redesign available diagnostic tools dialog (thx Evgenii Sozonov).
+- Fix possible null pointer dereference when editing tool parameters
+  (thx shshnik).
+
 * Wed Nov 11 2026 Maria Alexeeva <alxvmr@altlinux.org> 0.1.17-alt1
 - Remove obsolete --help-all option from manpages (thx Andrey Alekseev).
 
