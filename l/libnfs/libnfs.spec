@@ -6,7 +6,7 @@
 
 Name: libnfs
 Version: 5.0.3
-Release: alt2
+Release: alt3
 
 Summary: NFS client library
 License: LGPLv2.1
@@ -20,6 +20,16 @@ Source: %url/archive/%name-%version.tar.gz
 Vcs: https://github.com/sahlberg/libnfs.git
 Source: %name-%version.tar
 %endif
+Patch1: CVE-2026-53689.patch
+Patch2: CVE-2026-108985.patch
+
+# Audit fixes (README.security-scan, upstream master May 2026, no CVE ids;
+Patch3: 627e37d-zdr-malloc-clamp-1gb.patch
+Patch4: 0a62821-nfs4-attr-sanity-check.patch
+Patch5: 0e63985-nfs-no-recurse-dirent3.patch
+Patch6: 504a70e4-nfs3-build-readdir-list.patch
+Patch7: b661bb59-nfs-nfs4-iterative-dirent-lists.patch
+Patch8: 3c23b77-zdr-clamp-max-size.patch
 
 %{?_enable_check:BuildRequires(pre):rpm-macros-valgrind
 BuildRequires: nfs-server sudo
@@ -53,6 +63,7 @@ This package provides utilities from LibNFS package.
 
 %prep
 %setup %{?_disable_snapshot:-n %name-%name-%version}
+%autopatch -p1
 
 %build
 %add_optflags -Wno-error=discarded-qualifiers
@@ -88,6 +99,12 @@ This package provides utilities from LibNFS package.
 %endif
 
 %changelog
+* Tue Dec 29 2026 Aleksandr Dovydenkov <asd@altlinux.org> 5.0.3-alt3
+- fixes:
+  + CVE-2026-53689
+  + CVE-2026-108985
+- security audit fixes from upstream README.security-scan.
+
 * Tue Sep 15 2026 Aleksandr Dovydenkov <asd@altlinux.org> 5.0.3-alt2
 - fix FTBFS
 
