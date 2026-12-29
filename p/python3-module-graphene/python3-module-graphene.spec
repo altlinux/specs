@@ -4,7 +4,7 @@
 
 Name:    python3-module-%pypi_name
 Version: 3.4.3
-Release: alt1
+Release: alt2
 
 Summary: GraphQL framework for Python
 License: MIT
@@ -30,12 +30,14 @@ BuildRequires: python3-module-typing_extensions
 BuildArch: noarch
 
 Source: %pypi_name-%version.tar
+Patch1: graphql-core-3.3-compat.patch
 
 %description
 %summary.
 
 %prep
 %setup -n %pypi_name-%version
+%autopatch -p1
 # Fixing warnings in tests
 sed -i "s/setup(/setup_method(/" graphene/relay/tests/*.py
 
@@ -60,6 +62,9 @@ rm -fr %python3_sitelibdir_noarch/%pypi_name/validation/tests
 %python3_sitelibdir/%{pyproject_distinfo %pypi_name}
 
 %changelog
+* Mon Dec 28 2026 Alexander Burmatov <thatman@altlinux.org> 3.4.3-alt2
+- Fixed build with graphql-core 3.3.
+
 * Mon Oct 13 2025 Alexander Burmatov <thatman@altlinux.org> 3.4.3-alt1
 - New 3.4.3 version.
 

@@ -13,7 +13,7 @@
 
 Name: openuds-server
 Version: 4.0.0
-Release: alt9
+Release: alt10
 Summary: Universal Desktop Services (UDS) Broker
 License: BSD-3-Clause and MIT and Apache-2.0
 Group: Networking/Remote access
@@ -223,6 +223,9 @@ cert-sh generate nginx-openuds ||:
 %_tmpfilesdir/openuds.conf
 
 %changelog
+* Tue Dec 29 2026 Alexander Burmatov <thatman@altlinux.org> 4.0.0-alt10
+- Url-safe Fernet key derivation + drop DSA case from RDP signer test.
+
 * Fri Oct 02 2026 Alexander Burmatov <thatman@altlinux.org> 4.0.0-alt9
 - Fix compatibility with WeasyPrint 70.
 

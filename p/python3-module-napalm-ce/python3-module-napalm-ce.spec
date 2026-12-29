@@ -5,7 +5,7 @@
 
 Name:    python3-module-%pypi_name
 Version: 0.2.0
-Release: alt1
+Release: alt2
 
 Summary: NAPALM driver for Huawei CloudEngine switch
 License: Apache-2.0
@@ -19,7 +19,6 @@ BuildRequires: python3-module-setuptools python3-module-wheel
 BuildRequires: python3-module-pytest
 BuildRequires: python3-module-napalm
 BuildRequires: python3-module-netmiko
-BuildRequires: python3-module-pylama
 %endif
 
 BuildArch: noarch
@@ -48,5 +47,8 @@ sed -i "s/netmiko.ssh_exception/netmiko.exceptions/" napalm_ce/ce.py
 %python3_sitelibdir/%{pyproject_distinfo %pypi_name}
 
 %changelog
+* Mon Dec 28 2026 Alexander Burmatov <thatman@altlinux.org> 0.2.0-alt2
+- Fix FTBFS.
+
 * Fri Dec 08 2023 Alexander Burmatov <thatman@altlinux.org> 0.2.0-alt1
 - Initial build for Sisyphus.

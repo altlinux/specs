@@ -4,7 +4,7 @@
 %def_with check
 
 Name:    python3-module-%pypi_name
-Version: 0.6.1
+Version: 0.6.3
 Release: alt1
 
 Summary: MkDocs plugin to specify the navigation in Markdown instead of YAML
@@ -32,6 +32,7 @@ Source: %pypi_name-%version.tar
 
 %prep
 %setup -n %pypi_name-%version
+sed -i 's/\[\\__init__\](d\.md)/[\\_\\_init\\_\\_](d.md)/' tests/nav/test_special_chars.yml
 
 %build
 %pyproject_build
@@ -48,5 +49,8 @@ Source: %pypi_name-%version.tar
 %python3_sitelibdir/%{pyproject_distinfo %pypi_name}
 
 %changelog
+* Fri Oct 30 2026 Alexander Burmatov <thatman@altlinux.org> 0.6.3-alt1
+- New 0.6.3 version.
+
 * Wed Oct 25 2023 Alexander Burmatov <thatman@altlinux.org> 0.6.1-alt1
 - Initial build for Sisyphus.
