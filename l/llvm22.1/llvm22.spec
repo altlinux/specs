@@ -124,7 +124,7 @@ AutoProv: nopython
 
 Name: %llvm_name
 Version: %v_full
-Release: alt0.3
+Release: alt0.4
 Summary: The LLVM Compiler Infrastructure
 
 Group: Development/C
@@ -161,6 +161,18 @@ Patch200: ispc-llvm-22_1_split_vec_op_wasm.patch
 
 # debian patches for openmp
 Patch300: deb-openmp-riscv64.patch
+
+# intel opencl-clang patches
+Patch401: clang-intel-intel-0001-OpenCL-Warn-if-filter_mode-is-linear-in-read_image-i.patch
+Patch402: clang-intel-intel-0002-Remove-wrong-check-of-__opencl_c_images-feature-macr.patch
+Patch403: clang-intel-intel-0003-Fix-checking-mechanism-for-read_write-Image-type.patch
+Patch404: clang-intel-intel-0004-OpenCL-Diagnose-invalid-conversion-from-pointer-to-v.patch
+Patch405: clang-intel-intel-0005-Remove-__IMAGE_SUPPORT__-macro-for-SPIR.patch
+Patch406: clang-intel-intel-0006-Enable-use-of-GNU-C-extension.patch
+Patch407: clang-intel-intel-0007-Clang-OpenCL-Add-OpenCL-3.1-language-version-204043.patch
+Patch408: clang-intel-intel-0008-OpenCL-Fix-extensions-checks-for-3.1-208370.patch
+Patch409: clang-intel-intel-0009-Clang-OpenCL-Promote-a-few-extensions-to-OpenCL-3.1-.patch
+Patch501: llvm-intel-0001-LLVM-Verifier-Fix-buffer-overflow-when-verifying-gc.patch
 
 %if_with clang
 # https://bugs.altlinux.org/show_bug.cgi?id=34671
@@ -814,6 +826,18 @@ sed -i 's)"%%llvm_bindir")"%llvm_bindir")' llvm/lib/Support/Unix/Path.inc
 
 # debian patches
 %patch300 -p1
+
+# intel-opencl patches
+%patch401 -p1
+%patch402 -p1
+%patch403 -p1
+%patch404 -p1
+%patch405 -p1
+%patch406 -p1
+%patch407 -p1
+%patch408 -p1
+%patch409 -p1
+%patch501 -p1
 
 # LLVM 12 and onward deprecate Python 2:
 # https://releases.llvm.org/12.0.0/docs/ReleaseNotes.html
@@ -1614,6 +1638,9 @@ ninja -C %builddir check-all || :
 %endif
 
 %changelog
+* Tue Dec 29 2026 L.A. Kostis <lakostis@altlinux.ru> 22.1.8-alt0.4
+- Added patches from opencl-clang v22.1.5.
+
 * Sun Oct 11 2026 L.A. Kostis <lakostis@altlinux.ru> 22.1.8-alt0.3
 - libomp: disable (use libomp from llvm23.1).
 
