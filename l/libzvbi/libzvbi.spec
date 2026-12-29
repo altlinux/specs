@@ -3,7 +3,7 @@
 %define oname zvbi
 
 Name: libzvbi
-Version: 0.2.46
+Version: 0.2.47
 Release: alt1
 
 Summary: Raw VBI, Teletext and Closed Caption decoding library
@@ -16,6 +16,7 @@ Url: https://github.com/zapping-vbi/zvbi
 Source: %oname-%version.tar.gz
 
 Patch1: libzvbi-0.2.31-linkage_fix.patch
+Patch2: libzvbi-parallel-fonts.patch
 
 BuildRequires: doxygen libpng-devel zlib-devel libX11-devel intltool libICE-devel
 # for build tests
@@ -67,6 +68,7 @@ will use the zvbi library (aka libzvbi)
 %prep
 %setup -n %oname-%version
 %patch1 -p1
+%patch2 -p1
 
 %build
 %autoreconf
@@ -110,6 +112,13 @@ grep -q "^#define HAVE_LIBPNG 1$" config.h
 %endif
 
 %changelog
+* Mon Dec 28 2026 Vitaly Lipatov <lav@altlinux.ru> 0.2.47-alt1
+- New version 0.2.47.
+- Fix parallel build of caption and teletext fonts.
+- Fixes:
+  + GHSA-v8jc-895h-pqxf: Fix out-of-bounds access in decoding.
+  + GHSA-8fq3-f7gj-3r43: Fix out-of-bounds access in decoding.
+
 * Tue Oct 27 2026 Vitaly Lipatov <lav@altlinux.ru> 0.2.46-alt1
 - New version 0.2.46.
 
