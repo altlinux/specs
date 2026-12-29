@@ -1,5 +1,5 @@
 Name: gensio
-Version: 3.0.5
+Version: 3.0.6
 Release: alt1
 
 Summary: General Stream I/O library
@@ -98,6 +98,9 @@ rm %buildroot%_bindir/gsound
 %python3_sitelibdir/*.so
 
 %changelog
+* Tue Dec 29 2026 Sergey Bolshakov <sbolshakov@altlinux.org> 3.0.6-alt1
+- 3.0.6 released
+
 * Mon Dec 07 2026 Sergey Bolshakov <sbolshakov@altlinux.org> 3.0.5-alt1
 - 3.0.5 released
 
