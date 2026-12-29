@@ -11,7 +11,7 @@
 %endif
 
 Name: minder
-Version: %ver_major.0
+Version: %ver_major.1
 Release: alt1
 
 Summary: Mind-mapping application
@@ -84,6 +84,9 @@ Quickly create visual mind-maps using the keyboard and automatic layout.
 
 
 %changelog
+* Tue Dec 29 2026 Yuri N. Sedunov <aris@altlinux.org> 3.1.1-alt1
+- 3.1.1
+
 * Wed Dec 16 2026 Yuri N. Sedunov <aris@altlinux.org> 3.1.0-alt1
 - 3.1.0
 
