@@ -1,5 +1,5 @@
 Name: ddgr
-Version: 2.2
+Version: 2.3
 Release: alt1
 
 Summary: DuckDuckGo from the terminal
@@ -10,6 +10,7 @@ Url: https://github.com/jarun/ddgr
 
 # Source-url: https://github.com/jarun/ddgr/archive/v%version.tar.gz
 Source: %name-%version.tar
+Patch: ddgr-2.3-preserve-url.patch
 
 BuildArch: noarch
 
@@ -30,6 +31,7 @@ ddgr isn't affiliated to DuckDuckGo in any way.
 
 %prep
 %setup
+%patch -p1
 
 %__subst "s|\tinstall -|\t\$(INSTALL) -|" Makefile
 %__subst '1s/env //' ddgr
@@ -63,6 +65,10 @@ make test
 %_datadir/zsh/site-functions/_ddgr
 
 %changelog
+* Mon Dec 28 2026 Vitaly Lipatov <lav@altlinux.ru> 2.3-alt1
+- new version 2.3
+- preserve URL escapes, reserved characters and IPv6 when opening links
+
 * Sun Feb 18 2024 Vitaly Lipatov <lav@altlinux.ru> 2.2-alt1
 - new version 2.2 (with rpmrb script)
 
