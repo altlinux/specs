@@ -1,5 +1,5 @@
 Name: python3-module-zeep
-Version: 5.0.0
+Version: 5.0.1
 Release: alt1
 
 Summary: A fast and modern Python SOAP client
@@ -43,6 +43,9 @@ BuildRequires(pre): rpm-build-pyproject
 %python3_sitelibdir/zeep-%version.dist-info
 
 %changelog
+* Tue Dec 29 2026 Sergey Bolshakov <sbolshakov@altlinux.org> 5.0.1-alt1
+- 5.0.1 released
+
 * Wed Dec 16 2026 Sergey Bolshakov <sbolshakov@altlinux.org> 5.0.0-alt1
 - 5.0.0 released
 
