@@ -5,7 +5,7 @@
 %def_enable check
 
 Name: libimobiledevice-glue
-Version: 1.3.3
+Version: 1.4.0
 Release: alt1
 
 Summary: libimobiledevice common library
@@ -63,6 +63,9 @@ This package provides files for development using %name.
 %_pkgconfigdir/*.pc
 
 %changelog
+* Tue Dec 29 2026 Yuri N. Sedunov <aris@altlinux.org> 1.4.0-alt1
+- 1.4.0
+
 * Mon Oct 05 2026 Yuri N. Sedunov <aris@altlinux.org> 1.3.3-alt1
 - 1.3.3
 
