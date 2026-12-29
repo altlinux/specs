@@ -2,7 +2,7 @@
 
 Name:    pgmetrics
 Version: 1.20.0
-Release: alt1
+Release: alt2
 
 Summary: pgmetrics collects and displays various information and statistics
 License: Apache-2.0
@@ -32,6 +32,8 @@ export GOFLAGS="-mod=vendor"
 
 %golang_prepare
 
+export LDFLAGS="-X main.version=%version"
+
 cd .build/src/%import_path
 %golang_build ./cmd/pgmetrics
 
@@ -46,5 +48,8 @@ export IGNORE_SOURCES=1
 %_bindir/*
 
 %changelog
+* Tue Dec 29 2026 Alexei Takaseev <taf@altlinux.org> 1.20.0-alt2
+- Fix show version with -V
+
 * Mon Dec 21 2026 Alexei Takaseev <taf@altlinux.org> 1.20.0-alt1
 - Initial build for Sisyphus.
