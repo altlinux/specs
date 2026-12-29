@@ -3,7 +3,7 @@
 %set_verify_elf_method strict
 
 Name:     ledmon
-Version:  1.1.0
+Version:  1.2.0
 Release:  alt1
 
 Summary:  Enclosure LED Utilities
@@ -54,6 +54,9 @@ rm %buildroot%_docdir/%name/README.md
 %_man8dir/ledmon.8*
 
 %changelog
+* Tue Dec 29 2026 Andrew A. Vasilyev <andy@altlinux.org> 1.2.0-alt1
+- 1.2.0
+
 * Wed Nov 13 2024 Andrew A. Vasilyev <andy@altlinux.org> 1.1.0-alt1
 - 1.1.0
 
