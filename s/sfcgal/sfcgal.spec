@@ -2,7 +2,7 @@
 %define abiversion 2
 
 Name: sfcgal
-Version: 2.3.0
+Version: 2.3.1
 Release: alt1
 
 Summary: C++ library for OGC Simple Features geometry operations
@@ -74,6 +74,9 @@ LD_LIBRARY_PATH="$PWD/%_cmake__builddir/src" %ctest
 %_bindir/sfcgal-config
 
 %changelog
+* Mon Dec 28 2026 Vitaly Lipatov <lav@altlinux.ru> 2.3.1-alt1
+- new version 2.3.1
+
 * Mon Nov 30 2026 Vitaly Lipatov <lav@altlinux.ru> 2.3.0-alt1
 - initial build for Sisyphus (closes: #55723)
 
