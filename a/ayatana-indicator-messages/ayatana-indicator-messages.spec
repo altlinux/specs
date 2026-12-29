@@ -4,8 +4,11 @@
 %define libname libmessaging-menu
 %define typelib %libname-gir
 %define sover   0
+
+%def_with check
+
 Name: ayatana-indicator-messages
-Version: 24.5.1
+Version: 24.5.2
 Release: alt1
 
 Summary: Ayatana Indicator for collecting messages that need a response
@@ -42,6 +45,14 @@ BuildRequires: pkg-config
 BuildRequires: vala
 BuildRequires: vala-tools
 BuildRequires: zlib-devel
+
+%if_with check
+BuildRequires: ctest
+BuildRequires: pkgconfig(dbustest-1)
+BuildRequires: pkgconfig(gtest)
+BuildRequires: python3(dbus)
+BuildRequires: python3(dbusmock)
+%endif
 
 Requires: ayatana-indicator-common
 Requires: gobject-introspection
@@ -97,7 +108,11 @@ Ayatana Messaging Menu library.
 
 %build
 %cmake \
-  -Denable_tests=Off
+%if_with check
+        -DENABLE_TESTS=On
+%else
+        -DENABLE_TESTS=Off
+%endif
 %cmake_build
 
 %install
@@ -110,14 +125,8 @@ rm -fv %buildroot%_datadir/locale/zh_LATN@pinyin/LC_MESSAGES/%name.mo
 
 %find_lang %name
 
-%post
-%systemd_user_post %name.service
-
-%preun
-%systemd_user_preun %name.service
-
-%postun
-%systemd_user_postun %name.service
+%check
+%ctest
 
 %files -f %name.lang
 %doc COPYING NEWS
@@ -147,6 +156,10 @@ rm -fv %buildroot%_datadir/locale/zh_LATN@pinyin/LC_MESSAGES/%name.mo
 %_libdir/girepository-1.0/MessagingMenu-1.0.typelib
 
 %changelog
+* Tue Dec 29 2026 Nikolay Strelkov <snk@altlinux.org> 24.5.2-alt1
+- New version 24.5.2.
+- Enabled %%check.
+
 * Sat Mar 22 2025 Nikolay Strelkov <snk@altlinux.org> 24.5.1-alt1
 - New version 24.5.1.
 
