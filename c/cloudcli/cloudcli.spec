@@ -1,5 +1,5 @@
 Name: cloudcli
-Version: 1.37.14
+Version: 1.37.15
 Release: alt1
 
 Summary: Web UI for coding agent command-line sessions
@@ -131,6 +131,9 @@ install -m 644 public/logo-512.png %buildroot%_datadir/icons/hicolor/512x512/app
 %_libdir/node_modules/%name/electron/
 
 %changelog
+* Mon Dec 28 2026 Vitaly Lipatov <lav@altlinux.ru> 1.37.15-alt1
+- new version 1.37.15
+
 * Wed Dec 23 2026 Vitaly Lipatov <lav@altlinux.ru> 1.37.14-alt1
 - new version 1.37.14
 - include servers.js required by the desktop launcher.
