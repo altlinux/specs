@@ -1,8 +1,14 @@
 %define _unpackaged_files_terminate_build 1
 
+%ifarch %ix86 riscv64
+%def_without check
+%else
+%def_with check
+%endif
+
 Name: ipe
-Version: 7.2.30
-Release: alt2
+Version: 7.3.2
+Release: alt1
 
 Summary: Ipe extensible drawing editor
 License: GPL-3.0-or-later
@@ -15,19 +21,23 @@ Source: %name-%version.tar
 Patch: %name-%version-%release.patch
 
 BuildRequires: pkgconfig(Qt6Gui)
-BuildRequires: pkgconfig(lua5.4)
+BuildRequires: pkgconfig(lua5.5)
 BuildRequires: pkgconfig(gsl)
 BuildRequires: pkgconfig(libspiro)
 BuildRequires: pkgconfig(libpng)
 BuildRequires: pkgconfig(zlib)
 BuildRequires: pkgconfig(libjpeg)
 BuildRequires: pkgconfig(cairo)
+BuildRequires: pkgconfig(QtSpell-qt6)
 BuildRequires: qt6-base-devel
+
+%if_with check
+BuildRequires: lua5.5
+BuildRequires: xmlstarlet
+%endif
 
 Requires: texlive
 Requires: texlive-dist
-
-%filter_from_requires /lua5.4(.*)/d
 
 %description
 Ipe is the extensible drawing editor. Ipe allows you to create
@@ -48,48 +58,39 @@ plugins for the Ipe editor.
 %prep
 %setup
 %patch -p1
+sed -i "s|application/pdf;||" doc/org.otfried.Ipe.desktop
 
 %build
 pushd src
 %make_build \
-            LUA_CFLAGS="`pkg-config --cflags lua`" \
-            LUA_LIBS="`pkg-config --libs lua`" \
+            LUA=lua5.5 \
+            LUA_CFLAGS="`pkg-config --cflags lua-5.5`" \
+            LUA_LIBS="`pkg-config --libs lua-5.5`" \
             IPEPREFIX="%_prefix" \
             MOC="%_libdir/qt6/libexec/moc" \
             IPELETDIR="%_libdir/%name/%version/ipelets" \
             IPECURL=1 \
-            IPEGSL=1
+            IPEGSL=1 \
+            IPE_SPELLCHECK=1 \
+            IPEUI=QT
 popd
 
 %install
 pushd src
 %makeinstall_std \
+                 LUA=lua5.5 \
                  INSTALL_ROOT=%buildroot \
                  IPEPREFIX="%_prefix" \
                  IPELIBDIR="%_libdir" \
-                 IPELETDIR="%_libdir/%name/%version/ipelets"
+                 IPELETDIR="%_libdir/%name/%version/ipelets" \
+                 IPEUI=QT
 popd
 
-# prepare desktop file
-mkdir -p %buildroot%_desktopdir
-cat <<EOF > %buildroot%_desktopdir/ipe.desktop
-[Desktop Entry]
-Name=Ipe
-Comment=The Ipe extensible drawing editor
-Exec=ipe
-Icon=ipe
-Type=Application
-Encoding=UTF-8
-Categories=Qt;Office;Publishing;
-EOF
-
-# install icons
-install -Dm644 artwork/ipe.iconset/icon_16x16.png %buildroot%_iconsdir/hicolor/16x16/apps/ipe.png
-install -Dm644 artwork/ipe.iconset/icon_32x32.png %buildroot%_iconsdir/hicolor/32x32/apps/ipe.png
-install -Dm644 artwork/ipe.iconset/icon_64x64.png %buildroot%_iconsdir/hicolor/64x64/apps/ipe.png
-install -Dm644 artwork/ipe.iconset/icon_128x128.png %buildroot%_iconsdir/hicolor/128x128/apps/ipe.png
-install -Dm644 artwork/ipe.iconset/icon_256x256.png %buildroot%_iconsdir/hicolor/256x256/apps/ipe.png
-install -Dm644 artwork/ipe.iconset/icon_512x512.png %buildroot%_iconsdir/hicolor/512x512/apps/ipe.png
+%check
+make LD_LIBRARY_PATH="%buildroot%_libdir" IPEPREFIX="%_prefix" IPEUI=QT -C src/ipelua test
+make IPEPREFIX="%_prefix" IPEUI=QT -C src/ipelua checkdocs
+make IPEPREFIX="%_prefix" IPEUI=QT -C src/ipelua doctest
+LD_LIBRARY_PATH="%buildroot%_libdir" tests/fileformat/run-tests.sh build/bin
 
 %files
 %doc README.md doc/gpl.txt
@@ -117,8 +118,9 @@ install -Dm644 artwork/ipe.iconset/icon_512x512.png %buildroot%_iconsdir/hicolor
 %_datadir/%name/%version/lua
 %_datadir/%name/%version/scripts
 %_datadir/%name/%version/styles
-%_desktopdir/ipe.desktop
-%_iconsdir/hicolor/*/apps/ipe.png
+%_desktopdir/*.desktop
+%_iconsdir/hicolor/*/apps/*.png
+%_iconsdir/hicolor/scalable/apps/*.svg
 %_man1dir/ipe.1.*
 %_man1dir/ipe6upgrade.1.*
 %_man1dir/ipeextract.1.*
@@ -135,6 +137,9 @@ install -Dm644 artwork/ipe.iconset/icon_512x512.png %buildroot%_iconsdir/hicolor
 %_libdir/libipelua.so
 
 %changelog
+* Tue Dec 29 2026 Nikolay Strelkov <snk@altlinux.org> 7.3.2-alt1
+- New version 7.3.2.
+
 * Sun Nov 15 2026 Nikolay Strelkov <snk@altlinux.org> 7.2.30-alt2
 - Fixed FTBFS.
 
