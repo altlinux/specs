@@ -1,12 +1,12 @@
 AutoProv: no
 
 %define nameUP StartWine
-%define nameVR _v423
+%define nameVR _v424
 %define nameDN startwine
 
 Name: startwine-launcher
-Version: 423
-Release: alt2
+Version: 424
+Release: alt1
 
 Summary: Installer StartWine-Launcher for Windows games
 
@@ -56,6 +56,9 @@ install -Dm644 %nameUP.svg %buildroot%_iconsdir/hicolor/scalable/apps/%nameUP.sv
 %_iconsdir/hicolor/scalable/apps/%nameUP.svg
 
 %changelog
+* Tue Dec 29 2026 Aleksandr Shamaraev <shad@altlinux.org> 424-alt1
+- 423 -> 424
+
 * Mon Sep 28 2026 Aleksandr Shamaraev <shad@altlinux.org> 423-alt2
 - used fuse3
 
