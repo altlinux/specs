@@ -2,7 +2,7 @@
 %define abiversion 4
 
 Name: libgrokj2k
-Version: 22.1.0
+Version: 22.1.1
 Release: alt1
 
 Summary: World's Leading Open Source JPEG 2000 Codec
@@ -141,6 +141,11 @@ ctest --output-on-failure -j%__nprocs -E "$exclude"
 %_pkgconfigdir/libgrokj2kcodec.pc
 
 %changelog
+* Mon Dec 28 2026 Vitaly Lipatov <lav@altlinux.ru> 22.1.1-alt1
+- new version 22.1.1
+- fixes:
+  + GHSA-7m7q-g8wq-8rc5: fix out-of-bounds read in the MJ2 reader.
+
 * Tue Dec 22 2026 Vitaly Lipatov <lav@altlinux.ru> 22.1.0-alt1
 - new version 22.1.0
 - update library SONAMEs to 4.
