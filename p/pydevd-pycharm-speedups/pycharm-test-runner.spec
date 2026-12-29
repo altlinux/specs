@@ -5,7 +5,7 @@
 
 Name: pydevd-pycharm-speedups
 Version: 2026.2.4
-Release: alt1
+Release: alt2
 
 Summary: Native speedups and matching private Python helpers for PyCharm
 License: Apache-2.0 and EPL-1.0 and MIT and BSD-3-Clause
@@ -100,7 +100,6 @@ fi
 find pydev -type f     \( -name '*.so' -o -name '*.pyd' -o -name '*.dll'     -o -name '*.exe' -o -name '*.jar' -o -name '*.class' \) -delete
 
 %build
-python3 -c 'import sys; assert sys.version_info[:2] == (3, 14)'
 # Regenerate the stale PEP 669 C output with the unchanged upstream pyx.
 (cd pydev && CFLAGS="%optflags" python3 setup_cython.py     --force-cython build_ext --inplace)
 
@@ -231,5 +230,9 @@ python3 -I -B checks/check-doctest-jvm.py %buildroot%helperroot jvm-peer-classes
 %dir %_libdir/pycharm/helpers
 
 %changelog
+* Fri Dec 25 2026 Gleb F-Malinovskiy <glebfm@altlinux.org> 2026.2.4-alt2
+- Removed hardcoded python version == 3.14 checks to fix build with
+  Python 3.15.
+
 * Mon Nov 02 2026 Ivan Khanas <xeno@altlinux.org> 2026.2.4-alt1
 - Initial build for ALT.
