@@ -1,7 +1,7 @@
 %define _unpackaged_files_terminate_build 1
 
 Name: hypruse
-Version: 0.17.0
+Version: 0.17.1
 Release: alt1
 
 Summary: MCP server enabling AI agents to control the Hyprland desktop natively
@@ -22,7 +22,7 @@ Requires: wl-clipboard
 Source: %name-%version.tar
 Source1: %pyproject_deps_config_name
 
-Requires: python3-module-%name
+Requires: python3-module-%name = %EVR
 
 BuildRequires(pre): rpm-build-pyproject
 %pyproject_builddeps_build
@@ -53,14 +53,16 @@ BuildArch: noarch
 %pyproject_install
 
 %files
+%files -n python3-module-%name
 %doc README.md
 %_bindir/%name
-
-%files -n python3-module-%name
 %python3_sitelibdir_noarch/%name
 %python3_sitelibdir_noarch/%{pyproject_distinfo %name}
 
 %changelog
+* Tue Dec 29 2026 Dmitrii Fomchenkov <sirius@altlinux.org> 0.17.1-alt1
+- new version
+
 * Mon Dec 21 2026 Dmitrii Fomchenkov <sirius@altlinux.org> 0.17.0-alt1
 - new version
 
