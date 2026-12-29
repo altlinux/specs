@@ -1,10 +1,10 @@
 Name: mostik
-Version: 0.9.0
+Version: 0.11.0
 Release: alt1
 
 Summary: Unofficial desktop client for Yandex Telemost
 
-License: MIT
+License: MIT and BSD-3-Clause
 Group: Networking/Instant messaging
 URL: https://github.com/mostik-dev/Mostik
 # Source-url: https://github.com/mostik-dev/Mostik.git
@@ -67,6 +67,11 @@ EOF_DESKTOP
 %_datadir/licenses/mostik/LICENSE
 
 %changelog
+* Thu Dec 24 2026 Vitaly Lipatov <lav@altlinux.ru> 0.11.0-alt1
+- new version (0.11.0) with rpmrb script
+- build with system wasm-bindgen 0.2.128.
+- add BSD-3-Clause to License (bundled spelling dictionaries).
+
 * Thu Dec 17 2026 Vitaly Lipatov <lav@altlinux.ru> 0.9.0-alt1
 - initial build for Sisyphus.
 - ExcludeArch: %%ix86 (rust-wasm32-unknown-unknown-target is unavailable).
