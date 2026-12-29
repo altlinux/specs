@@ -3,8 +3,8 @@
 %define module_name alterator_service_samba_ad
 %define schema_name service_samba_ad.schema.json
 Name: alterator-service-samba-ad
-Version: 0.8.7
-Release: alt2
+Version: 0.8.8
+Release: alt1
 
 Summary: Service for Samba AD management
 License: GPLv3
@@ -93,6 +93,14 @@ find ./alterator/ -type f -exec alterator-entry validate {} \+
 %python3_sitelibdir/%{pyproject_distinfo %module_name}
 
 %changelog
+* Mon Dec 28 2026 Evgenii Sozonov <arzdez@altlinux.org> 0.8.8-alt1
+- Wait for Winbind after restarting Samba (Closes: #61933)
+- Restart sshd after applying the DC client policy (Closes: #61934)
+- Preserve the SSH host principal in the DC keytab (Closes: #61935)
+- Persist the AD search domain in openresolv configuration (Closes: #61849)
+- Verify Deploy option order with alteratorctl 0.5.3 (Closes: #58771)
+- Hide DC and domain identity fields in Configure (Closes: #58456)
+
 * Fri Dec 25 2026 Evgenii Sozonov <arzdez@altlinux.org> 0.8.7-alt2
 - Fix requires
 
