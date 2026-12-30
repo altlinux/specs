@@ -1,17 +1,16 @@
+%define appid dk.oz9aec.Gpredict
+
 %define _localstatedir %_var
 Name: gpredict
-Version: 2.2.1
-Release: alt2
+Version: 2.7
+Release: alt1
 Summary: Real-time satellite tracking and orbit prediction program
 Group: Communications
-License: GPLv2+
-Url: https://github.com/csete/gpredict
-Packager: Anton Midyukov <antohami@altlinux.org>
+License: GPL-2.0-or-later
+URL: https://oz9aec.dk/gpredict/
+VCS: https://github.com/csete/gpredict
 
 Source: %name-%version.tar
-Source1: gpredict.desktop
-Source2: gpredict.appdata.xml
-Patch0: build_fix.patch
 
 BuildRequires: pkgconfig(gtk+-3.0)
 BuildRequires: pkgconfig(goocanvas-2.0)
@@ -29,7 +28,8 @@ algorithms, which are compatible with the NORAD Keplerian elements.
 
 %prep
 %setup
-%patch0 -p1
+
+echo %version > .tarball-version
 
 %build
 %autoreconf
@@ -40,26 +40,23 @@ algorithms, which are compatible with the NORAD Keplerian elements.
 %makeinstall_std
 %find_lang %name
 
-rm -fr %buildroot%_desktopdir/gpredict.desktop
-
-desktop-file-install \
-    --dir %buildroot%_desktopdir \
-    %SOURCE1
-
-mkdir -p %buildroot%_datadir/appdata/
-install -m 644 %SOURCE2 %buildroot%_datadir/appdata/%name.appdata.xml
-
 %files -f %name.lang
 %doc AUTHORS COPYING ChangeLog NEWS README
-%_bindir/*
-%_datadir/appdata/*%name.appdata.xml
+%_bindir/%name
+%_datadir/metainfo/%appid.metainfo.xml
 %_datadir/%name
 %_desktopdir/*%name.desktop
 %_pixmapsdir/gpredict
-%_pixmapsdir/gpredict-icon.png
-%_man1dir/gpredict*
+%_iconsdir/hicolor/scalable/apps/gpredict.svg
+%_man1dir/gpredict.1.*
 
 %changelog
+* Wed Dec 30 2026 Anton Midyukov <antohami@altlinux.org> 2.7-alt1
+- New version 2.7.
+
+* Tue Jun 09 2026 Anton Midyukov <antohami@altlinux.org> 2.4-alt1
+- New version 2.5.1.
+
 * Thu Dec 10 2020 Anton Midyukov <antohami@altlinux.org> 2.2.1-alt2
 - Fix build with gcc10
 - Add appdata metafile
