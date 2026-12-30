@@ -4,7 +4,7 @@
 %define modulename rtlsdr
 
 Name: python3-module-%modulename
-Version: 0.5.1
+Version: 0.5.2
 Release: alt1
 
 Summary: A Python 3 wrapper for librtlsdr (a driver for Realtek RTL2832U based SDR's)
@@ -48,6 +48,9 @@ rm -vr %buildroot%python3_sitelibdir/doc/source/
 %python3_sitelibdir/py%modulename-%version.dist-info
 
 %changelog
+* Wed Dec 30 2026 Anton Midyukov <antohami@altlinux.org> 0.5.2-alt1
+- New version 0.5.2.
+
 * Sun Dec 06 2026 Anton Midyukov <antohami@altlinux.org> 0.5.1-alt1
 - New version 0.5.1.
 
