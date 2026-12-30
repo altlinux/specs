@@ -2,7 +2,7 @@
 %define abiversion 1
 
 Name: paho-c
-Version: 1.3.16
+Version: 1.3.17
 Release: alt1
 
 Summary: Eclipse Paho C Client Library for the MQTT Protocol
@@ -83,6 +83,9 @@ Development documentation files for the the Paho MQTT C Client.
 %_defaultdocdir/*
 
 %changelog
+* Wed Dec 30 2026 Dmitrii Fomchenkov <sirius@altlinux.org> 1.3.17-alt1
+- new version
+
 * Wed Mar 04 2026 Dmitrii Fomchenkov <sirius@altlinux.org> 1.3.16-alt1
 - new version
 
