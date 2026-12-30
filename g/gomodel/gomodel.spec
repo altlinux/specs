@@ -1,6 +1,6 @@
 Name: gomodel
 Version: 0.2.15
-Release: alt1
+Release: alt2
 
 Summary: AI model gateway with virtual keys and usage limits
 
@@ -19,7 +19,7 @@ Source6: README.ALT.md
 Source7: README.ALT.ru.md
 Patch: gomodel-loopback.patch
 
-BuildRequires: golang npm rolldown lightningcss
+BuildRequires: golang npm rolldown node-lightningcss
 BuildRequires(pre): rpm-macros-systemd
 
 %description
@@ -69,6 +69,9 @@ cp %SOURCE6 %SOURCE7 .
 %_bindir/gomodel
 
 %changelog
+* Wed Dec 30 2026 Vitaly Lipatov <lav@altlinux.ru> 0.2.15-alt2
+- build with node-lightningcss instead of lightningcss
+
 * Thu Dec 24 2026 Vitaly Lipatov <lav@altlinux.ru> 0.2.15-alt1
 - initial build for Sisyphus.
 

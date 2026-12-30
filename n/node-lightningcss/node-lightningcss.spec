@@ -1,6 +1,6 @@
 Name: node-lightningcss
 Version: 1.33.0
-Release: alt1
+Release: alt2
 
 Summary: CSS parser, transformer and minifier for Node.js
 
@@ -19,6 +19,10 @@ BuildRequires: rpm-build-rust rpm-build-nodejs node-devel gcc-c++ /proc
 AutoReq: yes,nonodejs,nonodejs_native,noshebang
 AutoProv: yes,nonodejs
 Requires: /usr/bin/node
+
+# the same module was also packaged as lightningcss
+Provides: lightningcss = %EVR
+Obsoletes: lightningcss < 1.33.0-alt2
 
 %description
 Lightning CSS is a CSS parser, transformer, bundler and minifier with
@@ -48,5 +52,8 @@ node -e 'const fs=require("fs"),f=process.argv[1],p=JSON.parse(fs.readFileSync(f
 %nodejs_sitelib/lightningcss/
 
 %changelog
+* Wed Dec 30 2026 Vitaly Lipatov <lav@altlinux.ru> 1.33.0-alt2
+- replace the duplicate lightningcss package (closes: #62176)
+
 * Wed Nov 11 2026 Vitaly Lipatov <lav@altlinux.ru> 1.33.0-alt1
 - initial build for ALT Sisyphus.
