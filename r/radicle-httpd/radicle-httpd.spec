@@ -1,5 +1,5 @@
 Name: radicle-httpd
-Version: 0.31.0
+Version: 0.32.0
 Release: alt1
 
 Summary: A Radicle HTTP daemon exposing a JSON HTTP API
@@ -49,7 +49,7 @@ tar cf %SOURCE2 npm-cache
 npm ci --offline --ignore-scripts --cache "$PWD/npm-cache"
 
 %build
-export GIT_HEAD=11cf896b
+export GIT_HEAD=4b1b4b04
 cargo build %_smp_mflags --release --offline --manifest-path explorer/crates/radicle-httpd/Cargo.toml
 cargo build %_smp_mflags --release --offline --manifest-path explorer/crates/radicle-search/Cargo.toml
 VITE_RUNTIME_CONFIG=true npm run build --prefix explorer
@@ -76,6 +76,9 @@ cp -a explorer/build %buildroot%_datadir/radicle-web
 %_datadir/radicle-web
 
 %changelog
+* Wed Dec 30 2026 Sergey Bolshakov <sbolshakov@altlinux.org> 0.32.0-alt1
+- 0.32.0 released
+
 * Fri Nov 13 2026 Sergey Bolshakov <sbolshakov@altlinux.org> 0.31.0-alt1
 - 0.31.0 released
 
