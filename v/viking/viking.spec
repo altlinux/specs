@@ -2,7 +2,7 @@
 
 Name:		viking
 Version:	1.11
-Release:	alt1
+Release:	alt2
 
 Summary:	GPS data editor, analyzer and viewer
 
@@ -38,6 +38,7 @@ BuildRequires: libnova-devel
 Requires: gpsbabel
 Requires: /usr/bin/unbuffer
 Requires: geoclue2
+Requires: librsvg
 
 %description
 Viking aims to be easy to use, yet powerful in accomplishing a wide
@@ -96,6 +97,9 @@ make check
 %_datadir/help/C/%name/*
 
 %changelog
+* Thu Dec 31 2026 Nikolay Strelkov <snk@altlinux.org> 1.11-alt2
+- Added librsvg to Requires to get SVG icons back.
+
 * Mon Jan 12 2026 Nikolay Strelkov <snk@altlinux.org> 1.11-alt1
 - new version 1.11 (with rpmrb script)
 

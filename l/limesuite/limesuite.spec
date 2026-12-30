@@ -3,7 +3,7 @@
 
 Name: limesuite
 Version: 23.11.0
-Release: alt3
+Release: alt4
 
 Summary: Driver and GUI for LMS7002M-based SDR platforms
 License: Apache-2.0
@@ -15,6 +15,7 @@ Source: %name-%version.tar
 Patch: %name-%version-%release.patch
 
 BuildRequires(pre): rpm-macros-cmake
+
 BuildRequires: cmake
 BuildRequires: gcc-c++
 BuildRequires: libwxBase3.2-devel
@@ -33,6 +34,8 @@ BuildRequires: octave-devel
 BuildRequires: pkgconfig(libusb-1.0)
 BuildRequires: /usr/bin/fltk-config
 BuildRequires: /usr/bin/doxygen
+
+Requires: librsvg
 
 %description
 Lime Suite is a collection of software supporting Lime Microsystems LMS7
@@ -96,6 +99,9 @@ sed -i 's|^Categories=.*|Categories=Development;Debugger;|' Desktop/lime-suite.d
 %_pkgconfigdir/*.pc
 
 %changelog
+* Thu Dec 31 2026 Nikolay Strelkov <snk@altlinux.org> 23.11.0-alt4
+- Added librsvg to Requires to get SVG icons back.
+
 * Thu Apr 23 2026 Nikolay Strelkov <snk@altlinux.org> 23.11.0-alt3
 - Fixed FTBFS caused by gcc15.
 

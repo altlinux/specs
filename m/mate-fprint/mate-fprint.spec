@@ -4,7 +4,7 @@
 
 Name: mate-fprint
 Version: 1.0.0
-Release: alt1
+Release: alt2
 
 Summary: Fingerprint enrollment UI for MATE
 License: GPL-3.0-or-later
@@ -23,6 +23,7 @@ BuildRequires: pkgconfig(gtk+-3.0)
 BuildRequires: /usr/bin/appstreamcli
 
 Requires: fprintd
+Requires: librsvg
 
 %description
 A traditional Vala and GTK 3 fingerprint utility for the MATE desktop.
@@ -53,5 +54,8 @@ It talks directly to fprintd over D-Bus.
 %_datadir/pam-configs/mate-fprint
 
 %changelog
+* Thu Dec 31 2026 Nikolay Strelkov <snk@altlinux.org> 1.0.0-alt2
+- Added librsvg to Requires to get SVG icons back.
+
 * Sat Nov 14 2026 Nikolay Strelkov <snk@altlinux.org> 1.0.0-alt1
 - Initial build for Sisyphus

@@ -6,7 +6,7 @@
 
 Name: akira
 Version: 0.0.16
-Release: alt1
+Release: alt2
 
 Summary: Native Linux App for UI and UX Design built in Vala and GTK
 License: GPL-3.0-or-later
@@ -33,6 +33,7 @@ BuildRequires: pkgconfig(json-glib-1.0)
 BuildRequires: vapi(granite)
 
 Requires: elementary-icon-theme
+Requires: librsvg
 
 %if_with check
 BuildRequires: /usr/bin/xvfb-run
@@ -75,5 +76,9 @@ xvfb-run %meson_test
 %_pixmapsdir/%{appname}/akira-banner.jpg
 
 %changelog
+* Thu Dec 31 2026 Nikolay Strelkov <snk@altlinux.org> 0.0.16-alt2
+- Added librsvg to Requires to get SVG icons back.
+
 * Sun Dec 28 2025 Nikolay Strelkov <snk@altlinux.org> 0.0.16-alt1
 - Initial build for Sisyphus
+

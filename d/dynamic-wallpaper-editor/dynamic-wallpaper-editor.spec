@@ -6,7 +6,7 @@
 
 Name: dynamic-wallpaper-editor
 Version: 2.99
-Release: alt2.git.6bf092c
+Release: alt3.git.6bf092c
 
 Summary: Create or edit dynamic wallpapers for GNOME Shell, Cinnamon and MATE
 License: GPL-3.0-or-later
@@ -33,6 +33,7 @@ BuildArch: noarch
 
 Requires: python3-module-pygobject3
 Requires: libgtk+3-gir
+Requires: librsvg
 
 %description
 Dynamic Wallpaper Editor is a simple utility to create or edit dynamic
@@ -72,8 +73,12 @@ exactly 24 hours.
 %_datadir/metainfo/%{appname}.appdata.xml
 
 %changelog
+* Thu Dec 31 2026 Nikolay Strelkov <snk@altlinux.org> 2.99-alt3.git.6bf092c
+- Added librsvg to Requires to get SVG icons back.
+
 * Sun Nov 01 2026 Nikolay Strelkov <snk@altlinux.org> 2.99-alt2.git.6bf092c
 - Spec refined.
 
 * Wed Apr 22 2026 Nikolay Strelkov <snk@altlinux.org> 2.99-alt1.git.6bf092c
 - Initial build for Sisyphus
+

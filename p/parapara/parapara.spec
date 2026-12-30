@@ -2,7 +2,7 @@
 
 Name: parapara
 Version: 3.2.11
-Release: alt1
+Release: alt2
 
 Summary: lightweight and high-speed operation image viewer
 License: GPL-3.0-or-later
@@ -21,6 +21,8 @@ BuildRequires: vala
 BuildRequires: pkgconfig(gee-0.8)
 BuildRequires: pkgconfig(granite)
 BuildRequires: vapi(granite)
+
+Requires: librsvg
 
 %description
 ParaPara is an image viewer created with lightweight and high-speed operation
@@ -66,5 +68,8 @@ sed -i "s|data/icons/symbolic/||" README.md
 %_datadir/metainfo/com.github.aharotias2.parapara.appdata.xml
 
 %changelog
+* Thu Dec 31 2026 Nikolay Strelkov <snk@altlinux.org> 3.2.11-alt2
+- Added librsvg to Requires to get SVG icons back.
+
 * Sat Dec 13 2025 Nikolay Strelkov <snk@altlinux.org> 3.2.11-alt1
 - Initial build for Sisyphus

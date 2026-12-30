@@ -5,7 +5,7 @@
 
 Name: gpscorrelate
 Version: 2.4
-Release: alt1
+Release: alt2
 
 Summary: GPS photo tagging application
 License: GPL-2.0-or-later
@@ -25,6 +25,8 @@ BuildRequires: intltool
 %if_with check
 BuildRequires: /usr/bin/exiv2
 %endif
+
+Requires: librsvg
 
 %description
 gpscorrelate fills EXIF (Exchangeable Image File Format) fields of
@@ -86,8 +88,12 @@ install -D -m 644 io.github.dfandrich.gpscorrelate.metainfo.xml %buildroot%_data
 %_datadir/metainfo/io.github.dfandrich.gpscorrelate.metainfo.xml
 
 %changelog
+* Thu Dec 31 2026 Nikolay Strelkov <snk@altlinux.org> 2.4-alt2
+- Added librsvg to Requires to get SVG icons back.
+
 * Wed Sep 23 2026 Nikolay Strelkov <snk@altlinux.org> 2.4-alt1
 - New version 2.4.
 
 * Fri Jan 16 2026 Nikolay Strelkov <snk@altlinux.org> 2.3-alt1
 - Initial build for Sisyphus
+

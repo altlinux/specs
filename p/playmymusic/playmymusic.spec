@@ -5,7 +5,7 @@
 
 Name: playmymusic
 Version: 2.2.1
-Release: alt2
+Release: alt3
 
 Summary: music player for listening to local music files, online radios and audio CDs
 License: GPL-3.0-or-later
@@ -36,6 +36,7 @@ Provides: melody = %version
 Obsoletes: melody < %version
 
 Requires: elementary-icon-theme
+Requires: librsvg
 
 %description
 A very fast music player designed extra for large local libraries
@@ -80,6 +81,9 @@ sed -i "s|data/icons/64/|%_iconsdir/hicolor/64x64/apps/|" README.md
 %_datadir/metainfo/%{appname}.appdata.xml
 
 %changelog
+* Thu Dec 31 2026 Nikolay Strelkov <snk@altlinux.org> 2.2.1-alt3
+- Added librsvg to Requires to get SVG icons back.
+
 * Sun Dec 27 2026 Nikolay Strelkov <snk@altlinux.org> 2.2.1-alt2
 - Fixed FTBFS.
 

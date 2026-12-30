@@ -5,7 +5,7 @@
 
 Name: playmyvideos
 Version: 1.1.2
-Release: alt2
+Release: alt3
 
 Summary: video player for watching local video files
 License: GPL-3.0-or-later
@@ -35,6 +35,7 @@ Provides: cinema = %version
 Obsoletes: cinema < %version
 
 Requires: elementary-icon-theme
+Requires: librsvg
 
 %description
 A very fast video player designed extra for large local libraries
@@ -73,6 +74,9 @@ sed -i "s|data/icons/64/|%_iconsdir/hicolor/64x64/apps/|" README.md
 %_datadir/metainfo/%{appname}.appdata.xml
 
 %changelog
+* Thu Dec 31 2026 Nikolay Strelkov <snk@altlinux.org> 1.1.2-alt3
+- Added librsvg to Requires to get SVG icons back.
+
 * Sun Dec 27 2026 Nikolay Strelkov <snk@altlinux.org> 1.1.2-alt2
 - Fixed FTBFS.
 

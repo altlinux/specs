@@ -4,7 +4,7 @@
 
 Name: unfold
 Version: 1.0.8
-Release: alt1
+Release: alt2
 
 Summary: Archive Manager for Linux Desktops
 License: GPL-3.0-or-later
@@ -24,6 +24,7 @@ Requires: python3-module-pygobject3
 Requires: python3(cairo)
 Requires: xapp-symbolic-icons
 Requires: /usr/bin/7z
+Requires: librsvg
 
 %description
 %summary.
@@ -60,6 +61,9 @@ variants, rar and more, including password protected ones.
 %_datadir/unfold/unfold.svg
 
 %changelog
+* Thu Dec 31 2026 Nikolay Strelkov <snk@altlinux.org> 1.0.8-alt2
+- Added librsvg to Requires to get SVG icons back.
+
 * Sun Dec 20 2026 Nikolay Strelkov <snk@altlinux.org> 1.0.8-alt1
 - New version 1.0.8.
 

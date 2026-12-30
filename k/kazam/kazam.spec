@@ -2,7 +2,7 @@
 
 Name: kazam
 Version: 2.0.0
-Release: alt3
+Release: alt4
 
 Summary: Kazam - Linux Screen Recorder, Broadcaster, Capture and OCR with AI in mind
 License: GPL-3.0 and LGPL-3.0
@@ -23,6 +23,7 @@ Requires: /usr/bin/xdotool
 Requires: /usr/bin/canberra-gtk-play
 Requires: /usr/bin/xdg-open
 Requires: python3-module-pygobject3
+Requires: librsvg
 
 # TODO
 %filter_from_requires /python3(rapidocr_onnxruntime)/d
@@ -110,6 +111,9 @@ cp -rva build/mo/* %buildroot%_datadir/locale
 %_datadir/%name/*
 
 %changelog
+* Thu Dec 31 2026 Nikolay Strelkov <snk@altlinux.org> 2.0.0-alt4
+- Added librsvg to Requires to get SVG icons back.
+
 * Thu Nov 27 2025 Nikolay Strelkov <snk@altlinux.org> 2.0.0-alt3
 - Added python3-module-pygobject3 run-time dependency.
 - Disabled PaddleOCR as it is not packaged (yet).

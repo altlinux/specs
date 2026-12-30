@@ -2,7 +2,7 @@
 
 Name: screen-orientation-manager
 Version: 1.5.4
-Release: alt1
+Release: alt2
 
 Summary: Touchscreen Orientation Manager for touchscreen tablets (e.g. Surface RT/Touch screen ARM Chromebooks) running GNU/Linux with X11
 License: GPL-3.0-or-later
@@ -19,6 +19,7 @@ BuildRequires: meson
 
 Requires: python3(gi)
 Requires: libayatana-appindicator3-gir
+Requires: librsvg
 
 BuildArch: noarch
 
@@ -73,6 +74,9 @@ sed -i "s|Categories=.*|Categories=GTK;Settings;HardwareSettings;|" io.github.ar
 %_datadir/screen-orientation-manager/rotation-scripts/r.sh
 
 %changelog
+* Thu Dec 31 2026 Nikolay Strelkov <snk@altlinux.org> 1.5.4-alt2
+- Added librsvg to Requires to get SVG icons back.
+
 * Tue May 05 2026 Nikolay Strelkov <snk@altlinux.org> 1.5.4-alt1
 - New version 1.5.4.
 

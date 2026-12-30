@@ -5,7 +5,7 @@
 
 Name: elektroid
 Version: 3.4
-Release: alt1
+Release: alt2
 
 Summary: Sample and MIDI device manager
 License: GPL-3.0
@@ -24,6 +24,8 @@ BuildRequires: pkgconfig(json-glib-1.0)
 BuildRequires: pkgconfig(libpulse)
 BuildRequires: pkgconfig(cunit)
 BuildRequires: pkgconfig(rubberband)
+
+Requires: librsvg
 
 %description
 Elektroid is a sample and MIDI device manager.
@@ -76,6 +78,9 @@ This package provides both the GUI and CLI application of Elektroid.
 %_datadir/metainfo/io.github.dagargo.Elektroid.appdata.xml
 
 %changelog
+* Thu Dec 31 2026 Nikolay Strelkov <snk@altlinux.org> 3.4-alt2
+- Added librsvg to Requires to get SVG icons back.
+
 * Sun Aug 23 2026 Nikolay Strelkov <snk@altlinux.org> 3.4-alt1
 - New version 3.4.
 
@@ -87,3 +92,4 @@ This package provides both the GUI and CLI application of Elektroid.
 
 * Sat Nov 29 2025 Nikolay Strelkov <snk@altlinux.org> 3.2.3-alt1
 - Initial build for Sisyphus
+

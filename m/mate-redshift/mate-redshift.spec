@@ -4,7 +4,7 @@
 
 Name: mate-redshift
 Version: 1.0.0
-Release: alt1
+Release: alt2
 
 Summary: Night light settings dialog fo MATE Desktop
 License: GPL-3.0-or-later
@@ -23,6 +23,7 @@ BuildRequires: pkgconfig(gtk+-3.0)
 
 Requires: rojo
 Requires: /usr/bin/redshift-gtk
+Requires: librsvg
 
 %description
 A Night Light settings dialog for MATE that configures and controls
@@ -51,5 +52,8 @@ sed -i "s|plain redshift-gtk.|plain redshift-gtk:\n\n![](screenshot.png)|" READM
 %_desktopdir/mate-redshift.desktop
 
 %changelog
+* Thu Dec 31 2026 Nikolay Strelkov <snk@altlinux.org> 1.0.0-alt2
+- Added librsvg to Requires to get SVG icons back.
+
 * Sat Nov 14 2026 Nikolay Strelkov <snk@altlinux.org> 1.0.0-alt1
 - Initial build for Sisyphus

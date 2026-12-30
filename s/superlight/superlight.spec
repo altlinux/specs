@@ -4,7 +4,7 @@
 
 Name: superlight
 Version: 1.0.11
-Release: alt1
+Release: alt2
 
 Summary: System Monitor for Linux Desktops
 License: GPL-3.0-or-later
@@ -24,6 +24,7 @@ BuildRequires: meson
 Requires: python3-module-pygobject3
 Requires: python3(cairo)
 Requires: xapp-symbolic-icons
+Requires: librsvg
 
 %description
 %summary.
@@ -52,6 +53,9 @@ Requires: xapp-symbolic-icons
 %_iconsdir/hicolor/scalable/apps/superlight.svg
 
 %changelog
+* Thu Dec 31 2026 Nikolay Strelkov <snk@altlinux.org> 1.0.11-alt2
+- Added librsvg to Requires to get SVG icons back.
+
 * Sun Dec 20 2026 Nikolay Strelkov <snk@altlinux.org> 1.0.11-alt1
 - New version 1.0.11.
 

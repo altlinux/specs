@@ -2,7 +2,7 @@
 
 Name: gxcapindicator
 Version: 1.2
-Release: alt3
+Release: alt4
 
 Summary: Simple and universal Cap/Num lock key indicator in the tray
 License: GPL-3.0
@@ -17,6 +17,8 @@ Patch: %name-%version-%release.patch
 BuildRequires: pkgconfig(libinput)
 BuildRequires: pkgconfig(libevdev)
 BuildRequires: pkgconfig(ayatana-appindicator3-0.1)
+
+Requires: librsvg
 
 %description
 GXCapIndicator is a simple tool for indicating the status of Caps Lock
@@ -46,6 +48,9 @@ Features
 %_iconsdir/hicolor/*/devices/*
 
 %changelog
+* Thu Dec 31 2026 Nikolay Strelkov <snk@altlinux.org> 1.2-alt4
+- Added librsvg to Requires to get SVG icons back.
+
 * Thu Apr 23 2026 Nikolay Strelkov <snk@altlinux.org> 1.2-alt3
 - Fixed FTBFS caused by gcc15.
 

@@ -4,7 +4,7 @@
 
 Name: mate-clocks
 Version: 0.1.0
-Release: alt1
+Release: alt2
 
 Summary: Clock application designed for MATE
 License: GPL-3.0-or-later
@@ -20,6 +20,8 @@ BuildRequires: cmake
 BuildRequires: pkgconfig(gtk+-3.0)
 BuildRequires: pkgconfig(mateweather)
 BuildRequires: gendesk
+
+Requires: librsvg
 
 %description
 MATE clocks app built with GTK3 and plain C/GObject.
@@ -68,5 +70,8 @@ gendesk -n \
 %_iconsdir/hicolor/mate-clocks.svg
 
 %changelog
+* Thu Dec 31 2026 Nikolay Strelkov <snk@altlinux.org> 0.1.0-alt2
+- Added librsvg to Requires to get SVG icons back.
+
 * Sat Nov 14 2026 Nikolay Strelkov <snk@altlinux.org> 0.1.0-alt1
 - Initial build for Sisyphus

@@ -2,7 +2,7 @@
 
 Name: sticky-linuxmint
 Version: 1.36
-Release: alt1
+Release: alt2
 
 Summary: A sticky notes app for the linux desktop
 License: GPL-2.0
@@ -15,6 +15,7 @@ BuildRequires: meson
 
 Requires: typelib(Gspell)
 Requires: xapp-symbolic-icons
+Requires: librsvg
 
 BuildArch: noarch
 
@@ -58,6 +59,9 @@ sed -i 's|^Categories=.*|Categories=Utility;TextTools;|' data/sticky.desktop.in
 %_datadir/sticky/*
 
 %changelog
+* Thu Dec 31 2026 Nikolay Strelkov <snk@altlinux.org> 1.36-alt2
+- Added librsvg to Requires to get SVG icons back.
+
 * Wed Dec 16 2026 Nikolay Strelkov <snk@altlinux.org> 1.36-alt1
 - New version 1.36.
 

@@ -5,7 +5,7 @@
 
 Name: pdftricks
 Version: 0.4.1
-Release: alt1
+Release: alt2
 
 Summary: A simple, efficient application for small manipulations in PDF files using Ghostscript.
 License: GPL-3.0-or-later
@@ -27,6 +27,7 @@ BuildRequires: pkgconfig(granite)
 BuildRequires: vapi(granite)
 
 Requires: /usr/bin/gs
+Requires: librsvg
 
 %description
 %summary
@@ -63,5 +64,8 @@ sed -i 's|^Categories=.*|Categories=GTK;Publishing;Office;|' data/com.github.mur
 %_datadir/metainfo/%{appname}.appdata.xml
 
 %changelog
+* Thu Dec 31 2026 Nikolay Strelkov <snk@altlinux.org> 0.4.1-alt2
+- Added librsvg to Requires to get SVG icons back.
+
 * Sun Oct 26 2025 Nikolay Strelkov <snk@altlinux.org> 0.4.1-alt1
 - Initial build for Sisyphus

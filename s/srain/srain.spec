@@ -2,7 +2,7 @@
 
 Name: srain
 Version: 1.8.1
-Release: alt1
+Release: alt2
 
 Summary: Modern IRC client written in GTK
 License: GPL-2.0
@@ -12,6 +12,7 @@ Url: https://github.com/SrainApp/srain
 Source: %name-%version.tar
 
 BuildRequires(pre): rpm-macros-meson
+
 BuildRequires: meson
 BuildRequires: cmake
 BuildRequires: pkgconfig(gio-2.0)
@@ -23,6 +24,8 @@ BuildRequires: pkgconfig(libsecret-1)
 BuildRequires: pkgconfig(ayatana-appindicator3-0.1)
 BuildRequires: /usr/bin/sphinx-build
 BuildRequires: python3-module-sphinxnotes-mock
+
+Requires: librsvg
 
 %description
 Srain is a modern IRC client with a GTK+ GUI that is:
@@ -72,6 +75,9 @@ Power-user capabilities:
 %_datadir/metainfo/*.metainfo.xml
 
 %changelog
+* Thu Dec 31 2026 Nikolay Strelkov <snk@altlinux.org> 1.8.1-alt2
+- Added librsvg to Requires to get SVG icons back.
+
 * Sat Jun 14 2025 Nikolay Strelkov <snk@altlinux.org> 1.8.1-alt1
 - New version 1.8.1.
 

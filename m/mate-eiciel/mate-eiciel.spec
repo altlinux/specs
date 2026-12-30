@@ -2,7 +2,7 @@
 
 Name: mate-eiciel
 Version: 1.20.1
-Release: alt1
+Release: alt2
 
 Summary: Graphical editor for ACLs and xattr for MATE Desktop.
 License: GPLv2
@@ -22,6 +22,7 @@ BuildRequires: pkgconfig(gtkmm-3.0)
 BuildRequires: libacl-devel
 
 Requires: /usr/bin/caja
+Requires: librsvg
 
 %description
 Graphical editor for ACLs and xattr for MATE Desktop
@@ -59,5 +60,8 @@ find %{buildroot} -type f -name "*.la" -delete -print
 %_man1dir/*
 
 %changelog
+* Thu Dec 31 2026 Nikolay Strelkov <snk@altlinux.org> 1.20.1-alt2
+- Added librsvg to Requires to get SVG icons back.
+
 * Fri Feb 07 2025 Nikolay Strelkov <snk@altlinux.org> 1.20.1-alt1
 - Initial build for Sisyphus

@@ -2,7 +2,7 @@
 
 Name: gromit-mpx
 Version: 1.9.0
-Release: alt1
+Release: alt2
 
 Summary: GTK+ based tool to make annotations on screen with multiple pointers
 License: GPL-2.0
@@ -12,15 +12,18 @@ Url: https://github.com/bk138/gromit-mpx
 Source: %name-%version.tar
 
 BuildRequires(pre): rpm-macros-cmake
+
 BuildRequires: cmake
 BuildRequires: pkgconfig(gtk+-3.0)
 BuildRequires: pkgconfig(xi)
 BuildRequires: pkgconfig(ayatana-appindicator3-0.1)
 BuildRequires: pkgconfig(liblz4)
 
+Requires: librsvg
+
 %description
-Gromit-MPX is an on-screen annotation tool that works with any Unix 
-desktop environment under X11 as well as Wayland. 
+Gromit-MPX is an on-screen annotation tool that works with any Unix
+desktop environment under X11 as well as Wayland.
 
 Gromit-MPX enables you to make annotations on your screen using
 multiple pointing devices at once.
@@ -59,6 +62,9 @@ rm -rv %{buildroot}%{_datadir}/doc/
 %_datadir/pixmaps/*
 
 %changelog
+* Thu Dec 31 2026 Nikolay Strelkov <snk@altlinux.org> 1.9.0-alt2
+- Added librsvg to Requires to get SVG icons back.
+
 * Fri Mar 20 2026 Nikolay Strelkov <snk@altlinux.org> 1.9.0-alt1
 - New version 1.9.0.
 

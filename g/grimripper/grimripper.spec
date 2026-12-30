@@ -2,7 +2,7 @@
 
 Name: grimripper
 Version: 3.0.2
-Release: alt1
+Release: alt2
 
 Summary: Graphical audio CD ripper and encoder
 License: GPL-2.0-or-later
@@ -29,6 +29,7 @@ Requires: /usr/bin/mac
 Requires: /usr/bin/oggenc
 Requires: /usr/bin/opusenc
 Requires: /usr/bin/wavpack
+Requires: librsvg
 
 %description
 GrimRipper can be used to save tracks from Audio CDs. Main features:
@@ -65,5 +66,8 @@ sed -i "s/Categories=.*/Categories=AudioVideo;Audio;Recorder;Music;/" data/org.g
 %_datadir/metainfo/org.gnome.gitlab.grimripper.metainfo.xml
 
 %changelog
+* Thu Dec 31 2026 Nikolay Strelkov <snk@altlinux.org> 3.0.2-alt2
+- Added librsvg to Requires to get SVG icons back.
+
 * Sun Dec 07 2025 Nikolay Strelkov <snk@altlinux.org> 3.0.2-alt1
 - Initial build for Sisyphus
