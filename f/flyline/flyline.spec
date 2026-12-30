@@ -1,5 +1,5 @@
 Name:    flyline
-Version: 1.11.0
+Version: 1.12.0
 Release: alt1
 
 Summary: A Bash plugin that provides a modern line editing interface
@@ -14,6 +14,7 @@ Source1: %name-development-%version.tar
 BuildRequires(pre): rpm-macros-rust
 BuildRequires: rpm-build-rust
 Requires: bash
+Requires: bubblewrap
 
 %description
 Flyline: a Bash plugin to replace readline for a modern line editing
@@ -23,9 +24,10 @@ tooltips, fuzzy history search, and more!
 To activate flyline in the current shell, run:
     enable -f %_libdir/%name/libflyline.so flyline
 
-To enable it permanently, add this line to your ~/.bashrc:
-    enable flyline 2>/dev/null || \
+To enable it permanently, add these lines to your ~/.bashrc:
+    if [[ $- == *i* ]]; then
         enable -f %_libdir/%name/libflyline.so flyline
+    fi
 
 %prep
 %setup -a1
@@ -72,6 +74,9 @@ install -Dm 644 target/release/libflyline.so %buildroot%_libdir/%name/libflyline
 %_libdir/%name/libflyline.so
 
 %changelog
+* Wed Dec 30 2026 Sergey Palcheh <minergenon@altlinux.org> 1.12.0-alt1
+- new version 1.12.0
+
 * Tue Nov 17 2026 Sergey Palcheh <minergenon@altlinux.org> 1.11.0-alt1
 - new version 1.11.0
 
