@@ -1,5 +1,5 @@
 Name: qtractor
-Version: 1.7.1
+Version: 1.7.2
 Release: alt1
 
 Summary: Audio/MIDI multi-track sequencer
@@ -73,6 +73,9 @@ desktop-file-edit \
 %_man1dir/qtractor.1*
 
 %changelog
+* Wed Dec 30 2026 Sergey Bolshakov <sbolshakov@altlinux.org> 1.7.2-alt1
+- 1.7.2 released
+
 * Fri Dec 18 2026 Sergey Bolshakov <sbolshakov@altlinux.org> 1.7.1-alt1
 - 1.7.1 released
 
