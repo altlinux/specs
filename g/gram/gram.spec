@@ -1,5 +1,5 @@
 Name: gram
-Version: 3.8.1
+Version: 3.8.2
 Release: alt1
 
 Summary: A high-performance, multiplayer code editor
@@ -61,6 +61,9 @@ install -pm0644 -D gram.desktop %buildroot%_desktopdir/gram.desktop
 %_iconsdir/*/*/*/*.png
 
 %changelog
+* Wed Dec 30 2026 Sergey Bolshakov <sbolshakov@altlinux.org> 3.8.2-alt1
+- 3.8.2 released
+
 * Tue Dec 22 2026 Sergey Bolshakov <sbolshakov@altlinux.org> 3.8.1-alt1
 - 3.8.1 released
 
