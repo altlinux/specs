@@ -2,7 +2,7 @@
 
 Name: corehunt
 Version: 5.0.1
-Release: alt1
+Release: alt2
 
 Summary: File finder utility for C Suite
 License: GPL-3.0-or-later
@@ -19,6 +19,7 @@ BuildRequires: pkgconfig(Qt6Core)
 BuildRequires: pkgconfig(cprime-core)
 
 Requires: hicolor-icon-theme
+Requires: libqt6-svg
 
 %description
 %summary.
@@ -42,6 +43,9 @@ sed -i "s/Utility;/Utility;FileTools;/" cc.cubocore.CoreHunt.desktop
 %_datadir/metainfo/cc.cubocore.CoreHunt.metainfo.xml
 
 %changelog
+* Wed Dec 30 2026 Nikolay Strelkov <snk@altlinux.org> 5.0.1-alt2
+- Added libqt6-svg to Requires for icons.
+
 * Fri Feb 13 2026 Nikolay Strelkov <snk@altlinux.org> 5.0.1-alt1
 - New version 5.0.1.
 

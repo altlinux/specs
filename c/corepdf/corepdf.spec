@@ -2,7 +2,7 @@
 
 Name: corepdf
 Version: 5.0.1
-Release: alt1
+Release: alt2
 
 Summary: PDF viewer for C Suite
 License: GPL-3.0-or-later
@@ -20,6 +20,7 @@ BuildRequires: pkgconfig(Qt6DocumentView)
 BuildRequires: pkgconfig(cprime-core)
 
 Requires: hicolor-icon-theme
+Requires: libqt6-svg
 
 %description
 %summary. It is based on Poppler.
@@ -43,6 +44,9 @@ sed -i "s|Office;|Office;Viewer;|" cc.cubocore.CorePDF.desktop
 %_datadir/metainfo/cc.cubocore.CorePDF.metainfo.xml
 
 %changelog
+* Wed Dec 30 2026 Nikolay Strelkov <snk@altlinux.org> 5.0.1-alt2
+- Added libqt6-svg to Requires for icons.
+
 * Fri Feb 13 2026 Nikolay Strelkov <snk@altlinux.org> 5.0.1-alt1
 - New version 5.0.1.
 

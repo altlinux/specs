@@ -2,7 +2,7 @@
 
 Name: alizams
 Version: 1.10.3
-Release: alt1
+Release: alt2
 
 Summary: DICOM Viewer
 License: GPL-3.0
@@ -30,6 +30,8 @@ BuildRequires: libitk-devel
 BuildRequires: qt6-base-devel
 BuildRequires: qt6-svg-devel
 BuildRequires: qt6-5compat-devel
+
+Requires: libqt6-svg
 
 %description
 A 2D and 3D DICOM viewer with many tools and very fast directory scanner
@@ -88,6 +90,9 @@ sed -i "s|^Categories=.*|Categories=Science;MedicalSoftware;|" package/archive/u
 %_datadir/metainfo/*.xml
 
 %changelog
+* Wed Dec 30 2026 Nikolay Strelkov <snk@altlinux.org> 1.10.3-alt2
+- Added libqt6-svg to Requires for icons.
+
 * Thu Sep 10 2026 Nikolay Strelkov <snk@altlinux.org> 1.10.3-alt1
 - New version 1.10.3.
 
