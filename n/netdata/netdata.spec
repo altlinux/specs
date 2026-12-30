@@ -7,7 +7,7 @@
 %def_without ebpf
 
 Name: netdata
-Version: 2.12.3
+Version: 2.13.2
 Release: alt1
 
 Summary: Real-time performance monitoring, done right!
@@ -189,8 +189,7 @@ sed -e "s|^directory = .*|directory = \"$PWD/vendor\"|" cargo-vendor-config.toml
 %cmake -G Ninja \
 	-DCMAKE_BUILD_TYPE=RelWithDebInfo \
 	-DCMAKE_INSTALL_PREFIX=/ \
-	-DBUILD_FOR_PACKAGING=ON \
-	-DNETDATA_PACKAGING_FORMAT=rpm \
+	-DNETDATA_PACKAGE_KIND=rpm \
 	-DFETCHCONTENT_FULLY_DISCONNECTED=ON \
 	-DFETCHCONTENT_TRY_FIND_PACKAGE_MODE=ALWAYS \
 	-DCMAKE_DISABLE_FIND_PACKAGE_Git=ON \
@@ -219,6 +218,8 @@ sed -e "s|^directory = .*|directory = \"$PWD/vendor\"|" cargo-vendor-config.toml
 	-DENABLE_PLUGIN_APPS=ON \
 	-DENABLE_PLUGIN_CUPS=ON \
 	-DENABLE_PLUGIN_FREEIPMI=ON \
+	-DENABLE_PLUGIN_IPMI=OFF \
+	-DENABLE_PLUGIN_DEM=OFF \
 	-DENABLE_PLUGIN_NFACCT=ON \
 	-DENABLE_PLUGIN_CGROUP_NETWORK=ON \
 	-DENABLE_PLUGIN_DEBUGFS=ON \
@@ -397,6 +398,12 @@ touch %buildroot%_sysconfdir/%name/.opt-out-from-anonymous-statistics
 %endif
 
 %changelog
+* Wed Dec 30 2026 Vitaly Lipatov <lav@altlinux.ru> 2.13.2-alt1
+- new version 2.13.2
+- rebased patches for system libraries
+- fixes:
+  + CVE-2026-146587: fix a use-after-free in query result formatting.
+
 * Wed Nov 11 2026 Vitaly Lipatov <lav@altlinux.ru> 2.12.3-alt1
 - new version 2.12.3.
 
