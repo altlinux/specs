@@ -3,7 +3,7 @@
 
 Name: dsview
 Version: 1.3.2
-Release: alt2
+Release: alt3
 
 Summary: GUI for DreamSourceLab USB-based instruments
 License: GPL-3.0
@@ -23,13 +23,15 @@ BuildRequires: pkgconfig(zlib)
 BuildRequires: qt5-base-devel
 BuildRequires: boost-devel
 
+Requires: libqt5-svg
+
 Source: %name-%version.tar
 
 Patch: %name-%version-%release.patch
 
 %description
 DSView is a GUI program for supporting various instruments from
-DreamSourceLab, including logic analyzers, oscilloscopes, etc. 
+DreamSourceLab, including logic analyzers, oscilloscopes, etc.
 
 %prep
 %setup -n %name-%version
@@ -62,6 +64,9 @@ mv -v %buildroot/usr/lib/udev/rules.d/60-dreamsourcelab.rules %buildroot%_udevru
 %_iconsdir/hicolor/*/*/*
 
 %changelog
+* Wed Dec 30 2026 Nikolay Strelkov <snk@altlinux.org> 1.3.2-alt3
+- Added libqt5-svg to Requires for icons.
+
 * Fri Jun 27 2025 Nikolay Strelkov <snk@altlinux.org> 1.3.2-alt2
 - Applied repocop fix for sisyphus_check
 
