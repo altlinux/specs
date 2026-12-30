@@ -8,7 +8,7 @@
 
 Name: %rname
 Version: 6.7.6
-Release: alt1
+Release: alt2
 #Epoch: 2
 %K6init
 
@@ -36,7 +36,7 @@ Patch1: alt-def-screenlocker.patch
 %if_enabled kcheckpass
 Patch2: alt-pam-support.patch
 %endif
-Patch3: alt-pam-service.patch
+#
 Patch4: alt-dont-respond.patch
 Patch5: alt-disable-noninteractive.patch
 Patch6: when-autolock-is-false.patch
@@ -96,7 +96,7 @@ KF6 library
 %if_enabled kcheckpass
 %patch2 -p1
 %endif
-#patch3 -p1
+#
 %patch4 -p1
 #patch5 -p1
 %patch6 -p1
@@ -168,6 +168,9 @@ install -m 0644 %SOURCE12 %buildroot/%_sysconfdir/pam.d/kde-smartcard
 
 
 %changelog
+* Wed Dec 30 2026 Sergey V Turchin <zerg@altlinux.org> 6.7.6-alt2
+- lock screen by default
+
 * Thu Nov 05 2026 Sergey V Turchin <zerg@altlinux.org> 6.7.6-alt1
 - new version
 
