@@ -3,7 +3,7 @@
 
 Name: OpenBoard
 Version: 1.7.7
-Release: alt3
+Release: alt4
 Summary: Interactive whiteboard for schools and universities
 Summary(ru_RU.UTF-8): Интерактивная доска для школ и университетов
 License: GPL-3.0-or-later
@@ -22,7 +22,7 @@ Source2: GeoInfo.wgt.tar.gz
 
 Source3: openboard.xml
 
-# https://github.com/OpenBoard-org/OpenBoard/pull/648
+# https://github.com/OpenBoard-org/OpenBoard/pull/1608 (backported)
 Patch1: 0001-OpenBoard-1.7.7-update-russian-translations.patch
 Patch2: 0002-dark-background-color-set-ability-feature.patch
 # https://github.com/OpenBoard-org/OpenBoard/pull/635
@@ -221,6 +221,9 @@ rm -r %buildroot%_libdir/%name/library/search
 %_iconsdir/hicolor/scalable/apps/%name.svg
 
 %changelog
+* Wed Dec 30 2026 Valery Zabrovsky <brow@altlinux.org> 1.7.7-alt4
+- Update Russian translation (backported from upstream PR).
+
 * Tue Nov 24 2026 Valery Zabrovsky <brow@altlinux.org> 1.7.7-alt3
 - Fix FTBFS with Poppler 26.04+.
 
