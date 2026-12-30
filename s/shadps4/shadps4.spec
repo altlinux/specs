@@ -18,7 +18,7 @@
 %define pfr_commit fab357997bfc2585a23eada915149f0ca2dc4f61
 
 Name: shadps4
-Version: 0.22.0
+Version: 0.22.5
 Release: alt1
 
 Summary: Sony PlayStation 4 emulator
@@ -71,6 +71,7 @@ Source17: abseil-cpp-%abseil_version.tar
 Source18: pfr-%pfr_commit.tar
 
 Patch1: magic-enum-010-compat.patch
+Patch2: ime-keyboard-atomic-align.patch
 
 BuildRequires: alt-os-release
 BuildRequires: boost-asio-devel
@@ -123,6 +124,7 @@ shadPS4 is an early PlayStation 4 emulator for Windows, Linux and macOS written 
 %prep
 %setup -n shadPS4-v.%version -b 1 -b 2 -b 3 -b 4 -b 5 -b 6 -b 7 -b 8 -b 9 -b 10 -b 11 -b 12 -b 13 -b 14 -b 15 -b 16 -b 17 -b 18
 %patch1 -p1
+%patch2 -p1
 
 %__mv -Tf ../sirit-%sirit_commit externals/sirit
 %__mv -Tf ../tracy-%tracy_commit externals/tracy
@@ -181,6 +183,10 @@ export LDFLAGS="-fuse-ld=lld $LDFLAGS"
 %_iconsdir/hicolor/scalable/apps/net.%name.shadPS4.svg
 
 %changelog
+* Wed Dec 30 2026 Nazarov Denis <nenderus@altlinux.org> 0.22.5-alt1
+- Version 0.22.5
+- Fix build with clang: force 4-byte alignment of ImeKeyboardUse
+
 * Thu Dec 24 2026 Nazarov Denis <nenderus@altlinux.org> 0.22.0-alt1
 - Version 0.22.0
 
