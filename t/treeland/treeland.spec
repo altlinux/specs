@@ -4,7 +4,7 @@
 %def_disable clang
 
 Name: treeland
-Version: 0.12.5
+Version: 0.13.0
 Release: alt1
 
 Summary: Wayland compositor for DDE
@@ -154,6 +154,7 @@ patchelf %buildroot%_libdir/libtreeland-protocol-capture-v1.so.%sover --add-need
 %_libexecdir/treeland-session-helper
 %_libexecdir/treeland-xwayland
 %_unitdir/treeland.service
+%_unitdir/user@.service.d/treeland.conf
 %_datadir/dbus-1/system.d/org.deepin.compositor1.conf
 %_datadir/polkit-1/actions/org.deepin.dde.treeland-debug.policy
 %dir %_userunitdir/dde-session-pre.target.wants/
@@ -161,6 +162,8 @@ patchelf %buildroot%_libdir/libtreeland-protocol-capture-v1.so.%sover --add-need
 %dir %_userunitdir/dde-session-shutdown.target.wants/
 %_userunitdir/dde-session-shutdown.target.wants/treeland*
 %_userunitdir/treeland*
+%_udevrulesdir/90-treeland-backlight.rules
+%_udevdir/treeland-backlight-helper
 %dir %_libdir/treeland/
 %_libdir/treeland/plugins/
 %dir %_datadir/treeland/
@@ -212,6 +215,9 @@ patchelf %buildroot%_libdir/libtreeland-protocol-capture-v1.so.%sover --add-need
 %_dqt6_libdir/pkgconfig/waylibserver.pc
 
 %changelog
+* Wed Dec 30 2026 Leontiy Volodin <lvol@altlinux.org> 0.13.0-alt1
+- New version 0.13.0.
+
 * Fri Dec 18 2026 Leontiy Volodin <lvol@altlinux.org> 0.12.5-alt1
 - New version 0.12.5.
 
