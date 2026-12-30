@@ -5,7 +5,7 @@
 
 Summary: Dynamic Kernel Module Support Framework
 Name: dkms
-Version: 3.5.2
+Version: 3.5.3
 Release: alt1
 License: GPL-2.0-or-later
 Group: System/Kernel and hardware
@@ -13,7 +13,6 @@ Url: https://github.com/dell/dkms
 Vcs: https://github.com/dell/dkms.git
 # PR: https://www.dell.com/downloads/global/power/1q04-ler.pdf
 
-BuildArch: noarch
 Source0: %name-%version.tar
 Patch: %name-%version-%release.patch
 BuildRequires(pre): lsb-release
@@ -139,6 +138,9 @@ rm -rf /usr/src/dkms_test-1.0
 %files checkinstall
 
 %changelog
+* Wed Dec 30 2026 Andrey Cherepanov <cas@altlinux.org> 3.5.3-alt1
+- New version.
+
 * Thu Dec 24 2026 Andrey Cherepanov <cas@altlinux.org> 3.5.2-alt1
 - New version.
 
