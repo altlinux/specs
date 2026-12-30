@@ -5,7 +5,7 @@
 
 Name: flutter
 Version: 3.47.9
-Release: alt2
+Release: alt3
 
 Summary: Flutter framework
 License: BSD-3-Clause
@@ -355,6 +355,8 @@ for mode in %modes; do
   unzip %out/linux_${mode}_%flutter_arch/zip_archives/$mode_art_name/artifacts.zip -d %buildroot%engine_cache/$mode_art_name/
 done
 
+unzip %release_out/zip_archives/linux-%flutter_arch/font-subset.zip -d %buildroot%engine_cache/linux-%flutter_arch/
+
 cp -r %release_out/flutter_linux/ %buildroot%engine_cache/linux-%flutter_arch/flutter_linux
 ln -s ../linux-%flutter_arch/flutter_linux %buildroot%engine_cache/linux-%flutter_arch-profile/flutter_linux
 ln -s ../linux-%flutter_arch/flutter_linux %buildroot%engine_cache/linux-%flutter_arch-release/flutter_linux
@@ -407,6 +409,11 @@ install -Dm755 %release_out/libflutter_linux_glfw.so %buildroot%_libexecdir/libf
 %flutter_root/examples
 
 %changelog
+* Tue Dec 29 2026 Gleb F-Malinovskiy <glebfm@altlinux.org> 3.47.9-alt3
+- Fixed malformed no-cache.patch: most of its hunks were silently ignored.
+- Disabled cache locking and artifact downloads again (fixes offline builds).
+- Packaged const_finder and font-subset (needed for icon tree shaking).
+
 * Fri Nov 20 2026 David Sultaniiazov <x1z53@altlinux.org> 3.47.9-alt2
 - Use user-wide SDK cache.
 

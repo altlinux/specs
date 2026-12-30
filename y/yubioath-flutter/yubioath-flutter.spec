@@ -8,7 +8,7 @@
 
 Name: yubioath-flutter
 Version: 7.4.1
-Release: alt1
+Release: alt2
 
 Summary: Yubico Authenticator for Desktop
 License: Apache-2.0
@@ -122,6 +122,9 @@ sed -i %buildroot%_desktopdir/%app_id.desktop \
 %yubioath_home/
 
 %changelog
+* Tue Dec 29 2026 Gleb F-Malinovskiy <glebfm@altlinux.org> 7.4.1-alt2
+- Updated the flutter pub cache to fix FTBFS.
+
 * Mon Jul 13 2026 Anton Zhukharev <ancieg@altlinux.org> 7.4.1-alt1
 - Updated to 7.4.1.
 
