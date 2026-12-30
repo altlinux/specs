@@ -25,15 +25,13 @@ BuildRequires: gcc-c++ perl(AnyEvent.pm) perl(Inline.pm) perl(Module/Build.pm) p
 %{bcond_without perl_Alien_Build_enables_optional_test}
 
 Name:           perl-Alien-Build
-Version:        2.88
+Version:        2.90
 Release:        alt1
 Summary:        Build external dependencies for use in CPAN
+
 License:        GPL+ or Artistic
 URL:            http://search.cpan.org/dist/Alien-Build/
 Source0:        http://www.cpan.org/authors/id/P/PL/PLICEASE/Alien-Build-%{version}.tar.gz
-# Support only the most advanced pkgconfig implementation,
-# the files are deleted in prep section
-Patch0:         Alien-Build-1.32-Remove-redundant-pkgconfig-implementations.patch
 BuildArch:      noarch
 BuildRequires:  rpm-build-perl
 BuildRequires:  perl-devel
@@ -166,7 +164,6 @@ Conflicts:      perl-Alien-Base-ModuleBuild < 1.00
 
 # Do not gather dependencies from the documentation
 
-
 # Remove underspecified dependencies
 
 Source44: import.info
@@ -178,13 +175,7 @@ for CPAN. It is mainly designed to be used at install time of a CPAN
 client, and work closely with Alien::Base which is used at run time.
 
 %prep
-%setup -q -n Alien-Build-%{version}
-# Remove redundant pkgconfig implementations, keep
-# Alien::Build::Plugin::PkgConfig::LibPkgConf,
-# MANIFEST is updated by Remove-redundant-pkgconfig-implementations.patch
-#patch0 -p1
-# lib/Alien/Build/Plugin/PkgConfig/{CommandLine,PP}.pm 
-# rm t/alien_build_plugin_pkgconfig_{commandline,pp}.t
+%setup -n Alien-Build-%{version}
 
 %build
 perl Makefile.PL INSTALLDIRS=vendor NO_PACKLIST=1
@@ -204,6 +195,10 @@ make test
 %{perl_vendor_privlib}/*
 
 %changelog
+* Wed Dec 30 2026 Vitaly Lipatov <lav@altlinux.ru> 2.90-alt1
+- new version 2.90
+- remove the unused pkgconfig patch
+
 * Tue Oct 13 2026 Vitaly Lipatov <lav@altlinux.ru> 2.88-alt1
 - new version 2.88
 - add Requires on perl(URI), URI::Escape, URI::file and Sort::Versions needed by share plugins
