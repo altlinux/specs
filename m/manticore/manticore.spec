@@ -4,7 +4,7 @@
 
 Name: manticore
 Version: 29.9.0
-Release: alt2.5
+Release: alt2.6
 
 Summary: Manticore full-text search server
 
@@ -184,6 +184,9 @@ done
 %_bindir/index_converter
 
 %changelog
+* Wed Dec 30 2026 Vitaly Lipatov <lav@altlinux.ru> 29.9.0-alt2.6
+- rebuild for libroaring ABI 34.
+
 * Wed Dec 23 2026 Vitaly Lipatov <lav@altlinux.ru> 29.9.0-alt2.5
 - rebuild for libroaring ABI 33.
 
