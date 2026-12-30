@@ -1,7 +1,7 @@
 %define pypi_name aiohttp_client_middlewares
 
 Name: python3-module-aiohttp-client-middlewares
-Version: 0.1.0
+Version: 0.2.0
 Release: alt1
 
 Summary: Reusable client middlewares for aiohttp
@@ -42,6 +42,9 @@ for HTTP Digest authentication through the aiohttp client middleware API.
 %python3_sitelibdir/%{pyproject_distinfo %pypi_name}/
 
 %changelog
+* Wed Dec 30 2026 Vitaly Lipatov <lav@altlinux.ru> 0.2.0-alt1
+- new version 0.2.0
+
 * Thu Dec 24 2026 Vitaly Lipatov <lav@altlinux.ru> 0.1.0-alt1
 - initial build for Sisyphus.
 

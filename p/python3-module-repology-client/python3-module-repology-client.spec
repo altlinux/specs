@@ -4,7 +4,7 @@
 %def_with check
 
 Name: python3-module-%pypi_name
-Version: 0.7.2
+Version: 0.8.0
 Release: alt1
 
 Summary: Asynchronous wrapper for Repology API
@@ -18,11 +18,13 @@ Source: %name-%version.tar
 
 BuildArch: noarch
 
-BuildRequires(pre): rpm-build-python3
+BuildRequires(pre): rpm-macros-python3
+BuildRequires: rpm-build-python3
 BuildRequires: python3-module-hatchling
 
 %if_with check
 BuildRequires: python3-module-aiohttp
+BuildRequires: python3-module-aiohttp-client-middlewares >= 0.2.0
 BuildRequires: python3-module-pydantic
 BuildRequires: python3-module-yarl
 BuildRequires: python3-module-pytest-asyncio
@@ -52,6 +54,11 @@ py.test3 -v
 %python3_sitelibdir/%{pyproject_distinfo %pypi_name}/
 
 %changelog
+* Wed Dec 30 2026 Vitaly Lipatov <lav@altlinux.ru> 0.8.0-alt1
+- new version 0.8.0
+- added BuildRequires: python3-module-aiohttp-client-middlewares for tests.
+- added BuildRequires(pre): rpm-macros-python3 for Python macros.
+
 * Thu Oct 15 2026 Vitaly Lipatov <lav@altlinux.ru> 0.7.2-alt1
 - initial build for Sisyphus
 
