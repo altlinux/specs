@@ -2,7 +2,7 @@
 %define rust_lto "off"
 
 Name: neanes
-Version: 0.5.59
+Version: 0.5.61
 Release: alt1
 
 Summary: Byzantine chant notation editor
@@ -126,6 +126,9 @@ done
 %_iconsdir/hicolor/*/apps/%name.png
 
 %changelog
+* Tue Dec 08 2026 Vitaly Lipatov <lav@altlinux.ru> 0.5.61-alt1
+- new version 0.5.61
+
 * Fri Nov 13 2026 Vitaly Lipatov <lav@altlinux.ru> 0.5.59-alt1
 - initial build for ALT Sisyphus
 - exclude 32-bit x86 (system Electron is unavailable).
