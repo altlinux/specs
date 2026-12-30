@@ -2,7 +2,7 @@
 
 Name: dtop
 Version: 0.11.5
-Release: alt1
+Release: alt2
 Summary: Terminal dashboard for Docker monitoring across multiple hosts with Dozzle integration.
 License: MIT
 Group: System/Configuration/Other
@@ -50,6 +50,9 @@ export INSTA_UPDATE=always
 %_bindir/%name
 
 %changelog
+* Wed Dec 30 2026 Pavel Shilov <zerospirit@altlinux.org> 0.11.5-alt2
+- Validate --sort/--icons values; report missing containers and non-TTY shell cleanly
+
 * Fri Dec 25 2026 Pavel Shilov <zerospirit@altlinux.org> 0.11.5-alt1
 - updated from 0.11.4 to 0.11.5
 
