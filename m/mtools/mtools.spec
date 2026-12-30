@@ -1,7 +1,7 @@
 %def_without floppyd
 
 Name: mtools
-Version: 4.0.50
+Version: 4.0.51
 Release: alt1
 Epoch: 1
 
@@ -129,6 +129,9 @@ touch EFI/BOOT/bootia32.efi EFI/enroll/cert
 # - review, rediff and send upstream patch1, patch2
 
 %changelog
+* Wed Dec 30 2026 Anton Midyukov <antohami@altlinux.org> 1:4.0.51-alt1
+- new version (4.0.51)
+
 * Mon Nov 02 2026 Anton Midyukov <antohami@altlinux.org> 1:4.0.50-alt1
 - New version 4.0.50 (Fixes: CVE-2026-118384).
 
