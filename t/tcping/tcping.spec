@@ -4,7 +4,7 @@
 
 Name: tcping
 Version: 2.8.0
-Release: alt2
+Release: alt3
 Summary: Ping TCP ports using tcping. Inspired by Linux's ping utility. Written in Go
 License: MIT
 Group: Networking/Other
@@ -12,8 +12,7 @@ Url: https://github.com/pouriyajamshidi/tcping
 
 Source0: %name-%version.tar
 Source1: vendor.tar
-Patch: %name-%version-%release.patch
-Patch1: alt-remove-seconds.patch
+Patch: alt-remove-seconds.patch
 
 BuildRequires(pre): rpm-build-golang
 
@@ -51,6 +50,7 @@ export BUILDDIR="$PWD/.gopath"
 export IMPORT_PATH="%import_path"
 export GOPATH="$BUILDDIR:%go_path"
 export GOFLAGS="-mod=vendor"
+export LDFLAGS="-s -w -X main.version=%version"
 
 %golang_prepare
 
@@ -71,6 +71,9 @@ mkdir -p %buildroot%_datadir/%name
 %_bindir/%name
 
 %changelog
+* Wed Dec 30 2026 Pavel Shilov <zerospirit@altlinux.org> 2.8.0-alt3
+- Pass version via -ldflags -X main.version
+
 * Mon Jul 20 2026 Pavel Shilov <zerospirit@altlinux.org> 2.8.0-alt2
 - Remove optional build dependency.
 
