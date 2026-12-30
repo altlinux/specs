@@ -1,5 +1,5 @@
 Name: doxygen
-Version: 1.18.0
+Version: 1.19.0
 Release: alt1
 Epoch: 1
 
@@ -108,6 +108,9 @@ cd BUILD && make tests
 %exclude %_defaultdocdir/%name-%version/README.md
 
 %changelog
+* Wed Dec 30 2026 Ivan A. Melnikov <iv@altlinux.org> 1:1.19.0-alt1
+- 1.19.0
+
 * Fri Aug 14 2026 Ivan A. Melnikov <iv@altlinux.org> 1:1.18.0-alt1
 - 1.18.0
 
