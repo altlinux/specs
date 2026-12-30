@@ -1,5 +1,5 @@
 Name: python3-module-didl-lite
-Version: 1.5.2
+Version: 1.6.0
 Release: alt1
 
 Summary: DIDL-Lite (Digital Item Declaration Language) tools for Python
@@ -45,6 +45,9 @@ BuildRequires(pre): rpm-build-pyproject >= 0.2.0
 %python3_sitelibdir/python_didl_lite-%version.dist-info
 
 %changelog
+* Wed Dec 30 2026 Sergey Bolshakov <sbolshakov@altlinux.org> 1.6.0-alt1
+- 1.6.0 released
+
 * Mon Nov 02 2026 Sergey Bolshakov <sbolshakov@altlinux.org> 1.5.2-alt1
 - 1.5.2 released
 
