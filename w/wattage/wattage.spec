@@ -3,7 +3,7 @@
 %define appname io.github.v81d.Wattage
 
 Name: wattage
-Version: 1.5.2
+Version: 1.6.0
 Release: alt1
 
 Summary: Application designed for monitoring the health and status of your power devices
@@ -59,6 +59,9 @@ sed -i "s|data/icons|/usr/share/icons|" README.md
 %_datadir/metainfo/%{appname}.metainfo.xml
 
 %changelog
+* Wed Dec 30 2026 Nikolay Strelkov <snk@altlinux.org> 1.6.0-alt1
+- New version 1.6.0.
+
 * Mon Aug 31 2026 Nikolay Strelkov <snk@altlinux.org> 1.5.2-alt1
 - New version 1.5.2.
 
