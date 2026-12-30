@@ -2,7 +2,7 @@
 
 Name: qspeakers
 Version: 1.8.7
-Release: alt1
+Release: alt2
 
 Summary: Loudspeaker design software
 License: GPL-3.0
@@ -15,6 +15,8 @@ Source: %name-%version.tar
 BuildRequires: qt6-base-devel
 BuildRequires: qt6-tools
 BuildRequires: pkgconfig(Qt6Charts)
+
+Requires: libqt6-svg
 
 %description
 QSpeakers is a simple graphical program that
@@ -54,6 +56,9 @@ qmake-qt6 \
 %_datadir/mime/packages/*%{name}.xml
 
 %changelog
+* Wed Dec 30 2026 Nikolay Strelkov <snk@altlinux.org> 1.8.7-alt2
+- Added libqt6-svg to Requires for icons.
+
 * Wed Nov 18 2026 Nikolay Strelkov <snk@altlinux.org> 1.8.7-alt1
 - New version 1.8.7.
 

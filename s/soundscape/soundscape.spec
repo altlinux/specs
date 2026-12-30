@@ -2,7 +2,7 @@
 
 Name: soundscape
 Version: 1.6.0
-Release: alt1
+Release: alt2
 
 Summary: Desktop soundscape application
 License: GPL-3.0
@@ -19,6 +19,7 @@ BuildRequires: qt6-tools-devel
 BuildRequires: qt6-multimedia-devel
 
 Requires: %name-data = %EVR
+Requires: libqt6-svg
 
 %description
 Soundscape is an open-source system-tray resident desktop application
@@ -63,5 +64,8 @@ This package provides the architecture-independant files.
 %_datadir/metainfo/*%{name}.*.xml
 
 %changelog
+* Wed Dec 30 2026 Nikolay Strelkov <snk@altlinux.org> 1.6.0-alt2
+- Added libqt6-svg to Requires for icons.
+
 * Sun Jun 29 2025 Nikolay Strelkov <snk@altlinux.org> 1.6.0-alt1
 - Initial build for Sisyphus
