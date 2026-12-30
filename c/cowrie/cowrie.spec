@@ -1,5 +1,5 @@
 Name: cowrie
-Version: 3.1.13
+Version: 3.1.14
 Release: alt1
 Summary: SSH and Telnet honeypot
 
@@ -155,6 +155,9 @@ rm -rf %buildroot%python3_sitelibdir/cowrie/test
 %config(noreplace) %attr(-,cowrie,cowrie) /var/lib/cowrie/honeyfs/
 
 %changelog
+* Wed Dec 30 2026 Vitaly Lipatov <lav@altlinux.ru> 3.1.14-alt1
+- new version 3.1.14
+
 * Wed Dec 23 2026 Vitaly Lipatov <lav@altlinux.ru> 3.1.13-alt1
 - new version 3.1.13
 - drop the external authentication patch merged upstream.
