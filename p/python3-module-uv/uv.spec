@@ -2,7 +2,7 @@
 %define optflags_lto %nil
 %define pypi_name uv
 %define mod_name %pypi_name
-%define uv_version 0.13.8
+%define uv_version 0.14.0
 
 %define pypi_name_uv_build uv-build
 %define mod_name_uv_build uv_build
@@ -14,7 +14,7 @@
 
 Name: python3-module-%pypi_name
 Version: %uv_version
-Release: alt2
+Release: alt1
 Summary: An extremely fast Python package installer and resolver
 License: MIT
 Group: Development/Python3
@@ -138,6 +138,9 @@ popd
 %_bindir/uv-build
 
 %changelog
+* Wed Dec 30 2026 Stanislav Levin <slev@altlinux.org> 0.14.0-alt1
+- 0.13.8 -> 0.14.0
+
 * Mon Nov 23 2026 Stanislav Levin <slev@altlinux.org> 0.13.8-alt2
 - Resynced deps to get Python requirement.
 

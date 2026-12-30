@@ -6,7 +6,7 @@
 %def_with check
 
 Name: rpm-build-pyproject
-Version: 0.3.4
+Version: 0.3.5
 Release: alt1
 Summary: Extra RPM macros for packaging Python projects
 License: GPL-2.0-or-later
@@ -89,6 +89,9 @@ PYPROJECT_USE_SYSTEM_DEPS=1 PYPROJECT_SKIP_NETWORK_TESTS=1 tools/run_tests.sh
 %_datadir/pyproject-tools
 
 %changelog
+* Wed Dec 30 2026 Stanislav Levin <slev@altlinux.org> 0.3.5-alt1
+- 0.3.4 -> 0.3.5
+
 * Mon Dec 21 2026 Stanislav Levin <slev@altlinux.org> 0.3.4-alt1
 - 0.3.3 -> 0.3.4
 
