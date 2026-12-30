@@ -1,6 +1,6 @@
 %global import_path github.com/librespeed/librespeed-cli
 Name:    librespeed-cli
-Version: 1.0.15
+Version: 1.0.16
 Release: alt1
 
 Summary: Command line client for LibreSpeed
@@ -54,5 +54,8 @@ install -Dpm0644 %SOURCE2 %buildroot%_datadir/%name/russian-servers.json
 %_datadir/%name
 
 %changelog
+* Wed Dec 30 2026 Andrey Cherepanov <cas@altlinux.org> 1.0.16-alt1
+- New version.
+
 * Thu Dec 24 2026 Andrey Cherepanov <cas@altlinux.org> 1.0.15-alt1
 - Initial build for Sisyphus.
