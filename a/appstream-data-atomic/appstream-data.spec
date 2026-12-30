@@ -4,7 +4,7 @@
 %define _unpackaged_files_terminate_build 1
 
 Name: appstream-data-atomic
-Version: 20261227
+Version: 20261230
 Release: alt1
 
 Summary: AppStream catalog for ALT Atomic operating system images
@@ -33,5 +33,8 @@ install -Dm0644 all_components %buildroot%_datadir/atomic/official-images
 %_datadir/atomic/official-images
 
 %changelog
+* Wed Dec 30 2026 Vladimir Romanov <rirusha@altlinux.org> 20261230-alt1
+- Regular update.
+
 * Sun Dec 27 2026 Vladimir Romanov <rirusha@altlinux.org> 20261227-alt1
 - Initial build.
