@@ -4,7 +4,7 @@
 
 Name: mylibrary
 Version: 5.1
-Release: alt1
+Release: alt2
 
 Summary: Home librarian
 License: GPL-3.0
@@ -33,6 +33,8 @@ BuildRequires: graphviz
 %if_with check
 BuildRequires: ctest
 %endif
+
+Requires: libqt6-svg
 
 %description
 MyLibrary is a simple program designed to manage e-book collections.
@@ -127,6 +129,9 @@ sed -i 's|^Categories=.*|Categories=Office;Database;Viewer;|' ru.mail.bobilev_yu
 %_man3dir/*
 
 %changelog
+* Wed Dec 30 2026 Nikolay Strelkov <snk@altlinux.org> 5.1-alt2
+- Added libqt6-svg to Requires for icons.
+
 * Tue May 26 2026 Nikolay Strelkov <snk@altlinux.org> 5.1-alt1
 - New version 5.1.
 

@@ -3,7 +3,7 @@
 
 Name: noblenote
 Version: 1.5.0
-Release: alt1
+Release: alt2
 
 Summary: Qt program for taking notes
 License: MIT
@@ -15,6 +15,8 @@ Source: %name-%version.tar
 BuildRequires: qt6-base-devel
 BuildRequires: qt6-svg-devel
 BuildRequires: /usr/bin/lrelease-qt6
+
+Requires: libqt6-svg
 
 %description
 nobleNote is a program to organize and create notes. It has an icon
@@ -50,6 +52,9 @@ install -Dm644 noblenote.desktop %buildroot%_desktopdir/noblenote.desktop
 %_pixmapsdir/noblenote-icons/*
 
 %changelog
+* Wed Dec 30 2026 Nikolay Strelkov <snk@altlinux.org> 1.5.0-alt2
+- Added libqt6-svg to Requires for icons.
+
 * Sun Mar 15 2026 Nikolay Strelkov <snk@altlinux.org> 1.5.0-alt1
 - New version 1.5.0.
 

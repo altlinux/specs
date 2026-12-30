@@ -2,7 +2,7 @@
 
 Name: deskflow
 Version: 1.27.0
-Release: alt1
+Release: alt2
 
 Summary: Share a single keyboard and mouse between multiple computers
 License: GPL-2.0
@@ -32,6 +32,8 @@ BuildRequires: libtomlplusplus-devel
 BuildRequires: cli11-devel
 BuildRequires: libgtest-devel
 BuildRequires: qt6-tools-devel
+
+Requires: libqt6-svg
 
 %description
 Deskflow is a free and open source keyboard and mouse sharing app. Use
@@ -74,6 +76,9 @@ is supported. Clipboard sharing is supported.
 %_datadir/doc/deskflow/Security.md
 
 %changelog
+* Wed Dec 30 2026 Nikolay Strelkov <snk@altlinux.org> 1.27.0-alt2
+- Added libqt6-svg to Requires for icons.
+
 * Fri Oct 02 2026 Nikolay Strelkov <snk@altlinux.org> 1.27.0-alt1
 - New version 1.27.0.
 

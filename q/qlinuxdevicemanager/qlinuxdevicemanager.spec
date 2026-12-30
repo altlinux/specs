@@ -5,7 +5,7 @@
 
 Name: qlinuxdevicemanager
 Version: 2.9.9
-Release: alt1
+Release: alt2
 
 Summary: Device Manager implementation and Hardware System Information Viewer
 License: GPL-3.0-or-later
@@ -34,6 +34,8 @@ BuildRequires: /usr/bin/glslangValidator
 %if_with check
 BuildRequires: ctest
 %endif
+
+Requires: libqt6-svg
 
 %description
 QLinuxDeviceManager is a lightweight graphical device manager for Linux,
@@ -79,6 +81,9 @@ the application does not upload it.
 %_iconsdir/hicolor/scalable/apps/io.github.birdie-github.QLinuxDeviceManager.svg
 
 %changelog
+* Wed Dec 30 2026 Nikolay Strelkov <snk@altlinux.org> 2.9.9-alt2
+- Added libqt6-svg to Requires for icons.
+
 * Sun Dec 20 2026 Nikolay Strelkov <snk@altlinux.org> 2.9.9-alt1
 - New version 2.9.9.
 

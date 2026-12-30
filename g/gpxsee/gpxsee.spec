@@ -3,7 +3,7 @@
 
 Name: gpxsee
 Version: 16.21
-Release: alt1
+Release: alt2
 
 Summary: GPS log file viewer and analyzer
 License: GPL-3.0
@@ -21,6 +21,7 @@ BuildRequires: qt6-multimedia-devel
 BuildRequires: pkgconfig(zlib)
 
 Requires: qtpbfimageplugin-qt6
+Requires: libqt6-svg
 
 %description
 GPXSee is a Qt-based GPS log file viewer and analyzer that supports all
@@ -81,6 +82,9 @@ qmake-qt6 \
 %_datadir/mime/packages/%{name}.xml
 
 %changelog
+* Wed Dec 30 2026 Nikolay Strelkov <snk@altlinux.org> 16.21-alt2
+- Added libqt6-svg to Requires for icons.
+
 * Sat Dec 12 2026 Nikolay Strelkov <snk@altlinux.org> 16.21-alt1
 - New version 16.21.
 

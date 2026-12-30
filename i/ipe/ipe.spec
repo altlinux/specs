@@ -8,7 +8,7 @@
 
 Name: ipe
 Version: 7.3.2
-Release: alt1
+Release: alt2
 
 Summary: Ipe extensible drawing editor
 License: GPL-3.0-or-later
@@ -38,6 +38,7 @@ BuildRequires: xmlstarlet
 
 Requires: texlive
 Requires: texlive-dist
+Requires: libqt6-svg
 
 %description
 Ipe is the extensible drawing editor. Ipe allows you to create
@@ -137,6 +138,9 @@ LD_LIBRARY_PATH="%buildroot%_libdir" tests/fileformat/run-tests.sh build/bin
 %_libdir/libipelua.so
 
 %changelog
+* Wed Dec 30 2026 Nikolay Strelkov <snk@altlinux.org> 7.3.2-alt2
+- Added libqt6-svg to Requires for icons.
+
 * Tue Dec 29 2026 Nikolay Strelkov <snk@altlinux.org> 7.3.2-alt1
 - New version 7.3.2.
 
