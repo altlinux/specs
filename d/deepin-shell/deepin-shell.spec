@@ -4,7 +4,7 @@
 %def_without clang
 
 Name: deepin-shell
-Version: 6.3.0
+Version: 6.3.3
 Release: alt1
 
 Summary: Plugins for DDE
@@ -19,7 +19,7 @@ Source: %repo-%version.tar
 Patch: %name-%version-%release.patch
 
 BuildRequires(pre): rpm-build-ninja rpm-macros-dqt6 patchelf
-BuildRequires: cmake deepin-extra-cmake-modules dqt6-base-devel dqt6-tools-devel dqt6-5compat-devel dqt6-declarative-devel dqt6-wayland-devel libdqt6-waylandcompositor dtk6-common-devel libdtk6widget-devel wayland-protocols libwayland-egl-devel libwayland-server-devel libxcbutil-icccm-devel libXtst-devel libxcbutil-devel libsystemd-devel libyaml-cpp-devel deepin-tray-loader-devel dde-dock-devel libcups-devel treeland-protocols deepin-application-manager-devel libicu-devel libgtest-devel deepin-api-devel
+BuildRequires: cmake deepin-extra-cmake-modules dqt6-base-devel dqt6-tools-devel dqt6-5compat-devel dqt6-declarative-devel dqt6-wayland-devel libdqt6-waylandcompositor dtk6-common-devel libdtk6widget-devel wayland-protocols libwayland-egl-devel libwayland-server-devel libxcbutil-icccm-devel libXtst-devel libxcbutil-devel libsystemd-devel libyaml-cpp-devel deepin-tray-loader-devel dde-dock-devel libcups-devel treeland-protocols deepin-application-manager-devel libicu-devel libgtest-devel deepin-api-devel wlr-protocols
 BuildRequires: libdqt6-qmlcompiler dqt6-sql-interbase dqt6-sql-mysql dqt6-sql-odbc dqt6-sql-postgresql libdqt6-waylandeglcompositorhwintegration vulkan-headers libdqt6-test libdqt6-quicktemplates2 libdqt6-wlshellintegration
 %if_with clang
 BuildRequires: clang-devel
@@ -191,6 +191,9 @@ patchelf %buildroot%_dqt6_qmldir/org/deepin/ds/dock/libdock-plugin.so --add-need
 %_includedir/dde-shell/dock/*.h
 
 %changelog
+* Wed Dec 30 2026 Leontiy Volodin <lvol@altlinux.org> 6.3.3-alt1
+- New version 6.3.3.
+
 * Wed Dec 16 2026 Leontiy Volodin <lvol@altlinux.org> 6.3.0-alt1
 - New version 6.3.0.
 

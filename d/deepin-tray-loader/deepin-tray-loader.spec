@@ -3,7 +3,7 @@
 %define _libexecdir %_prefix/libexec
 
 Name: deepin-tray-loader
-Version: 6.3.0
+Version: 6.3.3
 Release: alt1
 
 Summary: Tray plugins that integrated into task bar for DDE
@@ -149,6 +149,9 @@ export ECM_DIR=%_datadir/DDE-ECM
 %_pkgconfigdir/dde-dock.pc
 
 %changelog
+* Wed Dec 30 2026 Leontiy Volodin <lvol@altlinux.org> 6.3.3-alt1
+- New version 6.3.3.
+
 * Wed Dec 16 2026 Leontiy Volodin <lvol@altlinux.org> 6.3.0-alt1
 - New version 6.3.0.
 
