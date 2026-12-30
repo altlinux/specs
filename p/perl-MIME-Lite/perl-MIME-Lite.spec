@@ -1,9 +1,10 @@
 %define dist MIME-Lite
 Name: perl-MIME-Lite
-Version: 3.038
+Version: 3.039
 Release: alt1
 
 Summary: Low-calorie MIME generator
+
 License: GPL or Artistic
 Group: Development/Perl
 
@@ -15,6 +16,7 @@ BuildArch: noarch
 Requires: sendmail-common
 
 # Automatically added by buildreq on Sun Nov 13 2011
+BuildRequires: perl-Crypt-SysRandom
 BuildRequires: perl-Email-Date-Format perl-MIME-Types perl-MailTools perl-Test-Pod sendmail-common
 
 %description
@@ -25,7 +27,7 @@ attachments.  It does not require that you have the Mail:: or MIME::
 modules installed, but will work with them if they are.
 
 %prep
-%setup -q -n %{dist}-%{version}
+%setup -n %{dist}-%{version}
 %patch -p1
 
 %build
@@ -39,6 +41,15 @@ modules installed, but will work with them if they are.
 %perl_vendor_privlib/MIME
 
 %changelog
+* Wed Dec 30 2026 Vitaly Lipatov <lav@altlinux.ru> 3.039-alt1
+- new version 3.039
+- added BuildRequires: perl-Crypt-SysRandom for MIME boundaries.
+- fixes:
+  + CVE-2026-118506: use system randomness for MIME boundaries.
+  + CVE-2026-118507: sanitize MIME attribute values.
+  + CVE-2026-118508: validate media types before encoding lookup.
+  + CVE-2026-118509: correct address parsing without Mail::Address.
+
 * Thu Oct 15 2026 Vitaly Lipatov <lav@altlinux.ru> 3.038-alt1
 - new version 3.038
 
