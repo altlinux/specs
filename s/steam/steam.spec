@@ -1,6 +1,6 @@
 Name: steam
 Version: 1.0.0.87
-Release: alt6
+Release: alt7
 
 Summary: Launcher for the Steam software distribution service
 License: ALT-Steam
@@ -95,6 +95,12 @@ List of devices Steam and SteamVR will want read/write permissions on, to help d
 %config %_udevrulesdir/60-%name-vr.rules
 
 %changelog 
+* Wed Dec 30 2026 Nazarov Denis <nenderus@altlinux.org> 1.0.0.87-alt7
+- Require NVIDIA adapter too when keeping NVIDIA PRIME environment variables:
+  32-bit nvidia_glx gets auto-installed without hardware (apt-scripts-nvidia
+  pulls i586-nvidia_glx_* via nvidia-64bit-helper), and the client segfaults
+  with the forced vendor anyway (ALT #60816)
+
 * Fri Nov 06 2026 Nazarov Denis <nenderus@altlinux.org> 1.0.0.87-alt6
 - Drop NVIDIA PRIME environment variables the client cannot use (no 32-bit
   NVIDIA GLX vendor library), set blindly e.g. by XFCE/Thunar for desktop
