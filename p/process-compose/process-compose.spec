@@ -3,7 +3,7 @@
 
 Name: process-compose
 Version: 1.130.0
-Release: alt1
+Release: alt2
 Summary: Process Compose is a simple and flexible scheduler and orchestrator to manage non-containerized applications.
 License: Apache-2.0
 Group: Monitoring
@@ -14,8 +14,6 @@ Source1: vendor.tar
 Patch: %name-%version-%release.patch
 
 BuildRequires(pre): rpm-build-golang
-
-Requires: nginx
 
 %description
 %summary
@@ -32,8 +30,8 @@ export GOFLAGS="-mod=vendor "
 
 %golang_prepare
 
-#golang_build 
-%make_build build
+#golang_build
+%make_build build VERSION=v%version GIT_REV=%release DATE="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
 
 %install
 export BUILDDIR="$PWD/.gopath"
@@ -57,6 +55,9 @@ ln -s %_sysconfdir/%name/process-compose.yaml %buildroot%_sysconfdir/xdg/%name/p
 %_sysconfdir/xdg/%name/process-compose.*
 
 %changelog
+* Wed Dec 30 2026 Pavel Shilov <zerospirit@altlinux.org> 1.130.0-alt2
+- Pass version/commit/date via ldflags; fix example config; drop nginx Requires
+
 * Sun Dec 20 2026 Pavel Shilov <zerospirit@altlinux.org> 1.130.0-alt1
 - updated from 1.124.0 to 1.130.0
 
