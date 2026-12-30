@@ -3,7 +3,7 @@
 
 Name: apt
 Version: 0.5.15lorg2
-Release: alt110
+Release: alt111
 
 Summary: Debian's Advanced Packaging Tool with RPM support
 Summary(ru_RU.UTF-8): Debian APT - Усовершенствованное средство управления пакетами с поддержкой RPM
@@ -504,6 +504,11 @@ exec 1>&2
 %_datadir/%name/tests/
 
 %changelog
+* Fri Dec 11 2026 Ivan Zakharyaschev <imz@altlinux.org> 0.5.15lorg2-alt111
+(thx Paul Wolneykien <manowar@altlinux.org>):
+- Updated the docs: vendors.list(5) + README.x509.md.
+- Allow to configure and verify X.509 fingerprints. (Requires external tcmsig.)
+
 * Wed Dec 03 2026 Ivan Zakharyaschev <imz@altlinux.org> 0.5.15lorg2-alt110
 - apt-cdrom: will find .bz2 lists again; without the warning about duplicates
   (that appeared for our traditional discs with both .bz2 and .xz). (ALT#61682)
