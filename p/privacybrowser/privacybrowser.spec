@@ -2,7 +2,7 @@
 
 Name: privacybrowser
 Version: 0.9
-Release: alt1
+Release: alt2
 
 Summary: web browser that respects your privacy
 License: GPL-3.0-or-later
@@ -34,6 +34,8 @@ BuildRequires: kf6-kdoctools-devel
 BuildRequires: kf6-ki18n-devel
 BuildRequires: kf6-knotifications-devel
 BuildRequires: kf6-kio-devel
+
+Requires: libqt6-svg
 
 ExcludeArch: i586 riscv64
 
@@ -85,6 +87,9 @@ by default but are easy to automatically enable on-the-fly or by domain.
 %_datadir/doc/HTML/en/privacybrowser/privacybrowser.png
 
 %changelog
+* Wed Dec 30 2026 Nikolay Strelkov <snk@altlinux.org> 0.9-alt2
+- Added libqt6-svg to Requires for icons.
+
 * Sun Apr 26 2026 Nikolay Strelkov <snk@altlinux.org> 0.9-alt1
 - New version 0.9.
 
