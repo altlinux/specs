@@ -5,7 +5,7 @@
 
 Name: musacad
 Version: 0.12.0
-Release: alt1
+Release: alt2
 
 Summary: High-performance, multi-threaded 2D CAD in modern C++23
 License: LGPL-3.0-or-later
@@ -32,6 +32,7 @@ BuildRequires: catch-devel
 %endif
 
 Requires: libredwg
+Requires: libqt6-svg
 
 ExcludeArch: %ix86
 
@@ -86,6 +87,9 @@ Features:
 %_datadir/mime/packages/org.musacad.MusaCAD.xml
 
 %changelog
+* Wed Dec 30 2026 Nikolay Strelkov <snk@altlinux.org> 0.12.0-alt2
+- Added libqt6-svg to Requires for icons.
+
 * Sun Dec 27 2026 Nikolay Strelkov <snk@altlinux.org> 0.12.0-alt1
 - New version 0.12.0.
 
