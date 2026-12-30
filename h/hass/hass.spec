@@ -1,6 +1,6 @@
 Name: hass
 Version: 2026.12.4
-Release: alt1
+Release: alt2
 
 Summary: Home automation platform
 License: Apache-2.0
@@ -88,6 +88,9 @@ sed -re 's,^,%%exclude ,' < rest.files > core.files
 %files -n python3-module-hass -f rest.files
 
 %changelog
+* Wed Dec 30 2026 Sergey Bolshakov <sbolshakov@altlinux.org> 2026.12.4-alt2
+- fixed missing voice_support component
+
 * Tue Dec 29 2026 Sergey Bolshakov <sbolshakov@altlinux.org> 2026.12.4-alt1
 - 2026.12.4 released
 
