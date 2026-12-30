@@ -1,7 +1,7 @@
 %define _unpackaged_files_terminate_build 1
 
 Name: soapyuhd
-Version: 0.4.2
+Version: 0.4.3
 Release: alt1
 
 Summary: SoapySDR device support for libuhd
@@ -48,6 +48,9 @@ soapysdr-module-uhd package.
 %_libdir/uhd/modules/libsoapySupport.so
 
 %changelog
+* Wed Dec 30 2026 Nikolay Strelkov <snk@altlinux.org> 0.4.3-alt1
+- new version 0.4.3 (with rpmrb script)
+
 * Thu Nov 05 2026 Nikolay Strelkov <snk@altlinux.org> 0.4.2-alt1
 - new version 0.4.2 (with rpmrb script)
 
