@@ -5,8 +5,8 @@
 %def_with check
 
 Name: python3-module-%pypi_name
-Version: 0.9.6
-Release: alt2
+Version: 0.9.7
+Release: alt1
 Summary: An alternative plugin for pytest to make it support async tests and fixtures
 License: MIT
 Group: Development/Python3
@@ -67,6 +67,9 @@ ENDTESTS
 %python3_sitelibdir/%{pyproject_distinfo %pypi_name}
 
 %changelog
+* Wed Dec 30 2026 Anton Vyatkin <toni@altlinux.org> 0.9.7-alt1
+- New version 0.9.7.
+
 * Sun Oct 04 2026 Anton Vyatkin <toni@altlinux.org> 0.9.6-alt2
 - NMU: remove unused dep (nest-asyncio).
 
