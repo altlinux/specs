@@ -7,7 +7,7 @@ Name: python3-module-%pypi_name
 # Due to upstream doesn't make tags we need to pull version
 # from groovy/version.txt 
 Version: 0.1.2
-Release: alt1
+Release: alt2
 Summary: A small Python library created to help developers protect their applications from Server Side Request Forgery (SSRF) attacks.
 License: Apache-2.0
 Group: Development/Python3
@@ -59,6 +59,9 @@ easier for developers to modify their functions accordingly.
 %python3_sitelibdir/%{pyproject_distinfo %pypi_name}/
 
 %changelog
+* Wed Dec 30 2026 Pavel Shilov <zerospirit@altlinux.org> 0.1.2-alt2
+- Fix list comprehension over range() with arithmetic on element (upstream bug)
+
 * Wed Aug 06 2025 Pavel Shilov <zerospirit@altlinux.org> 0.1.2-alt1
 - Initial build for Sisyphus.
 
