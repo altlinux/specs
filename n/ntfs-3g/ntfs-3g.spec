@@ -1,6 +1,6 @@
 Name: ntfs-3g
 Version: 2026.12.17
-Release: alt1
+Release: alt2
 Epoch: 2
 Summary: third generation Linux NTFS driver
 URL: http://www.ntfs-3g.org/
@@ -100,6 +100,9 @@ mv %buildroot%_libdir/lib*.so.* %buildroot/%_lib/
 %_pkgconfigdir/*.pc
 
 %changelog
+* Wed Dec 30 2026 Valery Inozemtsev <shrek@altlinux.ru> 2:2026.12.17-alt2
+- upstream: Consolidate and improve random number generation seeding logic (closes: #62177)
+
 * Fri Dec 18 2026 Valery Inozemtsev <shrek@altlinux.ru> 2:2026.12.17-alt1
 - 2026.12.17
 
