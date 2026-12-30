@@ -2,7 +2,7 @@
 
 Name: dusage
 Version: 0.4.1
-Release: alt1
+Release: alt2
 Summary: A command line disk usage information tool
 License: MIT
 Group: System/Base
@@ -48,6 +48,9 @@ EOF
 %_bindir/%name
 
 %changelog
+* Wed Dec 30 2026 Pavel Shilov <zerospirit@altlinux.org> 0.4.1-alt2
+- Fix version output for -v/--version
+
 * Sat Dec 19 2026 Pavel Shilov <zerospirit@altlinux.org> 0.4.1-alt1
 - 0.4.0 -> 0.4.1
 
