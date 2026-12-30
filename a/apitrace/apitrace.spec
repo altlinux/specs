@@ -1,5 +1,5 @@
 Name: apitrace
-Version: 14.0
+Version: 15.0.1
 Release: alt1
 
 Summary: Tools for tracing OpenGL
@@ -13,13 +13,15 @@ Source: %name-%version.tar
 Source1: qapitrace.desktop
 Source2: qapitrace.appdata.xml
 
+Patch0: apitrace-alt-tracediff-width.patch
+
 # internal
 %add_python3_req_skip highlight
 
 BuildRequires(pre): rpm-macros-cmake
 BuildRequires: rpm-build-cmake ctest
 BuildRequires: zlib-devel libpng-devel libbrotli-devel
-BuildRequires: libsnappy-devel
+BuildRequires: libsnappy-devel libzstd-devel
 BuildRequires: desktop-file-utils
 #BuildRequires: libappstream-glib
 BuildRequires: libgtest-devel
@@ -28,7 +30,7 @@ BuildRequires: libbacktrace-devel
 
 # for gui tools
 BuildRequires: libX11-devel
-BuildRequires: qt5-base-devel
+BuildRequires: qt6-base-devel
 
 BuildRequires(pre): rpm-build-python3
 
@@ -57,16 +59,16 @@ This package contains qapitrace, the Graphical frontend for apitrace.
 
 %prep
 %setup
-# fix WRAPPER_DIR
-%__subst "s|dpkg-architecture|no-dpkg-architecture|" CMakeLists.txt
-
+%patch0 -p1
 # Fix spurious-executable-perm
 chmod -x retrace/glretrace_main.cpp
 
 sed -i '1i #!/usr/bin/env python3' scripts/highlight.py
 
 %build
-%cmake_insource -DENABLE_STATIC_SNAPPY=OFF -DENABLE_STATIC_LIBSTDCXX=OFF -DENABLE_STATIC_LIBGCC=OFF
+# Let apitrace derive its relative scripts path from CMAKE_INSTALL_LIBDIR.
+%cmake_insource -ULIB_INSTALL_DIR -DENABLE_GUI=ON \
+    -DENABLE_STATIC_SNAPPY=OFF -DENABLE_STATIC_LIBSTDCXX=OFF -DENABLE_STATIC_LIBGCC=OFF
 %make_build
 
 %install
@@ -104,6 +106,14 @@ make check
 %_datadir/appdata/qapitrace.appdata.xml
 
 %changelog
+* Wed Dec 30 2026 Vitaly Lipatov <lav@altlinux.ru> 15.0.1-alt1
+- new version 15.0.1
+- replace BuildRequires: qt5-base-devel with qt6-base-devel for qapitrace
+- add BuildRequires: libzstd-devel for Zstandard trace compression
+- fix apitrace diff without Python curses or a terminal
+- fixes:
+  + CVE-2026-126050: fix heap overflow when reading Snappy traces
+
 * Mon Apr 06 2026 Vitaly Lipatov <lav@altlinux.ru> 14.0-alt1
 - new version (14.0) via gear-uupdate
 - replace BuildRequires: cmake with rpm-build-cmake
