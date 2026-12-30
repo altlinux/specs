@@ -2,8 +2,8 @@
 
 Name: openipmi
 Summary: %name - Library interface to IPMI
-Version: 2.0.37
-Release: alt2
+Version: 2.0.40
+Release: alt1
 License: LGPL-2.1-or-later and GPL-2.0-or-later or BSD-3-Clause
 VCS: https://git.code.sf.net/p/openipmi/code
 Url: https://openipmi.sourceforge.io/
@@ -170,6 +170,9 @@ rm -f %buildroot%_libdir/libOpenIPMIglib12.*
 
 
 %changelog
+* Wed Dec 30 2026 Anton Farygin <rider@altlinux.org> 2.0.40-alt1
+- 2.0.37 -> 2.0.40
+
 * Thu Oct 08 2026 Anton Farygin <rider@altlinux.org> 2.0.37-alt2
 - fixed Python 3 bindings build with modern SWIG
 
