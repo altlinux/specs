@@ -2,13 +2,14 @@
 %define _unpackaged_files_terminate_build 1
 
 Name: labwc
-Version: 0.20.3
+Version: 0.20.4
 Release: alt1
 
 Summary: A Wayland window-stacking compositor
-License: GPL-2.0
+License: GPL-2.0-only
 Group: Graphical desktop/Other
-Url: https://github.com/labwc/labwc
+URL: https://github.com/labwc/labwc
+VCS: https://github.com/labwc/labwc
 
 # Source-url: https://github.com/labwc/labwc/archive/refs/tags/%version.tar.gz
 Source: %name-%version.tar
@@ -79,6 +80,9 @@ rm -rv %buildroot%_datadir/locale/sr_Latn
 %_datadir/wayland-sessions/%name.desktop
 
 %changelog
+* Wed Dec 30 2026 Anton Midyukov <antohami@altlinux.org> 0.20.4-alt1
+- New version 0.20.4.
+
 * Sat Oct 31 2026 Anton Midyukov <antohami@altlinux.org> 0.20.3-alt1
 - New version 0.20.3.
 
