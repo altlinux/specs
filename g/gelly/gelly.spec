@@ -2,7 +2,7 @@
 %define oname io.m51.Gelly
 
 Name: gelly
-Version: 2.2.0
+Version: 2.3.0
 Release: alt1
 
 Summary: A native music client for Jellyfin and Navidrome/Subsonic
@@ -66,6 +66,9 @@ done
 %_iconsdir/hicolor/128x128/apps/%oname.svg
 
 %changelog
+* Thu Dec 31 2026 Aleksandr Shamaraev <shad@altlinux.org> 2.3.0-alt1
+- 2.2.0 -> 2.3.0
+
 * Mon Dec 07 2026 Aleksandr Shamaraev <shad@altlinux.org> 2.2.0-alt1
 - 2.1.0 -> 2.2.0
 
