@@ -1,5 +1,5 @@
 Name: libfcft
-Version: 3.3.3
+Version: 3.4.0
 Release: alt1
 
 Summary: A small font loading and glyph rasterization library
@@ -15,6 +15,7 @@ BuildRequires: pkgconfig(freetype2)
 BuildRequires: pkgconfig(pixman-1)
 BuildRequires: pkgconfig(tllist)
 BuildRequires: pkgconfig(libutf8proc)
+BuildRequires: pkgconfig(resvg)
 
 %package -n libfcft4
 Summary: A small font loading and glyph rasterization library
@@ -56,6 +57,9 @@ This package contains development part of libfcft.
 %doc %_defaultdocdir/fcft
 
 %changelog
+* Wed Dec 30 2026 Sergey Bolshakov <sbolshakov@altlinux.org> 3.4.0-alt1
+- 3.4.0 released
+
 * Tue Dec 30 2025 Sergey Bolshakov <sbolshakov@altlinux.org> 3.3.3-alt1
 - 3.3.3 released
 
