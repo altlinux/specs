@@ -5,7 +5,7 @@
 %def_with check
 
 Name: python3-module-%pypi_name
-Version: 0.19.2
+Version: 0.19.3
 Release: alt1
 
 Summary: An Amazon S3 Transfer Manager
@@ -62,6 +62,9 @@ try the interfaces exposed in boto3.
 %python3_sitelibdir/%{pyproject_distinfo %pypi_name}/
 
 %changelog
+* Wed Dec 30 2026 Vitaly Lipatov <lav@altlinux.ru> 0.19.3-alt1
+- New version 0.19.3.
+
 * Fri Oct 09 2026 Vitaly Lipatov <lav@altlinux.ru> 0.19.2-alt1
 - New version 0.19.2.
 - Refresh upstream dependency metadata and test requirements.
