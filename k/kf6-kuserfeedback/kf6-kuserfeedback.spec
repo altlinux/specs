@@ -2,7 +2,7 @@
 %define abiversion 6
 
 Name: kf6-%rname
-Version: 6.32.0
+Version: 6.33.0
 Release: alt1
 %K6init altplace
 
@@ -11,7 +11,7 @@ Summary: KDE Frameworks 6 user feedback library
 License: MIT AND CC0-1.0 AND BSD-3-Clause
 Group: System/Libraries
 URL: https://invent.kde.org/frameworks/kuserfeedback
-# Source-url: https://download.kde.org/stable/frameworks/6.32/kuserfeedback-%version.tar.xz
+# Source-url: https://mirror.yandex.ru/fedora/linux/development/rawhide/Everything/source/tree/Packages/k/kf6-kuserfeedback-%version-1.fc46.src.rpm
 Source: %name-%version.tar
 
 BuildRequires(pre): rpm-build-kf6
@@ -86,6 +86,9 @@ QT_QPA_PLATFORM=offscreen KUSERFEEBACK_SKIP_TESTOPENGLINFOSOURCE=1 \
 %_libdir/qt6/mkspecs/modules/qt_KF6UserFeedback*.pri
 
 %changelog
+* Tue Dec 08 2026 Vitaly Lipatov <lav@altlinux.ru> 6.33.0-alt1
+- new version 6.33.0
+
 * Mon Nov 30 2026 Vitaly Lipatov <lav@altlinux.ru> 6.32.0-alt1
 - initial build for Sisyphus (closes: #52612)
 
