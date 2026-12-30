@@ -4,7 +4,7 @@
 
 Name: pytrainer
 Version: 2.2.1
-Release: alt1
+Release: alt2
 
 Summary: desktop application for logging sport activities
 License: GPL-2.0-or-later
@@ -29,6 +29,7 @@ BuildRequires: python3-module-fonttools
 %filter_from_requires /python3(urllib2)/d
 
 Requires: gpsbabel
+Requires: librsvg
 
 BuildArch: noarch
 
@@ -191,5 +192,9 @@ sed -i "s|Categories=.*|Categories=Office;Calendar;Chart;Viewer;|" pytrainer.des
 %python3_sitelibdir/%{pyproject_distinfo %name}
 
 %changelog
+* Thu Dec 31 2026 Nikolay Strelkov <snk@altlinux.org> 2.2.1-alt2
+- Added librsvg to Requires to get SVG icons back.
+
 * Sun Nov 30 2025 Nikolay Strelkov <snk@altlinux.org> 2.2.1-alt1
 - Initial build for Sisyphus
+

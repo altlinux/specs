@@ -5,7 +5,7 @@
 
 Name: hamster-time-tracker
 Version: 3.0.3
-Release: alt1
+Release: alt2
 
 Summary: time tracking application for GNOME
 License: GPL-3.0-or-later
@@ -13,6 +13,7 @@ Group: Graphical desktop/GNOME
 URL: https://github.com/projecthamster/hamster
 
 BuildRequires(pre): rpm-build-python3
+BuildRequires(pre): rpm-build-gir
 
 BuildRequires: waf
 BuildRequires: intltool
@@ -26,6 +27,9 @@ BuildRequires: python3(gi)
 BuildRequires: python3(dbus)
 BuildRequires: libgtk+3-gir-devel
 %endif
+
+Requires: libgtk+3-gir
+Requires: python3-module-pygobject3
 
 BuildArch: noarch
 
@@ -133,5 +137,9 @@ rm -rfv %buildroot%_datadir/glib-2.0/schemas/gschemas.compiled
 %_datadir/help/zh_TW/hamster/*
 
 %changelog
+* Wed Dec 30 2026 Nikolay Strelkov <snk@altlinux.org> 3.0.3-alt2
+- Adjusted run-time dependencies - Gdk-3.0 typelib, Cairo.
+
 * Sat Dec 06 2025 Nikolay Strelkov <snk@altlinux.org> 3.0.3-alt1
 - Initial build for Sisyphus
+

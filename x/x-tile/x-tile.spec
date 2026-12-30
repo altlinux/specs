@@ -2,7 +2,7 @@
 
 Name: x-tile
 Version: 3.3
-Release: alt2
+Release: alt3
 
 Summary: Tile selected windows in different ways
 License: GPL-2.0
@@ -10,12 +10,18 @@ Group: Graphical desktop/Other
 URL: https://github.com/giuspen/x-tile
 
 BuildRequires(pre): rpm-build-python3
+BuildRequires(pre): rpm-build-gir
+
 BuildRequires: python3-devel
 BuildRequires: python3-module-setuptools
 
 %filter_from_requires /python3(cons)/d
 %filter_from_requires /python3(core)/d
 %filter_from_requires /python3(globs)/d
+%filter_from_requires /^typelib(AppIndicator3)/d
+
+Requires: libgtk+3-gir
+Requires: librsvg
 
 BuildArch: noarch
 
@@ -61,8 +67,12 @@ install -Dpm 0755 %name  %buildroot/%_bindir/%name
 %_datadir/icons/hicolor/*/apps/%{name}.*
 
 %changelog
+* Thu Dec 31 2026 Nikolay Strelkov <snk@altlinux.org> 3.3-alt3
+- Adjusted run-time dependencies - Gtk-3.0 typelib, librsvg.
+
 * Wed Mar 12 2025 Nikolay Strelkov <snk@altlinux.org> 3.3-alt2
 - Added support of Ayatana Indicators
 
 * Wed Mar 12 2025 Nikolay Strelkov <snk@altlinux.org> 3.3-alt1
 - Initial build for Sisyphus
+

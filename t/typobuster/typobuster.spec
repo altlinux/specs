@@ -2,19 +2,23 @@
 
 Name: typobuster
 Version: 1.0.0
-Release: alt2
+Release: alt3
 
-Summary: Lightweight editor with text transformations and auto-correction.
+Summary: Lightweight editor with text transformations and auto-correction
 License: GPL-3.0
 Group: Graphical desktop/Other
 URL: https://github.com/nwg-piotr/typobuster
 
 BuildRequires(pre): rpm-build-python3
+BuildRequires(pre): rpm-build-gir
+
 BuildRequires: python3-devel
 BuildRequires: python3-module-setuptools
 BuildRequires: python3-module-wheel
 
 Requires: typelib(Gspell)
+Requires: libgtksourceview4-gir
+Requires: librsvg
 
 BuildArch: noarch
 
@@ -50,8 +54,12 @@ install -Dm 644 *.svg -t %buildroot/%_pixmapsdir/
 %_pixmapsdir/*
 
 %changelog
+* Wed Dec 30 2026 Nikolay Strelkov <snk@altlinux.org> 1.0.0-alt3
+- Adjusted run-time dependencies - GtkSource-4 typelib, librsvg.
+
 * Fri Jun 27 2025 Nikolay Strelkov <snk@altlinux.org> 1.0.0-alt2
 - Applied repocop fix for freedesktop-desktop
 
 * Sun May 11 2025 Nikolay Strelkov <snk@altlinux.org> 1.0.0-alt1
 - Initial build for Sisyphus
+

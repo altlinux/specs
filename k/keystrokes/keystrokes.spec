@@ -4,7 +4,7 @@
 
 Name: keystrokes
 Version: 1.0.2
-Release: alt1
+Release: alt2
 
 Summary: Simple keystrokes on-screen display
 License: GPL-3.0-or-later
@@ -13,6 +13,7 @@ URL: https://github.com/hezral/keystrokes
 
 BuildRequires(pre): rpm-macros-meson
 BuildRequires(pre): rpm-build-python3
+BuildRequires(pre): rpm-build-gir
 
 BuildRequires: meson
 BuildRequires: python3-devel
@@ -22,7 +23,9 @@ BuildRequires: python3-module-wheel
 Requires: python3(gi)
 Requires: python3-module-xlib
 Requires: python3(pynput)
-Requires: libgranite-gir-devel
+Requires: libgranite-gir
+Requires: libhandy1-gir
+Requires: librsvg
 
 BuildArch: noarch
 
@@ -61,5 +64,9 @@ sed -i "s|Categories=.*|Categories=Accessibility;Utility;|" data/com.github.hezr
 %_datadir/com.github.hezral.keystrokes
 
 %changelog
+* Wed Dec 30 2026 Nikolay Strelkov <snk@altlinux.org> 1.0.2-alt2
+- Adjusted run-time dependencies - Handy-1 typelib, librsvg.
+
 * Sun Nov 02 2025 Nikolay Strelkov <snk@altlinux.org> 1.0.2-alt1
 - Initial build for Sisyphus
+

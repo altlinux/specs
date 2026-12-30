@@ -2,7 +2,7 @@
 
 Name: guake-indicator
 Version: 1.4.5
-Release: alt2
+Release: alt3
 
 Summary: Guake terminal app indicator
 License: GPL-2.0
@@ -12,6 +12,9 @@ Url: https://github.com/Ozzyboshi/guake-indicator
 Source: %name-%version.tar
 
 Patch: %name-%version-%release.patch
+
+BuildRequires(pre): rpm-build-python3
+BuildRequires(pre): rpm-build-gir
 
 BuildRequires: mate-common
 BuildRequires: pkgconfig(glib-2.0)
@@ -23,6 +26,8 @@ BuildRequires: pkgconfig(libxml-2.0)
 BuildRequires: pkgconfig(dbus-glib-1)
 
 Requires: guake
+Requires: libvte3-gir
+Requires: python3-module-pygobject3
 
 %description
 Guake indicator lets you send custom commands through the D-Bus System.
@@ -63,8 +68,12 @@ desktop-file-install --dir=%buildroot%_datadir/applications guake-indicator.desk
 %_pixmapsdir/%name/*
 
 %changelog
+* Wed Dec 30 2026 Nikolay Strelkov <snk@altlinux.org> 1.4.5-alt3
+- Adjusted run-time dependencies - Vte typelib, Cairo.
+
 * Fri Jun 27 2025 Nikolay Strelkov <snk@altlinux.org> 1.4.5-alt2
 - Applied repocop fix for freedesktop-desktop
 
 * Sat Mar 15 2025 Nikolay Strelkov <snk@altlinux.org> 1.4.5-alt1
 - Initial build for Sisyphus
+

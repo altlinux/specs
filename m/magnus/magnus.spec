@@ -2,7 +2,7 @@
 
 Name: magnus
 Version: 1.0.3
-Release: alt2
+Release: alt3
 
 Summary: Very simple screen magnifier
 License: MIT
@@ -12,11 +12,13 @@ URL: https://github.com/stuartlangridge/magnus
 BuildArch: noarch
 
 BuildRequires(pre): rpm-build-python3
+BuildRequires(pre): rpm-build-gir
 
 BuildRequires: python3-module-setuptools
 BuildRequires: python3-module-distutils-extra
 
 Requires: libkeybinder3-gir
+Requires: libgtk+3-gir
 
 Source: %name-%version.tar
 
@@ -51,8 +53,12 @@ rm -vrf %buildroot%python3_sitelibdir/__pycache__
 %_man1dir/%name.1*
 
 %changelog
+* Wed Dec 30 2026 Nikolay Strelkov <snk@altlinux.org> 1.0.3-alt3
+- Adjusted run-time dependencies - Gtk-3.0 typelib.
+
 * Wed Feb 19 2025 Nikolay Strelkov <snk@altlinux.org> 1.0.3-alt2
 - Moved to correct category - Accessibility (closes: #52616)
 
 * Sun Jan 19 2025 Nikolay Strelkov <snk@altlinux.org> 1.0.3-alt1
 - Initial build for Sisyphus
+

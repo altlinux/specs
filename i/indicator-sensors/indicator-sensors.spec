@@ -2,7 +2,7 @@
 
 Name: indicator-sensors
 Version: 1.4
-Release: alt3
+Release: alt4
 
 Summary: Hardware sensors indicator
 License: GPL-3.0
@@ -12,6 +12,9 @@ Url: https://github.com/alexmurray/indicator-sensors
 Source: %name-%version.tar
 
 Patch: %name-%version-%release.patch
+
+BuildRequires(pre): rpm-build-python3
+BuildRequires(pre): rpm-build-gir
 
 BuildRequires: gnome-common
 BuildRequires: intltool
@@ -25,6 +28,8 @@ BuildRequires: libsensors3-devel
 BuildRequires: pkgconfig(udisks2)
 BuildRequires: pkgconfig(libatasmart)
 BuildRequires: libxnvctrl-devel
+
+Requires: libpeas-gir
 
 %description
 Application indicator to display and monitor the readings
@@ -65,6 +70,9 @@ find %buildroot -name '*.a' -print -delete
 %_libdir/indicator-sensors/*
 
 %changelog
+* Wed Dec 30 2026 Nikolay Strelkov <snk@altlinux.org> 1.4-alt4
+- Adjusted run-time dependencies - Peas-1.0 typelib.
+
 * Tue Nov 18 2025 Nikolay Strelkov <snk@altlinux.org> 1.4-alt3
 - Fixed FTBFS.
 
@@ -73,3 +81,4 @@ find %buildroot -name '*.a' -print -delete
 
 * Wed Mar 12 2025 Nikolay Strelkov <snk@altlinux.org> 1.4-alt1
 - Initial build for Sisyphus
+

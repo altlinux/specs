@@ -4,7 +4,7 @@
 
 Name: setzer
 Version: 66
-Release: alt1
+Release: alt2
 
 Summary: simple yet full-featured LaTeX editor
 License: GPL-3.0-or-later
@@ -15,6 +15,7 @@ Source: %name-%version.tar
 
 BuildRequires(pre): rpm-build-python3
 BuildRequires(pre): rpm-macros-meson
+BuildRequires(pre): rpm-build-gir
 
 BuildRequires: meson
 BuildRequires: python3-devel
@@ -28,6 +29,7 @@ Requires: libpango-gir
 Requires: libpoppler-gir
 Requires: libwebkitgtk6.0-gir
 Requires: libportal-gir
+Requires: python3-module-pygobject3
 
 # need l3backend-xetex.def, l3backend-pdftex.def, l3backend-luatex.def
 Requires: texlive-dist
@@ -79,5 +81,9 @@ sed -i "s|Categories=.*|Categories=GNOME;GTK;Office;Publishing;|" data/org.cvfos
 %_datadir/mime/packages/%{appname}.mime.xml
 
 %changelog
+* Wed Dec 30 2026 Nikolay Strelkov <snk@altlinux.org> 66-alt2
+- Adjusted run-time dependencies - Cairo.
+
 * Wed Dec 24 2025 Nikolay Strelkov <snk@altlinux.org> 66-alt1
 - Initial build for Sisyphus
+

@@ -2,7 +2,7 @@
 
 Name: indicator-virtual-box
 Version: 1.0.74
-Release: alt1
+Release: alt2
 
 Summary: Application indicator for VirtualBox virtual machines
 License: GPL-3.0
@@ -10,11 +10,16 @@ Group: Graphical desktop/Other
 URL: https://launchpad.net/~thebernmeister/+archive/ubuntu/ppa
 
 BuildRequires(pre): rpm-build-python3
+BuildRequires(pre): rpm-build-gir
 
 Requires: virtualbox
 Requires: typelib(AyatanaAppIndicator3)
 Requires: wmctrl
 Requires: python3(notify2)
+Requires: libnotify-gir
+Requires: librsvg
+
+%filter_from_requires /^typelib(AppIndicator3)/d
 
 ExclusiveArch: x86_64
 
@@ -203,5 +208,9 @@ install -Dm 644 icons/mate/indicator-virtual-box.svg -t %buildroot/%_iconsdir/ma
 %_iconsdir/mate/*/*/indicator-virtual-box.svg
 
 %changelog
+* Wed Dec 30 2026 Nikolay Strelkov <snk@altlinux.org> 1.0.74-alt2
+- Adjusted run-time dependencies - Notify-0.7 typelib, librsvg.
+
 * Fri Oct 17 2025 Nikolay Strelkov <snk@altlinux.org> 1.0.74-alt1
 - Initial build for Sisyphus
+

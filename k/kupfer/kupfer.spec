@@ -2,7 +2,7 @@
 
 Name: kupfer
 Version: 329
-Release: alt1
+Release: alt2
 
 Summary: Smart and quick launcher
 License: GPL-3.0
@@ -10,6 +10,7 @@ Group: Graphical desktop/Other
 URL: https://github.com/kupferlauncher/kupfer
 
 BuildRequires(pre): rpm-build-python3
+BuildRequires(pre): rpm-build-gir
 
 BuildRequires: waf
 BuildRequires: intltool
@@ -29,6 +30,9 @@ Requires: typelib(Keybinder)
 Requires: typelib(Wnck)
 Requires: setproctitle
 Requires: typelib(AyatanaAppIndicator3)
+Requires: python3(cairo)
+Requires: python3-module-pygobject3
+Requires: gnome-terminal
 
 BuildArch: noarch
 
@@ -90,6 +94,9 @@ waf install --destdir=%{buildroot} --nopyc --nopyo
 %_datadir/help/sl/%name/*
 
 %changelog
+* Wed Dec 30 2026 Nikolay Strelkov <snk@altlinux.org> 329-alt2
+- Adjusted run-time dependencies - Cairo, gnome-terminal.
+
 * Thu Dec 04 2025 Nikolay Strelkov <snk@altlinux.org> 329-alt1
 - New version 329.
 
@@ -98,3 +105,4 @@ waf install --destdir=%{buildroot} --nopyc --nopyo
 
 * Sun Mar 09 2025 Nikolay Strelkov <snk@altlinux.org> 327-alt1
 - Initial build for Sisyphus
+

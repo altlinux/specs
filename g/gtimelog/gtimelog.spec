@@ -4,7 +4,7 @@
 
 Name: gtimelog
 Version: 0.12.0
-Release: alt1
+Release: alt2
 
 Summary: time logging application
 License: GPL-2.0-only
@@ -12,6 +12,7 @@ Group: Office
 URL: https://github.com/gtimelog/gtimelog
 
 BuildRequires(pre): rpm-build-python3
+BuildRequires(pre): rpm-build-gir
 
 BuildRequires: python3-devel
 BuildRequires: python3-module-setuptools
@@ -25,6 +26,8 @@ BuildRequires: python3(freezegun)
 
 Requires: libsoup3.0-gir
 Requires: libsecret-gir
+Requires: libgtk+3-gir
+Requires: librsvg
 
 BuildArch: noarch
 
@@ -71,5 +74,9 @@ install -Dpm 644 src/gtimelog/data/org.gtimelog.gschema.xml %buildroot%_datadir/
 %_datadir/glib-2.0/schemas/org.gtimelog.gschema.xml
 
 %changelog
+* Wed Dec 30 2026 Nikolay Strelkov <snk@altlinux.org> 0.12.0-alt2
+- Adjusted run-time dependencies - Gtk-3.0 typelib, librsvg.
+
 * Sat Dec 13 2025 Nikolay Strelkov <snk@altlinux.org> 0.12.0-alt1
 - Initial build for Sisyphus
+

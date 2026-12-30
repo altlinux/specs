@@ -6,7 +6,7 @@
 
 Name: python3-module-%pypi_name
 Version: 1.8.6
-Release: alt1
+Release: alt2
 
 Summary: simple and powerful dual-screen PDF reader
 License: GPL-2.0-or-later
@@ -14,11 +14,17 @@ Group: Office
 URL: https://github.com/Cimbali/pympress
 
 BuildRequires(pre): rpm-build-python3
+BuildRequires(pre): rpm-build-gir
 
-BuildRequires: python3-devel python3-module-setuptools python3-module-wheel
+BuildRequires: python3-devel
+BuildRequires: python3-module-setuptools
+BuildRequires: python3-module-wheel
 
 Requires: libpoppler-gir
 Requires: libgstreamer1.0-gir
+Requires: libgtk+3-gir
+Requires: python3-module-pygobject3
+Requires: librsvg
 
 BuildArch: noarch
 
@@ -63,5 +69,9 @@ It comes with many great features:
 %python3_sitelibdir/%{pyproject_distinfo %pypi_name}
 
 %changelog
+* Wed Dec 30 2026 Nikolay Strelkov <snk@altlinux.org> 1.8.6-alt2
+- Adjusted run-time dependencies - Gtk-3.0 typelib, Cairo, librsvg.
+
 * Sun Nov 30 2025 Nikolay Strelkov <snk@altlinux.org> 1.8.6-alt1
 - Initial build for Sisyphus
+
