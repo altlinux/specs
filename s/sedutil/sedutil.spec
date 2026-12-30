@@ -5,7 +5,7 @@
 
 Name: sedutil
 Version: 1.20.0
-Release: alt1
+Release: alt1.1
 Summary: DTA sedutil - Self-encrypting drive management software
 License: GPL-3.0-or-later
 Group: System/Kernel and hardware
@@ -67,5 +67,8 @@ sed -i 's/tarball/%version-%release/' linux/GitVersion.sh
 %_man8dir/sedutil-cli.8*
 
 %changelog
+* Sun Dec 27 2026 Daniel Zagaynov <kotopesutility@altlinux.org> 1.20.0-alt1.1
+- NMU: fix FTBFS with automake 1.20
+
 * Sat Aug 03 2024 Vitaly Chikunov <vt@altlinux.org> 1.20.0-alt1
 - First import 1.20.0-4-g3ddb986 (2024-02-10).
