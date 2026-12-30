@@ -4,7 +4,7 @@
 
 Name: quickbib
 Version: 0.9.9
-Release: alt1
+Release: alt2
 
 Summary: Get BibTeX from a DOI - fast
 License: GPL-3.0-or-later
@@ -21,6 +21,8 @@ BuildRequires: meson
 
 %filter_from_requires /python3(usr.src.tmp.quickbib-buildroot.usr.share.quickbib.quickbib.app_info)/d
 %filter_from_requires /python3(usr.src.tmp.quickbib-buildroot.usr.share.quickbib.quickbib.main_window)/d
+
+Requires: fonts-ttf-google-noto-emoji
 
 BuildArch: noarch
 
@@ -67,6 +69,9 @@ sed -i "s|assets/icon/scalable/|%_iconsdir/hicolor/scalable/apps/|" README.md
 %_datadir/metainfo/*.metainfo.xml
 
 %changelog
+* Wed Dec 30 2026 Nikolay Strelkov <snk@altlinux.org> 0.9.9-alt2
+- Added fonts-ttf-google-noto-emoji to Requires for nice buttons.
+
 * Sat Nov 14 2026 Nikolay Strelkov <snk@altlinux.org> 0.9.9-alt1
 - New version 0.9.9.
 
