@@ -5,8 +5,8 @@
 %def_with check
 
 Name: python3-module-%pypi_name
-Version: 1.10.10
-Release: alt1.1
+Version: 1.10.11
+Release: alt1
 Summary: Convert WSGI app from/to ASGI app
 License: Apache-2.0
 Group: Development/Python
@@ -15,15 +15,13 @@ Vcs: https://github.com/abersheeran/a2wsgi
 BuildArch: noarch
 Source0: %name-%version.tar
 Patch0: %name-%version-alt.patch
-
-BuildRequires(pre): rpm-build-python3
-BuildRequires: python3-module-pdm-backend
-
-%if_with check
-BuildRequires: python3-module-pytest-asyncio
-BuildRequires: python3-module-httpx
-BuildRequires: python3-module-starlette
-%endif
+%pyproject_configure_without_autodiscovery
+# not packaged
+%pyproject_configure_with_check_filter baize
+%pyproject_configure_with_check_deps pdm test
+%pyproject_configure_with_check_deps pdm dev
+%pyproject_configure_pypi_package
+BuildRequires(pre): rpm-build-pyproject >= 0.3.0
 
 %description
 %summary
@@ -31,6 +29,7 @@ BuildRequires: python3-module-starlette
 %prep
 %setup
 %autopatch -p1
+%pyproject_setup_deps
 
 %build
 %pyproject_build
@@ -46,8 +45,8 @@ BuildRequires: python3-module-starlette
 %python3_sitelibdir/%{pyproject_distinfo %pypi_name}/
 
 %changelog
-* Wed Mar 25 2026 Grigory Ustinov <grenka@altlinux.org> 1.10.10-alt1.1
-- Demodernized packaging.
+* Wed Dec 30 2026 Stanislav Levin <slev@altlinux.org> 1.10.11-alt1
+- 1.10.10 -> 1.10.11
 
 * Fri Jul 04 2025 Stanislav Levin <slev@altlinux.org> 1.10.10-alt1
 - 1.10.7 -> 1.10.10.
