@@ -2,7 +2,7 @@
 %define _unpackaged_files_terminate_build 1
 
 Name: soundconverter
-Version: 4.1.3
+Version: 4.2.2
 Release: alt1
 
 Summary: A simple sound converter application for GNOME
@@ -16,7 +16,8 @@ Patch: %name-%version-%release.patch
 
 BuildArch: noarch
 
-BuildRequires(pre): rpm-macros-python3
+BuildRequires(pre): rpm-macros-meson
+BuildRequires: meson
 BuildRequires: rpm-build-python3
 BuildRequires: rpm-build-gir
 BuildRequires: intltool
@@ -40,46 +41,32 @@ It reads and writes anything the GStreamer library can.
 %setup
 %patch -p1
 
-sed -i 's|@PYTHON_MODULE@|%python3_sitelibdir/%name|' bin/soundconverter
-
 %build
-%pyproject_build
+%meson
+%meson_build
 
 %install
-%pyproject_install
-
-desktop-file-install --dir %buildroot%_desktopdir \
-	--add-category=Audio \
-	--add-category=AudioVideoEditing \
-	build/share/applications/%name.desktop
-
-# install locale
-mkdir -p %buildroot%_datadir/locale
-cp -a build/mo/* %buildroot%_datadir/locale
+%meson_install
 %find_lang %name
 
 # remove unidentified locale
 rm -r %buildroot%_datadir/locale/sr@Latn/
 
-# Cleanup docdir
-rm -r %buildroot%_datadir/doc/%name
-
-# cleanup compiled schemas
-rm %buildroot%_datadir/glib-2.0/schemas/gschemas.compiled
-
 %files -f %name.lang
 %doc AUTHORS README.md
 %_bindir/%name
 %python3_sitelibdir/%name
-%python3_sitelibdir/%name-%version.dist-info
 %_datadir/%name
 %_datadir/metainfo/%name.appdata.xml
 %_datadir/glib-2.0/schemas/*
-%_pixmapsdir/*
 %_desktopdir/%name.desktop
 %_iconsdir/hicolor/scalable/apps/*.svg
+%_iconsdir/hicolor/*/apps/*.png
 
 %changelog
+* Wed Dec 30 2026 Anton Midyukov <antohami@altlinux.org> 4.2.2-alt1
+- New version 4.2.2.
+
 * Fri Feb 27 2026 Anton Midyukov <antohami@altlinux.org> 4.1.3-alt1
 - New version 4.1.3.
 
