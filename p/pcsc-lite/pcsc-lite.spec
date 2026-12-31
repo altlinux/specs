@@ -4,7 +4,7 @@
 %def_enable systemd
 
 Name: pcsc-lite
-Version: 2.5.5
+Version: 2.5.6
 Release: alt1
 
 Summary: PC/SC Lite smart card framework and applications
@@ -172,6 +172,9 @@ fi
 %endif
 
 %changelog
+* Thu Dec 31 2026 Andrey Cherepanov <cas@altlinux.org> 2.5.6-alt1
+- New version.
+
 * Wed Dec 09 2026 Andrey Cherepanov <cas@altlinux.org> 2.5.5-alt1
 - New version.
 
