@@ -4,12 +4,13 @@
 
 Name: hermes-agent
 Epoch: 1
-Version: 1.0.6
-Release: alt3
+Version: 1.1.2
+Release: alt1
 
 Summary: Locally-run AI agent with tool use, web browsing, and automation
 Group: Development/Other
-License: MIT
+# noVNC: MPL-2.0, fonts: OFL-1.1, codicons: CC-BY-4.0
+License: MIT AND MPL-2.0 AND OFL-1.1 AND CC-BY-4.0
 Url: https://github.com/NousResearch/hermes-agent
 Vcs: https://github.com/NousResearch/hermes-agent.git
 
@@ -23,20 +24,21 @@ Patch2: hermes-agent-system-tools.patch
 Patch3: hermes-agent-no-own-code-installs.patch
 Patch4: hermes-agent-no-self-update.patch
 Patch5: hermes-agent-alt-packages.patch
+Patch6: hermes-agent-node-websocket.patch
+Patch7: hermes-agent-shiki.patch
 
 BuildArch: noarch
 
 BuildRequires(pre): rpm-macros-pyproject rpm-macros-nodejs
 BuildRequires: rpm-build-pyproject
 BuildRequires: python3-module-setuptools python3-module-wheel
-# the dashboard (web/) is built with the vendored node_modules and the
+# the dashboard, Webapp and TUI are built with the vendored node_modules and the
 # native bundler and CSS modules built from source in ALT
 BuildRequires: /usr/bin/node /usr/bin/rolldown /usr/bin/esbuild
 BuildRequires: node-lightningcss node-tailwindcss-oxide
 
-# requires-python of the application and of its package manager (pm/)
+# the lower bound of the application's package manager (pm/)
 Requires: python3 >= 3.14
-Requires: python3 < 3.15
 # tools upstream downloads on the first start
 Requires: /usr/bin/ffmpeg
 Requires: /usr/bin/node
@@ -47,8 +49,8 @@ Requires: /usr/bin/uv
 # most modules are imported inside functions, where python3.req does not look:
 # take the dependencies from the upstream metadata
 # not in Sisyphus
-%add_pyproject_deps_runtime_filter '^browser-harness$' '^firecrawl-anydoc$' '^resvg-py$'
-# optional: too old in Sisyphus (needs >= 0.11), not built for i586
+%add_pyproject_deps_runtime_filter '^browser-harness$' '^firecrawl-anydoc$' '^quickjs-ng$' '^resvg-py$'
+# optional: too old in Sisyphus (needs >= 1.0), not built for i586
 %add_pyproject_deps_runtime_filter '^nemo-relay$' '^pillow-heif$'
 # the C part of ruamel.yaml, packaged as ruamel-yaml.clib
 %add_pyproject_deps_runtime_filter '^ruamel-yaml-clib$'
@@ -76,6 +78,8 @@ use, web browsing, automation, voice, messaging, and many integrations.
 %patch3 -p1
 %patch4 -p1
 %patch5 -p1
+%patch6 -p1
+%patch7 -p1
 
 # Bump pyproject version to match git tag (upstream forgets to sync)
 sed -i 's/^version = ".*"/version = "%version"/' pyproject.toml
@@ -85,14 +89,20 @@ sed -i 's/ - / - /g; s/—/-/g' pyproject.toml
 export HERMES_NIX_BUILD=1
 %pyproject_deps_resync_metadata
 
-# Remove the TUI and the WhatsApp bridge (not built here)
-rm -rv ui-tui scripts/whatsapp-bridge
+rm -r scripts/whatsapp-bridge
 
-# the links of the web/ project are kept inside the vendored node_modules
-mv node_modules/.web-node_modules web/node_modules
-# web/ typechecks the sources of apps/shared (vitest, typescript, @types/node),
-# whose own packages are not installed: let them resolve the web/ ones
-ln -s ../../web/node_modules apps/shared/node_modules
+# Restore the pnpm workspace links saved by the postinstall hook.
+for project in web ui-tui ui-tui/packages/* apps/desktop apps/shared; do
+    mv "node_modules/.projects/$project/node_modules" "$project/"
+done
+ln -s ../../../node_modules/.pnpm/node_modules/shiki apps/desktop/node_modules/shiki
+# esbuild's JS loader resolves the host-specific optional package. rpmgs
+# stripped its executable, and the build CPU can differ from the vendor CPU.
+for parent in node_modules/.pnpm/esbuild@*/node_modules; do
+    bin="$parent/@esbuild/linux-$(node -p process.arch)/bin"
+    mkdir -p "$bin"
+    ln -s /usr/bin/esbuild "$bin/esbuild"
+done
 # Use the source-built native Node modules supplied by ALT. Replace the whole
 # module, including its JavaScript loader, to keep the native ABI consistent.
 for parent in node_modules/.pnpm/*/node_modules node_modules; do
@@ -119,11 +129,23 @@ sed -i 's|^\( *\)loadErrors.push(new Error(`Unsupported architecture on Linux: $
 # upstream setup.py blocks wheel builds unless this flag is set
 export HERMES_NIX_BUILD=1
 %pyproject_build
-# the dashboard: hermes_cli/web_dist
-export ESBUILD_BINARY_PATH=/usr/bin/esbuild
-# the build script re-runs node with a 4 GB heap a 32-bit process cannot reserve
-[ "$(getconf LONG_BIT)" = 64 ] || export HERMES_WEB_BUILD_MAX_OLD_SPACE_SIZE=1536
+# Keep the renderer and its native worker pool within a 32-bit address space.
+if [ "$(getconf LONG_BIT)" = 32 ]; then
+    export NODE_OPTIONS=--max-old-space-size=1536 RAYON_NUM_THREADS=1
+fi
 node scripts/build/web.mjs
+node scripts/build/tui.mjs --source "$PWD" --out "$PWD/.build/tui"
+mv .build/tui/dist hermes_cli/tui_dist
+mv .build/tui/package.json hermes_cli/tui_dist/
+node scripts/build/webapp.mjs --source "$PWD" --out "$PWD/apps/desktop/dist-webapp"
+
+# Parse every emitted script as ESM, irrespective of the nearest package.json.
+find hermes_cli/web_dist hermes_cli/tui_dist apps/desktop/dist-webapp -type f -name '*.js' -exec sh -ec '
+    for file do
+        cp "$file" .build/check.mjs
+        node --check .build/check.mjs || { echo "Invalid JavaScript in $file" >&2; exit 1; }
+    done
+' sh {} +
 
 %install
 %pyproject_install
@@ -154,8 +176,18 @@ EOF
 echo alt > %buildroot%_datadir/%name/.install_method
 # the wheel does not ship runtime data; installed code resolves these dirs next to its modules
 cp -a locales skills optional-skills plugin-catalog %buildroot%_datadir/%name/
-# the built dashboard is not package data of the wheel
-cp -a hermes_cli/web_dist %buildroot%_datadir/%name/hermes_cli/
+# The three frontend bundles are built after the wheel.
+mkdir -p %buildroot%_datadir/%name/apps/desktop
+cp -a apps/desktop/dist-webapp %buildroot%_datadir/%name/apps/desktop/
+cp -a hermes_cli/tui_dist hermes_cli/web_dist %buildroot%_datadir/%name/hermes_cli/
+# receipts of the build scripts record the build CPU: the package is noarch
+rm -v %buildroot%_datadir/%name/{apps/desktop/dist-webapp,hermes_cli/tui_dist,hermes_cli/web_dist}/hermes-build.json
+# licenses of the components bundled into Webapp (the fonts have theirs)
+licenses=%buildroot%_datadir/%name/apps/desktop/dist-webapp/licenses
+mkdir -p $licenses/novnc $licenses/codicons
+novnc=$(echo node_modules/.pnpm/@novnc+novnc@*/node_modules/@novnc/novnc)
+install -m 0644 $novnc/LICENSE.txt $novnc/docs/LICENSE.MPL-2.0 $licenses/novnc/
+install -m 0644 node_modules/.pnpm/@vscode+codicons@*/node_modules/@vscode/codicons/LICENSE $licenses/codicons/
 install -m 0644 uv.lock %buildroot%_datadir/%name/uv.lock
 
 # entry point scripts use the private module directory
@@ -166,6 +198,7 @@ import os
 import sys
 sys.path.insert(0, "%_datadir/%name")
 os.environ["PYTHONPATH"] = os.pathsep.join(filter(None, ("%_datadir/%name", os.environ.get("PYTHONPATH", ""))))
+os.environ.setdefault("HERMES_WEBAPP_DIST", "%_datadir/%name/apps/desktop/dist-webapp")
 from ${s#*:} import main
 sys.exit(main())
 EOF
@@ -179,6 +212,14 @@ done
 %_datadir/%name/
 
 %changelog
+* Wed Dec 30 2026 Vitaly Lipatov <lav@altlinux.ru> 1:1.1.2-alt1
+- new version 1.1.2
+- fix dashboard JavaScript with Vite 8.4.1 (closes: #62189)
+- build and install the Webapp renderer (closes: #62187)
+- bundle the terminal UI for system Node.js (closes: #62191)
+- drop the upper bound of the python3 version
+- list the licenses of the bundled Webapp components
+
 * Fri Dec 25 2026 Vitaly Lipatov <lav@altlinux.ru> 1:1.0.6-alt3
 - allow the downloads needed by the features the user turns on:
   language servers, speech models, Python and npm tools
