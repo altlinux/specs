@@ -1,5 +1,5 @@
 Name: mostik
-Version: 0.11.0
+Version: 0.12.5
 Release: alt1
 
 Summary: Unofficial desktop client for Yandex Telemost
@@ -67,6 +67,9 @@ EOF_DESKTOP
 %_datadir/licenses/mostik/LICENSE
 
 %changelog
+* Thu Dec 31 2026 Vitaly Lipatov <lav@altlinux.ru> 0.12.5-alt1
+- new version 0.12.5
+
 * Thu Dec 24 2026 Vitaly Lipatov <lav@altlinux.ru> 0.11.0-alt1
 - new version (0.11.0) with rpmrb script
 - build with system wasm-bindgen 0.2.128.
