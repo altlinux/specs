@@ -3,7 +3,7 @@
 %set_verify_elf_method strict,lint=relaxed,lfs=relaxed
 
 Name:    rustic
-Version: 0.12.0
+Version: 0.12.1
 Release: alt1
 
 Summary: rustic - fast, encrypted, deduplicated backups powered by pure Rust
@@ -95,6 +95,9 @@ diff -qr --exclude=target . ../x
 %_datadir/fish/vendor_completions.d/%name.fish
 
 %changelog
+* Wed Dec 30 2026 Mikhail Gordeev <obirvalger@altlinux.org> 0.12.1-alt1
+- new version 0.12.1
+
 * Wed Nov 18 2026 Mikhail Gordeev <obirvalger@altlinux.org> 0.12.0-alt1
 - new version 0.12.0
 
