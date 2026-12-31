@@ -1,5 +1,5 @@
 Name: nim-cbor-serialization
-Version: 0.3.0
+Version: 0.4.2
 Release: alt1
 
 Summary: Flexible CBOR serialization not relying on run-time type information
@@ -8,9 +8,7 @@ License: Apache-2.0
 Group: Development/Other
 URL: https://github.com/vacp2p/nim-cbor-serialization
 
-# Locked upstream revision from nim-sds 0.4.0 nimble.lock.
-%define commit 1664160e04d153573373afddc552b9cbf6fbe4dc
-# Source-url: https://github.com/vacp2p/nim-cbor-serialization/archive/%commit.tar.gz
+# Source-url: https://github.com/vacp2p/nim-cbor-serialization/archive/refs/tags/v%version.tar.gz
 Source: %name-%version.tar
 Source1: nim_cbor_serialization_smoke.nim
 
@@ -22,6 +20,7 @@ BuildRequires: nim-faststreams
 BuildRequires: nim-serialization
 BuildRequires: nim-stew
 BuildRequires: nim-results
+BuildRequires: nim-npeg
 
 %description
 Flexible CBOR serialization not relying on run-time type information
@@ -43,6 +42,8 @@ ln -s %_target_libdir_noarch/nim/lib/cbor_serialization %buildroot%_datadir/nimb
 mkdir -p build
 nim c --path:%_datadir/nimble --skipUserCfg --skipParentCfg --skipProjCfg --path:. \
     --nimcache:build/nimcache --out:build/smoke -r %SOURCE1
+nim c --path:%_datadir/nimble --skipUserCfg --skipParentCfg --skipProjCfg --path:. \
+    --nimcache:build/testcache --out:build/test_all -r tests/test_all.nim
 
 %files
 %dir %_target_libdir_noarch/nim
@@ -56,6 +57,10 @@ nim c --path:%_datadir/nimble --skipUserCfg --skipParentCfg --skipProjCfg --path
 %_datadir/nimble/cbor_serialization
 
 %changelog
+* Thu Dec 31 2026 Vitaly Lipatov <lav@altlinux.ru> 0.4.2-alt1
+- new version 0.4.2
+- add BuildRequires: nim-npeg for the upstream test suite.
+
 * Fri Dec 11 2026 Vitaly Lipatov <lav@altlinux.ru> 0.3.0-alt1
 - initial build for ALT Sisyphus.
 
