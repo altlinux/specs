@@ -3,7 +3,7 @@
 %define mod_name etebase_server
 
 Name: etebase-server
-Version: 0.15.4
+Version: 0.15.5
 Release: alt1
 
 Summary: Etebase (EteSync 2.0) server
@@ -46,7 +46,7 @@ BuildRequires: python3-module-httpx
 Requires: python3-module-django-dbbackend-sqlite3
 
 # optional LDAP authentication backend, enabled in the [ldap] config section
-%add_python3_req_skip ldap
+%add_python3_req_skip ldap ldap.filter
 
 %description
 An Etebase (EteSync 2.0) server so you can run your own.
@@ -114,6 +114,10 @@ PYTHONPATH=%buildroot%python3_sitelibdir %__python3 %SOURCE3
 %python3_sitelibdir/%{pyproject_distinfo %mod_name}/
 
 %changelog
+* Wed Dec 30 2026 Vitaly Lipatov <lav@altlinux.ru> 0.15.5-alt1
+- new version 0.15.5
+- keep the LDAP backend optional after the new ldap.filter import
+
 * Thu Dec 24 2026 Vitaly Lipatov <lav@altlinux.ru> 0.15.4-alt1
 - new version 0.15.4
 - add condstop to the SysV init script for preun_service
