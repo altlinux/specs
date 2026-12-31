@@ -1,8 +1,8 @@
 %define _unpackaged_files_terminate_build 1
 
 Name: screen-orientation-manager
-Version: 1.5.4
-Release: alt2
+Version: 1.6.0
+Release: alt1
 
 Summary: Touchscreen Orientation Manager for touchscreen tablets (e.g. Surface RT/Touch screen ARM Chromebooks) running GNU/Linux with X11
 License: GPL-3.0-or-later
@@ -74,6 +74,9 @@ sed -i "s|Categories=.*|Categories=GTK;Settings;HardwareSettings;|" io.github.ar
 %_datadir/screen-orientation-manager/rotation-scripts/r.sh
 
 %changelog
+* Thu Dec 31 2026 Nikolay Strelkov <snk@altlinux.org> 1.6.0-alt1
+- New version 1.6.0.
+
 * Thu Dec 31 2026 Nikolay Strelkov <snk@altlinux.org> 1.5.4-alt2
 - Added librsvg to Requires to get SVG icons back.
 
