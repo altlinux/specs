@@ -10,8 +10,8 @@
 %endif
 
 Name: frei0r-plugins
-Version: 3.7.1
-Release: alt2
+Version: 3.10.0
+Release: alt1
 
 Summary: A free software collection of video effect plugins
 License: GPL-2.0-or-later
@@ -98,6 +98,13 @@ sed -i 's/defined(__SSE4_1__)/0/' src/filter/tint0r/tint0r.c
 %endif
 
 %changelog
+* Thu Dec 31 2026 Ajrat Makhmutov <rauty@altlinux.org> 3.10.0-alt1
+- New version.
+- Fix alpha masking in c0rners by treating zero source x coordinates
+  as background in both the color and alpha maps.
+- Fix gradient rounding in alphagrad on i586 by rounding intermediate
+  x87 results to single precision before converting alpha to a byte.
+
 * Wed Nov 18 2026 Ajrat Makhmutov <rauty@altlinux.org> 3.7.1-alt2
 - Fix FTBFS with libopencv 5.1: explicitly include the xobjdetect header
   in facebl0r and facedetect, retaining compatibility with OpenCV 4.
