@@ -1,5 +1,5 @@
 Name: xray-core
-Version: 26.12.22
+Version: 26.12.31
 Release: alt1
 
 Summary: Project X
@@ -63,6 +63,9 @@ go build -o xray -trimpath -ldflags "-X github.com/xtls/xray-core/core.build=v%v
 %_unitdir/xray@.service
 
 %changelog
+* Thu Dec 31 2026 Nazarov Denis <nenderus@altlinux.org> 26.12.31-alt1
+- New version 26.12.31.
+
 * Tue Dec 22 2026 Nazarov Denis <nenderus@altlinux.org> 26.12.22-alt1
 - New version 26.12.22.
 - Updated GeoIP and Domain lists.
