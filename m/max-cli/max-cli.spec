@@ -3,7 +3,7 @@
 %define pname @wirecat/max-cli
 
 Name: max-cli
-Version: 0.135.3
+Version: 0.135.5
 Release: alt1
 
 Summary: Command-line client for MAX Messenger and its Bot API
@@ -99,5 +99,8 @@ db.close();
 %nodejs_sitelib/%pname
 
 %changelog
+* Thu Dec 31 2026 Ajrat Makhmutov <rauty@altlinux.org> 0.135.5-alt1
+- updated from 0.135.3 to 0.135.5
+
 * Mon Dec 21 2026 Ajrat Makhmutov <rauty@altlinux.org> 0.135.3-alt1
 - Initial build for Sisyphus.
