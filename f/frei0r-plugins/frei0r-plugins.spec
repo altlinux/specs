@@ -11,7 +11,7 @@
 
 Name: frei0r-plugins
 Version: 3.10.0
-Release: alt1
+Release: alt2
 
 Summary: A free software collection of video effect plugins
 License: GPL-2.0-or-later
@@ -98,6 +98,10 @@ sed -i 's/defined(__SSE4_1__)/0/' src/filter/tint0r/tint0r.c
 %endif
 
 %changelog
+* Thu Dec 31 2026 Ajrat Makhmutov <rauty@altlinux.org> 3.10.0-alt2
+- Fix FTBFS with GCC 13 on i586 by rounding the lenscorrection
+  radial multiplier to double before computing pixel coordinates.
+
 * Thu Dec 31 2026 Ajrat Makhmutov <rauty@altlinux.org> 3.10.0-alt1
 - New version.
 - Fix alpha masking in c0rners by treating zero source x coordinates
