@@ -1,7 +1,7 @@
 %define _unpackaged_files_terminate_build 1
 
 Name: fastfetch
-Version: 2.73.1
+Version: 2.74.0
 Release: alt1
 
 Summary: Like neofetch, but much faster because written in c
@@ -95,6 +95,9 @@ BuildArch: noarch
 %_datadir/zsh/site-functions/_fastfetch
 
 %changelog
+* Thu Dec 31 2026 Aleksandr Shamaraev <shad@altlinux.org> 2.74.0-alt1
+- 2.73.1 -> 2.74.0
+
 * Sun Dec 20 2026 Aleksandr Shamaraev <shad@altlinux.org> 2.73.1-alt1
 - 2.73.0 -> 2.73.1
 
