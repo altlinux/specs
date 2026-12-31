@@ -1,7 +1,7 @@
 %define soversion 5
 Name: libgeotiff
-Version: 1.7.4
-Release: alt3
+Version: 1.7.5
+Release: alt1
 
 Summary: Library for reading and writing GeoTIFF information tags.
 License: ALT-Public-Domain and X11
@@ -9,12 +9,6 @@ Group: System/Libraries
 Url: https://github.com/OSGeo/libgeotiff
 
 Source: %name-%version.tar
-# upstream fix: testlistgeo robust to PROJ 9.8 changes
-Patch0: %name-1.7.4-testlistgeo-proj9.8.patch
-# https://github.com/OSGeo/libgeotiff/commit/b17d8ca540344d945d320f31f2da56a12bc492e3
-Patch1: %name-1.7.4-CVE-2026-161337.patch
-# upstream fix: accept both names for EPSG datum 6742
-Patch2: %name-1.7.4-testlistgeo-proj9.9.1.patch
 
 %def_disable static
 %def_disable data
@@ -77,9 +71,6 @@ This package contains CSV data files derived from the EPSG Tables.
 
 %prep
 %setup -q
-%patch0 -p1
-%patch1 -p1
-%patch2 -p1
 
 %build
 pushd libgeotiff
@@ -147,6 +138,9 @@ install -p -m 644 geotiff.pc %buildroot%_pkgconfigdir/
 %endif
 
 %changelog
+* Thu Dec 31 2026 Anton Farygin <rider@altlinux.org> 1.7.5-alt1
+- 1.7.4 -> 1.7.5
+
 * Tue Dec 29 2026 Anton Farygin <rider@altlinux.org> 1.7.4-alt3
 - fixed heap buffer overflow in GTIFKeySet() (Fixes: CVE-2026-161337)
 - fixed testlistgeo with PROJ 9.9.1
