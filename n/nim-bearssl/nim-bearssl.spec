@@ -1,6 +1,6 @@
 Name: nim-bearssl
-Version: 0.2.13
-Release: alt2
+Version: 0.3.1
+Release: alt1
 
 Summary: BearSSL wrapper
 
@@ -8,9 +8,7 @@ License: MIT OR Apache-2.0
 Group: Development/Other
 URL: https://github.com/status-im/nim-bearssl
 
-# Locked upstream revision from nim-sds 0.4.0 nimble.lock.
-%define commit b6c9a38964a574f6bc51f69efaf8fb2fedea905e
-# Source-url: https://github.com/status-im/nim-bearssl/archive/%commit.tar.gz
+# Source-url: https://github.com/status-im/nim-bearssl/archive/refs/tags/v%version.tar.gz
 Source: %name-%version.tar
 Source1: nim_bearssl_smoke.nim
 Source2: bearssl_system_probe.nim
@@ -35,13 +33,13 @@ BearSSL wrapper
 %prep
 %setup
 %patch1 -p1
-rm -rf bearssl/csources
+rm -rf bearssl/csources bearssl/csources.patch bearssl/abi/csources_patch.nims
 
 %install
 install -d %buildroot%_target_libdir_noarch/nim/lib
 cp -a bearssl.nim %buildroot%_target_libdir_noarch/nim/lib/
 cp -a bearssl %buildroot%_target_libdir_noarch/nim/lib/
-find %buildroot%_target_libdir_noarch/nim/lib/bearssl/abi -type f -name '*.c' ! -name pem_compat.c -delete
+find %buildroot%_target_libdir_noarch/nim/lib/bearssl/abi -type f -name '*.c' -delete
 
 # Expose a third-party search path: pkg/ imports exclude Nim standard-library paths.
 install -d %buildroot%_datadir/nimble
@@ -77,6 +75,10 @@ done
 
 
 %changelog
+* Thu Dec 31 2026 Vitaly Lipatov <lav@altlinux.ru> 0.3.1-alt1
+- new version 0.3.1
+- refresh the system BearSSL patch for the new bindings.
+
 * Thu Dec 17 2026 Vitaly Lipatov <lav@altlinux.ru> 0.2.13-alt2
 - new version 0.2.13
 - use system BearSSL; drop BuildRequires: bearssl-source.
