@@ -2,7 +2,7 @@
 
 Name: udisks-indicator
 Version: 2.0
-Release: alt2
+Release: alt3
 
 Summary: Udisks Indicator to show disk usage
 License: MIT
@@ -10,16 +10,22 @@ Group: System/Kernel and hardware
 URL: https://github.com/SergKolo/udisks-indicator
 
 BuildRequires(pre): rpm-build-python3
+
 BuildRequires: python3-devel
 
 Requires: typelib(AyatanaAppIndicator3)
 Requires: typelib(Notify)
+Requires: typelib(GdkPixbuf)
 Requires: /usr/bin/gnome-disks
+Requires: librsvg
+
+%filter_from_requires /^python3(gi.repository.GdkPixbuf)/d
 
 BuildArch: noarch
 
 Source: %name-%version.tar
 
+# sync with files-indicator
 Patch: %name-%version-%release.patch
 
 %description
@@ -60,6 +66,9 @@ cp -pv udisks-indicator.desktop %{buildroot}%{_desktopdir}/
 %_desktopdir/%{name}.desktop
 
 %changelog
+* Thu Dec 31 2026 Nikolay Strelkov <snk@altlinux.org> 2.0-alt3
+- Added librsvg to Requires, patched sources to get SVG icons back.
+
 * Fri Jun 27 2025 Nikolay Strelkov <snk@altlinux.org> 2.0-alt2
 - Applied repocop fix for freedesktop-categories
 

@@ -2,7 +2,7 @@
 
 Name: angrysearch
 Version: 1.0.4
-Release: alt1
+Release: alt2
 
 Summary: Linux file search, instant results as you type
 License: GPL-2.0-only
@@ -14,6 +14,8 @@ BuildRequires(pre): rpm-build-python3
 BuildRequires: python3-devel
 BuildRequires: python3-module-setuptools
 BuildRequires: python3-module-wheel
+
+Requires: /usr/bin/xdg-mime
 
 BuildArch: noarch
 
@@ -64,5 +66,8 @@ mv -v %buildroot%python3_sitelibdir/usr/share/pixmaps/angrysearch.svg %buildroot
 %_iconsdir/hicolor/scalable/apps/angrysearch.svg
 
 %changelog
+* Thu Dec 31 2026 Nikolay Strelkov <snk@altlinux.org> 1.0.4-alt2
+- Added missed /usr/bin/xdg-mime to Requires.
+
 * Sat Dec 06 2025 Nikolay Strelkov <snk@altlinux.org> 1.0.4-alt1
 - Initial build for Sisyphus

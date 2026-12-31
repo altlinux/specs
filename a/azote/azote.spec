@@ -2,7 +2,7 @@
 
 Name: azote
 Version: 1.16.0
-Release: alt2
+Release: alt3
 
 Summary: Wallpaper manager for wlroots-based compositors and some other WMs
 License: GPL-3.0 and BSD-1-Clause
@@ -10,20 +10,24 @@ Group: Graphical desktop/Other
 URL: https://github.com/nwg-piotr/azote
 
 BuildRequires(pre): rpm-build-python3
+
 BuildRequires: python3-devel
 BuildRequires: python3-module-setuptools
 BuildRequires: python3-module-wheel
 
 %add_python3_req_skip gi.repository.GdkPixbuf
 %filter_from_requires /^typelib(AppIndicator3)/d
+
 Requires: typelib(AyatanaAppIndicator3)
 Requires: python3(send2trash)
 Requires: python3(yaml)
+
 # for x11
 Requires: python3(Xlib)
 Requires: feh
 Requires: maim
 Requires: slop
+
 # for sway
 Requires: wlr-randr
 
@@ -31,6 +35,8 @@ Requires: wlr-randr
 Requires: grim
 Requires: slurp
 %endif
+
+Requires: python3-module-pygobject3
 
 BuildArch: noarch
 
@@ -70,6 +76,9 @@ install -Dm 644 -t %{buildroot}/%_desktopdir/ dist/%{name}.desktop
 %python3_sitelibdir/%{pyproject_distinfo %name}
 
 %changelog
+* Thu Dec 31 2026 Nikolay Strelkov <snk@altlinux.org> 1.16.0-alt3
+- Adjusted run-time dependencies - Cairo.
+
 * Fri Jun 27 2025 Nikolay Strelkov <snk@altlinux.org> 1.16.0-alt2
 - Applied repocop fix for freedesktop-desktop
 

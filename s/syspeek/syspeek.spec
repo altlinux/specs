@@ -2,7 +2,7 @@
 
 Name: syspeek
 Version: 0.5.1
-Release: alt2
+Release: alt3
 
 Summary: System monitor indicator
 License: GPL-3.0
@@ -10,11 +10,13 @@ Group: Graphical desktop/Other
 URL: https://github.com/vicox/syspeek
 
 BuildRequires(pre): rpm-build-python3
+
 BuildRequires: python3-devel
 BuildRequires: python3-module-setuptools
 BuildRequires: python3-module-wheel
 
 Requires: typelib(AyatanaAppIndicator3)
+Requires: librsvg
 
 BuildArch: noarch
 
@@ -55,6 +57,9 @@ chmod a+x %buildroot/usr/bin/syspeek
 %_iconsdir/hicolor/*/*/*
 
 %changelog
+* Thu Dec 31 2026 Nikolay Strelkov <snk@altlinux.org> 0.5.1-alt3
+- Added librsvg to Requires to get SVG icons back.
+
 * Fri Jun 27 2025 Nikolay Strelkov <snk@altlinux.org> 0.5.1-alt2
 - Applied repocop fixes for freedesktop-desktop, freedesktop-categories
 

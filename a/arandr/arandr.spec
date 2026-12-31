@@ -1,6 +1,6 @@
 Name: arandr
 Version: 0.1.11
-Release: alt2
+Release: alt3
 
 Summary: Screen layout editor for xrandr 1.4 (Another XRandR gui)
 
@@ -23,6 +23,7 @@ BuildRequires: python3-module-docutils
 Requires: typelib(Gtk) = 3.0
 Requires: python3-module-pycairo
 Requires: python3-module-pygobject3
+Requires: librsvg
 
 %description
 Provide a simple visual front end for XRandR 1.4, client
@@ -73,6 +74,9 @@ rm -rv %buildroot/usr/share/locale/zh_Hant/
 %_man1dir/*
 
 %changelog
+* Thu Dec 31 2026 Nikolay Strelkov <snk@altlinux.org> 0.1.11-alt3
+- Added librsvg to Requires to get SVG icons back.
+
 * Wed Aug 26 2026 Nikolay Strelkov <snk@altlinux.org> 0.1.11-alt2
 - Fixed FTBFS.
 

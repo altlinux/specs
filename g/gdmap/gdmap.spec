@@ -2,7 +2,7 @@
 
 Name: gdmap
 Version: 1.4.0
-Release: alt1
+Release: alt2
 
 Summary: Tool to visualize disk space
 License: GPL-2.0-or-later
@@ -21,6 +21,8 @@ BuildRequires: cmake
 BuildRequires: pkgconfig(cairo)
 BuildRequires: pkgconfig(gtk+-3.0)
 BuildRequires: pkgconfig(libxml-2.0)
+
+Requires: librsvg
 
 %description
 GdMap is a tool which allows you to visualize disk space. Ever
@@ -51,5 +53,8 @@ one picture.
 %_pixmapsdir/gdmap_icon.png
 
 %changelog
+* Thu Dec 31 2026 Nikolay Strelkov <snk@altlinux.org> 1.4.0-alt2
+- Added librsvg to Requires to get SVG icons back.
+
 * Sun Jul 05 2026 Nikolay Strelkov <snk@altlinux.org> 1.4.0-alt1
 - Initial build of gtk3-based version for Sisyphus.

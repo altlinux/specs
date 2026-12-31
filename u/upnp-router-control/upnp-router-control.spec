@@ -4,7 +4,7 @@
 
 Name: upnp-router-control
 Version: 0.3.6
-Release: alt1
+Release: alt2
 
 Summary: Access some parameters of the router and manage port forwarding
 License: GPL-3.0-or-later
@@ -21,6 +21,8 @@ BuildRequires: pkgconfig(glib-2.0)
 BuildRequires: pkgconfig(gtk+-3.0)
 BuildRequires: pkgconfig(gssdp-1.6)
 BuildRequires: pkgconfig(gupnp-1.6)
+
+Requires: librsvg
 
 %description
 A GTK application to access the parameters of the router exposed via
@@ -54,6 +56,9 @@ sed -i "s|Categories=.*|Categories=GTK;Network;RemoteAccess;|" data/org.upnprout
 %_datadir/metainfo/%{appname}.appdata.xml
 
 %changelog
+* Thu Dec 31 2026 Nikolay Strelkov <snk@altlinux.org> 0.3.6-alt2
+- Added librsvg to Requires to get SVG icons back.
+
 * Wed Apr 22 2026 Nikolay Strelkov <snk@altlinux.org> 0.3.6-alt1
 - New version 0.3.6.
 

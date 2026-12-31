@@ -2,7 +2,7 @@
 
 Name: iconoscope
 Version: 0.9.9
-Release: alt3
+Release: alt4
 
 Summary: Explore the system's icon theme database
 License: GPL-3.0
@@ -14,6 +14,8 @@ Source: %name-%version.tar
 Patch: %name-%version-%release.patch
 
 BuildRequires: pkgconfig(gtk+-3.0)
+
+Requires: librsvg
 
 %description
 %summary
@@ -38,6 +40,9 @@ sed -i "s/{C_FLAGS}/{C_FLAGS} -std=gnu17/" pymk.py
 %_datadir/metainfo/*%{name}.appdata.xml
 
 %changelog
+* Thu Dec 31 2026 Nikolay Strelkov <snk@altlinux.org> 0.9.9-alt4
+- Added librsvg to Requires to get SVG icons back.
+
 * Thu Apr 23 2026 Nikolay Strelkov <snk@altlinux.org> 0.9.9-alt3
 - Fixed FTBFS caused by gcc15.
 

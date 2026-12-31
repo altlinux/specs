@@ -4,7 +4,7 @@
 
 Name: wxformbuilder
 Version: 4.2.1
-Release: alt2
+Release: alt3
 
 Summary: wxWidgets GUI Builder
 License: GPL-2.0-or-later
@@ -26,6 +26,8 @@ BuildRequires: pkgconfig(tinyxml2)
 %if_with check
 BuildRequires: /usr/bin/xvfb-run
 %endif
+
+Requires: librsvg
 
 %description
 wxFormBuilder is a GUI builder for the wxWidgets framework.
@@ -63,6 +65,9 @@ xvfb-run --server-args="-screen 0, 1280x720x24" -a %buildroot%_bindir/wxformbuil
 %_datadir/metainfo/org.wxformbuilder.wxFormBuilder.metainfo.xml
 
 %changelog
+* Thu Dec 31 2026 Nikolay Strelkov <snk@altlinux.org> 4.2.1-alt3
+- Added librsvg to Requires to get SVG icons back.
+
 * Sun Nov 01 2026 Nikolay Strelkov <snk@altlinux.org> 4.2.1-alt2
 - Spec refined.
 

@@ -6,7 +6,7 @@
 
 Name: go-for-it
 Version: 1.9.6
-Release: alt3
+Release: alt4
 Summary: A stylish to-do list with built-in productivity timer
 License: GPLv3
 Group: Office
@@ -20,6 +20,7 @@ Patch: %name-%version-%release.patch
 
 BuildRequires(pre): rpm-macros-cmake
 BuildRequires(pre): rpm-build-vala
+
 BuildRequires: cmake
 BuildRequires: gcc-c++
 BuildRequires: vala
@@ -31,6 +32,8 @@ BuildRequires: pkgconfig(libcanberra)
 BuildRequires: pkgconfig(granite)
 BuildRequires: libgranite-vala
 BuildRequires: libcanberra-vala
+
+Requires: librsvg
 
 %description
 GoForIt! is a simple and stylish productivity app, featuring a to-do list,
@@ -82,6 +85,9 @@ sed -i 's|^Categories=.*|Categories=GTK;Office;ProjectManagement;|' data/go-for-
 %_datadir/vala/vapi/*.vapi
 
 %changelog
+* Thu Dec 31 2026 Nikolay Strelkov <snk@altlinux.org> 1.9.6-alt4
+- Added librsvg to Requires to get SVG icons back.
+
 * Fri Jun 27 2025 Nikolay Strelkov <snk@altlinux.org> 1.9.6-alt3
 - Applied repocop fix for freedesktop-desktop
 

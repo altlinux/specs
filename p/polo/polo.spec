@@ -11,7 +11,7 @@
 
 Name: polo
 Version: 1.2.1
-Release: alt1
+Release: alt2
 
 Summary: Wayland compositor and session for the MATE desktop
 License: GPL-3.0-or-later AND GPL-2.0-or-later AND LGPL-2.0-or-later AND LGPL-2.1-or-later AND MIT
@@ -95,6 +95,7 @@ Requires: /usr/bin/wl-copy
 Requires: /usr/bin/mate-screenshot
 
 Requires: libseat1
+Requires: libwayland-server
 
 Provides: bundled(libweston) = %weston_version
 
@@ -154,6 +155,9 @@ rm -rfv %buildroot%_libdir/polo/include \
 %_datadir/wayland-sessions/polo.desktop
 
 %changelog
+* Thu Dec 31 2026 Nikolay Strelkov <snk@altlinux.org> 1.2.1-alt2
+- Added missed libwayland-server to Requires.
+
 * Sat Dec 12 2026 Nikolay Strelkov <snk@altlinux.org> 1.2.1-alt1
 - New version 1.2.1
 

@@ -2,7 +2,7 @@
 
 Name: bulky
 Version: 4.6
-Release: alt1
+Release: alt2
 
 Summary: Bulk Renamer
 License: GPL-3.0-or-later
@@ -15,6 +15,7 @@ BuildRequires: python3-module-setuptools
 BuildRequires: python3-module-wheel
 
 Requires: xapp-symbolic-icons
+Requires: librsvg
 
 BuildArch: noarch
 
@@ -55,6 +56,9 @@ cp -arv usr/* %buildroot/usr/
 %_datadir/bulky/*
 
 %changelog
+* Thu Dec 31 2026 Nikolay Strelkov <snk@altlinux.org> 4.6-alt2
+- Added librsvg to Requires to get SVG icons back.
+
 * Wed Dec 16 2026 Nikolay Strelkov <snk@altlinux.org> 4.6-alt1
 - New version 4.6.
 

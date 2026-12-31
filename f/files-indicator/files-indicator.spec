@@ -2,7 +2,7 @@
 
 Name: files-indicator
 Version: 0.1.0
-Release: alt2
+Release: alt3
 
 Summary: Indicator for easy access to recent files and folders
 License: MIT
@@ -10,11 +10,15 @@ Group: Graphical desktop/Other
 URL: https://github.com/SergKolo/files-indicator
 
 BuildRequires(pre): rpm-build-python3
+
 BuildRequires: python3-devel
 
 Requires: typelib(AyatanaAppIndicator3)
 Requires: typelib(Notify)
 Requires: typelib(GdkPixbuf)
+Requires: zenity
+Requires: /usr/bin/xdg-open
+
 %filter_from_requires /^python3(gi.repository.GdkPixbuf)/d
 
 BuildArch: noarch
@@ -45,6 +49,9 @@ cp -pv files-indicator.desktop %{buildroot}%{_desktopdir}/
 %_desktopdir/%{name}.desktop
 
 %changelog
+* Thu Dec 31 2026 Nikolay Strelkov <snk@altlinux.org> 0.1.0-alt3
+- Added missed zenity, /usr/bin/xdg-open to Requires.
+
 * Fri Jun 27 2025 Nikolay Strelkov <snk@altlinux.org> 0.1.0-alt2
 - Applied repocop fixes for freedesktop-desktop, freedesktop-categories
 
