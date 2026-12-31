@@ -1,5 +1,5 @@
 Name: thunar-archive-plugin
-Version: 0.6.0
+Version: 0.7.0
 Release: alt1
 
 Summary: Thunar archive plugin
@@ -56,6 +56,9 @@ using a single click.
 %exclude %_datadir/locale/uz@Latn/LC_MESSAGES/thunar-archive-plugin.mo
 
 %changelog
+* Thu Dec 31 2026 Mikhail Efremov <sem@altlinux.org> 0.7.0-alt1
+- Updated to 0.7.0.
+
 * Thu May 22 2025 Mikhail Efremov <sem@altlinux.org> 0.6.0-alt1
 - Switched to meson build.
 - Updated to 0.6.0.
