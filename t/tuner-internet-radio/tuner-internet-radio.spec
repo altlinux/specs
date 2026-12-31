@@ -4,7 +4,7 @@
 
 Name: tuner-internet-radio
 Version: 2.2.1
-Release: alt1
+Release: alt2
 
 Summary: Minimalist internet radio station player
 License: GPL-3.0-or-later
@@ -39,7 +39,8 @@ sed -i "s|flathub/||g" README.md
 %patch -p1
 
 %build
-%meson
+%meson \
+       -Ddebug=false
 %meson_build
 
 %install
@@ -62,6 +63,9 @@ sed -i "s|flathub/||g" README.md
 %_datadir/metainfo/%{appname}.metainfo.xml
 
 %changelog
+* Thu Dec 31 2026 Nikolay Strelkov <snk@altlinux.org> 2.2.1-alt2
+- Enabled i18n.
+
 * Sat Oct 31 2026 Nikolay Strelkov <snk@altlinux.org> 2.2.1-alt1
 - New version 2.2.1.
 
