@@ -1,6 +1,6 @@
 %global import_path github.com/cybertec-postgresql/vip-manager
 Name:     vip-manager
-Version: 5.0.0
+Version: 5.1.0
 Release: alt1
 
 Summary:  Manages a virtual IP based on state kept in etcd or Consul
@@ -54,9 +54,12 @@ install -pDm 0644 %SOURCE2 %buildroot%_sysconfdir/patroni/vip.in
 %_unitdir/vip-manager.service
 %config(noreplace) %_sysconfdir/patroni/vip.in
 %config(noreplace) %_sysconfdir/default/vip-manager.yml
-%doc *.md
+%doc *.md LICENSE
 
 %changelog
+* Wed Dec 30 2026 Nikolay Burykin <bne@altlinux.org> 5.1.0-alt1
+- 5.1.0
+
 * Sat Oct 31 2026 Nikolay Burykin <bne@altlinux.org> 5.0.0-alt1
 - 5.0.0
 
