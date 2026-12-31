@@ -1,7 +1,7 @@
 %global _unpackaged_files_terminate_build 1
 
 Name:    cloud-hypervisor
-Version: 47.0
+Version: 55.0
 Release: alt1
 
 Summary: Open source Virtual Machine Monitor that runs on top of the KVM hypervisor
@@ -19,6 +19,7 @@ BuildRequires: bison
 BuildRequires: flex
 BuildRequires: qemu-tools
 BuildRequires: perl-IPC-Cmd
+BuildRequires: perl-Time-Piece
 BuildRequires: rust >= 1.77
 BuildRequires: pkgconfig(libcap)
 BuildRequires: pkgconfig(ossp-uuid)
@@ -50,21 +51,6 @@ cat >> .cargo/config.toml <<EOF
 git = "https://github.com/firecracker-microvm/micro-http"
 branch = "main"
 replace-with = "vendored-sources"
-
-[source."git+https://github.com/microsoft/igvm?branch=main"]
-git = "https://github.com/microsoft/igvm"
-branch = "main"
-replace-with = "vendored-sources"
-
-[source."git+https://github.com/rust-vmm/acpi_tables?branch=main"]
-git = "https://github.com/rust-vmm/acpi_tables"
-branch = "main"
-replace-with = "vendored-sources"
-
-[source."git+https://github.com/rust-vmm/vm-fdt?branch=main"]
-git = "https://github.com/rust-vmm/vm-fdt"
-branch = "main"
-replace-with = "vendored-sources"
 EOF
 
 %build
@@ -88,7 +74,10 @@ setcap -q cap_net_admin+ep %_bindir/%name 2>/dev/null ||:
 %files remote
 %doc README.md
 %_bindir/ch-remote
- 
+
 %changelog
+* Fri Dec 25 2026 Mikhail Gordeev <obirvalger@altlinux.org> 55.0-alt1
+- new version 55.0 (Fixes: CVE-2026-45782, CVE-2026-27211, GHSA-3r3x-6hgg-2m38)
+
 * Tue Sep 02 2025 Nadezhda Fedorova <fedor@altlinux.org> 47.0-alt1
 - Initial build for ALTLinux.
