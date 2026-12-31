@@ -3,8 +3,8 @@
 %def_without check
 
 Name: quickbib
-Version: 0.9.9
-Release: alt2
+Version: 1.0.0
+Release: alt1
 
 Summary: Get BibTeX from a DOI - fast
 License: GPL-3.0-or-later
@@ -69,6 +69,9 @@ sed -i "s|assets/icon/scalable/|%_iconsdir/hicolor/scalable/apps/|" README.md
 %_datadir/metainfo/*.metainfo.xml
 
 %changelog
+* Thu Dec 31 2026 Nikolay Strelkov <snk@altlinux.org> 1.0.0-alt1
+- New version 1.0.0.
+
 * Wed Dec 30 2026 Nikolay Strelkov <snk@altlinux.org> 0.9.9-alt2
 - Added fonts-ttf-google-noto-emoji to Requires for nice buttons.
 
