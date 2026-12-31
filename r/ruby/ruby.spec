@@ -3,13 +3,13 @@
 %define        ruby_core_version %{ruby_api_version}.0
 %define        lname lib%name
 %define        ruby_arch %(echo %_target | sed 's/^ppc/powerpc/')%([ -z "%_gnueabi" ] || echo "-eabi")
-%define        ruby_version %{ruby_api_version}.12
+%define        ruby_version %{ruby_api_version}.14
 %define        __ruby env GEM_HOME=%_libexecdir/%name/gemie RUBYLIB=./:./lib ./miniruby -rerb -rrbconfig
 %def_disable   html
 
 Name:          ruby
 Version:       %ruby_version
-Release:       alt5.3
+Release:       alt1
 Summary:       An Interpreted Object-Oriented Scripting Language
 License:       BSD-2-Clause or Ruby
 Group:         Development/Ruby
@@ -32,6 +32,9 @@ Patch6:        ac.patch
 Patch7:        rearrange_loadpath.patch
 Patch8:        relax.patch
 BuildRequires(pre): rpm-macros-valgrind
+
+%add_findreq_skiplist %_libexecdir/%name/bundler/templates/newgem/bin/setup.tt
+%add_findprov_skiplist %_libexecdir/%name/bundler/templates/newgem/bin/setup.tt
 #NOTE enabled or a while
 BuildRequires: ruby
 BuildRequires: rvm-devel >= 1.29.12.126-alt0.2
@@ -156,7 +159,7 @@ Provides:      gem(singleton) = 0.2.0
 Provides:      gem(shellwords) = 0.2.0
 Provides:      gem(securerandom) = 0.3.1
 Provides:      gem(ruby2_keywords) = 0.0.5
-Provides:      gem(resolv) = 0.3.0
+Provides:      gem(resolv) = 0.3.2
 Provides:      gem(english) = 0.8.0
 Provides:      gem(drb) = 2.2.0
 Provides:      gem(cgi) = 0.4.1
@@ -375,6 +378,26 @@ rm -rf %buildroot%_libexecdir/%name/gemie/gems/*
 %_rpmmacrosdir/ruby.env
 
 %changelog
+* Thu Dec 31 2026 Pavel Skrylev <majioa@altlinux.org> 3.3.14-alt1
+- ^ 3.3.12 -> 3.3.14 (closes: #61930);
+- - excluded the Bundler setup template from dependency scanning;
+- ! fixed:
+ + CVE-2026-80212;
+ + CVE-2026-80213;
+- > applied Regexp fixes related to GitLab:
+ + CVE-2026-89078;
+ + CVE-2026-93577;
+ + CVE-2026-97229;
+ + CVE-2026-110264;
+- ! fixed:
+ + GHSA-34m4-m9fh-gqp5;
+ + GHSA-7x2q-68qv-6p8x;
+ + GHSA-87fm-7w84-j2px;
+ + GHSA-wpqw-5qxg-m68r;
+ + GHSA-3p8q-wmhx-vm2w;
+ + GHSA-7whj-cfh7-xgm4;
+ + GHSA-pvgc-g7gj-pv6h;
+
 * Mon Dec 07 2026 Michael Shigorin <mike@altlinux.org> 3.3.12-alt5.3
 - spec: fix applying e2k patch
 
