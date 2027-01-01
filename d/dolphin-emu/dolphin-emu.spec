@@ -1,4 +1,4 @@
-%define git_commit 3a5b3743b18da3e8f04cbc44f20dc50fbd3a9ef3
+%define git_commit 66e461847b41a53e2d8804d6672d61c356ea96af
 
 %define glslang_version 16
 %define enet_version 1.3.18
@@ -12,8 +12,8 @@
 %define mgba_commit 0b40863f64d0940f333fa1c638e75f86f8a26a33
 
 Name: dolphin-emu
-Version: 2609b
-Release: alt2
+Version: 2612
+Release: alt1
 
 Summary: The Gamecube / Wii Emulator
 License: GPLv2
@@ -121,7 +121,6 @@ udev rules granting non-root users access to the GameCube USB adapter
 %__mv -Tf ../cpp-ipc-%cpp_ipc_commit Externals/cpp-ipc/cpp-ipc
 %__mv -Tf ../imgui-%imgui_version Externals/imgui/imgui
 %__mv -Tf ../cpp-optparse-%cpp_optparse_commit Externals/cpp-optparse/cpp-optparse
-%__mv -Tf ../mgba-%mgba_commit Externals/mGBA/mgba
 
 %build
 #Generate Version Strings
@@ -141,6 +140,7 @@ export LDFLAGS="-fuse-ld=lld $LDFLAGS"
 
 %cmake .. \
 	-DCMAKE_BUILD_TYPE:STRING=RelWithDebInfo \
+	-DFETCHCONTENT_SOURCE_DIR_MGBA=%{_builddir}/mgba-%mgba_commit \
 	-DENABLE_LTO:BOOL=TRUE \
 	-Wno-dev
 
@@ -163,6 +163,9 @@ export LDFLAGS="-fuse-ld=lld $LDFLAGS"
 %config %_udevrulesdir/51-%name-usb-device.rules
 
 %changelog
+* Fri Jan 01 2027 Nazarov Denis <nenderus@altlinux.org> 2612-alt1
+- Version 2612
+
 * Thu Dec 03 2026 Nazarov Denis <nenderus@altlinux.org> 2609b-alt2
 - Split udev rules into a separate noarch subpackage
 
