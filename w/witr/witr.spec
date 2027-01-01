@@ -1,7 +1,7 @@
 %define _unpackaged_files_terminate_build 1
 
 Name: witr
-Version: 0.5.0
+Version: 0.6.0
 Release: alt1
 
 Summary: Why is this running?
@@ -49,6 +49,9 @@ install -Dm 644 docs/cli/witr.1 %buildroot%_man1dir/witr.1
 %_man1dir/witr.1.*
 
 %changelog
+* Fri Jan 01 2027 Nikolay Strelkov <snk@altlinux.org> 0.6.0-alt1
+- New version 0.6.0.
+
 * Fri Dec 25 2026 Nikolay Strelkov <snk@altlinux.org> 0.5.0-alt1
 - New version 0.5.0.
 
