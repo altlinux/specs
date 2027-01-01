@@ -22,6 +22,7 @@
 %define mbedtls_framework_commit dde0c4a0e448a0552f18817dcea633bb851fd288
 %define mimalloc_commit f8401befa675adb13b98decababd7fdc59572477
 %define nghttp2_commit 85e300c79fb6dbcfa9c1013215c8710c1c2cd3d2
+%define OpenXR_SDK_commit 24a1f2b92d212501a2b1b8d30ffd53abf55fcfa8
 %define ogg_commit be05b13e98b048f0b5a0f5fa8ce514d56db5f822
 %define opus_commit 22244de5a79bd1d6d623c32e72bf1954b56235be
 %define pixman_tag 0.42.2
@@ -35,7 +36,7 @@
 %define zstd_commit f8745da6ff1ad1e7bab384bd1f9d742439278e99
 
 Name: anyps5
-Version: 0.1.6
+Version: 0.1.7
 Release: alt1
 
 Summary: Tool for porting PS5 executables to Linux and Windows
@@ -122,6 +123,8 @@ Source33: pixman-%pixman_tag.tar
 Source34: psl-list-%psl_list_commit.tar
 # https://github.com/Mbed-TLS/mbedtls-framework/archive/%mbedtls_framework_commit/mbedtls-framework-%mbedtls_framework_commit.tar.gz
 Source35: mbedtls-framework-%mbedtls_framework_commit.tar
+# https://github.com/KhronosGroup/OpenXR-SDK/archive/%OpenXR_SDK_commit/OpenXR-SDK-%OpenXR_SDK_commit.tar.gz
+Source36: OpenXR-SDK-%OpenXR_SDK_commit.tar
 
 Patch1: %name-ffmpeg-system.patch
 Patch2: %name-revision-override.patch
@@ -177,7 +180,7 @@ the libraries installed under %_libexecdir/%name.
 %add_findprov_skiplist %_libexecdir/%name/*.prx
 
 %prep
-%setup -n %name-v%version -b 1 -b 2 -b 3 -b 4 -b 5 -b 6 -b 7 -b 8 -b 9 -b 10 -b 11 -b 12 -b 13 -b 14 -b 15 -b 16 -b 17 -b 18 -b 19 -b 20 -b 21 -b 22 -b 23 -b 24 -b 25 -b 26 -b 27 -b 28 -b 29 -b 30 -b 31 -b 32 -b 33 -b 34 -b 35
+%setup -n %name-v%version -b 1 -b 2 -b 3 -b 4 -b 5 -b 6 -b 7 -b 8 -b 9 -b 10 -b 11 -b 12 -b 13 -b 14 -b 15 -b 16 -b 17 -b 18 -b 19 -b 20 -b 21 -b 22 -b 23 -b 24 -b 25 -b 26 -b 27 -b 28 -b 29 -b 30 -b 31 -b 32 -b 33 -b 34 -b 35 -b 36
 
 %__rm -rf 3rdparty/LibAtrac9
 %__mv -Tf ../LibAtrac9-%LibAtrac9_commit 3rdparty/LibAtrac9
@@ -225,6 +228,8 @@ the libraries installed under %_libexecdir/%name.
 %__mv -Tf ../mimalloc-%mimalloc_commit 3rdparty/mimalloc
 %__rm -rf 3rdparty/nghttp2
 %__mv -Tf ../nghttp2-%nghttp2_commit 3rdparty/nghttp2
+%__rm -rf 3rdparty/OpenXR-SDK
+%__mv -Tf ../OpenXR-SDK-%OpenXR_SDK_commit 3rdparty/OpenXR-SDK
 %__rm -rf 3rdparty/ogg
 %__mv -Tf ../ogg-%ogg_commit 3rdparty/ogg
 %__rm -rf 3rdparty/opus
@@ -295,6 +300,9 @@ done
 %_libexecdir/%name/*
 
 %changelog
+* Fri Jan 01 2027 Nazarov Denis <nenderus@altlinux.org> 0.1.7-alt1
+- Version 0.1.7
+
 * Mon Dec 14 2026 Nazarov Denis <nenderus@altlinux.org> 0.1.6-alt1
 - Version 0.1.6
 
