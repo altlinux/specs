@@ -1,7 +1,7 @@
 %define git %nil
 
 Name: nvidia-vaapi-driver
-Version: 0.0.18
+Version: 0.0.19
 Release: alt1
 
 Summary: VA-API implementation that uses NVDEC as a backend
@@ -47,6 +47,9 @@ parameter nvidia-drm.modeset=1
 %_libdir/dri/nvidia_drv_video.so
 
 %changelog
+* Fri Jan 01 2027 L.A. Kostis <lakostis@altlinux.ru> 0.0.19-alt1
+- 0.0.19.
+
 * Wed Sep 16 2026 L.A. Kostis <lakostis@altlinux.ru> 0.0.18-alt1
 - 0.0.18.
 
