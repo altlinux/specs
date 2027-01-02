@@ -1,5 +1,5 @@
 Name: niri
-Version: 26.04
+Version: 26.12
 Release: alt1
 License: GPL-3.0
 
@@ -71,6 +71,9 @@ install -pD resources/niri.desktop %buildroot%_datadir/wayland-sessions/niri.des
 install -pD resources/niri-portals.conf %buildroot%_datadir/xdg-desktop-portal/niri-portals.conf
 install -pD resources/niri.service %buildroot%_userunitdir/niri.service
 install -pD resources/niri-shutdown.target %buildroot%_userunitdir/niri-shutdown.target
+install -pDm644 resources/rs.bxt.niri.desktop %buildroot%_desktopdir/rs.bxt.niri.desktop
+install -pDm644 resources/niri.png %buildroot%_iconsdir/hicolor/256x256/apps/niri.png
+install -pDm644 resources/niri.svg %buildroot%_iconsdir/hicolor/scalable/apps/niri.svg
 
 %buildroot%_bindir/%name completions bash | \
     install -Dm644 /dev/stdin %buildroot%_datadir/bash-completion/completions/%name
@@ -88,6 +91,9 @@ install -pD resources/niri-shutdown.target %buildroot%_userunitdir/niri-shutdown
 %_bindir/%name
 %_bindir/niri-session
 %_datadir/wayland-sessions/niri.desktop
+%_desktopdir/rs.bxt.niri.desktop
+%_iconsdir/hicolor/256x256/apps/niri.png
+%_iconsdir/hicolor/scalable/apps/niri.svg
 %_datadir/xdg-desktop-portal/niri-portals.conf
 %_userunitdir/niri.service
 %_userunitdir/niri-shutdown.target
@@ -96,6 +102,10 @@ install -pD resources/niri-shutdown.target %buildroot%_userunitdir/niri-shutdown
 %_datadir/fish/vendor_completions.d/%name.fish
 
 %changelog
+* Sat Jan 02 2027 Kirill Unitsaev <fiersik@altlinux.org> 26.12-alt1
+- new version 26.12
+- pack desktop file and icons
+
 * Thu May 07 2026 Kirill Unitsaev <fiersik@altlinux.org> 26.04-alt1
 - new version 26.04
 
